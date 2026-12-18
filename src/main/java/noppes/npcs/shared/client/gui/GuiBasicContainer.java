@@ -47,7 +47,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    public int guiTop;
    public LocalPlayer player;
    public GuiWrapper wrapper = new GuiWrapper(this);
-   public Component title = Component.empty();
    public boolean closeOnEsc = true;
    public boolean hoverIsGame = false;
 
@@ -61,10 +60,13 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    public int borderTexture = 4;
 
    public GuiBasicContainer(T cont, Inventory inv, Component titleIn) {
-      super(cont, inv, titleIn);
+      this(cont, inv, titleIn, 176, 166);
+   }
+
+   public GuiBasicContainer(T cont, Inventory inv, Component titleIn, int width, int height) {
+      super(cont, inv, titleIn, width, height);
       player = Minecraft.getInstance().player;
-      minecraft = Minecraft.getInstance();
-      font = minecraft.font;
+      this.title = titleIn;
    }
 
    @Override

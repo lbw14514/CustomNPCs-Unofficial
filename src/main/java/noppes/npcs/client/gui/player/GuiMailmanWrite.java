@@ -96,11 +96,9 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    protected final PlayerData playerData;
 
    public GuiMailmanWrite(ContainerMail container, Inventory inv, Component titleIn) {
-      super(null, container, inv, titleIn);
+      super(null, container, inv, titleIn, 306, 248);
       drawDefaultBackground = false;
       closeOnEsc = true;
-      imageWidth = 306;
-      imageHeight = 248;
 
       playerData = PlayerData.get(player);
 

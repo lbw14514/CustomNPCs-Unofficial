@@ -39,8 +39,6 @@ public class CustomGuiScroll
             Packets.sendServer(new SPacketCustomGuiScrollClick(component.getUniqueID(), scroll.getSelectedIndex(), true));
          }
       };
-      minecraft = Minecraft.getInstance();
-      font = minecraft.font;
       parent = parentIn;
       init();
    }

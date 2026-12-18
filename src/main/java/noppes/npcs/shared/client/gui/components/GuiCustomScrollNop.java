@@ -101,8 +101,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       width = 176;
       height = 159;
       listener = parent;
-      minecraft = Minecraft.getInstance();
-      font = minecraft.font;
    }
 
    public GuiCustomScrollNop(Object parent, int id, boolean isMultipleSelection) {

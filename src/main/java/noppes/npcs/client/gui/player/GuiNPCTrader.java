@@ -119,12 +119,10 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    protected int ceilList = -1;
 
    public GuiNPCTrader(ContainerNPCTrader container, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, Minecraft.getInstance().getWindow().getGuiScaledWidth(), Minecraft.getInstance().getWindow().getGuiScaledHeight());
       drawDefaultBackground = true;
       closeOnEsc = true;
       hoverIsGame = true;
-      imageWidth = minecraft.getWindow().getGuiScaledWidth();
-      imageHeight = minecraft.getWindow().getGuiScaledHeight();
       marcet = container.marcet;
    }
 
@@ -442,8 +440,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          scrollY = 0;
          hoverY = 0;
       }
-      imageWidth = minecraft.getWindow().getGuiScaledWidth();
-      imageHeight = minecraft.getWindow().getGuiScaledHeight();
       menu.reset(imageWidth, imageHeight);
       boolean focus = getTextField(0) != null && getTextField(0).isFocused();
       super.init();

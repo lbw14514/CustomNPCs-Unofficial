@@ -29,9 +29,8 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
    protected boolean widthTooNarrow;
 
    public GuiNpcCarpentryBench(ContainerCarpentryBench container, Inventory inv, Component titleIn) {
-      super(null, container, inv, titleIn);
+      super(null, container, inv, titleIn, 176, 180);
       setBackground("carpentry.png");
-      imageHeight = 180;
       titleLabelX = 7;
    }
 

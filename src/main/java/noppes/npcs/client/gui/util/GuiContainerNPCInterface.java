@@ -15,7 +15,11 @@ public abstract class GuiContainerNPCInterface<T extends AbstractContainerMenu> 
    public EntityNPCInterface npc;
 
    public GuiContainerNPCInterface(EntityNPCInterface npcIn, T cont, Inventory inv, Component ignoredTitleIn) {
-      super(cont, inv, Component.empty());
+      this(npcIn, cont, inv, ignoredTitleIn, 176, 166);
+   }
+
+   public GuiContainerNPCInterface(EntityNPCInterface npcIn, T cont, Inventory inv, Component ignoredTitleIn, int width, int height) {
+      super(cont, inv, Component.empty(), width, height);
       npc = npcIn;
    }
 

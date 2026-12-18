@@ -48,11 +48,9 @@ public class SubGuiNpcAvailabilityItemStacks
     protected int reset = 0;
 
     public SubGuiNpcAvailabilityItemStacks(ContainerNpcAvailabilityItem container, Inventory inv, Component ignoredTitle) {
-        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty());
+        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty(), 176, 202);
         setBackground("itemsetup.png");
         drawDefaultBackground = true;
-        imageWidth = 176;
-        imageHeight = 202;
 
         cont = container;
         availability = container.availability;

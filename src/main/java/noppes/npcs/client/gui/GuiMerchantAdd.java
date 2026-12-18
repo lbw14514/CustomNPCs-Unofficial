@@ -53,8 +53,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
    protected final List<Component> hoverText = new ArrayList<>();
 
    public GuiMerchantAdd(ContainerMerchantAdd container, Inventory inv, Component titleIn) {
-      super(container, inv, titleIn);
-      imageWidth = 276;
+      super(container, inv, titleIn, 276, 166);
       inventoryLabelX = 107;
    }
 

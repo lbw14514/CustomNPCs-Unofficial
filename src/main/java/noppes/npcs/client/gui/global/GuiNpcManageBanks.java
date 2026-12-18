@@ -55,11 +55,10 @@ public class GuiNpcManageBanks
    protected int ceil = 0;
 
    public GuiNpcManageBanks(ContainerManageBanks containerIn, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn, 176, 200);
       setBackground("inventorymenu.png");
       drawDefaultBackground = false;
       closeOnEsc = true;
-      imageHeight = 200;
       backGui = EnumGuiType.MainMenuGlobal;
 
       container = containerIn;
