@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 // net.minecraft.world.inventory.CraftingMenu
-public class ContainerCarpentryBench extends RecipeBookMenu<CraftingContainer> {
+public class ContainerCarpentryBench extends AbstractContainerMenu {
 
    public static final int RESULT_SLOT = 0;
    public static final int CRAFT_SLOT_START = 1;
@@ -66,7 +66,7 @@ public class ContainerCarpentryBench extends RecipeBookMenu<CraftingContainer> {
          Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) server.getRecipeManager()).getByName();
          for (Recipe<?> recipe : new ArrayList<>(byName.values())) {
             if (recipe instanceof RecipeCarpentry npcRecipe && !npcRecipe.isGlobal() &&
-                    npcRecipe.matches(craftingContainer, level) && resultContainer.setRecipeUsed(level, player, recipe)) {
+                    npcRecipe.matches(craftingContainer, level)) {
                ItemStack itemstack1 = npcRecipe.assemble(craftingContainer, level.registryAccess());
                if (itemstack1.isItemEnabled(level.enabledFeatures())) {
                   itemstack = itemstack1;
@@ -84,20 +84,6 @@ public class ContainerCarpentryBench extends RecipeBookMenu<CraftingContainer> {
    public void slotsChanged(@Nonnull Container container) {
       access.execute((level, blockPos) -> slotChangedCraftingGrid(this, level, player, craftSlots, resultSlots));
    }
-
-   @Override
-   public void fillCraftSlotsStackedContents(@Nonnull StackedContents contents) {
-      craftSlots.fillStackedContents(contents);
-   }
-
-   @Override
-   public void clearCraftingContent() {
-      resultSlots.clearContent();
-      craftSlots.clearContent();
-   }
-
-   @Override
-   public boolean recipeMatches(Recipe<? super CraftingContainer> container) { return container.matches(craftSlots, player.level()); }
 
    @Override
    public void removed(@Nonnull Player playerIn) {
@@ -143,23 +129,5 @@ public class ContainerCarpentryBench extends RecipeBookMenu<CraftingContainer> {
    public boolean canTakeItemForPickAll(@Nonnull ItemStack stack, Slot slotIn) {
       return slotIn.container != resultSlots && super.canTakeItemForPickAll(stack, slotIn);
    }
-
-   @Override
-   public int getResultSlotIndex()  { return RESULT_SLOT; }
-
-   @Override
-   public int getGridWidth() { return craftSlots.getWidth(); }
-
-   @Override
-   public int getGridHeight() { return craftSlots.getHeight(); }
-
-   @Override
-   public int getSize() { return 17; }
-
-   @Override
-   public @Nonnull RecipeBookType getRecipeBookType() { return RecipeController.CRAFTING_CUSTOM_ANVIL; }
-
-   @Override
-   public boolean shouldMoveToInventory(int slotIn) { return slotIn != getResultSlotIndex(); }
 
 }
