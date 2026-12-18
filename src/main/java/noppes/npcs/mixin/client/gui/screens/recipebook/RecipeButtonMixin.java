@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.gui.screens.recipebook;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.google.common.collect.Lists;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -87,11 +89,11 @@ public class RecipeButtonMixin {
                 float f = 1.0F + 0.1F * (float)Math.sin(animationTime / 15.0F * (float)Math.PI);
                 graphics.pose().pushMatrix();
                 graphics.pose().translate((float)(parent.getX() + 8), (float)(parent.getY() + 12), 0.0F);
-                graphics.pose().scale(f, f, 1.0F);
+                graphics.pose().scale(f, f);
                 graphics.pose().translate((float)(-(parent.getX() + 8)), (float)(-(parent.getY() + 12)), 0.0F);
                 animationTime -= partialTicks;
             }
-            graphics.blit(RECIPE_BOOK_LOCATION, parent.getX(), parent.getY(), u, v, parent.getWidth(), parent.getHeight());
+            graphics.blit(RenderPipelines.GUI_TEXTURED, RECIPE_BOOK_LOCATION, parent.getX(), parent.getY(), (float)(u), (float)(v), parent.getWidth(), parent.getHeight(), 256, 256);
             currentIndex = Mth.floor(time / 30.0F) % listOrderedRecipes.size();
             ItemStack itemstack = listOrderedRecipes.get(currentIndex).getResultItem(collection.registryAccess());
             int k = 4;

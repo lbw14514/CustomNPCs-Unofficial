@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -88,14 +90,14 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
    protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       int l = (width - imageWidth) / 2;
       int i1 = (height - imageHeight) / 2;
-      graphics.blit(background, l, i1, 0, 0, imageWidth, imageHeight);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, background, l, i1, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
       for(int slot = 0; slot < role.rentalItems.getContainerSize(); ++slot) {
          ItemStack itemstack = role.rentalItems.getItem(slot);
          GuiButtonNop button = getButton(slot);
          if (!NoppesUtilServer.isItemStackNull(itemstack) && button != null) {
             int x = button.getX() + button.getWidth() + 3;
             int y = button.getY() - 1;
-            graphics.blit(GuiBasic.RESOURCE_SLOT, x - 1, y - 1, 0, 0, 18, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, x - 1, y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
             GuiBasic.renderStackInGUI(graphics, itemstack, x, y, 0.0f, 1.0f, null);
             if (isMouseHover(mouseX, mouseY, x, y, 16, 16)) {
                graphics.renderTooltip(font, itemstack, mouseX, mouseY);
@@ -109,14 +111,14 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
          matrixStack.translate(moneyL.getX() + moneyL.getWidth() - 3.0f, moneyL.getY() - 2.0f, 0.0f);
          float sc = 16.0f / 250.f;
          matrixStack.scale(sc, sc, sc);
-         graphics.blit(role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popPose();
       }
       // stats
       matrixStack.pushPose();
       matrixStack.translate(guiLeft + 8.0f, guiTop + 12.0f, 0.0f);
       matrixStack.scale(0.5f, 0.5f, 0.5f);
-      graphics.blit(resource, 0, 0, 98, 48, 24, 24);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(98), (float)(48), 24, 24, 256, 256);
       matrixStack.popPose();
    }
 

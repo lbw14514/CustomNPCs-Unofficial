@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -494,20 +496,15 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
             for (int col = 0; col < maxCol; ++col) {
                for (int row = 0; row < maxRow; ++row) {
-                  graphics.blit(background, col * tileWidth,
-                          row * tileHeight,
-                          col == 0 ? 0 : col == maxCol - 1 ? uMax : uOffset,
-                          row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset,
-                          col == maxCol - 1 ? lastTileWidth : tileWidth,
-                          row == maxRow - 1 ? lastTileHeight : tileHeight);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, background, col * tileWidth, row * tileHeight, (float)(col == 0 ? 0 : col == maxCol - 1 ? uMax : uOffset), (float)(row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset), col == maxCol - 1 ? lastTileWidth : tileWidth, row == maxRow - 1 ? lastTileHeight : tileHeight, 256, 256);
                }
             }
          }
          else if (imageWidth > 256) {
-            graphics.blit(background, 0, 0, 0, 0, 250, imageHeight);
-            graphics.blit(background, 250, 0, 256 - (imageWidth - 250), 0, imageWidth - 250, imageHeight);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), 250, imageHeight, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, background, 250, 0, (float)(256 - (imageWidth - 250)), (float)(0), imageWidth - 250, imageHeight, 256, 256);
          }
-         else { graphics.blit(background, 0, 0, 0, 0, imageWidth, imageHeight); }
+         else { graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256); }
          matrixStack.popPose();
       }
    }
@@ -732,13 +729,13 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
       matrixStack.pushPose();
       RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-      graphics.blit(INFO, x + getPosX.apply(pos_0) - 1, y + getPosY.apply(pos_0) - 1, 0, 12, 6, 6);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, x + getPosX.apply(pos_0) - 1, y + getPosY.apply(pos_0) - 1, (float)(0), (float)(12), 6, 6, 256, 256);
       int pos_1 = pos_0 - 1;
       if (pos_1 < 0) { pos_1 += 8; }
-      graphics.blit(INFO, x + getPosX.apply(pos_1), y + getPosY.apply(pos_1), 6, 12, 5, 5);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, x + getPosX.apply(pos_1), y + getPosY.apply(pos_1), (float)(6), (float)(12), 5, 5, 256, 256);
       int pos_2 = pos_0 - 2;
       if (pos_2 < 0) { pos_2 += 8; }
-      graphics.blit(INFO, x + getPosX.apply(pos_2) + 1, y + getPosY.apply(pos_2) + 1, 11, 12, 4, 4);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, x + getPosX.apply(pos_2) + 1, y + getPosY.apply(pos_2) + 1, (float)(11), (float)(12), 4, 4, 256, 256);
       matrixStack.popPose();
    }
 

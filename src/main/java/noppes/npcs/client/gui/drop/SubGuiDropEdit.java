@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.drop;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -124,8 +126,8 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
     @Override
     protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         // Background
-        graphics.blit(background, guiLeft, guiTop, 0, 0, 252, imageHeight);
-        graphics.blit(resource, guiLeft + 252, guiTop, 256 - imageWidth + 252, 0, imageWidth - 252, imageHeight);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft, guiTop, (float)(0), (float)(0), 252, imageHeight, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft + 252, guiTop, (float)(256 - imageWidth + 252), (float)(0), imageWidth - 252, imageHeight, 256, 256);
     }
 
     @Override

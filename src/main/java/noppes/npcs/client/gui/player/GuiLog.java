@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -522,7 +524,7 @@ public class GuiLog
          }
          if (hover) { hoverButton = i; }
          // tabs
-         graphics.blit(ql.get(4), 0, 0, 0, hover || offset ? 30 : 60, 28, 30);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(hover || offset ? 30 : 60), 28, 30, 256, 256);
 
          ItemStack stack = switch (i) {
             case 1 -> new ItemStack(Items.RED_BANNER);
@@ -541,9 +543,9 @@ public class GuiLog
       matrixStack.translate(guiLeft, guiTopLog, 0.0f);
       matrixStack.scale(scaleW, scaleH, 1.0f);
       // book cover
-      graphics.blit(ql.get(0), 0, 0, 0, 0, 256, 175);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
       // sheets
-      graphics.blit(ql.get(1), 0, 0, 0, 0, 256, 175);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(1), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
       matrixStack.popPose();
 
       if (step == -1 && (type == 0 || type == 1)) {
@@ -577,9 +579,9 @@ public class GuiLog
             matrixStack.pushPose();
             matrixStack.translate((-36.0f * compassData.scale + 36.0f) * scaleH, (-8.0f * compassData.scale + 8.0f) * scaleH, 0.0f);
             matrixStack.scale(0.3f * scaleW * compassData.scale, 0.3f * scaleH * compassData.scale, 0.5f);
-            graphics.blit(GuiBasic.INFO, 0, 0, 0, 74, 104, 28);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(74), 104, 28, 256, 256);
             matrixStack.translate(104.0f, 0.0f, 0.0f);
-            graphics.blit(GuiBasic.INFO, 0, 0, 100, 102, 104, 28);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(100), (float)(102), 104, 28, 256, 256);
             matrixStack.popPose();
          }
          else {
@@ -677,7 +679,7 @@ public class GuiLog
             if (isMouseHover(mouseX, mouseY, (int) (guiLLeft - 5.0f * scaleW), (int) (guiLTop + 160.0f * scaleH), 18, 10)) {
                hoverButton = 5;
             } // pre cat list;
-            graphics.blit(BOOK_TEXTURE, 0, 0, hoverButton == 5 ? 26 : 3, 207, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, 0, 0, (float)(hoverButton == 5 ? 26 : 3), (float)(207), 18, 10, 256, 256);
             matrixStack.popPose();
          }
          if (Math.floor(playerFactions.size() / 16.d) > page) { // right
@@ -686,7 +688,7 @@ public class GuiLog
             if (isMouseHover(mouseX, mouseY, (int) (guiLeft + 230.0f * scaleW), (int) (guiLTop + 160.0f * scaleH), 18, 10)) {
                hoverButton = 4;
             } // next cat list;
-            graphics.blit(BOOK_TEXTURE, 0, 0, hoverButton == 4 ? 26 : 3, 194, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, 0, 0, (float)(hoverButton == 4 ? 26 : 3), (float)(194), 18, 10, 256, 256);
             matrixStack.popPose();
          }
       }
@@ -712,7 +714,7 @@ public class GuiLog
 
          matrixStack.pushPose();
          matrixStack.scale(scaleW, scaleH, 1.0f);
-         graphics.blit(ql.get(4), 0, 0, 158, 74, 98, 16);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(158), (float)(74), 98, 16, 256, 256);
          matrixStack.popPose();
 
          float w;
@@ -743,14 +745,14 @@ public class GuiLog
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 0.65f);
             matrixStack.pushPose();
             matrixStack.scale(scaleW, scaleH, 1.0f);
-            graphics.blit(ql.get(4), 90 - em, 12, 256 - em, 71, em, 3);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 90 - em, 12, (float)(256 - em), (float)(71), em, 3, 256, 256);
             matrixStack.popPose();
          }
          if (ew > 0) {
             RenderSystem.setShaderColor(h.getRed() / 255.0f, h.getGreen() / 255.0f, h.getBlue() / 255.0f, 0.65f);
             matrixStack.pushPose();
             matrixStack.scale(scaleW, scaleH, 1.0f);
-            graphics.blit(ql.get(4), 1, 12, 167, 71, ew, 3);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 1, 12, (float)(167), (float)(71), ew, 3, 256, 256);
             matrixStack.popPose();
          }
          draw(graphics, f.getName(), (int) (3.0f * scaleW), (int) (2.0f * scaleH), questLogColor, (int) (87.0f * scaleW));
@@ -789,7 +791,7 @@ public class GuiLog
          matrixStack.scale(0.175f, 0.11f, 1.0f);
          matrixStack.scale(scaleW, scaleH, 1.0f);
          RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-         graphics.blit(f.flag, 0, 0, 4, 4, 40, 128);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, f.flag, 0, 0, (float)(4), (float)(4), 40, 128, 256, 256);
          matrixStack.popPose();
          i++;
          p++;
@@ -817,7 +819,7 @@ public class GuiLog
          matrixStack.pushPose();
          matrixStack.translate(guiLeft, guiTopLog + 23.5f * scaleH, 0.0f);
          matrixStack.scale(scaleW, scaleH, 1.0f);
-         graphics.blit(ql.get(4), -17, -16, 111, hoverButton == 16 ? 30 : 46, 18, 16);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), -17, -16, (float)(111), (float)(hoverButton == 16 ? 30 : 46), 18, 16, 256, 256);
          matrixStack.popPose();
       } // pre Cats
       if (categories.size() - (catRow + 1) * 8 > 0) {
@@ -827,7 +829,7 @@ public class GuiLog
          matrixStack.pushPose();
          matrixStack.translate(guiLeft, guiTopLog + 23.5f * scaleH, 0.0f);
          matrixStack.scale(scaleW, scaleH, 1.0f);
-         graphics.blit(ql.get(4), -17, 128, 129, hoverButton == 17 ? 30 : 46, 18, 16);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), -17, 128, (float)(129), (float)(hoverButton == 17 ? 30 : 46), 18, 16, 256, 256);
          matrixStack.popPose();
       } // next Cats
       int i = 0, p = 0, st = catRow * 8;
@@ -847,14 +849,14 @@ public class GuiLog
          matrixStack.pushPose();
          matrixStack.translate(guiLeft, guiTopLog + 23.5f * scaleH, 0.0f);
          matrixStack.scale(scaleW, scaleH, 1.0f);
-         graphics.blit(ql.get(4), 4 - (int) (catW / scaleW) + i, i * 16, 0, 90 + (catSelect == p || hoverButton == 7 + i ? 0 : 16), (int) (catW / scaleW), 16);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 4 - (int) (catW / scaleW) + i, i * 16, (float)(0), (float)(90 + (catSelect == p || hoverButton == 7 + i ? 0 : 16)), (int) (catW / scaleW), 16, 256, 256);
          matrixStack.popPose();
          if (catSelect == p && step < 0 && activeQuest == null) {
             selectCat = catName;
             matrixStack.pushPose();
             matrixStack.translate(guiLeft, guiTopLog + 23.5f * scaleH, 0.0f);
             matrixStack.scale(scaleW, scaleH, 1.0f);
-            graphics.blit(ql.get(4), 3 + i, i * 16, 234 + i, 90, 22 - i, 16);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 3 + i, i * 16, (float)(234 + i), (float)(90), 22 - i, 16, 256, 256);
             matrixStack.popPose();
          }
          draw(graphics, catName, guiLeft + 4 - catW + 7 + i, (int) (guiTopLog + 23.5f * scaleH + (16.0f * scaleH - 10.0f) / 2.0f + (i * 16.0f) * scaleH), questLogColor, 90 + i);
@@ -898,7 +900,7 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiLLeft + 16.5f * scaleW, guiLTop - 4.0f * scaleH, 2.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(4), 0, 0, 193, 0, 63, 52);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(193), (float)(0), 63, 52, 256, 256);
                RenderSystem.enableDepthTest();
                matrixStack.popPose();
             }
@@ -963,7 +965,7 @@ public class GuiLog
                         matrixStack.pushPose();
                         matrixStack.translate(pos + xPos, yPos + scaleH, 0.0f);
                         matrixStack.scale(scale * 0.45f, scale * 0.225f, scale);
-                        graphics.blit(killIcon, 0, 0, 32, 64, 32, 64);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, killIcon, 0, 0, (float)(32), (float)(64), 32, 64, 256, 256);
                         matrixStack.popPose();
                      }
                      line = preText + entityText + postText;
@@ -981,14 +983,14 @@ public class GuiLog
             matrixStack.pushPose();
             matrixStack.translate(guiLLeft - 5.0f * scaleW, guiLTop + 160.0f * scaleH, 0.0f);
             if (isMouseHover(mouseX, mouseY, (int) (guiLLeft - 5.0f * scaleW), (int) (guiLTop + 160.0f * scaleH), 18, 10)) { hoverButton = 5; } // pre cat list;
-            graphics.blit(BOOK_TEXTURE, 0, 0, hoverButton == 5 ? 26 : 3, 207, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, 0, 0, (float)(hoverButton == 5 ? 26 : 3), (float)(207), 18, 10, 256, 256);
             matrixStack.popPose();
          }
          if (page + 2 != activeQuest.size() && page * 2 < activeQuest.size()) {
             matrixStack.pushPose();
             matrixStack.translate(guiLeft + 230.0f * scaleW, guiLTop + 160.0f * scaleH, 0.0f);
             if (isMouseHover(mouseX, mouseY, (int) (guiLeft + 230.0f * scaleW), (int) (guiLTop + 160.0f * scaleH), 18, 10)) { hoverButton = 4; } // next cat list;
-            graphics.blit(BOOK_TEXTURE, 0, 0, hoverButton == 4 ? 26 : 3, 194, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, 0, 0, (float)(hoverButton == 4 ? 26 : 3), (float)(194), 18, 10, 256, 256);
             matrixStack.popPose();
          }
       }
@@ -997,14 +999,14 @@ public class GuiLog
             matrixStack.pushPose();
             matrixStack.translate(guiLLeft - 5.0f * scaleW, guiLTop + 160.0f * scaleH, 0.0f);
             if (isMouseHover(mouseX, mouseY, (int) (guiLLeft - 5.0f * scaleW), (int) (guiLTop + 160.0f * scaleH), 18, 10)) { hoverButton = 5; } // pre cat list;
-            graphics.blit(BOOK_TEXTURE, 0, 0, hoverButton == 5 ? 26 : 3, 207, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, 0, 0, (float)(hoverButton == 5 ? 26 : 3), (float)(207), 18, 10, 256, 256);
             matrixStack.popPose();
          }
          if (Math.floor(quests.size() / 10.d) > page) {
             matrixStack.pushPose();
             matrixStack.translate(guiLeft + 230.0f * scaleW, guiLTop + 160.0f * scaleH, 0.0f);
             if (isMouseHover(mouseX, mouseY, (int) (guiLeft + 230.0f * scaleW), (int) (guiLTop + 160.0f * scaleH), 18, 10)) { hoverButton = 4; } // next cat list;
-            graphics.blit(BOOK_TEXTURE, 0, 0, hoverButton == 4 ? 26 : 3, 194, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK_TEXTURE, 0, 0, (float)(hoverButton == 4 ? 26 : 3), (float)(194), 18, 10, 256, 256);
             matrixStack.popPose();
          }
          i = 0;
@@ -1026,7 +1028,7 @@ public class GuiLog
             RenderSystem.setShaderColor(color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, 1.0f);
             matrixStack.pushPose();
             matrixStack.scale(scaleW, scaleH, 1.0f);
-            graphics.blit(ql.get(4), 0, 0, 0, 0, 98, 30);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(0), 98, 30, 256, 256);
             matrixStack.popPose();
             QuestData qd = quests.get(selectCat).get(id);
             Quest quest = qd.quest;
@@ -1036,7 +1038,7 @@ public class GuiLog
             matrixStack.scale(0.09375f, 0.09375f, 1.0f);
             matrixStack.scale(scaleW, scaleH, 1.0f);
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-            graphics.blit(quest.icon, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, quest.icon, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
 
             int qxPos = (int) (guiLLeft + (i > 4 ? 105 : 0) * scaleW);
@@ -1057,7 +1059,7 @@ public class GuiLog
                   hoverButton = 30;
                   hoverQuestId = id;
                }
-               graphics.blit(ql.get(4), 0, 0, 116 + xo, hoverButton == 30 && hoverQuestId == id ? 9 : 0, 9, 9);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(116 + xo), (float)(hoverButton == 30 && hoverQuestId == id ? 9 : 0), 9, 9, 256, 256);
                matrixStack.popPose();
             }
 
@@ -1074,7 +1076,7 @@ public class GuiLog
                   hoverButton = 31;
                   hoverQuestId = id;
                }
-               graphics.blit(ql.get(4), 0, 0, 107 + (compassData.questID == quest.id ? 0 : 9), hoverButton == 31 && hoverQuestId == id ? 9 : 0, 9, 9);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(107 + (compassData.questID == quest.id ? 0 : 9)), (float)(hoverButton == 31 && hoverQuestId == id ? 9 : 0), 9, 9, 256, 256);
                matrixStack.popPose();
             }
 
@@ -1096,7 +1098,7 @@ public class GuiLog
                   hoverButton = 32;
                   hoverQuestId = id;
                }
-               graphics.blit(ql.get(4), 0, 0, 98, hoverButton == 32 && hoverQuestId == id ? 9 : 0, 9, 9);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(98), (float)(hoverButton == 32 && hoverQuestId == id ? 9 : 0), 9, 9, 256, 256);
                matrixStack.popPose();
             }
 
@@ -1204,7 +1206,7 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiCenter + (1.0f - cos) * (guiCenter + 50.0f), guiTopLog + (1.0f - cos) * 250.0f, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(2), 0, 0, 0, 0, 128, 175);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(2), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 1;
@@ -1218,7 +1220,7 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiCenter, guiTopLog, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(0), 0, 0, 128, 0, 128, 175);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(128), (float)(0), 128, 175, 256, 256);
                matrixStack.popPose();
                // left
                boolean up = tick >= milliTick / 2;
@@ -1234,7 +1236,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter, guiTopLog, 0.0f);
                   matrixStack.scale(1.0f - cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(2), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(2), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                } else {
                   part = (float) tick + partialTicks;
                   cos = (float) Math.cos(90.0d * part / ((double) milliTick / 2.0d) * Math.PI / 180.0d);
@@ -1246,7 +1248,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter - cos * width / 2.0f, guiTopLog, 0.0f);
                   matrixStack.scale(cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(0), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                }
                matrixStack.popPose();
                if (tick == 0) {
@@ -1260,8 +1262,8 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTopLog, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(0), 0, 0, 0, 0, 256, 175);
-               if (temp > 0) { graphics.blit(ql.get(1), 0, 0, 0, 0, 256, 175); }
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
+               if (temp > 0) { graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(1), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256); }
                matrixStack.popPose();
 
                // left
@@ -1278,7 +1280,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter, guiTopLog, 0.0f);
                   matrixStack.scale(1.0f - cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(3), 0, 0, 128, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(3), 0, 0, (float)(128), (float)(0), 128, 175, 256, 256);
                } else {
                   part = (float) tick + partialTicks;
                   cos = (float) Math.cos(90.0d * part / ((double) milliTick / 2.0d) * Math.PI / 180.0d);
@@ -1290,7 +1292,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter - cos * width / 2.0f, guiTopLog, 0.0f);
                   matrixStack.scale(cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(3), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(3), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                }
                matrixStack.popPose();
 
@@ -1317,22 +1319,22 @@ public class GuiLog
                // Tabs
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 10, guiTop + (1.0f - cos) * 28.0f, 0.0f);
-               graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                matrixStack.translate(33.0f, 0.0f, 0.0f);
-               graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                matrixStack.translate(33.0f, 0.0f, 0.0f);
-               graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                if (CustomNpcs.TypeShowQuestCompass != 4 || player.isCreative()) {
                   matrixStack.translate(-114.0f + 256.0f * scaleW, 0.0f, 0.0f);
-                  graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                }
                matrixStack.popPose();
                // place
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTopLog, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(0), 0, 0, 0, 0, 256, 175);
-               graphics.blit(ql.get(1), 0, 0, 0, 0, 256, 175);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(1), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
                matrixStack.popPose();
 
                if (tick == 0) {
@@ -1356,7 +1358,7 @@ public class GuiLog
                      } // 7/15-tab categories;
                      matrixStack.pushPose();
                      matrixStack.scale(scaleW, scaleH, 1.0f);
-                     graphics.blit(ql.get(4), 4 - (int) (catW / scaleW) + i, i * 16, 0, 90 + (catSelect == p || hoverButton == 7 + i ? 0 : 16), (int) (catW / scaleW), 16);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 4 - (int) (catW / scaleW) + i, i * 16, (float)(0), (float)(90 + (catSelect == p || hoverButton == 7 + i ? 0 : 16)), (int) (catW / scaleW), 16, 256, 256);
                      matrixStack.popPose();
                      StringBuilder name = new StringBuilder();
                      for (int j = 0; j < catName.length(); j++) {
@@ -1408,7 +1410,7 @@ public class GuiLog
                         continue;
                      }
                      int catW = (int) ((ClientProxy.LogFont.width(catName) + 10) * (1.0f - cos));
-                     graphics.blit(ql.get(4), 5 - catW, i * 16, 0, 90 + (catSelect == p ? 0 : 16), catW, 16);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 5 - catW, i * 16, (float)(0), (float)(90 + (catSelect == p ? 0 : 16)), catW, 16, 256, 256);
                      StringBuilder name = new StringBuilder();
                      for (int j = 0; j < catName.length(); j++) {
                         if (ClientProxy.LogFont.width(name.toString() + catName.charAt(j)) > catW - 5) {
@@ -1472,7 +1474,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter, guiTopLog, 0.0f);
                   matrixStack.scale(1.0f - cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(3), 0, 0, 128, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(3), 0, 0, (float)(128), (float)(0), 128, 175, 256, 256);
                } else {
                   part = (float) tick + partialTicks;
                   cos = (float) Math.cos(90.0d * part / ((double) milliTick / 2.0d) * Math.PI / 180.0d);
@@ -1481,7 +1483,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter - cos * width / 2.0f, guiTopLog, 0.0f);
                   matrixStack.scale(cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(3), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(3), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                }
                matrixStack.popPose();
 
@@ -1509,7 +1511,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter - (1.0f - cos) * width / 2.0f, guiTopLog, 0.0f);
                   matrixStack.scale((1.0f - cos), 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(3), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(3), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                } else {
                   part = (float) tick + partialTicks;
                   cos = (float) Math.cos(90.0d * part / ((double) milliTick / 2.0d) * Math.PI / 180.0d);
@@ -1521,7 +1523,7 @@ public class GuiLog
                   matrixStack.translate(guiCenter, guiTopLog, 0.0f);
                   matrixStack.scale(cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(3), 0, 0, 128, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(3), 0, 0, (float)(128), (float)(0), 128, 175, 256, 256);
                }
                matrixStack.popPose();
 
@@ -1538,14 +1540,14 @@ public class GuiLog
                // Tabs
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 10, guiTop + cos * 28.0f, 0.0f);
-               graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                matrixStack.translate(33.0f, 0.0f, 0.0f);
-               graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                matrixStack.translate(33.0f, 0.0f, 0.0f);
-               graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                if (CustomNpcs.TypeShowQuestCompass != 4 || player.isCreative()) {
                   matrixStack.translate(-114.0f + 256.0f * scaleW, 0.0f, 0.0f);
-                  graphics.blit(ql.get(4), 0, 0, 0, 30, 28, 30);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(30), 28, 30, 256, 256);
                }
                matrixStack.popPose();
 
@@ -1553,8 +1555,8 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTopLog, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(0), 0, 0, 0, 0, 256, 175);
-               graphics.blit(ql.get(1), 0, 0, 0, 0, 256, 175);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(1), 0, 0, (float)(0), (float)(0), 256, 175, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 13;
@@ -1567,7 +1569,7 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiCenter - 64.0f * cos, guiTopLog, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(0), 0, 0, 128, 0, 128, 175);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(128), (float)(0), 128, 175, 256, 256);
                matrixStack.popPose();
 
                // right
@@ -1585,9 +1587,9 @@ public class GuiLog
                   matrixStack.translate(-128.0f * (1.0d - cos), 0.0f, 0.0f);
                   matrixStack.scale(1.0f - cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(0), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(0), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                   if (temp > 0) {
-                     graphics.blit(ql.get(1), 0, 0, 0, 0, 128, 175);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(1), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                   }
                }
                else {
@@ -1600,7 +1602,7 @@ public class GuiLog
                   }
                   matrixStack.scale(cos, 1.0f, 1.0f);
                   matrixStack.scale(scaleW, scaleH, 1.0f);
-                  graphics.blit(ql.get(2), 0, 0, 0, 0, 128, 175);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(2), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                }
                matrixStack.popPose();
 
@@ -1615,7 +1617,7 @@ public class GuiLog
                matrixStack.pushPose();
                matrixStack.translate(guiCenter - 64.0f + cos * (guiCenter + 50.0f), guiTopLog + cos * 250.0f, 0.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
-               graphics.blit(ql.get(2), 0, 0, 0, 0, 128, 175);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(2), 0, 0, (float)(0), (float)(0), 128, 175, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   save();

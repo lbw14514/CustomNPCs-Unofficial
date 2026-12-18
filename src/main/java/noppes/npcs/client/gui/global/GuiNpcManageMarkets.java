@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -509,7 +511,7 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
             u = (icon % 10) * 24;
             v = (int) Math.floor((float) icon / 10.0f) * 72;
         }
-        graphics.blit(GuiNPCTrader.ICONS, guiLeft + 252, guiTop + 189, u, v, 24, 24);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiNPCTrader.ICONS, guiLeft + 252, guiTop + 189, (float)(u), (float)(v), 24, 24, 256, 256);
     }
 
     @Override

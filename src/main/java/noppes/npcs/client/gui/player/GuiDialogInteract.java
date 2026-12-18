@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 
 import java.awt.image.BufferedImage;
@@ -250,14 +252,14 @@ public class GuiDialogInteract
       if (guiSettings.backTexture != null) {
          matrixStack.pushPose();
          matrixStack.scale(width / 256.0f, height / 256.0f, 1.0f);
-         graphics.blit(guiSettings.backTexture, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.backTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popPose();
       }
       if (guiSettings.windowTexture != null) {
          matrixStack.pushPose();
          matrixStack.translate(guiSettings.guiLeft, 0.0f, 0.0f);
          matrixStack.scale((float) guiSettings.dialogWidth / 256.0f, height / 256.0f, 1.0f);
-         graphics.blit(guiSettings.windowTexture, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.windowTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popPose();
       }
       switch (guiSettings.getType()) {
@@ -437,7 +439,7 @@ public class GuiDialogInteract
                float sc = (Math.max(dt.uS, dt.vS)) / 256.0f;
                matrixStack.scale(sc / 2.0f, sc / 2.0f, 1.0f);
                if (pH + (e * sc) / 2 > dialogHeight - 4) { e = (int) ((float) ((dialogHeight - 4 - pH) * 2) / sc); }
-               graphics.blit(dt.res, 0, v, 0, s, 256, e);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, dt.res, 0, v, (float)(0), (float)(s), 256, e, 256, 256);
                matrixStack.popPose();
             }
          }
@@ -732,7 +734,7 @@ public class GuiDialogInteract
                   RenderSystem.setShaderColor((float) (color >> 16 & 255) / 255.0F, (float) (color >> 8 & 255) / 255.0F, (float) (color & 255) / 255.0F, 1.0F);
                   float s = 11.0f / 256.0f;
                   matrixStack.scale(s, s, s);
-                  graphics.blit(icons.get(iconId), 0, 0, 0, 0, 256, 256);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, icons.get(iconId), 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
                   RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                   matrixStack.popPose();
                }
@@ -780,7 +782,7 @@ public class GuiDialogInteract
       RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
 
       // background
-      graphics.blit(wheel, 0, 0, 0, 0, 63, 40);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 0, 0, (float)(0), (float)(0), 63, 40, 256, 256);
 
       // select pos
       int mdx = wrapper.mouseX, mdy = wrapper.mouseY;
@@ -795,11 +797,11 @@ public class GuiDialogInteract
       }
       selectedWheel = 0;
       if (options.size() > 6) { // options size > 6
-         graphics.blit(wheel, 17, 7, 63, 0, 30, 18);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 17, 7, (float)(63), (float)(0), 30, 18, 256, 256);
          if (wheelList == 0) {
-            graphics.blit(wheel, 17, 7, 93, 0, 15, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 17, 7, (float)(93), (float)(0), 15, 18, 256, 256);
          } else if (wheelList >= maxLists) {
-            graphics.blit(wheel, 32, 7, 108, 0, 15, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 32, 7, (float)(108), (float)(0), 15, 18, 256, 256);
          }
          a = 55.0f;
          b = 34.0f;
@@ -837,7 +839,7 @@ public class GuiDialogInteract
          if (selectedWheel != 0) {
             setFirstOption();
             int wu = 123 + (selectedWheel == 1 ? 0 : 15);
-            graphics.blit(wheel, 17 + (selectedWheel == 1 ? 0 : 15), 7, wu, 0, 15, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 17 + (selectedWheel == 1 ? 0 : 15), 7, (float)(wu), (float)(0), 15, 18, 256, 256);
          }
       }
       // draw select
@@ -847,16 +849,16 @@ public class GuiDialogInteract
             if (slot >= options.size()) {
                int u = 63 * (slot % 3);
                int v = 40 * (int) (3.0d + Math.floor((double) slot % 6 / 3.0d));
-               graphics.blit(wheel, 0, 0, u, v, 63, 40);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 0, 0, (float)(u), (float)(v), 63, 40, 256, 256);
                if (slot == selected) { setFirstOption(); }
             }
          }
       }
       if (selected >= 0) {
-         graphics.blit(wheel, 0, 0, 63 * (selected % 3), 40 * (int) (1.0d + Math.floor((double) selected % 6 / 3.0d)), 63, 40);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 0, 0, (float)(63 * (selected % 3)), (float)(40 * (int) (1.0d + Math.floor((double) selected % 6 / 3.0d))), 63, 40, 256, 256);
       }
       // cursor
-      graphics.blit(wheel, 30 + selectedX / 4, 17 - selectedY / 4, 63, 18, 3, 3);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 30 + selectedX / 4, 17 - selectedY / 4, (float)(63), (float)(18), 3, 3, 256, 256);
       // text
       for (int slot = wheelList * 6, j = 0; j < 6; slot++, j++) {
          DialogOption option = dialog.options.get(slot);

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.select;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -41,7 +43,7 @@ public class SubGuiSelectItemStack extends GuiBasic {
         hoverPos = -2;
 
         matrixStack.pushPose();
-        graphics.blit(RESOURCE_SLOT, x, y, 0, 0, 18, 18);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, x, y, (float)(0), (float)(0), 18, 18, 256, 256);
         if (isMouseHover(mouseX, mouseY, x, y, 16, 16)) {
             hoverPos = -1;
             graphics.fill(x + 1, y + 1, x + 17, y + 17, new Color(0x80FFFFFF).getRGB());

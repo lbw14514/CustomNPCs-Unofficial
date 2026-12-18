@@ -94,13 +94,13 @@ public class GuiTooltipUtils {
          graphics.pose().pushMatrix();
          int finalI = i;
          int finalJ = j;
-         graphics.pose().translate(0.0F, 0.0F, 3600.0F);
+         graphics.pose().translate(0.0F, 0.0F);
          Runnable runa = () -> {
             Color colorEvent = ForgeHooksClient.onRenderTooltipColor(tooltipStack, graphics, l, i1, preEvent.getFont(), components);
             TooltipRenderUtil.renderTooltipBackground(graphics, l, i1, finalI, finalJ, 400, colorEvent.getBackgroundStart(), colorEvent.getBackgroundEnd(), colorEvent.getBorderStart(), colorEvent.getBorderEnd());
          };
          graphics.drawManaged(runa);
-         graphics.pose().translate(0.0F, 0.0F, 400.0F);
+         graphics.pose().translate(0.0F, 0.0F);
          int k1 = i1;
 
          int k2;

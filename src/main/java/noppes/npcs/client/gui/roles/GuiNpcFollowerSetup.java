@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.roles;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -133,7 +135,7 @@ public class GuiNpcFollowerSetup
          matrixStack.translate(textField.getX() + textField.getWidth() + 14, textField.getY(), 0.0f);
          float sc = 16.0f / 250.f;
          matrixStack.scale(sc, sc, sc);
-         graphics.blit(role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popPose();
       }
    }

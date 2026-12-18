@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.google.gson.Gson;
@@ -656,9 +658,9 @@ public class ClientEventHandler {
                             matrixStack.translate(b.getX(), b.getY() + b.getWidth() - 3, 0.0f);
                             matrixStack.mulPose(Axis.ZP.rotationDegrees(-90.0F));
                             if (b.isHovered()) {
-                                graphics.blit(CREATIVE_TABS, 0, 0, 26, 32, 26, 32);
+                                graphics.blit(RenderPipelines.GUI_TEXTURED, CREATIVE_TABS, 0, 0, (float)(26), (float)(32), 26, 32, 256, 256);
                             } else {
-                                graphics.blit(CREATIVE_TABS, 0, 0, 0, 2, 26, 29);
+                                graphics.blit(RenderPipelines.GUI_TEXTURED, CREATIVE_TABS, 0, 0, (float)(0), (float)(2), 26, 29, 256, 256);
                             }
                             matrixStack.popPose();
 
@@ -666,8 +668,7 @@ public class ClientEventHandler {
                             matrixStack.translate(b.getX() + 9.0f, b.getY() + 5.0f, 0.0f);
                             float s = 16.0f / 256.0f;
                             matrixStack.scale(s, s, s);
-                            graphics.blit(COMPASS_ICONS[(int) (31L - (System.currentTimeMillis() / 100L) % 32L)],
-                                    0, 0, 0, 0, 256, 256);
+                            graphics.blit(RenderPipelines.GUI_TEXTURED, COMPASS_ICONS[(int) (31L - (System.currentTimeMillis() / 100L) % 32L)], 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
                             matrixStack.popPose();
                         })
                         .setSize(29, 26)
@@ -683,9 +684,9 @@ public class ClientEventHandler {
                             matrixStack.translate(b.getX(), b.getY() + b.getWidth() - 3, 0.0f);
                             matrixStack.mulPose(Axis.ZP.rotationDegrees(-90.0F));
                             if (b.isHovered()) {
-                                graphics.blit(CREATIVE_TABS, 0, 0, 26, 32, 26, 32);
+                                graphics.blit(RenderPipelines.GUI_TEXTURED, CREATIVE_TABS, 0, 0, (float)(26), (float)(32), 26, 32, 256, 256);
                             } else {
-                                graphics.blit(CREATIVE_TABS, 0, 0, 0, 2, 26, 29);
+                                graphics.blit(RenderPipelines.GUI_TEXTURED, CREATIVE_TABS, 0, 0, (float)(0), (float)(2), 26, 29, 256, 256);
                             }
                             matrixStack.popPose();
 
@@ -693,7 +694,7 @@ public class ClientEventHandler {
                             matrixStack.translate(b.getX() + 9.0f, b.getY() + 7.0f, 0.0f);
                             float s = 16.0f / 256.0f;
                             matrixStack.scale(s, s, s);
-                            graphics.blit(BOOK, 0, 0, 0, 2, 256, 256);
+                            graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, 0, 0, (float)(0), (float)(2), 256, 256, 256, 256);
                             matrixStack.popPose();
                         })
                         .setSize(32, 28)
@@ -2224,11 +2225,11 @@ public class ClientEventHandler {
             float s = 16.0f / 256.0f;
             matrixStack.scale(s, s, s);
             if (CustomNpcs.ShowMoney) {
-                graphics.blit(GuiBasic.MONEY, 0, 0, 0, 0, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
                 if (CustomNpcs.ShowDonat) { matrixStack.translate(0.0f, 192.0f, 0.0f); }
             }
             if (CustomNpcs.ShowDonat) {
-                graphics.blit(GuiBasic.DONAT, 0, 0, 0, 0, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             }
             matrixStack.popPose();
             // text
@@ -2319,7 +2320,7 @@ public class ClientEventHandler {
             else { RenderSystem.setShaderColor(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (3000.0f - (float) time) / 1500.f); }
             matrixStack.scale(0.5f, 0.5f, 0.5f);
             RenderSystem.enableBlend();
-            graphics.blit(GuiMailbox.icons, -16, -16, 0, 0, 32, 32);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiMailbox.icons, -16, -16, (float)(0), (float)(0), 32, 32, 256, 256);
             matrixStack.popPose();
         }
     }
@@ -2598,9 +2599,9 @@ public class ClientEventHandler {
                             matrixStack.pushPose();
                             matrixStack.translate(-101.5f, -7.0f, 0.0f);
                             matrixStack.scale(0.5f, 0.5f, 0.5f);
-                            graphics.blit(GuiBasic.INFO, 0, 0, 0, 74, 204, 28);
+                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(74), 204, 28, 256, 256);
                             matrixStack.translate(204.0f, 0.0f, 0.0f);
-                            graphics.blit(GuiBasic.INFO, 0, 0, 0, 102, 204, 28);
+                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(102), 204, 28, 256, 256);
                             matrixStack.popPose();
 
                             graphics.enableScissor(uvPos[0] - (int) (99.0f * compassData.scale + l),
@@ -2619,7 +2620,7 @@ public class ClientEventHandler {
                                 matrixStack.translate(-0.5f, 1.0f, 0.0f);
                                 matrixStack.scale(0.5f, 0.5f, 0.5f);
                                 for (int i = 0; i < 12; i++) {
-                                    graphics.blit(GuiBasic.INFO, i * 200, 0, 29, 0, 4, 20);
+                                    graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, i * 200, 0, (float)(29), (float)(0), 4, 20, 256, 256);
                                 }
                                 matrixStack.popPose();
                                 // sides
@@ -2649,24 +2650,24 @@ public class ClientEventHandler {
                                     if (rot > 44.0f) {
                                         matrixStack.translate(-99.0f, -3.5f, 0.0f);
                                         matrixStack.scale(0.5f, 0.5f, 0.5f);
-                                        graphics.blit(GuiBasic.INFO, 0, 0, 15, 34, 10, 14);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(34), 10, 14, 256, 256);
                                     }
                                     else if (rot < -42.9f) {
                                         matrixStack.translate(95.0f, -3.5f, 0.0f);
                                         matrixStack.scale(0.5f, 0.5f, 0.5f);
-                                        graphics.blit(GuiBasic.INFO, 0, 0, 15, 20, 10, 14);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(20), 10, 14, 256, 256);
                                     }
                                     else {
                                         matrixStack.translate(rot * - 2.222222f, -2.0f, 0.0f);
                                         matrixStack.scale(0.5f, 0.5f, 0.5f);
                                         if (mc.player.getY() < point[1] - range) {
-                                            graphics.blit(GuiBasic.INFO, -2, -6, 15, 0, 14, 10);
+                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -2, -6, (float)(15), (float)(0), 14, 10, 256, 256);
                                         } // up
                                         else if (mc.player.getY() > point[1] + range) {
-                                            graphics.blit(GuiBasic.INFO, -2, 4, 15, 10, 14, 10);
+                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -2, 4, (float)(15), (float)(10), 14, 10, 256, 256);
                                         } // dow
                                         else {
-                                            graphics.blit(GuiBasic.INFO, 0, 0, 15, 48, 10, 10);
+                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(48), 10, 10, 256, 256);
                                         }
                                     }
                                 } // direction
@@ -2688,13 +2689,13 @@ public class ClientEventHandler {
                                         matrixStack.pushPose();
                                         matrixStack.translate(-a * t - 147.5f, 1.5f, 0.0f);
                                         matrixStack.scale(1.0f, 0.5f, 1.0f);
-                                        graphics.blit(GuiBasic.INFO, 0, 0, 81, 8, w, 8);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(81), (float)(8), w, 8, 256, 256);
                                         matrixStack.popPose();
                                         // right
                                         matrixStack.pushPose();
                                         matrixStack.translate(a * t + 147.5f, 1.5f, 0.0f);
                                         matrixStack.scale(1.0f, 0.5f, 1.0f);
-                                        graphics.blit(GuiBasic.INFO, -w, 0, 81 - w, 8, w, 8);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -w, 0, (float)(81 - w), (float)(8), w, 8, 256, 256);
                                         matrixStack.popPose();
                                     } // down
                                     else {
@@ -2703,13 +2704,13 @@ public class ClientEventHandler {
                                         matrixStack.pushPose();
                                         matrixStack.translate(a * t - 147.5f, -5.5f, 0.0f);
                                         matrixStack.scale(1.0f, 0.5f, 1.0f);
-                                        graphics.blit(GuiBasic.INFO, 0, 0, 33, 0, w, 8);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(33), (float)(0), w, 8, 256, 256);
                                         matrixStack.popPose();
                                         // right
                                         matrixStack.pushPose();
                                         matrixStack.translate(-a * t + 99.5f, -5.5f, 0.0f);
                                         matrixStack.scale(1.0f, 0.5f, 1.0f);
-                                        graphics.blit(GuiBasic.INFO, 48 - w, 0, 129 - w, 0, w, 8);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 48 - w, 0, (float)(129 - w), (float)(0), w, 8, 256, 256);
                                         matrixStack.popPose();
                                     } // up
                                 } // found

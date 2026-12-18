@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.roles;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -74,7 +76,7 @@ public class SubGuiNpcSelectTrader extends GuiNPCInterface implements IGuiData, 
          matrixStack.pushPose();
          matrixStack.translate(guiLeft, guiTop, 0.0f);
          matrixStack.scale(bgScale, bgScale, bgScale);
-         graphics.blit(background, imageWidth, 0, 252, 0, 4, imageHeight);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, imageWidth, 0, (float)(252), (float)(0), 4, imageHeight, 256, 256);
          matrixStack.popPose();
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

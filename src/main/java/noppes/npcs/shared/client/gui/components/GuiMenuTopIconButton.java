@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.util.Collections;
@@ -50,7 +52,7 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
          RenderSystem.setShaderTexture(0, resource);
          graphics.pose().pushMatrix();
-         graphics.blit(resource, getX(), getY() + (active ? 2 : 0), 0, active ? 32 : 0, 28, 28);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + (active ? 2 : 0), (float)(0), (float)(active ? 32 : 0), 28, 28, 256, 256);
          GuiBasic.renderStackInGUI(graphics, item, getX() + 6, getY() + 10, 100.0f, 1.0f, null);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.pose().popMatrix();
@@ -75,7 +77,7 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
          if (list.size() > 1) { i1 += 2 + (list.size() - 1) * 10; }
 
          graphics.pose().pushMatrix();
-         graphics.pose().translate(0.0F, 0.0F, 300.0F);
+         graphics.pose().translate(0.0F, 0.0F);
          int j1 = -267386864;
          graphics.fillGradient(x - 3, y - 4, x + k + 3, y - 3, j1, j1);
          graphics.fillGradient(x - 3, y + i1 + 3, x + k + 3, y + i1 + 4, j1, j1);

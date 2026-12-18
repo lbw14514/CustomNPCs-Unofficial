@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -177,8 +179,7 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
         if (locations != null && locations.hasSelected()) {
             for (int slotId = 0; slotId < 10; ++slotId) {
-                graphics.blit(GuiBasic.RESOURCE_SLOT, guiLeft + container.getSlot(slotId).x - 1, guiTop + container.getSlot(slotId).y - 1,
-                        0, 0, 18, 18);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, guiLeft + container.getSlot(slotId).x - 1, guiTop + container.getSlot(slotId).y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
             }
         }
     }

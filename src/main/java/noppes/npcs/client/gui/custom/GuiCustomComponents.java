@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.custom;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -127,7 +129,7 @@ public class GuiCustomComponents {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.setShaderTexture(0, resource);
-      graphics.blit(resource, slot.getPosX() - 1, slot.getPosY() - 1, 0, 80.0F, (float)((slot.getGuiType() - 1) * 18), 18, 18, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, slot.getPosX() - 1, slot.getPosY() - 1, 80.0F, (float)((slot.getGuiType() - 1) * 18), 18, 18, 256, 256);
    }
 
    public void containerTick() {

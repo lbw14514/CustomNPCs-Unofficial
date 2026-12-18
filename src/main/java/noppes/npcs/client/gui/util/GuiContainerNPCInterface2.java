@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -55,8 +57,8 @@ public abstract class GuiContainerNPCInterface2<T extends AbstractContainerMenu>
    @Override
    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {
       renderBackground(graphics);
-      graphics.blit(background != null ? background : rightBackground, guiLeft, guiTop, 0, 0, 256, 256);
-      graphics.blit(rightBackground, guiLeft + imageWidth - 200, guiTop, 56, 0, 200, 220);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, background != null ? background : rightBackground, guiLeft, guiTop, (float)(0), (float)(0), 256, 256, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, rightBackground, guiLeft + imageWidth - 200, guiTop, (float)(56), (float)(0), 200, 220, 256, 256);
       if (npc != null) { menuTabs.drawElements(graphics, x, y, partialTicks); }
    }
 

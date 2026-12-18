@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -96,11 +98,11 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
             selected = null;
          }
       }
-      graphics.blit(GuiNpcCompanionStats.GUI_ICONS_LOCATION, guiLeft + 4, guiTop + 20, 10, 64, 162, 5);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, GuiNpcCompanionStats.GUI_ICONS_LOCATION, guiLeft + 4, guiTop + 20, (float)(10), (float)(64), 162, 5, 256, 256);
       if (role.currentExp > 0) {
          float v = (float) role.currentExp / (float)role.getMaxExp();
          if (v > 1.0F) { v = 1.0F; }
-         graphics.blit(GuiNpcCompanionStats.GUI_ICONS_LOCATION, guiLeft + 4, guiTop + 20, 10, 69, (int)(v * 162.0F), 5);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiNpcCompanionStats.GUI_ICONS_LOCATION, guiLeft + 4, guiTop + 20, (float)(10), (float)(69), (int)(v * 162.0F), 5, 256, 256);
       }
       String s = role.currentExp + "\\" + role.getMaxExp();
       graphics.text(minecraft.font, s, guiLeft + imageWidth / 2 - minecraft.font.width(s) / 2, guiTop + 10, CustomNpcResourceListener.DefaultTextColor);
@@ -163,9 +165,9 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          RenderSystem.enableBlend();
          boolean hover = x < mouseX && x + 24 > mouseX && y < mouseY && y + 24 > mouseY;
-         graphics.blit(resource, x, y, 0, hover ? 24 : 0, 24, 24);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, x, y, (float)(0), (float)(hover ? 24 : 0), 24, 24, 256, 256);
          graphics.pose().pushMatrix();
-         graphics.pose().translate(0.0F, 0.0F, 100.0F);
+         graphics.pose().translate(0.0F, 0.0F);
          graphics.item(item, x + 4, y + 4);
          graphics.itemDecorations(mc.font, item, x + 4, y + 4);
          matrixStack.translate(0.0F, 0.0F, 200.0F);

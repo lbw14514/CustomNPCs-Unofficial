@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -40,25 +42,25 @@ public class GuiMenuSideButton extends GuiButtonNop {
       if (isRight) {
          state += 66;
          int i = 197 - width;
-         graphics.blit(resource, getX(), getY(), i, state, width, h0);
-         graphics.blit(resource, getX(), getY() + h0, i, (22 - h1) + state, width, h1);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY(), (float)(i), (float)(state), width, h0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + h0, (float)(i), (float)((22 - h1) + state), width, h1, 256, 256);
          if (active || isHovered) {
-            graphics.blit(resource, getX() - 1, getY() + 1, i - 1, 1 + state, 1, h0 - 1);
-            graphics.blit(resource, getX() - 2, getY() + 2, i - 2, 2 + state, 1, h0 - 2);
-            graphics.blit(resource, getX() - 3, getY() + 3, i - 3, 3 + state, 1, h0 - 3);
-            graphics.blit(resource, getX() - 1, getY() + h0, i - 1, 22 + state - h1, 1, h1 - 1);
-            graphics.blit(resource, getX() - 2, getY() + h0, i - 2, 22 + state - h1, 1, h1 - 2);
-            graphics.blit(resource, getX() - 3, getY() + h0, i - 3, 22 + state - h1, 1, h1 - 3);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - 1, getY() + 1, (float)(i - 1), (float)(1 + state), 1, h0 - 1, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - 2, getY() + 2, (float)(i - 2), (float)(2 + state), 1, h0 - 2, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - 3, getY() + 3, (float)(i - 3), (float)(3 + state), 1, h0 - 3, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - 1, getY() + h0, (float)(i - 1), (float)(22 + state - h1), 1, h1 - 1, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - 2, getY() + h0, (float)(i - 2), (float)(22 + state - h1), 1, h1 - 2, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - 3, getY() + h0, (float)(i - 3), (float)(22 + state - h1), 1, h1 - 3, 256, 256);
          }
       }
       else {
-         graphics.blit(resource, getX() - width, getY(), 0, state, width, h0);
-         graphics.blit(resource, getX() - width, getY() + h0, 0, (22 - h1) + state, width, h1);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - width, getY(), (float)(0), (float)(state), width, h0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() - width, getY() + h0, (float)(0), (float)((22 - h1) + state), width, h1, 256, 256);
          if (active || isHovered) {
-            graphics.blit(resource, getX(), getY() + 1, 194, 1 + state, 2, h0 - 1);
-            graphics.blit(resource, getX() + 2, getY() + 2, 196, 2 + state, 1, h0 - 2);
-            graphics.blit(resource, getX(), getY() + h0, 194, (22 - h1) + state, 2, h1 - 1);
-            graphics.blit(resource, getX() + 2, getY() + h0, 196, (22 - h1) + state, 2, h1 - 2);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + 1, (float)(194), (float)(1 + state), 2, h0 - 1, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() + 2, getY() + 2, (float)(196), (float)(2 + state), 1, h0 - 2, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + h0, (float)(194), (float)((22 - h1) + state), 2, h1 - 1, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() + 2, getY() + h0, (float)(196), (float)((22 - h1) + state), 2, h1 - 2, 256, 256);
          }
       }
       // Title

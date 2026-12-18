@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -224,10 +226,10 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             int tilesWR = imageWidth - tilesWL;
             int tilesHL = imageHeight / 2;
             int tilesHR = imageHeight - tilesHL;
-            graphics.blit(backResource, guiLeft, guiTop, 0, 0, tilesWL, tilesHL);
-            graphics.blit(backResource, guiLeft + tilesWL, guiTop, widthTexture - tilesWR, 0, tilesWR, tilesHL);
-            graphics.blit(backResource, guiLeft, guiTop + tilesHL, 0, heightTexture - tilesHR, tilesWL, tilesHR);
-            graphics.blit(backResource, guiLeft + tilesWL, guiTop + tilesHL, widthTexture - tilesWR, heightTexture - tilesHR, tilesWR, tilesHR);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, backResource, guiLeft, guiTop, (float)(0), (float)(0), tilesWL, tilesHL, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, backResource, guiLeft + tilesWL, guiTop, (float)(widthTexture - tilesWR), (float)(0), tilesWR, tilesHL, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, backResource, guiLeft, guiTop + tilesHL, (float)(0), (float)(heightTexture - tilesHR), tilesWL, tilesHR, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, backResource, guiLeft + tilesWL, guiTop + tilesHL, (float)(widthTexture - tilesWR), (float)(heightTexture - tilesHR), tilesWR, tilesHR, 256, 256);
             int color = GuiNpcAnimation.backColor == 0xFF000000 ?
                     new Color(0xFFF080F0).getRGB() :
                     new Color(0xFFF020F0).getRGB();

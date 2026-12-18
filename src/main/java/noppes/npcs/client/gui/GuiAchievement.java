@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
@@ -37,7 +39,7 @@ public class GuiAchievement implements Toast {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.setShaderTexture(0, TEXTURE);
-      graphics.blit(TEXTURE, 0, 0, 0, 32 * type, 160, 32);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, (float)(0), (float)(32 * type), 160, 32, 256, 256);
       int color1 = new Color(0xFFFFFF00).getRGB();
       int color2 = new Color(0xFFFFFFFF).getRGB();
       if (type == 1 || type == 3) {

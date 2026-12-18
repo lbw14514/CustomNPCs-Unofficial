@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
@@ -89,8 +91,8 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
                 RenderSystem.setShaderColor(r, g, b, 1.0f);
                 // Draw thin strips for gradient
                 int w = i <= h - 4 ? i : 222 + i - h;
-                graphics.blit(BACK_TEXTURE, left, top + i, 0, w, 176, 1);
-                if (isMany) { graphics.blit(BACK_TEXTURE, left + 172, top + i, 156, w, 20, 1); }
+                graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + i, (float)(0), (float)(w), 176, 1, 256, 256);
+                if (isMany) { graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left + 172, top + i, (float)(156), (float)(w), 20, 1, 256, 256); }
             }
         } else {
             // Solid color or default
@@ -100,38 +102,38 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
                 float b = (float) (guiColor & 255) / 255.0F;
                 RenderSystem.setShaderColor(r, g, b, 1.0F);
             }
-            graphics.blit(BACK_TEXTURE, left, top, 0, 0, 176, h - 4);
-            graphics.blit(BACK_TEXTURE, left, top + h - 4, 0, 218, 176, 4);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top, (float)(0), (float)(0), 176, h - 4, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + h - 4, (float)(0), (float)(218), 176, 4, 256, 256);
         }
 
         // Reset color
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         // Draw slots
-        graphics.blit(SLOT_TEXTURE, left, top, 0, 0, 0, 0); // Bind texture
+        graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, left, top, (float)(0), (float)(0), 0, 0, 256, 256); // Bind texture
         for (int s = 0; s < menu.slots.size(); s++) {
             Slot slot = menu.getSlot(s);
             if (slot.x >= 0 && slot.y >= 0) {
-                graphics.blit(SLOT_TEXTURE, left + slot.x - 1, top + slot.y - 1, 0, 0, 18, 18);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, left + slot.x - 1, top + slot.y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
             }
         }
 
         // Scrollbar
         if (isMany) {
-            graphics.blit(ROW_TEXTURE, left + 172, top + 14, 174, 17, 14, 86);
-            graphics.blit(ROW_TEXTURE, left + 172, top + 100, 174, 125, 14, 4);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ROW_TEXTURE, left + 172, top + 14, (float)(174), (float)(17), 14, 86, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ROW_TEXTURE, left + 172, top + 100, (float)(174), (float)(125), 14, 4, 256, 256);
 
             float currentScroll = (float) row / (float) maxRows;
             int scrollH = (int) (currentScroll * 73.0f);
             int u = left + 173;
             int v = top + 15 + scrollH;
             hoverScroll = mouseX >= u && mouseX <= u + 12 && mouseY >= v && mouseY <= v + 15;
-            graphics.blit(TABS_TEXTURE, u, v, hoverScroll ? 244 : 232, 0, 12, 15);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, TABS_TEXTURE, u, v, (float)(hoverScroll ? 244 : 232), (float)(0), 12, 15, 256, 256);
         }
 
         // Lock icon
         if (!lock.isEmpty()) {
-            graphics.blit(LOCK_TEXTURE, left + 164 + (isMany ? 16 : 0), top - 8, 0, 146, 20, 20);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, LOCK_TEXTURE, left + 164 + (isMany ? 16 : 0), top - 8, (float)(0), (float)(146), 20, 20, 256, 256);
         }
     }
 

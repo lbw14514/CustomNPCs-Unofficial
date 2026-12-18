@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.yellow_de.data;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -134,7 +136,7 @@ public class UtilYDE {
         RenderSystem.setShaderColor(rC, gC, bC, hovered ? 1.0f : 0.75f);
         matrixStack.translate(point[0] - 3.5f * scale, point[1] - 3.5f * scale, 0.0f);
         matrixStack.scale(0.5f * scale, 0.5f * scale, 0.5f * scale);
-        graphics.blit(GuiBasic.INFO, 0, 0, 0, 18, 14, 14);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(18), 14, 14, 256, 256);
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.popPose();
     }

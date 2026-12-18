@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.recipebook;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -199,7 +201,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             int v = isNcpModRecipe ? 0 : isFurnaceMenu ? 130 : 78;
             if (!isCraftable) { u += isNcpModRecipe ? 33 : 26; }
             if (isHoveredOrFocused()) { v += isNcpModRecipe ? 33 : 26; }
-            graphics.blit(isNcpModRecipe ? CUSTOM_RECIPE_BOOK_LOCATION : RECIPE_BOOK_LOCATION, getX(), getY(), u, v, width, height);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, isNcpModRecipe ? CUSTOM_RECIPE_BOOK_LOCATION : RECIPE_BOOK_LOCATION, getX(), getY(), (float)(u), (float)(v), width, height, 256, 256);
             // items
             PoseStack matrixStack = graphics.pose();
             matrixStack.pushPose();

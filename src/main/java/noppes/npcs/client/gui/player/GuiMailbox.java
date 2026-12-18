@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.util.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -162,7 +164,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
                drawMailBox(graphics, guiLeft, guiTop + (1.0f - cos) * 236.0f);
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop + (1.0f - cos) * 236.0f, 2.0f);
-               graphics.blit(mDoor, 8, 44, 0, 0, 178, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 8, 44, (float)(0), (float)(0), 178, 158, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 1;
@@ -177,7 +179,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
                drawMailBox(graphics, guiLeft, guiTop);
                matrixStack.pushPose();
                matrixStack.translate(guiLeft - (cos * 193.0f), guiTop, 2.0f);
-               graphics.blit(mDoor, 8, 44, 0, 0, 178, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 8, 44, (float)(0), (float)(0), 178, 158, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 2;
@@ -191,14 +193,14 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
                matrixStack.pushPose();
                matrixStack.translate(guiLeft - 7.0f - (186.0f) * s, guiTop, 2.0f);
                matrixStack.scale(s, 1.0f, 1.0f);
-               graphics.blit(mDoor, 8, 44, 0, 0, 178, 158);
-               graphics.blit(mDoor, 183, 44, 178, 0, 3, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 8, 44, (float)(0), (float)(0), 178, 158, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 183, 44, (float)(178), (float)(0), 3, 158, 256, 256);
                matrixStack.popPose();
                s = cos;
                matrixStack.pushPose();
                matrixStack.translate(guiLeft - 7.0f, guiTop, 2.0f);
                matrixStack.scale(s, 1.0f, 1.0f);
-               graphics.blit(mDoor, 0, 44, 181, 0, 7, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 0, 44, (float)(181), (float)(0), 7, 158, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 3;
@@ -217,14 +219,14 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
                matrixStack.pushPose();
                matrixStack.translate(guiLeft - 7.0f - (186.0f) * s, guiTop, 2.0f);
                matrixStack.scale(s, 1.0f, 1.0f);
-               graphics.blit(mDoor, 8, 44, 0, 0, 178, 158);
-               graphics.blit(mDoor, 183, 44, 178, 0, 3, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 8, 44, (float)(0), (float)(0), 178, 158, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 183, 44, (float)(178), (float)(0), 3, 158, 256, 256);
                matrixStack.popPose();
                s = 1.0f - cos;
                matrixStack.pushPose();
                matrixStack.translate(guiLeft - 7.0f, guiTop, 2.0f);
                matrixStack.scale(s, 1.0f, 1.0f);
-               graphics.blit(mDoor, 0, 44, 181, 0, 7, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 0, 44, (float)(181), (float)(0), 7, 158, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 5;
@@ -236,7 +238,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
                drawMailBox(graphics, guiLeft, guiTop);
                matrixStack.pushPose();
                matrixStack.translate(guiLeft - ((1.0f - cos) * 193.0f), guiTop, 2.0f);
-               graphics.blit(mDoor, 8, 44, 0, 0, 178, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 8, 44, (float)(0), (float)(0), 178, 158, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 6;
@@ -251,7 +253,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
                drawMailBox(graphics, guiLeft, guiTop + cos * 236.0f);
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop + cos * 236.0f, 2.0f);
-               graphics.blit(mDoor, 8, 44, 0, 0, 178, 158);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, 8, 44, (float)(0), (float)(0), 178, 158, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 0;
@@ -460,12 +462,12 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(u, v, 0.0f);
-      graphics.blit(mBox, 0, 0, 0, 0, 192, 236); // Box
+      graphics.blit(RenderPipelines.GUI_TEXTURED, mBox, 0, 0, (float)(0), (float)(0), 192, 236, 256, 256); // Box
       if (!scrollData.isEmpty()) {
-         graphics.blit(mList, 8, 45, 0, 0, 176, 156); // list
+         graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 8, 45, (float)(0), (float)(0), 176, 156, 256, 256); // list
       }
       if (step == 3) {
-         graphics.blit(mDoor, -5, 44, 181, 0, 7, 158); // door
+         graphics.blit(RenderPipelines.GUI_TEXTURED, mDoor, -5, 44, (float)(181), (float)(0), 7, 158, 256, 256); // door
       }
       matrixStack.popPose();
       if (scroll != null) { scroll.setPos((int) u + 9, (int) v + 45); }

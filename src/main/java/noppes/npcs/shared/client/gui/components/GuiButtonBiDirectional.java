@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
@@ -46,8 +48,8 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       matrixStack.translate(getX(), getY(), 0.0f);
       float scale = (float) height / 20.0f;
       matrixStack.scale(1.0f, scale, 1.0f);
-      graphics.blit(resource, 0, 0, 0, hoverL ? 40 : 20, 11, 20);
-      graphics.blit(resource, width - 11, 0, 11, (!isHovered || hoverL) && !hoverR ? 20 : 40, 11, 20);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(hoverL ? 40 : 20), 11, 20, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, width - 11, 0, (float)(11), (float)((!isHovered || hoverL) && !hoverR ? 20 : 40), 11, 20, 256, 256);
       matrixStack.popPose();
 
       int color = 0xFF000000;

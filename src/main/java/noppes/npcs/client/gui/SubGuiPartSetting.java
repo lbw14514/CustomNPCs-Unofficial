@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -206,7 +208,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
         matrixStack.pushPose();
         float s = (float) size / 256.0f;
         matrixStack.scale(s, s, 1.0f);
-        graphics.blit(location, 0, 0, 0, 0, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, location, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
         matrixStack.popPose();
 
         matrixStack.popPose();

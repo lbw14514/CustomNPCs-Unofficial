@@ -55,10 +55,10 @@ public class WrapperRenderSystem implements IRenderSystem {
     public void color(float red, float green, float blue, float alpha) { RenderSystem.setShaderColor(red, green, blue, alpha); }
 
     @Override
-    public void translate(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().translate(x, y, z); }
+    public void translate(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().translate(x, y); }
 
     @Override
-    public void scale(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().scale(x, y, z); }
+    public void scale(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().scale(x, y); }
 
     @Override
     public void rotate(GuiGraphicsExtractor graphics, float angle, float axisX, float axisY, float axisZ) {
@@ -112,7 +112,7 @@ public class WrapperRenderSystem implements IRenderSystem {
         float us = (revers ? u + width : u) / 256.0f;
         float ue = (revers ? u : u + width) / 256.0f;
 
-        graphics.pose().translate(x ,y, 0.0f);
+        graphics.pose().translate(x , y);
         Matrix4f matrix4f = graphics.pose().last().pose();
         BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
         bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);

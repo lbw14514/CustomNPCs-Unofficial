@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.elements;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -194,10 +196,10 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
         int slotX = scrollElements.getX() + scrollElements.getWidth() - slotS + 2;
         int slotY = scrollElements.getY() - slotS - 2;
         // Draw slot background
-        graphics.blit(RESOURCE_SLOT, slotX, slotY, 0, 0, 16, 16);
-        graphics.blit(RESOURCE_SLOT, slotX, slotY + 16, 0, 8, 16, 10);
-        graphics.blit(RESOURCE_SLOT, slotX + 16, slotY, 8, 0, 10, 16);
-        graphics.blit(RESOURCE_SLOT, slotX + 16, slotY + 16, 8, 8, 10, 10);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, slotX, slotY, (float)(0), (float)(0), 16, 16, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, slotX, slotY + 16, (float)(0), (float)(8), 16, 10, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, slotX + 16, slotY, (float)(8), (float)(0), 10, 16, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, slotX + 16, slotY + 16, (float)(8), (float)(8), 10, 10, 256, 256);
         if (scrollElements != null) {
             ICustomElement select;
             int hover = scrollElements.getHover();
@@ -283,7 +285,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
             matrixStack.pushPose();
             matrixStack.translate(x, y, 0.0f);
             matrixStack.scale(0.1015325f, 0.1015325f, 1.0f);
-            graphics.blit(texture, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
     }

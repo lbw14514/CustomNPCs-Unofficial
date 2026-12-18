@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.questtypes;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.util.*;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -74,7 +76,7 @@ public class SubGuiNpcQuestTypeDialog
          matrixStack.translate(guiLeft, guiTop + imageHeight, 0.0f);
          matrixStack.scale(bgScale, bgScale, bgScale);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         graphics.blit(background, 0, 0, 0, 213, imageWidth, 4);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(213), imageWidth, 4, 256, 256);
          matrixStack.popPose();
       }
    }

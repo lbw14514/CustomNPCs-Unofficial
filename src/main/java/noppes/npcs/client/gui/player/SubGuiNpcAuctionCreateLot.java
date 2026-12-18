@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
@@ -206,13 +208,13 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         matrixStack.pushPose();
         Slot slot = menu.getSlot(0);
         matrixStack.translate( guiLeft + slot.x - 2, guiTop + slot.y - 2, 0);
-        graphics.blit(slots, 0, 0, 0, 0, 164, 78);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(0), (float)(0), 164, 78, 256, 256);
         matrixStack.popPose();
         matrixStack.pushPose();
         // price slot
         matrixStack.translate(slotPos[0], slotPos[1], 0);
-        graphics.blit(slots, 0, 0, 0, 58, 18, 20);
-        graphics.blit(slots, 18, 0, 162, 58, 2, 20);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(0), (float)(58), 18, 20, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 18, 0, (float)(162), (float)(58), 2, 20, 256, 256);
         matrixStack.popPose();
         // forbidden items:
         IForbiddenItem[] fis = menu.auction.getForbiddenItems();
@@ -224,7 +226,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                         if (NoppesUtilPlayer.compareItems(s.getItem(), fi.getItem().getMCItemStack(), fi.isIgnoreDamage(), fi.isIgnoreNBT())) {
                             matrixStack.pushPose();
                             matrixStack.translate( guiLeft + s.x - 1.0f, guiTop + s.y - 1.0f, 300.0f);
-                            graphics.blit(slots, 0, 0, 164, 0, 18, 18);
+                            graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(164), (float)(0), 18, 18, 256, 256);
                             matrixStack.popPose();
                         }
                     }
@@ -237,12 +239,12 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                         // held
                         matrixStack.pushPose();
                         matrixStack.translate(mouseX - 8.0f, mouseY - 8.0f, 400.0f);
-                        graphics.blit(slots, 0, 0, 164, 0, 18, 18);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(164), (float)(0), 18, 18, 256, 256);
                         matrixStack.popPose();
                         // slot
                         matrixStack.pushPose();
                         matrixStack.translate(slotPos[0] + 1.0f, slotPos[1] + 1.0f, 300.0f);
-                        graphics.blit(slots, 0, 0, 164, 0, 18, 18);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(164), (float)(0), 18, 18, 256, 256);
                         matrixStack.popPose();
                         heldIsForbidden = true;
                         break;
@@ -303,7 +305,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             matrixStack.translate( 4.5f, -1.5f, 0.0f);
             float scale = 12.0f / 256.0f;
             matrixStack.scale(scale, scale, scale);
-            graphics.blit(resource, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
             matrixStack.popPose();
         }
@@ -317,7 +319,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         matrixStack.translate(font.width(currency), -1.5f, 0.0f);
         float scale = 12.0f / 256.0f;
         matrixStack.scale(scale, scale, scale);
-        graphics.blit(resource, 0, 0, 0, 0, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
         matrixStack.popPose();
         matrixStack.popPose();
     }

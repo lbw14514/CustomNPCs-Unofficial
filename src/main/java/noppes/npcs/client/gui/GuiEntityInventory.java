@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -33,8 +35,7 @@ public class GuiEntityInventory extends GuiBasicContainer<ContainerEntityInvento
         matrixStack.pushPose();
         for (int slotId = 0; slotId < 6; ++slotId) {
             Slot slot = menu.getSlot(slotId);
-            graphics.blit(GuiBasic.RESOURCE_SLOT,
-                    guiLeft + slot.x - 1, guiTop + slot.y - 1, 0, 0, 18, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, guiLeft + slot.x - 1, guiTop + slot.y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
         }
         matrixStack.popPose();
     }

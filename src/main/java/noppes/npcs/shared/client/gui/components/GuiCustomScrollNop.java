@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -497,8 +499,8 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       matrixStack.translate(x + width - 10, y, 0.0f);
       int h0 = height / 2;
       int h1 = height - h0;
-      graphics.blit(resource, 0, 0, 0, 0, 10, h0);
-      graphics.blit(resource, 0, h0, 0, 256 - h1, 10, h1);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 10, h0, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(0), (float)(256 - h1), 10, h1, 256, 256);
       matrixStack.popPose();
 
       h0 = (scrollHeight - 1) / 2;
@@ -506,8 +508,8 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       matrixStack.pushPose();
       matrixStack.translate(x + width - 9.0f, y + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
       RenderSystem.setShaderColor(gray, gray, gray, 1.0F);
-      graphics.blit(resource, 0, 0, 10, 0, 8, h0);
-      graphics.blit(resource, 0, h0, 10, 256 - h1, 8, h1);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
       matrixStack.popPose();
    }
 
@@ -768,7 +770,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
                matrixStack.translate(12.0f * rd.scaleX, 6.0f * rd.scaleY, 0.0f);
             }
             matrixStack.scale(scaleX, scaleY, 1.0f);
-            graphics.blit(rd.resource, 0, 0, rd.u, rd.v, rd.width, rd.height);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, rd.resource, 0, 0, (float)(rd.u), (float)(rd.v), rd.width, rd.height, 256, 256);
          }
          matrixStack.popPose();
       }

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -149,12 +151,7 @@ public class GuiNpcAuction extends GuiBasic {
 
         for (int col = 0; col < maxCol; ++col) {
             for (int row = 0; row < maxRow; ++row) {
-                graphics.blit(background, col * tileWidth,
-                        row * tileHeight,
-                        col == 0 ? 0 : col == maxCol - 1 ? uMax : uOffset,
-                        row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset,
-                        col == maxCol - 1 ? lastTileWidth : tileWidth,
-                        row == maxRow - 1 ? lastTileHeight : tileHeight);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, col * tileWidth, row * tileHeight, (float)(col == 0 ? 0 : col == maxCol - 1 ? uMax : uOffset), (float)(row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset), col == maxCol - 1 ? lastTileWidth : tileWidth, row == maxRow - 1 ? lastTileHeight : tileHeight, 256, 256);
             }
         }
 
@@ -169,7 +166,7 @@ public class GuiNpcAuction extends GuiBasic {
             float w = font.width(label.getMessage()) + 1.0f;
             matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f, 0.0F);
             matrixStack.scale(scale, scale, scale);
-            graphics.blit(MONEY, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
         label = getLabel(2);
@@ -178,7 +175,7 @@ public class GuiNpcAuction extends GuiBasic {
             float w = font.width(label.getMessage()) + 1.0f;
             matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f, 0.0F);
             matrixStack.scale(scale, scale, scale);
-            graphics.blit(DONAT, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
     }

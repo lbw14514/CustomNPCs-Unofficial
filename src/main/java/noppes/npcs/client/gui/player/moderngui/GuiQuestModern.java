@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.moderngui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.List;
@@ -172,7 +174,7 @@ public class GuiQuestModern
         for (int i = 0; i < quest.rewardItems.size(); ++i) {
             ItemStack rewardStack = quest.rewardItems.get(i).item;
             if (rewardStack == null || rewardStack.isEmpty()) continue;
-            graphics.blit(GuiDialogModern.DECOMPOSED, 690 + 26 * i, topToObjectivesBottom + 16, 0, 27, 24, 24);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiDialogModern.DECOMPOSED, 690 + 26 * i, topToObjectivesBottom + 16, (float)(0), (float)(27), 24, 24, 256, 256);
             renderStackInGUI(graphics, rewardStack, 694 + 26 * i, topToObjectivesBottom + 20, 0.0f, 1.0f, "" + rewardStack.getCount());
         }
 
@@ -181,7 +183,7 @@ public class GuiQuestModern
             int expPosX = 690 + ClientProxy.Font.width(Component.translatable("questgui.experience") + " ");
             graphics.text(font, "" + quest.rewardExp, expPosX, topToRewardsBottom, -1);
             int expSymbolPosX = expPosX + ClientProxy.Font.width(quest.rewardExp + "  ");
-            graphics.blit(GuiDialogModern.DECOMPOSED, expSymbolPosX, topToRewardsBottom, 26, 27, 8, 8);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiDialogModern.DECOMPOSED, expSymbolPosX, topToRewardsBottom, (float)(26), (float)(27), 8, 8, 256, 256);
         }
 
         int facIDIndex = 0;

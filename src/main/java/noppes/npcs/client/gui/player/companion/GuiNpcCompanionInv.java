@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -46,22 +48,22 @@ public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCom
    @Override
    protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float f, int xMouse, int yMouse) {
       super.renderBackground(graphics);
-      graphics.blit(resource, guiLeft, guiTop, 0, 0, imageWidth, imageHeight);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
       int size;
       if (role.getTalentLevel(EnumCompanionTalent.ARMOR) > 0) {
          for(size = 0; size < 4; ++size) {
-            graphics.blit(resource, guiLeft + 5, guiTop + 7 + size * 18, 0, 0, 18, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft + 5, guiTop + 7 + size * 18, (float)(0), (float)(0), 18, 18, 256, 256);
          }
       }
 
       if (role.getTalentLevel(EnumCompanionTalent.SWORD) > 0) {
-         graphics.blit(resource, guiLeft + 78, guiTop + 16, 0, npc.inventory.weapons.get(0) == null ? 18 : 0, 18, 18);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft + 78, guiTop + 16, (float)(0), (float)(npc.inventory.weapons.get(0) == null ? 18 : 0), 18, 18, 256, 256);
       }
 
       if (role.talents.containsKey(EnumCompanionTalent.INVENTORY)) {
          size = (role.getTalentLevel(EnumCompanionTalent.INVENTORY) + 1) * 2;
          for(int i = 0; i < size; ++i) {
-            graphics.blit(resource, guiLeft + 113 + i % 3 * 18, guiTop + 7 + i / 3 * 18, 0, 0, 18, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft + 113 + i % 3 * 18, guiTop + 7 + i / 3 * 18, (float)(0), (float)(0), 18, 18, 256, 256);
          }
       }
 

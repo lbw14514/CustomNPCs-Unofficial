@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -168,20 +170,15 @@ public class GuiCustomWindowNop extends GuiBasic
 
                         for (int col = 0; col < maxCol; ++col) {
                             for (int row = 0; row < maxRow; ++row) {
-                                graphics.blit(background, col * tileWidth,
-                                        row * tileHeight,
-                                        col == 0 ? 0 : col == maxCol - 1 ? uMax : uOffset,
-                                        row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset,
-                                        col == maxCol - 1 ? lastTileWidth : tileWidth,
-                                        row == maxRow - 1 ? lastTileHeight : tileHeight);
+                                graphics.blit(RenderPipelines.GUI_TEXTURED, background, col * tileWidth, row * tileHeight, (float)(col == 0 ? 0 : col == maxCol - 1 ? uMax : uOffset), (float)(row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset), col == maxCol - 1 ? lastTileWidth : tileWidth, row == maxRow - 1 ? lastTileHeight : tileHeight, 256, 256);
                             }
                         }
                     }
                     else if (imageWidth > 256) {
-                        graphics.blit(background, 0, 0, 0, 0, 250, imageHeight);
-                        graphics.blit(background, 250, 0, 256 - (imageWidth - 250), 0, imageWidth - 250, imageHeight);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), 250, imageHeight, 256, 256);
+                        graphics.blit(RenderPipelines.GUI_TEXTURED, background, 250, 0, (float)(256 - (imageWidth - 250)), (float)(0), imageWidth - 250, imageHeight, 256, 256);
                     }
-                    else { graphics.blit(background, 0, 0, 0, 0, imageWidth, imageHeight); }
+                    else { graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256); }
                 }
                 matrixStack.translate(3.0f, 3.0f, 0.0f);
                 drawTopRect(graphics, right - 3);

@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -222,13 +224,13 @@ public class GuiButtonNop extends Button implements IComponentGui {
          else {
             matrixStack.pushPose();
             if (bookTextureType != 0) {
-               graphics.blit(texture, x, y, 3 + state * 23, 194 + (bookTextureType - 1) * 13, width, height);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(3 + state * 23), (float)(194 + (bookTextureType - 1) * 13), width, height, 256, 256);
             }
             else if (isSimple) {
                int w0 = width / 2;
                int w1 = width - w0;
-               graphics.blit(texture, x, y, txrX, txrY + state * height, w0, height);
-               graphics.blit(texture, x + w0, y, txrX + txrW - w0, txrY + state * height, w1, height);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(txrX), (float)(txrY + state * height), w0, height, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + w0, y, (float)(txrX + txrW - w0), (float)(txrY + state * height), w1, height, 256, 256);
             }
             else {
                boolean isPrefabricated = txrW == 0;
@@ -240,10 +242,10 @@ public class GuiButtonNop extends Button implements IComponentGui {
                matrixStack.scale(scaleW, scaleH, 1.0f);
                if (isPrefabricated) {
                   tw = (int) (((float) width / 2.0f) / scaleH);
-                  graphics.blit(texture, 0, 0, txrX, txrY + state * th, tw, th);
-                  graphics.blit(texture, tw, 0, txrX + 200 - tw, txrY + state * th, tw, th);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, tw, 0, (float)(txrX + 200 - tw), (float)(txrY + state * th), tw, th, 256, 256);
                } else {
-                  graphics.blit(texture, 0, 0, txrX, txrY + state * th, tw, th);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
                }
             }
             matrixStack.popPose();

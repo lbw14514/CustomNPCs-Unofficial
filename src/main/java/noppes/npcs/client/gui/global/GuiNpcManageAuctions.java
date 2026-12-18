@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.util.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -352,25 +354,25 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
             matrixStack.pushPose();
             matrixStack.translate(scrollForbiddenItems.x, guiTop + imageHeight - 58, 0);
             matrixStack.scale(0.5f, 0.5f, 0.5f);
-            graphics.blit(bg, 0, 0, 0, 0, 143, 70);
-            graphics.blit(bg, 0, 70, 0, 186, 143, 70);
-            graphics.blit(bg, 143, 0, 113, 0, 143, 70);
-            graphics.blit(bg, 143, 70, 113, 186, 143, 70);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 0, 0, (float)(0), (float)(0), 143, 70, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 0, 70, (float)(0), (float)(186), 143, 70, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 143, 0, (float)(113), (float)(0), 143, 70, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 143, 70, (float)(113), (float)(186), 143, 70, 256, 256);
             // inventory
                 matrixStack.pushPose();
                 matrixStack.translate(5.0f, 5.0f, 0);
                 matrixStack.scale(1.25f, 1.25f, 1.25f);
-                graphics.blit(st, 0, 0, 0, 0, 164, 78);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, st, 0, 0, (float)(0), (float)(0), 164, 78, 256, 256);
                 matrixStack.popPose();
 
             // buttons
                 matrixStack.pushPose();
                 matrixStack.translate(110, 106, 0);
-                graphics.blit(bt, 0, 0, 0, 112, 40, 28);
-                graphics.blit(bt, 40, 0, 88, 112, 40, 28);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 0, 0, (float)(0), (float)(112), 40, 28, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 40, 0, (float)(88), (float)(112), 40, 28, 256, 256);
                 matrixStack.translate(90, 0, 0);
-                graphics.blit(bt, 0, 0, 128, 112, 40, 28);
-                graphics.blit(bt, 40, 0, 216, 112, 40, 28);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 0, 0, (float)(128), (float)(112), 40, 28, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 40, 0, (float)(216), (float)(112), 40, 28, 256, 256);
                 matrixStack.popPose();
             matrixStack.popPose();
 

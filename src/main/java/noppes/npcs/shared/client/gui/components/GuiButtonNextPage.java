@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -32,7 +34,7 @@ public class GuiButtonNextPage extends GuiButtonNop {
          int v = 192;
          if (isHovered) { u += width; }
          if (!isLeftButton) { v += height; }
-         graphics.blit(resource, x, y, u, v, width, height);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, x, y, (float)(u), (float)(v), width, height, 256, 256);
       }
    }
 

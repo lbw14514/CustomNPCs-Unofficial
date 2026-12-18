@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -379,7 +381,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       }
       // Info
       if (!menu.canEdit && mail.ransom > 0) {
-         graphics.blit(GuiMailbox.icons, guiLeft + 33, guiTop + 43, 0, 126, 120, 130);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiMailbox.icons, guiLeft + 33, guiTop + 43, (float)(0), (float)(126), 120, 130, 256, 256);
          graphics.centeredText(font, Component.translatable("mailbox.hover.ransom.sell"),
                  guiLeft + 87, guiTop + 100,
                  CustomNpcs.MainColor.getRGB() | 0xFF000000);
@@ -453,9 +455,9 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                drawPlace(graphics, u, v, mouseX, mouseY);
                matrixStack.pushPose();
                matrixStack.translate(u, v, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
-               graphics.blit(mSendBox, 53, 168, 0, 54, 68, 74);
-               graphics.blit(mTable, 49, 3, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 53, 168, (float)(0), (float)(54), 68, 74, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 49, 3, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 1;
@@ -470,16 +472,16 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                drawPlace(graphics, guiLeft, guiTop, mouseX, mouseY);
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop + cos * 150.0f, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + cos * 183.0f, guiTop + cos * 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                matrixStack.popPose();
                // handle
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 0.0f);
-               graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 2;
@@ -495,7 +497,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // envelope_0
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 5, guiTop + 190.0f, 2.0f);
-               graphics.blit(mEnvelope, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                float v = guiTop + 150.0f - cos * 134.0f;
@@ -505,19 +507,19 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                }
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9, v, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, h);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, h, 256, 256);
                matrixStack.popPose();
                // handle
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // box
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
-               graphics.blit(mTable, 25, 27, 174, 22, 18, 18);
-               graphics.blit(mSendBox, 0, 41, 0, 95, 68, 33);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 25, 27, (float)(174), (float)(22), 18, 18, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 41, (float)(0), (float)(95), 68, 33, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 3;
@@ -535,24 +537,24 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                float v = guiTop + 150.0f - cos * 160.0f;
                matrixStack.pushPose();
                matrixStack.translate(u, v, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9.0f, guiTop + 12.0f, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // handle
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // box
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
-               graphics.blit(mTable, 25, 27, 174, 22, 18, 18);
-               graphics.blit(mSendBox, 0, 41, 0, 95, 68, 33);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 25, 27, (float)(174), (float)(22), 18, 18, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 41, (float)(0), (float)(95), 68, 33, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 4;
@@ -565,27 +567,27 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 142.0f, guiTop - 10.0f, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9.0f, guiTop + 12.0f, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // handle
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // box
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                matrixStack.popPose();
                // slots
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 208.0f, guiTop + 196.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 22, 18, 18);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(22), 18, 18, 256, 256);
                double h = 36.0d;
                int x0 = 0, y0 = 0;
                for (int s = 0; s < 36; s++) {
@@ -595,7 +597,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                   int x1 = x * 18 - 202;
                   int y1 = y * 18 + (y == 3 ? 2 : 0) - 29;
                   if (t < 0) {
-                     graphics.blit(mTable, x1, y1, 174, 22, 18, 18);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, x1, y1, (float)(174), (float)(22), 18, 18, 256, 256);
                   } else {
                      cos = (float) Math.cos(90.0d * ((double) t + partialTicks) / 35.0d * Math.PI / 180.0d);
                      if (cos < 0.0f) {
@@ -623,13 +625,13 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                      double nowAngle = cos * angle + startAngle;
                      x1 = (int) (rx + Math.cos(nowAngle * Math.PI / 180) * r);
                      y1 = (int) (ry + Math.sin(nowAngle * Math.PI / 180) * r * -1);
-                     graphics.blit(mTable, x1, y1, 174, 22, 18, 18);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, x1, y1, (float)(174), (float)(22), 18, 18, 256, 256);
                   }
                }
                matrixStack.popPose();
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 41, 0, 95, 68, 33);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 41, (float)(0), (float)(95), 68, 33, 256, 256);
                matrixStack.popPose();
                if (tick % 4 == 0) {
                   MusicController.Instance.playSound(SoundSource.PLAYERS, CustomNpcs.MODID + ":mail.slot",
@@ -653,32 +655,32 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // table
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop, 0.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
                matrixStack.popPose();
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 142.0f, guiTop - 10.0f, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9.0f, guiTop + 12.0f, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // handle
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // box
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                matrixStack.popPose();
                // slots
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 208.0f, guiTop + 196.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 22, 18, 18);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(22), 18, 18, 256, 256);
                int x0 = 0, y0 = 0;
                for (int s = 0; s < 36; s++) {
                   int x = s % 9;
@@ -686,12 +688,12 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                   int x1 = x * 18 - 202;
                   int y1 = y * 18 + (y == 3 ? 2 : 0) - 29;
                   double px = x0 - x1, py = y0 - y1;
-                  graphics.blit(mTable, (int) (x1 + px * cos), (int) (y1 + py * cos), 174, 22, 18, 18);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, (int) (x1 + px * cos), (int) (y1 + py * cos), (float)(174), (float)(22), 18, 18, 256, 256);
                }
                matrixStack.popPose();
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 41, 0, 95, 68, 33);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 41, (float)(0), (float)(95), 68, 33, 256, 256);
                matrixStack.popPose();
                if (tick % 6 == 0) {
                   MusicController.Instance.playSound(SoundSource.PLAYERS, CustomNpcs.MODID + ":mail.slot",
@@ -711,33 +713,33 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // table
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop, 0.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
                matrixStack.popPose();
                float u = guiLeft + 9.0f;
                float v = guiTop + 12.0f + cos * 53.0f;
                // list
                matrixStack.pushPose();
                matrixStack.translate(u, v, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // handle
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 2.0f);
-               graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                u = guiLeft + 142.0f - cos * 142.0f;
                v = guiTop - 10.0f + cos * 34.0f;
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(u, v, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // box
                u = guiLeft + 183.0f - cos * 130.0f;
                v = guiTop + 169.0f - cos * 75.0f;
                matrixStack.pushPose();
                matrixStack.translate(u, v, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 9;
@@ -751,17 +753,17 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                float v = guiTop + cos * 248.0f;
                matrixStack.pushPose();
                matrixStack.translate(u, v, 2.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
-               graphics.blit(mTable, 49, 3, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 49, 3, (float)(174), (float)(0), 76, 22, 256, 256);
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(u, v + 24.0f, 2.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // box
                matrixStack.pushPose();
                matrixStack.translate(u + 53.0f, v + 94.0f, 2.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 0;
@@ -775,30 +777,30 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                if (hasStacks) {
                   matrixStack.pushPose();
                   matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 0.0f);
-                  graphics.blit(mSendBox, 0, 0, 74, 0, 74, 54);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(74), (float)(0), 74, 54, 256, 256);
                   matrixStack.popPose();
                } else {
                   matrixStack.pushPose();
                   matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 0.0f);
-                  graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                   matrixStack.popPose();
                }
                // table
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop, 0.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
-               graphics.blit(mTable, 49, 3, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 49, 3, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9.0f, guiTop + 12.0f, 0.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 142.0f - cos * 142.0f, guiTop - 10.0f + cos * 160.0f,
                        1.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 11;
@@ -813,13 +815,13 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // table
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop, 0.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
-               graphics.blit(mTable, 49, 3, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 49, 3, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft, guiTop + 150.0f, 0.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                float v = guiTop + 150.0f - (1.0f - cos) * 134.0f;
@@ -829,12 +831,12 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                }
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9, v, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, h);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, h, 256, 256);
                matrixStack.popPose();
                if (hasStacks) {
                   matrixStack.pushPose();
                   matrixStack.translate(guiLeft + 183.0f, guiTop + 169.0f, 0.0f);
-                  graphics.blit(mSendBox, 0, 0, 74, 0, 74, 54);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(74), (float)(0), 74, 54, 256, 256);
                   matrixStack.popPose();
                }
                if (tick == 0) {
@@ -850,18 +852,18 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // table
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + cos * 174.0f, guiTop + cos * 248.0f, 0.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
-               graphics.blit(mTable, 49, 3, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 49, 3, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + cos * 300.0f, guiTop + 150.0f - cos * 248.0f, 1.0f);
-               graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                if (hasStacks) {
                   matrixStack.pushPose();
                   matrixStack.translate(guiLeft + 183.0f + cos * 300.0f, guiTop + 169.0f - cos * 248.0f, 0.0f);
-                  graphics.blit(mSendBox, 0, 0, 74, 0, 74, 54);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(74), (float)(0), 74, 54, 256, 256);
                   matrixStack.popPose();
                }
                if (tick == 0) {
@@ -875,23 +877,23 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // table
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + cos * 174.0f, guiTop + cos * 248.0f, 0.0f);
-               graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
-               graphics.blit(mTable, 49, 3, 174, 0, 76, 22);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 49, 3, (float)(174), (float)(0), 76, 22, 256, 256);
                matrixStack.popPose();
                // box
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 183.0f - cos * 41.0f, guiTop + 169.0f - cos * 74.0f, 1.0f);
-               graphics.blit(mSendBox, 0, 0, 0, 54, 68, 74);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(54), 68, 74, 256, 256);
                matrixStack.popPose();
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 147.0f - cos * 54.0f, guiTop + 30.0f + cos * 33.0f, 2.0f);
-               graphics.blit(mEnvelope, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 9.0f + cos * 88.0f, guiTop + 12.0f + cos * 52.0f, 2.0f);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 14;
@@ -907,20 +909,20 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 93.0f, guiTop + 63.0f, 1.0f);
                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f - cos);
-               graphics.blit(mEnvelope, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 97.0f, guiTop + 64.0f, 1.0f);
                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f - cos);
-               graphics.blit(mList, 0, 0, 0, 0, 156, 134);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 97.0f + cos * 28.0f, guiTop + 64.0f + cos * 19.5f, 2.0f);
                matrixStack.scale(1.31092f - 0.47059f * cos, 1.09836f - 0.31967f * cos, 1.0f);
                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, cos);
-               graphics.blit(mList, 0, 0, 0, 134, 119, 122);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(134), 119, 122, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 15;
@@ -934,14 +936,14 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                matrixStack.translate(guiLeft + 97.0f + 28.0f, guiTop + 64.0f + 19.5f, 1.0f);
                matrixStack.scale(1.31092f - 0.47059f, 1.09836f - 0.31967f, 1.0f);
                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f - cos);
-               graphics.blit(mList, 0, 0, 0, 134, 119, 122);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(134), 119, 122, 256, 256);
                matrixStack.popPose();
 
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 130.0f + cos * 7.5f, guiTop + 88.0f + cos * 7.125f, 2.0f);
                matrixStack.scale(0.85f - 0.15f * cos, 0.85f - 0.15f * cos, 1.0f);
                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, cos);
-               graphics.blit(mList, 0, 0, 156, 0, 100, 95);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(156), (float)(0), 100, 95, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 16;
@@ -953,7 +955,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 137.5f - cos * 300.0f, guiTop + 95.125f - cos * 150.0f, 2.0f);
                matrixStack.scale(0.6f, 0.6f, 1.0f);
-               graphics.blit(mList, 0, 0, 156, 0, 100, 95);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(156), (float)(0), 100, 95, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
                   step = 0;
@@ -1048,7 +1050,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          matrixStack.translate(x, y, 0.0f);
          float sc = 16.0f / 250.f;
          matrixStack.scale(sc, sc, sc);
-         graphics.blit(GuiBasic.MONEY, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popPose();
          matrixStack.pushPose();
          graphics.text(font, Util.instance.getTextReducedNumber(PlayerData.get(player).game.getMoney(), true, true, false)
@@ -1198,30 +1200,29 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(u, v, 0.0f);
-      graphics.blit(mTable, 0, -5, 0, 0, 174, 248);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, -5, (float)(0), (float)(0), 174, 248, 256, 256);
       matrixStack.popPose();
       if (step == 5) {
          // envelope
          matrixStack.pushPose();
          matrixStack.translate(guiLeft + 142.0f, guiTop - 10.0f, 0.0f);
-         graphics.blit(mEnvelope, 5, 40, 0, 0, 156, 134);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 5, 40, (float)(0), (float)(0), 156, 134, 256, 256);
          matrixStack.popPose();
          // list
          matrixStack.pushPose();
          matrixStack.translate(guiLeft + 9.0f, guiTop + 12.0f, 0.0f);
-         graphics.blit(!menu.canEdit && !menu.canSend && mail.ransom > 0 ? mRansom : mList,
-                 0, 0, 0, 0, 156, 134);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, !menu.canEdit && !menu.canSend && mail.ransom > 0 ? mRansom : mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
          matrixStack.popPose();
          // handle
          matrixStack.pushPose();
          matrixStack.translate(guiLeft + 49.0f, guiTop + 3.0f, 0.0f);
-         graphics.blit(mTable, 0, 0, 174, 0, 76, 22);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 0, 0, (float)(174), (float)(0), 76, 22, 256, 256);
          matrixStack.popPose();
          // box
          if (hasStacks || menu.canEdit) {
             matrixStack.pushPose();
             matrixStack.translate(guiLeft + 180.0f, guiTop + 179.0f, 0.0f);
-            graphics.blit(mSendBox, 0, 0, 0, 0, 74, 54);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, mSendBox, 0, 0, (float)(0), (float)(0), 74, 54, 256, 256);
             matrixStack.popPose();
          }
          // slots
@@ -1229,7 +1230,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          matrixStack.translate(guiLeft + 6.0f, guiTop + 167.0f, 0.0f);
          for (int j = 0; j < 9; j++) {
             for (int k = 0; k < 4; k++) {
-               graphics.blit(mTable, 18 * j, k * 18 + (k == 3 ? 2 : 0), 174, 22, 18, 18);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, mTable, 18 * j, k * 18 + (k == 3 ? 2 : 0), (float)(174), (float)(22), 18, 18, 256, 256);
             }
          }
          matrixStack.popPose();
@@ -1504,7 +1505,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                graphics.fillGradient(3, 3, 21, 21,
                        new Color(0xC0101010).getRGB(),
                        new Color(0xD0101010).getRGB());
-               graphics.blit(widgets, 0, 0, 0, 22, 24, 24);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, 0, 0, (float)(0), (float)(22), 24, 24, 256, 256);
                matrixStack.popPose();
                if (!menu.canEdit && !menu.canSend && mail.ransom > 0) {
                   GuiBasic.renderStackInGUI(graphics, slot.getItem(), px + 4, py + 4, 0.0f, 1.0f, null);
@@ -1520,7 +1521,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                   }
                   matrixStack.pushPose();
                   matrixStack.translate(px + 2, py + 2, 200.0f);
-                  graphics.blit(GuiMailbox.icons, 0, 0, 0, 32, 20, 20);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, GuiMailbox.icons, 0, 0, (float)(0), (float)(32), 20, 20, 256, 256);
                   matrixStack.popPose();
                }
             }

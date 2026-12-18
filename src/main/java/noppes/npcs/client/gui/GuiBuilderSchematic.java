@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -117,8 +119,8 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
                 matrixStack.pushPose();
                 matrixStack.translate(guiLeft + imageWidth, guiTop + 26.0f, 0.0f);
                 // background
-                graphics.blit(background, 0, 0, 172, 0, 84, 80);
-                graphics.blit(background, 0, 80, 172, 213, 84, 4);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(172), (float)(0), 84, 80, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 80, (float)(172), (float)(213), 84, 4, 256, 256);
                 // schem
                 int w = schem.schema.getWidth();
                 int l = schem.schema.getLength();

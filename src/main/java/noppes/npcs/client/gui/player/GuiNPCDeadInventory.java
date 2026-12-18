@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -55,7 +57,7 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
             // background
             int w = imageWidth - 4;
             // up
-            graphics.blit(background, 0, 0, 0, 0, w, imageHeight - 34);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), w, imageHeight - 34, 256, 256);
             int sh = 227;
             int h = 4;
             if (size > 0) {
@@ -63,21 +65,21 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
                 h += size * 18 - size;
             }
             // down
-            graphics.blit(background, 0, imageHeight - 34, 0, sh, w, h);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 34, (float)(0), (float)(sh), w, h, 256, 256);
             // left
             if (player.isCreative()) {
                 matrixPose.translate(imageWidth - 5, 0.0f, 0.0f);
-                graphics.blit(background, 0, 0, 84, 0, 108, imageHeight - 34);
-                graphics.blit(background, 0, imageHeight - 34, 84, sh, 108, h);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(84), (float)(0), 108, imageHeight - 34, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 34, (float)(84), (float)(sh), 108, h, 256, 256);
                 matrixPose.translate(5 - imageWidth, 0.0f, 0.0f);
             } else {
-                graphics.blit(background, w, 0, 189, 0, 3, imageHeight - 34);
-                graphics.blit(background, w, imageHeight - 34, 189, sh, 3, h);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, w, 0, (float)(189), (float)(0), 3, imageHeight - 34, 256, 256);
+                graphics.blit(RenderPipelines.GUI_TEXTURED, background, w, imageHeight - 34, (float)(189), (float)(sh), 3, h, 256, 256);
             }
             // inventory slots
             matrixPose.translate(-1.0f, -21.0f, 0.0f);
             if (size > 0) { matrixPose.translate(0.0f, size * 9.0f, 0.0f); }
-            for (Slot slot : menu.slots) { graphics.blit(GuiBasic.RESOURCE_SLOT, slot.x, slot.y, 0, 0, 18, 18); }
+            for (Slot slot : menu.slots) { graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, slot.x, slot.y, (float)(0), (float)(0), 18, 18, 256, 256); }
             matrixPose.popPose();
             // title
             MutableComponent textComponent = Component.translatable("inv.loot.0", npc.getName());

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -65,7 +67,7 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
       renderBackground(graphics);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
-      graphics.blit(resource, guiLeft, guiTop, 0, 0, imageWidth, imageHeight);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
       graphics.horizontalLine(guiLeft + 4, guiLeft + 170, guiTop + 13, CustomNpcResourceListener.DefaultTextColor | 0xFF000000);
       drawQuestText(graphics);
       hover = -1;
@@ -78,7 +80,7 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
             matrixStack.translate(guiLeft + 6, guiTop + imageHeight - 20, 0.0f);
             if (isMouseHover(mouseX, mouseY, guiLeft + 6, guiTop + imageHeight - 20, 18, 10)) { hover = 0; }
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            graphics.blit(bookGuiTextures, 0, 0, hover == 0 ? 26 : 3, 207, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, bookGuiTextures, 0, 0, (float)(hover == 0 ? 26 : 3), (float)(207), 18, 10, 256, 256);
             matrixStack.popPose();
          }
          if ((currentPage + 1) * maxLine < textBlockClient.lines.size()) {
@@ -86,7 +88,7 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
             matrixStack.translate(guiLeft + imageWidth - 24, guiTop + imageHeight - 20, 0.0f);
             if (isMouseHover(mouseX, mouseY, guiLeft + imageWidth - 24, guiTop + imageHeight - 20, 18, 10)) { hover = 1; }
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            graphics.blit(bookGuiTextures, 0, 0, hover == 1 ? 26 : 3, 194, 18, 10);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, bookGuiTextures, 0, 0, (float)(hover == 1 ? 26 : 3), (float)(194), 18, 10, 256, 256);
             matrixStack.popPose();
          }
       }

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -140,8 +142,8 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
     @Override
     protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         // Background
-        graphics.blit(background, guiLeft, guiTop, 0, 0, 182, imageHeight);
-        graphics.blit(resource, guiLeft + 182, guiTop, 256 - imageWidth + 182, 0, imageWidth - 182, imageHeight);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft, guiTop, (float)(0), (float)(0), 182, imageHeight, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft + 182, guiTop, (float)(256 - imageWidth + 182), (float)(0), imageWidth - 182, imageHeight, 256, 256);
         int x0 = guiLeft + 4;
         int x1 = x0 + 59;
         int y0 = guiTop + 3;
@@ -158,7 +160,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
             int x = guiLeft + slotPoses[slotId][0];
             int y = guiTop + slotPoses[slotId][1];
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            graphics.blit(GuiBasic.RESOURCE_SLOT, x - 1, y - 1, 0, 0, 18, 18);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, x - 1, y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
         }
         int color = new Color(0x80000000).getRGB();
         graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 15, color);

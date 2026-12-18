@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -423,12 +425,10 @@ public class YDEScrollNop extends GuiBasic
         int vOffset = (216 - tileWidth) / 2;
         int vMax = 220 - lastTileWidth;
         for (int i = 0; i < maxCeil; ++i) {
-            graphics.blit(resource, i * tileWidth, 0, i == 0 ? 0 : i == maxCeil - 1 ? vMax : vOffset,
-                    220,
-                    i == maxCeil - 1 ? lastTileWidth : tileWidth, 20);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, i * tileWidth, 0, (float)(i == 0 ? 0 : i == maxCeil - 1 ? vMax : vOffset), (float)(220), i == maxCeil - 1 ? lastTileWidth : tileWidth, 20, 256, 256);
         }
         if (maxScrollX > 0) {
-            graphics.blit(resource, barWidth + 2, 0, 200, maxScrollY > 0 ? 80 : 100, 20, 20);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, barWidth + 2, 0, (float)(200), (float)(maxScrollY > 0 ? 80 : 100), 20, 20, 256, 256);
         }
         matrixStack.popPose();
 
@@ -443,8 +443,8 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.scale(0.5f, 0.5f, 0.5f);
             RenderSystem.setShaderColor(gray, gray, gray, 1.0F);
 
-            graphics.blit(resource, 0, 0, 0, 240, thumbWidth, 16);
-            graphics.blit(resource, thumbWidth, 0, 220 - thumbWidth, 240, thumbWidth, 16);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(240), thumbWidth, 16, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, thumbWidth, 0, (float)(220 - thumbWidth), (float)(240), thumbWidth, 16, 256, 256);
 
             matrixStack.popPose();
         }
@@ -467,12 +467,10 @@ public class YDEScrollNop extends GuiBasic
         int vMax = 256 - lastTileHeight;
 
         for (int row = 0; row < maxRow; ++row) {
-            graphics.blit(resource, 0, row * tileHeight, 220,
-                    row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset,
-                    20, row == maxRow - 1 ? lastTileHeight : tileHeight);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, row * tileHeight, (float)(220), (float)(row == 0 ? 0 : row == maxRow - 1 ? vMax : vOffset), 20, row == maxRow - 1 ? lastTileHeight : tileHeight, 256, 256);
         }
         if (maxScrollX <= 0 && maxScrollY > 0) {
-            graphics.blit(resource, 0, barHeight + 2, 200, 120, 20, 20);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, barHeight + 2, (float)(200), (float)(120), 20, 20, 256, 256);
         }
         matrixStack.popPose();
 
@@ -488,8 +486,8 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.scale(0.5f, 0.5f, 0.5f);
             RenderSystem.setShaderColor(gray, gray, gray, 1.0F);
 
-            graphics.blit(resource, 0, 0, 240, 0, 16, thumbHeight);
-            graphics.blit(resource, 0, thumbHeight, 240, 256 - thumbHeight, 16, thumbHeight);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(240), (float)(0), 16, thumbHeight, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, thumbHeight, (float)(240), (float)(256 - thumbHeight), 16, thumbHeight, 256, 256);
 
             matrixStack.popPose();
         }

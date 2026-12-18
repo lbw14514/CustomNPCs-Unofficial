@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.availability;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -88,9 +90,9 @@ public class SubGuiNpcAvailabilityItemStacks
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
         if (background != null) {
             // add up
-            graphics.blit(background, guiLeft, guiTop - 12, 0, 0, imageWidth, 16);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft, guiTop - 12, (float)(0), (float)(0), imageWidth, 16, 256, 256);
             // add down
-            graphics.blit(background, guiLeft, guiTop + imageHeight - 4, 0, 188, imageWidth, 14);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft, guiTop + imageHeight - 4, (float)(0), (float)(188), imageWidth, 14, 256, 256);
         }
     }
 

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.model;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.awt.*;
@@ -69,7 +71,7 @@ public class GuiModelColor extends GuiCustom implements ITextfieldListener {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.setShaderTexture(0, colorPicker);
-      graphics.blit(colorPicker, this.colorX, this.colorY, 0, 0, 120, 120);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, colorPicker, this.colorX, this.colorY, (float)(0), (float)(0), 120, 120, 256, 256);
    }
 
    public boolean mouseClicked(double i, double j, int k) {

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.util.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -292,14 +294,14 @@ public class GuiNpcManageBanks
          Slot slot = container.getSlot(slotId);
          int x = guiLeft + slot.x;
          int y = guiTop + slot.y;
-         graphics.blit(GuiBasic.RESOURCE_SLOT, x - 1, y - 1, 0, 0, 18, 18);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, x - 1, y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
          matrixStack.pushPose();
          matrixStack.translate(x + 2, y + 15, 0.0f);
          float s = 16.0f / 250.f;
          matrixStack.scale(s, s, s);
-         graphics.blit(GuiBasic.MONEY, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.translate(0.0f, 256.0f, 0.0f);
-         graphics.blit(GuiBasic.DONAT, 0, 0, 0, 0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popPose();
       }
    }

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.questtypes;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -225,9 +227,9 @@ public class SubGuiNpcQuestTypeItem
          matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);
          matrixStack.scale(bgScale, bgScale, bgScale);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         graphics.blit(background, 0, 0, 0, 0, imageWidth - 4, imageHeight);
-         graphics.blit(background, imageWidth - 4, 0, 252, 0, 4, imageHeight);
-         graphics.blit(background, slot.x - 1, slot.y - 1, 7, 112, 18, 18);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth - 4, imageHeight, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, imageWidth - 4, 0, (float)(252), (float)(0), 4, imageHeight, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, slot.x - 1, slot.y - 1, (float)(7), (float)(112), 18, 18, 256, 256);
          matrixStack.popPose();
       }
    }

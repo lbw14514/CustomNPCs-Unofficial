@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.tabs;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -63,9 +65,9 @@ public abstract class AbstractTab extends AbstractButton {
          int ySize = isFocused() ? 32 : 29;
          int xOffset = active ? 0 : 28;
          RenderSystem.setShaderTexture(0, texture);
-         graphics.blit(texture, x, getY(), xOffset, yTexPos, 28, ySize);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, getY(), (float)(xOffset), (float)(yTexPos), 28, ySize, 256, 256);
          graphics.pose().pushMatrix();
-         graphics.pose().translate(0.0F, 0.0F, 30.0F);
+         graphics.pose().translate(0.0F, 0.0F);
          graphics.item(renderStack, x + 6, getY() + 8);
          graphics.itemDecorations(minecraft.font, renderStack, x + 6, getY() + 8, null);
          graphics.pose().popMatrix();
@@ -92,7 +94,7 @@ public abstract class AbstractTab extends AbstractButton {
       int i1 = 8;
 
       graphics.pose().pushMatrix();
-      graphics.pose().translate(0.0F, 0.0F, 300.0F);
+      graphics.pose().translate(0.0F, 0.0F);
       int color = new Color(0xF0100010).getRGB();
       graphics.fillGradient(x - 3, y - 4, x + k + 3, y - 3, color, color);
       graphics.fillGradient(x - 3, y + i1 + 3, x + k + 3, y + i1 + 4, color, color);

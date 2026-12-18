@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.util.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -115,7 +117,7 @@ public class GuiTransportSelection extends GuiNPCInterface
    @Override
    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
       super.renderBackground(graphics);
-      graphics.blit(resource, guiLeft, guiTop, 0, 0, 176, 222);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), 176, 222, 256, 256);
       barterItems = null;
       if (data.containsKey(scroll.getNormalSelected())) {
          TransportLocation select = TransportController.getInstance().getTransport(data.get(scroll.getNormalSelected()));
@@ -126,8 +128,8 @@ public class GuiTransportSelection extends GuiNPCInterface
                int h = bySize + 18;
                int x = guiLeft + 176;
                int y = guiTop + 14;
-               graphics.blit(resource, x, y, 176 - w, 0, w, h);
-               graphics.blit(resource, x, y + h, 176 - w, 218, w, 4);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, resource, x, y, (float)(176 - w), (float)(0), w, h, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, resource, x, y + h, (float)(176 - w), (float)(218), w, 4, 256, 256);
                x += 5;
                y += 4;
                if (!select.inventory.isEmpty()) {
@@ -150,7 +152,7 @@ public class GuiTransportSelection extends GuiNPCInterface
                for (ItemStack stack : barterItems.keySet()) {
                   int u = guiLeft + imageWidth + 5 + (slot % 3) * 18;
                   int v = guiTop + 30 + (slot / 3) * 18;
-                  graphics.blit(RESOURCE_SLOT, u, v, 0, 0, 18, 18);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, u, v, (float)(0), (float)(0), 18, 18, 256, 256);
                   if (canTransport) { canTransport = barterItems.get(stack); }
                   if (getButton(0) != null && getButton(0).isHoveredOrFocused()) {
                      graphics.fill(u + 1, v + 1, u + 17, v + 17, barterItems.get(stack) ? 0x8000FF00 : player.isCreative() ? 0x80FF6E00 : 0x80FF0000);

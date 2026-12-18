@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.effects;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -50,7 +52,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
         matrixStack.pushPose();
         matrixStack.translate((float) x, (float) y + 7.0f, 0.0f);
         matrixStack.scale(0.0703125f, 0.0703125f, 1.0f);
-        graphics.blit(resource, 0, 0, 0, 0, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
         matrixStack.popPose();
         return true;
     }
@@ -63,7 +65,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
         graphics.setColor(1.0F, 1.0F, 1.0F, alpha);
         matrixStack.translate((float) x + 3.0f, (float) y + 3.0f, 0.0f);
         matrixStack.scale(0.0703125f, 0.0703125f, 1.0f);
-        graphics.blit(resource, 0, 0, 0, 0, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         matrixStack.popPose();
         return true;

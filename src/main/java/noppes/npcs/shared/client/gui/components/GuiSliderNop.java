@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -117,10 +119,10 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       int y = getY();
       int wp = width / 2;
       // background
-      graphics.blit(WIDGETS_LOCATION, x, y, 0, 46, wp, h0); // left up
-      graphics.blit(WIDGETS_LOCATION, x, y + h0, 0, 66 - h1, wp, h1); // left down
-      graphics.blit(WIDGETS_LOCATION, x + wp, y, 200 - wp, 46, wp, h0); // right up
-      graphics.blit(WIDGETS_LOCATION, x + wp, y + h0, 200 - wp, 66 - h1, wp, h1); // right down
+      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y, (float)(0), (float)(46), wp, h0, 256, 256); // left up
+      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y + h0, (float)(0), (float)(66 - h1), wp, h1, 256, 256); // left down
+      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + wp, y, (float)(200 - wp), (float)(46), wp, h0, 256, 256); // right up
+      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + wp, y + h0, (float)(200 - wp), (float)(66 - h1), wp, h1, 256, 256); // right down
       // scroll
       renderBg(graphics);
       GuiButtonNop.renderString(graphics, getMessage(), getX(), getY(), getX() + getWidth(), getY() + getHeight(),
@@ -173,13 +175,13 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
          int h0 = getHeight() / 2;
          int h1 = getHeight() - h0;
          // left top side
-         graphics.blit(WIDGETS_LOCATION, x, y, 0, 46 + lvt_4_1_, 4, h0);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y, (float)(0), (float)(46 + lvt_4_1_), 4, h0, 256, 256);
          // left bottom side
-         graphics.blit(WIDGETS_LOCATION, x, y + h0, 0, 66 + lvt_4_1_ - h1, 4, h1);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y + h0, (float)(0), (float)(66 + lvt_4_1_ - h1), 4, h1, 256, 256);
          // right top side
-         graphics.blit(WIDGETS_LOCATION, x + 4, y, 196, 46 + lvt_4_1_, 4, h0);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + 4, y, (float)(196), (float)(46 + lvt_4_1_), 4, h0, 256, 256);
          // right bottom side
-         graphics.blit(WIDGETS_LOCATION, x + 4, y + h0, 196, 66 + lvt_4_1_ - h1, 4, h1);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + 4, y + h0, (float)(196), (float)(66 + lvt_4_1_ - h1), 4, h1, 256, 256);
       }
    }
 

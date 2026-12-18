@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -804,7 +806,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         int y = 86 + (hasExtend ? 14 : 0);
         matrixStack.pushPose();
         matrixStack.translate(winU + 3, winV + y, 0.0f);
-        graphics.blit(RESOURCE_SLOT, 0, 0, 0, 0, 18, 18); // right
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, 0, 0, (float)(0), (float)(0), 18, 18, 256, 256); // right
         IItemStack stack = switch (frame.getHoldRightStackType()) {
             case 1 -> npc.inventory.getProjectile();
             case 2 -> npc.inventory.getLeftHand();
@@ -831,7 +833,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         }
         y += 20;
         matrixStack.translate(0.0f, 20.0f, 0.0f);
-        graphics.blit(RESOURCE_SLOT, 0, 0, 0, 0, 18, 18); // left
+        graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, 0, 0, (float)(0), (float)(0), 18, 18, 256, 256); // left
         switch(frame.getHoldLeftStackType()) {
             case 1: stack = npc.inventory.getProjectile(); break;
             case 2: stack = npc.inventory.getRightHand(); break;

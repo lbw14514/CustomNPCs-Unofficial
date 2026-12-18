@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.config;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -497,8 +499,8 @@ public class GuiConfigEntries extends GuiBasic
         matrixStack.translate(guiLeft + width - 10, guiTop, 0.0f);
         int h0 = height / 2;
         int h1 = height - h0;
-        graphics.blit(GuiCustomScrollNop.resource, 0, 0, 0, 0, 10, h0);
-        graphics.blit(GuiCustomScrollNop.resource, 0, h0, 0, 256 - h1, 10, h1);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(0), (float)(0), 10, h0, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(0), (float)(256 - h1), 10, h1, 256, 256);
         matrixStack.popPose();
 
         h0 = (scrollHeight - 1) / 2;
@@ -506,8 +508,8 @@ public class GuiConfigEntries extends GuiBasic
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + width - 9.0f, guiTop + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
         RenderSystem.setShaderColor(color, color, color, 1.0F);
-        graphics.blit(GuiCustomScrollNop.resource, 0, 0, 10, 0, 8, h0);
-        graphics.blit(GuiCustomScrollNop.resource, 0, h0, 10, 256 - h1, 8, h1);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
         matrixStack.popPose();
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
     }

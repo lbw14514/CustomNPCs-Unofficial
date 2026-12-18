@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -154,7 +156,7 @@ public class GuiNpcDialogGuiSettings
             matrixStack.pushPose();
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.scale(1.66796875f, 0.9375f, 1.0f);
-            graphics.blit(resources[screenID], 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resources[screenID], 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
         // dialog gui:
@@ -165,14 +167,14 @@ public class GuiNpcDialogGuiSettings
         if (guiSettings.backTexture != null) {
             matrixStack.pushPose();
             matrixStack.scale(1.66796875f, 0.9375f, 1.0f);
-            graphics.blit(guiSettings.backTexture, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.backTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
         if (guiSettings.windowTexture != null) {
             matrixStack.pushPose();
             matrixStack.translate(guiSettings.guiLeft, 0.0f, 0.0f);
             matrixStack.scale(guiSettings.dialogWidth / 427.0f * 1.66796875f, 0.9375f, 1.0f);
-            graphics.blit(guiSettings.windowTexture, 0, 0, 0, 0, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.windowTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
         switch (guiSettings.getType()) {

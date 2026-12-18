@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -41,7 +43,7 @@ public class SubGuiDataSend extends GuiNPCInterface implements ITextfieldListene
         matrixStack.translate(guiLeft, guiTop, 0.0f);
         matrixStack.scale(bgScale, bgScale, bgScale);
         RenderSystem.setShaderColor(2.0F, 2.0F, 2.0F, 1.0F);
-        graphics.blit(background, 0, imageHeight - 1, 0, 218, imageWidth, 4);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 1, (float)(0), (float)(218), imageWidth, 4, 256, 256);
         matrixStack.popPose();
     }
 

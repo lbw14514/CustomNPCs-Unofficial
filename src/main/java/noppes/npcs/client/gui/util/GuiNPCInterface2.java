@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
@@ -43,12 +45,12 @@ public abstract class GuiNPCInterface2 extends GuiNPCInterface implements INpcMe
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (drawDefaultBackground) { renderBackground(graphics); }
       if (this instanceof GuiNpcGlobalMainMenu && npc == null) {
-         graphics.blit(background, guiLeft + 70, guiTop, 0, 0, 142, 220);
-         graphics.blit(background, guiLeft + imageWidth - 208, guiTop, 113, 0, 143, 220);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft + 70, guiTop, (float)(0), (float)(0), 142, 220, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft + imageWidth - 208, guiTop, (float)(113), (float)(0), 143, 220, 256, 256);
       }
       else {
-         graphics.blit(background, guiLeft, guiTop, 0, 0, 200, 220);
-         graphics.blit(background, guiLeft + imageWidth - 230, guiTop, 26, 0, 230, 220);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft, guiTop, (float)(0), (float)(0), 200, 220, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft + imageWidth - 230, guiTop, (float)(26), (float)(0), 230, 220, 256, 256);
       }
       int x = mouseX;
       int y = mouseY;

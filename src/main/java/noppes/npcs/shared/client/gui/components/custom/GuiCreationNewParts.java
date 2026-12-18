@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -508,7 +510,7 @@ public class GuiCreationNewParts
             y1 = guiY - 1;
             size = 16;
          }
-         graphics.blit(GuiCreationNewParts.colorWheel, x1, y1, 0, 0.0F, 0.0F, size, size, size, size);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.colorWheel, x1, y1, 0.0F, 0.0F, size, size, size, size);
          guiY += 15;
          RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -519,7 +521,7 @@ public class GuiCreationNewParts
             RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             hoverL = xMouse >= x1 && yMouse >= guiY && xMouse < x2x && yMouse < y2;
-            graphics.blit(GuiCreationNewParts.buttonsResource, x1, guiY, 0, hoverL ? 76 : 60, 6, 8);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.buttonsResource, x1, guiY, (float)(0), (float)(hoverL ? 76 : 60), 6, 8, 256, 256);
             String s = "" + all.indexOf(part);
             graphics.text(minecraft.font, s, (int)((float)x1 + 9.5F - (float) minecraft.font.width(s) / 2.0F), (int)((float)guiY + 0.5F), 0);
             RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
@@ -528,7 +530,7 @@ public class GuiCreationNewParts
             x2x = x1 + 6;
             y2 = guiY + 8;
             hoverR = xMouse >= x1 && yMouse >= guiY && xMouse < x2x && yMouse < y2;
-            graphics.blit(GuiCreationNewParts.buttonsResource, x1, guiY, 6, hoverR ? 76 : 60, 6, 8);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.buttonsResource, x1, guiY, (float)(6), (float)(hoverR ? 76 : 60), 6, 8, 256, 256);
             guiY += 11;
          }
          if (!basic) {
@@ -537,7 +539,7 @@ public class GuiCreationNewParts
                x2x = x1 + 14;
                y2 = guiY + 14;
                settingsHovered = xMouse >= x1 && yMouse >= guiY && xMouse < x2x && yMouse < y2;
-               graphics.blit(GuiCreationNewParts.buttonsResource, x1, guiY, 0, settingsHovered ? 140 : 126, 14, 14);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.buttonsResource, x1, guiY, (float)(0), (float)(settingsHovered ? 140 : 126), 14, 14, 256, 256);
             }
 
             size = 8;

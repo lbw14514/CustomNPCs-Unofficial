@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -106,7 +108,7 @@ public class SubGuiNpcMarketSettings extends GuiNPCInterface
             u = (icon % 10) * 24;
             v = (int) Math.floor((float) icon / 10.0f) * 72;
         }
-        graphics.blit(GuiNPCTrader.ICONS, guiLeft + 180, guiTop + 178, u, v, 24, 24);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiNPCTrader.ICONS, guiLeft + 180, guiTop + 178, (float)(u), (float)(v), 24, 24, 256, 256);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -37,10 +39,10 @@ public class GuiNpcUtil {
                 float scale = (float) pngAnimation.height / (float) pngAnimation.width;
                 drawHeight = (int) (scaleSize / scale);
                 addV = (int) (frame * (float) drawHeight);
-                graphics.pose().scale(1.0f, scale, 1.0f);
+                graphics.pose().scale(1.0f, scale);
             }
         }
-        graphics.blit(textureLocation, 0, 0, textureU, textureV + addV, textureWidth, drawHeight);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, textureLocation, 0, 0, (float)(textureU), (float)(textureV + addV), textureWidth, drawHeight, 256, 256);
     }
 
     public static void load(Identifier textureLocation, boolean isItem) {

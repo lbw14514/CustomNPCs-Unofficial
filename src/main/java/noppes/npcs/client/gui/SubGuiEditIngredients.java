@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
@@ -39,7 +41,7 @@ public class SubGuiEditIngredients extends GuiBasic {
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + 7.0f, guiTop + 16.0f, 0.0f);
         for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 9; j++) { graphics.blit(RESOURCE_SLOT, j * 18, i * 18, 0, 0, 18, 18); }
+            for (int j = 0; j < 9; j++) { graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, j * 18, i * 18, (float)(0), (float)(0), 18, 18, 256, 256); }
         }
         matrixStack.popPose();
 

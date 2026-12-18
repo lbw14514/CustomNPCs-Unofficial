@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import java.util.*;
 import java.util.Map.Entry;
 
@@ -266,7 +268,7 @@ public class GuiNpcManageFactions
       graphics.fillGradient(0, 0, 20, 39, 0xFFA0A0A0, 0xFFA0A0A0);
       if (faction.id > -1) {
          matrixStack.scale(0.5f, 0.305f, 1.0f);
-         graphics.blit(faction.flag, 0, 0, 4, 4, 40, 128);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, faction.flag, 0, 0, (float)(4), (float)(4), 40, 128, 256, 256);
       }
       matrixStack.popPose();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

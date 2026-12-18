@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -75,7 +77,7 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             int lineColor = new Color(0xFF808080).getRGB();
             graphics.fill(140, 92, 200, 130, new Color(0xFF404040).getRGB());
             graphics.fill(141, 93, 199, 129, new Color(0xFF606060).getRGB());
-            graphics.blit(inventory, 140, 120, 0, 80, 16, 10); // eye
+            graphics.blit(RenderPipelines.GUI_TEXTURED, inventory, 140, 120, (float)(0), (float)(80), 16, 10, 256, 256); // eye
             // Borders
             graphics.horizontalLine(4, 170, 132, lineColor);
             graphics.verticalLine(170, 131, 212, lineColor);
@@ -84,11 +86,11 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
                 graphics.verticalLine(58, 108, 132, lineColor);
             }
             matrixStack.translate(7.0f, 135.0f, 0.0f);
-            graphics.blit(inventory, 0, 0, 0, 0, 162, 76); // player inventory
+            graphics.blit(RenderPipelines.GUI_TEXTURED, inventory, 0, 0, (float)(0), (float)(0), 162, 76, 256, 256); // player inventory
             matrixStack.translate(0.0f, -119.0f, 0.0f);
             // Slots
-            for (int i = 1; i < 10; i++) { graphics.blit(GuiBasic.RESOURCE_SLOT, (i / 6) * 54, ((i < 6 ? 0 : -5) + i - 1) * 24, 0, 0, 18, 18); } // main
-            if (builder.getType() == 2) { graphics.blit(GuiBasic.RESOURCE_SLOT, 54, 96, 0, 0, 18, 18); }
+            for (int i = 1; i < 10; i++) { graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, (i / 6) * 54, ((i < 6 ? 0 : -5) + i - 1) * 24, (float)(0), (float)(0), 18, 18, 256, 256); } // main
+            if (builder.getType() == 2) { graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, 54, 96, (float)(0), (float)(0), 18, 18, 256, 256); }
             graphics.horizontalLine(-3, 106, -2, lineColor);
             graphics.verticalLine(106, -13, 117, lineColor);
             matrixStack.popPose();

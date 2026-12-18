@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
+import net.minecraft.client.renderer.RenderPipelines;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -115,9 +117,9 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
       if (role.talents.containsKey(EnumCompanionTalent.ARMOR) || max > 0) {
          for(k = 0; k < 10; ++k) {
             int x = guiLeft + 66 + k * 10;
-            if (k * 2 + 1 < max) { graphics.blit(GUI_ICONS_LOCATION, x, y, 34, 9, 9, 9); }
-            if (k * 2 + 1 == max) { graphics.blit(GUI_ICONS_LOCATION, x, y, 25, 9, 9, 9); }
-            if (k * 2 + 1 > max) { graphics.blit(GUI_ICONS_LOCATION, x, y, 16, 9, 9, 9); }
+            if (k * 2 + 1 < max) { graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y, (float)(34), (float)(9), 9, 9, 256, 256); }
+            if (k * 2 + 1 == max) { graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y, (float)(25), (float)(9), 9, 9, 256, 256); }
+            if (k * 2 + 1 > max) { graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y, (float)(16), (float)(9), 9, 9, 256, 256); }
          }
          y += 10;
       }
@@ -134,9 +136,9 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
       for(i = 0; i < max; ++i) {
          x = guiLeft + 66 + i % 20 * 5;
          int offset = i / 20 * 10;
-         graphics.blit(GUI_ICONS_LOCATION, x, y + offset, 52 + i % 2 * 5, 9, i % 2 == 1 ? 4 : 5, 9);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y + offset, (float)(52 + i % 2 * 5), (float)(9), i % 2 == 1 ? 4 : 5, 9, 256, 256);
          if (k > i) {
-            graphics.blit(GUI_ICONS_LOCATION, x, y + offset, 52 + i % 2 * 5, 0, i % 2 == 1 ? 4 : 5, 9);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y + offset, (float)(52 + i % 2 * 5), (float)(0), i % 2 == 1 ? 4 : 5, 9, 256, 256);
          }
       }
       k = role.foodstats.getFoodLevel();
@@ -146,9 +148,9 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
       }
       for(i = 0; i < 20; ++i) {
          x = guiLeft + 66 + i % 20 * 5;
-         graphics.blit(GUI_ICONS_LOCATION, x, y, 16 + i % 2 * 5, 27, i % 2 == 1 ? 4 : 5, 9);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y, (float)(16 + i % 2 * 5), (float)(27), i % 2 == 1 ? 4 : 5, 9, 256, 256);
          if (k > i) {
-            graphics.blit(GUI_ICONS_LOCATION, x, y, 52 + i % 2 * 5, 27, i % 2 == 1 ? 4 : 5, 9);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_ICONS_LOCATION, x, y, (float)(52 + i % 2 * 5), (float)(27), i % 2 == 1 ? 4 : 5, 9, 256, 256);
          }
       }
    }
