@@ -131,7 +131,7 @@ public class NoppesUtilServer {
    }
 
    public static String runCommand(Entity executer, String name, String command, Player player) {
-      return runCommand(executer.getCommandSenderWorld(), executer.blockPosition(), name, command, player, executer);
+      return runCommand(executer.level(), executer.blockPosition(), name, command, player, executer);
    }
 
    public static String runCommand(final Level level, BlockPos pos, String name, String command, Player player, Entity executer) {

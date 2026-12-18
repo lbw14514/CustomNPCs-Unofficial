@@ -118,7 +118,7 @@ public class SubGuiNpcTransporter extends GuiNPCInterface2
    public void save() {
       if (dataCat.containsKey(scroll.getNormalSelected())) {
          location.pos = player.blockPosition();
-         location.dimension = player.getCommandSenderWorld().dimension();
+         location.dimension = player.level().dimension();
          Packets.sendServer(new SPacketTransportSave(dataCat.get(scroll.getNormalSelected()).id, location.save()));
       }
    }

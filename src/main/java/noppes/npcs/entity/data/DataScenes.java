@@ -239,7 +239,7 @@ public class DataScenes {
          catch (Exception ignored) { }
          UUID uuid = null;
          try { uuid = UUID.fromString(name); } catch (Exception ignored) { }
-         for (Entity entity : ((ServerLevel) npc.getCommandSenderWorld()).getEntities().getAll()) {
+         for (Entity entity : ((ServerLevel) npc.level()).getEntities().getAll()) {
             if (entity instanceof LivingEntity) {
                if (uuid != null && entity.getUUID() == uuid) { return (LivingEntity) entity; }
                if (name.equalsIgnoreCase(entity.getName().getString())) { return (LivingEntity) entity; }

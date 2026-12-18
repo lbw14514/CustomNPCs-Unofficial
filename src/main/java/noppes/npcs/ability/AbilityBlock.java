@@ -21,7 +21,7 @@ public class AbilityBlock extends AbstractAbility implements IAbilityDamaged {
    }
 
    public void handleEvent(NpcEvent.DamagedEvent event) {
-      ServerLevel level = (ServerLevel)this.npc.getCommandSenderWorld();
+      ServerLevel level = (ServerLevel)this.npc.level();
       level.broadcastEntityEvent(this.npc, (byte)29);
       event.setCanceled(true);
       this.endAbility();

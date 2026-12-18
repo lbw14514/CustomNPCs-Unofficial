@@ -55,7 +55,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       setWidth(component.getWidth());
       setHeight(component.getHeight());
       if (component.entityId != -1) {
-         if (minecraft.player != null) { entity = minecraft.player.getCommandSenderWorld().getEntity(component.entityId); }
+         if (minecraft.player != null) { entity = minecraft.player.level().getEntity(component.entityId); }
       } else if (!component.getEntityData().isEmpty()) {
          if (minecraft.level != null) { entity = EntityType.create(component.getEntityData().getMCNBT(), minecraft.level).orElse(null); }
       }
