@@ -13,7 +13,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -291,7 +290,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          String lv = "enchantment.level." + (md.level + 1);
          if (!Component.translatable(lv).getString().equals(lv)) { lv = Component.translatable(lv).getString(); }
          else { lv = "" + (md.level + 1); }
-         graphics.text(font, lv, imageWidth - 6 - (float) font.width(lv), imageHeight - 131, CustomNpcs.MainColor.getRGB(), true);
+         graphics.text(font, lv, (int) (imageWidth - 6 - (float) font.width(lv)), imageHeight - 131, CustomNpcs.MainColor.getRGB(), true);
          if (isMouseHover(mouseX, mouseY, imageWidth - 100, imageHeight - 142, 100, 24)) {
             setHoverText(Component.translatable("market.hover.you.level", "" + (md.level + 1),
                     "" + Math.min(md.xp, mm.xp), "" + mm.xp,
@@ -366,7 +365,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    }
 
    @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (marcet == null) { onClose(); return; }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
@@ -422,12 +421,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          }
          else {
             if (!selectDealData.deal.getProduct().isEmpty()) {
-               ItemStack stack = selectDealData.deal.getProduct().getMCItemStack();
-               noppes.npcs.util.LegacyRenderCompat.noop();
-               matrixStack.scale(32.0f, 32.0f);
-               BakedModel bakedmodel = minecraft.getItemRenderer().getModel(stack, minecraft.level, player, 0);
-               minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), 15728880, OverlayTexture.NO_OVERLAY, bakedmodel);
-            }
+               // 26.1 物品渲染 API 重写 待 Task 8 恢复 3D 物品预览
+         }
          }
          matrixStack.popMatrix();
       }
@@ -556,7 +551,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                break;
             }
          }
-         if (found) { selectDealData.check(player.getInventory().items); }
+         if (found) { selectDealData.check(player.getInventory().getNonEquipmentItems()); }
          else {
             selectDealData = null;
             scrollY = 0;
@@ -623,8 +618,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          PlayerData pd = PlayerData.get(player);
          if (selectDealData.buyMoney > 0 && pd.game.getMoney() < selectDealData.buyMoney) { canBuy.add(3); }
          if (selectDealData.buyDonat > 0 && pd.game.getDonat() < selectDealData.buyDonat) { canBuy.add(7); }
-         if (!Util.instance.canRemoveItems(player.getInventory().items, selectDealData.buyItems, selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canBuy.add(4); }
-         if (!selectDealData.deal.isCase() && !Util.instance.canAddItemAfterRemoveItems(player.getInventory().items, selectDealData.main, selectDealData.buyItems, selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canBuy.add(5); }
+         if (!Util.instance.canRemoveItems(player.getInventory().getNonEquipmentItems(), selectDealData.buyItems, selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canBuy.add(4); }
+         if (!selectDealData.deal.isCase() && !Util.instance.canAddItemAfterRemoveItems(player.getInventory().getNonEquipmentItems(), selectDealData.main, selectDealData.buyItems, selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canBuy.add(5); }
          Map<ItemStack, Integer> mainItem = new LinkedHashMap<>();
          mainItem.put(selectDealData.main, selectDealData.count);
          if (marcet.isLimited && !selectDealData.deal.isCase() && !Util.instance.canRemoveItems(marcet.inventory, mainItem, selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canBuy.add(8); }
@@ -648,7 +643,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          if (!selectDealData.deal.availability.isAvailable(player)) { canSell.add(2); }
          Map<ItemStack, Integer> mainItem = new HashMap<>();
          mainItem.put(selectDealData.main, selectDealData.count);
-         if (!selectDealData.main.isEmpty()  && !Util.instance.canRemoveItems(player.getInventory().items, mainItem,  selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canSell.add(3); }
+         if (!selectDealData.main.isEmpty()  && !Util.instance.canRemoveItems(player.getInventory().getNonEquipmentItems(), mainItem,  selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canSell.add(3); }
          if (marcet.isLimited) {
             if (selectDealData.sellMoney > marcet.money) { canSell.add(4); }
             if (!selectDealData.sellItems.isEmpty() && !Util.instance.canRemoveItems(marcet.inventory,  selectDealData.sellItems, selectDealData.ignoreDamage, selectDealData.ignoreNBT)) { canSell.add(5); }
@@ -882,8 +877,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          CHEST_TOP = ModelBuffer.getParameterizedModel(objCase, List.of("top"), materialTextures, true, 0);
       }
 
-      @Override
-      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+@Override
+ void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          LegacyRenderCompat.noop();
          GuiNPCTrader parent = (GuiNPCTrader) listener;
@@ -1096,9 +1091,9 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
       @Override
       public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-         if (active && visible && isValidClickButton(mouseButton) && isHovered) {
+         if (active && visible && isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)) && isHovered) {
             playDownSound(mc.getSoundManager());
-            onClick(mouseX, mouseY);
+            handleOnClick(mouseX, mouseY);
             return true;
          }
          return false;
@@ -1125,7 +1120,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          int state = 0;
@@ -1167,7 +1162,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          hoverL = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + 20 && mouseY < getY() + height;
@@ -1210,8 +1205,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          setBordered(false);
       }
 
-      @Override
-      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+@Override
+ void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!enabled || !visible) { return; }
          setTextColor(getTextColor());
          int x = getX() - 3;
@@ -1226,7 +1221,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, x, y + 10, (float)(0), (float)(state + 18), w0, 10, 256, 256); // left down
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, x + w0, y, (float)(256 - w1), (float)(state), w1, 10, 256, 256); // right up
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, x + w0, y + 10, (float)(256 - w1), (float)(state + 18), w1, 10, 256, 256); // right down
-         super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+         super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
          if (isHovered && !hoverText.isEmpty() && listener != null) { listener.setHoverText(hoverText); }
       }
 

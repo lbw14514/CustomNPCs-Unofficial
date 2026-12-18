@@ -110,5 +110,15 @@ public class ModelBuffer {
             MODELS.remove(key);
         }
     }
+   // GUI 2D 矩阵只做占位 不计入 OBJ 模型渲染
+   public static void render(Identifier modelLocation, org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay) {
+      noppes.npcs.util.LegacyRenderCompat.noop();
+   }
 
-}
+   public static void render(org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, Identifier modelLocation, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay, int colorMask) {
+      noppes.npcs.util.LegacyRenderCompat.noop();
+   }
+
+   public static void render(Object model, org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay) {
+      noppes.npcs.util.LegacyRenderCompat.noop();
+   }}
