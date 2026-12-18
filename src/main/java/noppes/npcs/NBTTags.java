@@ -379,21 +379,21 @@ public class NBTTags {
       if (tag1.getId() != tag2.getId()) { return true; }
       return switch (tag1.getId()) {
          case 1 -> // TAG_BYTE
-                 ((ByteTag) tag1).getAsByte() != ((ByteTag) tag2).getAsByte();
+                 ((ByteTag) tag1).byteValue() != ((ByteTag) tag2).byteValue();
          case 2 -> // TAG_SHORT
-                 ((ShortTag) tag1).getAsShort() != ((ShortTag) tag2).getAsShort();
+                 ((ShortTag) tag1).shortValue() != ((ShortTag) tag2).shortValue();
          case 3 -> // TAG_INT
-                 ((IntTag) tag1).getAsInt() != ((IntTag) tag2).getAsInt();
+                 ((IntTag) tag1).intValue() != ((IntTag) tag2).intValue();
          case 4 -> // TAG_LONG
-                 ((LongTag) tag1).getAsLong() != ((LongTag) tag2).getAsLong();
+                 ((LongTag) tag1).longValue() != ((LongTag) tag2).longValue();
          case 5 -> // TAG_FLOAT
-                 Float.floatToIntBits(((FloatTag) tag1).getAsFloat()) != Float.floatToIntBits(((FloatTag) tag2).getAsFloat());
+                 Float.floatToIntBits(((FloatTag) tag1).floatValue()) != Float.floatToIntBits(((FloatTag) tag2).floatValue());
          case 6 -> // TAG_DOUBLE
-                 Double.doubleToLongBits(((DoubleTag) tag1).getAsDouble()) != Double.doubleToLongBits(((DoubleTag) tag2).getAsDouble());
+                 Double.doubleToLongBits(((DoubleTag) tag1).doubleValue()) != Double.doubleToLongBits(((DoubleTag) tag2).doubleValue());
          case 7 -> // TAG_BYTE_ARRAY
                  !Arrays.equals(((ByteArrayTag) tag1).getAsByteArray(), ((ByteArrayTag) tag2).getAsByteArray());
          case 8 -> // TAG_STRING
-                 !tag1.getAsString().equals(tag2.getAsString());
+                 !((StringTag) tag1).asString().orElse("").equals(((StringTag) tag2).asString().orElse(""));
          case 9 -> // TAG_LIST
                  notCompareNBTLists((ListTag) tag1, (ListTag) tag2);
          case 10 -> // TAG_COMPOUND

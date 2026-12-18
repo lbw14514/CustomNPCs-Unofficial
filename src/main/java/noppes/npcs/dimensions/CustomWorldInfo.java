@@ -102,14 +102,14 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
             ));
         }
         // knownServerBrands
-        if (nbt.contains("ServerBrands") && ((ListTag) Objects.requireNonNull(nbt.get("ServerBrands"))).getElementType() == Tag.TAG_STRING) {
+        if (nbt.contains("ServerBrands") && noppes.npcs.util.TagUtil.elementType((ListTag) Objects.requireNonNull(nbt.get("ServerBrands"))) == Tag.TAG_STRING) {
             ListTag known = nbt.getListOrEmpty("ServerBrands");
             String[] knownIn = new String[known.size()];
             for (int i = 0; i < known.size(); i++) { knownIn[i] = known.getStringOr(i, ""); }
             setMCKnownServerBrands(knownIn);
         }
         // removedFeatureFlags
-        if (nbt.contains("removed_features") && ((ListTag) Objects.requireNonNull(nbt.get("removed_features"))).getElementType() == Tag.TAG_STRING) {
+        if (nbt.contains("removed_features") && noppes.npcs.util.TagUtil.elementType((ListTag) Objects.requireNonNull(nbt.get("removed_features"))) == Tag.TAG_STRING) {
             ListTag flags = nbt.getListOrEmpty("removed_features");
             String[] flagIn = new String[flags.size()];
             for (int i = 0; i < flags.size(); i++) { flagIn[i] = flags.getStringOr(i, ""); }

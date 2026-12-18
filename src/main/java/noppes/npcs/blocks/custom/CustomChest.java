@@ -64,7 +64,7 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
         nbtData = nbtBlock;
         isChest = nbtBlock.contains("IsChest") && nbtBlock.getBooleanOr("IsChest", false);
 
-        if (nbtBlock.get("AABB") instanceof ListTag tagList && tagList.getElementType() == (byte) 6 && tagList.size() > 5) {
+        if (nbtBlock.get("AABB") instanceof ListTag tagList && noppes.npcs.util.TagUtil.elementType(tagList) == (byte) 6 && tagList.size() > 5) {
             SHAPE = Shapes.create(new AABB(tagList.getDoubleOr(0, 0.0d), tagList.getDoubleOr(1, 0.0d), tagList.getDoubleOr(2, 0.0d),
                     tagList.getDoubleOr(3, 0.0d), tagList.getDoubleOr(4, 0.0d), tagList.getDoubleOr(5, 0.0d)));
         }

@@ -75,9 +75,9 @@ public class VersionCompatibility {
          if (npc.npcVersion == 12) {
             list = compound.getListOrEmpty("StartPos");
             if (list.size() == 3) {
-               int x = ((IntTag)list.remove(1)).getAsInt();
-               int y = ((IntTag)list.remove(0)).getAsInt();
-               int z = ((IntTag)list.remove(2)).getAsInt();
+               int x = ((IntTag)list.remove(1)).intValue();
+               int y = ((IntTag)list.remove(0)).intValue();
+               int z = ((IntTag)list.remove(2)).intValue();
                compound.putIntArray("StartPosNew", new int[] {x, y, z});
             }
          }

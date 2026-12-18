@@ -288,7 +288,7 @@ public class CustomAnimationHandler {
                 }
             }
             else if (tagType == 9) { // NEW version
-                int listType = ((ListTag) Objects.requireNonNull(nbtCategory.get("Animations"))).getElementType();
+                int listType = noppes.npcs.util.TagUtil.elementType((ListTag) Objects.requireNonNull(nbtCategory.get("Animations")));
                 if (listType == 10 && entity != null && !entity.level().isClientSide()) { // OLD in main CNPCs mod
                     for (int i = 0; i < nbtCategory.getListOrEmpty("Animations").size(); i++) {
                         CompoundTag nbt = nbtCategory.getListOrEmpty("Animations").getCompoundOrEmpty(i);

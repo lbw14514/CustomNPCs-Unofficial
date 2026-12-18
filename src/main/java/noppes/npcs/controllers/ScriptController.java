@@ -585,7 +585,7 @@ public class ScriptController {
                tag = constants.get("Functions");
                if (!(tag instanceof CompoundTag)) {
                   // Check OLD data:
-                  if (tag instanceof ListTag && ((ListTag) tag).getElementType() == 8) {
+                  if (tag instanceof ListTag && noppes.npcs.util.TagUtil.elementType((ListTag) tag) == 8) {
                      ListTag list = ((ListTag) tag).copy();
                      constants.put("Functions", new CompoundTag());
                      constants.getCompoundOrEmpty("Functions").put("ecmascript", list);

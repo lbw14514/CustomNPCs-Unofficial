@@ -366,22 +366,22 @@ public class ScriptContainer {
       Object value = null;
       switch (tag.getId()) {
          case 1:
-            value = ((ByteTag) tag).getAsByte();
+            value = ((ByteTag) tag).byteValue();
             break;
          case 2:
-            value = ((ShortTag) tag).getAsShort();
+            value = ((ShortTag) tag).shortValue();
             break;
          case 3:
-            value = ((IntTag) tag).getAsInt();
+            value = ((IntTag) tag).intValue();
             break;
          case 4:
-            value = ((LongTag) tag).getAsLong();
+            value = ((LongTag) tag).longValue();
             break;
          case 5:
-            value = ((FloatTag) tag).getAsFloat();
+            value = ((FloatTag) tag).floatValue();
             break;
          case 6:
-            value = ((DoubleTag) tag).getAsDouble();
+            value = ((DoubleTag) tag).doubleValue();
             break;
          case 7:
             value = ((ByteArrayTag) tag).getAsByteArray();

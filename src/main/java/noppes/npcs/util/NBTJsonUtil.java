@@ -113,15 +113,15 @@ public class NBTJsonUtil {
          } else {
             json.cut(1);
             int i;
-            if (list.getElementType() == 3) {
+            if (noppes.npcs.util.TagUtil.elementType(list) == 3) {
                int[] arr = new int[list.size()];
 
                for(i = 0; !list.isEmpty(); ++i) {
-                  arr[i] = ((IntTag)list.remove(0)).getAsInt();
+                  arr[i] = ((IntTag)list.remove(0)).intValue();
                }
 
                return new IntArrayTag(arr);
-            } else if (list.getElementType() == 1) {
+            } else if (noppes.npcs.util.TagUtil.elementType(list) == 1) {
                byte[] arr = new byte[list.size()];
 
                for(i = 0; !list.isEmpty(); ++i) {
@@ -129,7 +129,7 @@ public class NBTJsonUtil {
                }
 
                return new ByteArrayTag(arr);
-            } else if (list.getElementType() != 4) {
+            } else if (noppes.npcs.util.TagUtil.elementType(list) != 4) {
                return list;
             } else {
                long[] arr = new long[list.size()];
@@ -300,17 +300,17 @@ public class NBTJsonUtil {
       } else if (tag instanceof StringTag) {
          return new JsonPrimitive(tag.getAsString());
       } else if (tag instanceof ByteTag) {
-         return new JsonPrimitive(((ByteTag) tag).getAsByte());
+         return new JsonPrimitive(((ByteTag) tag).byteValue());
       } else if (tag instanceof ShortTag) {
-         return new JsonPrimitive(((ShortTag) tag).getAsShort());
+         return new JsonPrimitive(((ShortTag) tag).shortValue());
       } else if (tag instanceof IntTag) {
-         return new JsonPrimitive(((IntTag) tag).getAsInt());
+         return new JsonPrimitive(((IntTag) tag).intValue());
       } else if (tag instanceof LongTag) {
-         return new JsonPrimitive(((LongTag) tag).getAsLong());
+         return new JsonPrimitive(((LongTag) tag).longValue());
       } else if (tag instanceof FloatTag) {
-         return new JsonPrimitive(((FloatTag) tag).getAsFloat());
+         return new JsonPrimitive(((FloatTag) tag).floatValue());
       } else if (tag instanceof DoubleTag) {
-         return new JsonPrimitive(((DoubleTag) tag).getAsDouble());
+         return new JsonPrimitive(((DoubleTag) tag).doubleValue());
       }
       throw new IllegalArgumentException("Unsupported tag type: " + tag.getClass().getSimpleName());
    }

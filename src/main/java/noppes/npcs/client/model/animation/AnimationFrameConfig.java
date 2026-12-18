@@ -197,7 +197,7 @@ public class AnimationFrameConfig implements IAnimationFrame {
                 this.parts.put(p, new PartConfig(p, AnimationFrameConfig.getPartType(p)));
             }
         }
-        if (compound.contains("Motion") && ((ListTag) Objects.requireNonNull(compound.get("Motion"))).getElementType() == 5) {
+        if (compound.contains("Motion") && noppes.npcs.util.TagUtil.elementType((ListTag) Objects.requireNonNull(compound.get("Motion"))) == 5) {
             for (int i = 0; i < 3 && i < compound.getListOrEmpty("Motion").size(); i++) {
                 motions[i] = compound.getListOrEmpty("Motion").getFloatOr(i, 0.0f);
             }

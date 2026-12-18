@@ -50,7 +50,7 @@ public class CustomBlock extends Block implements ICustomElement {
         super(property);
         nbtData = nbtBlock;
 
-        if (nbtBlock.get("AABB") instanceof ListTag tagList && tagList.getElementType() == (byte) 6 && tagList.size() > 5) {
+        if (nbtBlock.get("AABB") instanceof ListTag tagList && noppes.npcs.util.TagUtil.elementType(tagList) == (byte) 6 && tagList.size() > 5) {
             double[] v = new double[] { 0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D };
             for (int i = 0; i < 6; i++) {
                 double s = i < 3 ? 0.0d : 1.0d;
