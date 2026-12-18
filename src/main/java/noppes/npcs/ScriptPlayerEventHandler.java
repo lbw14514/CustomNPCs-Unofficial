@@ -63,16 +63,15 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInte
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem;
+import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.level.LevelEvent.CreateSpawnPosition;
 import net.neoforged.bus.EventBus;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.GenericEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.LogicalSide;
-import net.neoforged.neoforge.network.NetworkEvent.ClientCustomPayloadEvent;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.api.entity.IPlayer;
@@ -98,7 +97,6 @@ import noppes.npcs.entity.data.Resistances;
 import noppes.npcs.items.ItemBoundary;
 import noppes.npcs.items.ItemNbtBook;
 import noppes.npcs.items.ItemScripted;
-import noppes.npcs.mixin.minecraftforge.event.entity.living.ILivingAttackEventMixin;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.*;
 import noppes.npcs.packets.server.SPacketContainerOpen;
@@ -423,13 +421,12 @@ public class ScriptPlayerEventHandler {
    }
 
    @SubscribeEvent
-   public void cnpcBreak(BreakEvent event) {
+   public void cnpcBreak(BreakBlockEvent event) {
       if (event.getPlayer().level().isClientSide() || !(event.getLevel() instanceof ServerLevel)) { return; }
       CustomNpcs.debugData.start(event.getPlayer());
       PlayerEvent.BreakEvent breakEvent = new PlayerEvent.BreakEvent(PlayerData.get(event.getPlayer()).getIPlayer(),
-              Objects.requireNonNull(NpcAPI.Instance()).getIBlock((ServerLevel)event.getLevel(), event.getPos()), event.getExpToDrop());
+              Objects.requireNonNull(NpcAPI.Instance()).getIBlock((ServerLevel)event.getLevel(), event.getPos()), 0);
       event.setCanceled(EventHooks.onPlayerBreak(breakEvent));
-      event.setExpToDrop(breakEvent.exp);
       CustomNpcs.debugData.end(event.getPlayer());
    }
 
@@ -475,18 +472,20 @@ public class ScriptPlayerEventHandler {
    }
 
    @SubscribeEvent
-   public void cnpcItemPickup(EntityItemPickupEvent event) {
-      if (!(event.getEntity().level() instanceof ServerLevel)) { return; }
-      CustomNpcs.debugData.start(event.getEntity());
-      PlayerData data = PlayerData.get(event.getEntity());
+   public void cnpcItemPickup(ItemEntityPickupEvent.Pre event) {
+      if (!(event.getPlayer().level() instanceof ServerLevel)) { return; }
+      CustomNpcs.debugData.start(event.getPlayer());
+      PlayerData data = PlayerData.get(event.getPlayer());
       CustomNPCsScheduler.runTack(() -> {
          for (QuestData qd : data.questData.activeQuests.values()) {
-            data.questData.checkQuestCompletion(event.getEntity(), qd);
+            data.questData.checkQuestCompletion(event.getPlayer(), qd);
          }
       }, 150);
-      event.setCanceled(EventHooks.onPlayerPickUp(new PlayerEvent.PickUpEvent(data.getIPlayer(),
-              Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(event.getItem().getItem()))));
-      CustomNpcs.debugData.end(event.getEntity());
+      if (EventHooks.onPlayerPickUp(new PlayerEvent.PickUpEvent(data.getIPlayer(),
+              Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(event.getItemEntity().getItem())))) {
+         event.setCanPickup(net.minecraft.util.TriState.FALSE);
+      }
+      CustomNpcs.debugData.end(event.getPlayer());
    }
 
    @SubscribeEvent
@@ -522,7 +521,7 @@ public class ScriptPlayerEventHandler {
    }
 
    @SubscribeEvent
-   public void cnpcLivingHurt(LivingHurtEvent event) {
+   public void cnpcLivingHurt(LivingIncomingDamageEvent event) {
       if (!(event.getEntity().level() instanceof ServerLevel)) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       Entity source = NoppesUtilServer.getDamageSource(event.getSource());
@@ -546,7 +545,7 @@ public class ScriptPlayerEventHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOW)
-   public void cnpcLivingAttack(LivingAttackEvent event) {
+   public void cnpcLivingAttack(LivingIncomingDamageEvent event) {
       if (!(event.getEntity().level() instanceof ServerLevel)) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       Entity source = NoppesUtilServer.getDamageSource(event.getSource());
@@ -557,7 +556,7 @@ public class ScriptPlayerEventHandler {
          ItemStack item = player.getMainHandItem();
          IEntity<?> target = Objects.requireNonNull(NpcAPI.Instance()).getIEntity(event.getEntity());
          event.setCanceled(EventHooks.onPlayerAttack(new PlayerEvent.AttackEvent(data.getIPlayer(), target, event.getSource())));
-         if (event.isCanceled()) { ((ILivingAttackEventMixin) event).setAmount(0.0f); }
+         if (event.isCanceled()) { event.setAmount(0.0f); }
          if (item.getItem() == CustomItems.scripted_item && !event.isCanceled()) {
             ItemScriptedWrapper isw = ItemScripted.GetWrapper(item);
             ItemEvent.AttackEvent itemEvent = new ItemEvent.AttackEvent(isw, data.getIPlayer(), target, event.getSource());
@@ -756,9 +755,9 @@ public class ScriptPlayerEventHandler {
          while(iteratorClasses.hasNext()) {
             c = iteratorClasses.next();
             try {
-               if (!GenericEvent.class.isAssignableFrom(c) && !EntityConstructing.class.isAssignableFrom(c) &&
+               if (!EntityEvent.class.isAssignableFrom(c) && !EntityEvent.EntityConstructing.class.isAssignableFrom(c) &&
                        !CreateSpawnPosition.class.isAssignableFrom(c) && !RenderFrameEvent.class.isAssignableFrom(c) &&
-                       !ClientTickEvent.class.isAssignableFrom(c) && !ClientCustomPayloadEvent.class.isAssignableFrom(c) && !ItemTooltipEvent.class.isAssignableFrom(c)) {
+                       !net.neoforged.neoforge.client.event.ClientTickEvent.class.isAssignableFrom(c) && !ItemTooltipEvent.class.isAssignableFrom(c)) {
                   String eventName = ForgeEventHandler.getEventName(c);
                   String className = c.getName().toLowerCase();
                   if (side == Dist.DEDICATED_SERVER) {
