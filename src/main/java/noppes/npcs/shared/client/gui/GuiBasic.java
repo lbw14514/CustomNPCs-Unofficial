@@ -209,15 +209,40 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    @Override
    public boolean mouseButtonEvent(GuiButtonNop button, int mouseButton) { return false; }
-
    @Override
-   public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
-      return wrapper.mouseScrolled(mouseX, mouseY, scrolled) || super.mouseScrolled(mouseX, mouseY, scrolled);
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
    }
 
    @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
+      return wrapper.mouseScrolled(mouseX, mouseY, scrolled) || super.mouseScrolled(mouseX, mouseY, 0.0D, scrolled);
+   }
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-      boolean bo = wrapper.mouseClicked(mouseX, mouseY, mouseButton) || super.mouseClicked(mouseX, mouseY, mouseButton);
+      boolean bo = wrapper.mouseClicked(mouseX, mouseY, mouseButton) || super.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
       if (GuiTextFieldNop.getActive() != null) {
          for (IComponentGui component : wrapper.components) {
             if (component instanceof GuiTextArea area) {
@@ -228,15 +253,11 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       }
       return bo;
    }
-
-   @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
-      return wrapper.mouseDragged(mouseX, mouseY, mouseButton, dx, dy) || super.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+      return wrapper.mouseDragged(mouseX, mouseY, mouseButton, dx, dy) || super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
    }
-
-   @Override
    public boolean mouseReleased(double x, double y, int mouseButton) {
-      return wrapper.mouseReleased(x, y, mouseButton) || super.mouseReleased(x, y, mouseButton);
+      return wrapper.mouseReleased(x, y, mouseButton) || super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
    }
 
    @Override
@@ -257,16 +278,12 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    @Override
    public void subGuiClosed(Screen subgui) { }
-
-   @Override
    public boolean charTyped(char c, int i) {
-      return wrapper.charTyped(c, i) || super.charTyped(c, i);
+      return wrapper.charTyped(c, i) || super.charTyped(new net.minecraft.client.input.CharacterEvent((int) c));
    }
-
-   @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       checkAltH();
-      return wrapper.keyPressed(keyCode, scanCode, modifiers) || super.keyPressed(keyCode, scanCode, modifiers);
+      return wrapper.keyPressed(keyCode, scanCode, modifiers) || super.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers));
    }
 
    @Override

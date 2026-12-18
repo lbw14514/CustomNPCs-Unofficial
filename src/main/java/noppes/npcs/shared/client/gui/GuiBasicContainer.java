@@ -89,15 +89,40 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
 
    @Override
    public void containerTick() { wrapper.tick(); }
-
    @Override
-   public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
-      return wrapper.mouseScrolled(mouseX, mouseY, scrolled) || super.mouseScrolled(mouseX, mouseY, scrolled);
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
    }
 
    @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
+      return wrapper.mouseScrolled(mouseX, mouseY, scrolled) || super.mouseScrolled(mouseX, mouseY, 0.0D, scrolled);
+   }
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-      boolean bo  = wrapper.mouseClicked(mouseX, mouseY, mouseButton) || super.mouseClicked(mouseX, mouseY, mouseButton);
+      boolean bo  = wrapper.mouseClicked(mouseX, mouseY, mouseButton) || super.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
       if (GuiTextFieldNop.getActive() != null) {
          for (IComponentGui component : wrapper.components) {
             if (component instanceof GuiTextArea area) {
@@ -108,22 +133,18 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       }
       return bo;
    }
-
-   @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
       if (wrapper.mouseDragged(mouseX, mouseY, mouseButton, dx, dy)) {
          return true;
       } else if (getFocused() != null && isDragging() && mouseButton == 0) {
-         getFocused().mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+         getFocused().mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
          return true;
       } else {
-         return super.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+         return super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
       }
    }
-
-   @Override
    public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
-      return wrapper.mouseReleased(mouseX, mouseY, mouseButton) || super.mouseReleased(mouseX, mouseY, mouseButton);
+      return wrapper.mouseReleased(mouseX, mouseY, mouseButton) || super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
    }
 
    @Nullable
@@ -134,14 +155,10 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
 
    @Override
    public GuiWrapper getWrapper() { return wrapper; }
-
-   @Override
-   public boolean charTyped(char c, int i) { return wrapper.charTyped(c, i) || super.charTyped(c, i); }
-
-   @Override
+   public boolean charTyped(char c, int i) { return wrapper.charTyped(c, i) || super.charTyped(new net.minecraft.client.input.CharacterEvent((int) c)); }
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       GuiBasic.checkAltH();
-      return wrapper.keyPressed(keyCode, scanCode, modifiers) || super.keyPressed(keyCode, scanCode, modifiers);
+      return wrapper.keyPressed(keyCode, scanCode, modifiers) || super.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers));
    }
 
    @Override
