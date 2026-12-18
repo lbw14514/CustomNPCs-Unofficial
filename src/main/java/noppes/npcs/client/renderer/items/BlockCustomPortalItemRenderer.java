@@ -79,40 +79,40 @@ public class BlockCustomPortalItemRenderer extends BlockEntityWithoutLevelRender
         float r = 1.0F, g = 1.0F, b = 1.0F, a = 1.0F;
         switch (face) {
             case SOUTH -> {
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, minY, maxZ, r, g, b, a, 0, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, minY, maxZ, r, g, b, a, 1, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, maxY, maxZ, r, g, b, a, 1, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, maxY, maxZ, r, g, b, a, 0, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, minY, maxZ, r, g, b, a, 0, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, minY, maxZ, r, g, b, a, 1, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, maxY, maxZ, r, g, b, a, 1, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, maxY, maxZ, r, g, b, a, 0, 1, light, overlay);
             }
             case NORTH -> {
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, maxY, minZ, r, g, b, a, 0, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, maxY, minZ, r, g, b, a, 1, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, minY, minZ, r, g, b, a, 1, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, minY, minZ, r, g, b, a, 0, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, maxY, minZ, r, g, b, a, 0, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, maxY, minZ, r, g, b, a, 1, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, minY, minZ, r, g, b, a, 1, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, minY, minZ, r, g, b, a, 0, 0, light, overlay);
             }
             case EAST -> {
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, maxY, minZ, r, g, b, a, 0, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, maxY, maxZ, r, g, b, a, 1, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, minY, maxZ, r, g, b, a, 1, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, minY, minZ, r, g, b, a, 0, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, maxY, minZ, r, g, b, a, 0, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, maxY, maxZ, r, g, b, a, 1, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, minY, maxZ, r, g, b, a, 1, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, minY, minZ, r, g, b, a, 0, 1, light, overlay);
             }
             case WEST -> {
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, minY, minZ, r, g, b, a, 0, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, minY, maxZ, r, g, b, a, 1, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, maxY, maxZ, r, g, b, a, 1, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, maxY, minZ, r, g, b, a, 0, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, minY, minZ, r, g, b, a, 0, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, minY, maxZ, r, g, b, a, 1, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, maxY, maxZ, r, g, b, a, 1, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, maxY, minZ, r, g, b, a, 0, 0, light, overlay);
             }
             case UP -> {
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, maxY, maxZ, r, g, b, a, 0, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, maxY, maxZ, r, g, b, a, 1, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, maxY, minZ, r, g, b, a, 1, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, maxY, minZ, r, g, b, a, 0, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, maxY, maxZ, r, g, b, a, 0, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, maxY, maxZ, r, g, b, a, 1, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, maxY, minZ, r, g, b, a, 1, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, maxY, minZ, r, g, b, a, 0, 0, light, overlay);
             }
             case DOWN -> {
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, minY, minZ, r, g, b, a, 0, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, minY, minZ, r, g, b, a, 1, 0, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, maxX, minY, maxZ, r, g, b, a, 1, 1, light, overlay);
-                BlockPortalRenderer.addVertex(consumer, matrix, minX, minY, maxZ, r, g, b, a, 0, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, minY, minZ, r, g, b, a, 0, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, minY, minZ, r, g, b, a, 1, 0, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, maxX, minY, maxZ, r, g, b, a, 1, 1, light, overlay);
+                BlockPortalRenderer.vertex(consumer, matrix, minX, minY, maxZ, r, g, b, a, 0, 1, light, overlay);
             }
         }
     }
