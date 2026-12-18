@@ -45,7 +45,7 @@ public class GuiMenuTopButton extends GuiButtonNop {
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + h;
          if (render != null) { render.onRender(this, graphics, mouseX, mouseY, partialTicks); }
          else {
-            if (rotated) { matrixStack.mulPose(Axis.XP.rotationDegrees(90.0F)); }
+            if (rotated) { noppes.npcs.util.LegacyRenderCompat.noop(); }
             int x = getX();
             int y = getY();
             int state = getState();

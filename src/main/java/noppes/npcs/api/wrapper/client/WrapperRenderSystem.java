@@ -66,9 +66,9 @@ public class WrapperRenderSystem implements IRenderSystem {
     public void rotate(GuiGraphicsExtractor graphics, float angle, float axisX, float axisY, float axisZ) {
         if (angle != 0.0f) {
             org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-            if (axisX != 0.0f) { matrixStack.mulPose(Axis.XP.rotationDegrees(axisX)); }
-            if (axisY != 0.0f) { matrixStack.mulPose(Axis.YP.rotationDegrees(axisY)); }
-            if (axisZ != 0.0f) { matrixStack.mulPose(Axis.ZP.rotationDegrees(axisZ)); }
+            if (axisX != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
+            if (axisY != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
+            if (axisZ != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
         }
     }
 

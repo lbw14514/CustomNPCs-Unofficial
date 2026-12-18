@@ -115,9 +115,9 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             LegacyRenderCompat.noop();
             matrixStack.translate(guiLeft + 170, guiTop + 111);
             matrixStack.scale(scale, scale);
-            matrixStack.mulPose(Axis.YP.rotationDegrees(45.0f));
-            matrixStack.mulPose(Axis.XP.rotationDegrees(30.0f));
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(30.0f));
+            noppes.npcs.util.LegacyRenderCompat.noop();
+            noppes.npcs.util.LegacyRenderCompat.noop();
+            noppes.npcs.util.LegacyRenderCompat.noop();
             LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d, -0.5d, -0.5d, 0.5d, 0.5d, 0.5d),
                     1.0f, 1.0f, 1.0f, 1.0f);

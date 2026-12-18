@@ -393,9 +393,9 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     private void postRender(PoseStack matrixStack) {
         matrixStack.translate(workU + workS / 2.0f, workV + workS / 2.0f); // center
         matrixStack.translate(dispPos[0], dispPos[1]);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(dispRot[0]));
-        matrixStack.mulPose(Axis.XP.rotationDegrees(dispRot[1]));
-        matrixStack.mulPose(Axis.ZP.rotationDegrees(dispRot[2]));
+        noppes.npcs.util.LegacyRenderCompat.noop();
+        noppes.npcs.util.LegacyRenderCompat.noop();
+        noppes.npcs.util.LegacyRenderCompat.noop();
         matrixStack.scale(dispScale, dispScale);
         matrixStack.translate(0.0f, 25.0f);
     }

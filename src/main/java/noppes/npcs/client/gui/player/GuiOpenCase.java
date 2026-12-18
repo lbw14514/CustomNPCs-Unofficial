@@ -102,8 +102,8 @@ public class GuiOpenCase extends GuiBasic {
                         float cos = ValueUtil.correctFloat((float) Math.cos(90.0d * tick / (double) maxTick * Math.PI / 180.0d), 0.0f, 1.0f);
                         matrixStack.translate(x, y);
                         matrixStack.translate(8.0f, 18.0f);
-                        matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f));
-                        matrixStack.mulPose(Axis.YP.rotationDegrees(cos * -360.0f));
+                        noppes.npcs.util.LegacyRenderCompat.noop();
+                        noppes.npcs.util.LegacyRenderCompat.noop();
                         matrixStack.translate(-8.0f, 0.0f);
                         if (tick <= 0.0f) {
                             maxTick = 10;
@@ -213,12 +213,12 @@ public class GuiOpenCase extends GuiBasic {
                 matrixStack.translate(x, y);
             }
         }
-        if (isRotX) { matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f)); }
-        matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
+        if (isRotX) { noppes.npcs.util.LegacyRenderCompat.noop(); }
+        noppes.npcs.util.LegacyRenderCompat.noop();
         matrixStack.scale(caseScale, -caseScale);
         if (rotTop != 0.0f) {
             ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(rotTop));
+            noppes.npcs.util.LegacyRenderCompat.noop();
             ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
         else { ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }

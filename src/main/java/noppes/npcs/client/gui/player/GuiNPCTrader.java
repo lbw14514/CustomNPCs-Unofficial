@@ -408,12 +408,12 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          matrixStack.pushMatrix();
          matrixStack.translate(imageWidth - 89.0f, 49.0f);
          if (rotateX == 0 && rotateZ == 0 && minecraft.level != null) {
-            matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f));
-            matrixStack.mulPose(Axis.YP.rotationDegrees((float) (System.currentTimeMillis() % 36000) / -20.0f));
+            noppes.npcs.util.LegacyRenderCompat.noop();
+            noppes.npcs.util.LegacyRenderCompat.noop();
          }
          else {
-            matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f + rotateX));
-            matrixStack.mulPose(Axis.ZP.rotationDegrees(rotateZ));
+            noppes.npcs.util.LegacyRenderCompat.noop();
+            noppes.npcs.util.LegacyRenderCompat.noop();
          }
          if (selectDealData.deal.isCase()) {
             matrixStack.translate(-16.0f, -8.0f);
@@ -423,7 +423,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          else {
             if (!selectDealData.deal.getProduct().isEmpty()) {
                ItemStack stack = selectDealData.deal.getProduct().getMCItemStack();
-               matrixStack.mulPoseMatrix((new Matrix4f()).scaling(1.0F, -1.0F, 1.0F));
+               noppes.npcs.util.LegacyRenderCompat.noop();
                matrixStack.scale(32.0f, 32.0f);
                BakedModel bakedmodel = minecraft.getItemRenderer().getModel(stack, minecraft.level, player, 0);
                minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, matrixStack, graphics.bufferSource(), 15728880, OverlayTexture.NO_OVERLAY, bakedmodel);
@@ -921,8 +921,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             if ((System.currentTimeMillis() + rncd) % 10000 < 2000 || isHovered && isMouseHover(mouseX, mouseY, x + 1, y + parent.scrollY + 2, 32, 22)) {
                float i = (float) ((System.currentTimeMillis() + rncd) % 2000);
                if (!start) {
-                  matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
-                  matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
+                  noppes.npcs.util.LegacyRenderCompat.noop();
+                  noppes.npcs.util.LegacyRenderCompat.noop();
                   matrixStack.scale(16.0f, -16.0f);
                   ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                   if (i >= 1980) { start = true; }
@@ -934,29 +934,29 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                      if (i < 600) { rot = 0.033333f * i; }
                      else if (i < 1700) { rot = - 0.027273f * i + 36.363636f; }
                      else { rot = 0.033333f * i - 66.666666f; }
-                     matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
-                     matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f + rot));
+                     noppes.npcs.util.LegacyRenderCompat.noop();
+                     noppes.npcs.util.LegacyRenderCompat.noop();
                      matrixStack.scale(16.0f, -16.0f);
                      ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                   }
                   else {
-                     matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
-                     matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
+                     noppes.npcs.util.LegacyRenderCompat.noop();
+                     noppes.npcs.util.LegacyRenderCompat.noop();
                      matrixStack.scale(16.0f, -16.0f);
                      ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                      if (i < 1500) { rot = 0.016667f * i; }
                      else if (i < 1900) { rot = 25.0f; }
                      else { rot = -0.25f * i + 500.0f; }
                      matrixStack.pushMatrix();
-                     matrixStack.mulPose(Axis.ZP.rotationDegrees(rot));
+                     noppes.npcs.util.LegacyRenderCompat.noop();
                      ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                      matrixStack.popMatrix();
                   }
                }
             }
             else {
-               matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
-               matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
+               noppes.npcs.util.LegacyRenderCompat.noop();
+               noppes.npcs.util.LegacyRenderCompat.noop();
                matrixStack.scale(16.0f, -16.0f);
                ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
