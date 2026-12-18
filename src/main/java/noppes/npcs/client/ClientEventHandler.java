@@ -235,7 +235,7 @@ public class ClientEventHandler {
                     matrixStack.pushPose();
                     matrixStack.translate((float)pos.getX(), (float)pos.getY(), (float)pos.getZ());
                     state = SchematicWrapper.rotationState(state, rotation);
-                    try { renderBlock(mc.level, state, pos, matrixStack, bufferSource, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTick); }
+                    try { renderBlock(mc.level, state, pos, matrixStack, bufferSource, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTick); }
                     catch (Exception e) { LogWriter.error(e); }
                     matrixStack.popPose();
                     j++;
@@ -281,13 +281,13 @@ public class ClientEventHandler {
 
                 consumer.vertex(matrix, x1, y1, z1)
                         .color(r, g, b, 1.0f)
-                        .uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(nx, ny, nz)
                         .endVertex();
                 consumer.vertex(matrix, x2, y2, z2)
                         .color(r, g, b, 1.0f)
                         .uv(0, 0)
-                        .uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(nx, ny, nz)
                         .endVertex();
             }
@@ -321,12 +321,12 @@ public class ClientEventHandler {
 
                 consumer.vertex(matrix, x1, y1, z1)
                         .color(r, g, b, 1.0f)
-                        .uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(nx, ny, nz)
                         .endVertex();
                 consumer.vertex(matrix, x2, y2, z2)
                         .color(r, g, b, 1.0f)
-                        .uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(nx, ny, nz)
                         .endVertex();
             }
@@ -463,7 +463,7 @@ public class ClientEventHandler {
         entity.yBodyRot = 0.0f;
         entity.yBodyRotO = 0.0f;
         EntityRenderDispatcher renderDispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-        renderDispatcher.render(entity, 0.0, 0.0, 0.0, 0.0f, 1.0f, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT);
+        renderDispatcher.render(entity, 0.0, 0.0, 0.0, 0.0f, 1.0f, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT);
         entity.setYRot(f2);
         entity.setXRot(f3);
         entity.yHeadRot = f4;
@@ -814,9 +814,9 @@ public class ClientEventHandler {
                             mc.player.level() == tile.getLevel() &&
                             wrapper != null) {
                         renderSchem(event.getPoseStack(), bufferSource, event.getPartialTick(), wrapper, tile.rotation,
-                                tile.getBlockPos().getX() - event.getCamera().getPosition().x + 1.0f,
-                                tile.getBlockPos().getY() - event.getCamera().getPosition().y + tile.yOffset,
-                                tile.getBlockPos().getZ() - event.getCamera().getPosition().z + 1.0f);
+                                tile.getBlockPos().getX() - event.getCamera().position().x + 1.0f,
+                                tile.getBlockPos().getY() - event.getCamera().position().y + tile.yOffset,
+                                tile.getBlockPos().getZ() - event.getCamera().position().z + 1.0f);
                     }
                 }
             }
@@ -849,7 +849,7 @@ public class ClientEventHandler {
                                 event.getPoseStack().pushPose();
                                 RenderSystem.enableBlend();
                                 event.getPoseStack().translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
-                                event.getPoseStack().translate(-event.getCamera().getPosition().x, -event.getCamera().getPosition().y, -event.getCamera().getPosition().z);
+                                event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
                                 LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()), aabb,
                                         red, green, blue, 0.75f);
                                 renderFilledBox(bufferSource.getBuffer(RenderType.debugFilledBox()),
@@ -878,7 +878,7 @@ public class ClientEventHandler {
                 if (highlightedEntity != null && !entities.contains(highlightedEntity)) { entities.add(highlightedEntity); }
                 event.getPoseStack().pushPose();
                 RenderSystem.enableBlend();
-                event.getPoseStack().translate(- event.getCamera().getPosition().x, - event.getCamera().getPosition().y, - event.getCamera().getPosition().z);
+                event.getPoseStack().translate(- event.getCamera().position().x, - event.getCamera().position().y, - event.getCamera().position().z);
                 for (Entity entity : entities) {
                     AABB bounds = entity.getBoundingBox();
                     float w = entity.getBbWidth() / 2;
@@ -928,7 +928,7 @@ public class ClientEventHandler {
                     event.getPoseStack().pushPose();
                     RenderSystem.enableBlend();
                     event.getPoseStack().translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
-                    event.getPoseStack().translate(-event.getCamera().getPosition().x, -event.getCamera().getPosition().y, -event.getCamera().getPosition().z);
+                    event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
                     event.getPoseStack().mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
                     LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()),
                             new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d),
@@ -1166,9 +1166,9 @@ public class ClientEventHandler {
             }
         }
         Vec3 pre;
-        double dx = -camera.getPosition().x;
-        double dy = -camera.getPosition().y;
-        double dz = -camera.getPosition().z;
+        double dx = -camera.position().x;
+        double dy = -camera.position().y;
+        double dz = -camera.position().z;
         float r = 0.75f, g = 0.75f, b = 0.75f, ag = 15.0f;
         VertexConsumer consumerLine = bufferSource.getBuffer(RenderType.lines());
         Matrix4f matrix = matrixStack.last().pose();
@@ -1186,11 +1186,11 @@ public class ClientEventHandler {
         r = 0.25f;
         g = 0.5f;
         consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                 .normal(0, 0, 1)
                 .endVertex();
         consumerLine.vertex(matrix, (float) (pEr.getX() + dx), (float) (pEr.getY() + dy), (float) (pEr.getZ() + dz))
-                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                 .normal(0, 0, 1)
                 .endVertex();
         // is direct
@@ -1203,70 +1203,70 @@ public class ClientEventHandler {
             g = 0.725f;
             b = 0.125f;
             consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
 
             consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
 
             consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
 
             consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
         }
@@ -1306,11 +1306,11 @@ public class ClientEventHandler {
             g = 0.0f;
             b = 0.8f;
             consumerLine.vertex(matrix, (float) (target.getX() + dx), (float) (target.getY() + target.getEyeHeight() + dy), (float) (target.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             consumerLine.vertex(matrix, (float) (npc.getX() + dx), (float) (npc.getY() + npc.getEyeHeight() + dy), (float) (npc.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                     .normal(0, 0, 1)
                     .endVertex();
             matrixStack.popPose();
@@ -1344,11 +1344,11 @@ public class ClientEventHandler {
                                 (double) node.y + (double) npc.getEyeHeight() / 2.0d,
                                 (double) node.z + 0.5d);
                         consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                                 .normal(0, 0, 1)
                                 .endVertex();
                         consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                                 .normal(0, 0, 1)
                                 .endVertex();
                         pre = vec;
@@ -1371,11 +1371,11 @@ public class ClientEventHandler {
                 else {
                     if (pre != null) {
                         consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                                 .normal(0, 0, 1)
                                 .endVertex();
                         consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                                 .normal(0, 0, 1)
                                 .endVertex();
                     }
@@ -1386,11 +1386,11 @@ public class ClientEventHandler {
             Vec3 vec = movingPath.get(movingPath.size() - 1);
             if (type && pre != null && vec != null) {
                 consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(0, 0, 1)
                         .endVertex();
                 consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(0, 0, 1)
                         .endVertex();
             }
@@ -1410,11 +1410,11 @@ public class ClientEventHandler {
             Vec3 vec = new Vec3(pos[0] + 0.5d, pos[1] + 0.5d + yo, pos[2] + 0.5d);
             if (pre != null) {
                 consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(0, 0, 1)
                         .endVertex();
                 consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(0, 0, 1)
                         .endVertex();
                 IRayTraceRotate d = Util.instance.getAngles3D(vec.x, vec.y, vec.z, pre.x, pre.y, pre.z);
@@ -1425,11 +1425,11 @@ public class ClientEventHandler {
                             -d.getPitch() + (h == 2 ? ag : h == 3 ? -1.0d * ag : 0.0d),
                             0.5d);
                     consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                             .normal(0, 0, 1)
                             .endVertex();
                     consumerLine.vertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                             .normal(0, 0, 1)
                             .endVertex();
                 }
@@ -1442,11 +1442,11 @@ public class ClientEventHandler {
                                 -d.getPitch() + (h == 2 ? ag : h == 3 ? -1.0d * ag : 0.0d),
                                 0.35d);
                         consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                                .color(0.75f, 0.0f, 0.0f, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .color(0.75f, 0.0f, 0.0f, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                                 .normal(0, 0, 1)
                                 .endVertex();
                         consumerLine.vertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
-                                .color(0.75f, 0.0f, 0.0f, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .color(0.75f, 0.0f, 0.0f, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                                 .normal(0, 0, 1)
                                 .endVertex();
                     }
@@ -1458,11 +1458,11 @@ public class ClientEventHandler {
                 pos = list.get(0);
                 vec = new Vec3(pos[0] + 0.5d, pos[1] + 0.5d + yo, pos[2] + 0.5d);
                 consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(0, 0, 1)
                         .endVertex();
                 consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy - yo), (float) (vec.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                         .normal(0, 0, 1)
                         .endVertex();
                 IRayTraceRotate d = Util.instance.getAngles3D(vec.x, vec.y - yo, vec.z, pre.x, pre.y, pre.z);
@@ -1473,11 +1473,11 @@ public class ClientEventHandler {
                             0.0 - d.getPitch() + (h == 2 ? ag : h == 3 ? -1.0d * ag : 0.0d),
                             0.5d);
                     consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy - yo), (float) (vec.z + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                             .normal(0, 0, 1)
                             .endVertex();
                     consumerLine.vertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
                             .normal(0, 0, 1)
                             .endVertex();
                 }
@@ -1562,23 +1562,23 @@ public class ClientEventHandler {
             LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
                     new AABB(nearestPoint.x + 0.35d, nt[0], nearestPoint.y + 0.35d,
                             nearestPoint.x + 0.65d, nt[1], nearestPoint.y + 0.65d)
-                            .move(-camera.getPosition().x, -camera.getPosition().y, -camera.getPosition().z),
+                            .move(-camera.position().x, -camera.position().y, -camera.position().z),
                     red, green, blue, 1.0f);
             matrixStack.popPose();
 
             Matrix4f matrix4f = matrixStack.last().pose();
             Matrix3f matrix3f = matrixStack.last().normal();
             VertexConsumer vertices = bufferSource.getBuffer(RenderType.lines());
-            float playerX = (float) mc.player.getX() + (float) (mc.player.getDeltaMovement().x * partialTicks) - (float) camera.getPosition().x - (float) mc.player.getDeltaMovement().x;
-            float playerY = (float) mc.player.getY() + mc.player.getEyeHeight() * 0.9f + (float) (mc.player.getDeltaMovement().y * partialTicks) - (float) camera.getPosition().y - (float) mc.player.getDeltaMovement().y;
-            float playerZ = (float) mc.player.getZ() + (float) (mc.player.getDeltaMovement().z * partialTicks) - (float) camera.getPosition().z - (float) mc.player.getDeltaMovement().z;
+            float playerX = (float) mc.player.getX() + (float) (mc.player.getDeltaMovement().x * partialTicks) - (float) camera.position().x - (float) mc.player.getDeltaMovement().x;
+            float playerY = (float) mc.player.getY() + mc.player.getEyeHeight() * 0.9f + (float) (mc.player.getDeltaMovement().y * partialTicks) - (float) camera.position().y - (float) mc.player.getDeltaMovement().y;
+            float playerZ = (float) mc.player.getZ() + (float) (mc.player.getDeltaMovement().z * partialTicks) - (float) camera.position().z - (float) mc.player.getDeltaMovement().z;
             vertices.vertex(matrix4f, playerX, playerY, playerZ)
                     .color(red, green, blue, 1.0f)
                     .normal(matrix3f, 0.0F, 1.0F, 0.0F)
                     .endVertex();
-            vertices.vertex(matrix4f, (float) nearestPoint.x + 0.5f - (float) camera.getPosition().x,
-                            (float) (nt[0] + (nt[1] - nt[0]) / 2.0d - camera.getPosition().y),
-                            (float) nearestPoint.y + 0.5f - (float) camera.getPosition().z)
+            vertices.vertex(matrix4f, (float) nearestPoint.x + 0.5f - (float) camera.position().x,
+                            (float) (nt[0] + (nt[1] - nt[0]) / 2.0d - camera.position().y),
+                            (float) nearestPoint.y + 0.5f - (float) camera.position().z)
                     .color(red, green, blue, 1.0f)
                     .normal(matrix3f, 0.0F, 1.0F, 0.0F)
                     .endVertex();
@@ -1601,7 +1601,7 @@ public class ClientEventHandler {
         // Walls
         if (reg.size() > 1) {
             matrixStack.pushPose();
-            matrixStack.translate(-camera.getPosition().x, -camera.getPosition().y, -camera.getPosition().z);
+            matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
             RenderSystem.setShaderColor(red, green, blue, 1.0f);
             RenderSystem.setShaderTexture(0, BORDER[(int) (time % 16L)]);
             RenderSystem.setShader(GameRenderer::getPositionTexShader);
@@ -1631,7 +1631,7 @@ public class ClientEventHandler {
         // Polygons up and down
         if (reg.size() > 2) {
             matrixStack.pushPose();
-            matrixStack.translate(-camera.getPosition().x, -camera.getPosition().y, -camera.getPosition().z);
+            matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
             RenderSystem.setShaderTexture(0, BORDER[(int) (time % 16L)]);
             RenderSystem.setShader(GameRenderer::getPositionTexShader);
             Matrix4f matrix4f = matrixStack.last().pose();
@@ -1675,10 +1675,10 @@ public class ClientEventHandler {
             Matrix3f matrix3f = matrixStack.last().normal();
             VertexConsumer vertices = bufferSource.getBuffer(RenderType.lines());
             matrixStack.pushPose();
-            float x = 0.5f - (float) camera.getPosition().x;
-            float z = 0.5f - (float) camera.getPosition().z;
-            float minY = reg.y[0] - (float) camera.getPosition().y;
-            float maxY = 1.0f + reg.y[1] - (float) camera.getPosition().y;
+            float x = 0.5f - (float) camera.position().x;
+            float z = 0.5f - (float) camera.position().z;
+            float minY = reg.y[0] - (float) camera.position().y;
+            float maxY = 1.0f + reg.y[1] - (float) camera.position().y;
             // horizontal lines
             for (int i = 0; i < 2; i++) {
                 float y = i == 0 ? minY : maxY;
@@ -1732,10 +1732,10 @@ public class ClientEventHandler {
         Point p0 = points[0];
         Point p2 = points[1];
         if (p0 == null || p2 == null) { return; }
-        minY -= (float) camera.getPosition().y;
-        maxY -= (float) camera.getPosition().y;
-        float x = 0.5f - (float) camera.getPosition().x;
-        float z = 0.5f - (float) camera.getPosition().z;
+        minY -= (float) camera.position().y;
+        maxY -= (float) camera.position().y;
+        float x = 0.5f - (float) camera.position().x;
+        float z = 0.5f - (float) camera.position().z;
         // Walls
         float alpha = 0.3f;
         matrixStack.pushPose();
@@ -1847,9 +1847,9 @@ public class ClientEventHandler {
         Matrix3f matrix3f = matrixStack.last().normal();
         float sizeS = 0.15f;
 
-        x -= (float) camera.getPosition().x;
-        y -= (float) camera.getPosition().y;
-        z -= (float) camera.getPosition().z;
+        x -= (float) camera.position().x;
+        y -= (float) camera.position().y;
+        z -= (float) camera.position().z;
 
         matrixStack.pushPose();
 
@@ -1922,9 +1922,9 @@ public class ClientEventHandler {
     private void renderZone(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, BuilderData builder, @Nonnull BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) { return; }
-        double dx = camera.getPosition().x;
-        double dy = camera.getPosition().y;
-        double dz = camera.getPosition().z;
+        double dx = camera.position().x;
+        double dy = camera.position().y;
+        double dz = camera.position().z;
         if (builder.getType() < 3) {
             int[] s = new int[] { 0, 0, 0 };
             int[] e = new int[] { 1, 1, 1 };
@@ -2728,7 +2728,7 @@ public class ClientEventHandler {
                             matrixStack.pushPose();
                             if (COMPASS_BODY == null) { COMPASS_BODY = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                     Collections.singletonList("body"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                            ModelBuffer.render(COMPASS_BODY, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            ModelBuffer.render(COMPASS_BODY, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                             matrixStack.popPose();
                             // Dial
                             if (compassData.isShowDial()) {
@@ -2736,7 +2736,7 @@ public class ClientEventHandler {
                                 matrixStack.mulPose(Axis.YP.rotationDegrees(mc.player.getYRot()));
                                 if (COMPASS_DIAL == null) { COMPASS_DIAL = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                         Collections.singletonList("dial"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                ModelBuffer.render(COMPASS_DIAL, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                ModelBuffer.render(COMPASS_DIAL, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                 matrixStack.popPose();
                             }
                             if (point != null) {
@@ -2747,7 +2747,7 @@ public class ClientEventHandler {
                                     matrixStack.mulPose(Axis.YP.rotationDegrees(yaw - (float) angles.getYaw()));
                                     if (COMPASS_ARROW_0 == null) { COMPASS_ARROW_0 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("arrow_0"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                    ModelBuffer.render(COMPASS_ARROW_0, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    ModelBuffer.render(COMPASS_ARROW_0, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     matrixStack.popPose();
                                     // Arrow_1 upper
                                     double yP;
@@ -2769,24 +2769,24 @@ public class ClientEventHandler {
                                     }
                                     if (COMPASS_ARROW_1 == null) { COMPASS_ARROW_1 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("arrow_1"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                    ModelBuffer.render(COMPASS_ARROW_1, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    ModelBuffer.render(COMPASS_ARROW_1, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     matrixStack.popPose();
                                     // Arrow_2
                                     matrixStack.pushPose();
                                     if (yP > 0.25d) {
                                         if (COMPASS_ARROW_21 == null) { COMPASS_ARROW_21 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                                 Collections.singletonList("arrow_21"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                        ModelBuffer.render(COMPASS_ARROW_21, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                        ModelBuffer.render(COMPASS_ARROW_21, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     }
                                     else if (yP < -0.25d) {
                                         if (COMPASS_ARROW_22 == null) { COMPASS_ARROW_22 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                                 Collections.singletonList("arrow_22"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                        ModelBuffer.render(COMPASS_ARROW_22, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                        ModelBuffer.render(COMPASS_ARROW_22, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     }
                                     else {
                                         if (COMPASS_ARROW_20 == null) { COMPASS_ARROW_20 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                                 Collections.singletonList("arrow_20"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                        ModelBuffer.render(COMPASS_ARROW_20, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                        ModelBuffer.render(COMPASS_ARROW_20, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     }
                                     matrixStack.popPose();
                                 } // direction
@@ -2798,7 +2798,7 @@ public class ClientEventHandler {
                                     matrixStack.scale(f0, f0, f0);
                                     if (COMPASS_ARROW_3 == null) { COMPASS_ARROW_3 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("arrow_3"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                    ModelBuffer.render(COMPASS_ARROW_3, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    ModelBuffer.render(COMPASS_ARROW_3, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     matrixStack.popPose();
                                 } // found
                             }
@@ -2811,7 +2811,7 @@ public class ClientEventHandler {
                                     COMPASS_FASE.put(taskType, ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("fase"), m,  false, 0));
                                 }
-                                ModelBuffer.render(COMPASS_FASE.get(taskType), matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                ModelBuffer.render(COMPASS_FASE.get(taskType), matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                 matrixStack.popPose();
                             }
                         }

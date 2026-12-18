@@ -1156,11 +1156,11 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                yield true;
             } // delete
             case InputConstants.KEY_RIGHT -> {
-               pageEdit.moveByChars(1, Screen.hasShiftDown());
+               pageEdit.moveByChars(1, net.minecraft.client.Minecraft.getInstance().hasShiftDown());
                yield true;
             } // right
             case InputConstants.KEY_LEFT -> {
-               pageEdit.moveByChars(-1, Screen.hasShiftDown());
+               pageEdit.moveByChars(-1, net.minecraft.client.Minecraft.getInstance().hasShiftDown());
                yield true;
             } // left
             case InputConstants.KEY_PAGEUP -> {

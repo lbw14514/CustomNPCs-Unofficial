@@ -7,7 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -219,11 +219,11 @@ public class GuiOpenCase extends GuiBasic {
         matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
         matrixStack.scale(caseScale, -caseScale, caseScale);
         if (rotTop != 0.0f) {
-            ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             matrixStack.mulPose(Axis.ZP.rotationDegrees(rotTop));
-            ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
-        else { ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+        else { ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
         matrixStack.popPose();
         if (startTicks == 0 && step == 6) { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }

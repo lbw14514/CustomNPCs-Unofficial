@@ -320,7 +320,7 @@ public class GuiTextArea
                j = cursorPosition - m.start();
             }
          }
-         setCursor(cursorPosition - j, Screen.hasShiftDown());
+         setCursor(cursorPosition - j, net.minecraft.client.Minecraft.getInstance().hasShiftDown());
          return true;
       } // left arrow
       if (keyCode == InputConstants.KEY_RIGHT) {
@@ -331,15 +331,15 @@ public class GuiTextArea
                j = m.start();
             }
          }
-         setCursor(cursorPosition + j, Screen.hasShiftDown());
+         setCursor(cursorPosition + j, net.minecraft.client.Minecraft.getInstance().hasShiftDown());
          return true;
       }// right arrow
       if (keyCode == InputConstants.getKey("key.keyboard.up").getValue()) {
-         setCursor(cursorUp(), Screen.hasShiftDown());
+         setCursor(cursorUp(), net.minecraft.client.Minecraft.getInstance().hasShiftDown());
          return true;
       } // up arrow
       if (keyCode == InputConstants.getKey("key.keyboard.down").getValue()) {
-         setCursor(cursorDown(), Screen.hasShiftDown());
+         setCursor(cursorDown(), net.minecraft.client.Minecraft.getInstance().hasShiftDown());
          return true;
       } // down arrow
       String select;

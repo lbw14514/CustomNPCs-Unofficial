@@ -1,7 +1,7 @@
 package noppes.npcs.mixin.world.level;
 
 import com.mojang.serialization.Lifecycle;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import org.spongepowered.asm.mixin.Mixin;

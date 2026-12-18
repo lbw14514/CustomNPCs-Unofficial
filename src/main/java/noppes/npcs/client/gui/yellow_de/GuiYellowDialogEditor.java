@@ -13,7 +13,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -766,7 +766,7 @@ public class GuiYellowDialogEditor extends GuiBasic
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (!hasSubGui() && !GuiBasic.isEscKey(keyCode)) {
             if (category != null) {
-                if (hovered == null && Screen.hasShiftDown()) {
+                if (hovered == null && net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                     switch (keyCode) {
                         case InputConstants.KEY_A: addNewArea(); break;
                         case InputConstants.KEY_D: addNewDialog(); break;

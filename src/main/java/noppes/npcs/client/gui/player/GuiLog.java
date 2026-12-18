@@ -15,7 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
@@ -593,30 +593,30 @@ public class GuiLog
             matrixStack.mulPose(Axis.XP.rotationDegrees(incline));
             matrixStack.mulPose(Axis.YP.rotationDegrees(180.0f + compassData.rot));
             // Body
-            ModelBuffer.render(ClientEventHandler.COMPASS_BODY, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            ModelBuffer.render(ClientEventHandler.COMPASS_FASE.get(0), matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(ClientEventHandler.COMPASS_BODY, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(ClientEventHandler.COMPASS_FASE.get(0), matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             long l0 = System.currentTimeMillis() % 7500L;
             // up|down left arrow
-            if (l0 <= 2750) { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_21, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
-            else if (l0 >= 4750) { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_22, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
-            else { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_20, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+            if (l0 <= 2750) { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_21, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+            else if (l0 >= 4750) { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_22, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+            else { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_20, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
             float f0;
             if (l0 > 3750) { f0 = (float) l0 * 0.000133f - 0.75f; }
             else { f0 = (float) l0 * -0.000133f + 0.25f; }
             matrixStack.pushPose();
             matrixStack.translate(0.0f, f0, 0.0f);
-            ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_1, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_1, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             matrixStack.popPose();
 
             matrixStack.pushPose();
             f0 = (float) l0 * 0.048f;
             matrixStack.mulPose(Axis.YP.rotationDegrees(f0));
             // up|down right arrow
-            ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_0, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_0, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             // dial
             if (compassData.isShowDial()) {
                matrixStack.mulPose(Axis.YP.rotationDegrees(-2.0f * f0));
-               ModelBuffer.render(ClientEventHandler.COMPASS_DIAL, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+               ModelBuffer.render(ClientEventHandler.COMPASS_DIAL, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             matrixStack.popPose();
          }

@@ -81,7 +81,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
         camera = event.camera;
         partialTicks = event.partialTicks;
         if (!event.isCanceled()) {
-            Vec3 cameraPos = camera.getPosition();
+            Vec3 cameraPos = camera.position();
             float f = (float)(Mth.lerp(partialTicks, xo, x) - cameraPos.x());
             float f1 = (float)(Mth.lerp(partialTicks, yo, y) - cameraPos.y());
             float f2 = (float)(Mth.lerp(partialTicks, zo, z) - cameraPos.z());

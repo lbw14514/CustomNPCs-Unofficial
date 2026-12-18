@@ -424,7 +424,7 @@ public class GuiNpcManageRecipes
                   button.layerColor = !recipe.id.getPath().isEmpty() && recipe.id.getNamespace().equals(CustomNpcs.MODID) && !recipe.group.getString().isEmpty() && !recipe.product.isEmpty() ? 0 : red;
                } // product
                else {
-                  if (Screen.hasShiftDown()) {
+                  if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                      if (button.renderStacks != null && button.renderStacks.length > 0) {
                         setSubGui(new SubGuiEditIngredients(id, button.renderStacks));
                      }

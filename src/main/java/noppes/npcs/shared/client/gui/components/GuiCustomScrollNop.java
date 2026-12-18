@@ -17,7 +17,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -756,7 +756,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
             if (rd.rotateZ != 0.0f) { matrixStack.mulPose(Axis.ZP.rotationDegrees(rd.rotateZ)); }
             matrixStack.scale(rd.scaleX, -rd.scaleY, rd.scaleZ);
             if (rd.modelOBJ == null) { rd.modelOBJ = ModelBuffer.getParameterizedModel(rd.resource, rd.visibleMeshes, rd.materialTextures, true, 0); }
-            ModelBuffer.render(rd.modelOBJ, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(rd.modelOBJ, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
          }
          else {
             boolean hasStack = stacks != null && !stacks.isEmpty() && i < stacks.size();

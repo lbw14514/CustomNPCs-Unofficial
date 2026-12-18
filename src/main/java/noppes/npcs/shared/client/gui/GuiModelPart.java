@@ -9,9 +9,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
@@ -230,7 +230,7 @@ public class GuiModelPart extends GuiBasic {
 
     private void renderModel(GuiGraphicsExtractor graphics) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-        int lt = LightTexture.FULL_BRIGHT;
+        int lt = LightCoordsUtil.FULL_BRIGHT;
         int ot = OverlayTexture.NO_OVERLAY;
         renderData.mpmParts = modelData.mpmParts;
         PoseStack matrixStack = graphics.pose();

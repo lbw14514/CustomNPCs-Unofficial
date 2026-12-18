@@ -2,7 +2,7 @@ package noppes.npcs.mixin.world.level;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.blocks.custom.CustomBlockLiquid;
 import noppes.npcs.shared.common.util.LogWriter;

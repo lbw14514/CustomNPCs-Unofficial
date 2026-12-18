@@ -345,7 +345,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 else if (mouseButton == 2 && !stack.isEmpty()) { menu.lot.getStack().setCount(1); }
                 return true;
             }
-            if (Screen.hasShiftDown()) {
+            if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                 Slot hoveredSlot = getSlotUnderMouse();
                 if (hoveredSlot != null && !hoveredSlot.getItem().isEmpty()) {
                     menu.lot.setStack(hoveredSlot.getItem().copy());

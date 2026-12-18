@@ -12,7 +12,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -181,7 +181,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                     matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                     matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
                     matrixStack.scale(16.0f, -16.0f, 16.0f);
-                    ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     if (i >= 1980) { start = true; }
                 }
                 else {
@@ -194,19 +194,19 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                         matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                         matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f + rot));
                         matrixStack.scale(16.0f, -16.0f, 16.0f);
-                        ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     }
                     else {
                         matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                         matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
                         matrixStack.scale(16.0f, -16.0f, 16.0f);
-                        ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                         if (i < 1500) { rot = 0.016667f * i; }
                         else if (i < 1900) { rot = 25.0f; }
                         else { rot = -0.25f * i + 500.0f; }
                         matrixStack.pushPose();
                         matrixStack.mulPose(Axis.ZP.rotationDegrees(rot));
-                        ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                         matrixStack.popPose();
                     }
                 }
@@ -215,7 +215,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                 matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                 matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
                 matrixStack.scale(16.0f, -16.0f, 16.0f);
-                ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             matrixStack.popPose();
             graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 143, color);

@@ -3,7 +3,7 @@ package noppes.npcs.client.parts;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;

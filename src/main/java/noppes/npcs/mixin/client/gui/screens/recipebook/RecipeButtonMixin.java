@@ -116,7 +116,7 @@ public class RecipeButtonMixin {
         Recipe<?> recipe = null;
         try { recipe = mixin.invokeGetRecipe(); } catch (Exception ignored) { }
         if (recipe instanceof RecipeCarpentry npcRecipe) {
-            if (npcs$availabilityList != null && Screen.hasShiftDown()) { cir.setReturnValue(npcs$availabilityList); }
+            if (npcs$availabilityList != null && net.minecraft.client.Minecraft.getInstance().hasShiftDown()) { cir.setReturnValue(npcs$availabilityList); }
             else {
                 List<Component> hovers = Lists.newArrayList(Screen.getTooltipFromItem(Minecraft.getInstance(),
                         recipe.getResultItem(collection.registryAccess())));

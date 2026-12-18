@@ -204,7 +204,7 @@ public class YDEScrollNop extends GuiBasic
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
         if (visible && isHovered() && scrolled != 0.0D) {
-            if (maxScrollX != 0 && (Screen.hasShiftDown() ||
+            if (maxScrollX != 0 && (net.minecraft.client.Minecraft.getInstance().hasShiftDown() ||
                     (maxScrollX != 0 && maxScrollY == 0) ||
                     (mouseX > guiLeft + 2 && mouseX < guiLeft + width - 12 &&
                             mouseY > guiTop + height - 10 && mouseY < guiTop + height - 1))) {

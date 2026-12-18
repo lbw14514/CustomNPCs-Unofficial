@@ -8,11 +8,11 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Transformation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
@@ -221,7 +221,7 @@ public class ParameterizedModel {
     public void render(PoseStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay, float partialTick, CompositeRenderable.Transforms transforms) {
         if (compositeRenderable != null) {
             compositeRenderable.render(matrixStack, bufferSource, OBJ_SOLID::apply,
-                    Math.max(0, ValueUtil.correctInt(lightMap, 0, LightTexture.FULL_BRIGHT)),
+                    Math.max(0, ValueUtil.correctInt(lightMap, 0, LightCoordsUtil.FULL_BRIGHT)),
                     overlay, partialTick, transforms != null ? transforms : CompositeRenderable.Transforms.EMPTY);
         }
     }

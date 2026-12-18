@@ -13,8 +13,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
@@ -202,7 +202,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             } // select frame
             case 4: {
                 if (anim == null) { return; }
-                if (Screen.hasShiftDown()) { // Shift pressed
+                if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) { // Shift pressed
                     SubGuiEditText subgui = new SubGuiEditText(0, "" + anim.frames.size());
                     subgui.numbersOnly = new int[] { 0, anim.frames.size(), anim.frames.size() };
                     setSubGui(subgui);
@@ -237,7 +237,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 if (frame!= null) {
                     ConfirmScreen guiYesNo = new ConfirmScreen((agree) -> {
                         if (agree) {
-                            if (Screen.hasShiftDown()) {
+                            if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                                 if (anim != null) {
                                     for (AnimationFrameConfig f : anim.frames.values()) {
                                         for (PartConfig p : f.parts.values()) { p.clear(); }
@@ -311,7 +311,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 if (part != null) {
                     ConfirmScreen guiYesNo = new ConfirmScreen((agree) -> {
                         if (agree) {
-                            if (Screen.hasShiftDown()) {
+                            if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                                 if (anim != null && part != null) {
                                     for (AnimationFrameConfig f : anim.frames.values()) { f.parts.get(part.id).clear(); }
                                     init();
@@ -335,7 +335,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             case 10: {
                 if (anim == null || part == null) { return; }
                 part.setDisable(((GuiCheckBoxNop) button).selected());
-                if (Screen.hasShiftDown()) {
+                if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                     for (AnimationFrameConfig f : anim.frames.values()) { f.parts.get(part.id).setDisable(part.isDisable()); }
                 }
                 button.setHoverTexts(Component.translatable("animation.hover.part.disabled." + !part.isDisable())
@@ -346,7 +346,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             case 11: {
                 if (anim == null || frame == null) { return; }
                 frame.setSmooth(((GuiCheckBoxNop) button).selected());
-                if (Screen.hasShiftDown()) { // Shift pressed
+                if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) { // Shift pressed
                     for (AnimationFrameConfig f : anim.frames.values()) { f.setSmooth(frame.isSmooth()); }
                 }
                 button.setHoverTexts("animation.hover.smooth." + frame.isSmooth());
@@ -429,7 +429,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             case 22: {
                 if (anim == null || part == null) { return; }
                 part.setShow(((GuiCheckBoxNop) button).selected());
-                if (Screen.hasShiftDown()) { // Shift pressed
+                if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) { // Shift pressed
                     for (AnimationFrameConfig f : anim.frames.values()) { f.parts.get(part.id).setShow(part.isShow()); }
                 }
                 button.setHoverTexts(Component.translatable("animation.hover.part.show." + part.isShow())
@@ -2551,7 +2551,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                         } else if (blockType == 5) {
                             matrixStack.translate(0.0f, 0.9375f, 0.0f);
                         }
-                        ClientEventHandler.renderBlock(minecraft.level, state, pos, matrixStack, graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
+                        ClientEventHandler.renderBlock(minecraft.level, state, pos, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
                         matrixStack.popPose();
                     }
                 }

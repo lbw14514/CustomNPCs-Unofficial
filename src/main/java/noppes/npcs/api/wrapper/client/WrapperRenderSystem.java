@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -139,7 +139,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     public void drawOBJ(GuiGraphicsExtractor graphics, String Identifier, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay) {
         if (Identifier == null || !Identifier.isEmpty()) { return; }
         ModelBuffer.render(graphics.pose(), graphics.bufferSource(), Identifier.parse(Identifier), visibleMeshes, materialTextures,
-                ValueUtil.correctInt(lightMap, 0, LightTexture.FULL_BRIGHT),
+                ValueUtil.correctInt(lightMap, 0, LightCoordsUtil.FULL_BRIGHT),
                 ValueUtil.correctInt(overlay, 0, OverlayTexture.NO_OVERLAY), 0);
     }
 

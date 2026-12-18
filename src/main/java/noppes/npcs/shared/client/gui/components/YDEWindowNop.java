@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.client.ClientProxy;
 import noppes.npcs.client.controllers.YDEController;
@@ -368,7 +368,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                     (GuiYellowDialogEditor.category != null ? GuiYellowDialogEditor.category.getScale() : 1.0f)/ 2.0d);
             int stepX = 1;
             int stepY = 1;
-            if (Screen.hasShiftDown()) {
+            if (net.minecraft.client.Minecraft.getInstance().hasShiftDown()) {
                 if (getX() % 10 != 0) { x = -(getX() % 10); }
                 else {
                     stepX = 10;

@@ -24,7 +24,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -532,7 +532,7 @@ public class ClientProxy extends CommonProxy {
          else {
             net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
             return font.drawInBatch(text, x, y, color, true, posestack.last().pose(), bufferSource,
-                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, OverlayTexture.NO_OVERLAY, LightTexture.FULL_BRIGHT, font.isBidirectional());
+                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT, font.isBidirectional());
          }
       }
 
