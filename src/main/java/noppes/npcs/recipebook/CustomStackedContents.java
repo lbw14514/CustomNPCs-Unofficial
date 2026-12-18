@@ -120,7 +120,7 @@ public class CustomStackedContents<C extends Container> extends StackedContents 
         }
 
         private @Nonnull ItemStack getMatchingStack(Ingredient ingredient) {
-            ItemStack[] items = ingredient.getItems();
+            ItemStack[] items = noppes.npcs.util.Util.getIngredientItems(ingredient);
             ItemStack stack = ItemStack.EMPTY;
             for (ItemStack key : contents.keySet()) {
                 if (!key.isEmpty()) {

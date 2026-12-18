@@ -192,7 +192,7 @@ public class NBTTags {
             CompoundTag compound = new CompoundTag();
             compound.putByte("Slot", (byte) slot);
             ListTag ingredients = new ListTag();
-            for (ItemStack ing : ingredient.getItems()) { ingredients.add(StackNbt.save(ing)); }
+            for (ItemStack ing : noppes.npcs.util.Util.getIngredientItems(ingredient)) { ingredients.add(StackNbt.save(ing)); }
             compound.put("Ingredients", ingredients);
             nbtList.add(compound);
          }

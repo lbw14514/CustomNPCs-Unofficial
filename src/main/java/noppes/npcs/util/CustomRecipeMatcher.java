@@ -36,7 +36,7 @@ public class CustomRecipeMatcher {
     private static boolean test(ItemStack inputStack, Ingredient ingredient, boolean ignoreDamage, boolean ignoreNBT) {
         if (inputStack == null) { return false; }
         if (ingredient.isEmpty()) { return inputStack.isEmpty(); }
-        for(ItemStack itemstack : ingredient.getItems()) {
+        for(ItemStack itemstack : noppes.npcs.util.Util.getIngredientItems(ingredient)) {
             if (NoppesUtilPlayer.compareItems(itemstack, inputStack, ignoreDamage, ignoreNBT) &&
                     inputStack.getCount() >= itemstack.getCount()) { return true; }
         }

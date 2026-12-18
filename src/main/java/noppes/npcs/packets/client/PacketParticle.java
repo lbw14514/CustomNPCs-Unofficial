@@ -50,7 +50,7 @@ public class PacketParticle extends PacketBasic {
       CustomNpcs.debugData.start("Packets");
       Level level = Minecraft.getInstance().level;
       if (level != null) {
-         RandomSource rand = level.random;
+         RandomSource rand = level.getRandom();
          if (name.equals("heal")) {
             for(int k = 0; k < 6; ++k) {
                level.addParticle(ParticleTypes.INSTANT_EFFECT, posX + (rand.nextDouble() - 0.5D) * (double)width, posY + rand.nextDouble() * (double)height, posZ + (rand.nextDouble() - 0.5D) * (double)width, 0.0D, 0.0D, 0.0D);

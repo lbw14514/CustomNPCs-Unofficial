@@ -119,8 +119,8 @@ public class NPCSpawning {
 
       for(int i = 0; i < 3; ++i) {
          byte b1 = 6;
-         int x = j1 + (level.random.nextInt(b1) - level.random.nextInt(b1));
-         int z = l1 + (level.random.nextInt(b1) - level.random.nextInt(b1));
+         int x = j1 + (level.getRandom().nextInt(b1) - level.getRandom().nextInt(b1));
+         int z = l1 + (level.getRandom().nextInt(b1) - level.getRandom().nextInt(b1));
          BlockPos pos = new BlockPos(x, k1, z);
          Identifier name = level.registryAccess().registryOrThrow(Registries.BIOME).getKey(level.getBiome(pos).value());
          SpawnData data = SpawnController.instance.getRandomSpawnData(name);
@@ -132,10 +132,10 @@ public class NPCSpawning {
 
    private static BlockPos getChunk(Level level, LevelChunk chunk) {
       ChunkPos chunkpos = chunk.getPos();
-      int i = chunkpos.getMinBlockX() + level.random.nextInt(16);
-      int j = chunkpos.getMinBlockZ() + level.random.nextInt(16);
+      int i = chunkpos.getMinBlockX() + level.getRandom().nextInt(16);
+      int j = chunkpos.getMinBlockZ() + level.getRandom().nextInt(16);
       int k = chunk.getHeight(Types.WORLD_SURFACE, i, j) + 1;
-      int l = level.random.nextIntBetweenInclusive(-64, k + 1);
+      int l = level.getRandom().nextIntBetweenInclusive(-64, k + 1);
       return new BlockPos(i, l, j);
    }
 

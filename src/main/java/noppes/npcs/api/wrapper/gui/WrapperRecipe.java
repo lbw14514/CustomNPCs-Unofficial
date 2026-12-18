@@ -148,7 +148,7 @@ public class WrapperRecipe {
             for (int slotId = 0; slotId < 9; slotId++) {
                 int x = slotId % 3;
                 int y = (int) Math.floor((double) slotId / 3.0d);
-                if (x < wrapper.width && y < wrapper.height) { wrapper.ingredients.put(slotId, ings.get(x + y * wrapper.width).getItems()); }
+                if (x < wrapper.width && y < wrapper.height) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ings.get(x + y * wrapper.width))); }
                 else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }
         }
@@ -158,7 +158,7 @@ public class WrapperRecipe {
             wrapper.width = Math.max(1, size / 2);
             wrapper.height = Math.max(1, size - wrapper.width);
             for (int slotId = 0; slotId < 9; slotId++) {
-                if (slotId < size) { wrapper.ingredients.put(slotId, ings.get(slotId).getItems()); }
+                if (slotId < size) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ings.get(slotId))); }
                 else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }
         }

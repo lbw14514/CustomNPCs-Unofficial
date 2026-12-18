@@ -343,9 +343,9 @@ public class NoppesUtilServer {
       if (!entity.level().isClientSide() && item != null && !item.isEmpty()) {
          item = item.copy();
          float f = 0.7F;
-         double d = (double)(entity.level().random.nextFloat() * f) + (double)(1.0F - f);
-         double d1 = (double)(entity.level().random.nextFloat() * f) + (double)(1.0F - f);
-         double d2 = (double)(entity.level().random.nextFloat() * f) + (double)(1.0F - f);
+         double d = (double)(entity.level().getRandom().nextFloat() * f) + (double)(1.0F - f);
+         double d1 = (double)(entity.level().getRandom().nextFloat() * f) + (double)(1.0F - f);
+         double d2 = (double)(entity.level().getRandom().nextFloat() * f) + (double)(1.0F - f);
          ItemEntity entityItem = new ItemEntity(entity.level(), entity.getX() + d, entity.getY() + d1, entity.getZ() + d2, item);
          entityItem.setPickUpDelay(2);
          entity.level().addFreshEntity(entityItem);

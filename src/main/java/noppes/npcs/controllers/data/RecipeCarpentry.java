@@ -260,8 +260,8 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    public IItemStack[][] getRecipe() {
       IItemStack[][] array = new IItemStack[ingredients.size()][];
       for (int i = 0; i < ingredients.size(); i++) {
-         if (ingredients.get(i).getItems().length > 0) {
-            ItemStack[] items = ingredients.get(i).getItems();
+         if (noppes.npcs.util.Util.getIngredientItems(ingredients.get(i)).length > 0) {
+            ItemStack[] items = noppes.npcs.util.Util.getIngredientItems(ingredients.get(i));
             array[i] = new IItemStack[items.length];
             for (int j = 0; j < items.length; j++) {
                array[i][j] = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(items[j]);
@@ -298,7 +298,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    @Override
    public boolean isRecipeItemsEmpty() {
       for (Ingredient ingredient : ingredients) {
-         for (ItemStack stack : ingredient.getItems()) {
+         for (ItemStack stack : noppes.npcs.util.Util.getIngredientItems(ingredient)) {
             if (!stack.isEmpty()) { return false; }
          }
       }
@@ -396,9 +396,9 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
                else { ingredient = ingredients.get(u + v * width); }
             }
             ItemStack stackInGrid = inventoryCrafting.getItem(i + j * inventoryCrafting.getWidth());
-            if (ingredient.getItems().length != 0) {
+            if (noppes.npcs.util.Util.getIngredientItems(ingredient).length != 0) {
                if (stackInGrid.isEmpty()) { return false; }
-               ItemStack[] items = ingredient.getItems();
+               ItemStack[] items = noppes.npcs.util.Util.getIngredientItems(ingredient);
                boolean found = false;
                for (int k = 0; k < items.length; k++) {
                   if (NoppesUtilPlayer.compareItems(items[0], stackInGrid, ignoreDamage, ignoreNBT) &&
@@ -444,12 +444,12 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          if (isShaped) {
             if (x < width && y < height) {
                int ingredient = x + y * width;
-               if (ingredient < ingredients.size()) { wrapper.ingredients.put(slotId, ingredients.get(ingredient).getItems()); }
+               if (ingredient < ingredients.size()) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ingredients.get(ingredient))); }
                else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }
             else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
          } else {
-            if (slotId < ingredients.size()) { wrapper.ingredients.put(slotId, ingredients.get(slotId).getItems()); }
+            if (slotId < ingredients.size()) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ingredients.get(slotId))); }
             else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
          }
       }

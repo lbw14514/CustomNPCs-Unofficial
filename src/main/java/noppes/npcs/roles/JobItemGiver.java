@@ -88,7 +88,7 @@ public class JobItemGiver extends JobInterface implements IJobItemGiver {
             }
          }
          else if (isRandomGiver()) {
-            int index = npc != null ? npc.level().random.nextInt(items.size()) : new Random().nextInt(items.size());
+            int index = npc != null ? npc.level().getRandom().nextInt(items.size()) : new Random().nextInt(items.size());
             toGive.add((items.get(index)).copy());
          }
          else if (isGiverWhenNotOwnedAny()) {

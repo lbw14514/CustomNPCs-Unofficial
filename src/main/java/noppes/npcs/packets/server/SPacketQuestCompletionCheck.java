@@ -119,7 +119,7 @@ public class SPacketQuestCompletionCheck extends PacketServerBasic {
             quest.questInterface.handleComplete(player); // take away items according to the tasks of the quest
             // Give out rewards:
             if (event.expReward > 0) {
-               NoppesUtilServer.playSound(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 0.1f, 0.5f * ((player.level().random.nextFloat() - player.level().random.nextFloat()) * 0.7f + 1.8f));
+               NoppesUtilServer.playSound(player, SoundEvents.EXPERIENCE_ORB_PICKUP, 0.1f, 0.5f * ((player.level().getRandom().nextFloat() - player.level().getRandom().nextFloat()) * 0.7f + 1.8f));
                player.giveExperiencePoints(event.expReward);
             }
             if (event.moneyReward > 0) { data.game.addMoney(event.moneyReward); }

@@ -189,7 +189,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
 
         @Override
         public void addItemToSlot(Iterator<Ingredient> iterator, int slotId, int amount, int row, int column) {
-            ItemStack[] aitemstack = iterator.next().getItems();
+            ItemStack[] aitemstack = noppes.npcs.util.Util.getIngredientItems(iterator.next());
             if (aitemstack.length != 0) {
                 ingredientPos.add(new Pos(3 + column * 7, 3 + row * 7, aitemstack));
             }
@@ -251,7 +251,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
 
         @Override
         protected void calculateIngredientsPositions() {
-            ingredientPos.add(new Pos(10, 10, recipe.getIngredients().get(0).getItems()));
+            ingredientPos.add(new Pos(10, 10, noppes.npcs.util.Util.getIngredientItems(recipe.getIngredients().get(0))));
         }
 
     }

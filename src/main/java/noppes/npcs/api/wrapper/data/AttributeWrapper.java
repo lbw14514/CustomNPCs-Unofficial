@@ -125,7 +125,7 @@ public class AttributeWrapper implements INpcAttribute {
     }
 
     @Override
-    public String getName() { return attribute.getAttribute().getDescriptionId(); }
+    public String getName() { return attribute.getAttribute().value().getDescriptionId(); }
 
     @Override
     public double getTotalValue() { return attribute.getValue(); }

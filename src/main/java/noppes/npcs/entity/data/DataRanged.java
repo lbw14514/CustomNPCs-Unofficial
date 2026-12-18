@@ -252,7 +252,7 @@ public class DataRanged implements INPCRanged {
       int delay = this.minDelay;
       if (this.maxDelay - this.minDelay > 0) {
          int var10002 = this.maxDelay - this.minDelay;
-         delay += this.npc.level().random.nextInt(var10002);
+         delay += this.npc.level().getRandom().nextInt(var10002);
       }
 
       return delay;

@@ -76,7 +76,7 @@ public class CustomServerPlaceRecipe<C extends Container> {
                             (sY + (int) Math.floor((double) slotId / (double) npcRecipe.getWidth())) * menu.getGridWidth() +
                             (menu.getResultSlotIndex() == 0 ? 1 : 0);
                     ItemStack stack = menu.getSlot(slot).getItem();
-                    for (ItemStack target : ingredient.getItems()) {
+                    for (ItemStack target : noppes.npcs.util.Util.getIngredientItems(ingredient)) {
                         if (NoppesUtilPlayer.compareItems(target, stack, npcRecipe.getIgnoreDamage(), npcRecipe.getIgnoreNBT())) {
                             craftSize = (int) Math.min(craftSize, Math.floor((double) stack.getCount() / (double) target.getCount()));
                             break;
@@ -102,7 +102,7 @@ public class CustomServerPlaceRecipe<C extends Container> {
             for(Ingredient ingredient : ingredients) {
                 if (!ingredient.isEmpty()) {
                     for (ItemStack key : contents.keySet()) {
-                        for (ItemStack target : ingredient.getItems()) {
+                        for (ItemStack target : noppes.npcs.util.Util.getIngredientItems(ingredient)) {
                             if (NoppesUtilPlayer.compareItems(target, key, npcRecipe.getIgnoreDamage(), npcRecipe.getIgnoreNBT())) {
                                 craftSize = (int) Math.min(craftSize, Math.floor((double) contents.get(key) / (double) target.getCount()));
                                 break;

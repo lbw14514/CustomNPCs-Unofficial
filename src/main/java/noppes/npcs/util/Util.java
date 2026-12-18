@@ -1678,5 +1678,8 @@ public class Util implements IMethods {
         float f5 = f1 - (float) Math.sqrt(f4);
         return (float) (Math.atan2(f5, f2) * 180.0D / Math.PI);
     }
-
+
+   public static net.minecraft.world.item.ItemStack[] getIngredientItems(net.minecraft.world.item.crafting.Ingredient ingredient) {
+      return ingredient.items().map(holder -> new net.minecraft.world.item.ItemStack(holder.value())).toArray(net.minecraft.world.item.ItemStack[]::new);
+   }
 }

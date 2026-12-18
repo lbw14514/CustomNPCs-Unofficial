@@ -225,7 +225,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
       AttributeSupplier supplier = ((IAttributeMapMixin) entity.getAttributes()).getSupplier();
       if (attr.getAttribute().isClientSyncable()) {
          for (AttributeInstance a : dirtyAttributes) {
-            if (a.getAttribute().getDescriptionId().equals(attr.getAttribute().getDescriptionId())) {
+            if (a.getAttribute().value().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
                dirtyAttributes.remove(attr);
                break;
             }
@@ -234,7 +234,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
       }
       Attribute key = attr.getAttribute();
       for (Map.Entry<Attribute, AttributeInstance> entry : attributes.entrySet()) {
-         if (entry.getKey().getDescriptionId().equals(attr.getAttribute().getDescriptionId())) {
+         if (entry.getKey().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
             key = entry.getKey();
             break;
          }
@@ -259,7 +259,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    @Override
    public boolean hasAttribute(String attributeName) {
       for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
-         if (attr.getAttribute().getDescriptionId().equals(attributeName)) { return true; }
+         if (attr.getAttribute().value().getDescriptionId().equals(attributeName)) { return true; }
       }
       return false;
    }
@@ -267,7 +267,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    @Override
    public INpcAttribute getIAttribute(String attributeName) {
       for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
-         if (attr.getAttribute().getDescriptionId().equals(attributeName)) {
+         if (attr.getAttribute().value().getDescriptionId().equals(attributeName)) {
             return Objects.requireNonNull(NpcAPI.Instance()).getIAttribute(attr);
          }
       }
@@ -278,7 +278,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    public String[] getIAttributeNames() {
       List<String> list = new ArrayList<>();
       for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
-         list.add(attr.getAttribute().getDescriptionId());
+         list.add(attr.getAttribute().value().getDescriptionId());
       }
       return list.toArray(new String[0]);
    }
@@ -302,7 +302,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
       AttributeSupplier supplier = ((IAttributeMapMixin) entity.getAttributes()).getSupplier();
       if (attr.getAttribute().isClientSyncable()) {
          for (AttributeInstance a : dirtyAttributes) {
-            if (a.getAttribute().getDescriptionId().equals(attr.getAttribute().getDescriptionId())) {
+            if (a.getAttribute().value().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
                dirtyAttributes.remove(attr);
                break;
             }
@@ -310,7 +310,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
       }
       Attribute key = attr.getAttribute();
       for (Map.Entry<Attribute, AttributeInstance> entry : attributes.entrySet()) {
-         if (entry.getKey().getDescriptionId().equals(attr.getAttribute().getDescriptionId())) {
+         if (entry.getKey().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
             key = entry.getKey();
             break;
          }

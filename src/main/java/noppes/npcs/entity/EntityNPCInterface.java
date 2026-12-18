@@ -1581,9 +1581,9 @@ public abstract class EntityNPCInterface
       if (!ais.aiDisabled && !level().isClientSide()) {
          stack = stack.copy();
          float f = 0.7F;
-         double d = (double)(level().random.nextFloat() * f) + (double)(1.0F - f);
-         double d1 = (double)(level().random.nextFloat() * f) + (double)(1.0F - f);
-         double d2 = (double)(level().random.nextFloat() * f) + (double)(1.0F - f);
+         double d = (double)(level().getRandom().nextFloat() * f) + (double)(1.0F - f);
+         double d1 = (double)(level().getRandom().nextFloat() * f) + (double)(1.0F - f);
+         double d2 = (double)(level().getRandom().nextFloat() * f) + (double)(1.0F - f);
          ItemEntity entityItem = new ItemEntity(level(), getX() + d, getY() + d1, getZ() + d2, stack);
          entityItem.setPickUpDelay(2);
          level().addFreshEntity(entityItem);

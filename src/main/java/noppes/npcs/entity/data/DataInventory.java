@@ -284,7 +284,7 @@ public class DataInventory extends SimpleContainer implements INPCInventory, IDr
       int exp = minExp;
       if (maxExp - minExp > 0) {
          int f = maxExp - minExp;
-         exp += npc != null ? npc.level().random.nextInt(f) : new Random().nextInt(f);
+         exp += npc != null ? npc.level().getRandom().nextInt(f) : new Random().nextInt(f);
       }
       return exp;
    }
