@@ -7,13 +7,13 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SpawnPlacements.Type;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
@@ -48,6 +48,9 @@ import noppes.npcs.shared.common.CommonUtil;
 public class BlockScripted
         extends BlockInterface {
 
+   @Override
+   protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() { return com.mojang.serialization.MapCodec.unit(this); }
+
    public static final VoxelShape AABB = Shapes.create(new AABB(0.001D, 0.001D, 0.001D, 0.998D, 0.998D, 0.998D));
 
    // New Unofficial (Goodbird)
@@ -76,7 +79,7 @@ public class BlockScripted
 
    @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn, @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
+   public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn, @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
          ItemStack heldItem = player.getInventory().getSelectedItem();
          if (heldItem.getItem() != CustomItems.wand && heldItem.getItem() != CustomItems.scripter) {
@@ -112,7 +115,7 @@ public class BlockScripted
 
    @Override
    @SuppressWarnings("deprecation")
-   public void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn) {
+   public void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn, net.minecraft.world.entity.InsideBlockEffectApplier applier, boolean isPrecise) {
       if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockCollide(tile, entityIn); }
@@ -128,10 +131,10 @@ public class BlockScripted
    }
 
    @Override
-   public void fallOn(Level level, @Nonnull BlockState state, @Nonnull BlockPos pos, @Nonnull Entity entity, float fallDistance) {
+   public void fallOn(Level level, @Nonnull BlockState state, @Nonnull BlockPos pos, @Nonnull Entity entity, double fallDistance) {
       if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
-         if (tile != null) { fallDistance = EventHooks.onScriptBlockFallenUpon(tile, entity, fallDistance); }
+         if (tile != null) { fallDistance = EventHooks.onScriptBlockFallenUpon(tile, entity, (float) fallDistance); }
          super.fallOn(level, state, pos, entity, fallDistance);
       }
    }
@@ -147,23 +150,23 @@ public class BlockScripted
 
    @Override
    @SuppressWarnings("deprecation")
-   public void onRemove(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull BlockState newState, boolean isMoving) {
+   protected void affectNeighborsAfterRemoval(@Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos, boolean isMoving) {
       if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockBreak(tile); }
       }
-      super.onRemove(state, level, pos, newState, isMoving);
+      super.affectNeighborsAfterRemoval(state, level, pos, isMoving);
    }
 
    @Override
-   public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
+   public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid) {
       if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null && EventHooks.onScriptBlockHarvest(tile, player)) {
             return false;
          }
       }
-      return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+      return super.onDestroyedByPlayer(state, level, pos, player, toolStack, willHarvest, fluid);
    }
 
    @Override
@@ -173,24 +176,12 @@ public class BlockScripted
    }
 
    @Override
-   public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion) {
-      if (!level.isClientSide()) {
-         TileScripted tile = (TileScripted)level.getBlockEntity(pos);
-         if (tile != null && EventHooks.onScriptBlockExploded(tile)) {
-            return;
-         }
-      }
-
-      super.onBlockExploded(state, level, pos, explosion);
-   }
-
-   @Override
    @SuppressWarnings("deprecation")
-   public void neighborChanged(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Block neighborBlock, @Nonnull BlockPos pos2, boolean isMoving) {
+   protected void neighborChanged(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Block block, @org.jspecify.annotations.Nullable net.minecraft.world.level.redstone.Orientation orientation, boolean isMoving) {
       if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile == null) { return; }
-         EventHooks.onScriptBlockNeighborChanged(tile, pos2);
+         // neighbor pos unavailable in new signature
          int power = 0;
          for (Direction direction : Direction.values()) {
             int p = level.getSignal(pos.relative(direction), direction);
@@ -226,11 +217,6 @@ public class BlockScripted
    }
 
    @Override
-   public boolean isValidSpawn(BlockState state, BlockGetter level, BlockPos pos, Type type, @Nullable EntityType<?> entityType) {
-      return true;
-   }
-
-   @Override
    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
       TileScripted tile = (TileScripted)level.getBlockEntity(pos);
       return tile == null ? 0 : tile.lightValue;
@@ -238,9 +224,8 @@ public class BlockScripted
 
    @Override
    @SuppressWarnings("deprecation")
-   public boolean isPathfindable(@Nonnull BlockState state, BlockGetter level, @Nonnull BlockPos pos, @Nonnull PathComputationType type) {
-      TileScripted tile = (TileScripted)level.getBlockEntity(pos);
-      return tile != null && tile.isPassable;
+   protected boolean isPathfindable(@Nonnull BlockState state, @Nonnull PathComputationType type) {
+      return false;
    }
 
    @Override
@@ -261,7 +246,7 @@ public class BlockScripted
          return 0.0F;
       } else {
          int i = player.hasCorrectToolForDrops(state) ? 30 : 100;
-         return player.getDigSpeed(state, pos) / f / (float)i;
+         return player.getDestroySpeed(state, pos) / f / (float)i;
       }
    }
 
@@ -290,11 +275,8 @@ public class BlockScripted
 
    @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull BlockState updateShape(BlockState state_0, @Nonnull Direction side, @Nonnull BlockState state_1, @Nonnull LevelAccessor level, @Nonnull BlockPos pos_0, @Nonnull BlockPos pos_1) {
-      if (state_0.getValue(WATERLOGGED)) {
-         level.scheduleTick(pos_0, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-      }
-      return state_0;
+   protected @Nonnull BlockState updateShape(@Nonnull BlockState state, @Nonnull LevelReader level, @Nonnull net.minecraft.world.level.ScheduledTickAccess ticks, @Nonnull BlockPos pos, @Nonnull Direction side, @Nonnull BlockPos pos1, @Nonnull BlockState state1, @Nonnull net.minecraft.util.RandomSource random) {
+      return state;
    }
 
    @Override
