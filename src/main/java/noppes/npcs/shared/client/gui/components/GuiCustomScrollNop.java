@@ -108,7 +108,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       multipleSelection = isMultipleSelection;
    }
 
-   public GuiCustomScrollNop setSize(int widthIn, int heightIn) {
+   public void setSize(int widthIn, int heightIn) {
       textField.setWidth(widthIn - 2);
       height = heightIn - textFieldHeight();
       width = widthIn;
@@ -117,7 +117,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       else { scrollHeight = Integer.MAX_VALUE; }
       maxScrollY = listHeight - height + 2;
       resetRoll();
-      return this;
    }
 
    public GuiCustomScrollNop disabledSearch() {

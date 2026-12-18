@@ -186,7 +186,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
     }
 
     @Override
-    public GuiCustomScrollNop setSize(int widthIn, int heightIn) {
+    public void setSize(int widthIn, int heightIn) {
         height = heightIn;
         width = widthIn;
 
@@ -205,8 +205,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
         else { scrollHeight = Integer.MAX_VALUE; }
         maxScrollY = 0;
         resetRoll();
-        return this;
-    }
+   }
 
     @Override
     protected void reset() {

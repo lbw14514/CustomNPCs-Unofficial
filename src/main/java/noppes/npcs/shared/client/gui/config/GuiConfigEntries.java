@@ -343,11 +343,10 @@ public class GuiConfigEntries extends GuiBasic
     public GuiConfigEntries setCustomFont(ClientProxy.FontContainer font) { return this; }
 
     @Override
-    public GuiConfigEntries setSize(int widthIn, int heightIn) {
+    public void setSize(int widthIn, int heightIn) {
         width = widthIn;
         height = heightIn;
-        return this;
-    }
+   }
 
     @Override
     public GuiComponentType getElementType() { return GuiComponentType.EXTRA; }

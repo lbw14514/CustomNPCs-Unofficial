@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.resources.Identifier;
+
 import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -79,14 +81,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    }
 
    @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (!visible) { return; }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (isHovered && !hoverText.isEmpty() && listener != null) { listener.setHoverText(hoverText); }
-      if (!isHovered && isDrag && ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() != 0) { isDrag = false; }
-   }
-
-   @Override
    public int[] getCenter() { return new int[] { getX() + width / 2, getY() + height / 2}; }
 
    @Override
@@ -128,63 +122,50 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       renderBg(graphics);
       GuiButtonNop.renderString(graphics, getMessage(), getX(), getY(), getX() + getWidth(), getY() + getHeight(),
               getFGColor() | Mth.ceil(alpha * 255.0F) << 24, showShadow, EnumAlignText.CENTER, false, customFont);
+      if (isHovered && !hoverText.isEmpty() && listener != null) { listener.setHoverText(hoverText); }
+      if (!isHovered && isDrag && ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() != 0) { isDrag = false; }
    }
 
    @Override
-   public void onClick(double x, double y) {
+   public void onClick(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      handleOnClick(event.x(), event.y());
+   }
+
+   private void handleOnClick(double x, double y) {
       if (visible && active) {
          setSliderValue((float)(x - (double)(getX() + 4)) / (float)(width - 8));
-         super.onClick(x, y);
       }
    }
    @Override
-   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
-      return mouseClicked(event.x(), event.y(), event.button());
+   public void onRelease(net.minecraft.client.input.MouseButtonEvent event) {
+      handleMouseReleased(event.x(), event.y(), event.button());
    }
 
    @Override
-   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
-      return mouseReleased(event.x(), event.y(), event.button());
-   }
-
-   @Override
-   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
-      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   protected void onDrag(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      handleDrag(event.x(), event.y(), event.button(), dx, dy);
    }
 
    @Override
    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-      return mouseScrolled(mouseX, mouseY, scrollY);
+      return handleScroll(mouseX, mouseY, scrollY);
    }
-
-   @Override
-   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
-      return keyPressed(event.key(), event.scancode(), event.modifiers());
-   }
-
-   @Override
-   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
-      return charTyped((char) event.codepoint(), 0);
-   }
-   public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
-      if (isValidClickButton(mouseButton) && (isHovered || isDrag)) {
+   private void handleDrag(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
+      if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)) && (isHovered || isDrag)) {
          isDrag = true;
-         onDrag(mouseX, mouseY, dx, dy);
-         return true;
+         handleOnDrag(mouseX, mouseY, dx, dy);
       }
-      return false;
    }
 
    @Override
-   protected void onDrag(double mouseX, double mouseY, double dx, double dy) {
+   private void handleOnDrag(double mouseX, double mouseY, double dx, double dy) {
       setSliderValue((float) (mouseX - (double)(getX() + 4)) / (float)(width - 8));
    }
 
    @Override
    protected void updateWidgetNarration(@Nonnull NarrationElementOutput narrationElementOutput) {}
 
-   @Override
-   public void onRelease(double x, double y) {
+   private void handleRelease(double x, double y) {
       if (sliderValue != startValue) {
          super.playDownSound(Minecraft.getInstance().getSoundManager());
          if (listener instanceof ISliderListener parent) { parent.mouseReleased(this); }
@@ -251,22 +232,21 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    }
 
    @Override
-   public GuiSliderNop setSize(int widthIn, int heightIn) {
+   public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;
-      return this;
    }
 
    @Override
    public GuiComponentType getElementType() { return GuiComponentType.SLIDER; }
-   public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
-      if (isValidClickButton(mouseButton)) {
-         onRelease(mouseX, mouseY);
+   private boolean handleMouseReleased(double mouseX, double mouseY, int mouseButton) {
+      if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0))) {
+         handleRelease(mouseX, mouseY);
          return sliderValue != startValue;
       }
       return false;
    }
-   public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
+   private boolean handleScroll(double mouseX, double mouseY, double scrolled) {
       if (visible && enabled && isHovered && scrolled != 0.0d) {
          float step = (float) width / 100.0f;
          setSliderValue(sliderValue + (scrolled > 0.0d ? step : -step));

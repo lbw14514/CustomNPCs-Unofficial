@@ -394,13 +394,12 @@ public class YDEScrollNop extends GuiBasic
     }
 
     @Override
-    public YDEScrollNop setSize(int widthIn, int heightIn) {
+    public void setSize(int widthIn, int heightIn) {
         height = heightIn;
         width = widthIn;
         scrollX = Math.min(scrollX, maxScrollX);
         scrollY = Math.min(scrollY, maxScrollY);
-        return this;
-    }
+   }
 
     @Override
     public GuiComponentType getElementType() { return GuiComponentType.SCROLL; }

@@ -152,16 +152,14 @@ public class GuiButtonNop extends Button implements IComponentGui {
       this(gui, buttonId, x, y, clicked, variant, variants);
    }
 
-   @Override
    protected boolean clicked(double mouseX, double mouseY) {
       return visible && active && mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
    }
 
    @Override
-   public GuiButtonNop setSize(int widthIn, int heightIn) {
+   public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;
-      return this;
    }
 
    @Override
@@ -170,27 +168,14 @@ public class GuiButtonNop extends Button implements IComponentGui {
       return message;
    }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      isHovered = false;
-      if (visible) {
-         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         if (isHovered && !hoverText.isEmpty()) {
-            if (listener != null) { listener.setHoverText(hoverText); }
-            else { GuiTooltipUtils.renderTooltip(graphics, Minecraft.getInstance().font, hoverText, Optional.empty(), mouseX, mouseY); }
-         }
-      }
-   }
-
-   @Override
-   public void onClick(double mouseX, double mouseY) {
+   public void handleOnClick(double mouseX, double mouseY) {
       if (active && (listener == null || !listener.hasSubGui())) {
-         super.onPress();
+         this.onPress.onPress(this);
       }
    }
 
    @Override
-   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   protected void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (offsetHoverX != 0 || offsetHoverY != 0) {
          mouseX -= offsetHoverX;
          mouseY -= offsetHoverY;
@@ -219,7 +204,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          }
          if (texture == null) {
             try {
-               graphics.blitNineSliced(Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, width, height, 20, 4, 200, 20, 0, state);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, 0.0F, (float) (state * 20), width, height, 256, 256);
             }
             catch (Exception ignored) { }
          }
@@ -301,6 +286,10 @@ public class GuiButtonNop extends Button implements IComponentGui {
             if (ticks > step * renderStacks.length) { ticks = 0; }
          }
       }
+      if (isHovered && !hoverText.isEmpty()) {
+         if (listener != null) { listener.setHoverText(hoverText); }
+         else { GuiTooltipUtils.renderTooltip(graphics, Minecraft.getInstance().font, hoverText, Optional.empty(), mouseX, mouseY); }
+      }
    }
    @Override
    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
@@ -327,10 +316,6 @@ public class GuiButtonNop extends Button implements IComponentGui {
       return keyPressed(event.key(), event.scancode(), event.modifiers());
    }
 
-   @Override
-   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
-      return charTyped((char) event.codepoint(), 0);
-   }
    public boolean mouseScrolled(double mouseX, double mouseY, double mouseScrolled) {
       if (display != null && display.length != 0 && isHovered) {
          if (listener != null && listener.hasSubGui()) { return false; }
@@ -504,7 +489,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       if (active && visible) {
          if (clicked(mouseX, mouseY)) {
-            if (isValidClickButton(mouseButton)) {
+            if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0))) {
                if (display != null) { setDisplay((displayValue + 1) % display.length); }
                if (this instanceof GuiCheckBoxNop checkBox) { checkBox.selected = !checkBox.selected; }
             }
@@ -512,9 +497,9 @@ public class GuiButtonNop extends Button implements IComponentGui {
                playDownSound(Minecraft.getInstance().getSoundManager());
                return true;
             }
-            if (isValidClickButton(mouseButton)) {
+            if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0))) {
                playDownSound(Minecraft.getInstance().getSoundManager());
-               onClick(mouseX, mouseY);
+               handleOnClick(mouseX, mouseY);
             }
             return true;
          }
@@ -533,7 +518,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
       if (active && visible) {
          if (keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER) {
             playDownSound(Minecraft.getInstance().getSoundManager());
-            onPress();
+            this.onPress.onPress(this);
             return true;
          }
       }
