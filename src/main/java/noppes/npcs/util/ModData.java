@@ -505,7 +505,7 @@ public class ModData {
         tier.putInt("Enchantability", 25);
         tier.putFloat("Efficiency", 6.0f);
         tier.putDouble("EntityDamage", 2.5d);
-        tier.put("RepairItem", (new ItemStack(Blocks.GOLD_ORE)).save(new CompoundTag()));
+        tier.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Blocks.GOLD_ORE)));
         tier.putString("RepairItemTag", ItemTags.GOLD_ORES.identifier().toString());
         compound.put("Tier", tier);
 
