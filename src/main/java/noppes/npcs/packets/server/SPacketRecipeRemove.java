@@ -31,9 +31,9 @@ public class SPacketRecipeRemove extends PacketServerBasic {
    @Override
    public List<PermissionNode<Boolean>> getPermission() { return Collections.singletonList(CustomNpcsPermissions.GLOBAL_RECIPE); }
 
-   public static void encode(SPacketRecipeRemove msg, FriendlyByteBuf buf) { buf.writeResourceLocation(msg.recipeId); }
+   public static void encode(SPacketRecipeRemove msg, FriendlyByteBuf buf) { noppes.npcs.util.PacketBufUtil.writeIdentifier(buf, msg.recipeId); }
 
-   public static SPacketRecipeRemove decode(FriendlyByteBuf buf) { return new SPacketRecipeRemove(buf.readResourceLocation()); }
+   public static SPacketRecipeRemove decode(FriendlyByteBuf buf) { return new SPacketRecipeRemove(noppes.npcs.util.PacketBufUtil.readIdentifier(buf)); }
 
    @Override
    public int getChannelId() { return channelId; }

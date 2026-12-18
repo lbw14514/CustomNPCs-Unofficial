@@ -53,7 +53,7 @@ public class SPacketNbtBookStackSave extends PacketServerBasic {
         else {
             player.setItemInHand(InteractionHand.OFF_HAND, mcItem);
             player.inventoryMenu.broadcastChanges();
-            player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
+            player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().getSelectedSlot(), player.getInventory().getItem(player.getInventory().getSelectedSlot())));
             PlayerQuestData playerdata = PlayerData.get(player).questData;
             CustomNPCsScheduler.runTack(() -> {
                 for (QuestData data : playerdata.activeQuests.values()) {

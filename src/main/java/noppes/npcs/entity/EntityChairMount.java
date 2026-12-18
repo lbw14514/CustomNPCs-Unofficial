@@ -40,7 +40,7 @@ public class EntityChairMount extends Entity {
    }
 
    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
-      return new ClientboundAddEntityPacket(this);
+      return new ClientboundAddEntityPacket(this, 0, blockPosition());
    }
 
    public boolean isInvisible() {

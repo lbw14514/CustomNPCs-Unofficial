@@ -573,7 +573,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          String group = buf.readUtf(); // group
          NonNullList<Ingredient> ingredients = NonNullList.withSize(width * height, Ingredient.of(java.util.stream.Stream.empty()));
          ingredients.replaceAll(ignored -> Ingredient.fromNetwork(buf)); // ingredients
-         ItemStack itemstack = buf.readItem(); // result
+         ItemStack itemstack = noppes.npcs.util.PacketBufUtil.readItem(buf); // result
          RecipeCarpentry npcRecipe = new RecipeCarpentry(idIn, group, width, height,
                  buf.readBoolean(), // isGlobal
                  buf.readBoolean(), // isShaped
@@ -593,7 +593,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          buf.writeVarInt(npcRecipe.height); // height
          buf.writeUtf(npcRecipe.group); // group
          for(Ingredient ingredient : npcRecipe.getIngredients()) { ingredient.toNetwork(buf); } // ingredients
-         buf.writeItem(npcRecipe.result); // result
+         noppes.npcs.util.PacketBufUtil.writeItem(buf, npcRecipe.result); // result
          buf.writeBoolean(npcRecipe.isGlobal); // isGlobal
          buf.writeBoolean(npcRecipe.isShaped); // isShaped
          buf.writeBoolean(npcRecipe.showInRecipeBook); // showInRecipeBook

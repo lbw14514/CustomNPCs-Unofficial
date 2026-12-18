@@ -23,7 +23,7 @@ public abstract class NetworkPlayerInfoMixin {
       cancellable = true
    )
    public void getSkinLocation(CallbackInfoReturnable<Identifier> cir) {
-      cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(profile.getName()), cir.getReturnValue()));
+      cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(profile.name()), cir.getReturnValue()));
    }
 
 }

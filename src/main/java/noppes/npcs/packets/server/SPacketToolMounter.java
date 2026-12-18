@@ -89,33 +89,33 @@ public class SPacketToolMounter extends PacketServerBasic {
       if (data.mounted != null) {
          Entity entity;
          if (type == 0) {
-            Optional<Entity> t = EntityType.create(compound, player.level());
+            Optional<Entity> t = Optional.ofNullable(EntityType.loadEntityRecursive(compound, player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, entity1 -> entity1));
             if (t.isPresent()) {
                entity = t.get();
                entity.setPos(data.mounted.getX(), data.mounted.getY(), data.mounted.getZ());
                player.level().addFreshEntity(entity);
-               entity.startRiding(data.mounted, true);
+               entity.startRiding(data.mounted, true, true);
             }
          }
          else if (type == 1) {
             entity = ServerCloneController.Instance.spawn(data.mounted.getX(), data.mounted.getY(), data.mounted.getZ(),
                     tab, name,
                     Objects.requireNonNull(NpcAPI.Instance()).getIWorld(player.level())).getMCEntity();
-            if (entity != null) { entity.startRiding(data.mounted, true); }
+            if (entity != null) { entity.startRiding(data.mounted, true, true); }
          }
          else if (type == 2) {
             Identifier loc = EntityUtil.getAllEntities(player.level(), false).get(name);
             EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.getValue(loc);
             if (t != null) {
-               entity = t.create(player.level());
+               entity = t.create(player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                if (entity != null) {
                   entity.setPos(data.mounted.getX(), data.mounted.getY(), data.mounted.getZ());
                   player.level().addFreshEntity(entity);
-                  entity.startRiding(data.mounted, true);
+                  entity.startRiding(data.mounted, true, true);
                }
             }
          } else {
-            player.startRiding(data.mounted, true);
+            player.startRiding(data.mounted, true, true);
          }
       }
       CustomNpcs.debugData.end("Packets");

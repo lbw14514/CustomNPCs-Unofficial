@@ -22,13 +22,13 @@ public class PacketPlayMusic extends PacketBasic {
    }
 
    public static void encode(PacketPlayMusic msg, FriendlyByteBuf buf) {
-      buf.writeResourceLocation(msg.name);
+      noppes.npcs.util.PacketBufUtil.writeIdentifier(buf, msg.name);
       buf.writeBoolean(msg.streaming);
       buf.writeBoolean(msg.looping);
    }
 
    public static PacketPlayMusic decode(FriendlyByteBuf buf) {
-      return new PacketPlayMusic(buf.readResourceLocation(), buf.readBoolean(), buf.readBoolean());
+      return new PacketPlayMusic(noppes.npcs.util.PacketBufUtil.readIdentifier(buf), buf.readBoolean(), buf.readBoolean());
    }
 
    @Override

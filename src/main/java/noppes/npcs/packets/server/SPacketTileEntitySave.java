@@ -46,7 +46,7 @@ public class SPacketTileEntitySave extends PacketServerBasic {
       BlockPos pos = new BlockPos(compound.getIntOr("x", 0), compound.getIntOr("y", 0), compound.getIntOr("z", 0));
       BlockEntity tile = player.level().getBlockEntity(pos);
       if (tile != null) {
-         tile.load(compound);
+         tile.loadWithComponents(noppes.npcs.util.NbtCompat.input(compound, player.level().registryAccess()));
          tile.setChanged();
       }
       return tile;

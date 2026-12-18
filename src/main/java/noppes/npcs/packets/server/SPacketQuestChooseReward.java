@@ -66,7 +66,7 @@ public class SPacketQuestChooseReward extends PacketServerBasic {
                 FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
                 buf.writeInt(id);
                 buf.writeInt(createRewardItems.size());
-                for (ItemStack stack : createRewardItems) { buf.writeItemStack(stack, false); }
+                for (ItemStack stack : createRewardItems) { noppes.npcs.util.PacketBufUtil.writeItem(buf, stack); }
                 Packets.send(player, new PacketGuiOpen(EnumGuiType.QuestChooseReward, buf));
             }
         }

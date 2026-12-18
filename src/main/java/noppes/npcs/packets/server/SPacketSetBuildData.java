@@ -70,7 +70,7 @@ public class SPacketSetBuildData extends PacketServerBasic {
             }
             else { stack = stack.copy(); }
             StackNbt.setTag(stack, nbtStack);
-            player.getInventory().setItem(player.getInventory().selected, stack);
+            player.getInventory().setSelectedItem(stack);
             player.containerMenu.broadcastChanges();
             Packets.send(player, new PacketSyncUpdate(id, 7, nbtStack));
         }

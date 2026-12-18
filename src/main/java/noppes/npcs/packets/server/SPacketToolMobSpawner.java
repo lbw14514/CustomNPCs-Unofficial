@@ -139,7 +139,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
       }
       ServerCloneController.Instance.cleanTags(compound);
       compound.put("Pos", NBTTags.nbtDoubleList(x, y, z));
-      Optional<Entity> type = EntityType.create(compound, level);
+      Optional<Entity> type = Optional.ofNullable(EntityType.loadEntityRecursive(compound, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
       if (type.isEmpty()) {
          LogWriter.error("Clone summoning error: Failed to create an entity based on the passed NBT tags: " + compound);
          return null;
@@ -150,8 +150,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
          npc.homeDimensionId = level.dimension();
          npc.ais.setStartPos(pos);
       }
-      else if (entity instanceof Mob mob) { mob.restrictTo(pos, (int) mob.getRestrictRadius()); }
-      entity.load(compound);
+      else if (entity instanceof Mob mob) { mob.setHomeTo(pos, 32); }
       entity.setPos(x, y, z);
       level.addFreshEntity(entity);
       return entity;
@@ -169,7 +168,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
             BaseSpawner logic = tile.getSpawner();
             if (!comp.contains("id")) { comp.putString("id", "Pig"); }
             comp.putIntArray("StartPosNew", new int[]{pos.getX(), pos.getY(), pos.getZ()});
-            ((IBaseSpawnerMixin) logic).callSetNextSpawnData(player.level(), pos, new SpawnData(comp, Optional.empty()));
+            ((IBaseSpawnerMixin) logic).callSetNextSpawnData(player.level(), pos, new SpawnData(comp, Optional.empty(), Optional.empty()));
          }
       }
    }

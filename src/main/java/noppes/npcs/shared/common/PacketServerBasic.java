@@ -2,13 +2,12 @@ package noppes.npcs.shared.common;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Supplier;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.NetworkEvent.Context;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import noppes.npcs.CustomNpcsPermissions;
 import noppes.npcs.NoppesUtilServer;
@@ -32,15 +31,13 @@ public abstract class PacketServerBasic extends PacketBasic {
 
    public abstract boolean toolAllowed(ItemStack item);
 
-   public static <MSG> void handle(MSG msg, Supplier<Context> ctx) {
-      ctx.get().enqueueWork(() -> {
-         PacketServerBasic parent = (PacketServerBasic) msg;
-         if (ctx.get().getSender() == null) {
-            LogWriter.error("Error receiving packet \"" + msg.getClass().getSimpleName() + "\" - sender missing");
+   public static void handle(PacketServerBasic parent, IPayloadContext ctx) {
+      ctx.enqueueWork(() -> {
+         if (!(ctx.player() instanceof ServerPlayer sender)) {
+            LogWriter.error("Error receiving packet \"" + parent.getClass().getSimpleName() + "\" - sender missing");
             return;
          }
-         parent.ctx = ctx;
-         parent.player = ctx.get().getSender();
+         parent.player = sender;
          parent.iPlayer = (PlayerWrapper<?>) Objects.requireNonNull(NpcAPI.Instance()).getIEntity(parent.player);
          parent.npc = NoppesUtilServer.getEditingNpc(parent.player);
          try {
@@ -64,9 +61,7 @@ public abstract class PacketServerBasic extends PacketBasic {
             }
          } catch (Exception e) { LOGGER.error(e); }
       });
-      ctx.get().setPacketHandled(true);
    }
-
    protected void permission(String permissions) {
       LOGGER.warn("Player: \"{}\" attempted to use a mechanism that was prohibited to him. Packet: \"{}\". Permissions: [{}]",
               player == null ? "NULL" : player.getName().getString(),

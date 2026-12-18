@@ -27,9 +27,9 @@ public class SPacketDetectHeldItem extends PacketServerBasic {
     @Override
     public List<PermissionNode<Boolean>> getPermission() { return Collections.singletonList(CustomNpcsPermissions.TOOL_NBTBOOK); }
 
-    public static void encode(SPacketDetectHeldItem msg, FriendlyByteBuf buf) { buf.writeItemStack(msg.stack, false); }
+    public static void encode(SPacketDetectHeldItem msg, FriendlyByteBuf buf) { noppes.npcs.util.PacketBufUtil.writeItem(buf, msg.stack); }
 
-    public static SPacketDetectHeldItem decode(FriendlyByteBuf buf) { return new SPacketDetectHeldItem(buf.readItem()); }
+    public static SPacketDetectHeldItem decode(FriendlyByteBuf buf) { return new SPacketDetectHeldItem(noppes.npcs.util.PacketBufUtil.readItem(buf)); }
 
     @Override
     public int getChannelId() { return channelId; }

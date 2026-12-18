@@ -619,7 +619,7 @@ public class EntityProjectile extends ThrowableProjectile {
 
    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
       Entity entity = getOwner();
-      return new ClientboundAddEntityPacket(this, entity == null ? 0 : entity.getId());
+      return new ClientboundAddEntityPacket(this, 0, blockPosition());
    }
 
    public interface IProjectileCallback {

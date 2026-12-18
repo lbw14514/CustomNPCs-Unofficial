@@ -170,7 +170,7 @@ public class PacketSync extends PacketBasic {
          } // mod data
          case 14: {
             CustomNpcsPermissions.set(data);
-            if (mc.screen instanceof GuiPermissionsEdit) { mc.screen.init(mc, mc.screen.width, mc.screen.height); }
+            if (mc.screen instanceof GuiPermissionsEdit) { mc.screen.init(mc.screen.width, mc.screen.height); }
             break;
          } // permissions
          case 15: {

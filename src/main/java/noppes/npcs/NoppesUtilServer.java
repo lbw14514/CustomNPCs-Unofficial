@@ -46,8 +46,6 @@ import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
-import net.neoforged.neoforge.network.NetworkDirection;
-import net.neoforged.neoforge.network.PlayMessages;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.constants.RoleType;
 import noppes.npcs.api.handler.data.IQuestObjective;
@@ -62,8 +60,6 @@ import noppes.npcs.entity.EntityDialogNpc;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.entity.EntityProjectile;
 import noppes.npcs.items.custom.*;
-import noppes.npcs.mixin.minecraftforge.network.MixinNetworkConstants;
-import noppes.npcs.mixin.network.IMixinOpenContainer;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.*;
 import noppes.npcs.packets.server.SPacketGuiOpen;
@@ -223,7 +219,7 @@ public class NoppesUtilServer {
       if (!gui.hasContainer) { return; }
       final MenuType<?> type = getType(gui);
       try {
-         final FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+         final net.minecraft.network.RegistryFriendlyByteBuf buffer = new net.minecraft.network.RegistryFriendlyByteBuf(Unpooled.buffer(), player.level().registryAccess());
          extraDataWriter.accept(buffer);
          openScreen(player, new MenuProvider() {
             @Nullable
@@ -243,27 +239,7 @@ public class NoppesUtilServer {
 
    public static void openScreen(ServerPlayer player, MenuProvider containerSupplier, Consumer<FriendlyByteBuf> extraDataWriter) {
       if (!player.level().isClientSide()) {
-         player.doCloseContainer();
-         player.nextContainerCounter();
-         int openContainerId = player.containerCounter;
-         FriendlyByteBuf extraData = new FriendlyByteBuf(Unpooled.buffer());
-         extraDataWriter.accept(extraData);
-         extraData.readerIndex(0);
-         FriendlyByteBuf output = new FriendlyByteBuf(Unpooled.buffer());
-         output.writeVarInt(extraData.readableBytes());
-         output.writeBytes(extraData);
-         if (output.readableBytes() < 1) {
-            throw new IllegalArgumentException("Invalid PacketBuffer for openGui, found " + output.readableBytes() + " bytes");
-         }
-         AbstractContainerMenu c = containerSupplier.createMenu(openContainerId, player.getInventory(), player);
-         if (c != null) {
-            MenuType<?> type = c.getType();
-            PlayMessages.OpenContainer msg = IMixinOpenContainer.OpenContainer(type, openContainerId, containerSupplier.getDisplayName(), output);
-            MixinNetworkConstants.getPlayChannel().sendTo(msg, player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
-            player.containerMenu = c;
-            player.initMenu(player.containerMenu);
-            NeoForge.EVENT_BUS.post(new PlayerContainerEvent.Open(player, c));
-         }
+         player.openMenu(containerSupplier, extraDataWriter == null ? null : extra -> extraDataWriter.accept(extra));
       }
    }
 

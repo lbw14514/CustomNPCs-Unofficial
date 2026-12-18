@@ -41,7 +41,7 @@ public class SPacketTileEntityGet extends PacketServerBasic {
    protected void handle() {
       CustomNpcs.debugData.start("Packets");
       BlockEntity tile = player.level().getBlockEntity(pos);
-      if (tile != null) { Packets.send(player, new PacketGuiData(tile.serializeNBT())); }
+      if (tile != null) { Packets.send(player, new PacketGuiData(noppes.npcs.util.NbtCompat.saveBlockEntity(tile, player.level().registryAccess()))); }
       CustomNpcs.debugData.end("Packets");
    }
 

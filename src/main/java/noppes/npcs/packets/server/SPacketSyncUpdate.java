@@ -39,7 +39,7 @@ public class SPacketSyncUpdate extends PacketServerBasic {
     }
 
     public static SPacketSyncUpdate decode(FriendlyByteBuf buf) {
-        return new SPacketSyncUpdate(buf.readInt(), buf.readNbt(new NbtAccounter(Long.MAX_VALUE)));
+        return new SPacketSyncUpdate(buf.readInt(), buf.readNbt());
     }
 
     @Override

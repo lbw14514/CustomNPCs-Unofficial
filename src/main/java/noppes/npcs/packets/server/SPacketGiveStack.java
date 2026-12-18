@@ -53,7 +53,7 @@ public class SPacketGiveStack extends PacketServerBasic {
         if (!mcItem.isEmpty() && player.getInventory().add(mcItem.copy())) {
             NoppesUtilServer.playSound(player, SoundEvents.ITEM_PICKUP, 0.2F, ((player.getRandom().nextFloat() - player.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
             player.inventoryMenu.broadcastChanges();
-            player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
+            player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().getSelectedSlot(), player.getInventory().getItem(player.getInventory().getSelectedSlot())));
             PlayerQuestData playerdata = PlayerData.get(player).questData;
             CustomNPCsScheduler.runTack(() -> {
                 for (QuestData data : playerdata.activeQuests.values()) {

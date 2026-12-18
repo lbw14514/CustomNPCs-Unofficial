@@ -14,9 +14,9 @@ public class PacketChat extends PacketBasic {
 
    public PacketChat(Component messageIn) { message = messageIn; }
 
-   public static void encode(PacketChat msg, FriendlyByteBuf buf) { buf.writeComponent(msg.message); }
+   public static void encode(PacketChat msg, FriendlyByteBuf buf) { noppes.npcs.util.PacketBufUtil.writeComponent(buf, msg.message); }
 
-   public static PacketChat decode(FriendlyByteBuf buf) { return new PacketChat(buf.readComponent()); }
+   public static PacketChat decode(FriendlyByteBuf buf) { return new PacketChat(noppes.npcs.util.PacketBufUtil.readComponent(buf)); }
 
    @Override
    public int getChannelId() { return channelId; }

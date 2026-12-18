@@ -34,10 +34,10 @@ public class SPacketItemChange extends PacketServerBasic {
     public static void encode(SPacketItemChange msg, FriendlyByteBuf buf) {
         buf.writeUtf(msg.container);
         buf.writeInt(msg.slot);
-        buf.writeItemStack(msg.stack, false);
+        noppes.npcs.util.PacketBufUtil.writeItem(buf, msg.stack);
     }
 
-    public static SPacketItemChange decode(FriendlyByteBuf buf) { return new SPacketItemChange(buf.readUtf(), buf.readInt(), buf.readItem()); }
+    public static SPacketItemChange decode(FriendlyByteBuf buf) { return new SPacketItemChange(buf.readUtf(), buf.readInt(), noppes.npcs.util.PacketBufUtil.readItem(buf)); }
 
     @Override
     public int getChannelId() { return channelId; }

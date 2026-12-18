@@ -72,7 +72,7 @@ public class SPacketDimensionTeleport extends PacketServerBasic {
             return;
          }
          player.snapTo(x, y, z, yaw, pitch);
-         player.changeDimension(level, new CustomTeleporter(level, new Vec3(x, y, z), yaw, pitch));
+         player.teleport(new net.minecraft.world.level.portal.TeleportTransition(level, new Vec3(x, y, z), Vec3.ZERO, yaw, pitch, net.minecraft.world.level.portal.TeleportTransition.DO_NOTHING));
       } else {
          player.connection.teleport(x, y, z, yaw, pitch);
       }

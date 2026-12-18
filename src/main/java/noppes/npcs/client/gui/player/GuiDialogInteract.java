@@ -128,8 +128,8 @@ public class GuiDialogInteract
          if (npc.display.skinType == 1) {
             if (npc.display.playerProfile == null) { npc.display.loadProfile(); }
             if (npc.display.playerProfile != null) {
-               if (pData.hasData(npc.display.playerProfile.getId())) {
-                  skin = pData.getData(npc.display.playerProfile.getId(), MinecraftProfileTexture.Type.SKIN).getLocation();
+               if (pData.hasData(npc.display.playerProfile.id())) {
+                  skin = pData.getData(npc.display.playerProfile.id(), MinecraftProfileTexture.Type.SKIN).getLocation();
                }
                else {
                   Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> mapMC = minecraft.getSkinManager().getInsecureSkinInformation(npc.display.playerProfile);

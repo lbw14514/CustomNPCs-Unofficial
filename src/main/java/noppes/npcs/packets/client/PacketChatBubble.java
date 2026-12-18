@@ -31,12 +31,12 @@ public class PacketChatBubble extends PacketBasic {
 
    public static void encode(PacketChatBubble msg, FriendlyByteBuf buf) {
       buf.writeInt(msg.id);
-      buf.writeComponent(msg.message);
+      noppes.npcs.util.PacketBufUtil.writeComponent(buf, msg.message);
       buf.writeBoolean(msg.showMessage);
    }
 
    public static PacketChatBubble decode(FriendlyByteBuf buf) {
-      return new PacketChatBubble(buf.readInt(), buf.readComponent(), buf.readBoolean());
+      return new PacketChatBubble(buf.readInt(), noppes.npcs.util.PacketBufUtil.readComponent(buf), buf.readBoolean());
    }
 
    @Override

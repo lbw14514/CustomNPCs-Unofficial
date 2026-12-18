@@ -34,11 +34,11 @@ public class PacketRemoteNpcsEntity extends PacketBasic {
     @OnlyIn(Dist.CLIENT)
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        Optional<Entity> type = EntityType.create(data, player.level());
+        Optional<Entity> type = Optional.ofNullable(EntityType.loadEntityRecursive(data, player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
         if (type.isPresent()) {
             Entity entity = type.get();
             if (entity instanceof EntityNPCInterface npc) { npc.ais.setStartPos(npc.blockPosition()); }
-            entity.load(data);
+            entity.load(noppes.npcs.util.NbtCompat.input(data, player.level().registryAccess()));
             entity.setPos(0, 0, 0);
             if (Minecraft.getInstance().screen instanceof GuiNpcRemoteEditor gui) {
                 gui.selectEntity = entity;

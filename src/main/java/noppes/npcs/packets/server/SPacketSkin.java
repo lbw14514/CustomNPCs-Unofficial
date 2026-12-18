@@ -29,7 +29,7 @@ public class SPacketSkin extends PacketServerBasic {
 
     public static void encode(SPacketSkin msg, FriendlyByteBuf buf) {buf.writeNbt(msg.data); }
 
-    public static SPacketSkin decode(FriendlyByteBuf buf) { return new SPacketSkin(buf.readNbt(new NbtAccounter(Long.MAX_VALUE))); }
+    public static SPacketSkin decode(FriendlyByteBuf buf) { return new SPacketSkin(buf.readNbt()); }
 
     @Override
     public int getChannelId() { return channelId; }

@@ -14,9 +14,9 @@ public class PacketScriptError extends PacketBasic {
 
     public PacketScriptError(Component dataIn) { component = dataIn; }
 
-    public static void encode(PacketScriptError msg, FriendlyByteBuf buf) { buf.writeComponent(msg.component); }
+    public static void encode(PacketScriptError msg, FriendlyByteBuf buf) { noppes.npcs.util.PacketBufUtil.writeComponent(buf, msg.component); }
 
-    public static PacketScriptError decode(FriendlyByteBuf buf) { return new PacketScriptError(buf.readComponent()); }
+    public static PacketScriptError decode(FriendlyByteBuf buf) { return new PacketScriptError(noppes.npcs.util.PacketBufUtil.readComponent(buf)); }
 
     @Override
     public int getChannelId() { return channelId; }

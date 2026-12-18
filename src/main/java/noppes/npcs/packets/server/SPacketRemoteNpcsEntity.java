@@ -40,8 +40,7 @@ public class SPacketRemoteNpcsEntity extends PacketServerBasic {
         CustomNpcs.debugData.start("Packets");
         Entity entity = player.level().getEntity(id);
         if (entity != null) {
-            CompoundTag compound = new CompoundTag();
-            entity.save(compound);
+            CompoundTag compound = noppes.npcs.util.NbtCompat.saveEntity(entity);
             Packets.send(player, new PacketRemoteNpcsEntity(compound));
         }
         CustomNpcs.debugData.start("Packets");

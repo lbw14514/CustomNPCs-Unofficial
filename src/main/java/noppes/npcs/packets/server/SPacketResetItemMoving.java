@@ -86,7 +86,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
                     !npcIn.level().dimension().equals(level.dimension()) ||
                     !npcIn.getUUID().equals(noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID"))) {
                 compound.putInt("NPCID", npcIn.getId());
-                compound.putUUID("NPCUUID", npcIn.getUUID());
+                noppes.npcs.util.NbtCompat.putUUID(compound, "NPCUUID", npcIn.getUUID());
                 compound.putString("NPCDIM", npcIn.level().dimension().identifier().toString());
                 if (level != null && player.level().dimension().equals(level.dimension())) {
                     Packets.send(player, new PacketMenuSave(npcIn, EnumMenuType.MOVING_PATH));

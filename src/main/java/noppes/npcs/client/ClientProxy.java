@@ -339,7 +339,7 @@ public class ClientProxy extends CommonProxy {
             if (quest != null) {
                int size = preEvent.buffer.readInt();
                Map<Integer, ItemStack> rewardItems = new TreeMap<>();
-               for (int i = 0; i < size; i++) { rewardItems.put(i, preEvent.buffer.readItem()); }
+               for (int i = 0; i < size; i++) { rewardItems.put(i, noppes.npcs.util.PacketBufUtil.readItem(preEvent.buffer)); }
                returnGui = new GuiNpcQuestChooseReward(quest, rewardItems);
             }
             break;

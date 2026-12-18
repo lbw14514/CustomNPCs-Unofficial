@@ -23,7 +23,7 @@ public class PacketGuiUpdate extends PacketBasic {
    protected void handle() {
       CustomNpcs.debugData.start("Packets");
       Minecraft mc = Minecraft.getInstance();
-      if (mc.screen instanceof IGuiInterface) { mc.screen.init(mc, mc.screen.width, mc.screen.height); }
+      if (mc.screen instanceof IGuiInterface) { mc.screen.init(mc.screen.width, mc.screen.height); }
       CustomNpcs.debugData.end("Packets");
    }
 

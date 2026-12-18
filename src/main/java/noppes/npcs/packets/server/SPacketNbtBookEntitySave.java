@@ -49,7 +49,7 @@ public class SPacketNbtBookEntitySave extends PacketServerBasic {
       CustomNpcs.debugData.start("Packets");
       Entity entity = player.level().getEntity(id);
       if (entity != null) {
-         entity.load(data);
+         entity.load(noppes.npcs.util.NbtCompat.input(data, player.level().registryAccess()));
          LogWriter.info(player.getName() + " edited NBT of Entity:\"" + entity.getName().getString() +
                  "\" UUID:\"" + entity.getUUID() +
                  "\"  in dimension ID:\"" + player.level().dimension().identifier() + "\" at " + entity.blockPosition());

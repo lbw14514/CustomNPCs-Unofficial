@@ -41,8 +41,7 @@ public class SPacketNpcInitData extends PacketServerBasic {
         CustomNpcs.debugData.start("Packets");
         Entity e = player.level().getEntity(npcId);
         if (e instanceof EntityNPCInterface) {
-            CompoundTag compound = new CompoundTag();
-            e.save(compound);
+            CompoundTag compound = noppes.npcs.util.NbtCompat.saveEntity(e);
             Packets.send(player, new PacketNpcInitData(npcId, compound));
         }
         CustomNpcs.debugData.end("Packets");

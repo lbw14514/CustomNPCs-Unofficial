@@ -54,7 +54,7 @@ public class SPacketSchematicsTileSet extends PacketServerBasic {
       CustomNpcs.debugData.start("Packets");
       if (player.level().getBlockEntity(pos) instanceof TileBuilder tile) {
          tile.setSchematic(SchematicController.Instance.load(name));
-         player.level().getChunkAt(tile.getBlockPos()).setUnsaved(true);
+         player.level().getChunkAt(tile.getBlockPos()).markUnsaved();
          if (tile.hasSchematic()) { Packets.send(player, new PacketGuiData(tile.getSchematic().getNBTSmall())); }
       }
       CustomNpcs.debugData.end("Packets");

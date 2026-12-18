@@ -24,13 +24,13 @@ public class PacketSyncRecipeUpdate extends PacketBasic {
     }
 
     public static void encode(PacketSyncRecipeUpdate msg, FriendlyByteBuf buf) {
-        buf.writeResourceLocation(msg.id);
+        noppes.npcs.util.PacketBufUtil.writeIdentifier(buf, msg.id);
         buf.writeInt(msg.type);
         buf.writeNbt(msg.data);
     }
 
     public static PacketSyncRecipeUpdate decode(FriendlyByteBuf buf) {
-        return new PacketSyncRecipeUpdate(buf.readResourceLocation(), buf.readInt(), buf.readNbt());
+        return new PacketSyncRecipeUpdate(noppes.npcs.util.PacketBufUtil.readIdentifier(buf), buf.readInt(), buf.readNbt());
     }
 
     @Override

@@ -21,7 +21,7 @@ public class PacketGuiData extends PacketBasic {
 
    public static void encode(PacketGuiData msg, FriendlyByteBuf buf) { buf.writeNbt(msg.data); }
 
-   public static PacketGuiData decode(FriendlyByteBuf buf) { return new PacketGuiData(buf.readNbt(new NbtAccounter(Long.MAX_VALUE))); }
+   public static PacketGuiData decode(FriendlyByteBuf buf) { return new PacketGuiData(buf.readNbt()); }
 
    @Override
    public int getChannelId() { return channelId; }

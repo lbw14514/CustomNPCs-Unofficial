@@ -22,11 +22,11 @@ public class PacketStopSound extends PacketBasic {
     }
 
     public static void encode(PacketStopSound msg, FriendlyByteBuf buf) {
-        buf.writeResourceLocation(msg.sound);
+        noppes.npcs.util.PacketBufUtil.writeIdentifier(buf, msg.sound);
         buf.writeInt(msg.category);
     }
 
-    public static PacketStopSound decode(FriendlyByteBuf buf) { return new PacketStopSound(buf.readResourceLocation(), buf.readInt()); }
+    public static PacketStopSound decode(FriendlyByteBuf buf) { return new PacketStopSound(noppes.npcs.util.PacketBufUtil.readIdentifier(buf), buf.readInt()); }
 
     @Override
     public int getChannelId() { return channelId; }

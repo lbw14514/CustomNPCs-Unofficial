@@ -50,7 +50,7 @@ public class SPacketNbtBookBlockSave extends PacketServerBasic {
       CustomNpcs.debugData.start("Packets");
       BlockEntity tile = player.level().getBlockEntity(pos);
       if (tile != null) {
-         tile.load(data);
+         tile.loadWithComponents(noppes.npcs.util.NbtCompat.input(data, player.level().registryAccess()));
          tile.setChanged();
          LogWriter.info(player.getName() + " edited NBT of BlockEntity in dimension ID:\"" + player.level().dimension().identifier() + "\" at " + pos);
       }

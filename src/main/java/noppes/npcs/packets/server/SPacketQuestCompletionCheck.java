@@ -57,11 +57,11 @@ public class SPacketQuestCompletionCheck extends PacketServerBasic {
 
    public static void encode(SPacketQuestCompletionCheck msg, FriendlyByteBuf buf) {
       buf.writeInt(msg.questId);
-      buf.writeItemStack(msg.selectStack, false);
+      noppes.npcs.util.PacketBufUtil.writeItem(buf, msg.selectStack);
    }
 
    public static SPacketQuestCompletionCheck decode(FriendlyByteBuf buf) {
-      return new SPacketQuestCompletionCheck(buf.readInt(), buf.readItem());
+      return new SPacketQuestCompletionCheck(buf.readInt(), noppes.npcs.util.PacketBufUtil.readItem(buf));
    }
 
    @Override

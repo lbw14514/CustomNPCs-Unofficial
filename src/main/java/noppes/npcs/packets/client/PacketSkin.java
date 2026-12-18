@@ -60,11 +60,11 @@ public class PacketSkin extends PacketBasic {
         switch (type) {
             case 0: {
                 GameProfile profile = player.getGameProfile();
-                Property property = Iterables.getFirst(profile.getProperties().get("textures"), null);
+                Property property = Iterables.getFirst(profile.properties().get("textures"), null);
                 Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> map = ImmutableMap.of();
                 if (property != null) {
                     try {
-                        String json = new String(Base64.getDecoder().decode(property.getValue()), StandardCharsets.UTF_8);
+                        String json = new String(Base64.getDecoder().decode(property.value()), StandardCharsets.UTF_8);
                         CustomTexturesPayload ctp = (CustomTexturesPayload) gson.fromJson(json, MinecraftTexturesPayload.class);
                         map = ctp.textures;
                     }
@@ -72,7 +72,7 @@ public class PacketSkin extends PacketBasic {
                 }
                 CompoundTag compound = new CompoundTag();
                 compound.putString("Player", player.getName().getString());
-                compound.putUUID("UUID", player.getUUID());
+                noppes.npcs.util.NbtCompat.putUUID(compound, "UUID", player.getUUID());
                 ListTag list = new ListTag();
                 for (MinecraftProfileTexture.Type t : MinecraftProfileTexture.Type.values()) {
                     Identifier location;
@@ -89,7 +89,7 @@ public class PacketSkin extends PacketBasic {
                         list.add(skinData.save());
                     }
                     else if (t == MinecraftProfileTexture.Type.SKIN) {
-                        location = DefaultPlayerSkin.getDefaultSkin(UUIDUtil.getOrCreatePlayerUUID(profile));
+                        location = DefaultPlayerSkin.getDefaultSkin().body().texturePath();
                         SkinData skinData = SkinData.create(t, location);
                         skinData.setIsDefault();
                         list.add(skinData.save());

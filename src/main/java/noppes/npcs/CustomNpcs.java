@@ -292,6 +292,7 @@ public class CustomNpcs {
       File dir = new File(FMLPaths.CONFIGDIR.get().toFile(), "..");
       Config = new ConfigLoader(this, MODNAME, new File(dir, "config"));
       CmdNoppes.registerArguments(modEventBus);
+      modEventBus.addListener(Packets::registerPayloads);
    }
 
    private void postLoad(FMLLoadCompleteEvent event) {
@@ -308,7 +309,6 @@ public class CustomNpcs {
    private void setup(FMLCommonSetupEvent event) {
       if (NpcNavRange < 16) { NpcNavRange = 16; }
 
-      Packets.register();
       NeoForge.EVENT_BUS.register(new ServerEventsHandler());
       NeoForge.EVENT_BUS.register(new ServerTickHandler());
       NeoForge.EVENT_BUS.register(proxy);

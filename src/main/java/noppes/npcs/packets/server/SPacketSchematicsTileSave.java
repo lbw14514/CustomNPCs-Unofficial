@@ -52,7 +52,7 @@ public class SPacketSchematicsTileSave extends PacketServerBasic {
       CustomNpcs.debugData.start("Packets");
       if (player.level().getBlockEntity(pos) instanceof TileBuilder tile) {
          tile.loadPartNBT(data);
-         player.level().getChunkAt(tile.getBlockPos()).setUnsaved(true);
+         player.level().getChunkAt(tile.getBlockPos()).markUnsaved();
       }
       CustomNpcs.debugData.end("Packets");
    }

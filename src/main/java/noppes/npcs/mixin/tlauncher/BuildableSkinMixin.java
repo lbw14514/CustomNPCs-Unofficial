@@ -22,7 +22,7 @@ public class BuildableSkinMixin {
             remap = false
     )
     private static void registerSkinTexture(GameProfile profile, CallbackInfoReturnable<Identifier> cir) {
-        cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(profile.getName()), cir.getReturnValue()));
+        cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(profile.name()), cir.getReturnValue()));
     }
 
 }

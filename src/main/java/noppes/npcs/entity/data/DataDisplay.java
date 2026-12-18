@@ -184,7 +184,7 @@ public class DataDisplay implements INPCDisplay {
    }
 
    public void loadProfile() {
-      if (playerProfile != null && !StringUtil.isNullOrEmpty(playerProfile.getName())) {
+      if (playerProfile != null && !StringUtil.isNullOrEmpty(playerProfile.name())) {
          if (npc.level().getServer() == null) { SkullBlockEntity.updateGameprofile(playerProfile, (profile) -> playerProfile = profile); }
          else { playerProfile = getGameprofile(npc.level().getServer(), playerProfile); }
       }
@@ -192,12 +192,12 @@ public class DataDisplay implements INPCDisplay {
 
    private static GameProfile getGameprofile(MinecraftServer server, @Nullable GameProfile profile) {
       try {
-         if (profile != null && !StringUtil.isNullOrEmpty(profile.getName()) && (!profile.isComplete() || !profile.getProperties().containsKey("textures")) && server.getProfileCache() != null) {
-            GameProfile gameprofile = server.getProfileCache().get(profile.getName()).orElse(null);
+         if (profile != null && !StringUtil.isNullOrEmpty(profile.name()) && (!profile.isComplete() || !profile.properties().containsKey("textures")) && server.getProfileCache() != null) {
+            GameProfile gameprofile = server.getProfileCache().get(profile.name()).orElse(null);
             if (gameprofile == null) {
                return profile;
             } else {
-               Property property = Iterables.getFirst(gameprofile.getProperties().get("textures"), null);
+               Property property = Iterables.getFirst(gameprofile.properties().get("textures"), null);
                if (property == null) {
                   gameprofile = server.getSessionService().fillProfileProperties(gameprofile, true);
                }
@@ -289,7 +289,7 @@ public class DataDisplay implements INPCDisplay {
 
    @Override
    public String getSkinPlayer() {
-      return playerProfile == null ? "" : playerProfile.getName();
+      return playerProfile == null ? "" : playerProfile.name();
    }
 
    @Override

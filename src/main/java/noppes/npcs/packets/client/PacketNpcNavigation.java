@@ -30,7 +30,7 @@ public class PacketNpcNavigation extends PacketBasic {
         buf.writeInt(msg.entityId);
         buf.writeBoolean(msg.path != null);
         if (msg.path != null) {
-            IPathMixin pt = (IPathMixin) msg.path;
+            IPathMixin pt = (IPathMixin) (Object) msg.path;
             buf.writeBoolean(pt.getReached());
             buf.writeInt(pt.getNextNodeIndex());
             Set<Target> targetNodes = pt.getTargetNodes();
@@ -56,7 +56,7 @@ public class PacketNpcNavigation extends PacketBasic {
         Path path = null;
         if (buf.readBoolean()) {
             path = new Path(new ArrayList<>(), BlockPos.ZERO, buf.readBoolean());
-            IPathMixin pt = (IPathMixin) path;
+            IPathMixin pt = (IPathMixin) (Object) path;
             pt.setNextNodeIndex(buf.readInt());
             int size = buf.readInt();
             if (size > 0) {

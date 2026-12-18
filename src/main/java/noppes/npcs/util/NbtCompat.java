@@ -1,9 +1,16 @@
 package noppes.npcs.util;
 
 import java.util.UUID;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
 
 public final class NbtCompat {
 
@@ -21,5 +28,21 @@ public final class NbtCompat {
 
    public static void putUUID(CompoundTag tag, String key, UUID uuid) {
       tag.put(key, new IntArrayTag(UUIDUtil.uuidToIntArray(uuid)));
+   }
+
+   public static ValueInput input(CompoundTag tag, HolderLookup.Provider registries) {
+      return TagValueInput.create(ProblemReporter.DISCARDING, registries, tag == null ? new CompoundTag() : tag);
+   }
+
+   public static CompoundTag saveEntity(Entity entity) {
+      TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.level().registryAccess());
+      entity.save(output);
+      return output.buildResult();
+   }
+
+   public static CompoundTag saveBlockEntity(BlockEntity tile, HolderLookup.Provider registries) {
+      TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+      tile.saveWithFullMetadata(output);
+      return output.buildResult();
    }
 }

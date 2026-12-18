@@ -1,13 +1,13 @@
 package noppes.npcs.packets.client;
 
-import java.lang.reflect.Constructor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.network.PlayMessages.SpawnEntity;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.PhysicsHelper;
 import noppes.npcs.shared.common.PacketBasic;
@@ -15,32 +15,33 @@ import noppes.npcs.shared.common.util.LogWriter;
 
 public class PacketUpdatePhysics extends PacketBasic {
 
-   protected static final Constructor<SpawnEntity> constr;
    protected static int channelId;
-
-   private final SpawnEntity pkt;
+   private final ClientboundAddEntityPacket pkt;
    private final int id;
 
    public PacketUpdatePhysics(Entity entity) {
       id = entity.getId();
-      SpawnEntity p = null;
-      try { p = constr.newInstance(entity); }
+      ClientboundAddEntityPacket p = null;
+      try { p = new ClientboundAddEntityPacket(entity, 0, entity.blockPosition()); }
       catch (Exception e) { LogWriter.error(e); }
       pkt = p;
    }
 
-   public PacketUpdatePhysics(int idIn, SpawnEntity pktIn) {
+   public PacketUpdatePhysics(int idIn, ClientboundAddEntityPacket pktIn) {
       id = idIn;
       pkt = pktIn;
    }
 
    public static void encode(PacketUpdatePhysics msg, FriendlyByteBuf buf) {
       buf.writeInt(msg.id);
-      SpawnEntity.encode(msg.pkt, buf);
+      if (msg.pkt != null && buf instanceof RegistryFriendlyByteBuf regBuf) {
+         ClientboundAddEntityPacket.STREAM_CODEC.encode(regBuf, msg.pkt);
+      }
    }
 
    public static PacketUpdatePhysics decode(FriendlyByteBuf buf) {
-      return new PacketUpdatePhysics(buf.readInt(), SpawnEntity.decode(buf));
+      ClientboundAddEntityPacket pkt = buf instanceof RegistryFriendlyByteBuf regBuf ? ClientboundAddEntityPacket.STREAM_CODEC.decode(regBuf) : null;
+      return new PacketUpdatePhysics(buf.readInt(), pkt);
    }
 
    @Override
@@ -49,22 +50,15 @@ public class PacketUpdatePhysics extends PacketBasic {
    @OnlyIn(Dist.CLIENT)
    protected void handle() {
       CustomNpcs.debugData.start("Packets");
-      ClientLevel w = Minecraft.getInstance().level;
+      Minecraft minecraft = Minecraft.getInstance();
+      ClientLevel w = minecraft.level;
       if (w != null) {
-         Entity entity = w.getEntity(id);
-         if (entity == null) { SpawnEntity.handle(pkt, ctx); }
+         Minecraft mc = Minecraft.getInstance();
+         if (w.getEntity(id) == null && pkt != null && mc.getConnection() != null) {
+            mc.getConnection().handleAddEntity(pkt);
+         }
          if (PhysicsHelper.Enabled) { PhysicsHelper.resetEntityPhysics(w, id); }
       }
       CustomNpcs.debugData.end("Packets");
-   }
-
-   static {
-      Constructor<SpawnEntity> con = null;
-      try {
-         con = SpawnEntity.class.getDeclaredConstructor(Entity.class);
-         con.setAccessible(true);
-      }
-      catch (NoSuchMethodException e) { LogWriter.error(e); }
-      constr = con;
    }
 }
