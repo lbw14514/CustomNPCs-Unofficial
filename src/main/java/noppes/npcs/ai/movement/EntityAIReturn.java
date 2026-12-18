@@ -47,10 +47,10 @@ public class EntityAIReturn extends Goal {
          }
          BlockPos pos = new BlockPos((int) npc.getStartXPos(), (int) npc.getStartYPos(), (int) npc.getStartZPos());
          // Shelter at Night
-         if (npc.ais.findShelter == 0 && (!npc.level().isDay() || npc.level().isRaining()) && !npc.level().dimensionType().hasSkyLight()
+         if (npc.ais.findShelter == 0 && (!npc.level().isBrightOutside() || npc.level().isRaining()) && !npc.level().dimensionType().hasSkyLight()
                  && (npc.level().canSeeSky(pos) || npc.level().getLightEmission(pos) <= 8)) { return false; }
          // Shelter at Day
-         else if (npc.ais.findShelter == 1 && npc.level().isDay() && npc.level().canSeeSky(pos)) { return false; }
+         else if (npc.ais.findShelter == 1 && npc.level().isBrightOutside() && npc.level().canSeeSky(pos)) { return false; }
          if (npc.isAttacking()) {
             if (!wasAttacked) {
                wasAttacked = true;

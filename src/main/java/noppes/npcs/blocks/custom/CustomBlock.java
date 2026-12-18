@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -40,7 +40,7 @@ public class CustomBlock extends Block implements ICustomElement {
     public VoxelShape SOUTH_BLOCK_AABB = Shapes.create(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D));
     public VoxelShape WEST_BLOCK_AABB = Shapes.create(new AABB(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D));
 
-    public DirectionProperty FACING;
+    public EnumProperty<Direction> FACING;
     public IntegerProperty INT;
     public BooleanProperty BO;
 
@@ -155,7 +155,7 @@ public class CustomBlock extends Block implements ICustomElement {
                     break;
                 }
                 case (byte) 4: {
-                    FACING = DirectionProperty.create(nbtProperty.getStringOr("Name", ""), Direction.Plane.HORIZONTAL);
+                    FACING = EnumProperty.create(nbtProperty.getStringOr("Name", ""), Direction.class, Direction.Plane.HORIZONTAL);
                     stateDefinition.add(FACING);
                     break;
                 }

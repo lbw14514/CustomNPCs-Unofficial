@@ -7,7 +7,7 @@ import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraftforge.common.ForgeMod;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NBTTags;
@@ -424,7 +424,7 @@ public class DataAI implements INPCAi {
 
    @Override
    public void setAvoidsWater(boolean enabled) {
-      npc.setPathfindingMalus(BlockPathTypes.WATER, movementType != 2 && enabled ? -1.0F : 0.0F);
+      npc.setPathfindingMalus(PathType.WATER, movementType != 2 && enabled ? -1.0F : 0.0F);
       avoidsWater = enabled;
    }
 

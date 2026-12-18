@@ -133,7 +133,7 @@ public class ModData {
                 t + "8 key 'AABB'; type: 'ListTag'; format: '[]'; listType: 'Double'; tagFormat: '4.9e-324'<>'0.000000000'<>'1.7976931348623157e+308'; size: '6 min'; des - 'Can be excluded' Use this if you want to specify the exact dimensions of a block's hitbox:\n" +
                 t + " [X min, Y min, Z min, X max, Y max, Z max]\n" +
                 t + "9 key 'Property'; type: 'CompoundTag'; format: '{}'; des - 'Can be excluded' Custom block state property for advanced block behavior:\n" +
-                t + " 9.01 key 'Type'; type: 'Byte'; format: '1b'<>'4b'; des - 'Required if specified' Property type: 1=BooleanProperty, 3=IntegerProperty, 4=DirectionProperty (horizontal facing);\n" +
+                t + " 9.01 key 'Type'; type: 'Byte'; format: '1b'<>'4b'; des - 'Required if specified' Property type: 1=BooleanProperty, 3=IntegerProperty, 4=EnumProperty<Direction> (horizontal facing);\n" +
                 t + " 9.02 key 'Name'; type: 'String'; format: '\"value\"'; des - 'Required if specified' Property name for blockstate; example: 'facing', 'powered', 'age';\n" +
                 t + " 9.03 key 'Min'; type: 'Integer'; format: '-2147483648'<>'0'<>'2147483647'; des - 'Required for Type=3' Minimum value for IntegerProperty;\n" +
                 t + " 9.04 key 'Max'; type: 'Integer'; format: '-2147483648'<>'0'<>'2147483647'; des - 'Required for Type=3' Maximum value for IntegerProperty;\n" +
@@ -160,7 +160,7 @@ public class ModData {
                 t + "- key names must match exactly (even the case of the characters);\n" +
                 t + "- Keys: 'RegistryName', 'BlockType', 'IsPassable', 'IsLadder', 'IsValidSpawn', 'ShowInCreative', 'Properties', 'AABB' - see description of block 'blockexample';\n" +
                 t + "8 key 'Property'; type: 'CompoundTag'; format: '{}'; des - 'Required' Block state property defining the facing direction:\n" +
-                t + " 8.01 key 'Type'; type: 'Byte'; format: '4b'; des - 'Required' Must be 4 for DirectionProperty (horizontal facing);\n" +
+                t + " 8.01 key 'Type'; type: 'Byte'; format: '4b'; des - 'Required' Must be 4 for EnumProperty<Direction> (horizontal facing);\n" +
                 t + " 8.02 key 'Name'; type: 'String'; format: '\"value\"'; default: 'facing'; des - 'Required' Property name for blockstate; standard: 'facing';\n" +
                 t + "- The block will automatically rotate its hitbox (AABB) based on facing direction (NORTH default, rotates for EAST/SOUTH/WEST);";
         compound.putString("-Description", sb);

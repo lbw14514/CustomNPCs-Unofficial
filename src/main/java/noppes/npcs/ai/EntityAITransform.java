@@ -15,7 +15,7 @@ public class EntityAITransform extends Goal {
 
    public boolean canUse() {
       if (!this.npc.isKilled() && !this.npc.isAttacking() && !this.npc.transform.editingModus) {
-         return this.npc.level().isDay() == this.npc.transform.isActive;
+         return this.npc.level().isBrightOutside() == this.npc.transform.isActive;
       } else {
          return false;
       }

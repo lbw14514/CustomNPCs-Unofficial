@@ -23,7 +23,7 @@ public class EntityAIMoveIndoors extends Goal {
    }
 
    public boolean canUse() {
-      if ((!this.theCreature.level().isDay() || this.theCreature.level().isRaining()) && !this.theCreature.level().dimensionType().hasSkyLight()) {
+      if ((!this.theCreature.level().isBrightOutside() || this.theCreature.level().isRaining()) && !this.theCreature.level().dimensionType().hasSkyLight()) {
          BlockPos pos = new BlockPos((int)this.theCreature.getX(), (int)this.theCreature.getBoundingBox().minY, (int)this.theCreature.getZ());
          if (!this.level.canSeeSky(pos) && this.level.getLightEmission(pos) > 8) {
             return false;

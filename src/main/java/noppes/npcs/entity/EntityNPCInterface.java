@@ -527,7 +527,7 @@ public abstract class EntityNPCInterface
          // New from Unofficial (BetaZavr)
          if (animateAi != null && !isClientSide()) { animateAi.livingUpdate(); }
          if (wasKilled != isKilled() && wasKilled) { reset(); }
-         if (level().isDay() && !isClientSide() && stats.burnInSun) {
+         if (level().isBrightOutside() && !isClientSide() && stats.burnInSun) {
             float f = getLightLevelDependentMagicValue();
             if (f > 0.5F && random.nextFloat() * 30.0F < (f - 0.4F) * 2.0F && level().canSeeSky(blockPosition())) { setRemainingFireTicks(160); }
          }
@@ -1219,7 +1219,7 @@ public abstract class EntityNPCInterface
          if (!isClientSide()) {
             if (!hasDied) { remove(RemovalReason.KILLED); }
             if (killedTime < System.currentTimeMillis() &&
-                    (stats.spawnCycle == 0 || level().isDay() && stats.spawnCycle == 1 || !level().isDay() && stats.spawnCycle == 2)) {
+                    (stats.spawnCycle == 0 || level().isBrightOutside() && stats.spawnCycle == 1 || !level().isBrightOutside() && stats.spawnCycle == 2)) {
                reset();
             }
          }

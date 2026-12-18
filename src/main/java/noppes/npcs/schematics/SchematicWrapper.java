@@ -15,7 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
 import noppes.npcs.CustomNpcs;
@@ -56,11 +56,11 @@ public class SchematicWrapper {
       }
       if (state.getBlock() instanceof RotatedPillarBlock) { return RotatedPillarBlock.rotatePillar(state, rot); }
       for (Property<?> property : state.getProperties()) {
-         if (property instanceof DirectionProperty) {
-            Direction direction = state.getValue((DirectionProperty) property);
+         if (property instanceof EnumProperty<Direction>) {
+            Direction direction = state.getValue((EnumProperty<Direction>) property);
             if (direction != Direction.UP && direction != Direction.DOWN) {
                for (int i = 0; i < rotation; ++i) { direction = direction.getClockWise(); }
-               return state.setValue((DirectionProperty) property, direction);
+               return state.setValue((EnumProperty<Direction>) property, direction);
             }
          }
       }

@@ -23,7 +23,7 @@ public class EntityAIFindShade extends Goal {
    }
 
    public boolean canUse() {
-      if (!this.level.isDay()) {
+      if (!this.level.isBrightOutside()) {
          return false;
       } else if (!this.level.canSeeSky(new BlockPos((int)this.theCreature.getX(), (int)this.theCreature.getBoundingBox().minY, (int)this.theCreature.getZ()))) {
          return false;

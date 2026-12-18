@@ -7,7 +7,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
@@ -141,8 +141,8 @@ public class NpcGroundPathNavigator extends GroundPathNavigation {
                double d0 = (double)k + 0.5D - vec31.x;
                double d1 = (double)l + 0.5D - vec31.z;
                if (d0 * p_179683_8_ + d1 * p_179683_10_ >= 0.0D) {
-                  BlockPathTypes pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(this.mob, k, y - 1, l);
-                  if (pathNodeType == BlockPathTypes.WATER || pathNodeType == BlockPathTypes.LAVA || pathNodeType == BlockPathTypes.OPEN) {
+                  PathType pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(this.mob, k, y - 1, l);
+                  if (pathNodeType == PathType.WATER || pathNodeType == PathType.LAVA || pathNodeType == PathType.OPEN) {
                      return false;
                   }
                   pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(this.mob, k, y, l);
@@ -150,7 +150,7 @@ public class NpcGroundPathNavigator extends GroundPathNavigation {
                   if (f < 0.0F || f >= 8.0F) {
                      return false;
                   }
-                  if (pathNodeType == BlockPathTypes.DAMAGE_FIRE || pathNodeType == BlockPathTypes.DANGER_FIRE || pathNodeType == BlockPathTypes.DAMAGE_OTHER) {
+                  if (pathNodeType == PathType.DAMAGE_FIRE || pathNodeType == PathType.DANGER_FIRE || pathNodeType == PathType.DAMAGE_OTHER) {
                      return false;
                   }
                }
