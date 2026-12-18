@@ -49,7 +49,7 @@ public class BlockBuilderRenderer<T extends TileBuilder> extends BlockRendererIn
     private void drawSelectionBox(@NotNull PoseStack matrixStack, @NotNull MultiBufferSource buffer, BlockPos blockPos) {
         AABB bb = new AABB(BlockPos.ZERO, blockPos);
         matrixStack.translate(1.0F, 0.0F, 1.0F);
-        LevelRenderer.renderLineBox(matrixStack, buffer.getBuffer(RenderTypes.lines()), bb, 1.0F, 0.0F, 0.0F, 1.0F);
+        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, buffer.getBuffer(RenderTypes.lines()), bb, 1.0F, 0.0F, 0.0F, 1.0F);
     }
 
 }

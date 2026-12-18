@@ -48,6 +48,6 @@ public class BlockCopyRenderer extends BlockRendererInterface<TileCopy>{
     public void drawSelectionBox(PoseStack matrixStack, MultiBufferSource buffer, BlockPos pos){
         AABB bb = new AABB(BlockPos.ZERO, pos);
         matrixStack.translate(0.001f, 0.001f, 0.001f);
-        LevelRenderer.renderLineBox(matrixStack, buffer.getBuffer(RenderTypes.lines()), bb, 1, 0, 0, 1);
+        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, buffer.getBuffer(RenderTypes.lines()), bb, 1, 0, 0, 1);
     }
 }

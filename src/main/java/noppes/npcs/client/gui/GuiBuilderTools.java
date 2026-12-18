@@ -118,12 +118,12 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             noppes.npcs.util.LegacyRenderCompat.noop();
             noppes.npcs.util.LegacyRenderCompat.noop();
             noppes.npcs.util.LegacyRenderCompat.noop();
-            LevelRenderer.renderLineBox(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d, -0.5d, -0.5d, 0.5d, 0.5d, 0.5d),
                     1.0f, 1.0f, 1.0f, 1.0f);
             if (builder.facing == 0) { matrixStack.translate(0.0f, 0.0f); }
             else if (builder.facing == 2) { matrixStack.translate(0.0f, 0.0f); }
-            LevelRenderer.renderLineBox(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d * (double) builder.region[0],
                             -0.5d * (double) builder.region[1], -0.5d * (double) builder.region[2],
                             0.5d * (double) builder.region[0], 0.5d * (double) builder.region[1],

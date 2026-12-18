@@ -2606,7 +2606,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         }
         if (showHitBox) {
             AABB col= npc.getBoundingBox();
-            LevelRenderer.renderLineBox(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
                     col, 1.0f, 1.0f, 1.0f, 1.0f);
         }
 
@@ -2629,7 +2629,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                     b = 0.875f;
                 }
                 aabb = aabb.move(-showNPC.getX(), -showNPC.getY(), -showNPC.getZ());
-                LevelRenderer.renderLineBox(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
+                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
                         aabb, r, g, b, 1.0f);
 
                 Vec3 center = aabb.getCenter();

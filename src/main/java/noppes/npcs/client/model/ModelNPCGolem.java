@@ -9,6 +9,8 @@ import noppes.npcs.shared.client.model.NopModelPart;
 import org.jetbrains.annotations.NotNull;
 
 public class ModelNPCGolem<T extends EntityNPCGolem> extends EntityModel<T> {
+   // 26.1 EntityModel 移除了 riding 字段 这里保留兼容标记 模型渲染状态重写时改为 render state 字段
+   public boolean riding;
 
    public NopModelPart head;
    public NopModelPart hat;

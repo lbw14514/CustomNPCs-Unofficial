@@ -432,7 +432,7 @@ public class ClientEventHandler {
     }
 
     private static void renderSelectionBox(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, BlockPos pos) {
-        LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                 new AABB(BlockPos.ZERO, pos),
                 1.0f, 0.0f, 0.0f, 1.0f);
     }
@@ -857,7 +857,7 @@ public class ClientEventHandler {
                                 LegacyRenderCompat.noop();
                                 event.getPoseStack().translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
                                 event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
-                                LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), aabb,
+                                noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), aabb,
                                         red, green, blue, 0.75f);
                                 renderFilledBox(bufferSource.getBuffer(RenderTypes.debugFilledBox()),
                                         event.getPoseStack().last().pose(),
@@ -891,10 +891,10 @@ public class ClientEventHandler {
                     float w = entity.getBbWidth() / 2;
                     if (mc.player.distanceTo(entity) - w <= 5.0) {
                         event.getPoseStack().pushPose();
-                        LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds,
+                        noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds,
                                 0.8f, 0.8f, 0.8f, 0.8f);
                         if (entity.equals(highlightedEntity)) {
-                            LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds.inflate(entity.getBbWidth() / 20.0),
+                            noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds.inflate(entity.getBbWidth() / 20.0),
                                     0.8f, 0.3f, 0.6f, 1.0f);
                         }
                         if (entity instanceof EntityNPCInterface npc) {
@@ -903,7 +903,7 @@ public class ClientEventHandler {
                                 List<AABB> hitBoxes = anim.getDamageHitboxes(npc, npc.animation.getAnimationCurrentFrameID());
                                 if (hitBoxes != null && !hitBoxes.isEmpty()) {
                                     for (AABB hitBox : hitBoxes) {
-                                        LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), hitBox,
+                                        noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), hitBox,
                                                 1.0f, 0.0f, 0.0f, 0.5f);
                                     }
                                 }
@@ -937,7 +937,7 @@ public class ClientEventHandler {
                     event.getPoseStack().translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
                     event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
                     event.getPoseStack().mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
-                    LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()),
+                    noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()),
                             new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d),
                             1.0f, 0.50f, 1.0f, 1.0f);
                     LegacyRenderCompat.noop();
@@ -1183,7 +1183,7 @@ public class ClientEventHandler {
         matrixStack.pushPose();
         matrixStack.translate(npc.getX(), npc.getY(), npc.getZ());
         double w = npc.getBbWidth() / 2;
-        LevelRenderer.renderLineBox(matrixStack, consumerLine,
+        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, consumerLine,
                 new AABB(w * -1.0d, 0.0d, w * -1.0d, w, npc.getBbHeight(), w).move(dx, dy, dz), r, g, b, 1.0f);
         matrixStack.popPose();
         // Eyes + Head rotation
@@ -1508,10 +1508,10 @@ public class ClientEventHandler {
             matrixStack.pushPose();
             matrixStack.translate(pos[0] + dx + 0.5d, pos[1] + dy + 0.5d + yo, pos[2] + dz + 0.5d);
             double s = i == 0 ? 0.125d : 0.075d;
-            LevelRenderer.renderLineBox(matrixStack, consumerLine, new AABB(-s, -s, -s, s, s, s), r, g, b, 1.0f);
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, consumerLine, new AABB(-s, -s, -s, s, s, s), r, g, b, 1.0f);
             if (guiSelect == i) {
                 s *= 1.75d;
-                LevelRenderer.renderLineBox(matrixStack, consumerLine, new AABB(-s, -s, -s, s, s, s), 0.0f, 1.0f, 1.0f, 0.8f);
+                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, consumerLine, new AABB(-s, -s, -s, s, s, s), 0.0f, 1.0f, 1.0f, 0.8f);
             }
             matrixStack.popPose();
         }
@@ -1566,7 +1566,7 @@ public class ClientEventHandler {
             float blue = 255.0f - (float) (reg.color & 255) / 255.0f;
 
             matrixStack.pushPose();
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(nearestPoint.x + 0.35d, nt[0], nearestPoint.y + 0.35d,
                             nearestPoint.x + 0.65d, nt[1], nearestPoint.y + 0.65d)
                             .move(-camera.position().x, -camera.position().y, -camera.position().z),
@@ -1951,14 +1951,14 @@ public class ClientEventHandler {
             LegacyRenderCompat.noop();
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() + s[0] - dx, pos.getY() + s[1] - dy, pos.getZ() + s[2] - dz);
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(0, 0, 0, e[0], e[1], e[2]),
                     r, g, b, 1.0f);
             matrixStack.popPose();
 
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() - dx + 0.5d, pos.getY() - dy, pos.getZ() - dz + 0.5d);
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d, 0.0d, -0.5d, 0.5d, 1.0d, 0.5d),
                     1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.popPose();
@@ -2011,7 +2011,7 @@ public class ClientEventHandler {
                 else if (builder.schMap.containsKey(0)) { r = 0.0f; b = 0.0f; }
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(-0.05d, -0.05d, -0.05d, 1.05d, 1.05d, 1.05d), r, g, b, 1.0f);
                 matrixStack.popPose();
             }
@@ -2019,7 +2019,7 @@ public class ClientEventHandler {
             pos = builder.schMap.get(0);
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(0, 0, 0, 1, 1, 1),
                     1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.popPose();
@@ -2027,7 +2027,7 @@ public class ClientEventHandler {
                 pos = builder.schMap.get(1);
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(0, 0, 0, 1, 1, 1),
                         0.0f, 1.0f, 0.0f, 1.0f);
                 matrixStack.popPose();
@@ -2036,7 +2036,7 @@ public class ClientEventHandler {
                 pos = builder.schMap.get(2);
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(0, 0, 0, 1, 1, 1),
                         0.0f, 0.0f, 1.0f, 1.0f);
                 matrixStack.popPose();
@@ -2046,7 +2046,7 @@ public class ClientEventHandler {
                 pos = new BlockPos((int) Math.floor(aabb.minX), (int) Math.floor(aabb.minY), (int) Math.floor(aabb.minZ));
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(0, 0, 0,
                                 aabb.maxX - aabb.minX + 1, aabb.maxY - aabb.minY + 1, aabb.maxZ - aabb.minZ + 1),
                         1.0f, 0.0f, 0.0f, 1.0f);
