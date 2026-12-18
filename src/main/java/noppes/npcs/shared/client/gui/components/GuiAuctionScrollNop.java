@@ -448,7 +448,6 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             stack = lotIn.getStack();
             name = Component.empty().append(stack.getDisplayName());
             if (stack.getCount() > 1) { name.append(" x" + stack.getCount()).withStyle(ChatFormatting.DARK_GREEN); }
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             description = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
             String moneyType = lotIn.getCurrencyType() ? CustomNpcs.displayCurrencies : CustomNpcs.displayDonation;
             bid = Component.literal(auction.calculateNextBid(lotIn.getCurrentBidPrice()) + "").append(moneyType);

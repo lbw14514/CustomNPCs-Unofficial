@@ -288,7 +288,6 @@ public class GuiNpcManageBanks
    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       if (isWait || hasSubGui()) { return; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       PoseStack matrixStack = graphics.pose();
       for (int slotId = 0; slotId < 2; ++slotId) {
          Slot slot = container.getSlot(slotId);
@@ -310,7 +309,6 @@ public class GuiNpcManageBanks
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isWait) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          Component text = Component.translatable("gui.wait", ": " + Component.translatable("gui.wait.data").getString());
          graphics.text(minecraft.font, text, guiLeft + (width - minecraft.font.width(text)) / 2, guiTop + 60, CustomNpcResourceListener.DefaultTextColor, false);
          return;

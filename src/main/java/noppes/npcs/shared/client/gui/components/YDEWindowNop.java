@@ -224,7 +224,6 @@ public class YDEWindowNop extends GuiCustomWindowNop {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate(guiLeft, guiTop, -1.0f);

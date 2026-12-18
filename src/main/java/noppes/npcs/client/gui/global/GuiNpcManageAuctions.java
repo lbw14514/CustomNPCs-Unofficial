@@ -53,7 +53,6 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
     @Override
     public void init() {
         super.init();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         int lId = 0;
         int wB = 54;
         int w0 = wB * 2 + 2;

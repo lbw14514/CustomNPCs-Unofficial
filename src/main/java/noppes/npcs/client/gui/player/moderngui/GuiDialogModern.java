@@ -58,8 +58,6 @@ public class GuiDialogModern
 
         dialog = dialogIn;
         appendDialog(dialog);
-
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (npc instanceof EntityDialogNpc) { dialogNpc = null; }
         else { dialogNpc = Util.instance.copyToGUI(npc, minecraft.level, false); }
     }
@@ -184,7 +182,6 @@ public class GuiDialogModern
     }
 
     private void handleDialogSelection() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         int optionId = -1;
         if (dialog.showWheel) { optionId = selected; }
         else if (!options.isEmpty()) { optionId = options.get(selected); }
@@ -232,7 +229,6 @@ public class GuiDialogModern
     }
 
     public void grabMouse(boolean grab) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (grab && !isGrabbed) {
             IMouseHandlerMixin mouse = (IMouseHandlerMixin) minecraft.mouseHandler;
             mouse.setGrabbed(false);

@@ -46,7 +46,6 @@ public class GuiOpenCase extends GuiBasic {
         hoverIsGame = true;
         parent = parentIn;
         map.putAll(mapIn);
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         Deal deal = MarcetController.getInstance().getDeal(dealID);
         if (deal != null) {
             objModel = deal.getCaseObjModel();
@@ -72,7 +71,6 @@ public class GuiOpenCase extends GuiBasic {
             onClose();
             return;
         }
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         minecraft.options.hideGui = true;
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
@@ -231,7 +229,6 @@ public class GuiOpenCase extends GuiBasic {
     @Override
     public boolean keyPressed(int key, int key_1, int key_2) {
         if (startTicks == 0 && step == 6 && key == InputConstants.KEY_ESCAPE) {
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (minecraft.level != null) {
                 maxTick = 5;
                 startTicks = minecraft.level.getGameTime() + maxTick;
@@ -246,7 +243,6 @@ public class GuiOpenCase extends GuiBasic {
 
     @Override
     public void onClose() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         minecraft.popGuiLayer();
         minecraft.options.hideGui = false;
         minecraft.setScreen(parent);
@@ -254,7 +250,6 @@ public class GuiOpenCase extends GuiBasic {
 
     private void drawStacks(GuiGraphicsExtractor graphics, float scale, float posX, float posY, int mouseX, int mouseY) {
         if (map.isEmpty()) { return; }
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         float s = 4.0f * scale;

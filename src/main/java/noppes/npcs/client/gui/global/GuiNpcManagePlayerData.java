@@ -509,7 +509,6 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
 
    private void setCurrentList() {
       if (scroll == null) { return; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       List<Component> list = new ArrayList<>();
       List<Component> hovers = new ArrayList<>();
       List<Component> suffixes = new ArrayList<>();

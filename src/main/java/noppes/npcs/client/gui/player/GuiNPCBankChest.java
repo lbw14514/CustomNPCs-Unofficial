@@ -339,7 +339,6 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    @Override
    protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int u = (width - imageWidth) / 2 - 8;
       int v = (height - imageHeight) / 2;
       LegacyRenderCompat.noop();
@@ -462,7 +461,6 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (startXMouse != 0 && startYMouse != 0) {
          GLFW.glfwSetCursorPos(minecraft.getWindow().getWindow(),
                  startXMouse * minecraft.getWindow().getGuiScale(),
@@ -665,7 +663,6 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    @Override
    public void onClose() {
       super.onClose();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       startXMouse = wrapper.mouseX;
       startYMouse = wrapper.mouseY;
       if (ContainerNPCBank.editPlayerBankData != null && !ContainerNPCBank.editPlayerBankData.isEmpty()) {
@@ -679,7 +676,6 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    }
 
    private void renderSlot(@NotNull GuiGraphicsExtractor graphics, Slot slotIn, int xPos, int yPos) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       Slot clickedSlot = ((IAbstractContainerScreenMixin) this).getClickedSlot();
       ItemStack draggingItem = ((IAbstractContainerScreenMixin) this).getDraggingItem();
       boolean isSplittingStack = ((IAbstractContainerScreenMixin) this).getIsSplittingStack();

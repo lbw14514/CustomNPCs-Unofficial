@@ -23,7 +23,6 @@ public abstract class GuiNPCInterface extends GuiBasic {
 
    public GuiNPCInterface() {
       super();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
    }
 
    @Override

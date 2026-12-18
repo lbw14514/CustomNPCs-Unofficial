@@ -103,7 +103,6 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     public GuiYellowDialogEditor() {
         super();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         hoverIsGame = true;
         hoverFont = UtilYDE.FONT;
 
@@ -155,7 +154,6 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     @Override
     public void init() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (hasSubGui()) { wrapper.subgui.init(minecraft, width, height); }
         // super init:
         guiScale = (float) minecraft.getWindow().getGuiScale();
@@ -284,7 +282,6 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         LegacyRenderCompat.noop();
         // Grid
@@ -450,7 +447,6 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         float scale = 2.0f / guiScale;
         xMouse = mouseX / scale;
         yMouse = mouseY / scale;

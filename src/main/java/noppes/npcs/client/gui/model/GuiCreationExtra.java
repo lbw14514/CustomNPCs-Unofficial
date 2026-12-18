@@ -117,7 +117,6 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
    @SuppressWarnings("unchecked")
    private void updateTexture() {
       LivingEntity entity = playerdata.getEntity(npc);
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       EntityRenderer<LivingEntity> render = (EntityRenderer<LivingEntity>) minecraft.getEntityRenderDispatcher().getRenderer(entity);
       npc.display.setSkinTexture(render.getTextureLocation(entity).toString());
    }

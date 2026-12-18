@@ -73,7 +73,6 @@ public class GuiNpcManageRecipes
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       boolean isModRecipe = recipe.id.getNamespace().equals(CustomNpcs.MODID);
       if (onlyCustomNpc && !isModRecipe) {
          boolean isGlobal = recipe.isGlobal;
@@ -337,7 +336,6 @@ public class GuiNpcManageRecipes
 
    @Override
    public boolean mouseButtonEvent(GuiButtonNop button, int mouseButton) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       ItemStack heldStack = menu.getCarried().copy();
       boolean isModRecipe = recipe.id.getNamespace().equals(CustomNpcs.MODID);
       int id = button.id;
@@ -634,7 +632,6 @@ public class GuiNpcManageRecipes
          return;
       }
       if (!hasSubGui() && CustomNpcs.ShowDescriptions) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          for (int i = 11; i < 27; i++) {
             GuiButtonNop button = getButton(i);
             if (button != null && button.isVisible() && button.isHovered()) {

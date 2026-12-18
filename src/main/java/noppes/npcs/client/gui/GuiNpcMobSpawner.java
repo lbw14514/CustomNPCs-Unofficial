@@ -164,7 +164,6 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
 
    private void showEntities() {
       list.clear();
-      if (minecraft == null) { minecraft = Minecraft.getInstance();}
       list.addAll(EntityUtil.getAllEntities(minecraft.level, false).keySet());
       scroll.setList(list).setSelected(sel);
    }
@@ -218,7 +217,6 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
    @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (!hasSubGui()) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          if (keyCode == InputConstants.KEY_UP ||
                  keyCode == InputConstants.KEY_DOWN ||
                  keyCode == minecraft.options.keyUp.getKey().getValue() ||

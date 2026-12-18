@@ -71,7 +71,6 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
          case 3: Packets.sendServer(new SPacketCompanionOpenInv()); break;
          default: {
             if (button.id >= 10) {
-               if (minecraft == null) { minecraft = Minecraft.getInstance(); }
                selected = button;
                lastPressedTime = startPressedTime = (minecraft.level == null ? 0L : minecraft.level.getOverworldClockTime());
                addExperience(1);
@@ -83,7 +82,6 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       long time = (minecraft.level == null ? 0L : minecraft.level.getOverworldClockTime());
       if (selected != null && time - startPressedTime > 4L && lastPressedTime < time && time % 4L == 0L) {
@@ -112,7 +110,6 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
    }
 
    private void addTalent(int i, EnumCompanionTalent talent) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int y = guiTop + 28 + i / 2 * 26;
       int x = guiLeft + 4 + i % 2 * 84;
       GuiNpcCompanionTalents.GuiTalent gui = new GuiNpcCompanionTalents.GuiTalent(role, talent, x, y);

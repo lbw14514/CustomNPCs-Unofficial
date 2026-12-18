@@ -330,7 +330,6 @@ public class GuiLog
    }
 
    public boolean buttonPress(int id) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (type == 0 && id > 6 && id < 15) {
          int catList = catRow * 8 + id - 7;
          if (catSelect == catList && page != 0) {
@@ -809,7 +808,6 @@ public class GuiLog
          draw(graphics, Component.translatable("quest.noquests").getString(), guiLLeft, guiLTop, questLogColor, (int) (-98.0f * scaleW));
          return;
       }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       List<Component> hover = new ArrayList<>();
       PoseStack matrixStack = graphics.pose();
 
@@ -1178,7 +1176,6 @@ public class GuiLog
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       LegacyRenderCompat.noop();
       wrapper.graphics = graphics;
       wrapper.mouseX = mouseX;
@@ -1649,7 +1646,6 @@ public class GuiLog
 
    protected boolean hoverMob(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, Entity entity) {
       if (entity == null) { return false; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate((guiLeft + 22) * -1, guiTopLog * -1, 300.0d);
@@ -1676,7 +1672,6 @@ public class GuiLog
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       fontHeight = ClientProxy.LogFont.height("A") + 1;
       initScale();
       guiCenter = (int) Math.ceil((double) minecraft.getWindow().getGuiScaledWidth() / 2.0d + 15.0d * scaleW);

@@ -70,7 +70,6 @@ public class SubGuiNpcSelectTrader extends GuiNPCInterface implements IGuiData, 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (background != null) { // add right
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          graphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();

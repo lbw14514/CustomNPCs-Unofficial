@@ -121,7 +121,6 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       Packets.sendServer(new SPacketCustomGuiKeyPressed(key));
       if (components.keyPressed(key, key_1, key_2)) { return true; }
       if (scrollingPanel.keyPressed(key, key_1, key_2)) { return true; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       return minecraft.options.keyInventory.isActiveAndMatches(InputConstants.getKey(key, key_1)) || super.keyPressed(key, key_1, key_2);
    }
 
@@ -190,7 +189,6 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    }
 
    public void setGuiWrapper(CustomGuiWrapper guiWrapperIn) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       guiWrapper = guiWrapperIn;
       imageWidth = guiWrapperIn.getWidth();
       imageHeight = guiWrapperIn.getHeight();

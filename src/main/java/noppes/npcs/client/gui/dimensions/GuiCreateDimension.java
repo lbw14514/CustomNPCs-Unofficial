@@ -64,7 +64,6 @@ public class GuiCreateDimension extends Screen {
         addWidget(nameField);
         nameField.setFocused(true);
         addWidget(seedField);
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         btnGameType = addRenderableWidget(Button.builder(
                 Component.translatable("selectWorld.gameMode").append(": ").append(gameTypeName),
                 b -> toggleGameType()).bounds(cx - 100, cy + 65, 200, 20).build());
@@ -121,7 +120,6 @@ public class GuiCreateDimension extends Screen {
         //info.setMCGeneratorType(generatorType);
 
         Packets.sendServer(new SPacketDimensionSettings(info.getMCLevelName(), info.save(), editingKey));
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         this.minecraft.setScreen(null);
     }
 

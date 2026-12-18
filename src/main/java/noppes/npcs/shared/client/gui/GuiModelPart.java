@@ -73,8 +73,6 @@ public class GuiModelPart extends GuiBasic {
         super();
         parent = parentIn;
         id = idIn;
-
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         biped = new PlayerModel<>(minecraft.getEntityModels().bakeLayer(ModelLayers.PLAYER), true);
         modelData = ((EntityCustomNpc) parent.npc).modelData;
 
@@ -233,7 +231,6 @@ public class GuiModelPart extends GuiBasic {
     }
 
     private void renderModel(GuiGraphicsExtractor graphics) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         int lt = LightCoordsUtil.FULL_BRIGHT;
         int ot = OverlayTexture.NO_OVERLAY;
         renderData.mpmParts = modelData.mpmParts;

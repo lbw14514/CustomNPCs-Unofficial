@@ -38,7 +38,6 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       widthTooNarrow = width < 379;
       recipeBookComponent.init(width, height, minecraft, widthTooNarrow, menu);
       guiLeft = recipeBookComponent.updateScreenPosition(width, imageWidth);

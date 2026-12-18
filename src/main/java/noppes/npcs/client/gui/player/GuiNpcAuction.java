@@ -47,7 +47,6 @@ public class GuiNpcAuction extends GuiBasic {
 
     @Override
     public void init() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         imageWidth = (int) ((float) minecraft.getWindow().getGuiScaledWidth() * SCALE);
         imageHeight = (int) ((float) minecraft.getWindow().getGuiScaledHeight() * SCALE);
 
@@ -130,7 +129,6 @@ public class GuiNpcAuction extends GuiBasic {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);

@@ -329,7 +329,6 @@ public class GuiNpcSpawner extends GuiNPCInterface2
       if (!hasSubGui()) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          if (select != null && minecraft.level != null) {
             int rot;
             int cursor;
@@ -355,7 +354,6 @@ public class GuiNpcSpawner extends GuiNPCInterface2
    @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       boolean bo = super.keyPressed(keyCode, scanCode, modifiers);
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (keyCode == InputConstants.getKey("key.keyboard.up").getValue() ||
               keyCode == InputConstants.getKey("key.keyboard.down").getValue() ||
               keyCode == minecraft.options.keyUp.getKey().getValue() ||

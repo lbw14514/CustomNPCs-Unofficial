@@ -78,7 +78,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       guiTop = (height - imageHeight) / 2;
       renderables.clear();
       children().clear();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       wrapper.init(minecraft, width, height);
    }
 
@@ -164,7 +163,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    @Override
    public void onClose() {
       wrapper.close();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       minecraft.mouseHandler.grabMouse();
    }
 
@@ -471,7 +469,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    public void postDrawBackground() { }
 
    public void setScreen(Screen gui) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (gui == null) {
          minecraft.setScreen(null);
          return;
@@ -609,7 +606,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
 
    @Override
    public void drawWait(GuiGraphicsExtractor graphics) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level != null) {
          int x = minecraft.getWindow().getGuiScaledWidth() / 2;
          int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;

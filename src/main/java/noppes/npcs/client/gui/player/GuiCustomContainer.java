@@ -229,7 +229,6 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (keyCode == InputConstants.getKey("key.keyboard.down").getValue() ||
                 keyCode == minecraft.options.keyDown.getKey().getValue()) { // Down arrow
             resetRow(true);

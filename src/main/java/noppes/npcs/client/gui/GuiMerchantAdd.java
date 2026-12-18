@@ -92,7 +92,6 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
    // New fields from Unofficial (BetaZavr)
    @Override
    public void drawWait(GuiGraphicsExtractor graphics) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level == null) { return; }
       int x = minecraft.getWindow().getGuiScaledWidth() / 2;
       int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;

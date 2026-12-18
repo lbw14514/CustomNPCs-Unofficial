@@ -112,7 +112,6 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
             // Borders
             graphics.horizontalLine(guiLeft + 118, guiLeft + 223, guiTop + 36, lineColor);
             graphics.verticalLine(guiLeft + 117, guiTop + 3, guiTop + 212, lineColor);
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (files.containsKey(schematics.getSelected())) {
                 SchematicWrapper schem = files.get(schematics.getSelected());
                 PoseStack matrixStack = graphics.pose();

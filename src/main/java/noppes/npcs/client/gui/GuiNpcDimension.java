@@ -56,7 +56,6 @@ public class GuiNpcDimension extends GuiNPCInterface
       int x1 = x0 + sw + 2;
       int y = guiTop + 4;
       if (scroll == null) { scroll = addScroll(0).setSize(sw, 199); }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (!scroll.hasSelected()) {
          for (Component key : data.keySet()) {
             if (data.get(key).equals(minecraft.player != null ?

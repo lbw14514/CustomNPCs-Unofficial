@@ -77,7 +77,6 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
     @Override
     public void init() {
         super.init();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         mData = MarcetController.getInstance();
         int w = 120;
         int h = imageHeight - 24;

@@ -114,8 +114,6 @@ public class GuiDialogInteract
       super(npc);
       drawDefaultBackground = false;
       imageHeight = 238;
-
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       dialogNpc = Util.instance.copyToGUI(npc, minecraft.level, false);
       dialogNpc.display.setVisible(0);
       dialog = dialogIn;
@@ -158,7 +156,6 @@ public class GuiDialogInteract
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int windowWidth = minecraft.getWindow().getGuiScaledWidth();
       int windowHeight = minecraft.getWindow().getGuiScaledHeight();
       guiSettings.init(windowWidth, windowHeight);
@@ -245,7 +242,6 @@ public class GuiDialogInteract
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       PoseStack matrixStack = graphics.pose();
       // background
       int vType = guiSettings.getShowVerticalLines();
@@ -512,7 +508,6 @@ public class GuiDialogInteract
 
    @Override
    public boolean keyPressed(int key, int key_1, int key_2) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (showOptions) {
          if (key == minecraft.options.keyUp.getKey().getValue() || key == InputConstants.getKey("key.keyboard.up").getValue()) {
             do {
@@ -586,7 +581,6 @@ public class GuiDialogInteract
                   wheelList = max - 1;
                }
             }
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             return true;
          }
@@ -617,7 +611,6 @@ public class GuiDialogInteract
 
    @Override
    public void mouseMoved(double mouseX, double mouseY) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       // cursor select option
       if (!options.isEmpty() && isMouseHover(mouseX, mouseY, guiLeft, dialogHeight, guiSettings.dialogWidth, height - dialogHeight)) { // options text
          int y = (int) Math.floor((mouseY - (double) dialogHeight) / (double) fontHeight);
@@ -932,7 +925,6 @@ public class GuiDialogInteract
    }
 
    public void grabMouse(boolean grab) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (grab && !isGrabbed) {
          minecraft.mouseHandler.grabMouse();
          isGrabbed = true;
@@ -1009,7 +1001,6 @@ public class GuiDialogInteract
    }
 
    public void appendDialog(Dialog d) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       closeOnEsc = !d.disableEsc;
       newDialogSet = true;
       Dialog oldDialog = dialog;

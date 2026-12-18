@@ -50,7 +50,6 @@ public abstract class GuiCreationScreenInterface extends GuiNPCInterface impleme
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       entity = playerdata.getEntity(npc);
       add(new GuiButtonNop(this, 1, "gui.entity", guiLeft + 62, guiTop,
               button -> openGui(new GuiCreationEntities(npc)))

@@ -437,7 +437,6 @@ public class GuiConfigEntries extends GuiBasic
     public boolean keyPressed(int key, int key_1, int key_2) {
         if (!hasSubGui()) {
             if (listEntries.size() <= 1) { return false; }
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (key == InputConstants.getKey("key.keyboard.up").getValue()  || key == minecraft.options.keyUp.getKey().getValue()) { // up
                 moveY(1);
                 return true;

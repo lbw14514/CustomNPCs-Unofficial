@@ -202,7 +202,6 @@ public class GuiNpcRemoteEditor
    public void setGuiData(CompoundTag compound) {
       ListTag nbtList = compound.getListOrEmpty("Data");
       dataIDs.clear();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level == null) { return; }
       List<Component> list = new ArrayList<>();
       LinkedHashMap<Integer, List<Component>> hts = new LinkedHashMap<>();
@@ -253,7 +252,6 @@ public class GuiNpcRemoteEditor
 
    private void resetEntity() {
       selectEntity = null;
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level != null && dataIDs.containsKey(scroll.getNormalSelected())) {
          selectEntity = minecraft.level.getEntity(dataIDs.get(scroll.getNormalSelected()));
          if (selectEntity == null) {

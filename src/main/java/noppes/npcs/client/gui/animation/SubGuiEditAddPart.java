@@ -71,7 +71,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     @SuppressWarnings("unchecked")
     public SubGuiEditAddPart(SubGuiEditAnimation gui, EntityNPCInterface npc, EntityNPCInterface npcPartIn, AddedPartConfig parentAddPart, PartConfig parentPart) {
         super(npc);
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         imageWidth = 427;
         imageHeight = 240;
         widthTexture = 256;
@@ -193,7 +192,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (!hasSubGui()) {
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (w < 0 || h < 0) {
                 w = minecraft.getWindow().getGuiScaledWidth();
                 h = minecraft.getWindow().getGuiScaledHeight();
@@ -405,7 +403,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     @Override
     public void init() {
         super.init();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         w = minecraft.getWindow().getGuiScaledWidth();
         h = minecraft.getWindow().getGuiScaledHeight();
         workU = guiLeft + imageWidth - workS - 4;

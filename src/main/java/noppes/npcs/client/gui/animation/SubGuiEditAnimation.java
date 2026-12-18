@@ -721,7 +721,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             getSubGui().extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
         }
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (w < 0 || h < 0) {
             w = minecraft.getWindow().getGuiScaledWidth();
             h = minecraft.getWindow().getGuiScaledHeight();
@@ -992,7 +991,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             hitbox = frame.damageHitboxes.get(0);
             if (hitbox.id < 0) { hitbox.id = 0; }
         }
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (w > 0.0d && h > 0.0d) {
             if (partNames != null) {
                 double left = 1.0d / w * partNames.getX();
@@ -1775,7 +1773,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     private boolean isPressAndKey(int type, int id) {
         if (waitKey > 0 && waitKeyID == id) { return false; }
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         boolean isPress = type == 0 ? hasAltDown() : type == 1 ? hasControlDown() : hasShiftDown() && InputConstants.isKeyDown(minecraft.getWindow().getWindow(), id);
         if (isPress) {
             waitKey = 30;
@@ -2011,7 +2008,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     public void scrollDoubleClicked(GuiCustomScrollNop scroll) { }
 
     private void setEnvironment() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         environmentEntitys.clear();
         environmentStates.clear();
         if (npc == null) { return; }
@@ -2515,7 +2511,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     @SuppressWarnings("unused")
     private void drawWork(GuiGraphicsExtractor graphics, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         // work place
         matrixStack.pushPose();
@@ -2768,7 +2763,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     public EntityNPCInterface getDisplayNpc() { return onlyCurrentPart ? npcPart : npcAnim; }
 
     private void playButtonClick() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
     }
 

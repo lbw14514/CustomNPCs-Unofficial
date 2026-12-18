@@ -189,7 +189,6 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
 
     @Override
     protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
         // slots
         // lot item

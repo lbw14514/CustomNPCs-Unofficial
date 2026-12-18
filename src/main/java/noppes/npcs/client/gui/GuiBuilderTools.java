@@ -71,7 +71,6 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
 
     @Override
     protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate(guiLeft, guiTop, 1.0f);

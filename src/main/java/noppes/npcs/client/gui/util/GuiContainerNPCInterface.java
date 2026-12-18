@@ -16,7 +16,6 @@ public abstract class GuiContainerNPCInterface<T extends AbstractContainerMenu> 
 
    public GuiContainerNPCInterface(EntityNPCInterface npcIn, T cont, Inventory inv, Component ignoredTitleIn) {
       super(cont, inv, Component.empty());
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       npc = npcIn;
    }
 

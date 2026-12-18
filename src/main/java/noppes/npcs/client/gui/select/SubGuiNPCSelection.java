@@ -93,7 +93,6 @@ public class SubGuiNPCSelection
     public void setGuiData(CompoundTag compound) {
         ListTag nbtList = compound.getListOrEmpty("Data");
         dataIDs.clear();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (minecraft.level == null) { return; }
         List<Component> list = new ArrayList<>();
         LinkedHashMap<Integer, List<Component>> hts = new LinkedHashMap<>();

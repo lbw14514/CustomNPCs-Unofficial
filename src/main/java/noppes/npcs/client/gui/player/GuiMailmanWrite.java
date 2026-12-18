@@ -267,7 +267,6 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    public void onClose() {
       GuiTextFieldNop.unfocus();
       ClientTickHandler.checkMails = true;
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       player.closeContainer();
       setScreen(parent);
       if (parent instanceof GuiMailbox gui) { gui.init(); }
@@ -376,7 +375,6 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.extractBackground(graphics, mouseX, mouseY, partialTicks);
       PoseStack matrixStack = graphics.pose();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (errTick != 0L && minecraft.level != null && errTick < minecraft.level.getGameTime()) {
          errTick = 0L;
          if (error != null) { error.setMessage(""); }
@@ -1092,7 +1090,6 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          case 3 -> "mailbox.error.nomoney";
          default -> "mailbox.error.username";
       });
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level != null) { errTick = minecraft.level.getGameTime() + 200L; }
    }
 
@@ -1189,12 +1186,10 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    }
 
    private void setClipboard(String clipboard) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       TextFieldHelper.setClipboardContents(minecraft, clipboard);
    }
 
    private String getClipboard() {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       return TextFieldHelper.getClipboardContents(minecraft);
    }
 
@@ -1475,8 +1470,6 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          if (buttonNextPage != null && bookPages != null) {
             buttonNextPage.setIsVisible((menu.canEdit && !bookPages.getStringOr(currPage, "").isEmpty()) || currPage < bookTotalPages - 1);
          }
-
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          if (!menu.canEdit && !menu.canSend && mail.ransom > 0) {
             if (isMouseHover(mouseX, mouseY, guiLeft + 11, guiTop + 36, 152, 108)) {
                setHoverText("mailbox.hover.ransom.sell");

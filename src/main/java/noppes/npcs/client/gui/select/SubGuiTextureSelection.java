@@ -80,14 +80,12 @@ public class SubGuiTextureSelection extends ResourceSelection {
       super.buttonEvent(button);
       if (button.id != 1 && button.id != 2 && button.id != 66) { onClose(); }
       if (wrapper.parent instanceof Screen screen) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          screen.init(minecraft, screen.width, screen.height);
       }
    }
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       PoseStack matrixStack = graphics.pose();
       // background

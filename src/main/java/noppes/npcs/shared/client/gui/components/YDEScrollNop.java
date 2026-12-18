@@ -102,7 +102,6 @@ public class YDEScrollNop extends GuiBasic
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         isHovered = false;
         if (isVisible()) {
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             isHovered = isMouseOver(mouseX, mouseY);
             // background
             PoseStack matrixStack = graphics.pose();

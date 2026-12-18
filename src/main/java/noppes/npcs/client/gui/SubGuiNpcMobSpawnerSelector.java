@@ -155,7 +155,6 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (select != null && minecraft.level != null) {
          int rot;
          int cursor;
@@ -180,7 +179,6 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       boolean bo = super.keyPressed(keyCode, scanCode, modifiers);
       if (!hasSubGui()) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          if (keyCode == InputConstants.getKey("key.keyboard.up").getValue() ||
                  keyCode == InputConstants.getKey("key.keyboard.down").getValue() ||
                  keyCode == minecraft.options.keyUp.getKey().getValue() ||

@@ -54,8 +54,6 @@ public class SubGuiColorSelector
       color = colorIn;
       setBackground("smallbg.png");
 
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-
       InputStream stream = null;
       BufferedImage buffer = null;
       Resource iresource = minecraft.getResourceManager().getResource(resource).orElse(null);

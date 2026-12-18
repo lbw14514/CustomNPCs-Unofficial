@@ -89,7 +89,6 @@ public abstract class ResourceSelection
         if (resourcesData.containsKey(suffix)) { data.putAll(resourcesData.get(suffix)); }
 
         selectDir = null;
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         Identifier loc = Identifier.parse(startIn);
         if (data.containsKey(loc.getNamespace()) && !data.get(loc.getNamespace()).containsKey(loc)) {
             try {
@@ -131,7 +130,6 @@ public abstract class ResourceSelection
         super.init();
         guiLeft += offsetX;
         int h = guiTop + imageHeight - 25;
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         addButton(2, guiLeft + 296, h, "gui.done")
                 .setSize(65, 20)
                 .setHoverTexts("selection.hover.done");
@@ -603,7 +601,6 @@ public abstract class ResourceSelection
     protected void resetFiles() {
         data.clear();
         if (suffix.isEmpty()) { return; }
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (suffix.equals(".png")) {
             /* Texture manager data */
             for (Identifier key : ((ITextureManagerMixin) minecraft.getTextureManager()).getByPath().keySet()) {

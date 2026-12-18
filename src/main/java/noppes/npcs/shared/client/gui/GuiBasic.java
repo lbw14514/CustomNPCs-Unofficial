@@ -598,7 +598,6 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       ClientEvent.NextToGuiCustomNpcs event = new ClientEvent.NextToGuiCustomNpcs(NoppesUtilServer.getEditingNpc(player), this, gui);
       NeoForge.EVENT_BUS.post(event);
       if (event.isCanceled()) { return; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       minecraft.setScreen(event.returnGui);
    }
 
@@ -722,7 +721,6 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    @Override
    public void drawWait(GuiGraphicsExtractor graphics) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level == null) { return; }
       int x = minecraft.getWindow().getGuiScaledWidth() / 2;
       int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;

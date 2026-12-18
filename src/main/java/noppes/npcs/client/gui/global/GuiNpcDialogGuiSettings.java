@@ -44,8 +44,6 @@ public class GuiNpcDialogGuiSettings
 
     public GuiNpcDialogGuiSettings(EntityNPCInterface npc) {
         super(npc);
-
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         guiSettings = DialogController.instance.getGuiSettings();
         backGui = EnumGuiType.MainMenuGlobal;
         dialogNpc = Util.instance.copyToGUI(npc != null ? npc : new EntityCustomNpc(CustomEntities.entityCustomNpc, player.level()), player.level(), false);
@@ -141,7 +139,6 @@ public class GuiNpcDialogGuiSettings
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.pushPose();
@@ -327,7 +324,6 @@ public class GuiNpcDialogGuiSettings
     @Override
     public void init() {
         super.init();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         guiSettings.init(427.0d, 240.0d);
 
         int windowWidth = minecraft.getWindow().getGuiScaledWidth();

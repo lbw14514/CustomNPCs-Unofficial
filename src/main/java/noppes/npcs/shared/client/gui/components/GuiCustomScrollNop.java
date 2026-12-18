@@ -173,7 +173,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (hasSearch) {
          textField.setX(x + 1);
          textField.setY(y + 1);
@@ -277,7 +276,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    }
 
    protected void drawItems(GuiGraphicsExtractor graphics) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       int xOffset = listHeight < height - 2 ? 0 : 10;
       int displayIndex = 0;
@@ -394,7 +392,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          canPressed = gui.getWrapper().onlyScroll == this || mouseInList;
       }
       if (canPressed) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          if (key == InputConstants.getKey("key.keyboard.up").getValue()  || key == minecraft.options.keyUp.getKey().getValue()) { // up
             if (multipleSelection) { scrollY = ValueUtil.correctInt(scrollY - lineHeight, 0, maxScrollY); }
             else {

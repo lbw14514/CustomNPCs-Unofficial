@@ -112,7 +112,6 @@ public class SubGuiSoundSelection extends ResourceSelection {
    public void buttonEvent(GuiButtonNop button) {
       switch (button.id) {
          case 3: {
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             MusicController.Instance.stopSounds();
             WeighedSoundEvents event = eventsData.get(resource.toString());
             isPlay = true;
@@ -186,7 +185,6 @@ public class SubGuiSoundSelection extends ResourceSelection {
       int bottom = guiTop + imageHeight - 27;
       graphics.fill(left, top, right, bottom, 0xFF808080);
       if (isPlay) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          int alpha = 0x80;
          if (delay > 0L) {
             alpha = Math.min(128, Math.max(0, (int) ((double) (delay - System.currentTimeMillis()) * 0.064d)));

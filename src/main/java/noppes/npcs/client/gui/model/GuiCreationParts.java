@@ -50,7 +50,6 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
     public GuiCreationParts(EntityCustomNpc npc) {
         super(npc);
         active = 2;
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         CustomGuiEntityDisplayWrapper wrapper = new CustomGuiEntityDisplayWrapper(-2, npc.wrappedNPC, 106, 90);
         wrapper.setSize(68, 90);
 
@@ -82,7 +81,6 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         for (int id : guiParts.keySet()) {
             boolean bo = ((GuiCheckBoxNop) guiParts.get(id).getButton(0)).selected();
             for (int i = 1; i < 4; i++) {

@@ -56,14 +56,12 @@ public class SubGuiNpcQuestTypeKill
       parent = gui;
 
       task = taskObj;
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       types = GuiCreationEntities.getAllEntities(minecraft.level, true);
    }
 
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int lId = 0;
       int x0 = guiLeft + 6;
       int y = guiTop + 6;

@@ -53,7 +53,6 @@ public class GuiBlockBuilder extends GuiNPCInterface
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (wrapper == null || minecraft.level == null) { return; }
       PoseStack matrixStack = graphics.pose();

@@ -32,7 +32,6 @@ public class SubGuiSelectItemStack extends GuiBasic {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.translate(0.0f, 0.0f, -300.0f);
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

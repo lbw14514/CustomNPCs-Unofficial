@@ -51,8 +51,6 @@ public class GuiNPCMarks
    public GuiNPCMarks(EntityNPCInterface npc, Screen gui) {
       super(npc);
       backGui = EnumGuiType.MainMenuAdvanced;
-
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       data = MarkData.get(npc);
       parent = gui;
       npcDisplay = Util.instance.copyToGUI(npc, player.level(), false);

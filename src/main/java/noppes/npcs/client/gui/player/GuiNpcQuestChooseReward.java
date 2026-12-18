@@ -34,7 +34,6 @@ public class GuiNpcQuestChooseReward extends GuiNPCInterface {
     @Override
     public void init() {
         super.init();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         addLabel(0, guiLeft + 4, guiTop + 4,"quest.choose.reward")
                 .setSize(imageWidth - 8, 10);
         addButton(0, guiLeft + imageWidth - 94, guiTop + imageHeight - 20, "quest.no.thanks")

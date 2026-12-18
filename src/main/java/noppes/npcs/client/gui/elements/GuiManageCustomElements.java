@@ -234,7 +234,6 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
      * Renders a block inside the preview field using the same matrix setup as SubGuiEditAnimation.
      */
     private void renderBlockInSlot(GuiGraphicsExtractor graphics, Block block, int centerX, int centerY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         BlockState state = block.defaultBlockState();
 

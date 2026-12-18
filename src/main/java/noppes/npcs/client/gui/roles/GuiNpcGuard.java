@@ -142,7 +142,6 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
             break;
          } // all mobs
          case 2: {
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             for (Entry<EntityType<? extends Entity>, Class<? extends Entity>> entry : EntityUtil.getAllEntitiesClasses(player.level()).entrySet()) {
                String descriptionId = entry.getKey().getDescriptionId();
                if (Creeper.class.isAssignableFrom(entry.getValue()) && !role.targets.contains(descriptionId)) { role.targets.add(descriptionId); }

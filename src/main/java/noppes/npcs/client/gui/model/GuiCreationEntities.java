@@ -32,8 +32,6 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
 
    public GuiCreationEntities(EntityNPCInterface npc) {
       super(npc);
-
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       types = getAllEntities(minecraft.level, false);
       active = 1;
       xOffset = 60;
@@ -110,7 +108,6 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
       }
       Entity entity = playerdata.getEntity(npc);
       if (entity != null) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          EntityRenderer<? super Entity> render = minecraft.getEntityRenderDispatcher().getRenderer(entity);
          try {
             if (render instanceof LivingEntityRenderer && !render.getTextureLocation(entity).toString().equals("minecraft:missingno")) {

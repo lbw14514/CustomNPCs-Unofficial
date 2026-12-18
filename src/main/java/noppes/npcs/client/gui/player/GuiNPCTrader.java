@@ -123,8 +123,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       drawDefaultBackground = true;
       closeOnEsc = true;
       hoverIsGame = true;
-
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       imageWidth = minecraft.getWindow().getGuiScaledWidth();
       imageHeight = minecraft.getWindow().getGuiScaledHeight();
       marcet = container.marcet;
@@ -372,7 +370,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (marcet == null) { onClose(); return; }
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       PoseStack matrixStack = graphics.pose();
       if (!hovers.isEmpty()) {
@@ -440,7 +437,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
    @Override
    public void init() {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       // window
       if (imageWidth != minecraft.getWindow().getGuiScaledWidth() || imageHeight != minecraft.getWindow().getGuiScaledHeight()) {
          scrollY = 0;
@@ -716,7 +712,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
    @Override
    public boolean keyPressed(int key, int key_1, int key_2) {
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (!hasSubGui()) {
          if (key == InputConstants.getKey("key.keyboard.up").getValue() || key == minecraft.options.keyUp.getKey().getValue()) {
             if (!hovers.isEmpty() && isMouseHover(wrapper.mouseX, wrapper.mouseY, imageWidth - 153, 76, 128, hoverHeightMax - 4)) {
@@ -743,7 +738,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          scrollY = ValueUtil.correctInt(scrollY + (int) (scrolled * 28.0d), -scrollMaxY, 0);
       }
       else if (isMouseHover(mouseX, mouseY, imageWidth - 153, 76, 128, hoverHeightMax - 4)) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          hoverY = ValueUtil.correctInt(hoverY + (int) (scrolled * ((double) minecraft.font.lineHeight + 1.0d)), -hoverMaxY, 0);
       }
       return super.mouseScrolled(mouseX, mouseY, scrolled);

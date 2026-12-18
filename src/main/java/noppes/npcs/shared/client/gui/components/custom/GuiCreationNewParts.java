@@ -745,7 +745,6 @@ public class GuiCreationNewParts
       @Override
       @SuppressWarnings("deprecation")
       public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
          PoseStack posestack = RenderSystem.getModelViewStack();

@@ -55,7 +55,6 @@ public class GuiNpcDisplay
    @Override
    public void init() {
       super.init();
-      if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int lID = 0;
       int x0 = guiLeft + 5;
       int x1 = guiLeft + 50;

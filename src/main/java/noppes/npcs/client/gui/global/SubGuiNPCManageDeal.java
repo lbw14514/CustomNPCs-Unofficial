@@ -347,7 +347,6 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                     .setSize(80, 14)
                     .setHoverTexts("market.hover.deal.case");
             objCase = deal.getCaseObjModel();
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (objCase != null) {
                 try {
                     Optional<Resource> res = minecraft.getResourceManager().getResource(objCase);

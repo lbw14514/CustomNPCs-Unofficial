@@ -175,7 +175,6 @@ public class GuiTransportSelection extends GuiNPCInterface
       if (data.containsKey(scroll.getNormalSelected())) {
          TransportLocation select = TransportController.getInstance().getTransport(data.get(scroll.getNormalSelected()));
          if (select != null && !select.inventory.isEmpty()) {
-            if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             int slot = 0;
             for (ItemStack stack : barterItems.keySet()) {
                int u = guiLeft + imageWidth + 5 + (slot % 3) * 18;

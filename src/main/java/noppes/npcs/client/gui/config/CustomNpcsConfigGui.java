@@ -70,7 +70,6 @@ public class CustomNpcsConfigGui extends GuiBasic {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         extractBackground(graphics, mouseX, mouseY, partialTicks);
         graphics.centeredText(font, titleLine, width / 2, 8, 0xFFFFFF);
         if (titleLine2 != null) { graphics.centeredText(font, titleLine2, width / 2, 20, 0xFFFFFF); }
@@ -81,7 +80,6 @@ public class CustomNpcsConfigGui extends GuiBasic {
     @Override
     public void init() {
         super.init();
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (entryList != null && entryList.id != -1) {
             ConfigElement configElement = configElements.get(entryList.id);
             if (configElement != null && configElement.isArray()) {
@@ -121,7 +119,6 @@ public class CustomNpcsConfigGui extends GuiBasic {
 
     @Override
     public boolean keyPressed(int key_0, int key_1, int key_2) {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         if (hasSubGui()) {
             getSubGui().keyPressed(key_0, key_1, key_2);
             return true;
@@ -172,7 +169,6 @@ public class CustomNpcsConfigGui extends GuiBasic {
 
     @Override
     public void onClose() {
-        if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         CustomNpcs.Config.updateConfig();
         CustomNpcs.resetChars();
         minecraft.setScreen(this.lastScreen);
