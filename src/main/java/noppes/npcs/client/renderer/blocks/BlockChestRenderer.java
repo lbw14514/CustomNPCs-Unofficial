@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -55,7 +57,7 @@ public class BlockChestRenderer<T extends CustomTileEntityChest> extends BlockRe
 
             VertexConsumer vertexconsumer;
             if (te.chestTexture == null) { vertexconsumer = Sheets.CHEST_LOCATION.buffer(buffer, RenderType::entityCutout); }
-            else { vertexconsumer = buffer.getBuffer(RenderType.entityCutout(te.chestTexture)); }
+            else { vertexconsumer = buffer.getBuffer(RenderTypes.entityCutout(te.chestTexture)); }
 
             lid.xRot = -(f1 * ((float) Math.PI / 2F));
             lock.xRot = lid.xRot;

@@ -162,7 +162,7 @@ public class NopModelPart {
 
    private void compile(Pose pose, VertexConsumer vertexConsumer, int lightMapUV, int overlayCoords, float red, float green, float blue, float alpha) {
       Matrix4f matrix4f = pose.pose();
-      Matrix3f matrix3f = pose.normal();
+      Matrix3f matrix3f = pose.setNormal();
       for (ModelBox MpmModelPart$modelbox : cubes) {
          TexturedQuad[] var13 = MpmModelPart$modelbox.polygons;
          for (TexturedQuad MpmModelPart$texturedquad : var13) {
@@ -179,7 +179,7 @@ public class NopModelPart {
                float f5 = positionTextureVertex.pos.z() / 16.0F;
                Vector4f vector4f = new Vector4f(f3, f4, f5, 1.0F);
                vector4f.mul(matrix4f);
-               vertexConsumer.vertex(vector4f.x(), vector4f.y(), vector4f.z(), red, green, blue, alpha, positionTextureVertex.u, positionTextureVertex.v, overlayCoords, lightMapUV, f, f1, f2);
+               vertexConsumer.addVertex(vector4f.x(), vector4f.y(), vector4f.z(), red, green, blue, alpha, positionTextureVertex.u, positionTextureVertex.v, overlayCoords, lightMapUV, f, f1, f2);
             }
          }
       }

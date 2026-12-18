@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.yellow_de;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -1308,15 +1310,15 @@ public class GuiYellowDialogEditor extends GuiBasic
         int step = 5;
         int u = (int) ((System.currentTimeMillis() % (step * 100L)) / (step * 10L)) - step;
 
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());
+        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
         while (u < w) {
             s = x + ValueUtil.correctInt(u, 0, w);
             e = x + ValueUtil.correctInt(u + step, 0, w);
-            consumer.vertex(matrix, s, y, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, s, y + 0.5f, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, e, y + 0.5f, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, e, y, 0.0f).color(r, g, b, 1.0f).endVertex();
+            consumer.addVertex(matrix, s, y, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, s, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, e, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, e, y, 0.0f).setColor(r, g, b, 1.0f);
             u += 2 * step;
         }
         u = u - w - 2 * step;
@@ -1324,10 +1326,10 @@ public class GuiYellowDialogEditor extends GuiBasic
         while (u < h) {
             s = y + ValueUtil.correctInt(u, 0, h);
             e = y + ValueUtil.correctInt(u + step, 0, h + 1);
-            consumer.vertex(matrix, x, s, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, x, e, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, x + 0.5f, e, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, x + 0.5f, s, 0.0f).color(r, g, b, 1.0f).endVertex();
+            consumer.addVertex(matrix, x, s, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, x, e, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, x + 0.5f, e, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, x + 0.5f, s, 0.0f).setColor(r, g, b, 1.0f);
             u += 2 * step;
         }
         u = -1 * (u - h) + step;
@@ -1335,10 +1337,10 @@ public class GuiYellowDialogEditor extends GuiBasic
         while (u > - w - step) {
             s = x + ValueUtil.correctInt(u, -w, 0);
             e = x + ValueUtil.correctInt(u + step, -w, 0);
-            consumer.vertex(matrix, s + 0.5f, y, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, s + 0.5f, y + 0.5f, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, e + 0.5f, y + 0.5f, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, e + 0.5f, y, 0.0f).color(r, g, b, 1.0f).endVertex();
+            consumer.addVertex(matrix, s + 0.5f, y, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, s + 0.5f, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, e + 0.5f, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, e + 0.5f, y, 0.0f).setColor(r, g, b, 1.0f);
             u -= 2 * step;
         }
         u += w + 2 * step;
@@ -1346,10 +1348,10 @@ public class GuiYellowDialogEditor extends GuiBasic
         while (u > - h - step) {
             s = y + ValueUtil.correctInt(u, - h, 0);
             e = y + ValueUtil.correctInt(u + step, -h, 0);
-            consumer.vertex(matrix, x, s, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, x, e, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, x + 0.5f, e, 0.0f).color(r, g, b, 1.0f).endVertex();
-            consumer.vertex(matrix, x + 0.5f, s, 0.0f).color(r, g, b, 1.0f).endVertex();
+            consumer.addVertex(matrix, x, s, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, x, e, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, x + 0.5f, e, 0.0f).setColor(r, g, b, 1.0f);
+            consumer.addVertex(matrix, x + 0.5f, s, 0.0f).setColor(r, g, b, 1.0f);
             u -= 2 * step;
         }
         graphics.bufferSource().endBatch();

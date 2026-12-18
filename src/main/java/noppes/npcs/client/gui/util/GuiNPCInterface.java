@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -37,7 +39,7 @@ public abstract class GuiNPCInterface extends GuiBasic {
    }
 
    public static void fill(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int colorLeft, int colorRight) {
-      VertexConsumer vertexconsumer = graphics.bufferSource().getBuffer(RenderType.gui());
+      VertexConsumer vertexconsumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
       float leftA = (float) ARGB.alpha(colorLeft) / 255.0F;
       float leftR = (float) ARGB.red(colorLeft) / 255.0F;
       float leftG = (float) ARGB.green(colorLeft) / 255.0F;
@@ -49,10 +51,10 @@ public abstract class GuiNPCInterface extends GuiBasic {
       float rightB = (float) ARGB.blue(colorRight) / 255.0F;
 
       Matrix4f matrix4f = graphics.pose().last().pose();
-      vertexconsumer.vertex(matrix4f, left, top, 0.0f).color(leftR, leftG, leftB, leftA).endVertex();
-      vertexconsumer.vertex(matrix4f, left, bottom, 0.0f).color(leftR, leftG, leftB, leftA).endVertex();
-      vertexconsumer.vertex(matrix4f, right, bottom, 0.0f).color(rightR, rightG, rightB, rightA).endVertex();
-      vertexconsumer.vertex(matrix4f, right, top, 0.0f).color(rightR, rightG, rightB, rightA).endVertex();
+      vertexconsumer.addVertex(matrix4f, left, top, 0.0f).setColor(leftR, leftG, leftB, leftA);
+      vertexconsumer.addVertex(matrix4f, left, bottom, 0.0f).setColor(leftR, leftG, leftB, leftA);
+      vertexconsumer.addVertex(matrix4f, right, bottom, 0.0f).setColor(rightR, rightG, rightB, rightA);
+      vertexconsumer.addVertex(matrix4f, right, top, 0.0f).setColor(rightR, rightG, rightB, rightA);
    }
 
 }

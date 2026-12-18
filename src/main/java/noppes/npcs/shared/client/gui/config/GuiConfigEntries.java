@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.config;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -355,9 +357,9 @@ public class GuiConfigEntries extends GuiBasic
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.enableScissor(guiLeft, guiTop, guiRight, guiBottom);
         // background
-        graphics.fillGradient(RenderType.guiOverlay(), guiLeft, guiTop, guiRight, guiTop + 4, 0xFF000000, 0x60000000, 0);
-        graphics.fill(RenderType.guiOverlay(), guiLeft, guiTop + 4, guiRight, guiBottom - 4, 0x60000000);
-        graphics.fillGradient(RenderType.guiOverlay(), guiLeft, guiBottom - 4, guiRight, guiBottom, 0x60000000, 0xFF000000, 0);
+        graphics.fillGradient(RenderTypes.guiOverlay(), guiLeft, guiTop, guiRight, guiTop + 4, 0xFF000000, 0x60000000, 0);
+        graphics.fill(RenderTypes.guiOverlay(), guiLeft, guiTop + 4, guiRight, guiBottom - 4, 0x60000000);
+        graphics.fillGradient(RenderTypes.guiOverlay(), guiLeft, guiBottom - 4, guiRight, guiBottom, 0x60000000, 0xFF000000, 0);
         // gui elements
         for (GuiLabel label : wrapper.getComponents(GuiLabel.class)) {
             label.setIsVisible(label.getY() + label.getHeight() <= guiBottom && label.getY() >= guiTop)

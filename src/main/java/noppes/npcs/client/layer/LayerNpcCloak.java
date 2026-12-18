@@ -1,5 +1,7 @@
 package noppes.npcs.client.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.HumanoidModel;
@@ -50,7 +52,7 @@ public class LayerNpcCloak<T extends EntityNPCInterface, M extends HumanoidModel
          mStack.mulPose(Axis.XP.rotationDegrees(6.0F + f2 / 2.0F + f1));
          mStack.mulPose(Axis.ZP.rotationDegrees(f3 / 2.0F));
          mStack.mulPose(Axis.YP.rotationDegrees(180.0F - f3 / 2.0F));
-         ((PlayerModel<T>)base).renderCloak(mStack, typeBuffer.getBuffer(RenderType.entityTranslucent(npc.textureCloakLocation)), lightMapUV, OverlayTexture.NO_OVERLAY);
+         ((PlayerModel<T>)base).renderCloak(mStack, typeBuffer.getBuffer(RenderTypes.entityTranslucent(npc.textureCloakLocation)), lightMapUV, OverlayTexture.NO_OVERLAY);
          mStack.popPose();
       }
    }

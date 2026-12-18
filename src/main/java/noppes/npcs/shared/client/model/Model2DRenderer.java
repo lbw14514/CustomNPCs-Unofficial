@@ -258,7 +258,7 @@ public class Model2DRenderer extends NopModelPart {
             mstack.translate(0.0F, 0.0F, -1.0F * f);
             mstack.mulPose(Axis.YP.rotationDegrees(180.0F));
          }
-         renderModel(location, mstack.last().normal(), mstack.last().pose(), builder, lightMapUV, overlayUV, red, green, blue, alpha);
+         renderModel(location, mstack.last().setNormal(), mstack.last().pose(), builder, lightMapUV, overlayUV, red, green, blue, alpha);
          mstack.popPose();
       }
    }
@@ -277,7 +277,7 @@ public class Model2DRenderer extends NopModelPart {
             Tesselator t = Tesselator.getInstance();
             BufferBuilder bufferbuilder = t.getBuilder();
             bufferbuilder.begin(Mode.TRIANGLES, CustomRenderStates.POS_TEX_NORMAL);
-            renderModel(resource, mmstack.last().normal(), mmstack.last().pose(), bufferbuilder, lightMapUV, overlayUV, red, green, blue, alpha);
+            renderModel(resource, mmstack.last().setNormal(), mmstack.last().pose(), bufferbuilder, lightMapUV, overlayUV, red, green, blue, alpha);
             cache.upload(bufferbuilder.end());
             mmstack.popPose();
          }
@@ -314,13 +314,12 @@ public class Model2DRenderer extends NopModelPart {
                Vertex vec = p.vertexes[j];
                Vector4f vector4f = new Vector4f(vec.pos.x, vec.pos.y, vec.pos.z, 1.0F);
                vector4f.mul(matrix4f);
-               builder.vertex(vector4f.x(), vector4f.y(), vector4f.z());
-               builder.color(red, green, blue, alpha);
-               builder.uv(vec.texCoords.x, vec.texCoords.y);
-               builder.overlayCoords(overlayUV);
-               builder.uv2(lightMapUV);
-               builder.normal(nX, nY, nZ);
-               builder.endVertex();
+               builder.addVertex(vector4f.x(), vector4f.y(), vector4f.z());
+               builder.setColor(red, green, blue, alpha);
+               builder.setUv(vec.texCoords.x, vec.texCoords.y);
+               builder.setOverlay(overlayUV);
+               builder.setUv2(lightMapUV);
+               builder.setNormal(nX, nY, nZ);
             }
          }
       }
@@ -329,13 +328,12 @@ public class Model2DRenderer extends NopModelPart {
    private void addVertex(VertexConsumer builder, Matrix4f matrix, float x, float y, float z, float red, float green, float blue, float alpha, float texU, float texV, int overlayUV, int lightMapUV, float normalX, float normalY, float normalZ) {
       Vector4f v = new Vector4f(x, y, z, 1.0F);
       v.mul(matrix);
-      builder.vertex(v.x(), v.y(), v.z());
-      builder.color(red, green, blue, alpha);
-      builder.uv(texU, texV);
-      builder.overlayCoords(overlayUV);
-      builder.uv2(lightMapUV);
-      builder.normal(normalX, normalY, normalZ);
-      builder.endVertex();
+      builder.addVertex(v.x(), v.y(), v.z());
+      builder.setColor(red, green, blue, alpha);
+      builder.setUv(texU, texV);
+      builder.setOverlay(overlayUV);
+      builder.setUv2(lightMapUV);
+      builder.setNormal(normalX, normalY, normalZ);
    }
 
    public Model2DRenderer setRotationOffset(float x, float y, float z) {

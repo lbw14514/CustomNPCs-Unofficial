@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.util.LightCoordsUtil;
 
 import noppes.npcs.util.StackNbt;
@@ -283,17 +285,17 @@ public class ClientEventHandler {
                 float ny = (y1 + y2) / 2 - y;
                 float nz = (z1 + z2) / 2 - z;
 
-                consumer.vertex(matrix, x1, y1, z1)
-                        .color(r, g, b, 1.0f)
-                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(nx, ny, nz)
-                        .endVertex();
-                consumer.vertex(matrix, x2, y2, z2)
-                        .color(r, g, b, 1.0f)
-                        .uv(0, 0)
-                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(nx, ny, nz)
-                        .endVertex();
+                consumer.addVertex(matrix, x1, y1, z1)
+                        .setColor(r, g, b, 1.0f)
+                        .setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(nx, ny, nz)
+                        ;
+                consumer.addVertex(matrix, x2, y2, z2)
+                        .setColor(r, g, b, 1.0f)
+                        .setUv(0, 0)
+                        .setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(nx, ny, nz)
+                        ;
             }
         }
         for (int i = 0; i < verticalRings; i++) {
@@ -323,16 +325,16 @@ public class ClientEventHandler {
                 float ny = (y1 + y2) / 2 - y;
                 float nz = (z1 + z2) / 2 - z;
 
-                consumer.vertex(matrix, x1, y1, z1)
-                        .color(r, g, b, 1.0f)
-                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(nx, ny, nz)
-                        .endVertex();
-                consumer.vertex(matrix, x2, y2, z2)
-                        .color(r, g, b, 1.0f)
-                        .uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(nx, ny, nz)
-                        .endVertex();
+                consumer.addVertex(matrix, x1, y1, z1)
+                        .setColor(r, g, b, 1.0f)
+                        .setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(nx, ny, nz)
+                        ;
+                consumer.addVertex(matrix, x2, y2, z2)
+                        .setColor(r, g, b, 1.0f)
+                        .setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(nx, ny, nz)
+                        ;
             }
         }
     }
@@ -429,7 +431,7 @@ public class ClientEventHandler {
     }
 
     private static void renderSelectionBox(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, BlockPos pos) {
-        LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+        LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                 new AABB(BlockPos.ZERO, pos),
                 1.0f, 0.0f, 0.0f, 1.0f);
     }
@@ -491,68 +493,68 @@ public class ClientEventHandler {
         float maxY = (float) aabb.maxY;
         float maxZ = (float) aabb.maxZ;
 
-        consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-        consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
+        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
 
         if (addFromInside) {
-            consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, minY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, minX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, maxZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
-            consumer.vertex(matrix4f, maxX, maxY, minZ).color(red, green, blue, alpha).endVertex();
+            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
+            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
         }
     }
 
@@ -854,9 +856,9 @@ public class ClientEventHandler {
                                 RenderSystem.enableBlend();
                                 event.getPoseStack().translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
                                 event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
-                                LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()), aabb,
+                                LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), aabb,
                                         red, green, blue, 0.75f);
-                                renderFilledBox(bufferSource.getBuffer(RenderType.debugFilledBox()),
+                                renderFilledBox(bufferSource.getBuffer(RenderTypes.debugFilledBox()),
                                         event.getPoseStack().last().pose(),
                                         aabb, true, red, green, blue, 0.15f);
                                 RenderSystem.disableBlend();
@@ -888,10 +890,10 @@ public class ClientEventHandler {
                     float w = entity.getBbWidth() / 2;
                     if (mc.player.distanceTo(entity) - w <= 5.0) {
                         event.getPoseStack().pushPose();
-                        LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()), bounds,
+                        LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds,
                                 0.8f, 0.8f, 0.8f, 0.8f);
                         if (entity.equals(highlightedEntity)) {
-                            LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()), bounds.inflate(entity.getBbWidth() / 20.0),
+                            LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds.inflate(entity.getBbWidth() / 20.0),
                                     0.8f, 0.3f, 0.6f, 1.0f);
                         }
                         if (entity instanceof EntityNPCInterface npc) {
@@ -900,7 +902,7 @@ public class ClientEventHandler {
                                 List<AABB> hitBoxes = anim.getDamageHitboxes(npc, npc.animation.getAnimationCurrentFrameID());
                                 if (hitBoxes != null && !hitBoxes.isEmpty()) {
                                     for (AABB hitBox : hitBoxes) {
-                                        LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()), hitBox,
+                                        LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), hitBox,
                                                 1.0f, 0.0f, 0.0f, 0.5f);
                                     }
                                 }
@@ -934,7 +936,7 @@ public class ClientEventHandler {
                     event.getPoseStack().translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
                     event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
                     event.getPoseStack().mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
-                    LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderType.lines()),
+                    LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()),
                             new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d),
                             1.0f, 0.50f, 1.0f, 1.0f);
                     RenderSystem.disableBlend();
@@ -1174,7 +1176,7 @@ public class ClientEventHandler {
         double dy = -camera.position().y;
         double dz = -camera.position().z;
         float r = 0.75f, g = 0.75f, b = 0.75f, ag = 15.0f;
-        VertexConsumer consumerLine = bufferSource.getBuffer(RenderType.lines());
+        VertexConsumer consumerLine = bufferSource.getBuffer(RenderTypes.lines());
         Matrix4f matrix = matrixStack.last().pose();
         // HitBox
         matrixStack.pushPose();
@@ -1189,14 +1191,14 @@ public class ClientEventHandler {
         IRayTraceVec pEr = Util.instance.getPosition(pHh.getX(), pHh.getY(), pHh.getZ(), npc.getYHeadRot(), npc.getXRot() * -1.0d, 0.7d / 5.0d * npc.display.getSize());
         r = 0.25f;
         g = 0.5f;
-        consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                .normal(0, 0, 1)
-                .endVertex();
-        consumerLine.vertex(matrix, (float) (pEr.getX() + dx), (float) (pEr.getY() + dy), (float) (pEr.getZ() + dz))
-                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                .normal(0, 0, 1)
-                .endVertex();
+        consumerLine.addVertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
+                .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                .setNormal(0, 0, 1)
+                ;
+        consumerLine.addVertex(matrix, (float) (pEr.getX() + dx), (float) (pEr.getY() + dy), (float) (pEr.getZ() + dz))
+                .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                .setNormal(0, 0, 1)
+                ;
         // is direct
         if (npc.ais.directLOS != EnumSeeTarget.NORMAL && npc.ais.directLOS != EnumSeeTarget.BLIND && npc.ais.directLOS != EnumSeeTarget.NONE) {
             IRayTraceVec mr = Util.instance.getPosition(pHh.getX(), pHh.getY(), pHh.getZ(), npc.getYHeadRot() + 60.0d, 0.0d, 0.7d / 5.0d * npc.display.getSize());
@@ -1206,73 +1208,73 @@ public class ClientEventHandler {
             r = 0.525f;
             g = 0.725f;
             b = 0.125f;
-            consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
+            consumerLine.addVertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
 
-            consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
+            consumerLine.addVertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
 
-            consumerLine.vertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
+            consumerLine.addVertex(matrix, (float) (pHh.getX() + dx), (float) (pHh.getY() + dy), (float) (pHh.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
 
-            consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
+            consumerLine.addVertex(matrix, (float) (mr.getX() + dx), (float) (mp.getY() + dy), (float) (mr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (nr.getX() + dx), (float) (mp.getY() + dy), (float) (nr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (mr.getX() + dx), (float) (np.getY() + dy), (float) (mr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (nr.getX() + dx), (float) (np.getY() + dy), (float) (nr.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
         }
         // aggroRange
         if (npc.ais.directLOS == EnumSeeTarget.BLIND) {
@@ -1309,14 +1311,14 @@ public class ClientEventHandler {
             r = 0.8f;
             g = 0.0f;
             b = 0.8f;
-            consumerLine.vertex(matrix, (float) (target.getX() + dx), (float) (target.getY() + target.getEyeHeight() + dy), (float) (target.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
-            consumerLine.vertex(matrix, (float) (npc.getX() + dx), (float) (npc.getY() + npc.getEyeHeight() + dy), (float) (npc.getZ() + dz))
-                    .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                    .normal(0, 0, 1)
-                    .endVertex();
+            consumerLine.addVertex(matrix, (float) (target.getX() + dx), (float) (target.getY() + target.getEyeHeight() + dy), (float) (target.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
+            consumerLine.addVertex(matrix, (float) (npc.getX() + dx), (float) (npc.getY() + npc.getEyeHeight() + dy), (float) (npc.getZ() + dz))
+                    .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                    .setNormal(0, 0, 1)
+                    ;
             matrixStack.popPose();
         }
         // Now way
@@ -1347,14 +1349,14 @@ public class ClientEventHandler {
                         Vec3 vec = new Vec3((double) node.x + 0.5d,
                                 (double) node.y + (double) npc.getEyeHeight() / 2.0d,
                                 (double) node.z + 0.5d);
-                        consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                                .normal(0, 0, 1)
-                                .endVertex();
-                        consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                                .normal(0, 0, 1)
-                                .endVertex();
+                        consumerLine.addVertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
+                                .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .setNormal(0, 0, 1)
+                                ;
+                        consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
+                                .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .setNormal(0, 0, 1)
+                                ;
                         pre = vec;
                     }
                     i++;
@@ -1374,14 +1376,14 @@ public class ClientEventHandler {
                 if (vec == null) { pre = null; }
                 else {
                     if (pre != null) {
-                        consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                                .normal(0, 0, 1)
-                                .endVertex();
-                        consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                                .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                                .normal(0, 0, 1)
-                                .endVertex();
+                        consumerLine.addVertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
+                                .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .setNormal(0, 0, 1)
+                                ;
+                        consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
+                                .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .setNormal(0, 0, 1)
+                                ;
                     }
                     pre = vec;
                 }
@@ -1389,14 +1391,14 @@ public class ClientEventHandler {
             pre = movingPath.get(0);
             Vec3 vec = movingPath.get(movingPath.size() - 1);
             if (type && pre != null && vec != null) {
-                consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(0, 0, 1)
-                        .endVertex();
-                consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(0, 0, 1)
-                        .endVertex();
+                consumerLine.addVertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
+                        .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(0, 0, 1)
+                        ;
+                consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
+                        .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(0, 0, 1)
+                        ;
             }
             matrixStack.popPose();
         }
@@ -1413,14 +1415,14 @@ public class ClientEventHandler {
             if (state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) { yo = 1.0d; }
             Vec3 vec = new Vec3(pos[0] + 0.5d, pos[1] + 0.5d + yo, pos[2] + 0.5d);
             if (pre != null) {
-                consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(0, 0, 1)
-                        .endVertex();
-                consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(0, 0, 1)
-                        .endVertex();
+                consumerLine.addVertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
+                        .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(0, 0, 1)
+                        ;
+                consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
+                        .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(0, 0, 1)
+                        ;
                 IRayTraceRotate d = Util.instance.getAngles3D(vec.x, vec.y, vec.z, pre.x, pre.y, pre.z);
                 // to next arrow
                 for (int h = 0; h < 4; h++) {
@@ -1428,14 +1430,14 @@ public class ClientEventHandler {
                             d.getYaw() + (h == 0 ? ag : h == 1 ? -1.0d * ag : 0.0d),
                             -d.getPitch() + (h == 2 ? ag : h == 3 ? -1.0d * ag : 0.0d),
                             0.5d);
-                    consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                            .normal(0, 0, 1)
-                            .endVertex();
-                    consumerLine.vertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                            .normal(0, 0, 1)
-                            .endVertex();
+                    consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy), (float) (vec.z + dz))
+                            .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .setNormal(0, 0, 1)
+                            ;
+                    consumerLine.addVertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
+                            .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .setNormal(0, 0, 1)
+                            ;
                 }
                 // back arrow
                 if (!type) {
@@ -1445,14 +1447,14 @@ public class ClientEventHandler {
                                 d.getYaw() + (h == 0 ? ag : h == 1 ? -1.0d * ag : 0.0d),
                                 -d.getPitch() + (h == 2 ? ag : h == 3 ? -1.0d * ag : 0.0d),
                                 0.35d);
-                        consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                                .color(0.75f, 0.0f, 0.0f, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                                .normal(0, 0, 1)
-                                .endVertex();
-                        consumerLine.vertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
-                                .color(0.75f, 0.0f, 0.0f, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                                .normal(0, 0, 1)
-                                .endVertex();
+                        consumerLine.addVertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
+                                .setColor(0.75f, 0.0f, 0.0f, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .setNormal(0, 0, 1)
+                                ;
+                        consumerLine.addVertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
+                                .setColor(0.75f, 0.0f, 0.0f, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                                .setNormal(0, 0, 1)
+                                ;
                     }
                 }
             }
@@ -1461,14 +1463,14 @@ public class ClientEventHandler {
             if (type && i == list.size() - 1 && list.size() > 1) {
                 pos = list.get(0);
                 vec = new Vec3(pos[0] + 0.5d, pos[1] + 0.5d + yo, pos[2] + 0.5d);
-                consumerLine.vertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(0, 0, 1)
-                        .endVertex();
-                consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy - yo), (float) (vec.z + dz))
-                        .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                        .normal(0, 0, 1)
-                        .endVertex();
+                consumerLine.addVertex(matrix, (float) (pre.x + dx), (float) (pre.y + dy), (float) (pre.z + dz))
+                        .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(0, 0, 1)
+                        ;
+                consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy - yo), (float) (vec.z + dz))
+                        .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                        .setNormal(0, 0, 1)
+                        ;
                 IRayTraceRotate d = Util.instance.getAngles3D(vec.x, vec.y - yo, vec.z, pre.x, pre.y, pre.z);
                 // end arrow
                 for (int h = 0; h < 4; h++) {
@@ -1476,14 +1478,14 @@ public class ClientEventHandler {
                             360.0d - d.getYaw() + (h == 0 ? ag : h == 1 ? -1.0d * ag : 0.0d),
                             0.0 - d.getPitch() + (h == 2 ? ag : h == 3 ? -1.0d * ag : 0.0d),
                             0.5d);
-                    consumerLine.vertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy - yo), (float) (vec.z + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                            .normal(0, 0, 1)
-                            .endVertex();
-                    consumerLine.vertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
-                            .color(r, g, b, 1.0f).uv(0, 0).uv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
-                            .normal(0, 0, 1)
-                            .endVertex();
+                    consumerLine.addVertex(matrix, (float) (vec.x + dx), (float) (vec.y + dy - yo), (float) (vec.z + dz))
+                            .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .setNormal(0, 0, 1)
+                            ;
+                    consumerLine.addVertex(matrix, (float) (p.getX() + dx), (float) (p.getY() + dy), (float) (p.getZ() + dz))
+                            .setColor(r, g, b, 1.0f).setUv(0, 0).setUv2(LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)
+                            .setNormal(0, 0, 1)
+                            ;
                 }
             }
         }
@@ -1551,7 +1553,7 @@ public class ClientEventHandler {
                 case EAST: x += 0.55f; break;
                 default: y -= 0.55f; break;
             }
-            renderVertex(matrixStack, bufferSource.getBuffer(RenderType.lines()), camera, x, y, z, 1.0f, 1.0f, 0.0f);
+            renderVertex(matrixStack, bufferSource.getBuffer(RenderTypes.lines()), camera, x, y, z, 1.0f, 1.0f, 0.0f);
             // Bound
             Point pb = new Point((int) Math.floor(x), (int) Math.floor(z));
             Point[] pns = reg.getClosestPoints(pb, mc.player.getX(), mc.player.getZ());
@@ -1563,7 +1565,7 @@ public class ClientEventHandler {
             float blue = 255.0f - (float) (reg.color & 255) / 255.0f;
 
             matrixStack.pushPose();
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(nearestPoint.x + 0.35d, nt[0], nearestPoint.y + 0.35d,
                             nearestPoint.x + 0.65d, nt[1], nearestPoint.y + 0.65d)
                             .move(-camera.position().x, -camera.position().y, -camera.position().z),
@@ -1571,21 +1573,21 @@ public class ClientEventHandler {
             matrixStack.popPose();
 
             Matrix4f matrix4f = matrixStack.last().pose();
-            Matrix3f matrix3f = matrixStack.last().normal();
-            VertexConsumer vertices = bufferSource.getBuffer(RenderType.lines());
+            Matrix3f matrix3f = matrixStack.last().setNormal();
+            VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.lines());
             float playerX = (float) mc.player.getX() + (float) (mc.player.getDeltaMovement().x * partialTicks) - (float) camera.position().x - (float) mc.player.getDeltaMovement().x;
             float playerY = (float) mc.player.getY() + mc.player.getEyeHeight() * 0.9f + (float) (mc.player.getDeltaMovement().y * partialTicks) - (float) camera.position().y - (float) mc.player.getDeltaMovement().y;
             float playerZ = (float) mc.player.getZ() + (float) (mc.player.getDeltaMovement().z * partialTicks) - (float) camera.position().z - (float) mc.player.getDeltaMovement().z;
-            vertices.vertex(matrix4f, playerX, playerY, playerZ)
-                    .color(red, green, blue, 1.0f)
-                    .normal(matrix3f, 0.0F, 1.0F, 0.0F)
-                    .endVertex();
-            vertices.vertex(matrix4f, (float) nearestPoint.x + 0.5f - (float) camera.position().x,
+            vertices.addVertex(matrix4f, playerX, playerY, playerZ)
+                    .setColor(red, green, blue, 1.0f)
+                    .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                    ;
+            vertices.addVertex(matrix4f, (float) nearestPoint.x + 0.5f - (float) camera.position().x,
                             (float) (nt[0] + (nt[1] - nt[0]) / 2.0d - camera.position().y),
                             (float) nearestPoint.y + 0.5f - (float) camera.position().z)
-                    .color(red, green, blue, 1.0f)
-                    .normal(matrix3f, 0.0F, 1.0F, 0.0F)
-                    .endVertex();
+                    .setColor(red, green, blue, 1.0f)
+                    .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                    ;
         } // nearest vertex
     }
 
@@ -1621,10 +1623,10 @@ public class ClientEventHandler {
                 // seamless texture connection between walls
                 float distW = (float) p0.distance(p1);
                 if (isEnd) { distW = Math.round(distW + startU); }
-                buffer.vertex(matrix4f, p0.x + 0.5f, reg.y[0], p0.y + 0.5f).uv(startU, 0.0f).endVertex();
-                buffer.vertex(matrix4f, p1.x + 0.5f, reg.y[0], p1.y + 0.5f).uv(startU + distW, 0.0f).endVertex();
-                buffer.vertex(matrix4f, p1.x + 0.5f, reg.y[1] + 1.0f, p1.y + 0.5f).uv(startU + distW, distH).endVertex();
-                buffer.vertex(matrix4f, p0.x + 0.5f, reg.y[1] + 1.0f, p0.y + 0.5f).uv(startU, distH).endVertex();
+                buffer.addVertex(matrix4f, p0.x + 0.5f, reg.y[0], p0.y + 0.5f).setUv(startU, 0.0f);
+                buffer.addVertex(matrix4f, p1.x + 0.5f, reg.y[0], p1.y + 0.5f).setUv(startU + distW, 0.0f);
+                buffer.addVertex(matrix4f, p1.x + 0.5f, reg.y[1] + 1.0f, p1.y + 0.5f).setUv(startU + distW, distH);
+                buffer.addVertex(matrix4f, p0.x + 0.5f, reg.y[1] + 1.0f, p0.y + 0.5f).setUv(startU, distH);
                 startU += distW % 1.0f;
             }
             matrixStack.scale(1.0F, 1.0F, 1.0F);
@@ -1653,9 +1655,9 @@ public class ClientEventHandler {
                     texV1 = 2.0f * size * (tri[1][1] - zm) / (float) zs;
                     texU2 = 2.0f * size * (tri[2][0] - xm) / (float) xs;
                     texV2 = 2.0f * size * (tri[2][1] - zm) / (float) zs;
-                    buffer.vertex(matrix4f, tri[0][0] + 0.5f, y, tri[0][1] + 0.5f).uv(texU0, texV0).endVertex();
-                    buffer.vertex(matrix4f, tri[1][0] + 0.5f, y, tri[1][1] + 0.5f).uv(texU1, texV1).endVertex();
-                    buffer.vertex(matrix4f, tri[2][0] + 0.5f, y, tri[2][1] + 0.5f).uv(texU2, texV2).endVertex();
+                    buffer.addVertex(matrix4f, tri[0][0] + 0.5f, y, tri[0][1] + 0.5f).setUv(texU0, texV0);
+                    buffer.addVertex(matrix4f, tri[1][0] + 0.5f, y, tri[1][1] + 0.5f).setUv(texU1, texV1);
+                    buffer.addVertex(matrix4f, tri[2][0] + 0.5f, y, tri[2][1] + 0.5f).setUv(texU2, texV2);
                 }
             }
             BufferUploader.drawWithShader(buffer.end());
@@ -1669,15 +1671,15 @@ public class ClientEventHandler {
                 Point p0 = reg.points.get(i);
                 // vertex as * down and up
                 if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof ItemBoundary) {
-                    renderVertex(matrixStack, bufferSource.getBuffer(RenderType.lines()), camera, (float) p0.x + 0.5f, reg.y[0], (float) p0.y + 0.5f, red, green, blue);
-                    renderVertex(matrixStack, bufferSource.getBuffer(RenderType.lines()), camera, (float) p0.x + 0.5f, (float) reg.y[1] + 1.0f, (float) p0.y + 0.5f, red, green, blue);
+                    renderVertex(matrixStack, bufferSource.getBuffer(RenderTypes.lines()), camera, (float) p0.x + 0.5f, reg.y[0], (float) p0.y + 0.5f, red, green, blue);
+                    renderVertex(matrixStack, bufferSource.getBuffer(RenderTypes.lines()), camera, (float) p0.x + 0.5f, (float) reg.y[1] + 1.0f, (float) p0.y + 0.5f, red, green, blue);
                 }
             }
             // bound lines
             List<float[]> lines = reg.getContourLines();
             Matrix4f matrix4f = matrixStack.last().pose();
-            Matrix3f matrix3f = matrixStack.last().normal();
-            VertexConsumer vertices = bufferSource.getBuffer(RenderType.lines());
+            Matrix3f matrix3f = matrixStack.last().setNormal();
+            VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.lines());
             matrixStack.pushPose();
             float x = 0.5f - (float) camera.position().x;
             float z = 0.5f - (float) camera.position().z;
@@ -1687,43 +1689,43 @@ public class ClientEventHandler {
             for (int i = 0; i < 2; i++) {
                 float y = i == 0 ? minY : maxY;
                 for (float[] cl : lines) {
-                    vertices.vertex(matrix4f, cl[0] + x, y, cl[1] + z)
-                            .color(red, green, blue, 0.5f)
-                            .normal(matrix3f, 1.0F, 1.0F, 1.0F)
-                            .endVertex();
-                    vertices.vertex(matrix4f, cl[2] + x, y, cl[3] + z)
-                            .color(red, green, blue, 0.5f)
-                            .normal(matrix3f, 1.0F, 1.0F, 1.0F)
-                            .endVertex();
-                    vertices.vertex(matrix4f, cl[0] + x, y, cl[1] + z)
-                            .color(red, green, blue, 0.5f)
-                            .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                            .endVertex();
-                    vertices.vertex(matrix4f, cl[2] + x, y, cl[3] + z)
-                            .color(red, green, blue, 0.5f)
-                            .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                            .endVertex();
+                    vertices.addVertex(matrix4f, cl[0] + x, y, cl[1] + z)
+                            .setColor(red, green, blue, 0.5f)
+                            .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                            ;
+                    vertices.addVertex(matrix4f, cl[2] + x, y, cl[3] + z)
+                            .setColor(red, green, blue, 0.5f)
+                            .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                            ;
+                    vertices.addVertex(matrix4f, cl[0] + x, y, cl[1] + z)
+                            .setColor(red, green, blue, 0.5f)
+                            .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                            ;
+                    vertices.addVertex(matrix4f, cl[2] + x, y, cl[3] + z)
+                            .setColor(red, green, blue, 0.5f)
+                            .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                            ;
                 }
             }
             // vertical lines
             for (int i = 0; i < reg.points.size(); i++) {
                 Point p0 = reg.points.get(i);
-                vertices.vertex(matrix4f, p0.x + x, minY, p0.y + z)
-                        .color(red, green, blue, 0.5f)
-                        .normal(matrix3f, 0.0F, 1.0F, 0.0F)
-                        .endVertex();
-                vertices.vertex(matrix4f, p0.x + x, maxY, p0.y + z)
-                        .color(red, green, blue, 0.5f)
-                        .normal(matrix3f, 0.0F, 1.0F, 0.0F)
-                        .endVertex();
-                vertices.vertex(matrix4f, p0.x + x, minY, p0.y + z)
-                        .color(red, green, blue, 0.5f)
-                        .normal(matrix3f, 0.0F, -1.0F, 0.0F)
-                        .endVertex();
-                vertices.vertex(matrix4f, p0.x + x, maxY, p0.y + z)
-                        .color(red, green, blue, 0.5f)
-                        .normal(matrix3f, 0.0F, -1.0F, 0.0F)
-                        .endVertex();
+                vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
+                        .setColor(red, green, blue, 0.5f)
+                        .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                        ;
+                vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
+                        .setColor(red, green, blue, 0.5f)
+                        .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                        ;
+                vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
+                        .setColor(red, green, blue, 0.5f)
+                        .setNormal(matrix3f, 0.0F, -1.0F, 0.0F)
+                        ;
+                vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
+                        .setColor(red, green, blue, 0.5f)
+                        .setNormal(matrix3f, 0.0F, -1.0F, 0.0F)
+                        ;
             }
             matrixStack.popPose();
         }
@@ -1732,7 +1734,7 @@ public class ClientEventHandler {
     private void renderAddSegment(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, Point[] points, Point p1, float minY, float maxY) {
         if (points == null || points.length != 2 || p1 == null) { return; }
         Matrix4f matrix4f = matrixStack.last().pose();
-        Matrix3f matrix3f = matrixStack.last().normal();
+        Matrix3f matrix3f = matrixStack.last().setNormal();
         Point p0 = points[0];
         Point p2 = points[1];
         if (p0 == null || p2 == null) { return; }
@@ -1743,112 +1745,112 @@ public class ClientEventHandler {
         // Walls
         float alpha = 0.3f;
         matrixStack.pushPose();
-        VertexConsumer vertices = bufferSource.getBuffer(RenderType.gui());
+        VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.gui());
 
-        vertices.vertex(matrix4f, p0.x + x, minY, p0.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p0.x + x, maxY, p0.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p0.x + x, maxY, p0.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p0.x + x, minY, p0.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
+        vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
 
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p2.x + x, maxY, p2.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p2.x + x, minY, p2.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p2.x + x, minY, p2.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p2.x + x, maxY, p2.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z).color(0.75f, 0.75f, 0.75f, alpha).endVertex();
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p2.x + x, maxY, p2.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p2.x + x, minY, p2.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p2.x + x, minY, p2.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p2.x + x, maxY, p2.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
 
         // Lines
-        vertices = bufferSource.getBuffer(RenderType.lines());
+        vertices = bufferSource.getBuffer(RenderTypes.lines());
         alpha = 0.75f;
 
-        vertices.vertex(matrix4f, p0.x + x, minY, p0.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 1.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 1.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p2.x + x, minY, p2.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 1.0F)
+                ;
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 1.0F)
+                ;
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p2.x + x, minY, p2.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
         if (maxY - minY > 1) {
             for (float i = 1.0f; i < maxY - minY; i++) {
-                vertices.vertex(matrix4f, p0.x + x, minY + i, p0.y + z)
-                        .color(0.75f, 0.75f, 0.75f, alpha)
-                        .normal(matrix3f, 0.0F, 0.0F, 1.0F)
-                        .endVertex();
-                vertices.vertex(matrix4f, p1.x + x, minY + i, p1.y + z)
-                        .color(0.75f, 0.75f, 0.75f, alpha)
-                        .normal(matrix3f, 0.0F, 0.0F, 1.0F)
-                        .endVertex();
-                vertices.vertex(matrix4f, p1.x + x, minY + i, p1.y + z)
-                        .color(0.75f, 0.75f, 0.75f, alpha)
-                        .normal(matrix3f, 0.0F, 0.0F, 1.0F)
-                        .endVertex();
-                vertices.vertex(matrix4f, p2.x + x, minY + i, p2.y + z)
-                        .color(0.75f, 0.75f, 0.75f, alpha)
-                        .normal(matrix3f, 0.0F, 0.0F, 1.0F)
-                        .endVertex();
+                vertices.addVertex(matrix4f, p0.x + x, minY + i, p0.y + z)
+                        .setColor(0.75f, 0.75f, 0.75f, alpha)
+                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        ;
+                vertices.addVertex(matrix4f, p1.x + x, minY + i, p1.y + z)
+                        .setColor(0.75f, 0.75f, 0.75f, alpha)
+                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        ;
+                vertices.addVertex(matrix4f, p1.x + x, minY + i, p1.y + z)
+                        .setColor(0.75f, 0.75f, 0.75f, alpha)
+                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        ;
+                vertices.addVertex(matrix4f, p2.x + x, minY + i, p2.y + z)
+                        .setColor(0.75f, 0.75f, 0.75f, alpha)
+                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        ;
             }
         }
-        vertices.vertex(matrix4f, p0.x + x, maxY, p0.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p2.x + x, maxY, p2.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p0.x + x, minY, p0.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p0.x + x, maxY, p0.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p1.x + x, minY, p1.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p1.x + x, maxY, p1.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p2.x + x, minY, p2.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, p2.x + x, maxY, p2.y + z)
-                .color(0.75f, 0.75f, 0.75f, alpha)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p2.x + x, maxY, p2.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p2.x + x, minY, p2.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, p2.x + x, maxY, p2.y + z)
+                .setColor(0.75f, 0.75f, 0.75f, alpha)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
         matrixStack.popPose();
     }
 
     private void renderVertex(PoseStack matrixStack, VertexConsumer vertices, Camera camera, float x, float y, float z, float red, float green, float blue) {
         Matrix4f matrix4f = matrixStack.last().pose();
-        Matrix3f matrix3f = matrixStack.last().normal();
+        Matrix3f matrix3f = matrixStack.last().setNormal();
         float sizeS = 0.15f;
 
         x -= (float) camera.position().x;
@@ -1857,68 +1859,68 @@ public class ClientEventHandler {
 
         matrixStack.pushPose();
 
-        vertices.vertex(matrix4f, x - sizeS, y - sizeS, z - sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 1.0F, 0.0F, 1.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x + sizeS, y + sizeS, z + sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, -1.0F, 0.0F, -1.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x - sizeS, y - sizeS, z - sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 1.0F, 0.0F, 1.0F)
+                ;
+        vertices.addVertex(matrix4f, x + sizeS, y + sizeS, z + sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, -1.0F, 0.0F, -1.0F)
+                ;
 
-        vertices.vertex(matrix4f, x - sizeS, y - sizeS, z + sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 1.0F, 1.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x + sizeS, y + sizeS, z - sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, -1.0F, -1.0F, 0.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x - sizeS, y - sizeS, z + sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 1.0F, 1.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, x + sizeS, y + sizeS, z - sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, -1.0F, -1.0F, 0.0F)
+                ;
 
-        vertices.vertex(matrix4f, x + sizeS, y - sizeS, z + sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 1.0F, 1.0F, 1.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x - sizeS, y + sizeS, z - sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, -1.0F, -1.0F, -1.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x + sizeS, y - sizeS, z + sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                ;
+        vertices.addVertex(matrix4f, x - sizeS, y + sizeS, z - sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, -1.0F, -1.0F, -1.0F)
+                ;
 
-        vertices.vertex(matrix4f, x + sizeS, y - sizeS, z - sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 1.0F, 1.0F, 1.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x - sizeS, y + sizeS, z + sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, -1.0F, -1.0F, -1.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x + sizeS, y - sizeS, z - sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                ;
+        vertices.addVertex(matrix4f, x - sizeS, y + sizeS, z + sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, -1.0F, -1.0F, -1.0F)
+                ;
 
-        vertices.vertex(matrix4f, x - sizeS, y, z)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 1.0F, 0.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x + sizeS, y, z)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, -1.0F, 0.0F, 0.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x - sizeS, y, z)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, x + sizeS, y, z)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, -1.0F, 0.0F, 0.0F)
+                ;
 
-        vertices.vertex(matrix4f, x, y - sizeS, z)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 0.0F, 1.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x, y + sizeS, z)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 0.0F, -1.0F, 0.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x, y - sizeS, z)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, x, y + sizeS, z)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 0.0F, -1.0F, 0.0F)
+                ;
 
-        vertices.vertex(matrix4f, x, y, z - sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 0.0F, 0.0F, 1.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, x, y, z + sizeS)
-                .color(red, green, blue, 1.0f)
-                .normal(matrix3f, 0.0F, 0.0F, -1.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, x, y, z - sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                ;
+        vertices.addVertex(matrix4f, x, y, z + sizeS)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(matrix3f, 0.0F, 0.0F, -1.0F)
+                ;
 
         matrixStack.popPose();
     }
@@ -1950,14 +1952,14 @@ public class ClientEventHandler {
             RenderSystem.enableBlend();
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() + s[0] - dx, pos.getY() + s[1] - dy, pos.getZ() + s[2] - dz);
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(0, 0, 0, e[0], e[1], e[2]),
                     r, g, b, 1.0f);
             matrixStack.popPose();
 
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() - dx + 0.5d, pos.getY() - dy, pos.getZ() - dz + 0.5d);
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d, 0.0d, -0.5d, 0.5d, 1.0d, 0.5d),
                     1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.popPose();
@@ -2010,7 +2012,7 @@ public class ClientEventHandler {
                 else if (builder.schMap.containsKey(0)) { r = 0.0f; b = 0.0f; }
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(-0.05d, -0.05d, -0.05d, 1.05d, 1.05d, 1.05d), r, g, b, 1.0f);
                 matrixStack.popPose();
             }
@@ -2018,7 +2020,7 @@ public class ClientEventHandler {
             pos = builder.schMap.get(0);
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                     new AABB(0, 0, 0, 1, 1, 1),
                     1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.popPose();
@@ -2026,7 +2028,7 @@ public class ClientEventHandler {
                 pos = builder.schMap.get(1);
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(0, 0, 0, 1, 1, 1),
                         0.0f, 1.0f, 0.0f, 1.0f);
                 matrixStack.popPose();
@@ -2035,7 +2037,7 @@ public class ClientEventHandler {
                 pos = builder.schMap.get(2);
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(0, 0, 0, 1, 1, 1),
                         0.0f, 0.0f, 1.0f, 1.0f);
                 matrixStack.popPose();
@@ -2045,7 +2047,7 @@ public class ClientEventHandler {
                 pos = new BlockPos((int) Math.floor(aabb.minX), (int) Math.floor(aabb.minY), (int) Math.floor(aabb.minZ));
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderType.lines()),
+                LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
                         new AABB(0, 0, 0,
                                 aabb.maxX - aabb.minX + 1, aabb.maxY - aabb.minY + 1, aabb.maxZ - aabb.minZ + 1),
                         1.0f, 0.0f, 0.0f, 1.0f);

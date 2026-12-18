@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -2417,28 +2419,28 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         };
         Matrix4f matrix =  graphics.pose().last().pose();
 
-        consumer.vertex(matrix, (float)begin.x(), (float)begin.y(), (float)begin.z())
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, (float)end.x(), (float)end.y(), (float)end.z())
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, (float)begin.x(), (float)begin.y(), (float)begin.z())
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, (float)end.x(), (float)end.y(), (float)end.z())
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
     }
 
     private void drawSizeLine(GuiGraphicsExtractor graphics, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
 
         Matrix4f matrix =  graphics.pose().last().pose();
-        consumer.vertex(matrix, x0, 0.f, z0)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, x1, y1, z1)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, x0, 0.f, z0)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, x1, y1, z1)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
     }
 
     private void drawCircle(GuiGraphicsExtractor graphics, double radius, float red, float green, float blue) {
@@ -2448,65 +2450,65 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             double angle = (double) i / 32.0d * Math.PI * 2;
             double x = Math.cos(angle) * radius;
             double z = Math.sin(angle) * radius;
-            consumer.vertex(matrix, (float)x, 0.0f, (float)z)
-                    .color(red, green, blue, 1.0f)
-                    .normal(0, 1, 0)
-                    .endVertex();
+            consumer.addVertex(matrix, (float)x, 0.0f, (float)z)
+                    .setColor(red, green, blue, 1.0f)
+                    .setNormal(0, 1, 0)
+                    ;
         }
-        consumer.vertex(matrix, (float)(radius), 0.0f, 0.0f)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, (float)(radius), 0.0f, 0.0f)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
     }
 
     private void drawArrow(GuiGraphicsExtractor graphics, float radius, float red, float green, float blue) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
         Matrix4f matrix =  graphics.pose().last().pose();
 
-        consumer.vertex(matrix, 0.0f, 0.0f, 0.0f)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, 0.0f, 0.0f, radius)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, 0.0f, 0.0f, 0.0f)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
 
-        consumer.vertex(matrix, 0.0f, 0.0f, radius)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, radius * 0.05f, 0.0f, radius * 0.75f)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, radius * 0.05f, 0.0f, radius * 0.75f)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
 
-        consumer.vertex(matrix, 0.0f, 0.0f, radius)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, radius * -0.05f, 0.0f, radius * 0.75f)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, radius * -0.05f, 0.0f, radius * 0.75f)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
 
-        consumer.vertex(matrix, 0.0f, 0.0f, radius)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, 0.0f, radius * 0.05f, radius * 0.75f)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, 0.0f, radius * 0.05f, radius * 0.75f)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
 
-        consumer.vertex(matrix, 0.0f, 0.0f, radius)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
-        consumer.vertex(matrix, 0.0f, radius * -0.05f, radius * 0.75f)
-                .color(red, green, blue, 1.0f)
-                .normal(0, 1, 0)
-                .endVertex();
+        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
+        consumer.addVertex(matrix, 0.0f, radius * -0.05f, radius * 0.75f)
+                .setColor(red, green, blue, 1.0f)
+                .setNormal(0, 1, 0)
+                ;
     }
 
     @SuppressWarnings("unused")
@@ -2607,7 +2609,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         }
         if (showHitBox) {
             AABB col= npc.getBoundingBox();
-            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
                     col, 1.0f, 1.0f, 1.0f, 1.0f);
         }
 
@@ -2630,7 +2632,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                     b = 0.875f;
                 }
                 aabb = aabb.move(-showNPC.getX(), -showNPC.getY(), -showNPC.getZ());
-                LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderType.lines()),
+                LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
                         aabb, r, g, b, 1.0f);
 
                 Vec3 center = aabb.getCenter();

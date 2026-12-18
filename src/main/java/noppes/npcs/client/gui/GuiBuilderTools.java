@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -115,12 +117,12 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             matrixStack.mulPose(Axis.YP.rotationDegrees(45.0f));
             matrixStack.mulPose(Axis.XP.rotationDegrees(30.0f));
             matrixStack.mulPose(Axis.ZP.rotationDegrees(30.0f));
-            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d, -0.5d, -0.5d, 0.5d, 0.5d, 0.5d),
                     1.0f, 1.0f, 1.0f, 1.0f);
             if (builder.facing == 0) { matrixStack.translate(0.0f, 0.0f, 1.01f); }
             else if (builder.facing == 2) { matrixStack.translate(0.0f, 0.0f, -1.1f); }
-            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderType.lines()),
+            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
                     new AABB(-0.5d * (double) builder.region[0],
                             -0.5d * (double) builder.region[1], -0.5d * (double) builder.region[2],
                             0.5d * (double) builder.region[0], 0.5d * (double) builder.region[1],

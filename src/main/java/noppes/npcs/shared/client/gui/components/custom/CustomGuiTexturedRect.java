@@ -131,10 +131,10 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       bufferbuilder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
       float z = id * 0.01F;
       float f0 = 1.0f / 256.0f;
-      bufferbuilder.vertex(m, x, y + height * component.getScale(), z).uv(texX * f0, (texY + height) * f0).endVertex();
-      bufferbuilder.vertex(m, x + width * component.getScale(), y + height * component.getScale(), z).uv((texX + width) * f0, (texY + height) * f0).endVertex();
-      bufferbuilder.vertex(m, x + width * component.getScale(), y, z).uv((texX + width) * f0, texY * f0).endVertex();
-      bufferbuilder.vertex(m, x, y, z).uv(texX * f0, texY * f0).endVertex();
+      bufferbuilder.addVertex(m, x, y + height * component.getScale(), z).setUv(texX * f0, (texY + height) * f0);
+      bufferbuilder.addVertex(m, x + width * component.getScale(), y + height * component.getScale(), z).setUv((texX + width) * f0, (texY + height) * f0);
+      bufferbuilder.addVertex(m, x + width * component.getScale(), y, z).setUv((texX + width) * f0, texY * f0);
+      bufferbuilder.addVertex(m, x, y, z).setUv(texX * f0, texY * f0);
       BufferUploader.drawWithShader(bufferbuilder.end());
    }
 

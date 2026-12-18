@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -466,12 +468,12 @@ public class GuiCustomWindowNop extends GuiBasic
         float r = (colorLine >> 16) / 255.0f;
         float g = (colorLine >> 8) / 255.0f;
         float b = (colorLine & 0xFF) / 255.0f;
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());
+        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
-        consumer.vertex(matrix, 0.0f, 0.0f, 0.0f).color(r, g, b, 1.0f).endVertex();
-        consumer.vertex(matrix, 0.0f, 8.0f, 0.0f).color(r, g, b, 1.0f).endVertex();
-        consumer.vertex(matrix, width - 6.0f, 8.0f, 0.0f).color(r, g, b, 0.5f).endVertex();
-        consumer.vertex(matrix, width - 6.0f, 0.0f, 0.0f).color(r, g, b, 0.5f).endVertex();
+        consumer.addVertex(matrix, 0.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
+        consumer.addVertex(matrix, 0.0f, 8.0f, 0.0f).setColor(r, g, b, 1.0f);
+        consumer.addVertex(matrix, width - 6.0f, 8.0f, 0.0f).setColor(r, g, b, 0.5f);
+        consumer.addVertex(matrix, width - 6.0f, 0.0f, 0.0f).setColor(r, g, b, 0.5f);
         graphics.bufferSource().endBatch();
     }
 

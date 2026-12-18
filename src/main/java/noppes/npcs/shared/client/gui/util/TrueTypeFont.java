@@ -188,18 +188,18 @@ public class TrueTypeFont {
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        builder.vertex(m, x, y + height, zLevel)
-                .uv(textureX * f, (textureY + height) * f)
-                .color(r, g, b, 255).endVertex();
-        builder.vertex(m, x + width, y + height, zLevel)
-                .uv((textureX + width) * f, (textureY + height) * f)
-                .color(r, g, b, 255).endVertex();
-        builder.vertex(m, x + width, y, zLevel)
-                .uv((textureX + width) * f, textureY * f)
-                .color(r, g, b, 255).endVertex();
-        builder.vertex(m, x, y, zLevel)
-                .uv(textureX * f, textureY * f)
-                .color(r, g, b, 255).endVertex();
+        builder.addVertex(m, x, y + height, zLevel)
+                .setUv(textureX * f, (textureY + height) * f)
+                .setColor(r, g, b, 255);
+        builder.addVertex(m, x + width, y + height, zLevel)
+                .setUv((textureX + width) * f, (textureY + height) * f)
+                .setColor(r, g, b, 255);
+        builder.addVertex(m, x + width, y, zLevel)
+                .setUv((textureX + width) * f, textureY * f)
+                .setColor(r, g, b, 255);
+        builder.addVertex(m, x, y, zLevel)
+                .setUv(textureX * f, textureY * f)
+                .setColor(r, g, b, 255);
         BufferUploader.drawWithShader(builder.end());
     }
 
@@ -212,10 +212,10 @@ public class TrueTypeFont {
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
-        builder.vertex(m, x, y + h, zLevel).color(r, g, b, 255).endVertex();
-        builder.vertex(m, x + w, y + h, zLevel).color(r, g, b, 255).endVertex();
-        builder.vertex(m, x + w, y, zLevel).color(r, g, b, 255).endVertex();
-        builder.vertex(m, x, y, zLevel).color(r, g, b, 255).endVertex();
+        builder.addVertex(m, x, y + h, zLevel).setColor(r, g, b, 255);
+        builder.addVertex(m, x + w, y + h, zLevel).setColor(r, g, b, 255);
+        builder.addVertex(m, x + w, y, zLevel).setColor(r, g, b, 255);
+        builder.addVertex(m, x, y, zLevel).setColor(r, g, b, 255);
 
         BufferUploader.drawWithShader(builder.end());
     }

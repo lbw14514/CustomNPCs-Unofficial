@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.Lighting;
@@ -150,7 +152,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
             entityRendererManager.setRenderShadow(false);
             MultiBufferSource.BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-            VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderType.entityCutoutNoCull(parent.npc.textureLocation));
+            VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
 
             Lighting.setupForFlatItems();
             RenderSystem.runAsFancy(() -> {

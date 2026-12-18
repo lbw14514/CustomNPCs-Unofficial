@@ -58,7 +58,7 @@ public interface IGraphicsContext {
 
     default void concatenateCTM(IPoseStack.Pose pose) {
         ctm().multiply(pose.pose());
-        ctm().multiply(pose.normal());
+        ctm().multiply(pose.setNormal());
     }
 
 }

@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.renderer.blockentity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -91,7 +93,7 @@ public class BannerRendererMixin {
 
                 npcs$faction_flag.xRot = (-0.0125F + 0.01F * Mth.cos(((float) Math.PI * 2F) * f2)) * (float)Math.PI;
                 npcs$faction_flag.y = -32.0F;
-                npcs$faction_flag.render(poseStack, buffer.getBuffer(RenderType.entityCutout(resource)), packedLight, packedOverlay);
+                npcs$faction_flag.render(poseStack, buffer.getBuffer(RenderTypes.entityCutout(resource)), packedLight, packedOverlay);
 
                 poseStack.popPose();
                 poseStack.popPose();

@@ -94,11 +94,11 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
     public static void vertex(VertexConsumer consumer, Matrix4f matrix, float x, float y, float z,
                         float r, float g, float b, float a, int u, int v,
                               int light, int overlay) {
-        consumer.vertex(matrix, x, y, z)
-                .color(r, g, b, a)
-                .uv(u, v)
-                .uv2(light, overlay)
-                .endVertex();
+        consumer.addVertex(matrix, x, y, z)
+                .setColor(r, g, b, a)
+                .setUv(u, v)
+                .setUv2(light, overlay)
+                ;
     }
 
     public static RenderType getRenderType(String name, Identifier sky, Identifier portal) {

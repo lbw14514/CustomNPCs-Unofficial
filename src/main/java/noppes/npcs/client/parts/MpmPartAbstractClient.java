@@ -1,5 +1,7 @@
 package noppes.npcs.client.parts;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.HashMap;
@@ -23,7 +25,7 @@ public abstract class MpmPartAbstractClient extends MpmPart {
    }
 
    public void render(MpmPartData data, PoseStack mStack, MultiBufferSource typeBuffer, int lightMapUV, LivingEntity player) {
-      VertexConsumer c = typeBuffer.getBuffer(RenderType.entityTranslucent(data.usePlayerSkin ? ((EntityCustomNpc)player).textureLocation : data.getTexture()));
+      VertexConsumer c = typeBuffer.getBuffer(RenderTypes.entityTranslucent(data.usePlayerSkin ? ((EntityCustomNpc)player).textureLocation : data.getTexture()));
       render(data, mStack, c, lightMapUV, player);
    }
 

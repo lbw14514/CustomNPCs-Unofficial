@@ -116,10 +116,10 @@ public class WrapperRenderSystem implements IRenderSystem {
         Matrix4f matrix4f = graphics.pose().last().pose();
         BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
         bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        bufferbuilder.vertex(matrix4f, 0.0f, 0.0f, 0.0f).uv(us, v / 256.0f).endVertex();
-        bufferbuilder.vertex(matrix4f, 0.0f, height, 0.0f).uv(us, (v +height) / 256.0f).endVertex();
-        bufferbuilder.vertex(matrix4f, width, height, 0.0f).uv(ue, (v +height) / 256.0f).endVertex();
-        bufferbuilder.vertex(matrix4f, width, 0.0f, 0.0f).uv(ue, v / 256.0f).endVertex();
+        bufferbuilder.addVertex(matrix4f, 0.0f, 0.0f, 0.0f).setUv(us, v / 256.0f);
+        bufferbuilder.addVertex(matrix4f, 0.0f, height, 0.0f).setUv(us, (v +height) / 256.0f);
+        bufferbuilder.addVertex(matrix4f, width, height, 0.0f).setUv(ue, (v +height) / 256.0f);
+        bufferbuilder.addVertex(matrix4f, width, 0.0f, 0.0f).setUv(ue, v / 256.0f);
         BufferUploader.drawWithShader(bufferbuilder.end());
 
     }

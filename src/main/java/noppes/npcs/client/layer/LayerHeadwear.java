@@ -1,5 +1,7 @@
 package noppes.npcs.client.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
@@ -37,7 +39,7 @@ public class LayerHeadwear<T extends EntityNPCInterface, M extends HumanoidModel
 
          this.base.head.translateAndRotate(mStack);
          Model2DRenderer.textureOverride = this.npc.textureLocation;
-         VertexConsumer iVertex = typeBuffer.getBuffer(RenderType.entityTranslucent(this.npc.textureLocation));
+         VertexConsumer iVertex = typeBuffer.getBuffer(RenderTypes.entityTranslucent(this.npc.textureLocation));
          int m = OverlayTexture.pack(OverlayTexture.u(0.0F), OverlayTexture.v(npc.hurtTime > 0 || npc.deathTime > 0));
          this.headwear.render(mStack, iVertex, lightMapUV, m, red, green, blue, this.alpha());
          Model2DRenderer.textureOverride = null;

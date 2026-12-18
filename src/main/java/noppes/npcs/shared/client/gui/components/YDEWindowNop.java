@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -262,16 +264,16 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         float g = (color >> 8) / 255.0f;
         float b = (color & 0xFF) / 255.0f;
         float right = w - 6;
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());
+        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
-        consumer.vertex(matrix, 6.0f, 0.0f, 0.0f).color(r, g, b, 1.0f).endVertex();
-        consumer.vertex(matrix, 0.0f, 6.0f, 0.0f).color(r, g, b, 0.75f).endVertex();
-        consumer.vertex(matrix, right, 6.0f, 0.0f).color(r, g, b, 0.75f).endVertex();
-        consumer.vertex(matrix, right - 6.0f, 0.0f, 0.0f).color(r, g, b, 1.0f).endVertex();
-        consumer.vertex(matrix, 0.0f, 6.0f, 0.0f).color(r, g, b, 0.75f).endVertex();
-        consumer.vertex(matrix, 0.0f, 19.0f, 0.0f).color(r, g, b, 0.25f).endVertex();
-        consumer.vertex(matrix, right, 19.0f, 0.0f).color(r, g, b, 0.25f).endVertex();
-        consumer.vertex(matrix, right, 6.0f, 0.0f).color(r, g, b, 0.75f).endVertex();
+        consumer.addVertex(matrix, 6.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
+        consumer.addVertex(matrix, 0.0f, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
+        consumer.addVertex(matrix, right, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
+        consumer.addVertex(matrix, right - 6.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
+        consumer.addVertex(matrix, 0.0f, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
+        consumer.addVertex(matrix, 0.0f, 19.0f, 0.0f).setColor(r, g, b, 0.25f);
+        consumer.addVertex(matrix, right, 19.0f, 0.0f).setColor(r, g, b, 0.25f);
+        consumer.addVertex(matrix, right, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
         graphics.bufferSource().endBatch();
         matrixStack.popPose();
         // title

@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -310,7 +312,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       }
       if (showLine) {
          if (isMaxEndPos) {
-            graphics.fill(RenderType.guiOverlay(), k1, i1 - 1, k1 + 1, i1 + 1 + 9,
+            graphics.fill(RenderTypes.guiOverlay(), k1, i1 - 1, k1 + 1, i1 + 1 + 9,
                     (new Color(0xD0D0D0).getRGB() & 0xFFFFFF)  | alpha);
          } else {
             if (customFont != null) { customFont.draw(graphics, "_", k1, i1, color); }

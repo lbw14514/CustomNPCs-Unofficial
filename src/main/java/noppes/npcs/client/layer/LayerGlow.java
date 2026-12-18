@@ -1,5 +1,7 @@
 package noppes.npcs.client.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
@@ -29,9 +31,9 @@ public class LayerGlow<T extends EntityCustomNpc, M extends HumanoidModel<T>> ex
          }
          VertexConsumer iVertexBuilder;
          if (npc.display.isOverlayGlowing()) {
-            iVertexBuilder = typeBuffer.getBuffer(RenderType.entityTranslucentEmissive(npc.textureGlowLocation));
+            iVertexBuilder = typeBuffer.getBuffer(RenderTypes.entityTranslucentEmissive(npc.textureGlowLocation));
          } else {
-            iVertexBuilder = typeBuffer.getBuffer(RenderType.entityTranslucent(npc.textureGlowLocation));
+            iVertexBuilder = typeBuffer.getBuffer(RenderTypes.entityTranslucent(npc.textureGlowLocation));
          }
          getParentModel().renderToBuffer(matrixStackIn, iVertexBuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(npc, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
       }

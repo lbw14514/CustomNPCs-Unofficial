@@ -102,10 +102,10 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
                 vector3f.add(f, f1, f2);
             }
             int lightColor = getLightColor(partialTicks);
-            consumer.vertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).uv(1.0f, 1.0f).color(rCol, gCol, bCol, alpha).uv2(lightColor).endVertex();
-            consumer.vertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).uv(1.0f, 0.0f).color(rCol, gCol, bCol, alpha).uv2(lightColor).endVertex();
-            consumer.vertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).uv(0.0f, 0.0f).color(rCol, gCol, bCol, alpha).uv2(lightColor).endVertex();
-            consumer.vertex(avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).uv(0.0f, 1.0f).color(rCol, gCol, bCol, alpha).uv2(lightColor).endVertex();
+            consumer.addVertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).setUv(1.0f, 1.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
+            consumer.addVertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).setUv(1.0f, 0.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
+            consumer.addVertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).setUv(0.0f, 0.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
+            consumer.addVertex(avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).setUv(0.0f, 1.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
         }
     }
 

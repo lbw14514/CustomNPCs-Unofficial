@@ -50,7 +50,7 @@ public class GuiModelColor extends GuiCustom implements ITextfieldListener {
       this.background = new CustomGuiTexturedRect(this, bg);
       this.textfield = new CustomGuiTextField(this, (new CustomGuiTextFieldWrapper(24, 35, 25, 60, 20)).setCharacterType(2).setColor(this.color).setText(this.getColor()).setOnChange((gui, text) -> {
          this.color = Integer.parseInt(text.getText(), 16);
-         callback.color(this.color);
+         callback.setColor(this.color);
          this.textfield.setTextColor(this.color);
       }));
       this.button = new CustomGuiButton(this, (CustomGuiButtonWrapper)(new CustomGuiButtonWrapper(66, "x", 107, 8, 20, 20)).setOnPress((gui, button) -> parent.subgui = null).setDisablePackets());
@@ -86,7 +86,7 @@ public class GuiModelColor extends GuiCustom implements ITextfieldListener {
                   int color = bufferedimage.getRGB((int)(i - (double)this.leftPos - 4.0D) * 4, (int)(j - (double)this.topPos - 50.0D) * 4) & new Color(0xFFFFFF).getRGB();
                   if (color != 0) {
                      this.color = color;
-                     this.callback.color(color);
+                     this.callback.setColor(color);
                      this.textfield.setTextColor(color);
                      this.textfield.setValue(this.getColor());
                   }
@@ -115,7 +115,7 @@ public class GuiModelColor extends GuiCustom implements ITextfieldListener {
          this.color = 0;
       }
 
-      this.callback.color(this.color);
+      this.callback.setColor(this.color);
       textfield.setTextColor(this.color);
    }
 

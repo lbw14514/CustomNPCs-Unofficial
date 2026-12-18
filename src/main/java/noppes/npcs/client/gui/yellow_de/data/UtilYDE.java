@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.yellow_de.data;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -39,17 +41,17 @@ public class UtilYDE {
         int nx = Math.abs(p0[0] - p1[0]) > Math.abs(p0[1] - p1[1]) ? 1 : 0;
         int ny = nx == 1 ? 0 : 1;
         int alpha = hovered ? 192 : 148;
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.lines());
+        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.lines());
         Matrix4f matrix = graphics.pose().last().pose();
         if (p0[0] == p1[0] || p0[1] == p1[1]) {
-            consumer.vertex(matrix, p0[0], p0[1], zDepth)
-                    .color(r, g, b, alpha)
-                    .normal(nx, ny, 0)
-                    .endVertex();
-            consumer.vertex(matrix, p1[0], p1[1], zDepth)
-                    .color(r, g, b, alpha)
-                    .normal(nx, ny, 0)
-                    .endVertex();
+            consumer.addVertex(matrix, p0[0], p0[1], zDepth)
+                    .setColor(r, g, b, alpha)
+                    .setNormal(nx, ny, 0)
+                    ;
+            consumer.addVertex(matrix, p1[0], p1[1], zDepth)
+                    .setColor(r, g, b, alpha)
+                    .setNormal(nx, ny, 0)
+                    ;
         } // horizontal or vertical
         else {
             int steps = (int) (Math.min(Math.abs(p0[0] - p1[0]), Math.abs(p0[1] - p1[1])));
@@ -75,14 +77,14 @@ public class UtilYDE {
             for (int i = 0; i < points.size() - 1; i++) {
                 float[] v0 = points.get(i);
                 float[] v1 = points.get(i + 1);
-                consumer.vertex(matrix, v0[0], v0[1], zDepth)
-                        .color(r, g, b, alpha)
-                        .normal(nx, ny, 0)
-                        .endVertex();
-                consumer.vertex(matrix, v1[0], v1[1], zDepth)
-                        .color(r, g, b, alpha)
-                        .normal(nx, ny, 0)
-                        .endVertex();
+                consumer.addVertex(matrix, v0[0], v0[1], zDepth)
+                        .setColor(r, g, b, alpha)
+                        .setNormal(nx, ny, 0)
+                        ;
+                consumer.addVertex(matrix, v1[0], v1[1], zDepth)
+                        .setColor(r, g, b, alpha)
+                        .setNormal(nx, ny, 0)
+                        ;
             }
         } // spline
     }
@@ -144,12 +146,12 @@ public class UtilYDE {
     public static void fill(GuiGraphicsExtractor graphics,
                             float x0, float y0, float x1, float y1,
                             float r, float g, float b, float a) {
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());
+        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
-        consumer.vertex(matrix, x0, y0, 0.0f).color(r, g, b, a).endVertex();
-        consumer.vertex(matrix, x0, y1, 0.0f).color(r, g, b, a).endVertex();
-        consumer.vertex(matrix, x1, y1, 0.0f).color(r, g, b, a).endVertex();
-        consumer.vertex(matrix, x1, y0, 0.0f).color(r, g, b, a).endVertex();
+        consumer.addVertex(matrix, x0, y0, 0.0f).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y1, 0.0f).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, 0.0f).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y0, 0.0f).setColor(r, g, b, a);
         graphics.bufferSource().endBatch();
     }
 

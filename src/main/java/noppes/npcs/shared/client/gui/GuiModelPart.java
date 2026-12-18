@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -245,7 +247,7 @@ public class GuiModelPart extends GuiBasic {
         EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
         entityRendererManager.setRenderShadow(false);
         MultiBufferSource.BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-        VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderType.entityCutoutNoCull(parent.npc.textureLocation));
+        VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
 
         Lighting.setupForFlatItems();
         RenderSystem.runAsFancy(() -> {

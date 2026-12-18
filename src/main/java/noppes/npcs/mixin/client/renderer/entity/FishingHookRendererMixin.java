@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.renderer.entity;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -62,18 +64,18 @@ public class FishingHookRendererMixin {
                     pose.mulPose(Axis.YP.rotationDegrees(180.0F));
                     PoseStack.Pose posestack$pose = pose.last();
                     Matrix4f matrix4f = posestack$pose.pose();
-                    Matrix3f matrix3f = posestack$pose.normal();
+                    Matrix3f matrix3f = posestack$pose.setNormal();
                     RenderType renderType = RENDER_TYPE;
                     Identifier customTexture = item.getFishingHookTexture();
                     if (customTexture != null) {
                         renderType = NPCS$CUSTOM_RENDER_TYPES.get(customTexture);
-                        if (renderType == null) { NPCS$CUSTOM_RENDER_TYPES.put(customTexture, renderType = RenderType.entityTranslucent(customTexture)); }
+                        if (renderType == null) { NPCS$CUSTOM_RENDER_TYPES.put(customTexture, renderType = RenderTypes.entityTranslucent(customTexture)); }
                     }
                     VertexConsumer vertexconsumer = buffer.getBuffer(renderType);
-                    vertexconsumer.vertex(matrix4f, -0.5f, -0.5f, 0.0F).color(255, 255, 255, 255).uv(0.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                    vertexconsumer.vertex(matrix4f, 0.5f, -0.5f, 0.0F).color(255, 255, 255, 255).uv(1.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                    vertexconsumer.vertex(matrix4f, 0.5f, 0.5f, 0.0F).color(255, 255, 255, 255).uv(1.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
-                    vertexconsumer.vertex(matrix4f, -0.5f, 0.5f, 0.0F).color(255, 255, 255, 255).uv(0.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLight).normal(matrix3f, 0.0F, 1.0F, 0.0F).endVertex();
+                    vertexconsumer.addVertex(matrix4f, -0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, 0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, 0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, -0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
                     RenderSystem.disableBlend();
                     pose.popPose();
                 // fishing rod line
@@ -149,7 +151,7 @@ public class FishingHookRendererMixin {
         f3 /= f6;
         f4 /= f6;
         f5 /= f6;
-        vertexConsumer.vertex(pose.pose(), f, f1, f2).color(red, green, blue, 255).normal(pose.normal(), f3, f4, f5).endVertex();
+        vertexConsumer.addVertex(pose.pose(), f, f1, f2).setColor(red, green, blue, 255).setNormal(pose.setNormal(), f3, f4, f5);
     }
 
     @Unique

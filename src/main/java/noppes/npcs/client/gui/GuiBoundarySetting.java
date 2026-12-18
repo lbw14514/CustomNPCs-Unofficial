@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -234,18 +236,18 @@ public class GuiBoundarySetting extends GuiNPCInterface
         float alpha = (float) (color >> 24 & 255) / 255.0F;
 
         Matrix4f matrix4f = graphics.pose().last().pose();
-        Matrix3f matrix3f = graphics.pose().last().normal();
-        VertexConsumer vertices = graphics.bufferSource().getBuffer(RenderType.lines());
+        Matrix3f matrix3f = graphics.pose().last().setNormal();
+        VertexConsumer vertices = graphics.bufferSource().getBuffer(RenderTypes.lines());
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
-        vertices.vertex(matrix4f, left, top, 0.0f)
-                .color(red, green, blue, alpha)
-                .normal(matrix3f, 1.0F, 1.0F, 0.0F)
-                .endVertex();
-        vertices.vertex(matrix4f, right, bottom, 0.0f)
-                .color(red, green, blue, alpha)
-                .normal(matrix3f, -1.0F, -1.0F, 0.0F)
-                .endVertex();
+        vertices.addVertex(matrix4f, left, top, 0.0f)
+                .setColor(red, green, blue, alpha)
+                .setNormal(matrix3f, 1.0F, 1.0F, 0.0F)
+                ;
+        vertices.addVertex(matrix4f, right, bottom, 0.0f)
+                .setColor(red, green, blue, alpha)
+                .setNormal(matrix3f, -1.0F, -1.0F, 0.0F)
+                ;
 
         RenderSystem.disableBlend();
     }

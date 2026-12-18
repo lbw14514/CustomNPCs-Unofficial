@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -68,11 +70,11 @@ public class CustomGuiColoredLine extends GuiLabel implements IComponentCustomGu
       double nx = -dy / length * component.getThickness() / 2.0D;
       double ny = dx / length * component.getThickness() / 2.0D;
       double z = id * 0.01D;
-      VertexConsumer builder = graphics.bufferSource().getBuffer(RenderType.gui());
-      builder.vertex(component.getXEnd() + nx, component.getYEnd() + ny, z).color(r, g, b, a).endVertex();
-      builder.vertex(component.getXEnd() - nx, component.getYEnd() - ny, z).color(r, g, b, a).endVertex();
-      builder.vertex((double) getX() - nx, (double) getY() - ny, z).color(r, g, b, a).endVertex();
-      builder.vertex((double) getX() + nx, (double) getY() + ny, z).color(r, g, b, a).endVertex();
+      VertexConsumer builder = graphics.bufferSource().getBuffer(RenderTypes.gui());
+      builder.addVertex(component.getXEnd() + nx, component.getYEnd() + ny, z).setColor(r, g, b, a);
+      builder.addVertex(component.getXEnd() - nx, component.getYEnd() - ny, z).setColor(r, g, b, a);
+      builder.addVertex((double) getX() - nx, (double) getY() - ny, z).setColor(r, g, b, a);
+      builder.addVertex((double) getX() + nx, (double) getY() + ny, z).setColor(r, g, b, a);
       graphics.flush();
    }
 

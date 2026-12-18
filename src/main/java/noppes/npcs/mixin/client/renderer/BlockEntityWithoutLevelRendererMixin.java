@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.renderer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.ShieldModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -53,7 +55,7 @@ public class BlockEntityWithoutLevelRendererMixin {
                 shieldModel.plate().render(poseStack,
                         ModelBakery.NO_PATTERN_SHIELD.sprite().wrap(ItemRenderer.getFoilBufferDirect(buffer, shieldModel.renderType(ModelBakery.NO_PATTERN_SHIELD.atlasLocation()), true, stack.hasFoil())),
                         packedLight, packedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
-                npcs$faction_flag.render(poseStack, buffer.getBuffer(RenderType.entityCutout(resource)), packedLight, packedOverlay);
+                npcs$faction_flag.render(poseStack, buffer.getBuffer(RenderTypes.entityCutout(resource)), packedLight, packedOverlay);
                 poseStack.popPose();
             }
         }

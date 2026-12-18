@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -72,7 +74,7 @@ public class MarkRenderer {
 			EntityRenderer<LivingEntity> eRenderer = (EntityRenderer<LivingEntity>) minecraft.getEntityRenderDispatcher().getRenderer(event.getEntity());
 			RenderType renderType;
 			if (notBodyVisible) { renderType = ((RenderNPCInterface<?, ?>) eRenderer).getModel().renderType(location); }
-			else { renderType = isGlowing ? RenderType.outline(location) : RenderType.entityTranslucent(location); }
+			else { renderType = isGlowing ? RenderTypes.outline(location) : RenderTypes.entityTranslucent(location); }
 
 			renderer.render(location, matrixStack, event.getMultiBufferSource().getBuffer(renderType), light, overlay, red, green, blue, alpha);
 		}

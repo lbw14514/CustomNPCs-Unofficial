@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.Lighting;
@@ -363,7 +365,7 @@ public class GuiCreationNewParts
          EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
          entityRendererManager.setRenderShadow(false);
          BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderType.entityCutoutNoCull(npc.textureLocation));
+         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
          Lighting.setupForEntityInInventory();
          RenderSystem.runAsFancy(() -> {
             GuiCreationNewParts.biped.leftLeg.visible = !part.hiddenParts.contains(BodyPart.LEFT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
@@ -754,7 +756,7 @@ public class GuiCreationNewParts
          EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
          entityRendererManager.setRenderShadow(false);
          BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderType.entityCutoutNoCull(npc.textureLocation));
+         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
          Lighting.setupForEntityInInventory();
          RenderSystem.runAsFancy(() -> {
             GuiCreationNewParts.biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);

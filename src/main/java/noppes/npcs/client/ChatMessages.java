@@ -165,7 +165,7 @@ public class ChatMessages implements IChatMessages {
    private void draw(VertexConsumer iVertex, Matrix4f matrix, int lightMapUV, float x, float y, float z, float red, float green, float blue) {
       Vector4f v = new Vector4f(x, y, z, 1.0F);
       v.mul(matrix);
-      iVertex.vertex(v.x(), v.y(), v.z()).color(red, green, blue, 1.0F).uv2(lightMapUV).endVertex();
+      iVertex.addVertex(v.x(), v.y(), v.z()).setColor(red, green, blue, 1.0F).setUv2(lightMapUV);
    }
 
    @SuppressWarnings("unused")

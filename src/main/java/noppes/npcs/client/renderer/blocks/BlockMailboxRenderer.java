@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -19,9 +21,9 @@ public class BlockMailboxRenderer<T extends TileMailbox> implements BlockEntityR
 
 	private final ModelMailboxUS model = new ModelMailboxUS();
 	private final ModelMailboxWow model2 = new ModelMailboxWow();
-	private static final RenderType type1 = RenderType.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox1.png"));
-	private static final RenderType type2 = RenderType.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox2.png"));
-	private static final RenderType type3 = RenderType.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox3.png"));
+	private static final RenderType type1 = RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox1.png"));
+	private static final RenderType type2 = RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox2.png"));
+	private static final RenderType type3 = RenderTypes.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox3.png"));
 
 	public BlockMailboxRenderer(Context ignoredDispatcher) { }
 

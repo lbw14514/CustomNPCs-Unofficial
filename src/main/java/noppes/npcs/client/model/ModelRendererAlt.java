@@ -129,7 +129,7 @@ public class ModelRendererAlt {
     /*
     public void translateAndRotate(PoseStack pose, float partialTicks) {
         Matrix4f matrix4f = pose.last().pose();
-        Matrix3f matrix3f = pose.last().normal();
+        Matrix3f matrix3f = pose.last().setNormal();
 
         float ox = offsetAnimX;
         if (smallArms) {
@@ -646,9 +646,9 @@ public class ModelRendererAlt {
             for (int i = 0; i < 4; i++) {
                 PositionTextureVertex vertex = vertices[i];
                 Vector4f pos = new Vector4f(vertex.pos.x(), vertex.pos.y(), vertex.pos.z(), 1.0f);
-                bufferbuilder.vertex(pos.x(), pos.y(), pos.z())
-                        .uv(vertex.u, vertex.v)
-                        .endVertex();
+                bufferbuilder.addVertex(pos.x(), pos.y(), pos.z())
+                        .setUv(vertex.u, vertex.v)
+                        ;
             }
         }
     }

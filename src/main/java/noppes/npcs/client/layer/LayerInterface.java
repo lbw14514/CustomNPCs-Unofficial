@@ -1,5 +1,7 @@
 package noppes.npcs.client.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -96,7 +98,7 @@ public abstract class LayerInterface<T extends EntityNPCInterface, M extends Hum
          resource = data.getResource();
       }
 
-      return RenderType.entityTranslucent(resource);
+      return RenderTypes.entityTranslucent(resource);
    }
 
    public void setRotation(NopModelPart model, float x, float y, float z) {

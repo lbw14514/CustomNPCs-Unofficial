@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
@@ -17,7 +19,7 @@ public class BlockCarpentryBenchRenderer implements BlockEntityRenderer<TileBloc
 
 	private final ModelCarpentryBench model = new ModelCarpentryBench();
 	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("customnpcs", "textures/models/carpentrybench.png");
-	private static final RenderType type = RenderType.entityCutout(TEXTURE);
+	private static final RenderType type = RenderTypes.entityCutout(TEXTURE);
 
 	public BlockCarpentryBenchRenderer(BlockEntityRendererProvider.Context dispatcher) {
 		

@@ -1,5 +1,7 @@
 package noppes.npcs.client.layer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
@@ -26,7 +28,7 @@ public class LayerSlimeNpc<T extends EntityNpcSlime, M extends ModelNpcSlime<T>>
          this.getParentModel().copyPropertiesTo(this.slimeModel);
          this.slimeModel.prepareMobModel(living, limbSwing, limbSwingAmount, partialTicks);
          this.slimeModel.setupAnim(living, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-         VertexConsumer iVertexBuilder = bufferIn.getBuffer(RenderType.entityTranslucent(this.getTextureLocation(living)));
+         VertexConsumer iVertexBuilder = bufferIn.getBuffer(RenderTypes.entityTranslucent(this.getTextureLocation(living)));
          this.slimeModel.renderToBuffer(matrixStackIn, iVertexBuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(living, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
       }
 

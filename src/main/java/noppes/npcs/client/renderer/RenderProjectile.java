@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer;
 
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -50,7 +52,7 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
         matrixStack.scale(scale, scale, scale);
 
         if (projectile.isArrow()) {
-            //RenderType type = RenderType.itemEntityTranslucentCull(this.getTextureLocation(projectile));
+            //RenderType type = RenderTypes.itemEntityTranslucentCull(this.getTextureLocation(projectile));
 
             matrixStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, projectile.yRotO, projectile.getYRot()) - 90.0F));
             matrixStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, projectile.xRotO, projectile.getXRot())));
@@ -64,10 +66,10 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
             matrixStack.mulPose(Axis.XP.rotationDegrees(45.0F));
             matrixStack.scale(0.05625F, 0.05625F, 0.05625F);
             matrixStack.translate(-4.0D, 0.0D, 0.0D);
-            VertexConsumer ivertexbuilder = buffer.getBuffer(RenderType.entityCutout(this.getTextureLocation(projectile)));
+            VertexConsumer ivertexbuilder = buffer.getBuffer(RenderTypes.entityCutout(this.getTextureLocation(projectile)));
             PoseStack.Pose matrixstack$entry = matrixStack.last();
             Matrix4f matrix4f = matrixstack$entry.pose();
-            Matrix3f matrix3f = matrixstack$entry.normal();
+            Matrix3f matrix3f = matrixstack$entry.setNormal();
             this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, -2, 0.0F, 0.15625F, -1, 0, 0, packedLight);
             this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, 2, 0.15625F, 0.15625F, -1, 0, 0, packedLight);
             this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, 2, 2, 0.15625F, 0.3125F, -1, 0, 0, packedLight);
@@ -141,6 +143,6 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
 	}
 
     public void drawVertex(Matrix4f matrix, Matrix3f normals, VertexConsumer vertexBuilder, int offsetX, int offsetY, int offsetZ, float textureX, float textureY, int p_229039_9_, int p_229039_10_, int p_229039_11_, int packedLightIn) {
-        vertexBuilder.vertex(matrix, (float)offsetX, (float)offsetY, (float)offsetZ).color(255, 255, 255, 255).uv(textureX, textureY).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(packedLightIn).normal(normals, (float)p_229039_9_, (float)p_229039_11_, (float)p_229039_10_).endVertex();
+        vertexBuilder.addVertex(matrix, (float)offsetX, (float)offsetY, (float)offsetZ).setColor(255, 255, 255, 255).setUv(textureX, textureY).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLightIn).setNormal(normals, (float)p_229039_9_, (float)p_229039_11_, (float)p_229039_10_);
     }
 }
