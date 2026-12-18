@@ -26,7 +26,7 @@ public class BipedBodyMixin<T extends LivingEntity> {
       HumanoidModel<T> bipedModel = (HumanoidModel<T>) (Object) this;
       if (livingEntity instanceof EntityCustomNpc playerEntity && bipedModel instanceof PlayerModel) {
          ClientProxy.data = playerEntity.modelData;
-         ClientProxy.playerModel = (PlayerModel<LivingEntity>) bipedModel;
+         ClientProxy.playerModel = (PlayerModel) bipedModel;
          RenderCustomNpc<EntityCustomNpc, HumanoidModel<EntityCustomNpc>> renderer = (RenderCustomNpc<EntityCustomNpc, HumanoidModel<EntityCustomNpc>>) Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(livingEntity);
          ClientProxy.armorLayer =  renderer.armorLayer;
          AnimationHandler.animateBipedPre(ClientProxy.data, bipedModel, livingEntity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);

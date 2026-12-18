@@ -129,9 +129,9 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
       Map<Component, EntityType<? extends Entity>> data = new TreeMap<>(Comparator.comparing(
               (c) -> c.getString().toLowerCase(), new ComponentOrderComparator()
       ));
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
-            Entity e = ent.create(level);
+            Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {
                if (LivingEntity.class.isAssignableFrom(e.getClass()) &&
                        (addVanillaDragon || !EnderDragon.class.isAssignableFrom(e.getClass())))

@@ -67,7 +67,7 @@ public class GuiCreationNewParts
         implements IComponentCustomGui, ICustomScrollListener {
 
    private static String active = "";
-   private static PlayerModel<LivingEntity> biped;
+   private static PlayerModel biped;
    private static final Identifier colorWheel = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/gui/colorwheel.png");
    public static final Identifier buttonsResource = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/gui/arrowbuttons.png");
 

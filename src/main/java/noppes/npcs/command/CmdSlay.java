@@ -51,7 +51,7 @@ public class CmdSlay {
          if (ent != null && ent.getCategory() != MobCategory.MISC) {
             String name = ent.getDescriptionId();
             try {
-               Entity e = ent.create(level);
+               Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
                if (e != null) {
                   e.remove(RemovalReason.DISCARDED);
                   Class<? extends Entity> cls = e.getClass();

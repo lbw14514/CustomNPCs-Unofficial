@@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
 import noppes.npcs.entity.EntityNpcClassicPlayer;
 import org.jetbrains.annotations.NotNull;
 
-public class ModelClassicPlayer<T extends EntityNpcClassicPlayer> extends PlayerModel<T> {
+public class ModelClassicPlayer<T extends EntityNpcClassicPlayer> extends PlayerModel {
 
    public ModelClassicPlayer(ModelPart model, float ignoredScale) {
       super(model, false);

@@ -75,7 +75,7 @@ public class QuestInfo {
                     else {
                         String target = allObj[i].getTargetName();
                         Entity entity = null;
-                        for (EntityType<? extends Entity> entityType : BuiltInRegistries.ENTITY_TYPE.stream()) {
+                        for (EntityType<? extends Entity> entityType : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                             Entity e = entityType.create(player.level());
                             if (e instanceof LivingEntity && (e.getClass().getSimpleName().equals(target) ||
                                     e.getClass().getSimpleName().equals(allObj[i].entityClass) ||
@@ -106,11 +106,11 @@ public class QuestInfo {
                         if (entity == null) {
                             for (Map.Entry<Component, EntityType<? extends Entity>> entry : GuiCreationEntities.getAllEntities(level, true).entrySet()) {
                                 if (entry.getKey().getString().equals(target)) {
-                                    entity = entry.getValue().create(level);
+                                    entity = entry.getValue().create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
                                     break;
                                 }
                                 else if (!allObj[i].entityClass.isEmpty()) {
-                                    Entity e = entry.getValue().create(level);
+                                    Entity e = entry.getValue().create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
                                     if (e != null && e.getClass().getSimpleName().equals(allObj[i].entityClass)) {
                                         entity = e;
                                         break;

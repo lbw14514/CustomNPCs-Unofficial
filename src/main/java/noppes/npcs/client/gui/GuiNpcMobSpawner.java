@@ -234,7 +234,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity living) { selectNpc = living; }
       }
       else if (GuiNpcMobSpawner.showingClones == 1) { // mob
-         for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+         for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
             try {
                Entity e = ent.create(player.level());
                if (e != null && ent.getDescriptionId().equals(scroll.getSelected()) && e instanceof LivingEntity living) {

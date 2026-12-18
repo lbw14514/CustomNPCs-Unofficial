@@ -130,7 +130,7 @@ public class EntityUtil {
    public static HashMap<EntityType<? extends Entity>, Class<? extends Entity>> getAllEntitiesClasses(Level level) {
       if (!entityClasses.isEmpty()) { return entityClasses; }
       HashMap<EntityType<? extends Entity>, Class<? extends Entity>> data = new HashMap<>();
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList().toList()) {
          try {
             Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {
@@ -145,7 +145,7 @@ public class EntityUtil {
 
    public static HashMap<String, Identifier> getAllEntities(Level level, boolean withNpcs) {
       HashMap<String, Identifier> data = new HashMap<>();
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList().toList()) {
          try {
             Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {

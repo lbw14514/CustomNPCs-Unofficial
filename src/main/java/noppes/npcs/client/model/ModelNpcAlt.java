@@ -12,7 +12,7 @@ import noppes.npcs.entity.EntityCustomNpc;
 import java.util.*;
 
 @SuppressWarnings("unused")
-public class ModelNpcAlt<T extends EntityCustomNpc> extends PlayerModel<T> {
+public class ModelNpcAlt<T extends EntityCustomNpc> extends PlayerModel {
 
     public static final AnimData editAnimDataSelect = new AnimData();
     public static final Map<Integer, Map<Integer, List<ModelRendererAlt>>> animAddedChildren = new HashMap<>(); // { animation ID, [part ID, list<ModelRender>]}

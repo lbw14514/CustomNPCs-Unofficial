@@ -48,7 +48,7 @@ import java.util.stream.Collectors;
 @OnlyIn(Dist.CLIENT)
 public class GuiModelPart extends GuiBasic {
 
-    public static PlayerModel<LivingEntity> biped;
+    public static PlayerModel biped;
     protected static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/components.png");
     protected static final int SIZE = 53;
 

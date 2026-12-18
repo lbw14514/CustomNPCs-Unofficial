@@ -40,7 +40,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
       super(npc);
       backGui = EnumGuiType.MainMenuAdvanced;
       role = (JobGuard) npc.job;
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
             Entity entity = ent.create(player.level());
             if (entity != null) {
@@ -169,7 +169,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
          } // <
          case 13: {
             role.targets.clear();
-            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                try {
                   Entity entity = ent.create(player.level());
                   if (entity != null) {

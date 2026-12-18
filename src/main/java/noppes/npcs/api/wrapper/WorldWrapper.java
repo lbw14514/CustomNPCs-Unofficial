@@ -173,7 +173,7 @@ public class WorldWrapper implements IWorld {
    public IEntity<?> createEntity(String id) {
       EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.tryParse(id));
       if (type == null) { return null; }
-      Entity entity = type.create(level);
+      Entity entity = type.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
       if (entity == null) {
          throw new CustomNPCsException("Failed to create an entity from given id: " + id);
       } else {
@@ -307,7 +307,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public void thunderStrike(double x, double y, double z) {
-      LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+      LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
       if (bolt != null) {
          bolt.snapTo(x, y, z);
          bolt.setVisualOnly(false);

@@ -510,7 +510,7 @@ public class Util implements IMethods {
                 entity.setYHeadRot(yaw);
             } else {
                 entity.unRide();
-                Entity newE = entity.getType().create(level);
+                Entity newE = entity.getType().create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
                 if (newE == null) { return entity; }
                 newE.restoreFrom(entity);
                 newE.snapTo(x, y, z, yaw, pitch);
@@ -1146,7 +1146,7 @@ public class Util implements IMethods {
 
     public EntityNPCInterface copyToGUI(EntityNPCInterface npcParent, Level level, boolean copyRotation) {
         CompoundTag npcNbt = new CompoundTag();
-        if (npcParent == null) { npcParent = CustomEntities.entityCustomNpc.create(level); }
+        if (npcParent == null) { npcParent = CustomEntities.entityCustomNpc.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null); }
         if (npcParent == null) { return null; }
         npcParent.saveAsPassenger(npcNbt);
         Optional<Entity> type = EntityType.create(npcNbt, level);

@@ -156,7 +156,7 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 			npcModel.hat.visible = !data.hiddenParts.contains(BodyPart.HEAD);
 			if (npcModel instanceof PlayerModel) {
 				@SuppressWarnings("unchecked")
-				PlayerModel<T> playerModel = (PlayerModel<T>) npcModel;
+				PlayerModel playerModel = (PlayerModel) npcModel;
 				playerModel.jacket.visible = !data.hiddenParts.contains(BodyPart.BODY);
 				playerModel.leftSleeve.visible = !data.hiddenParts.contains(BodyPart.LEFT_ARM);
 				playerModel.rightSleeve.visible = !data.hiddenParts.contains(BodyPart.RIGHT_ARM);

@@ -49,7 +49,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
       // OLD loads
       if (npc != null) {
          if (compound.getBooleanOr("GuardAttackAnimals", false)) {
-            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
                if (entityO != null && entityO.getClass().isAssignableFrom(Animal.class) && !targets.contains(name)) {
@@ -58,7 +58,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
             }
          }
          if (compound.getBooleanOr("GuardAttackMobs", false)) {
-            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
                if (entityO != null && entityO.getClass().isAssignableFrom(Mob.class) &&
@@ -69,7 +69,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
             }
          }
          if (compound.getBooleanOr("GuardAttackCreepers", false)) {
-            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
                if (entityO != null && entityO.getClass().isAssignableFrom(Creeper.class) && !targets.contains(name)) {

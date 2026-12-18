@@ -55,7 +55,7 @@ public class AnimationHandler {
          bipedModel.body.xRot = 0.5F / data.getPartConfig(EnumParts.BODY).scaleY;
       }
 
-      if (bipedModel instanceof PlayerModel<? extends LivingEntity> playerModel) {
+      if (bipedModel instanceof PlayerModel playerModel) {
          playerModel.leftPants.copyFrom(playerModel.leftLeg);
          playerModel.rightPants.copyFrom(playerModel.rightLeg);
          playerModel.leftSleeve.copyFrom(playerModel.leftArm);

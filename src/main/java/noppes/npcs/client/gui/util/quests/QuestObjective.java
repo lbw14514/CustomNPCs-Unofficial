@@ -261,9 +261,9 @@ public class QuestObjective implements IQuestObjective {
             text = Component.translatable("entity." + name + ".name");
             Level level = CustomNpcs.proxy.getOverWorld();
             if (!entityClass.isEmpty() && level != null) {
-                for (EntityType<?> entry : BuiltInRegistries.ENTITY_TYPE.stream()) {
+                for (EntityType<?> entry : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                     try {
-                        Entity e = entry.create(level);
+                        Entity e = entry.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
                         if (e != null && e.getClass().getSimpleName().equals(entityClass)) {
                             text = Component.literal(e.getName().getString());
                             break;
@@ -645,9 +645,9 @@ public class QuestObjective implements IQuestObjective {
         name = nameIn == null ? "" : nameIn;
         Level level = CustomNpcs.proxy.getOverWorld();
         if (entityClass.isEmpty() && !name.isEmpty() && level != null) {
-            for (EntityType<?> entry : BuiltInRegistries.ENTITY_TYPE.stream()) {
+            for (EntityType<?> entry : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                 try {
-                    Entity e = entry.create(level);
+                    Entity e = entry.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
                     if (e != null && e.getClass().getSimpleName().equals(name)) {
                         entityClass = e.getClass().getSimpleName();
                         break;
