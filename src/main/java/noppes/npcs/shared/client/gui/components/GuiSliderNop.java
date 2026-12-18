@@ -137,8 +137,35 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
          super.onClick(x, y);
       }
    }
+   @Override
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
+   }
 
    @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
       if (isValidClickButton(mouseButton) && (isHovered || isDrag)) {
          isDrag = true;
@@ -232,8 +259,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    @Override
    public GuiComponentType getElementType() { return GuiComponentType.SLIDER; }
-
-   @Override
    public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
       if (isValidClickButton(mouseButton)) {
          onRelease(mouseX, mouseY);
@@ -241,8 +266,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       }
       return false;
    }
-
-   @Override
    public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
       if (visible && enabled && isHovered && scrolled != 0.0d) {
          float step = (float) width / 100.0f;

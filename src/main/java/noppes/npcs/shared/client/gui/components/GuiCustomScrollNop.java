@@ -250,8 +250,35 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
 
    @Override
    public List<Component> getHoversText() { return hoverText; }
+   @Override
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
+   }
 
    @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
    public boolean mouseScrolled(double mouseX, double mouseY, double mouseScrolled) {
       if (isHovered() && mouseScrolled != 0.0D && scrollHeight < height - 2) {
          scrollY = ValueUtil.correctInt(scrollY + (mouseScrolled > 0.0D ? -lineHeight : lineHeight), 0, maxScrollY);
@@ -370,8 +397,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       }
       return -1;
    }
-
-   @Override
    public boolean keyPressed(int key, int key_1, int key_2) {
       if (hasSearch && textField.isFocused()) {
          boolean bo = textField.keyPressed(key, key_1, key_2);
@@ -418,8 +443,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    public boolean keyReleased(int p_94715_, int p_94716_, int p_94717_) {
       return super.keyReleased(p_94715_, p_94716_, p_94717_);
    }
-
-   @Override
    public boolean charTyped(char c, int keyId) {
       if (hasSearch) {
          boolean bo = textField.charTyped(c, keyId);
@@ -432,7 +455,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          }
          return bo;
       } else {
-         return super.charTyped(c, keyId);
+         return super.charTyped(new net.minecraft.client.input.CharacterEvent((int) c));
       }
    }
 
@@ -448,8 +471,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    public @Nonnull Optional<GuiEventListener> getChildAt(double p_94730_, double p_94731_) {
       return super.getChildAt(p_94730_, p_94731_);
    }
-
-   @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       if (hasSearch) { textField.mouseClicked(mouseX, mouseY, mouseButton); }
       if (scrollHeight < height - 2) {
@@ -481,8 +502,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       lastClickedItem = selected;
       return true;
    }
-
-   @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
       return isScrolling && mouseInList;
    }

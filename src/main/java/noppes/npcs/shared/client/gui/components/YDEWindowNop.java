@@ -322,23 +322,48 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         if (isHovered) { listener.hovered = this; }
         matrixStack.popPose();
     }
-
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-        boolean bo = super.mouseClicked(mouseX, mouseY, mouseButton);
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
+   public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
+        boolean bo = super.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
         if (isHovered && !bo) {
             bo = listener.mouseButtonEvent(this, null, mouseButton);
         }
         return bo;
     }
-
-    @Override
     public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
         if (focused) {
             if (isHovered || !hasShiftDown()) { focused = false; }
         }
         else { focused = isHovered; }
-        boolean bo = super.mouseReleased(mouseX, mouseY, mouseButton);
+        boolean bo = super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
         if (isHovered && mouseButton == 0) {
             if (isMoved) { isMoved = false; }
             else {
@@ -356,8 +381,6 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         }
         return bo;
     }
-
-    @Override
     public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
         boolean bo = wrapper.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
         if (isHovered && !bo && mouseButton == 0 && listener.selectLink == null && !isLock && listener.hasSelect(id)) {

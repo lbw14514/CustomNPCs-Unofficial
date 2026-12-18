@@ -288,16 +288,41 @@ public class GuiTextArea
 
    @Override
    public int getId() { return id; }
+   @Override
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
+   }
 
    @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
    public boolean charTyped(char c, int i) {
       if (activeArea != this) { return false; }
       if (!isEnabled()) { return false; }
       if (SharedConstants.isAllowedChatCharacter(c)) { addText(Character.toString(c)); }
       return true;
    }
-
-   @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (!visible || !enabled || activeArea != this || !isFocused()) { return false; }
       if (activeArea == this && GuiBasic.isEscKey(keyCode)) {
@@ -488,8 +513,6 @@ public class GuiTextArea
 
    @Override
    protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) { }
-
-   @Override
    public boolean mouseClicked(double xMouse, double yMouse, int mouseButton) {
       isHovered = xMouse >= (double)getX() && xMouse < (double)(getX() + width) && yMouse >= (double)getY() && yMouse < (double)(getY() + height);
       setFocused(isHovered);
@@ -623,16 +646,12 @@ public class GuiTextArea
 
    @Override
    public GuiComponentType getElementType() { return GuiComponentType.TEXT_AREA; }
-
-   @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
-      super.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+      super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
       return false;
    }
-
-   @Override
    public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
-      super.mouseReleased(mouseX, mouseY, mouseButton);
+      super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
       return false;
    }
 

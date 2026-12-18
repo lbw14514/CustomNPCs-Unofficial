@@ -302,8 +302,35 @@ public class GuiButtonNop extends Button implements IComponentGui {
          }
       }
    }
+   @Override
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
+   }
 
    @Override
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
    public boolean mouseScrolled(double mouseX, double mouseY, double mouseScrolled) {
       if (display != null && display.length != 0 && isHovered) {
          if (listener != null && listener.hasSubGui()) { return false; }
@@ -474,8 +501,6 @@ public class GuiButtonNop extends Button implements IComponentGui {
          soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
       }
    }
-
-   @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       if (active && visible) {
          if (clicked(mouseX, mouseY)) {
@@ -496,20 +521,14 @@ public class GuiButtonNop extends Button implements IComponentGui {
       }
       return false;
    }
-
-   @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
-      super.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+      super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
       return false;
    }
-
-   @Override
    public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
-      super.mouseReleased(mouseX, mouseY, mouseButton);
+      super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
       return false;
    }
-
-   @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (active && visible) {
          if (keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER) {

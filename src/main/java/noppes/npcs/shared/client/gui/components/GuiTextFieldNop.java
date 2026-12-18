@@ -126,9 +126,36 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       if (!latinAlphabetOnly || Character.isLetterOrDigit(typedChar) || typedChar == '_') { return true; }
       return allowUppercase || Character.isLowerCase(typedChar);
    }
+   @Override
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return mouseClicked(event.x(), event.y(), event.button());
+   }
 
    @Override
-   public boolean charTyped(char c, int i) { return charAllowed(c, i) && super.charTyped(c, i); }
+   public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+      return mouseReleased(event.x(), event.y(), event.button());
+   }
+
+   @Override
+   public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dx, double dy) {
+      return mouseDragged(event.x(), event.y(), event.button(), dx, dy);
+   }
+
+   @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
+   }
+   public boolean charTyped(char c, int i) { return charAllowed(c, i) && super.charTyped(new net.minecraft.client.input.CharacterEvent((int) c)); }
 
    public boolean isEmpty() { return getValue().trim().isEmpty(); }
 
@@ -173,13 +200,11 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       }
       catch (NumberFormatException var2) { return false; }
    }
-
-   @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       if (!enabled || !visible) { return false; }
       boolean wasFocused = isFocused();
       setFocused(isHovered);
-      boolean clicked = super.mouseClicked(mouseX, mouseY, mouseButton);
+      boolean clicked = super.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
       if (!wasFocused && isFocused()) {
          unfocus();
          activeTextfield = this;
@@ -471,14 +496,12 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       setTextColor(color);
       return this;
    }
-
-   @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (canConsumeInput() && isFocused() && GuiBasic.isEnterKey(keyCode)) { // Enter
          unFocused();
          return true;
       }
-      boolean bo = super.keyPressed(keyCode, scanCode, modifiers);
+      boolean bo = super.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers));
       return bo || activeTextfield == this;
    }
 
@@ -570,21 +593,14 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
    public GuiComponentType getElementType() { return GuiComponentType.TEXT_FIELD; }
 
    public void setIsFile(boolean bo) { isFileName = bo; }
-
-
-   @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
-      super.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+      super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
       return false;
    }
-
-   @Override
    public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
-      super.mouseReleased(mouseX, mouseY, mouseButton);
+      super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
       return false;
    }
-
-   @Override
    public boolean mouseScrolled(double mouseX, double mouseY, double mouseScrolled) {
       if (isHovered && (doublesOnly || numbersOnly) && mouseScrolled != 0) {
          if (doublesOnly) {
