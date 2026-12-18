@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.recipebook.RecipeButton;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.stats.RecipeBook;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.RecipeBookMenu;
@@ -30,7 +30,7 @@ import java.util.List;
 @Mixin(value = RecipeButton.class, priority = 498)
 public class RecipeButtonMixin {
 
-    @Final @Shadow private static ResourceLocation RECIPE_BOOK_LOCATION;
+    @Final @Shadow private static Identifier RECIPE_BOOK_LOCATION;
     @Final @Shadow private static Component MORE_RECIPES_TOOLTIP;
     @Shadow private RecipeBookMenu<?> menu;
     @Shadow private RecipeBook book;

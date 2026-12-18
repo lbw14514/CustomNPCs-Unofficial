@@ -1,7 +1,7 @@
 package noppes.npcs.util;
 
 import net.minecraft.client.Minecraft;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import noppes.npcs.CustomNpcs;
 
 import java.util.concurrent.Executors;

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.CustomNpcs;
@@ -31,11 +31,11 @@ import noppes.npcs.util.Util;
 
 public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScrollListener {
 
-   protected static final ResourceLocation mBox = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/box_empty.png");
-   protected static final ResourceLocation mDoor = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/box_door.png");
-   protected static final ResourceLocation mList = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/box_list.png");
-   public static final ResourceLocation icons = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/icons.png");
-   public static final ResourceLocation buttons = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/buttons.png");
+   protected static final Identifier mBox = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/box_empty.png");
+   protected static final Identifier mDoor = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/box_door.png");
+   protected static final Identifier mList = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/box_list.png");
+   public static final Identifier icons = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/icons.png");
+   public static final Identifier buttons = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/buttons.png");
 
    protected final Map<Component, PlayerMail> scrollData = new HashMap<>();
    protected GuiCustomScrollNop scroll;

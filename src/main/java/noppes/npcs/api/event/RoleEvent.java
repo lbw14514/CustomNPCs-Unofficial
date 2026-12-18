@@ -2,7 +2,7 @@ package noppes.npcs.api.event;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.entity.data.role.ITransportLocation;
 import noppes.npcs.api.interfaces.EventName;
 import noppes.npcs.api.entity.ICustomNpc;
@@ -26,9 +26,8 @@ public class RoleEvent extends CustomNPCsEvent {
       player = (IPlayer<?>) API.getIEntity(playerIn);
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class BankUpgradedEvent extends RoleEvent {
+   public static class BankUpgradedEvent extends RoleEvent implements ICancellableEvent {
       public final int slot;
       public final Bank bank;
 
@@ -39,9 +38,8 @@ public class RoleEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class BankUnlockedEvent extends RoleEvent {
+   public static class BankUnlockedEvent extends RoleEvent implements ICancellableEvent {
       public final int slot;
       public final Bank bank;
 
@@ -71,9 +69,8 @@ public class RoleEvent extends CustomNPCsEvent {
    }
 
    // Changed from Unofficial (BetaZavr)
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class TraderEvent extends RoleEvent {
+   public static class TraderEvent extends RoleEvent implements ICancellableEvent {
 
       public Map<IItemStack, Integer> currency;
       public IItemStack sold;
@@ -94,9 +91,8 @@ public class RoleEvent extends CustomNPCsEvent {
       public FollowerFinishedEvent(Player player, ICustomNpc<?> npc) { super(player, npc); }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class FollowerHireEvent extends RoleEvent {
+   public static class FollowerHireEvent extends RoleEvent implements ICancellableEvent {
       public int days;
 
       public FollowerHireEvent(Player player, ICustomNpc<?> npc, int daysIn) {
@@ -105,9 +101,8 @@ public class RoleEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class MailmanEvent extends RoleEvent {
+   public static class MailmanEvent extends RoleEvent implements ICancellableEvent {
       public final IPlayerMail mail;
 
       public MailmanEvent(Player player, ICustomNpc<?> npc, IPlayerMail mailIn) {
@@ -116,15 +111,13 @@ public class RoleEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class TransporterUnlockedEvent extends RoleEvent {
+   public static class TransporterUnlockedEvent extends RoleEvent implements ICancellableEvent {
       public TransporterUnlockedEvent(Player player, ICustomNpc<?> npc) { super(player, npc); }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ROLE)
-   public static class TransporterUseEvent extends RoleEvent {
+   public static class TransporterUseEvent extends RoleEvent implements ICancellableEvent {
       public final ITransportLocation location;
 
       public TransporterUseEvent(Player player, ICustomNpc<?> npc, ITransportLocation locationIn) {

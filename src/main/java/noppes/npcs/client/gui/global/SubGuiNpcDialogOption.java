@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.global;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.api.constants.OptionType;
 import noppes.npcs.client.gui.select.SubGuiColorSelector;
 import noppes.npcs.client.gui.availability.SubGuiNpcAvailability;
@@ -69,7 +69,7 @@ public class SubGuiNpcDialogOption
               .setHoverTexts("color.hover");
       List<Object> list = new ArrayList<>();
       list.add("");
-      for (ResourceLocation res : GuiDialogInteract.icons.values()) {
+      for (Identifier res : GuiDialogInteract.icons.values()) {
          list.add(res.getPath().substring(res.getPath().lastIndexOf("/") + 1, res.getPath().lastIndexOf(".")));
       }
       addLabel(9, x2 + 10, guiTop + 61, "dialog.icon");

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -74,7 +76,7 @@ public class QuestInfo {
                     else {
                         String target = allObj[i].getTargetName();
                         Entity entity = null;
-                        for (EntityType<? extends Entity> entityType : ForgeRegistries.ENTITY_TYPES.getValues()) {
+                        for (EntityType<? extends Entity> entityType : BuiltInRegistries.ENTITY_TYPE.stream()) {
                             Entity e = entityType.create(player.level());
                             if (e instanceof LivingEntity && (e.getClass().getSimpleName().equals(target) ||
                                     e.getClass().getSimpleName().equals(allObj[i].entityClass) ||

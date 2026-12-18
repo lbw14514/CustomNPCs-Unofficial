@@ -42,36 +42,36 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Score;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.ServerChatEvent;
-import net.minecraftforge.event.TickEvent.ClientTickEvent;
-import net.minecraftforge.event.TickEvent.Phase;
-import net.minecraftforge.event.TickEvent.PlayerTickEvent;
-import net.minecraftforge.event.TickEvent.RenderTickEvent;
-import net.minecraftforge.event.entity.EntityEvent;
-import net.minecraftforge.event.entity.EntityEvent.EntityConstructing;
-import net.minecraftforge.event.entity.item.ItemTossEvent;
-import net.minecraftforge.event.entity.living.*;
-import net.minecraftforge.event.entity.player.*;
-import net.minecraftforge.event.entity.player.PlayerContainerEvent.Close;
-import net.minecraftforge.event.entity.player.PlayerContainerEvent.Open;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem;
-import net.minecraftforge.event.level.BlockEvent;
-import net.minecraftforge.event.level.BlockEvent.BreakEvent;
-import net.minecraftforge.event.level.LevelEvent.CreateSpawnPosition;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.ServerChatEvent;
+import net.neoforged.neoforge.event.TickEvent.ClientTickEvent;
+import net.neoforged.neoforge.event.TickEvent.Phase;
+import net.neoforged.neoforge.event.TickEvent.PlayerTickEvent;
+import net.neoforged.neoforge.event.TickEvent.RenderTickEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent;
+import net.neoforged.neoforge.event.entity.EntityEvent.EntityConstructing;
+import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.*;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Close;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent.Open;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem;
+import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
+import net.neoforged.neoforge.event.level.LevelEvent.CreateSpawnPosition;
 import net.minecraftforge.eventbus.EventBus;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.GenericEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.LogicalSide;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.GenericEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent.ClientCustomPayloadEvent;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.entity.IEntity;
@@ -750,7 +750,7 @@ public class ScriptPlayerEventHandler {
          Method m = handler.getClass().getMethod("forgeEntity", Event.class);
          Method register = EventBus.class.getDeclaredMethod("register", Class.class, Object.class, Method.class);
          register.setAccessible(true);
-         Iterator<Class<?>> iteratorClasses = getClasses("net.minecraftforge.event.").iterator();
+         Iterator<Class<?>> iteratorClasses = getClasses("net.neoforged.neoforge.event.").iterator();
          Class<?> c;
          Dist side = Util.instance.getSide();
          Throwable throwable = null;
@@ -767,12 +767,12 @@ public class ScriptPlayerEventHandler {
                              !className.contains("render") &&
                              !className.contains("itemtooltipevent") &&
                              !ForgeEventHandler.eventNames.containsKey(c)) {
-                        register.invoke(MinecraftForge.EVENT_BUS, c, handler, m);
+                        register.invoke(NeoForge.EVENT_BUS, c, handler, m);
                         ForgeEventHandler.eventNames.put(c, eventName);
                      }
                   }
                   else if (!ForgeEventHandler.clientEventNames.containsKey(c)) {
-                     register.invoke(MinecraftForge.EVENT_BUS, c, handler, m);
+                     register.invoke(NeoForge.EVENT_BUS, c, handler, m);
                      ForgeEventHandler.eventNames.put(c, eventName);
                      ForgeEventHandler.clientEventNames.put(c, eventName);
                   }
@@ -803,7 +803,7 @@ public class ScriptPlayerEventHandler {
 
    // New from Unofficial (BetaZavr)
    @SubscribeEvent
-   public void cnpcItemCraftedEvent(net.minecraftforge.event.entity.player.PlayerEvent.ItemCraftedEvent event) {
+   public void cnpcItemCraftedEvent(net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent event) {
       if (!(event.getEntity().level() instanceof ServerLevel)) { return; }
       ServerPlayer player = (ServerPlayer) event.getEntity();
       CustomNpcs.debugData.start(player);
@@ -895,7 +895,7 @@ public class ScriptPlayerEventHandler {
 
    @SubscribeEvent
    @SuppressWarnings("all")
-   public void cnpcLivingJumpEvent(net.minecraftforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
+   public void cnpcLivingJumpEvent(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
       if (!(event.getEntity() instanceof Player player) ) { return; }
       if (player instanceof ServerPlayer sPlayer) {
          try {

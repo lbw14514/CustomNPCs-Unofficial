@@ -1,5 +1,7 @@
 package noppes.npcs.entity;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityDimensions;
@@ -59,7 +61,7 @@ public class EntityNpcDragon extends EntityNPCInterface {
          addAdditionalSaveData(compound);
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level());
          npc.readAdditionalSaveData(compound);
-         npc.modelData.setEntity(ForgeRegistries.ENTITY_TYPES.getKey(CustomEntities.entityNpcDragon));
+         npc.modelData.setEntity(BuiltInRegistries.ENTITY_TYPE.getKey(CustomEntities.entityNpcDragon));
          level().addFreshEntity(npc);
       }
       prevAnimTime = animTime;

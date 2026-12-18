@@ -1,8 +1,10 @@
 package noppes.npcs.roles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.EnumSet;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.player.Player;
@@ -78,13 +80,13 @@ public abstract class JobInterface implements INPCJob {
    }
 
    public ItemStack stringToItem(String s) {
-      Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(s));
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.tryParse(s));
       return s.isEmpty() || item == null ? ItemStack.EMPTY : new ItemStack(item);
    }
 
    public String itemToString(ItemStack item) {
-      ResourceLocation registryName = ForgeRegistries.ITEMS.getKey(item.getItem());
-      if (registryName == null) { registryName = new ResourceLocation("minecraft", "air"); }
+      Identifier registryName = BuiltInRegistries.ITEM.getKey(item.getItem());
+      if (registryName == null) { registryName = Identifier.fromNamespaceAndPath("minecraft", "air"); }
       return !item.isEmpty() ? registryName.toString() : "";
    }
 

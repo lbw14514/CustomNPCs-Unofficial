@@ -1,6 +1,8 @@
 package noppes.npcs.api.wrapper;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -14,8 +16,8 @@ public class ItemBlockWrapper extends ItemStackWrapper implements IItemBlock {
    protected ItemBlockWrapper(ItemStack item) {
       super(item);
       Block b = Block.byItem(item.getItem());
-      ResourceLocation registryName = ForgeRegistries.BLOCKS.getKey(b);
-      if (registryName == null) { registryName = new ResourceLocation("minecraft", "air"); }
+      Identifier registryName = BuiltInRegistries.BLOCK.getKey(b);
+      if (registryName == null) { registryName = Identifier.fromNamespaceAndPath("minecraft", "air"); }
       this.blockName = registryName.toString();
    }
 

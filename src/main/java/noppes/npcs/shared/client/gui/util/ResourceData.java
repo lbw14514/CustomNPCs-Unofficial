@@ -1,6 +1,6 @@
 package noppes.npcs.shared.client.gui.util;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.client.renderer.obj.ParameterizedModel;
 
 import java.util.ArrayList;
@@ -12,7 +12,7 @@ public class ResourceData {
 
     public static final ResourceData EMPTY = new ResourceData(null, 0, 0, 0,0);
 
-    public ResourceLocation resource;
+    public Identifier resource;
     public int u;
     public int v;
     public int width;
@@ -24,7 +24,7 @@ public class ResourceData {
     public float scaleY = 0.0f;
     public float scaleZ = 0.0f;
     // OBJ
-    public Map<String, ResourceLocation> materialTextures = new HashMap<>();
+    public Map<String, Identifier> materialTextures = new HashMap<>();
     public List<String> visibleMeshes = new ArrayList<>();
     public ParameterizedModel modelOBJ;
     public boolean isOBJ;
@@ -32,7 +32,7 @@ public class ResourceData {
     public float rotateY = 0.0f;
     public float rotateZ = 0.0f;
 
-    public ResourceData(ResourceLocation texture, int uIn, int vIn, int widthIn, int heightIn) {
+    public ResourceData(Identifier texture, int uIn, int vIn, int widthIn, int heightIn) {
         resource = texture;
         isOBJ = texture != null && texture.getPath().toLowerCase().endsWith(".obj");
         width = widthIn;

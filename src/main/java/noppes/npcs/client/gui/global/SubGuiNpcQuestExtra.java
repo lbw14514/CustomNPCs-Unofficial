@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import noppes.npcs.client.gui.player.GuiLog;
@@ -30,8 +30,8 @@ import javax.annotation.Nonnull;
 // New from Unofficial (BetaZavr)
 public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldListener {
 
-    protected static final ResourceLocation SHEET = new ResourceLocation(CustomNpcs.MODID, "textures/quest/log/q_log_3.png");
-    protected static final ResourceLocation TABS = new ResourceLocation(CustomNpcs.MODID, "textures/quest/log/q_log_4.png");
+    protected static final Identifier SHEET = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest/log/q_log_3.png");
+    protected static final Identifier TABS = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest/log/q_log_4.png");
 
     protected EntityNPCInterface showNpc;
     public Quest quest;
@@ -292,7 +292,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             if (gui.id == 0) {
                 quest.icon = gui.resource;
                 if (quest.icon == null) {
-                    quest.icon = new ResourceLocation(CustomNpcs.MODID, "textures/quest icon/q_0.png");
+                    quest.icon = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest icon/q_0.png");
                 }
             } else {
                 quest.texture = gui.resource;
@@ -315,13 +315,13 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
     @Override
     public void unFocused(GuiTextFieldNop textField) {
         if (textField.id == 0) {
-            if (textField.getValue().isEmpty()) { quest.icon = new ResourceLocation(CustomNpcs.MODID, "textures/quest icon/q_0.png"); }
-            else { quest.icon = new ResourceLocation(textField.getValue()); }
+            if (textField.getValue().isEmpty()) { quest.icon = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest icon/q_0.png"); }
+            else { quest.icon = Identifier.parse(textField.getValue()); }
             textField.setValue(quest.icon.toString());
         }
         else if (textField.id == 1) {
             if (textField.getValue().isEmpty()) { quest.texture = null; }
-            else { quest.texture = new ResourceLocation(textField.getValue()); }
+            else { quest.texture = Identifier.parse(textField.getValue()); }
             textField.setValue(quest.texture == null ? "" : quest.texture.toString());
         }
     }

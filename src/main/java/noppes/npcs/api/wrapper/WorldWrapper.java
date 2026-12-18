@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.google.common.collect.Lists;
 
 import java.lang.reflect.Field;
@@ -12,7 +14,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -168,7 +170,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public IEntity<?> createEntity(String id) {
-      EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.tryParse(id));
+      EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.tryParse(id));
       if (type == null) { return null; }
       Entity entity = type.create(level);
       if (entity == null) {
@@ -253,7 +255,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public IBlock setBlock(IPos pos, String name) {
-      Block block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(name));
+      Block block = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(name));
       if (block == null) {
          throw new CustomNPCsException("There is no such block: %s", name);
       } else {
@@ -313,7 +315,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public void spawnParticle(String particle, double x, double y, double z, double dx, double dy, double dz, double speed, int count) {
-      ParticleType<?> type = ForgeRegistries.PARTICLE_TYPES.getValue(ResourceLocation.tryParse(particle));
+      ParticleType<?> type = BuiltInRegistries.PARTICLE_TYPE.getValue(Identifier.tryParse(particle));
       if (type == null) {
          throw new CustomNPCsException("Unknown particle type: " + particle);
       } else {
@@ -356,7 +358,7 @@ public class WorldWrapper implements IWorld {
    public static IData getStoredData() { return storeddata; }
 
    public IItemStack createItem(String name, int size) {
-      Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(name));
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.tryParse(name));
       if (item == null) {
          throw new CustomNPCsException("Unknown item id: " + name);
       } else {

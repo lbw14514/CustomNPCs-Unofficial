@@ -14,15 +14,15 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.common.NeoForge;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.constants.GuiComponentType;
@@ -51,7 +51,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
 
    // New fields from Unofficial (BetaZavr)
    public float bgScale = 1.0F;
-   public ResourceLocation background = null;
+   public Identifier background = null;
    protected final List<Component> hoverText = new ArrayList<>();
    protected ClientProxy.FontContainer hoverFont = null;
    public int widthTexture = 0;
@@ -80,8 +80,8 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       wrapper.init(minecraft, width, height);
    }
 
-   public static ResourceLocation getResource(String texture) {
-      return new ResourceLocation(CustomNpcs.MODID, "textures/gui/" + texture);
+   public static Identifier getResource(String texture) {
+      return Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/" + texture);
    }
 
    @Override
@@ -480,14 +480,14 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          return;
       }
       ClientEvent.NextToGuiCustomNpcs event = new ClientEvent.NextToGuiCustomNpcs(NoppesUtilServer.getEditingNpc(player), this, gui);
-      MinecraftForge.EVENT_BUS.post(event);
+      NeoForge.EVENT_BUS.post(event);
       if (event.returnGui == null || event.isCanceled()) { return; }
       minecraft.setScreen(event.returnGui);
    }
 
    public void setSubGui(Screen gui) {
       ClientEvent.SubGuiCustomNpcs event = new ClientEvent.SubGuiCustomNpcs(NoppesUtilServer.getEditingNpc(player), gui, wrapper.subgui);
-      MinecraftForge.EVENT_BUS.post(event);
+      NeoForge.EVENT_BUS.post(event);
       if (event.isCanceled()) { return; }
 
       if (event.returnGui != null) { LogWriter.debug("Open SubGUI - " + event.returnGui.getClass() + "; In " + getClass().getSimpleName()); }
@@ -520,7 +520,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
 
    // New from Unofficial (BetaZavr)
    public void setBackground(String texture) {
-      background = new ResourceLocation(CustomNpcs.MODID, "textures/gui/" + texture);
+      background = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/" + texture);
       switch (texture) {
          case "bgfilled.png": {
             widthTexture = 256;

@@ -25,7 +25,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.ICustomGuiComponent;
@@ -62,8 +62,8 @@ public class GuiCreationNewParts
 
    private static String active = "";
    private static PlayerModel<LivingEntity> biped;
-   private static final ResourceLocation colorWheel = new ResourceLocation("moreplayermodels", "textures/gui/colorwheel.png");
-   public static final ResourceLocation buttonsResource = new ResourceLocation("moreplayermodels", "textures/gui/arrowbuttons.png");
+   private static final Identifier colorWheel = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/gui/colorwheel.png");
+   public static final Identifier buttonsResource = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/gui/arrowbuttons.png");
 
    private final CustomGuiScroll scroll;
    private final CustomGuiSlider slider;
@@ -182,7 +182,7 @@ public class GuiCreationNewParts
             screen.init();
          }).setDisablePackets();
          gui.addLabel(23, "gui.texture", 4, 130, 10, 100).setVisible(!dataIn.usePlayerSkin);
-         ResourceLocation loc = dataIn.getDefaultTexture();
+         Identifier loc = dataIn.getDefaultTexture();
          CustomGuiTextFieldWrapper tf = (CustomGuiTextFieldWrapper)gui.addTextField(24, 4, 140, 220, 20).setText(loc == null ? "" : loc.toString()).setOnFocusLost((gui2, text) -> dataIn.setTexture(text.getText())).setVisible(!dataIn.usePlayerSkin).setDisablePackets();
          gui.addButton(25, "gui.select", 226, 140, 80, 20).setOnPress((gui2, button) -> openSubgui(screen, openTextureBasic(dataIn.getDefaultTexture() == null ? "" : dataIn.getDefaultTexture().toString(), (resource) -> {
             dataIn.setTexture(resource);
@@ -319,7 +319,7 @@ public class GuiCreationNewParts
          listener = parent;
          part = partIn;
          all.add(partIn);
-         for (Entry<ResourceLocation, MpmPart> entry : MpmPartReader.PARTS.entrySet()) {
+         for (Entry<Identifier, MpmPart> entry : MpmPartReader.PARTS.entrySet()) {
             if (entry.getValue().parentId != null && entry.getValue().parentId.equals(partIn.id)) {
                all.add(entry.getValue());
             }

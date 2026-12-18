@@ -1,6 +1,6 @@
 package noppes.npcs.api;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.api.interfaces.ParamName;
 
 import java.util.List;
@@ -63,6 +63,6 @@ public interface IPlayerSkin {
 
    IPlayerSkin setPeculiarities(@ParamName("peculiarities") List<Integer> peculiarities);
 
-   ResourceLocation getLocation();
+   Identifier getLocation();
 
 }

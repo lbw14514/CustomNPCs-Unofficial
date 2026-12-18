@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.blocks.BlockMailbox;
 import noppes.npcs.blocks.tiles.TileMailbox;
@@ -19,9 +19,9 @@ public class BlockMailboxRenderer<T extends TileMailbox> implements BlockEntityR
 
 	private final ModelMailboxUS model = new ModelMailboxUS();
 	private final ModelMailboxWow model2 = new ModelMailboxWow();
-	private static final RenderType type1 = RenderType.entityCutout(new ResourceLocation(CustomNpcs.MODID, "textures/models/mailbox1.png"));
-	private static final RenderType type2 = RenderType.entityCutout(new ResourceLocation(CustomNpcs.MODID, "textures/models/mailbox2.png"));
-	private static final RenderType type3 = RenderType.entityCutout(new ResourceLocation(CustomNpcs.MODID, "textures/models/mailbox3.png"));
+	private static final RenderType type1 = RenderType.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox1.png"));
+	private static final RenderType type2 = RenderType.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox2.png"));
+	private static final RenderType type3 = RenderType.entityCutout(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/models/mailbox3.png"));
 
 	public BlockMailboxRenderer(Context ignoredDispatcher) { }
 

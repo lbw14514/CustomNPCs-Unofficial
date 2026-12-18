@@ -3,8 +3,8 @@ package noppes.npcs;
 import java.util.HashMap;
 import java.util.Map;
 
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.SubscribeEvent;
 import noppes.npcs.controllers.ScriptController;
 import noppes.npcs.controllers.scripts.IScriptHandler;
 import noppes.npcs.shared.common.util.LogWriter;

@@ -2,13 +2,13 @@ package noppes.npcs.shared.client.gui.components;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import org.jetbrains.annotations.NotNull;
 
 public class GuiButtonNextPage extends GuiButtonNop {
 
-   protected static final ResourceLocation resource = new ResourceLocation("textures/gui/book.png");
+   protected static final Identifier resource = Identifier.parse("textures/gui/book.png");
    protected final boolean isLeftButton;
 
    public GuiButtonNextPage(IGuiInterface gui, int id, int x, int y, boolean isLeft, OnPress press) {

@@ -8,11 +8,11 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.sounds.SoundSource;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.client.IClientMouse;
 import noppes.npcs.api.client.IMinecraft;
@@ -85,19 +85,19 @@ implements IMinecraft {
         SoundInstance.Attenuation aType = SoundInstance.Attenuation.LINEAR;
         SoundSource cat = getCategory(category);
         if (cat == SoundSource.MUSIC || minecraft.level == null) {
-            if (cat == SoundSource.MUSIC) { getSoundHandler().stop(ResourceLocation.tryParse(sound), SoundSource.MUSIC); }
+            if (cat == SoundSource.MUSIC) { getSoundHandler().stop(Identifier.tryParse(sound), SoundSource.MUSIC); }
             aType = SoundInstance.Attenuation.NONE;
             x = minecraft.player != null ? (float) minecraft.player.getX() : 0.0f;
             y = minecraft.player != null ? (float) minecraft.player.getY() + 0.5f : 0.0f;
             z = minecraft.player != null ? (float) minecraft.player.getZ() : 0.0f;
         }
-        getSoundHandler().play(new SimpleSoundInstance(new ResourceLocation(sound), SoundSource.RECORDS, volume, pitch, SoundInstance.createUnseededRandom(), isLooping, 0, aType, x, y, z, false));
+        getSoundHandler().play(new SimpleSoundInstance(Identifier.parse(sound), SoundSource.RECORDS, volume, pitch, SoundInstance.createUnseededRandom(), isLooping, 0, aType, x, y, z, false));
     }
 
     @Override
     public void stopSound(String category, String sound) {
         if (sound == null) { sound = ""; }
-        getSoundHandler().stop(ResourceLocation.tryParse(sound), getCategory(category));
+        getSoundHandler().stop(Identifier.tryParse(sound), getCategory(category));
     }
 
     @Override

@@ -9,13 +9,13 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.trading.MerchantOffers;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.util.GuiTooltipUtils;
 import noppes.npcs.containers.ContainerMerchantAdd;
@@ -36,7 +36,7 @@ import java.util.Optional;
 public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
 
    // New fields from Unofficial (BetaZavr)
-   private static final ResourceLocation VILLAGER_LOCATION = new ResourceLocation("textures/gui/container/villager2.png");
+   private static final Identifier VILLAGER_LOCATION = Identifier.parse("textures/gui/container/villager2.png");
    private static final Component TRADES_LABEL = Component.translatable("merchant.trades");
    private int shopItem;
    private final TradeOfferButton[] tradeOfferButtons = new TradeOfferButton[7];

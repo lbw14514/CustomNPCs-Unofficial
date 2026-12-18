@@ -1,10 +1,12 @@
 package noppes.npcs.blocks.custom.tiles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,7 +35,7 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
     protected String name;
     protected String blockName;
     public final CustomChest block;
-    public ResourceLocation chestTexture;
+    public Identifier chestTexture;
     public int guiColor;
     public int[] guiColorArr;
     public boolean isChest;
@@ -87,8 +89,7 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
         CompoundTag nbtData = block.getCustomNbt().getMCNBT();
 
         this.chestTexture = nbtData.isEmpty() ? null
-                : new ResourceLocation(CustomNpcs.MODID,
-                "textures/entity/chest/" + blockName + ".png");
+                : Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/chest/" + blockName + ".png");
 
         if (nbtData.contains("Name", 8)) {
             this.name = nbtData.getString("Name");
@@ -112,10 +113,10 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
         int size = nbtData.contains("Size", 3) ? ValueUtil.correctInt(nbtData.getInt("Size"), 1, 189) : 9;
         this.items = NonNullList.withSize(size, ItemStack.EMPTY);
 
-        SoundEvent soundOpen = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtData.getString("SoundOpen")));
+        SoundEvent soundOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundOpen")));
         this.sound_open = soundOpen != null ? soundOpen : SoundEvents.CHEST_OPEN;
 
-        SoundEvent soundClose = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtData.getString("SoundClose")));
+        SoundEvent soundClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundClose")));
         this.sound_close = soundClose != null ? soundClose : SoundEvents.CHEST_CLOSE;
     }
 
@@ -207,7 +208,7 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
         this.name = compound.getString("CustomName");
 
         if (compound.contains("Texture", 8)) {
-            this.chestTexture = new ResourceLocation(compound.getString("Texture"));
+            this.chestTexture = Identifier.parse(compound.getString("Texture"));
         } else {
             this.chestTexture = null;
         }
@@ -218,10 +219,10 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
             this.guiColor = compound.getInt("GUIColor");
         }
 
-        SoundEvent soundOpen = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(compound.getString("SoundOpen")));
+        SoundEvent soundOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(compound.getString("SoundOpen")));
         this.sound_open = soundOpen != null ? soundOpen : SoundEvents.CHEST_OPEN;
 
-        SoundEvent soundClose = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(compound.getString("SoundClose")));
+        SoundEvent soundClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(compound.getString("SoundClose")));
         this.sound_close = soundClose != null ? soundClose : SoundEvents.CHEST_CLOSE;
 
         int size = compound.contains("Size", 3) ? ValueUtil.correctInt(compound.getInt("Size"), 1, 189) : 9;

@@ -11,13 +11,13 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
@@ -63,7 +63,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
    protected int ticks = 0;
    protected int wait = 0;
 
-   public ResourceLocation texture = null;
+   public Identifier texture = null;
    public int txrX = 0;
    public int txrY = 0;
    public int txrW = 200;
@@ -571,7 +571,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
       return this;
    }
 
-   public GuiButtonNop setTexture(ResourceLocation resource) {
+   public GuiButtonNop setTexture(Identifier resource) {
       texture = resource;
       return this;
    }

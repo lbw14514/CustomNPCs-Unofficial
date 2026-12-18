@@ -2,7 +2,7 @@ package noppes.npcs.api.event;
 
 import com.mojang.blaze3d.audio.Channel;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.IPos;
 import noppes.npcs.api.entity.IPlayer;
 import noppes.npcs.api.interfaces.EventName;
@@ -11,8 +11,7 @@ import noppes.npcs.controllers.data.Zone3D;
 
 import javax.annotation.Nonnull;
 
-@Cancelable
-public class ForgeEvent extends CustomNPCsEvent {
+public class ForgeEvent extends CustomNPCsEvent implements ICancellableEvent {
 
    @EventName(EnumScriptType.INIT)
    public static class InitEvent extends ForgeEvent {
@@ -20,9 +19,8 @@ public class ForgeEvent extends CustomNPCsEvent {
    }
 
    // New from Unofficial (BetaZavr)
-   @Cancelable
    @EventName(EnumScriptType.REGION_ENTER)
-   public static class EnterToRegion extends CustomNPCsEvent {
+   public static class EnterToRegion extends CustomNPCsEvent implements ICancellableEvent {
       public final Entity entity;
       public final Zone3D region;
       public EnterToRegion(Entity entityIn, Zone3D zone) {
@@ -32,9 +30,8 @@ public class ForgeEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.REGION_LEAVE)
-   public static class LeaveRegion extends CustomNPCsEvent {
+   public static class LeaveRegion extends CustomNPCsEvent implements ICancellableEvent {
       public final Entity entity;
       public final Zone3D region;
       public LeaveRegion(Entity entityIn, Zone3D zone) {
@@ -44,9 +41,8 @@ public class ForgeEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.PLAY_SOUND)
-   public static class ClientSoundPlayEvent extends ClientSoundEvent {
+   public static class ClientSoundPlayEvent extends ClientSoundEvent implements ICancellableEvent {
       public ClientSoundPlayEvent(IPlayer<?> playerIn, String nameIn, String resourceIn, IPos posIn,
                                   float volumeIn, float pitchIn, double milliSecondsIn, double totalSecondIn,
                                   @Nonnull Channel channelIn) {
@@ -54,9 +50,8 @@ public class ForgeEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.SOUND_TICK_EVENT)
-   public static class ClientSoundTickEvent extends ClientSoundEvent {
+   public static class ClientSoundTickEvent extends ClientSoundEvent implements ICancellableEvent {
       public ClientSoundTickEvent(IPlayer<?> playerIn, String nameIn, String resourceIn, IPos posIn,
                                   float volumeIn, float pitchIn, double milliSecondsIn, double totalSecondIn,
                                   @Nonnull Channel channelIn) {

@@ -5,11 +5,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 public abstract class BlockRendererInterface<T extends BlockEntity> implements BlockEntityRenderer<T> {
-	//protected static final ResourceLocation Steel = new ResourceLocation("customnpcs","textures/models/Steel.png");
+	//protected static final Identifier Steel = Identifier.fromNamespaceAndPath("customnpcs", "textures/models/Steel.png");
 	
     public static float colorTable[][] = {
         {

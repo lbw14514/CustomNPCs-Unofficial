@@ -16,9 +16,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.SkinUtil;
 import noppes.npcs.client.util.CustomTexturesPayload;
@@ -75,14 +75,14 @@ public class PacketSkin extends PacketBasic {
                 compound.putUUID("UUID", player.getUUID());
                 ListTag list = new ListTag();
                 for (MinecraftProfileTexture.Type t : MinecraftProfileTexture.Type.values()) {
-                    ResourceLocation location;
+                    Identifier location;
                     if (map.containsKey(t)) {
                         MinecraftProfileTexture mpt = map.get(t);
                         String sha1 = Hashing.sha1().hashUnencodedChars(mpt.getHash()).toString();
                         location = switch (t) {
-                            case SKIN -> new ResourceLocation("skins/" + sha1);
-                            case CAPE -> new ResourceLocation("capes/" + sha1);
-                            case ELYTRA -> new ResourceLocation("elytra/" + sha1);
+                            case SKIN -> Identifier.parse("skins/" + sha1);
+                            case CAPE -> Identifier.parse("capes/" + sha1);
+                            case ELYTRA -> Identifier.parse("elytra/" + sha1);
                         };
                         SkinData skinData = SkinData.create(t, location);
                         skinData.setIsDefault();

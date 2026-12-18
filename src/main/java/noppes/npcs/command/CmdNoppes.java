@@ -1,5 +1,7 @@
 package noppes.npcs.command;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.mojang.brigadier.CommandDispatcher;
 
 import java.util.List;
@@ -12,8 +14,8 @@ import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
@@ -24,7 +26,7 @@ import noppes.npcs.entity.EntityNPCInterface;
 public class CmdNoppes {
 
    // New from Unofficial (BetaZavr) -> Arguments
-   public static final DeferredRegister<ArgumentTypeInfo<?, ?>> ARGUMENT_TYPES = DeferredRegister.create(ForgeRegistries.COMMAND_ARGUMENT_TYPES, CustomNpcs.MODID);
+   public static final DeferredRegister<ArgumentTypeInfo<?, ?>> ARGUMENT_TYPES = DeferredRegister.create(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, CustomNpcs.MODID);
 
    public static void registerArguments(IEventBus eventBus) {
       ARGUMENT_TYPES.register("skin_url", () -> ArgumentTypeInfos.registerByClass(URLArgument.class, SingletonArgumentInfo.contextFree(URLArgument::urlArg)));

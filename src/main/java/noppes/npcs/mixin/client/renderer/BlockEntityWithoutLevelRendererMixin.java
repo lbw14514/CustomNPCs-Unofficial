@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.client.model.custom.CustomCube;
@@ -40,8 +40,8 @@ public class BlockEntityWithoutLevelRendererMixin {
     public void npcs$renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, CallbackInfo ci) {
         CompoundTag compound = BlockItem.getBlockEntityData(stack);
         if (stack.is(Items.SHIELD) && compound != null) {
-            ResourceLocation resource = null;
-            if (compound.contains("FlagResource", 8)) { resource = new ResourceLocation(NoppesUtilServer.validLocation(compound.getString("FlagResource"))); }
+            Identifier resource = null;
+            if (compound.contains("FlagResource", 8)) { resource = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("FlagResource"))); }
             else if (compound.contains("FactionID", 3)) {
                 Faction faction = FactionController.instance.getFaction(compound.getInt("FactionID"));
                 if (faction != null) { resource = faction.flag; }

@@ -3,7 +3,7 @@ package noppes.npcs.controllers.data;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.*;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
 import noppes.npcs.EventHooks;
 import noppes.npcs.api.event.NpcEvent;
 import noppes.npcs.constants.EnumScriptType;

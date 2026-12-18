@@ -8,7 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import noppes.npcs.api.IPos;
 import noppes.npcs.api.NpcAPI;
@@ -34,7 +34,7 @@ public class MiniMapData implements IMiniMapData {
 
     public MiniMapData() {
         color = (int) ((double) 0xFF000000 + Math.random() * (double) 0xFFFFFF);
-        dimIDs.add(ResourceKey.create(Registries.DIMENSION, new ResourceLocation("minecraft", "overworld")));
+        dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.fromNamespaceAndPath("minecraft", "overworld")));
     }
 
     public void setQuestId(int id) { questId = id; }
@@ -123,7 +123,7 @@ public class MiniMapData implements IMiniMapData {
         }
         ListTag dimsList = compound.getList("DimensionID", 8);
         for (int i = 0; i < dimsList.size(); i++){
-            dimIDs.add(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimsList.getString(i))));
+            dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimsList.getString(i))));
         }
         update = false;
     }
@@ -165,7 +165,7 @@ public class MiniMapData implements IMiniMapData {
     public void setDimensions(String ... dimensions) {
         if (dimensions == null || dimensions.length == 0) { return; }
         dimIDs.clear();
-        for (String dim : dimensions) { dimIDs.add(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dim))); }
+        for (String dim : dimensions) { dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.parse(dim))); }
     }
 
     @Override

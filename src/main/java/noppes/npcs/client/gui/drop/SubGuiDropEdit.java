@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
@@ -43,7 +43,7 @@ import java.util.*;
 public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSetup>
         implements ICustomScrollListener, ITextfieldListener {
 
-    protected final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/menubg.png");
+    protected final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/menubg.png");
 
     public static Screen parent;
     public static BlockPos parentData;
@@ -370,7 +370,7 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
             else { attribute.load(gui.attribute.getNBT()); }
         }
         else if (subgui instanceof SubGuiDropValueNbt gui) {
-            if (gui.tag.getPath().isEmpty() || gui.tag.getValues().length == 0) { drop.removeDropNbt(tag); }
+            if (gui.tag.getPath().isEmpty() || gui.tag.stream().length == 0) { drop.removeDropNbt(tag); }
             else { tag.load(gui.tag.getNBT()); }
         }
         init();

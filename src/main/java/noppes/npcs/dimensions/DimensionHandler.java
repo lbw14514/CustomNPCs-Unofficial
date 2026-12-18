@@ -7,15 +7,15 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.level.LevelEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.handler.IDimensionHandler;
@@ -54,7 +54,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
     public IWorldInfo createDimension() { return new CustomWorldInfo(new CompoundTag()); }
 
     public void createDimension(ServerPlayer player, String name, CustomWorldInfo info) {
-        ResourceLocation location = new ResourceLocation(CustomNpcs.MODID, name);
+        Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
         ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, location);
         dimensionInfo.put(levelKey, info);
         setDirty();
@@ -67,9 +67,9 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
 
     @Override
     public void deleteDimension(String dimensionId) {
-        ResourceLocation location;
+        Identifier location;
         try {
-            location = new ResourceLocation(dimensionId);
+            location = Identifier.parse(dimensionId);
         } catch (Exception e) { return; }
         ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, location);
         deleteDimension(null, levelKey);
@@ -130,8 +130,8 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
 
     @Override
     public IWorldInfo getMCWorldInfo(String dimensionId) {
-        ResourceLocation location;
-        try { location = new ResourceLocation(dimensionId); }
+        Identifier location;
+        try { location = Identifier.parse(dimensionId); }
         catch (Exception e) { return null; }
         ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, location);
         return dimensionInfo.get(levelKey);
@@ -178,14 +178,14 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         ListTag list = compound.getList("dimensionInfo", 10);
         for (int i = 0; i < list.size(); i++) {
             CompoundTag nbt = list.getCompound(i);
-            ResourceLocation location = new ResourceLocation(nbt.getString("dimensionID"));
+            Identifier location = Identifier.parse(nbt.getString("dimensionID"));
             ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, location);
             handler.dimensionInfo.put(key, new CustomWorldInfo(nbt.getCompound("worldInfo")));
         }
         ListTag delList = compound.getList("toBeDeleted", 10);
         for (int i = 0; i < delList.size(); i++) {
             CompoundTag nbt = delList.getCompound(i);
-            ResourceLocation location = new ResourceLocation(nbt.getString("dimensionID"));
+            Identifier location = Identifier.parse(nbt.getString("dimensionID"));
             ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, location);
             handler.toBeDeleted.add(key);
         }
@@ -203,7 +203,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
             RegistryAccess registryAccess = server.registryAccess();
             Registry<DimensionType> dimTypeReg = registryAccess.registryOrThrow(Registries.DIMENSION_TYPE);
             Holder<DimensionType> dimType = dimTypeReg.getHolderOrThrow(
-                    ResourceKey.create(Registries.DIMENSION_TYPE, new ResourceLocation("overworld")));
+                    ResourceKey.create(Registries.DIMENSION_TYPE, Identifier.parse("overworld")));
 
             ChunkGenerator chunkGenerator = buildChunkGenerator(server, info, registryAccess);
             LevelStem stem = new LevelStem(dimType, chunkGenerator);
@@ -232,7 +232,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
                     new net.minecraft.world.level.levelgen.RandomSequences(levelKey)
             );
             ((IMinecraftServerMixin) server).getLevels().put(levelKey, newLevel);
-            MinecraftForge.EVENT_BUS.post(new LevelEvent.Load(newLevel));
+            NeoForge.EVENT_BUS.post(new LevelEvent.Load(newLevel));
             /**/
             LogWriter.debug("Loaded custom dimension: " + levelKey.location());
         } catch (Exception e) {
@@ -269,7 +269,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         if (level != null) {
             level.save(null, false, false);
             ((IMinecraftServerMixin) server).getLevels().remove(levelKey);
-            MinecraftForge.EVENT_BUS.post(new LevelEvent.Unload(level));
+            NeoForge.EVENT_BUS.post(new LevelEvent.Unload(level));
         }
     }
 

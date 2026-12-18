@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
@@ -22,13 +22,9 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.registries.ForgeRegistries.Keys;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.fluids.CustomFluid;
 import noppes.npcs.items.*;
@@ -44,7 +40,7 @@ import javax.annotation.Nonnull;
 import java.io.File;
 import java.util.*;
 
-@EventBusSubscriber(bus = Bus.MOD, modid = CustomNpcs.MODID)
+@EventBusSubscriber(modid = CustomNpcs.MODID)
 public class CustomItems {
 
    public static ItemNpcWand wand;
@@ -70,38 +66,38 @@ public class CustomItems {
 
    @SubscribeEvent
    public static void registerItems(RegisterEvent event) {
-      if (event.getRegistryKey() == Keys.ITEMS && event.getForgeRegistry() != null) {
+      if (event.getRegistryKey() == net.minecraft.core.registries.Registries.ITEM && event.getRegistry() != null) {
          CustomNpcs.debugData.start("Mod");
          // mod block items
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcredstoneblock", CustomBlocks.redstone_item = createItem(CustomBlocks.redstone));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmailbox", CustomBlocks.mailbox_item = createItem(CustomBlocks.mailbox));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmailbox2", CustomBlocks.mailbox2_item = createItem(CustomBlocks.mailbox2));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmailbox3", CustomBlocks.mailbox3_item = createItem(CustomBlocks.mailbox3));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcwaypoint", CustomBlocks.waypoint_item = createItem(CustomBlocks.waypoint));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcborder", CustomBlocks.border_item = createItem(CustomBlocks.border));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcscripted", CustomBlocks.scripted_item = createItem(CustomBlocks.scripted));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcscripteddoortool", CustomBlocks.scripted_door_item = new ItemScriptedDoor(CustomBlocks.scripted_door));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcbuilderblock", CustomBlocks.builder_item = createItem(CustomBlocks.builder));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npccopyblock", CustomBlocks.copy_item = createItem(CustomBlocks.copy));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npccarpentybench", CustomBlocks.carpenty_item = createItem(CustomBlocks.carpenty));
+         registrate(event, CustomNpcs.MODID + ":npcredstoneblock", CustomBlocks.redstone_item = createItem(CustomBlocks.redstone));
+         registrate(event, CustomNpcs.MODID + ":npcmailbox", CustomBlocks.mailbox_item = createItem(CustomBlocks.mailbox));
+         registrate(event, CustomNpcs.MODID + ":npcmailbox2", CustomBlocks.mailbox2_item = createItem(CustomBlocks.mailbox2));
+         registrate(event, CustomNpcs.MODID + ":npcmailbox3", CustomBlocks.mailbox3_item = createItem(CustomBlocks.mailbox3));
+         registrate(event, CustomNpcs.MODID + ":npcwaypoint", CustomBlocks.waypoint_item = createItem(CustomBlocks.waypoint));
+         registrate(event, CustomNpcs.MODID + ":npcborder", CustomBlocks.border_item = createItem(CustomBlocks.border));
+         registrate(event, CustomNpcs.MODID + ":npcscripted", CustomBlocks.scripted_item = createItem(CustomBlocks.scripted));
+         registrate(event, CustomNpcs.MODID + ":npcscripteddoortool", CustomBlocks.scripted_door_item = new ItemScriptedDoor(CustomBlocks.scripted_door));
+         registrate(event, CustomNpcs.MODID + ":npcbuilderblock", CustomBlocks.builder_item = createItem(CustomBlocks.builder));
+         registrate(event, CustomNpcs.MODID + ":npccopyblock", CustomBlocks.copy_item = createItem(CustomBlocks.copy));
+         registrate(event, CustomNpcs.MODID + ":npccarpentybench", CustomBlocks.carpenty_item = createItem(CustomBlocks.carpenty));
          // mod items
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcwand", wand = new ItemNpcWand());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmobcloner", cloner = new ItemNpcCloner());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcscripter", scripter = new ItemNpcScripter());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmovingpath", moving = new ItemNpcMovingPath());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmounter", mount = new ItemMounter());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcteleporter", teleporter = new ItemTeleporter());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcsoulstoneempty", soulstoneEmpty = new ItemSoulstoneEmpty());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcsoulstonefilled", soulstoneFull = new ItemSoulstoneFilled());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":scripted_item", scripted_item = new ItemScripted((new Properties()).stacksTo(1)));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":nbt_book", nbt_book = new ItemNbtBook());
+         registrate(event, CustomNpcs.MODID + ":npcwand", wand = new ItemNpcWand());
+         registrate(event, CustomNpcs.MODID + ":npcmobcloner", cloner = new ItemNpcCloner());
+         registrate(event, CustomNpcs.MODID + ":npcscripter", scripter = new ItemNpcScripter());
+         registrate(event, CustomNpcs.MODID + ":npcmovingpath", moving = new ItemNpcMovingPath());
+         registrate(event, CustomNpcs.MODID + ":npcmounter", mount = new ItemMounter());
+         registrate(event, CustomNpcs.MODID + ":npcteleporter", teleporter = new ItemTeleporter());
+         registrate(event, CustomNpcs.MODID + ":npcsoulstoneempty", soulstoneEmpty = new ItemSoulstoneEmpty());
+         registrate(event, CustomNpcs.MODID + ":npcsoulstonefilled", soulstoneFull = new ItemSoulstoneFilled());
+         registrate(event, CustomNpcs.MODID + ":scripted_item", scripted_item = new ItemScripted((new Properties()).stacksTo(1)));
+         registrate(event, CustomNpcs.MODID + ":nbt_book", nbt_book = new ItemNbtBook());
          // New from Unofficial (BetaZavr)
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcboundary", npcboundary = new ItemBoundary());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcbuilder", npcbuilder = new ItemBuilder());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcremover", npcremover = new ItemRemover());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcplacer", npcplacer = new ItemPlacer());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcreplacer", npcreplacer = new ItemReplacer());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcsaver", npcsaver = new ItemSaver());
+         registrate(event, CustomNpcs.MODID + ":npcboundary", npcboundary = new ItemBoundary());
+         registrate(event, CustomNpcs.MODID + ":npcbuilder", npcbuilder = new ItemBuilder());
+         registrate(event, CustomNpcs.MODID + ":npcremover", npcremover = new ItemRemover());
+         registrate(event, CustomNpcs.MODID + ":npcplacer", npcplacer = new ItemPlacer());
+         registrate(event, CustomNpcs.MODID + ":npcreplacer", npcreplacer = new ItemReplacer());
+         registrate(event, CustomNpcs.MODID + ":npcsaver", npcsaver = new ItemSaver());
 
          List<String> names = new ArrayList<>();
          // mod block items
@@ -187,7 +183,7 @@ public class CustomItems {
             switch (nbtItem.getByte("ItemType")) {
                case (byte) 1: {
                   registryItem(location, new CustomWeapon(getTier(nbtItem), getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtItem.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Weapon
                case (byte) 2: {
@@ -199,7 +195,7 @@ public class CustomItems {
                      case "shovel" -> new CustomShovel(tier, property, nbtItem);
                      default -> new CustomPickaxe(tier, property, nbtItem);
                   };
-                  registryItem(location, item, names, nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                  registryItem(location, item, names, nbtItem.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Tool
                case (byte) 3: {
@@ -215,18 +211,18 @@ public class CustomItems {
                                      ValueUtil.correctInt(part.getInt("Enchantability"), 0, Integer.MAX_VALUE),
                                      ValueUtil.correctFloat(part.getFloat("Toughness"), 0.0f, Float.MAX_VALUE),
                                      ValueUtil.correctFloat(part.getFloat("KnockbackResistance"), 0.0f, Float.MAX_VALUE), nbtItem),
-                             names, nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                             names, nbtItem.getBoolean("CreateDefaultFiles"), event);
                   }*/
                   break;
                } // Armor
                case (byte) 4: {
                   registryItem(location, new CustomShield(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtItem.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Shield
                case (byte) 5: {
                   registryItem(location, new CustomBow(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtItem.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Bow
                case (byte) 6: {
@@ -235,13 +231,13 @@ public class CustomItems {
                      resave = true;
                   }
                   registryItem(location, new CustomFood(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtItem.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Food
                case (byte) 7: continue; // Potion
                case (byte) 8: {
                   registryItem(location, new CustomFishingRod(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtItem.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Fishing Rod
                default: {
@@ -251,7 +247,7 @@ public class CustomItems {
                         resave = true;
                      }
                      registryItem(location, new CustomItem(getProperty(nbtItem), nbtItem), names,
-                             nbtItem.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                             nbtItem.getBoolean("CreateDefaultFiles"), event);
                   }
                   break;
                } // 0: Simple
@@ -269,7 +265,7 @@ public class CustomItems {
                String location = CustomNpcs.MODID + ":custom_" + entry.getKey().getCustomName();
                if (!names.contains(location)) {
                   names.add(location);
-                  event.getForgeRegistry().register(location, entry.getValue());
+                  registrate(event, location, entry.getValue());
                }
             }
          }
@@ -277,10 +273,10 @@ public class CustomItems {
          for (Map.Entry<String, ICustomElement> entry : CustomBlocks.customfluid.entrySet()) {
             if (entry.getValue() instanceof CustomFluid fluid) {
                if (fluid.getBucket() instanceof BucketItem bucket) {
-                  event.getForgeRegistry().register(entry.getKey().replace("fluid_", "") + "_bucket", bucket);
+                  registrate(event, entry.getKey().replace("fluid_", "") + "_bucket", bucket);
                }
                if (fluid.getBottle() instanceof CustomBottleItem bottle) {
-                  event.getForgeRegistry().register(entry.getKey().replace("fluid_", "") + "_bottle", bottle);
+                  registrate(event, entry.getKey().replace("fluid_", "") + "_bottle", bottle);
                }
             }
          }
@@ -347,7 +343,7 @@ public class CustomItems {
       if (nbtProperties.contains("FireResistant", 1) && nbtProperties.getBoolean("FireResistant")) { properties.fireResistant(); }
       if (nbtProperties.contains("CanRepair", 1) && !nbtProperties.getBoolean("CanRepair")) { properties.setNoRepair(); }
       if (nbtProperties.contains("RepairItem", 8)) {
-         Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(nbtProperties.getString("RepairItem")));
+         Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(nbtProperties.getString("RepairItem")));
          if (item != null) { properties.craftRemainder(item); }
       }
 
@@ -358,7 +354,7 @@ public class CustomItems {
             CompoundTag nbt = list.getCompound(i);
             if (nbt.contains("UniverseId", 8) && nbt.contains("Name", 8)) {
                FeatureFlagRegistry.Builder b = new FeatureFlagRegistry.Builder(nbt.getString("UniverseId"));
-               featureFlags.add(b.create(new ResourceLocation(CustomNpcs.MODID, nbt.getString("Name"))));
+               featureFlags.add(b.create(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, nbt.getString("Name"))));
             }
          }
          if (!featureFlags.isEmpty()) { properties.requiredFeatures(featureFlags.toArray(new FeatureFlag[0])); }
@@ -378,7 +374,7 @@ public class CustomItems {
                CompoundTag nbt = list.getCompound(i);
                MobEffect effect = null;
                if (nbt.contains("Name", 8)) {
-                  effect = BuiltInRegistries.MOB_EFFECT.get(new ResourceLocation(nbt.getString("Name")));
+                  effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(nbt.getString("Name")));
                }
                if (effect == null && nbt.contains("Id", 3)) {
                   effect = switch (nbt.getInt("Id")) {
@@ -444,7 +440,7 @@ public class CustomItems {
       float damage = tier.contains("EntityDamage", 5) ? tier.getFloat("EntityDamage") : 0.0f;
       Ingredient ingredient;
       if (tier.contains("RepairItem", 10)) { ingredient = Ingredient.of(ItemStack.of(tier.getCompound("RepairItem"))); }
-      else if (tier.contains("RepairItemTag", 8)) { ingredient = Ingredient.of(TagKey.create(Registries.ITEM, new ResourceLocation(tier.getString("RepairItemTag")))); }
+      else if (tier.contains("RepairItemTag", 8)) { ingredient = Ingredient.of(TagKey.create(Registries.ITEM, Identifier.parse(tier.getString("RepairItemTag")))); }
       else { ingredient = Ingredient.of(ItemTags.PLANKS); }
 
       return new Tier() {
@@ -479,7 +475,7 @@ public class CustomItems {
 
    private static Item createItem(Block block) { return new ItemNpcBlock(block, new Properties()); }
 
-   private static void registryItem(String location, Item item, List<String> names, boolean defFiles, IForgeRegistry<Item> registry) {
+   private static void registryItem(String location, Item item, List<String> names, boolean defFiles, RegisterEvent event) {
       if (names.contains(location) || Item.getId(item) > 0 || !(item instanceof ICustomElement element)) {
          LogWriter.error("Attempt to load a registered item \"" + location + "\"");
          return;
@@ -492,7 +488,12 @@ public class CustomItems {
       LogWriter.info("Load Custom Item \"" + location + "\"");
       customitems.add(element);
       names.add(location);
-      registry.register(location, item);
+      registrate(event, location, item);
    }
 
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static void registrate(RegisterEvent event, Object name, Object value) {
+      Identifier id = name instanceof Identifier ? (Identifier) name : Identifier.parse(String.valueOf(name));
+      net.minecraft.core.Registry.register((net.minecraft.core.Registry) event.getRegistry(), id, value);
+   }
 }

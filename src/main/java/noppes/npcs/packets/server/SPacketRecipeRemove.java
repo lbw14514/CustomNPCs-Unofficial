@@ -1,9 +1,9 @@
 package noppes.npcs.packets.server;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.CustomNpcsPermissions;
@@ -18,9 +18,9 @@ import java.util.List;
 public class SPacketRecipeRemove extends PacketServerBasic {
 
    protected static int channelId;
-   private final ResourceLocation recipeId;
+   private final Identifier recipeId;
 
-   public SPacketRecipeRemove(ResourceLocation recipeIn) { recipeId = recipeIn; }
+   public SPacketRecipeRemove(Identifier recipeIn) { recipeId = recipeIn; }
 
    @Override
    public boolean requiresNpc() { return false; }

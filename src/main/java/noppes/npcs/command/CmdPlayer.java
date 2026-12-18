@@ -10,7 +10,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
@@ -315,7 +315,7 @@ public class CmdPlayer {
            if (skinData.isUrl()) { skin = "(URL) " + skinData.getUrl(); }
            else if (skinData.isLocation()) { skin = "(Location) " + skinData.getLocation(); }
            else {
-               ResourceLocation location = skinData.getLocation();
+               Identifier location = skinData.getLocation();
                if (location == null) { skin = "(Not set or create texture)"; }
                else { skin = "(Composite) " + skinData.getLocation(); }
            }

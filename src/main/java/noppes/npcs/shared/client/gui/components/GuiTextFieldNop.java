@@ -9,7 +9,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
@@ -609,16 +609,16 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       return false;
    }
 
-   public @Nonnull ResourceLocation getResourceLocation(@Nullable String domain) {
+   public @Nonnull Identifier getResourceLocation(@Nullable String domain) {
       if (domain == null || domain.isEmpty()) { domain = "minecraft"; }
-      if (isEmpty()) { return new ResourceLocation(domain, "empty"); }
+      if (isEmpty()) { return Identifier.fromNamespaceAndPath(domain, "empty"); }
       String value = getValue();
       if (resourceLocationType == 2 || !value.contains(":")) {
          String path = NoppesUtilServer.validPath(value);
          if (!path.equals(getValue())) { setValue(path); }
-         return new ResourceLocation(domain, path);
+         return Identifier.fromNamespaceAndPath(domain, path);
       }
-      ResourceLocation location = new ResourceLocation(NoppesUtilServer.validLocation(value));
+      Identifier location = Identifier.parse(NoppesUtilServer.validLocation(value));
       if (!location.toString().equals(getValue())) { setValue(location.toString()); }
       return location;
    }

@@ -64,7 +64,7 @@ public class SubGuiQuestEdit
       super.init();
       quest = NoppesUtilServer.getEditingQuest(player);
       quest.questInterface.fix();
-      tasksData = quest.questInterface.getKeys();
+      tasksData = quest.questInterface.keySet();
       NoppesUtilServer.setEditingQuest(player, quest);
       int x0 = guiLeft + 4;
       int x1 = guiLeft + 110;

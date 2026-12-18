@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.controllers.CobblemonHelper;
 import noppes.npcs.controllers.PixelmonHelper;
@@ -269,7 +269,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
                  .setPos(guiLeft + 120, guiTop + 20)
                  .setSize(120, 200)
                  .setList(CobblemonHelper.getTypes());
-         ResourceLocation rt = CobblemonHelper.getType(entity);
+         Identifier rt = CobblemonHelper.getType(entity);
          if (rt != null) { scrollIn.setSelected(rt.toString()); }
       }
 

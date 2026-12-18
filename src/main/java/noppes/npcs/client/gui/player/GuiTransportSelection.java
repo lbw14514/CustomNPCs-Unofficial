@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import noppes.npcs.CustomNpcs;
@@ -31,7 +31,7 @@ import javax.annotation.Nonnull;
 public class GuiTransportSelection extends GuiNPCInterface
         implements IScrollData, ICustomScrollListener {
 
-   protected final ResourceLocation resource = getResource("smallbg.png");
+   protected final Identifier resource = getResource("smallbg.png");
    protected GuiCustomScrollNop scroll;
 
    // New from Unofficial (BetaZavr)

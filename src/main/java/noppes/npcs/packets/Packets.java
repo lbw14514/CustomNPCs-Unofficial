@@ -2,7 +2,7 @@ package noppes.npcs.packets;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -405,7 +405,7 @@ public class Packets {
       if (!CHANNELS.containsKey(channelId)) {
          String newProtocol = PROTOCOL + "_" + channelId;
          CHANNELS.put(channelId,
-                 ChannelBuilder.named(new ResourceLocation(CustomNpcs.MODID, "packets_" + channelId))
+                 ChannelBuilder.named(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "packets_" + channelId))
                          .clientAcceptedVersions(newProtocol::equals)
                          .serverAcceptedVersions(newProtocol::equals)
                          .networkProtocolVersion(() -> newProtocol)

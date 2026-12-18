@@ -1,12 +1,14 @@
 package noppes.npcs.client.particles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.mojang.brigadier.StringReader;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
@@ -47,7 +49,7 @@ public class CustomParticleType extends ParticleType<CustomParticleType> impleme
 
     @Override
     public @Nonnull String writeToString() {
-        @Nullable ResourceLocation location = ForgeRegistries.PARTICLE_TYPES.getKey(this);
+        @Nullable Identifier location = BuiltInRegistries.PARTICLE_TYPE.getKey(this);
         return location != null ? location.toString() : "custom_particle";
     }
 

@@ -2,7 +2,7 @@ package noppes.npcs.client.controllers;
 
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.client.SkinUtil;
 import noppes.npcs.controllers.data.SkinData;
 
@@ -14,7 +14,7 @@ public class ClientSkinController {
       skinInfo.put(playerName, skinData);
    }
 
-   public static ResourceLocation getSkinForPlayer(String playerName) {
+   public static Identifier getSkinForPlayer(String playerName) {
       SkinData skin = skinInfo.get(playerName);
       return skin == null ? null : skin.getLocation();
    }

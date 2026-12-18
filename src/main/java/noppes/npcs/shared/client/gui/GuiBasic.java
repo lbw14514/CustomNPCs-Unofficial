@@ -20,12 +20,12 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.*;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.common.NeoForge;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.constants.GuiComponentType;
@@ -66,7 +66,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    public LocalPlayer player;
    public boolean drawDefaultBackground = true;
-   public ResourceLocation background = null;
+   public Identifier background = null;
    public Component title = Component.empty();
    public boolean closeOnEsc = true;
    public boolean hoverIsGame = false;
@@ -82,25 +82,25 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    public static final DecimalFormat df2 = new DecimalFormat("#.##");
    public static final DecimalFormat df3 = new DecimalFormat("#.###");
    public static final DecimalFormat df4 = new DecimalFormat("#.####");
-   public static final ResourceLocation MONEY = new ResourceLocation(CustomNpcs.MODID, "textures/item/coin_gold.png");
-   public static final ResourceLocation DONAT = new ResourceLocation(CustomNpcs.MODID, "textures/item/coin_donat.png");
-   public static final ResourceLocation INFO = getResource("info.png");
-   public static final ResourceLocation RESOURCE_SLOT = getResource("slot.png");
-   public static final ResourceLocation MENU_BUTTON = getResource("menubutton.png");
-   public static final ResourceLocation MENU_SIDE_BUTTON = getResource("menusidebutton.png");
-   public static final ResourceLocation MENU_TOP_BUTTON = getResource("menutopbutton.png");
-   public static final ResourceLocation ANIMATION_BUTTONS = getResource("animation/buttons.png");
-   public static final ResourceLocation ANIMATION_BUTTONS_SLOTS = getResource("animation/button_slots.png");
-   public static final ResourceLocation YDE_BUTTONS = getResource("animation/yde_buttons.png");
-   public static final ResourceLocation YDE_VERT_BUTTONS = getResource("animation/yde_vertical_buttons.png");
+   public static final Identifier MONEY = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/coin_gold.png");
+   public static final Identifier DONAT = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/coin_donat.png");
+   public static final Identifier INFO = getResource("info.png");
+   public static final Identifier RESOURCE_SLOT = getResource("slot.png");
+   public static final Identifier MENU_BUTTON = getResource("menubutton.png");
+   public static final Identifier MENU_SIDE_BUTTON = getResource("menusidebutton.png");
+   public static final Identifier MENU_TOP_BUTTON = getResource("menutopbutton.png");
+   public static final Identifier ANIMATION_BUTTONS = getResource("animation/buttons.png");
+   public static final Identifier ANIMATION_BUTTONS_SLOTS = getResource("animation/button_slots.png");
+   public static final Identifier YDE_BUTTONS = getResource("animation/yde_buttons.png");
+   public static final Identifier YDE_VERT_BUTTONS = getResource("animation/yde_vertical_buttons.png");
 
    // 3D compass
-   public static final Map<String, ResourceLocation> TEXTURES_COMPASS = new HashMap<>();
-   public static final ResourceLocation RESOURCE_COMPASS = new ResourceLocation(CustomNpcs.MODID + ":models/util/compass.obj");
+   public static final Map<String, Identifier> TEXTURES_COMPASS = new HashMap<>();
+   public static final Identifier RESOURCE_COMPASS = Identifier.parse(CustomNpcs.MODID + ":models/util/compass.obj");
 
    static {
-      TEXTURES_COMPASS.put("#material", new ResourceLocation(CustomNpcs.MODID, "util/compass"));
-      TEXTURES_COMPASS.put("#task", new ResourceLocation(CustomNpcs.MODID, "util/task_0"));
+      TEXTURES_COMPASS.put("#material", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/compass"));
+      TEXTURES_COMPASS.put("#task", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/task_0"));
    }
 
    protected final List<Component> hoverText = new ArrayList<>();
@@ -130,7 +130,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    }
 
    public void setBackground(String texture) {
-      background = new ResourceLocation(CustomNpcs.MODID, "textures/gui/" + texture);
+      background = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/" + texture);
       switch (texture) {
          case "bgfilled.png": {
             widthTexture = 256;
@@ -179,8 +179,8 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       }
    }
 
-   public static ResourceLocation getResource(String texture) {
-      return new ResourceLocation(CustomNpcs.MODID, "textures/gui/" + texture);
+   public static Identifier getResource(String texture) {
+      return Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/" + texture);
    }
 
    @Override
@@ -597,7 +597,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    public void setScreen(Screen gui) {
       ClientEvent.NextToGuiCustomNpcs event = new ClientEvent.NextToGuiCustomNpcs(NoppesUtilServer.getEditingNpc(player), this, gui);
-      MinecraftForge.EVENT_BUS.post(event);
+      NeoForge.EVENT_BUS.post(event);
       if (event.isCanceled()) { return; }
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       minecraft.setScreen(event.returnGui);
@@ -605,7 +605,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    public void setSubGui(Screen gui) {
       ClientEvent.SubGuiCustomNpcs event = new ClientEvent.SubGuiCustomNpcs(NoppesUtilServer.getEditingNpc(player), gui, wrapper.subgui);
-      MinecraftForge.EVENT_BUS.post(event);
+      NeoForge.EVENT_BUS.post(event);
       if (event.isCanceled()) { return; }
       if (event.returnGui != null) { LogWriter.debug("Open SubGUI - " + event.returnGui.getClass() + "; In " + getClass().getSimpleName()); }
       else if (wrapper.subgui != null) {

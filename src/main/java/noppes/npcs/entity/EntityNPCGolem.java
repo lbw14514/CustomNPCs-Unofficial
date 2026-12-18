@@ -1,5 +1,7 @@
 package noppes.npcs.entity;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -35,7 +37,7 @@ public class EntityNPCGolem extends EntityNPCInterface {
          this.addAdditionalSaveData(compound);
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, this.level());
          npc.readAdditionalSaveData(compound);
-         npc.modelData.setEntity(ForgeRegistries.ENTITY_TYPES.getKey(CustomEntities.entityNPCGolem));
+         npc.modelData.setEntity(BuiltInRegistries.ENTITY_TYPE.getKey(CustomEntities.entityNPCGolem));
          this.level().addFreshEntity(npc);
       }
 

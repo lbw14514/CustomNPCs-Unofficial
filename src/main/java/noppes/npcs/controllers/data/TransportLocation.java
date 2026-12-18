@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.CustomNPCsException;
@@ -34,8 +34,8 @@ public class TransportLocation implements ITransportLocation {
          id = compound.getInt("Id");
          pos = new BlockPos((int)compound.getDouble("PosX"), (int)compound.getDouble("PosY"), (int)compound.getDouble("PosZ"));
          type = compound.getInt("Type");
-         ResourceLocation location = ResourceLocation.tryParse(compound.getString("DimensionType"));
-         if (location == null) { location = new ResourceLocation("minecraft", "overworld"); }
+         Identifier location = Identifier.tryParse(compound.getString("DimensionType"));
+         if (location == null) { location = Identifier.fromNamespaceAndPath("minecraft", "overworld"); }
          dimension = ResourceKey.create(Registries.DIMENSION, location);
          name = compound.getString("Name");
 
@@ -97,7 +97,7 @@ public class TransportLocation implements ITransportLocation {
    // New from Unofficial (BetaZavr)
    @Override
    public void setPos(String dimensionId, int x, int y, int z) {
-      ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimensionId));
+      ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimensionId));
       if (CustomNpcs.Server != null && CustomNpcs.Server.getLevel(key) != null) {
          dimension = key;
          pos = new BlockPos(x, y, z);

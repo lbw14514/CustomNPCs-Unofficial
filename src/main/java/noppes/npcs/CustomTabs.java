@@ -3,12 +3,12 @@ package noppes.npcs;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.fluids.CustomFluid;
 import noppes.npcs.potions.CustomPotion;
@@ -70,7 +70,7 @@ public class CustomTabs {
                     }
                 }
             })
-            .withTabsBefore(new ResourceLocation(CustomNpcs.MODID, "cnpcs_tools"))
+            .withTabsBefore(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "cnpcs_tools"))
             .build();
     public static final CreativeModeTab ITEMS = CreativeModeTab.builder()
             .title(Component.translatable("tab.cnpcs.items"))
@@ -91,7 +91,7 @@ public class CustomTabs {
                     addPotion(output, holderLookup, Items.LINGERING_POTION);
                 });
             })
-            .withTabsBefore(new ResourceLocation(CustomNpcs.MODID, "cnpcs_blocks"))
+            .withTabsBefore(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "cnpcs_blocks"))
             .build();
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, CustomNpcs.MODID);

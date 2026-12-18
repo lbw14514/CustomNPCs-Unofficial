@@ -1,7 +1,9 @@
 package noppes.npcs.entity.data;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.api.entity.data.INPCRanged;
@@ -300,9 +302,9 @@ public class DataRanged implements INPCRanged {
       if (sound == null) {
          return null;
       } else {
-         ResourceLocation res = ResourceLocation.tryParse(sound);
-         SoundEvent ev = ForgeRegistries.SOUND_EVENTS.getValue(res);
-         return ev != null ? ev : SoundEvent.createVariableRangeEvent(res != null ? res : new ResourceLocation("minecraft", sound));
+         Identifier res = Identifier.tryParse(sound);
+         SoundEvent ev = BuiltInRegistries.SOUND_EVENT.getValue(res);
+         return ev != null ? ev : SoundEvent.createVariableRangeEvent(res != null ? res : Identifier.fromNamespaceAndPath("minecraft", sound));
       }
    }
 

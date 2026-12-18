@@ -10,10 +10,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.StringTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.shared.common.CommonUtil;
 
@@ -190,7 +190,7 @@ public class BlueprintUtil {
          for (short z = 0; z < sizeZ; ++z) {
             for (short x = 0; x < sizeX; ++x) {
                BlockState state = level.getBlockState(pos.offset(x, y, z));
-               ResourceLocation regName = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+               Identifier regName = BuiltInRegistries.BLOCK.getKey(state.getBlock());
                if (regName != null) {
                   if (!requiredMods.contains(regName.getNamespace())) { requiredMods.add(regName.getNamespace()); }
                }

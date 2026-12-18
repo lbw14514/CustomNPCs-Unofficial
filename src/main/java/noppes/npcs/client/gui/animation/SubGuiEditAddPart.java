@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.select.SubGuiTextureSelection;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
@@ -34,7 +34,7 @@ import java.util.List;
 
 public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterface implements ITextfieldListener {
 
-    protected static final ResourceLocation backResource = getResource("bgfilled.png");
+    protected static final Identifier backResource = getResource("bgfilled.png");
 
     public final AddedPartConfig addPart;
     public final PartConfig part;
@@ -694,24 +694,24 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             case 2: {
                 String text = textField.getValue();
                 if (text.isEmpty()) { addPart.objUp = null; }
-                else { addPart.objUp = new ResourceLocation(text); }
+                else { addPart.objUp = Identifier.parse(text); }
                 init();
                 break;
             } // obj up
             case 3: {
                 String text = textField.getValue();
                 if (text.isEmpty()) { addPart.objDown = null; }
-                else { addPart.objDown = new ResourceLocation(text); }
+                else { addPart.objDown = Identifier.parse(text); }
                 init();
                 break;
             } // obj up
             case 4: {
                 String text = textField.getValue();
                 if (text.isEmpty()) {
-                    addPart.location = new ResourceLocation(CustomNpcs.MODID, "textures/entity/humanmale/steve.png");
+                    addPart.location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/humanmale/steve.png");
                     textField.setValue(addPart.location.toString());
                 }
-                else { addPart.location = new ResourceLocation(text); }
+                else { addPart.location = Identifier.parse(text); }
                 init();
                 break;
             } // texture

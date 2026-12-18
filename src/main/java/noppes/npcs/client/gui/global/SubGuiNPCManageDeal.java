@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -48,14 +48,14 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
         implements ICustomScrollListener, ITextfieldListener {
 
     protected static final Random rnd = new Random();
-    protected final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/menubg.png");
+    protected final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/menubg.png");
     protected final Deal deal;
     protected final int[][] slotPoses = new int[10][2];
     protected GuiCustomScrollNop scroll;
-    protected ResourceLocation objCase;
+    protected Identifier objCase;
     public static Screen parent;
     //case
-    protected Map<String, ResourceLocation> materialTextures = new HashMap<>();
+    protected Map<String, Identifier> materialTextures = new HashMap<>();
     protected ParameterizedModel CHEST_FULL;
     protected ParameterizedModel CHEST_BODY;
     protected ParameterizedModel CHEST_TOP;

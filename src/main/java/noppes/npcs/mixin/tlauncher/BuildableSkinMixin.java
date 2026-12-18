@@ -2,7 +2,7 @@ package noppes.npcs.mixin.tlauncher;
 
 import com.google.common.base.MoreObjects;
 import com.mojang.authlib.GameProfile;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.client.controllers.ClientSkinController;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -21,7 +21,7 @@ public class BuildableSkinMixin {
             cancellable = true,
             remap = false
     )
-    private static void registerSkinTexture(GameProfile profile, CallbackInfoReturnable<ResourceLocation> cir) {
+    private static void registerSkinTexture(GameProfile profile, CallbackInfoReturnable<Identifier> cir) {
         cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(profile.getName()), cir.getReturnValue()));
     }
 

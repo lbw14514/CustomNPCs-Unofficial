@@ -12,15 +12,15 @@ import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.recipebook.PlaceRecipe;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.AbstractFurnaceMenu;
 import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.common.crafting.IShapedRecipe;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.data.RecipeCarpentry;
@@ -36,7 +36,7 @@ import java.util.List;
 @OnlyIn(Dist.CLIENT)
 public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
 
-    protected static final ResourceLocation RECIPE_BOOK_LOCATION = new ResourceLocation("textures/gui/recipe_book.png");
+    protected static final Identifier RECIPE_BOOK_LOCATION = Identifier.parse("textures/gui/recipe_book.png");
     protected static final int MAX_ROW = 4;
     protected static final int MAX_ROW_LARGE = 5;
     protected static final float ITEM_RENDER_SCALE = 0.375F;
@@ -52,7 +52,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
     protected boolean isFurnaceMenu;
 
     // New from Unofficial (BetaZavr)
-    protected static final ResourceLocation CUSTOM_RECIPE_BOOK_LOCATION = new ResourceLocation(CustomNpcs.MODID, "textures/gui/recipe_book.png");
+    protected static final Identifier CUSTOM_RECIPE_BOOK_LOCATION = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/recipe_book.png");
 
     @Override
     public void init(@Nonnull Minecraft minecraftIn, @Nonnull RecipeCollection collectionIn,

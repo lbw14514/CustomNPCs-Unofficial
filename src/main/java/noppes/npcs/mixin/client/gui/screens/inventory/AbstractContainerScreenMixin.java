@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Rarity;
 import noppes.npcs.CustomNpcs;
@@ -24,12 +24,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class AbstractContainerScreenMixin {
 
     @Unique
-    private static final ResourceLocation[] NPCS$RARITY_LOCATIONS = new ResourceLocation[] {
-            new ResourceLocation(CustomNpcs.MODID, "textures/item/rarity/0.png"),
-            new ResourceLocation(CustomNpcs.MODID, "textures/item/rarity/1.png"),
-            new ResourceLocation(CustomNpcs.MODID, "textures/item/rarity/2.png"),
-            new ResourceLocation(CustomNpcs.MODID, "textures/item/rarity/3.png"),
-            new ResourceLocation(CustomNpcs.MODID, "textures/item/rarity/4.png")
+    private static final Identifier[] NPCS$RARITY_LOCATIONS = new Identifier[] {
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/rarity/0.png"),
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/rarity/1.png"),
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/rarity/2.png"),
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/rarity/3.png"),
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/item/rarity/4.png")
     };
 
     @Inject(at = {@At("RETURN")}, method = {"findSlot"}, cancellable = true)

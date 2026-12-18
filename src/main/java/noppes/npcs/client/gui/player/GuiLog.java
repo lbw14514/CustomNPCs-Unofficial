@@ -20,7 +20,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -62,14 +62,14 @@ public class GuiLog
         extends GuiNPCInterface
         implements ISliderListener, ITextfieldListener, IGuiData {
 
-   protected static final Map<Integer, ResourceLocation> ql = new TreeMap<>();
-   protected static final ResourceLocation killIcon = new ResourceLocation("textures/entity/skeleton/skeleton.png");
-   public static final ResourceLocation BOOK_TEXTURE = new ResourceLocation("textures/gui/book.png");
+   protected static final Map<Integer, Identifier> ql = new TreeMap<>();
+   protected static final Identifier killIcon = Identifier.parse("textures/entity/skeleton/skeleton.png");
+   public static final Identifier BOOK_TEXTURE = Identifier.parse("textures/gui/book.png");
 
    static {
       ql.clear();
       for (int i = 0; i < 6; i++) {
-         ql.put(i, new ResourceLocation(CustomNpcs.MODID, "textures/quest/log/q_log_" + i + ".png"));
+         ql.put(i, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest/log/q_log_" + i + ".png"));
       }
    }
 
@@ -289,9 +289,9 @@ public class GuiLog
       if (ClientEventHandler.COMPASS_ARROW_22 == null) { ClientEventHandler.COMPASS_ARROW_22 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
               Collections.singletonList("arrow_22"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
       if (!ClientEventHandler.COMPASS_FASE.containsKey(type)) {
-         Map<String, ResourceLocation> m = new HashMap<>();
-         m.put("#material", new ResourceLocation(CustomNpcs.MODID, "util/compass"));
-         m.put("#task", new ResourceLocation(CustomNpcs.MODID, "util/task_" + type));
+         Map<String, Identifier> m = new HashMap<>();
+         m.put("#material", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/compass"));
+         m.put("#task", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/task_" + type));
          ClientEventHandler.COMPASS_FASE.put(type, ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                  Collections.singletonList("fase"), m,  false, 0));
       }

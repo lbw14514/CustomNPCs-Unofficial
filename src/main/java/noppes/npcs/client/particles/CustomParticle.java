@@ -5,11 +5,11 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.EventHooks;
 import noppes.npcs.NoppesUtilServer;
@@ -35,8 +35,8 @@ import java.util.Objects;
 public class CustomParticle extends TextureSheetParticle implements ICustomElement, ICustomParticle {
 
     public final @Nonnull CompoundTag nbtData;
-    public @Nonnull ResourceLocation texture;
-    public @Nullable ResourceLocation obj;
+    public @Nonnull Identifier texture;
+    public @Nullable Identifier obj;
     public ParameterizedModel objModel;
 
     protected float rollX;
@@ -51,7 +51,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
         String name = NoppesUtilServer.validPath(nbtParticle.contains("Texture", 8) ?
                 nbtParticle.getString("Texture") :
                 nbtParticle.getString("RegistryName"));
-        texture = new ResourceLocation(CustomNpcs.MODID, "textures/particle/" + name + ".png");
+        texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + name + ".png");
 
         friction = 0.7F;
         gravity = 0.25F;
@@ -224,7 +224,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
     @Override
     public void setObj(String objPath) {
         if (objPath == null) { obj = null; }
-        else { obj = new ResourceLocation(objPath); }
+        else { obj = Identifier.parse(objPath); }
         objModel = null;
     }
 
@@ -240,8 +240,8 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
 
     @Override
     public void setTexture(String textureIn) {
-        if (textureIn == null) { texture = new ResourceLocation(CustomNpcs.MODID, "textures/particle/" + nbtData.getString("Texture") + ".png"); }
-        else { texture = new ResourceLocation(textureIn); }
+        if (textureIn == null) { texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + nbtData.getString("Texture") + ".png"); }
+        else { texture = Identifier.parse(textureIn); }
     }
 
     @Override

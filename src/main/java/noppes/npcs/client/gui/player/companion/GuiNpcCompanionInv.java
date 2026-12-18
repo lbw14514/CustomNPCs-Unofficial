@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.player.companion;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCompanion> {
 
-   protected final ResourceLocation resource = getResource("companioninv.png");
+   protected final Identifier resource = getResource("companioninv.png");
    protected final RoleCompanion role;
 
    public GuiNpcCompanionInv(ContainerNPCCompanion container, Inventory inv, Component titleIn) {

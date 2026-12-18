@@ -1,12 +1,11 @@
 package noppes.npcs.client;
 
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
@@ -22,7 +21,6 @@ import noppes.npcs.client.renderer.blocks.*;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(
-   bus = Bus.MOD,
    modid = CustomNpcs.MODID,
    value = {Dist.CLIENT}
 )

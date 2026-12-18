@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import noppes.npcs.entity.EntityNPCInterface;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,7 +24,7 @@ public class LayerNpcCloak<T extends EntityNPCInterface, M extends HumanoidModel
    public void render(PoseStack mStack, MultiBufferSource typeBuffer, int lightMapUV, float limbSwing, float limbSwingAmount, float partialTicks, float age, float netHeadYaw, float headPitch) {
       if (npc.textureCloakLocation == null) {
          if (npc.display.getCapeTexture() == null || npc.display.getCapeTexture().isEmpty() || !(base instanceof PlayerModel)) { return; }
-         npc.textureCloakLocation = ResourceLocation.tryParse(npc.display.getCapeTexture());
+         npc.textureCloakLocation = Identifier.tryParse(npc.display.getCapeTexture());
       }
       ItemStack chestStack = npc.getItemBySlot(EquipmentSlot.CHEST);
       if (!chestStack.is(Items.ELYTRA)) {

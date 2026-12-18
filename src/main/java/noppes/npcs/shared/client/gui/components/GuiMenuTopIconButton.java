@@ -11,7 +11,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import noppes.npcs.shared.client.gui.GuiBasic;
@@ -21,7 +21,7 @@ import javax.annotation.Nonnull;
 
 public class GuiMenuTopIconButton extends GuiMenuTopButton {
 
-   private static final ResourceLocation resource = new ResourceLocation("textures/gui/container/creative_inventory/tabs.png");
+   private static final Identifier resource = Identifier.parse("textures/gui/container/creative_inventory/tabs.png");
    protected final ItemStack item;
 
    public GuiMenuTopIconButton(IGuiInterface gui, int id, Object label, int x, int y, @Nonnull ItemStack itemIn) {

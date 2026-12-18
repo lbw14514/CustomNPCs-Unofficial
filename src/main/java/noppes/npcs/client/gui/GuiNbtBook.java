@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
@@ -10,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ItemFrame;
@@ -77,13 +79,13 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
       if (stack != null) {
          h = 118;
          scroll.setSize(188, h - 20);
-         addLabel(11, guiLeft + 60, guiTop + 6, "id: \"" + ForgeRegistries.ITEMS.getKey(stack.getItem()) + "\"");
+         addLabel(11, guiLeft + 60, guiTop + 6, "id: \"" + BuiltInRegistries.ITEM.getKey(stack.getItem()) + "\"");
          addButton(1, guiLeft + 38, guiTop + 144, "gui.copy").setSize(180, 20);
          setObjectToScroll(stack);
       }
       else if (state != null) {
          addLabel(11, guiLeft + 60, guiTop + 6, "x: " + pos.getX() + ", y: " + pos.getY() + ", z: " + pos.getZ());
-         addLabel(12, guiLeft + 60, guiTop + 16, "id: " + ForgeRegistries.BLOCKS.getKey(state.getBlock()));
+         addLabel(12, guiLeft + 60, guiTop + 16, "id: " + BuiltInRegistries.BLOCK.getKey(state.getBlock()));
          addLabel(13, guiLeft + 60, guiTop + 26, "meta: " + Block.getId(state));
          setObjectToScroll(state);
       }
@@ -91,7 +93,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
          h = 140;
          scroll.setSize(188, h - 20);
          String name;
-         ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+         Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
          if (key == null) {
             name = "Not registered name!";
             onlyClient = true;
@@ -218,7 +220,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
             drawNpc(graphics, entity, x, y, s, 0, 0, entity instanceof LivingEntity ? 0 : 1);
             matrixStack.translate(0.0f, 0.0f, 1.0f);
             int color = 0xFF808080;
-            if (ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()) == null) { color = 0xFFFF4040; }
+            if (BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()) == null) { color = 0xFFFF4040; }
             graphics.fill(guiLeft + 5, guiTop + 11, guiLeft + 55, guiTop + 97, color);
             graphics.fill(guiLeft + 6, guiTop + 12, guiLeft + 54, guiTop + 96, 0xFF000000);
             matrixStack.popPose();

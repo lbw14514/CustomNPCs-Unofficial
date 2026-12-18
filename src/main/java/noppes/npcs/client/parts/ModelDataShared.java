@@ -6,7 +6,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.constants.BodyPart;
@@ -21,7 +21,7 @@ public abstract class ModelDataShared {
    public ModelPartConfig leg2 = new ModelPartConfig();
    public ModelPartConfig head = new ModelPartConfig();
 
-   protected ResourceLocation entityName = null;
+   protected Identifier entityName = null;
    public LivingEntity entity;
    public CompoundTag extra = new CompoundTag();
    public ListTag oldPartData = new ListTag();
@@ -66,7 +66,7 @@ public abstract class ModelDataShared {
 
    public void load(CompoundTag compound) {
       String rl = compound.getString("EntityName");
-      setEntity(rl.isEmpty() ? null : ResourceLocation.tryParse(rl));
+      setEntity(rl.isEmpty() ? null : Identifier.tryParse(rl));
       arm1.load(compound.getCompound("ArmsConfig"));
       arm2.load(compound.getCompound("Arms2Config"));
       body.load(compound.getCompound("BodyConfig"));
@@ -192,14 +192,14 @@ public abstract class ModelDataShared {
       }
    }
 
-   public void setEntity(ResourceLocation entityNameIn) {
-      if (new ResourceLocation(CustomNpcs.MODID, "customnpc").equals(entityNameIn)) { entityNameIn = null; }
+   public void setEntity(Identifier entityNameIn) {
+      if (Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "customnpc").equals(entityNameIn)) { entityNameIn = null; }
       entityName = entityNameIn;
       clearEntity();
       extra = new CompoundTag();
    }
 
-   public ResourceLocation getEntityName() {
+   public Identifier getEntityName() {
       return entityName;
    }
 

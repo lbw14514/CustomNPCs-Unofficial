@@ -1,10 +1,12 @@
 package noppes.npcs.api.constants;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.NotNull;
 
@@ -43,7 +45,7 @@ public enum ParticleType {
       public void writeToNetwork(@NotNull FriendlyByteBuf buffer) { }
 
       public @NotNull String writeToString() {
-         ResourceLocation registerName = ForgeRegistries.PARTICLE_TYPES.getKey(ParticleTypes.DUST);
+         Identifier registerName = BuiltInRegistries.PARTICLE_TYPE.getKey(ParticleTypes.DUST);
          return registerName != null ? registerName.toString() : "null";
       }
 

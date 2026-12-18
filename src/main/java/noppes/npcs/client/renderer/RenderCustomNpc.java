@@ -25,7 +25,7 @@ import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -238,11 +238,11 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 
 	@Override
 	protected RenderType getRenderType(@Nonnull T entityIn, boolean isNorman, boolean isTranslucent, boolean isOutline) {
-		ResourceLocation resourcelocation = getTextureLocation(entityIn);
+		Identifier Identifier = getTextureLocation(entityIn);
 		if (isNorman && model == renderModel) {
-			return otherModel.renderType(resourcelocation);
+			return otherModel.renderType(Identifier);
 		} else {
-			return entity == null ? model.renderType(resourcelocation) : super.getRenderType(entityIn, isNorman, isTranslucent, isOutline);
+			return entity == null ? model.renderType(Identifier) : super.getRenderType(entityIn, isNorman, isTranslucent, isOutline);
 		}
 	}
 

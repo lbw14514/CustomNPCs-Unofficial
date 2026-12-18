@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.renderer;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemModelShaper;
 import net.minecraft.client.resources.model.BakedModel;
@@ -28,7 +30,7 @@ public class ItemModelMesherMixin {
          if (scriptedWrapper == ItemStackWrapper.AIR) { return; }
          Item item = null;
          if (scriptedWrapper.texture != null) {
-            item = ForgeRegistries.ITEMS.getValue(scriptedWrapper.texture);
+            item = BuiltInRegistries.ITEM.getValue(scriptedWrapper.texture);
          }
          if (item == null) {
             item = CustomItems.scripted_item;

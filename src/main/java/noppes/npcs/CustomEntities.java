@@ -2,7 +2,7 @@ package noppes.npcs;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -10,13 +10,10 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType.Builder;
 import net.minecraft.world.entity.EntityType.EntityFactory;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.registries.ForgeRegistries.Keys;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import noppes.npcs.entity.EntityChairMount;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPC64x32;
@@ -30,7 +27,7 @@ import noppes.npcs.entity.EntityNpcPony;
 import noppes.npcs.entity.EntityNpcSlime;
 import noppes.npcs.entity.EntityProjectile;
 
-@EventBusSubscriber(bus = Bus.MOD, modid = CustomNpcs.MODID)
+@EventBusSubscriber(modid = CustomNpcs.MODID)
 public class CustomEntities {
 
    public static EntityType<? extends EntityNPCInterface> entityNpcPony;
@@ -48,20 +45,20 @@ public class CustomEntities {
 
    @SubscribeEvent
    public static void registerEntities(RegisterEvent event) {
-      if (event.getRegistryKey() == Keys.ENTITY_TYPES && event.getForgeRegistry() != null) {
+      if (event.getRegistryKey() == net.minecraft.core.registries.Registries.ENTITY_TYPE && event.getRegistry() != null) {
          CustomNpcs.debugData.start("Mod");
          types.clear();
-         registerNpc(event.getForgeRegistry(),"npcpony", EntityNpcPony::new);
-         registerNpc(event.getForgeRegistry(), "npccrystal", EntityNpcCrystal::new);
-         registerNpc(event.getForgeRegistry(), "npcslime", EntityNpcSlime::new);
-         registerNpc(event.getForgeRegistry(), "npcdragon", EntityNpcDragon::new);
-         registerNpc(event.getForgeRegistry(), "npcgolem", EntityNPCGolem::new);
-         registerNpc(event.getForgeRegistry(), "customnpc", EntityCustomNpc::new);
-         registerNpc(event.getForgeRegistry(), "customnpc64x32", EntityNPC64x32::new);
-         registerNpc(event.getForgeRegistry(), "customnpcalex", EntityNpcAlex::new);
-         registerNpc(event.getForgeRegistry(), "customnpcclassic", EntityNpcClassicPlayer::new);
-         registerNewEntity(event.getForgeRegistry(), "customnpcchairmount", EntityChairMount::new, 10, false, 0.001F, 0.001F);
-         registerNewEntity(event.getForgeRegistry(), "customnpcprojectile", EntityProjectile::new, 20, true, 0.5F, 0.5F);
+         registerNpc(event.getRegistry(),"npcpony", EntityNpcPony::new);
+         registerNpc(event.getRegistry(), "npccrystal", EntityNpcCrystal::new);
+         registerNpc(event.getRegistry(), "npcslime", EntityNpcSlime::new);
+         registerNpc(event.getRegistry(), "npcdragon", EntityNpcDragon::new);
+         registerNpc(event.getRegistry(), "npcgolem", EntityNPCGolem::new);
+         registerNpc(event.getRegistry(), "customnpc", EntityCustomNpc::new);
+         registerNpc(event.getRegistry(), "customnpc64x32", EntityNPC64x32::new);
+         registerNpc(event.getRegistry(), "customnpcalex", EntityNpcAlex::new);
+         registerNpc(event.getRegistry(), "customnpcclassic", EntityNpcClassicPlayer::new);
+         registerNewEntity(event.getRegistry(), "customnpcchairmount", EntityChairMount::new, 10, false, 0.001F, 0.001F);
+         registerNewEntity(event.getRegistry(), "customnpcprojectile", EntityProjectile::new, 20, true, 0.5F, 0.5F);
          CustomNpcs.debugData.end("Mod");
       }
    }
@@ -76,17 +73,17 @@ public class CustomEntities {
    }
 
    @SuppressWarnings("unchecked")
-   private static <T extends EntityNPCInterface> void registerNpc(IForgeRegistry<EntityType<?>> registry, String name, EntityFactory<T> factoryIn) {
+   private static <T extends EntityNPCInterface> void registerNpc(RegisterEvent event, String name, EntityFactory<T> factoryIn) {
       Builder<?> builder = Builder.of(factoryIn, MobCategory.CREATURE);
       builder.setTrackingRange(10);
       builder.setUpdateInterval(3);
       builder.setShouldReceiveVelocityUpdates(false);
       builder.clientTrackingRange(10);
       builder.sized(1.0F, 1.0F);
-      ResourceLocation registryName = new ResourceLocation(CustomNpcs.MODID, name);
-      EntityType<?> type = builder.build(registryName.toString());
+      Identifier registryName = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
+      EntityType<?> type = builder.build(ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, registryName));
       types.add((EntityType<? extends LivingEntity>) type);
-      registry.register(registryName, type);
+      registrate(event, registryName, type);
       switch (name) {
          case "npcpony": entityNpcPony = (EntityType<? extends EntityNPCInterface>) type; break;
          case "npccrystal": entityNpcCrystal = (EntityType<? extends EntityNPCInterface>) type; break;
@@ -99,25 +96,30 @@ public class CustomEntities {
          case "customnpcclassic": entityNpcClassicPlayer = (EntityType<? extends EntityNPCInterface>) type; break;
       }
       if (CustomNpcs.FixUpdateFromPre_1_12) {
-         registryName = ResourceLocation.tryParse(CustomNpcs.MODID + "." + name);
-         if (registryName != null) { registry.register(registryName, builder.build(registryName.toString())); }
+         registryName = Identifier.tryParse(CustomNpcs.MODID + "." + name);
+         if (registryName != null) { registrate(event, registryName, builder.build(ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, registryName))); }
       }
    }
 
    @SuppressWarnings("unchecked")
-   private static <T extends Entity> void registerNewEntity(IForgeRegistry<EntityType<?>> registry, String name, EntityFactory<T> factoryIn, int update, boolean velocity, float width, float height) {
+   private static <T extends Entity> void registerNewEntity(RegisterEvent event, String name, EntityFactory<T> factoryIn, int update, boolean velocity, float width, float height) {
       Builder<?> builder = Builder.of(factoryIn, MobCategory.MISC);
       builder.setTrackingRange(64);
       builder.setUpdateInterval(update);
       builder.setShouldReceiveVelocityUpdates(velocity);
       builder.sized(width, height);
       builder.clientTrackingRange(4);
-      ResourceLocation registryName = new ResourceLocation(CustomNpcs.MODID, name);
-      EntityType<?> type = builder.build(registryName.toString());
-      registry.register(registryName, type);
+      Identifier registryName = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
+      EntityType<?> type = builder.build(ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, registryName));
+      registrate(event, registryName, type);
       switch (name) {
          case "customnpcchairmount": entityChairMount = (EntityType<? extends EntityNPCInterface>) type; break;
          case "customnpcprojectile": entityProjectile = (EntityType<? extends ThrowableProjectile>) type; break;
       }
+   }
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static void registrate(RegisterEvent event, Object name, Object value) {
+      Identifier id = name instanceof Identifier ? (Identifier) name : Identifier.parse(String.valueOf(name));
+      net.minecraft.core.Registry.register((net.minecraft.core.Registry) event.getRegistry(), id, value);
    }
 }

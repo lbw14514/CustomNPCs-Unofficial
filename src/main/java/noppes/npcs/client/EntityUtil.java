@@ -1,11 +1,13 @@
 package noppes.npcs.client;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.HashMap;
 import java.util.List;
 
 import net.minecraft.network.syncher.SynchedEntityData.DataItem;
 import net.minecraft.network.syncher.SynchedEntityData.DataValue;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -146,7 +148,7 @@ public class EntityUtil {
    public static HashMap<EntityType<? extends Entity>, Class<? extends Entity>> getAllEntitiesClasses(Level level) {
       if (!entityClasses.isEmpty()) { return entityClasses; }
       HashMap<EntityType<? extends Entity>, Class<? extends Entity>> data = new HashMap<>();
-      for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
          try {
             Entity e = ent.create(level);
             if (e != null) {
@@ -159,14 +161,14 @@ public class EntityUtil {
       return data;
    }
 
-   public static HashMap<String, ResourceLocation> getAllEntities(Level level, boolean withNpcs) {
-      HashMap<String, ResourceLocation> data = new HashMap<>();
-      for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+   public static HashMap<String, Identifier> getAllEntities(Level level, boolean withNpcs) {
+      HashMap<String, Identifier> data = new HashMap<>();
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
          try {
             Entity e = ent.create(level);
             if (e != null) {
                if (LivingEntity.class.isAssignableFrom(e.getClass()) && (withNpcs || !EntityNPCInterface.class.isAssignableFrom(e.getClass()))) {
-                  data.put(ent.getDescriptionId(), ForgeRegistries.ENTITY_TYPES.getKey(ent));
+                  data.put(ent.getDescriptionId(), BuiltInRegistries.ENTITY_TYPE.getKey(ent));
                }
                e.discard();
             }

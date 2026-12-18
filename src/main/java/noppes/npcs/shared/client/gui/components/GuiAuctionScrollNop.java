@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -228,7 +228,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
         if (data.isEmpty()) { filterAndSort(EnumAuctionSortType.DATE, true); }
         if (listener instanceof IGuiInterface gui) {
             GuiButtonNop button = gui.getButton(300);
-            ResourceLocation bt = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + auction.getTextureType() + ".png");
+            Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + auction.getTextureType() + ".png");
             int yPos = y + height - 15;
             // sort name
             if (button == null) { button = gui.addButton(300, x + 2, yPos, "gui.sort").setHoverTexts("auction.hover.sort"); }

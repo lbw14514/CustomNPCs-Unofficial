@@ -1,8 +1,8 @@
 package noppes.npcs.client.model;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.client.model.animation.AddedPartConfig;
 import noppes.npcs.constants.EnumParts;
 
@@ -57,9 +57,9 @@ public class ModelRendererAlt {
     public boolean isArmor = false;
 
     // Custom
-    public ResourceLocation textureLocation = null;
-    public ResourceLocation objLocationUp = null;
-    public ResourceLocation objLocationDown = null;
+    public Identifier textureLocation = null;
+    public Identifier objLocationUp = null;
+    public Identifier objLocationDown = null;
 
     // Color tinting
     private final float r = 1.0f;

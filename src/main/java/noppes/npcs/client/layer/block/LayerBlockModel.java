@@ -1,7 +1,7 @@
 package noppes.npcs.client.layer.block;
 
 import net.minecraft.nbt.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -29,9 +29,9 @@ public class LayerBlockModel implements ILayerBlockModel {
     // block
     protected BlockWrapper blockModel = BlockWrapper.AIR;
     // obg
-    protected ResourceLocation objModel = null;
+    protected Identifier objModel = null;
     protected List<String> objVisibleMeshes = new ArrayList<>();
-    protected Map<String, ResourceLocation> objMaterialsReplase = new HashMap<>();
+    protected Map<String, Identifier> objMaterialsReplase = new HashMap<>();
     // box
     protected AABB aabb = Shapes.block().bounds();
 
@@ -72,7 +72,7 @@ public class LayerBlockModel implements ILayerBlockModel {
         for (String mesh : objVisibleMeshes) { ovm.add(StringTag.valueOf(mesh)); }
         nbtLayer.put("OBJVisibleMeshes", ovm);
         ListTag omr = new ListTag();
-        for (Map.Entry<String, ResourceLocation> entry : objMaterialsReplase.entrySet()) {
+        for (Map.Entry<String, Identifier> entry : objMaterialsReplase.entrySet()) {
             CompoundTag nbt = new CompoundTag();
             nbt.putString("K", entry.getKey());
             nbt.putString("V", entry.getValue().toString());
@@ -118,7 +118,7 @@ public class LayerBlockModel implements ILayerBlockModel {
             blockModel = BlockWrapper.of(nbt.getMCNBT().getCompound("BlockModel"));
         }
         // OBJ
-        if (nbtLayer.contains("OBJModel", 8)) { objModel = new ResourceLocation(nbtLayer.getString("OBJModel")); }
+        if (nbtLayer.contains("OBJModel", 8)) { objModel = Identifier.parse(nbtLayer.getString("OBJModel")); }
         objVisibleMeshes.clear();
         ListTag ovm = nbtLayer.getList("OBJVisibleMeshes", 8);
         for (int i = 0; i < ovm.size(); i++) { objVisibleMeshes.add(ovm.getString(i)); }
@@ -126,7 +126,7 @@ public class LayerBlockModel implements ILayerBlockModel {
         ListTag omr = nbtLayer.getList("OBJVisibleMeshes", 10);
         for (int i = 0; i < omr.size(); i++) {
             CompoundTag mcNbt = omr.getCompound(i);
-            objMaterialsReplase.put(mcNbt.getString("K"), new ResourceLocation(NoppesUtilServer.validLocation(mcNbt.getString("V"))));
+            objMaterialsReplase.put(mcNbt.getString("K"), Identifier.parse(NoppesUtilServer.validLocation(mcNbt.getString("V"))));
         }
         // box
         ListTag box = nbtLayer.getList("AABB", 6);
@@ -167,7 +167,7 @@ public class LayerBlockModel implements ILayerBlockModel {
     public List<String> getOBJVisibleMeshes() { return objVisibleMeshes; }
 
     @Override
-    public Map<String, ResourceLocation> getOBJMaterialsReplase() { return objMaterialsReplase; }
+    public Map<String, Identifier> getOBJMaterialsReplase() { return objMaterialsReplase; }
 
     @Override
     public float getOffset(int axis) {
@@ -236,17 +236,17 @@ public class LayerBlockModel implements ILayerBlockModel {
     public void setOBJModel(String path) {
         itemModel = ItemStackWrapper.AIR;
         blockModel = BlockWrapper.AIR;
-        objModel = new ResourceLocation(NoppesUtilServer.validLocation(path));
+        objModel = Identifier.parse(NoppesUtilServer.validLocation(path));
         objVisibleMeshes = new ArrayList<>();
         objMaterialsReplase = new HashMap<>();
         tile.needsClientUpdate = true;
     }
 
     @Override
-    public void setOBJModel(String path, List<String> meshes,  Map<String, ResourceLocation> materials) {
+    public void setOBJModel(String path, List<String> meshes,  Map<String, Identifier> materials) {
         itemModel = ItemStackWrapper.AIR;
         blockModel = BlockWrapper.AIR;
-        objModel = new ResourceLocation(NoppesUtilServer.validLocation(path));
+        objModel = Identifier.parse(NoppesUtilServer.validLocation(path));
         objVisibleMeshes = meshes;
         objMaterialsReplase = materials;
         tile.needsClientUpdate = true;

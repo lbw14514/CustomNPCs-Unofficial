@@ -1,13 +1,15 @@
 package noppes.npcs.packets.server;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.CustomNpcsPermissions;
@@ -103,8 +105,8 @@ public class SPacketToolMounter extends PacketServerBasic {
             if (entity != null) { entity.startRiding(data.mounted, true); }
          }
          else if (type == 2) {
-            ResourceLocation loc = EntityUtil.getAllEntities(player.level(), false).get(name);
-            EntityType<?> t = ForgeRegistries.ENTITY_TYPES.getValue(loc);
+            Identifier loc = EntityUtil.getAllEntities(player.level(), false).get(name);
+            EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.getValue(loc);
             if (t != null) {
                entity = t.create(player.level());
                if (entity != null) {

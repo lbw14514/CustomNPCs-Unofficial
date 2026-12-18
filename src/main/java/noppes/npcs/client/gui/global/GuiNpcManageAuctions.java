@@ -9,7 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import noppes.npcs.CustomNpcs;
@@ -344,9 +344,9 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
         super.renderBackground(graphics);
         if (select != null) {
             int type = select.getTextureType();
-            ResourceLocation bg = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/background_" + type + ".png");
-            ResourceLocation bt = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + type + ".png");
-            ResourceLocation st = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/inventory_" + type + ".png");
+            Identifier bg = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/background_" + type + ".png");
+            Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + type + ".png");
+            Identifier st = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/inventory_" + type + ".png");
             // background
             PoseStack matrixStack = graphics.pose();
             matrixStack.pushPose();

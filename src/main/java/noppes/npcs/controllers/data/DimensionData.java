@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nonnull;
@@ -28,7 +28,7 @@ public class DimensionData {
         isLoad = compound.getBoolean("loaded");
         spawnPos = BlockPos.of(compound.getLong("pos"));
         spawnAngle = compound.getFloat("angle");
-        dimensionId = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("id")));
+        dimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("id")));
     }
 
     public CompoundTag save() {

@@ -18,7 +18,7 @@ public interface ICustomGui extends IComponentsWrapper {
 
    void setClosesOnEsc(@ParamName("bo") boolean bo);
 
-   void setBackgroundTexture(@ParamName("resourceLocation") String resourceLocation);
+   void setBackgroundTexture(@ParamName("Identifier") String Identifier);
 
    void update();
 

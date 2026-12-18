@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -93,7 +93,7 @@ public class BorderController implements IBorderHandler {
         return regs.toArray(new Zone3D[0]);
     }
 
-    public List<Zone3D> getRegionsInWorld(ResourceLocation location) {
+    public List<Zone3D> getRegionsInWorld(Identifier location) {
         List<Zone3D> regs = new ArrayList<>();
         for (Zone3D reg : regions.values()) {
             if (reg.dimension.equals(location)) { regs.add(reg); }

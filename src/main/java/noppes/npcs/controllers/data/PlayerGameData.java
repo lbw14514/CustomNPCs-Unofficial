@@ -5,7 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import noppes.npcs.api.handler.data.IPlayerData;
 import noppes.npcs.controllers.MarcetController;
@@ -22,7 +22,7 @@ public class PlayerGameData implements IPlayerData {
     public static class FollowerSet {
 
         public UUID id;
-        public ResourceLocation dimId;
+        public Identifier dimId;
         public EntityNPCInterface npc;
 
         public FollowerSet(EntityNPCInterface npcIn) {
@@ -33,7 +33,7 @@ public class PlayerGameData implements IPlayerData {
 
         public FollowerSet(CompoundTag nbt) {
             id = UUID.fromString(nbt.getString("UUID"));
-            dimId = new ResourceLocation(nbt.getString("DimID"));
+            dimId = Identifier.parse(nbt.getString("DimID"));
         }
 
     }
@@ -73,7 +73,7 @@ public class PlayerGameData implements IPlayerData {
             if (gameNbt.contains("LoginPos", 9) && gameNbt.getList("LoginPos", 6).size() > 2 && gameNbt.contains("LoginDimID", 8)) {
                 ListTag list = gameNbt.getList("LoginPos", 6);
                 logPos = new double[] { list.getDouble(0), list.getDouble(1), list.getDouble(2) };
-                logPosDimID = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(gameNbt.getString("LoginDimID")));
+                logPosDimID = ResourceKey.create(Registries.DIMENSION, Identifier.parse(gameNbt.getString("LoginDimID")));
             }
             if (gameNbt.contains("Followers", 9)) {
                 followers.clear();

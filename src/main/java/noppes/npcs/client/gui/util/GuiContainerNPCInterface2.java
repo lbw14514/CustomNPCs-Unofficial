@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.util;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import noppes.npcs.CustomNpcs;
@@ -18,7 +18,7 @@ public abstract class GuiContainerNPCInterface2<T extends AbstractContainerMenu>
         implements INpcMenuGui {
 
    protected final @Nonnull GuiNpcMenu menuTabs;
-   protected final ResourceLocation rightBackground = getResource("menubg.png");
+   protected final Identifier rightBackground = getResource("menubg.png");
    protected EnumGuiType backGui = EnumGuiType.MainMenuDisplay;
    public int menuYOffset;
 

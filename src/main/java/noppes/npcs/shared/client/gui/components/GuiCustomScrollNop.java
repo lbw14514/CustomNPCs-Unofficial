@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import noppes.npcs.CustomNpcs;
@@ -41,7 +41,7 @@ import javax.annotation.Nonnull;
 // Change from Unofficial (BetaZavr)
 public class GuiCustomScrollNop extends Screen implements IComponentGui {
 
-   public static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/misc.png");
+   public static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/misc.png");
    // standard
    public int x = 0;
    public int y = 0;

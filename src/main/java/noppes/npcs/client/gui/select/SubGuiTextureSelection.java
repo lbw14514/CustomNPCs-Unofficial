@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.util.GuiNpcUtil;
@@ -44,10 +44,10 @@ public class SubGuiTextureSelection extends ResourceSelection {
       type = typeIn;
       if (textureIn.isEmpty() && selectDir == null) {
          switch (type) {
-            case 1: selectDir = new ResourceLocation(CustomNpcs.MODID, "textures/cloak"); break;
-            case 2: selectDir = new ResourceLocation(CustomNpcs.MODID, "textures/overlays"); break;
-            case 3: selectDir = new ResourceLocation(CustomNpcs.MODID, "textures/gui"); break;
-            default: selectDir = new ResourceLocation(CustomNpcs.MODID, "textures/entity/humanmale"); break;
+            case 1: selectDir = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/cloak"); break;
+            case 2: selectDir = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/overlays"); break;
+            case 3: selectDir = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui"); break;
+            default: selectDir = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/humanmale"); break;
          }
       }
    }

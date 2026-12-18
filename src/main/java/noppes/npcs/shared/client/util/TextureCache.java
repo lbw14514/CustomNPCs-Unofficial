@@ -6,15 +6,15 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.SimpleTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import noppes.npcs.shared.common.util.LogWriter;
 
 public class TextureCache extends SimpleTexture {
-   private final ResourceLocation original;
+   private final Identifier original;
 
-   public TextureCache(ResourceLocation location, ResourceLocation original) {
+   public TextureCache(Identifier location, Identifier original) {
       super(location);
       this.original = original;
    }

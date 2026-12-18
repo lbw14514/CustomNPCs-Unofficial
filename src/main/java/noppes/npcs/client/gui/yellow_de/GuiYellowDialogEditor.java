@@ -17,7 +17,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.OptionType;
@@ -1714,7 +1714,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                     // icon
                     List<Object> list = new ArrayList<>();
                     list.add("");
-                    for (ResourceLocation res : GuiDialogInteract.icons.values()) {
+                    for (Identifier res : GuiDialogInteract.icons.values()) {
                         list.add(res.getPath().substring(res.getPath().lastIndexOf("/") + 1, res.getPath().lastIndexOf(".")));
                     }
                     rightTab.yde_scroll.addLabel(lId++, x, y += h + 2, Component.translatable("dialog.icon").append(":"))

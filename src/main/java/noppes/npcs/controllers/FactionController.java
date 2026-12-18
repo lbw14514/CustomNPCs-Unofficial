@@ -12,7 +12,7 @@ import java.util.zip.GZIPInputStream;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.EventHooks;
 import noppes.npcs.api.handler.IFactionHandler;
@@ -65,14 +65,14 @@ public class FactionController implements IFactionHandler {
       }
       if (!factions.containsKey(1)) {
          Faction neutral = new Faction(1, "faction.name.neutral", 0xF2DD00, 1000);
-         neutral.flag = new ResourceLocation(CustomNpcs.MODID + ":textures/cloak/baconcape.png");
+         neutral.flag = Identifier.parse(CustomNpcs.MODID + ":textures/cloak/baconcape.png");
          factions.put(1, neutral);
       }
       if (!factions.containsKey(2)) {
          Faction aggressive = new Faction(2, "faction.name.aggressive", 0xDD0000, 0);
          aggressive.attackFactions.add(0);
          aggressive.attackFactions.add(1);
-         aggressive.flag = new ResourceLocation(CustomNpcs.MODID + ":textures/cloak/enderdragoncape.png");
+         aggressive.flag = Identifier.parse(CustomNpcs.MODID + ":textures/cloak/enderdragoncape.png");
          factions.put(2, aggressive);
       }
    }

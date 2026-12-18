@@ -1,13 +1,15 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.CustomNPCsException;
@@ -40,14 +42,14 @@ public class BlockScriptedDoorWrapper extends BlockWrapper implements IBlockScri
    public void setBlockModel(String name) {
       Block b = null;
       if (name != null) {
-         b = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(name));
+         b = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(name));
       }
       tile.setItemModel(b);
    }
 
    @Override
    public String getBlockModel() {
-      ResourceLocation registerName = ForgeRegistries.BLOCKS.getKey(tile.blockModel);
+      Identifier registerName = BuiltInRegistries.BLOCK.getKey(tile.blockModel);
       return registerName != null ? registerName.toString() : "minecraft:air";
    }
 

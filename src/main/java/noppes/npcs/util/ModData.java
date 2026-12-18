@@ -360,8 +360,8 @@ public class ModData {
         String sb = "Tags for creating a portal block:\n" +
                 t + "- key names must match exactly (even the case of the characters);\n" +
                 t + "- Keys: 'RegistryName', 'BlockType', 'IsLadder', 'IsValidSpawn', 'Properties', 'AABB' - see description of block 'blockexample';\n" +
-                t + "8 key 'DimensionID'; type: 'String'; format: '\"value\"'; default: 'minecraft:overworld'; des - 'Required' Target dimension ResourceLocation for teleportation; example: 'minecraft:the_nether', 'customnpcs:custom_dimension';\n" +
-                t + "9 key 'HomeDimensionID'; type: 'String'; format: '\"value\"'; default: 'minecraft:overworld'; des - 'Can be excluded' Return dimension ResourceLocation (0 = Overworld, -1 = Nether, 1 = End); example: 'minecraft:overworld';\n" +
+                t + "8 key 'DimensionID'; type: 'String'; format: '\"value\"'; default: 'minecraft:overworld'; des - 'Required' Target dimension Identifier for teleportation; example: 'minecraft:the_nether', 'customnpcs:custom_dimension';\n" +
+                t + "9 key 'HomeDimensionID'; type: 'String'; format: '\"value\"'; default: 'minecraft:overworld'; des - 'Can be excluded' Return dimension Identifier (0 = Overworld, -1 = Nether, 1 = End); example: 'minecraft:overworld';\n" +
                 t + "10 key 'RenderData'; type: 'CompoundTag'; format: '{}'; des - 'Can be excluded' Visual effect settings for the portal:\n" +
                 t + " 10.01 key 'SpawnParticle'; type: 'String'; format: '\"value\"'; default: 'CRIT'; des - 'Can be excluded' Particle type spawned inside portal; options: CRIT, PORTAL, ENCHANT, END_ROD, etc. (any registered SimpleParticleType);\n" +
                 t + " 10.02 key 'Transparency'; type: 'Float'; format: '0.15f'<>'1.0f'; min: '0.15f'; max: '1.0f'; default: '0.5f'; des - 'Can be excluded' Portal block transparency (0.15 = nearly invisible, 1.0 = opaque); values clamped to range;";

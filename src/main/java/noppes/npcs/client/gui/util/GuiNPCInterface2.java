@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.util;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.INpcMenuGui;
 import noppes.npcs.client.NoppesUtil;
@@ -15,7 +15,7 @@ import javax.annotation.Nonnull;
 // Menu GUI
 public abstract class GuiNPCInterface2 extends GuiNPCInterface implements INpcMenuGui {
 
-   protected final ResourceLocation background = getResource("menubg.png");
+   protected final Identifier background = getResource("menubg.png");
    protected final @Nonnull GuiNpcMenu menuTabs;
    public EnumGuiType backGui = EnumGuiType.MainMenuDisplay;
 

@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.OptionType;
@@ -39,7 +39,7 @@ public class GuiDialogModern
         extends GuiNPCInterface
         implements IGuiClose {
 
-    public static final ResourceLocation DECOMPOSED = new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_menu_decomposed.png");
+    public static final Identifier DECOMPOSED = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_menu_decomposed.png");
 
     private List<Integer> options = new ArrayList<>();
     private boolean isGrabbed = false;

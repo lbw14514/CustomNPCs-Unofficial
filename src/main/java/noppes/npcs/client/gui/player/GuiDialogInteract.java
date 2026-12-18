@@ -18,7 +18,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -59,24 +59,24 @@ public class GuiDialogInteract
    protected int selected = -1;
    protected final List<TextBlockClient> lines = new ArrayList<>();
    protected int dialogHeight = 180;
-   protected final ResourceLocation wheel = getResource("wheel.png");
+   protected final Identifier wheel = getResource("wheel.png");
    protected boolean isGrabbed = false;
 
    // New from Unofficial (BetaZavr)
-   public static Map<Integer, ResourceLocation> icons;
+   public static Map<Integer, Identifier> icons;
    static {
       icons = new LinkedHashMap<>();
-      icons.put(1, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/important.png"));
-      icons.put(2, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/question.png"));
-      icons.put(3, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/circle.png"));
-      icons.put(4, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/joke.png"));
-      icons.put(5, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/triangle.png"));
-      icons.put(6, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/square.png"));
-      icons.put(7, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/hexagon.png"));
-      icons.put(8, new ResourceLocation(CustomNpcs.MODID, "textures/gui/dialog_option_icons/dice.png"));
+      icons.put(1, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/important.png"));
+      icons.put(2, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/question.png"));
+      icons.put(3, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/circle.png"));
+      icons.put(4, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/joke.png"));
+      icons.put(5, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/triangle.png"));
+      icons.put(6, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/square.png"));
+      icons.put(7, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/hexagon.png"));
+      icons.put(8, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/dialog_option_icons/dice.png"));
    }
-   protected final ResourceLocation npcSkin;
-   protected final ResourceLocation playerSkin;
+   protected final Identifier npcSkin;
+   protected final Identifier playerSkin;
    protected final Map<Integer, TempOption> options = new TreeMap<>(); // [slotID, text]
    // dialog place
    protected int lineStart = 0;
@@ -120,9 +120,9 @@ public class GuiDialogInteract
       guiSettings = DialogController.instance.getGuiSettings();
       playerSkin = pData.get(player.getUUID()).get(MinecraftProfileTexture.Type.SKIN).getLocation();
 
-      if (npc.display.skinType == 0) { npcSkin = new ResourceLocation(npc.display.getSkinTexture()); }
+      if (npc.display.skinType == 0) { npcSkin = Identifier.parse(npc.display.getSkinTexture()); }
       else {
-         ResourceLocation skin = DefaultPlayerSkin.getDefaultSkin();
+         Identifier skin = DefaultPlayerSkin.getDefaultSkin();
          if (npc.display.skinType == 1) {
             if (npc.display.playerProfile == null) { npc.display.loadProfile(); }
             if (npc.display.playerProfile != null) {
@@ -140,7 +140,7 @@ public class GuiDialogInteract
          else if (npc.display.skinType == 2) {
             try {
                boolean fixSkin = npc instanceof EntityCustomNpc && ((EntityCustomNpc)npc).modelData.getEntity(npc) == null;
-               skin = new ResourceLocation(CustomNpcs.MODID, "skins/" + (npc.display.getSkinUrl() + fixSkin).hashCode() + (fixSkin ? "" : "32"));
+               skin = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "skins/" + (npc.display.getSkinUrl() + fixSkin).hashCode() + (fixSkin ? "" : "32"));
             }
             catch (Exception e) { LogWriter.error(e); }
          }
@@ -1034,13 +1034,13 @@ public class GuiDialogInteract
       StringBuilder dText = new StringBuilder(Component.translatable(d.text).getString());
       while (dText.toString().contains("<br>")) { dText = new StringBuilder(dText.toString().replace("<br>", "" + ((char) 10))); }
       while (dText.toString().contains("\\n")) { dText = new StringBuilder(dText.toString().replace("\\n", "" + ((char) 10))); }
-      ResourceLocation txtr = null;
+      Identifier txtr = null;
       int[] txtrSize = null;
       if (!d.texture.isEmpty()) {
-         txtr = new ResourceLocation(d.texture);
+         txtr = Identifier.parse(d.texture);
          minecraft.getTextureManager().getTexture(txtr);
          try {
-            Optional<Resource> res = minecraft.getResourceManager().getResource(new ResourceLocation(d.texture));
+            Optional<Resource> res = minecraft.getResourceManager().getResource(Identifier.parse(d.texture));
             if (res.isPresent()) {
                BufferedImage buffer = ImageIO.read(res.get().open());
                txtrSize = new int[] { buffer.getWidth(), buffer.getHeight(),
@@ -1114,11 +1114,11 @@ public class GuiDialogInteract
 
    public static class DialogTexture {
 
-      public ResourceLocation res;
+      public Identifier res;
       public int left, uS, vS, height;
       public TextBlockClient line;
 
-      protected DialogTexture(ResourceLocation r, int[] uv, TextBlockClient tb) {
+      protected DialogTexture(Identifier r, int[] uv, TextBlockClient tb) {
          res = r;
          left = 0;
          uS = uv[0];

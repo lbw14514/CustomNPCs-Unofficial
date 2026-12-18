@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.api.gui.ICustomGuiComponent;
 import noppes.npcs.api.wrapper.gui.CustomGuiAssetsSelectorWrapper;
@@ -28,8 +28,8 @@ public class CustomGuiAssetsSelector
         extends GuiLabel
         implements IComponentCustomGui, ICustomScrollListener {
 
-   protected static final HashMap<String, List<ResourceLocation>> domains = new HashMap<>();
-   protected static final HashMap<String, ResourceLocation> textures = new HashMap<>();
+   protected static final HashMap<String, List<Identifier>> domains = new HashMap<>();
+   protected static final HashMap<String, Identifier> textures = new HashMap<>();
    protected final String up = "..<" + Component.translatable("gui.up") + ">..";
    protected final CustomGuiAssetsSelectorWrapper component;
    protected final GuiCustomScrollNop folders;
@@ -38,8 +38,8 @@ public class CustomGuiAssetsSelector
    protected String location = "";
    protected String path = "";
    protected String selectedDomain;
-   public ResourceLocation prevResource = null;
-   public ResourceLocation selectedResource = null;
+   public Identifier prevResource = null;
+   public Identifier selectedResource = null;
 
    public CustomGuiAssetsSelector(GuiCustom parent, CustomGuiAssetsSelectorWrapper componentIn) {
       super(parent, componentIn.getId(), Component.empty(), componentIn.getPosX(), componentIn.getPosY());
@@ -48,9 +48,9 @@ public class CustomGuiAssetsSelector
       items = new GuiCustomScrollNop(this, 102);
       label = new CustomGuiLabel(parent, new CustomGuiLabelWrapper().setCentered(true));
       init();
-      if (!componentIn.getSelected().isEmpty()) { selectedResource = prevResource = ResourceLocation.tryParse(componentIn.getSelected()); }
-      List<ResourceLocation> resources = AssetsFinder.find(componentIn.getRoot(), "." + componentIn.getFileType());
-      for (ResourceLocation loc : resources) { domains.computeIfAbsent(loc.getNamespace(), (k) -> new ArrayList<>()).add(loc); }
+      if (!componentIn.getSelected().isEmpty()) { selectedResource = prevResource = Identifier.tryParse(componentIn.getSelected()); }
+      List<Identifier> resources = AssetsFinder.find(componentIn.getRoot(), "." + componentIn.getFileType());
+      for (Identifier loc : resources) { domains.computeIfAbsent(loc.getNamespace(), (k) -> new ArrayList<>()).add(loc); }
       if (selectedResource != null && !selectedResource.getPath().isEmpty()) {
          selectedDomain = selectedResource.getNamespace();
          if (!domains.containsKey(selectedDomain)) { selectedDomain = null; }
@@ -84,7 +84,7 @@ public class CustomGuiAssetsSelector
       enabled = component.getEnabled();
       visible = component.getVisible();
       if (component.hasHoverText()) { hoverText = component.getHoverTextList(); }
-      if (!component.getSelected().isEmpty()) { selectedResource = ResourceLocation.tryParse(component.getSelected()); }
+      if (!component.getSelected().isEmpty()) { selectedResource = Identifier.tryParse(component.getSelected()); }
    }
 
    private void setFolders() {
@@ -98,7 +98,7 @@ public class CustomGuiAssetsSelector
       else {
          List<String> list = new ArrayList<>();
          list.add(up);
-         Iterator<ResourceLocation> var2 = domains.get(selectedDomain).iterator();
+         Iterator<Identifier> var2 = domains.get(selectedDomain).iterator();
          while(true) {
             String fullPath;
             do {
@@ -111,7 +111,7 @@ public class CustomGuiAssetsSelector
                   }
                   return;
                }
-               ResourceLocation td = var2.next();
+               Identifier td = var2.next();
                fullPath = td.getPath();
                if (fullPath.indexOf(47) >= 0) {
                   fullPath = fullPath.substring(0, fullPath.lastIndexOf(47) + 1);
@@ -131,12 +131,12 @@ public class CustomGuiAssetsSelector
    private void setItems() {
       if (selectedDomain != null) {
          textures.clear();
-         List<ResourceLocation> data = domains.get(selectedDomain);
+         List<Identifier> data = domains.get(selectedDomain);
          List<String> list = new ArrayList<>();
-         Iterator<ResourceLocation> var3 = data.iterator();
+         Iterator<Identifier> var3 = data.iterator();
          String name;
          while(var3.hasNext()) {
-            ResourceLocation td = var3.next();
+            Identifier td = var3.next();
             name = td.getPath();
             String p = td.getPath();
             if (name.indexOf(47) >= 0) {

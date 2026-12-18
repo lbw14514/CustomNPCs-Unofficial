@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.wrapper.gui.CustomGuiEntityDisplayWrapper;
 import noppes.npcs.client.parts.MpmPart;
@@ -23,8 +23,8 @@ import java.util.*;
 
 public class GuiCreationParts extends GuiCreationScreenInterface implements ICustomScrollListener {
 
-    protected static final ResourceLocation background = new ResourceLocation(CustomNpcs.MODID, "textures/gui/bgfilled.png");
-    public static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/misc.png");
+    protected static final Identifier background = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/bgfilled.png");
+    public static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/misc.png");
     protected static final List<Component> partData = new ArrayList<>();
     public static Component selectedPart = Component.empty();
 

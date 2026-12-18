@@ -9,7 +9,7 @@ import net.minecraft.client.sounds.ChannelAccess;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -45,8 +45,8 @@ public class MusicController {
    SimpleSoundInstance dialogSound = null;
 
    // New from Unofficial (BetaZavr)
-   public @Nullable ResourceLocation song;
-   public @Nullable ResourceLocation music;
+   public @Nullable Identifier song;
+   public @Nullable Identifier music;
    public @Nullable Entity songBard;
    public @Nullable Entity musicBard;
    public @Nullable SoundInstance playingSong;
@@ -56,7 +56,7 @@ public class MusicController {
 
    public MusicController() { Instance = this; }
 
-   public boolean isPlaying(ResourceLocation resource) {
+   public boolean isPlaying(Identifier resource) {
       SoundEngine soundEngine = ((ISoundManagerMixin) Minecraft.getInstance().getSoundManager()).getSoundEngine();
       if (soundEngine instanceof ISoundEngineMixin mix && mix.getLoaded()) {
          Map<SoundInstance, Integer> soundDeleteTime = mix.getSoundDeleteTime();
@@ -72,7 +72,7 @@ public class MusicController {
 
    public void playSound(SoundSource category, String sound, double x, double y, double z, float volume, float pitch) {
       if (category == null || sound == null || sound.isEmpty()) { return; }
-      ResourceLocation res = new ResourceLocation(sound);
+      Identifier res = Identifier.parse(sound);
       if (category == SoundSource.MUSIC && isPlaying(res)) { return; }
       Attenuation aType = Attenuation.LINEAR;
       Minecraft mc = Minecraft.getInstance();
@@ -88,7 +88,7 @@ public class MusicController {
                       SoundInstance.createUnseededRandom(), false, 0, aType, x, y, z, false));
    }
 
-   public void stopSound(@Nullable ResourceLocation soundIn, SoundSource category) {
+   public void stopSound(@Nullable Identifier soundIn, SoundSource category) {
       Minecraft.getInstance().getSoundManager().stop(soundIn, category);
       if (category == SoundSource.AMBIENT && soundIn == null || Objects.equals(soundIn, song)) {
          song = null;
@@ -113,7 +113,7 @@ public class MusicController {
       playingMusic = null;
    }
 
-   public void playStreaming(ResourceLocation sound, Entity entity, boolean isLooping) {
+   public void playStreaming(Identifier sound, Entity entity, boolean isLooping) {
       if (!isPlaying(sound)) {
          stopSounds();
          song = sound;
@@ -126,7 +126,7 @@ public class MusicController {
       }
    }
 
-   public void playMusic(ResourceLocation sound, Entity entity, boolean isLooping) {
+   public void playMusic(Identifier sound, Entity entity, boolean isLooping) {
       if (!isPlaying(sound)) {
          stopMusics();
          music = sound;
@@ -188,7 +188,7 @@ public class MusicController {
    }
 
    // New from Unofficial (Goodbird)
-   public void playSoundDialog(SoundSource category, ResourceLocation sound, BlockPos pos, float volume, float pitch) {
+   public void playSoundDialog(SoundSource category, Identifier sound, BlockPos pos, float volume, float pitch) {
       if (dialogSound != null) { Minecraft.getInstance().getSoundManager().stop(dialogSound); }
       Minecraft.getInstance().getSoundManager().play(dialogSound = new SimpleSoundInstance(sound,
               category, volume, pitch, SoundInstance.createUnseededRandom(),
@@ -197,7 +197,7 @@ public class MusicController {
    }
 
    // New from Unofficial (BetaZavr)
-   public void bardPlaySound(ResourceLocation sound, boolean isStreamer, EntityNPCInterface npc) {
+   public void bardPlaySound(Identifier sound, boolean isStreamer, EntityNPCInterface npc) {
       stopSound(sound, isStreamer ? SoundSource.AMBIENT : SoundSource.MUSIC);
       Attenuation aType = Attenuation.LINEAR;
       float x = (float) npc.getX();
@@ -224,7 +224,7 @@ public class MusicController {
               SoundInstance.createUnseededRandom(), false, 0, aType, x, y, z, false));
    }
 
-   public boolean isBardPlaying(ResourceLocation soundIn, boolean isStreamer) { // check Any Bards
+   public boolean isBardPlaying(Identifier soundIn, boolean isStreamer) { // check Any Bards
       return isPlaying(soundIn) || (isStreamer ? song != null && isPlaying(song) : music != null && isPlaying(music));
    }
 
@@ -297,7 +297,7 @@ public class MusicController {
    @SuppressWarnings("unused")
    public void checkBards(LocalPlayer player) { }
 
-   public void setNewPosSong(ResourceLocation resource, double x, double y, double z) {
+   public void setNewPosSong(Identifier resource, double x, double y, double z) {
       if (resource != null) {
          for (MusicData music : new ArrayList<>(ClientTickHandler.musics)) {
             if (music.resource.equals(resource) || music.name.equals(resource.toString())) {

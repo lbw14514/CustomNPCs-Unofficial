@@ -2,7 +2,7 @@ package noppes.npcs.api.event;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.interfaces.EventName;
 import noppes.npcs.api.IPos;
 import noppes.npcs.api.block.IBlock;
@@ -38,9 +38,8 @@ public class BlockEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.HARVESTED)
-   public static class HarvestedEvent extends BlockEvent {
+   public static class HarvestedEvent extends BlockEvent implements ICancellableEvent {
       public final IPlayer<?> player;
 
       public HarvestedEvent(IBlock block, Player playerIn) {
@@ -86,9 +85,8 @@ public class BlockEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.EXPLODED)
-   public static class ExplodedEvent extends BlockEvent {
+   public static class ExplodedEvent extends BlockEvent implements ICancellableEvent {
       public ExplodedEvent(IBlock block) {
          super(block);
       }
@@ -101,9 +99,8 @@ public class BlockEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.DOOR_TOGGLE)
-   public static class DoorToggleEvent extends BlockEvent {
+   public static class DoorToggleEvent extends BlockEvent implements ICancellableEvent {
       public DoorToggleEvent(IBlock block) {
          super(block);
       }
@@ -121,9 +118,8 @@ public class BlockEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.INTERACT)
-   public static class InteractEvent extends BlockEvent {
+   public static class InteractEvent extends BlockEvent implements ICancellableEvent {
       public final IPlayer<?> player;
       public final float hitX;
       public final float hitY;
@@ -140,9 +136,8 @@ public class BlockEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.FALLEN_UPON)
-   public static class EntityFallenUponEvent extends BlockEvent {
+   public static class EntityFallenUponEvent extends BlockEvent implements ICancellableEvent {
       public final IEntity<?> entity;
       public float distanceFallen;
 

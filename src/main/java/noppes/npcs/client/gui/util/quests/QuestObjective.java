@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util.quests;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
@@ -14,7 +16,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -65,7 +67,7 @@ public class QuestObjective implements IQuestObjective {
     private String name = "";
 
     public int regionID = -1;
-    public ResourceLocation dimension = new ResourceLocation("minecraft", "any");
+    public Identifier dimension = Identifier.fromNamespaceAndPath("minecraft", "any");
     public int rangeCompass = 5;
     public int colorCompass = (int) (Math.random() * 16777215.0) | 0xFF000000;
     public BlockPos pos = BlockPos.ZERO;
@@ -258,7 +260,7 @@ public class QuestObjective implements IQuestObjective {
             text = Component.translatable("entity." + name + ".name");
             Level level = CustomNpcs.proxy.getOverWorld();
             if (!entityClass.isEmpty() && level != null) {
-                for (EntityType<?> entry : ForgeRegistries.ENTITY_TYPES.getValues()) {
+                for (EntityType<?> entry : BuiltInRegistries.ENTITY_TYPE.stream()) {
                     try {
                         Entity e = entry.create(level);
                         if (e != null && e.getClass().getSimpleName().equals(entityClass)) {
@@ -337,7 +339,7 @@ public class QuestObjective implements IQuestObjective {
             pos = new BlockPos(bp[0], bp[1], bp[2]);
             String dimLoc = nbtCompass.getString("Dimension");
             if (!dimLoc.contains(":")) { dimLoc = "minecraft:any"; }
-            dimension = new ResourceLocation(dimLoc);
+            dimension = Identifier.parse(dimLoc);
             if (nbtCompass.contains("RegionID", 3)) { regionID = nbtCompass.getInt("RegionID"); }
             if (nbtCompass.contains("Color", 3)) { colorCompass = nbtCompass.getInt("Color"); }
             rangeCompass = nbtCompass.getInt("Range");
@@ -372,7 +374,7 @@ public class QuestObjective implements IQuestObjective {
 
     @Override
     public void setCompassDimension(String dimensionId) {
-        ResourceLocation location = new ResourceLocation(NoppesUtilServer.validLocation(dimensionId));
+        Identifier location = Identifier.parse(NoppesUtilServer.validLocation(dimensionId));
         if (CustomNpcs.Server == null) {
             if (DimensionController.has(ResourceKey.create(Registries.DIMENSION, location))) { dimension = location; }
             return;
@@ -642,7 +644,7 @@ public class QuestObjective implements IQuestObjective {
         name = nameIn == null ? "" : nameIn;
         Level level = CustomNpcs.proxy.getOverWorld();
         if (entityClass.isEmpty() && !name.isEmpty() && level != null) {
-            for (EntityType<?> entry : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            for (EntityType<?> entry : BuiltInRegistries.ENTITY_TYPE.stream()) {
                 try {
                     Entity e = entry.create(level);
                     if (e != null && e.getClass().getSimpleName().equals(name)) {

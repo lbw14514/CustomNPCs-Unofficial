@@ -9,7 +9,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -83,7 +83,7 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
 					String key = objModel + layer.getOBJVisibleMeshes() + layer.getOBJMaterialsReplase();
 					if (cache.size() > 500) { cache.clear(); }
 					if (!cache.containsKey(key)) {
-						cache.put(key, ModelBuffer.getParameterizedModel(new ResourceLocation(key),
+						cache.put(key, ModelBuffer.getParameterizedModel(Identifier.parse(key),
 								layer.getOBJVisibleMeshes(),
 								layer.getOBJMaterialsReplase(),
 								false, 0));

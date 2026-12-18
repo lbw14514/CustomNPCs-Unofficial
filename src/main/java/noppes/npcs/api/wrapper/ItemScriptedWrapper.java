@@ -9,9 +9,9 @@ import java.util.Map.Entry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
 import noppes.npcs.EventHooks;
 import noppes.npcs.NBTTags;
 import noppes.npcs.api.CustomNPCsException;
@@ -37,7 +37,7 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
    public int itemColor = -1;
    public int stackSize = 64;
    public boolean loaded = false;
-   public ResourceLocation texture = null;
+   public Identifier texture = null;
 
    public ItemScriptedWrapper(ItemStack item) {
       super(item);
@@ -66,7 +66,7 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
    @Override
    public void setTexture(String textureIn) {
       if (textureIn == null) { texture = null; }
-      else { texture = ResourceLocation.tryParse(textureIn); }
+      else { texture = Identifier.tryParse(textureIn); }
    }
 
    public CompoundTag getScriptNBT(CompoundTag compound) {
@@ -98,7 +98,7 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
          scriptLanguage = compound.getString("ScriptLanguage");
          enabled = compound.getBoolean("ScriptEnabled");
          if (compound.contains("ScriptTexture")) {
-            texture = ResourceLocation.tryParse(compound.getString("ScriptTexture"));
+            texture = Identifier.tryParse(compound.getString("ScriptTexture"));
          }
       }
    }

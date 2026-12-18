@@ -1,16 +1,17 @@
 package noppes.npcs;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraftforge.common.SoundAction;
-import net.minecraftforge.common.SoundActions;
-import net.minecraftforge.fluids.FluidType;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.neoforged.neoforge.common.SoundAction;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import noppes.npcs.fluids.CustomFluidType;
 import noppes.npcs.shared.common.util.LogWriter;
 import noppes.npcs.util.Util;
@@ -50,59 +51,59 @@ public class CustomFluidTypes {
 
         if (nbtType.contains("descriptionId", 8)) { property.descriptionId(nbtType.getString("descriptionId")); }
         if (nbtType.contains("pathType", 8)) {
-            property.pathType(getBlockPathType(nbtType.getString("pathType"), BlockPathTypes.WATER));
+            property.pathType(getBlockPathType(nbtType.getString("pathType"), PathType.WATER));
         }
         if (nbtType.contains("adjacentPathType", 8)) {
-            property.adjacentPathType(getBlockPathType(nbtType.getString("adjacentPathType"), BlockPathTypes.WATER_BORDER));
+            property.adjacentPathType(getBlockPathType(nbtType.getString("adjacentPathType"), PathType.WATER_BORDER));
         }
         if (nbtType.contains("drinkSound", 8)) {
-            property.sound(SoundAction.get("drink"), Objects.requireNonNullElse(ForgeRegistries.SOUND_EVENTS
-                    .getValue(new ResourceLocation(nbtType.getString("drinkSound"))), SoundEvents.GENERIC_DRINK));
+            property.sound(SoundAction.get("drink"), Objects.requireNonNullElse(BuiltInRegistries.SOUND_EVENT
+                    .getValue(Identifier.parse(nbtType.getString("drinkSound"))), SoundEvents.GENERIC_DRINK));
         }
         else { property.sound(SoundAction.get("drink"), SoundEvents.GENERIC_DRINK); }
         if (nbtType.contains("bucket_fill", 8)) {
-            @Nullable SoundEvent se = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtType.getString("bucket_fill")));
+            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getString("bucket_fill")));
             if (se != null) { property.sound(SoundActions.BUCKET_FILL, se); }
         }
         if (nbtType.contains("bucket_empty", 8)) {
-            @Nullable SoundEvent se = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtType.getString("bucket_empty")));
+            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getString("bucket_empty")));
             if (se != null) { property.sound(SoundActions.BUCKET_EMPTY, se); }
         }
         if (nbtType.contains("fluid_vaporize", 8)) {
-            @Nullable SoundEvent se = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtType.getString("fluid_vaporize")));
+            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getString("fluid_vaporize")));
             if (se != null) { property.sound(SoundActions.FLUID_VAPORIZE, se); }
         }
         if (nbtType.contains("rarity", 8)) { property.rarity(CustomBlocks.getRrarity(nbtType.getString("rarity"))); }
         return property;
     }
 
-    private static @Nonnull BlockPathTypes getBlockPathType(@Nonnull String pathType, @Nonnull BlockPathTypes base) {
+    private static @Nonnull PathType getBlockPathType(@Nonnull String pathType, @Nonnull PathType base) {
         return switch (pathType.toLowerCase()) {
-            case "blocked" -> BlockPathTypes.BLOCKED;
-            case "open" -> BlockPathTypes.OPEN;
-            case "walkable" -> BlockPathTypes.WALKABLE;
-            case "walkable_door" -> BlockPathTypes.WALKABLE_DOOR;
-            case "trapdoor" -> BlockPathTypes.TRAPDOOR;
-            case "powder_snow" -> BlockPathTypes.POWDER_SNOW;
-            case "danger_powder_snow" -> BlockPathTypes.DANGER_POWDER_SNOW;
-            case "fence" -> BlockPathTypes.FENCE;
-            case "lava" -> BlockPathTypes.LAVA;
-            case "water_border" -> BlockPathTypes.WATER_BORDER;
-            case "rail" -> BlockPathTypes.RAIL;
-            case "unpassable_rail" -> BlockPathTypes.UNPASSABLE_RAIL;
-            case "danger_fire" -> BlockPathTypes.DANGER_FIRE;
-            case "damage_fire" -> BlockPathTypes.DAMAGE_FIRE;
-            case "danger_other" -> BlockPathTypes.DANGER_OTHER;
-            case "damage_other" -> BlockPathTypes.DAMAGE_OTHER;
-            case "door_open" -> BlockPathTypes.DOOR_OPEN;
-            case "door_wood_closed" -> BlockPathTypes.DOOR_WOOD_CLOSED;
-            case "door_iron_closed" -> BlockPathTypes.DOOR_IRON_CLOSED;
-            case "breach" -> BlockPathTypes.BREACH;
-            case "leaves" -> BlockPathTypes.LEAVES;
-            case "sticky_honey" -> BlockPathTypes.STICKY_HONEY;
-            case "cocoa" -> BlockPathTypes.COCOA;
-            case "damage_cautious" -> BlockPathTypes.DAMAGE_CAUTIOUS;
-            case "water" -> BlockPathTypes.WATER;
+            case "blocked" -> PathType.BLOCKED;
+            case "open" -> PathType.OPEN;
+            case "walkable" -> PathType.WALKABLE;
+            case "walkable_door" -> PathType.WALKABLE_DOOR;
+            case "trapdoor" -> PathType.TRAPDOOR;
+            case "powder_snow" -> PathType.POWDER_SNOW;
+            case "danger_powder_snow" -> PathType.DANGER_POWDER_SNOW;
+            case "fence" -> PathType.FENCE;
+            case "lava" -> PathType.LAVA;
+            case "water_border" -> PathType.WATER_BORDER;
+            case "rail" -> PathType.RAIL;
+            case "unpassable_rail" -> PathType.UNPASSABLE_RAIL;
+            case "danger_fire" -> PathType.DANGER_FIRE;
+            case "damage_fire" -> PathType.DAMAGE_FIRE;
+            case "danger_other" -> PathType.DANGER_OTHER;
+            case "damage_other" -> PathType.DAMAGE_OTHER;
+            case "door_open" -> PathType.DOOR_OPEN;
+            case "door_wood_closed" -> PathType.DOOR_WOOD_CLOSED;
+            case "door_iron_closed" -> PathType.DOOR_IRON_CLOSED;
+            case "breach" -> PathType.BREACH;
+            case "leaves" -> PathType.LEAVES;
+            case "sticky_honey" -> PathType.STICKY_HONEY;
+            case "cocoa" -> PathType.COCOA;
+            case "damage_cautious" -> PathType.DAMAGE_CAUTIOUS;
+            case "water" -> PathType.WATER;
             default -> base;
         };
     }
@@ -161,20 +162,19 @@ public class CustomFluidTypes {
                     propertyNbt.putString("pushReaction", "DESTROY");
                     resave = true;
                 }
-                ResourceLocation location = new ResourceLocation(CustomNpcs.MODID, name);
+                Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
                 if (!fluidTypes.containsKey(location.getPath())) { // register fluid type
                     CompoundTag nbtType = nbtBlock.getCompound("FluidType");
                     Color c = new Color(nbtType.contains("fogColor", 3) ? nbtType.getInt("fogColor") : 0xFF822BD9, true);
                     String textureName = name.substring("custom_fluid_".length());
-                    CustomFluidType fluidType = new CustomFluidType(new ResourceLocation(CustomNpcs.MODID, "block/" + textureName + "_still"),
-                            new ResourceLocation(CustomNpcs.MODID, "block/" + textureName + "_flow"),
-                            new ResourceLocation(CustomNpcs.MODID, "block/" + textureName),
+                    CustomFluidType fluidType = new CustomFluidType(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + textureName + "_still"),
+                            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + textureName + "_flow"),
+                            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + textureName),
                             nbtType.contains("tintColor", 3) ? nbtType.getInt("tintColor") : 0xFF822BD9,
                             new Vector3f((float) c.getRed() / 255.0F, (float) c.getGreen() / 255.0F, (float) c.getBlue() / 255.0F),
                             getFluidTypeProperty(nbtBlock), nbtBlock);
-                    RegistryObject<FluidType> key = RegistryObject.createOptional(location, ForgeRegistries.Keys.FLUID_TYPES.location(), CustomNpcs.MODID);
                     LogWriter.debug("Load Custom FluidType: " + location);
-                    event.register(ForgeRegistries.Keys.FLUID_TYPES, helper -> helper.register(key.getId(), fluidType));
+                    event.register(NeoForgeRegistries.FLUID_TYPES, location, () -> fluidType);
                     fluidTypes.put(location.getPath(), fluidType);
                 }
             } // Liquid
@@ -186,8 +186,13 @@ public class CustomFluidTypes {
         if (resave) { Util.instance.saveFile(blocksFile, nbtBlocks); }
     }
 
-    public static @Nullable CustomFluidType getFluidType(ResourceLocation location) {
+    public static @Nullable CustomFluidType getFluidType(Identifier location) {
         return location == null || !location.getNamespace().equals(CustomNpcs.MODID) ? null : fluidTypes.get(location.getPath());
     }
 
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static void registrate(RegisterEvent event, Object name, Object value) {
+      Identifier id = name instanceof Identifier ? (Identifier) name : Identifier.parse(String.valueOf(name));
+      net.minecraft.core.Registry.register((net.minecraft.core.Registry) event.getRegistry(), id, value);
+   }
 }

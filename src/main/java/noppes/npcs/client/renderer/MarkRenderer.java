@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import noppes.npcs.CustomNpcs;
@@ -21,13 +21,13 @@ import java.util.Map;
 
 public class MarkRenderer {
 
-	public static final Map<MarkType, ResourceLocation> textureCash = new HashMap<>();
-	public static final Map<MarkType, ResourceLocation> modelCash = new HashMap<>();
+	public static final Map<MarkType, Identifier> textureCash = new HashMap<>();
+	public static final Map<MarkType, Identifier> modelCash = new HashMap<>();
 
 	static {
 		for (MarkType mt : MarkType.values()) {
-			textureCash.put(mt, new ResourceLocation(CustomNpcs.MODID, "textures/marks/" + mt.name().toLowerCase() + ".png"));
-			modelCash.put(mt, new ResourceLocation(CustomNpcs.MODID, "models/util/" + mt.name().toLowerCase() + ".obj"));
+			textureCash.put(mt, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/marks/" + mt.name().toLowerCase() + ".png"));
+			modelCash.put(mt, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/util/" + mt.name().toLowerCase() + ".obj"));
 		}
 	}
 
@@ -61,7 +61,7 @@ public class MarkRenderer {
 		}
 		else {
 			matrixStack.translate(-0.5f, 0, 0);
-			ResourceLocation location = modelCash.get(mark.type);
+			Identifier location = modelCash.get(mark.type);
 			float red = (float) (color >> 16 & 255) / 255.0f;
 			float green = (float) (color >> 8 & 255) / 255.0f;
 			float blue = (float) (color & 255) / 255.0f;

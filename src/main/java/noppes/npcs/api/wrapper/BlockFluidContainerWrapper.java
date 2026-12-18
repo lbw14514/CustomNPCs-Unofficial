@@ -1,10 +1,12 @@
 package noppes.npcs.api.wrapper;
 
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.fluids.IFluidBlock;
+import net.neoforged.neoforge.fluids.IFluidBlock;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.api.block.IBlockFluidContainer;
 
@@ -39,7 +41,7 @@ public class BlockFluidContainerWrapper extends BlockWrapper implements IBlockFl
 
    @Override
    public String getFluidName() {
-      ResourceLocation registerName = ForgeRegistries.FLUID_TYPES.get().getKey(block.getFluid().getFluidType());
+      Identifier registerName = NeoForgeRegistries.FLUID_TYPES.get().getKey(block.getFluid().getFluidType());
       return registerName != null ? registerName.toString() : "minecraft:air";
    }
 

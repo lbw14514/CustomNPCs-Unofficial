@@ -3,7 +3,7 @@ package noppes.npcs.fluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraftforge.common.SoundActions;
+import net.neoforged.neoforge.common.SoundActions;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
@@ -35,7 +35,7 @@ import java.util.Optional;
 // ForgeFlowingFluid
 public abstract class CustomFluid extends FlowingFluid implements ICustomElement {
 
-    protected final @Nonnull ResourceLocation location;
+    protected final @Nonnull Identifier location;
     protected final @Nonnull CompoundTag nbtData;
     protected final CustomFluidType fluidType;
     protected CustomFluid flowing;
@@ -49,7 +49,7 @@ public abstract class CustomFluid extends FlowingFluid implements ICustomElement
     protected final int levelDecreasePerBlock;
     protected final float explosionResistance;
 
-    protected CustomFluid(@Nonnull ResourceLocation locationIn, @Nonnull CompoundTag nbtBlock, @Nonnull CustomFluidType fluidTypeIn,
+    protected CustomFluid(@Nonnull Identifier locationIn, @Nonnull CompoundTag nbtBlock, @Nonnull CustomFluidType fluidTypeIn,
                           int slopeFindDistanceIn, int levelDecreasePerBlockIn, float explosionResistanceIn, int tickRateIn) {
         nbtData = nbtBlock;
         location = locationIn;
@@ -60,7 +60,7 @@ public abstract class CustomFluid extends FlowingFluid implements ICustomElement
         tickRate = tickRateIn;
     }
 
-    public @Nonnull ResourceLocation getLocation() { return location; }
+    public @Nonnull Identifier getLocation() { return location; }
 
     @Override
     public @Nonnull CustomFluidType getFluidType() { return fluidType; }
@@ -150,7 +150,7 @@ public abstract class CustomFluid extends FlowingFluid implements ICustomElement
 
     public static class Flowing extends CustomFluid {
 
-        public Flowing(@Nonnull ResourceLocation location, @Nonnull CompoundTag nbtBlock, @Nonnull CustomFluidType fluidTypeIn,
+        public Flowing(@Nonnull Identifier location, @Nonnull CompoundTag nbtBlock, @Nonnull CustomFluidType fluidTypeIn,
                        int slopeFindDistanceIn, int levelDecreasePerBlockIn, float explosionResistanceIn, int tickRateIn) {
             super(location, nbtBlock, fluidTypeIn, slopeFindDistanceIn, levelDecreasePerBlockIn, explosionResistanceIn, tickRateIn);
             registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
@@ -172,7 +172,7 @@ public abstract class CustomFluid extends FlowingFluid implements ICustomElement
 
     public static class Source extends CustomFluid {
 
-        public Source(@Nonnull ResourceLocation location, @Nonnull CompoundTag nbtBlock, @Nonnull CustomFluidType fluidTypeIn,
+        public Source(@Nonnull Identifier location, @Nonnull CompoundTag nbtBlock, @Nonnull CustomFluidType fluidTypeIn,
                       int slopeFindDistanceIn, int levelDecreasePerBlockIn, float explosionResistanceIn, int tickRateIn) {
             super(location, nbtBlock, fluidTypeIn, slopeFindDistanceIn, levelDecreasePerBlockIn, explosionResistanceIn, tickRateIn);
         }

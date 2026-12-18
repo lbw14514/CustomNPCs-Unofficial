@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.*;
 import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
 import net.minecraftforge.client.model.obj.ObjLoader;
@@ -36,11 +36,11 @@ import java.util.function.Function;
 public class ParameterizedModel {
 
     /** textures */
-    private static final ResourceLocation MISSING_TEXTURE_LOCATION = new ResourceLocation(CustomNpcs.MODID, "textures/missingno.png");
+    private static final Identifier MISSING_TEXTURE_LOCATION = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/missingno.png");
     private static Constructor<TextureAtlasSprite> spriteConstructor;
-    private static final Map<ResourceLocation, Material> MATERIALS = new HashMap<>();
+    private static final Map<Identifier, Material> MATERIALS = new HashMap<>();
     /** RenderType as entities */
-    private static final Function<ResourceLocation, RenderType> OBJ_SOLID = net.minecraft.Util.memoize((location) -> {
+    private static final Function<Identifier, RenderType> OBJ_SOLID = net.minecraft.Util.memoize((location) -> {
         if (location.getNamespace().equals("minecraft") && location.getPath().equals("textures/missingno.png")) { location = MISSING_TEXTURE_LOCATION; }
         RenderType.CompositeState rendertype$compositestate = RenderType.CompositeState.builder()
                 .setShaderState(new RenderStateShard.ShaderStateShard(GameRenderer::getRendertypeEntitySolidShader))
@@ -54,14 +54,14 @@ public class ParameterizedModel {
 
     protected CompositeRenderable compositeRenderable;
 
-    public ResourceLocation modelLocation;
+    public Identifier modelLocation;
     public final List<String> visibleMeshes = new ArrayList<>();
-    public final Map<String, ResourceLocation> materialTextures = new HashMap<>();
+    public final Map<String, Identifier> materialTextures = new HashMap<>();
     public final int colorMask;
     public final boolean reverseNormals;
     public ObjModel objModel;
 
-    public ParameterizedModel(ResourceLocation modelLocationIn, List<String> visibleMeshesIn, Map<String, ResourceLocation> materialTexturesIn, boolean reverseNormalsIn,  int colorMaskIn) {
+    public ParameterizedModel(Identifier modelLocationIn, List<String> visibleMeshesIn, Map<String, Identifier> materialTexturesIn, boolean reverseNormalsIn,  int colorMaskIn) {
         modelLocation = modelLocationIn;
         colorMask = colorMaskIn;
         reverseNormals = reverseNormalsIn;
@@ -115,29 +115,29 @@ public class ParameterizedModel {
                 Minecraft mc = Minecraft.getInstance();
                 if (!materialTextures.containsKey(name)) {
                     try {
-                        if (name.startsWith("#")) { materialTextures.put(name, new ResourceLocation(CustomNpcs.MODID, name.replace("#", ""))); }
-                        else if (!name.contains(":")) { materialTextures.put(name, new ResourceLocation(CustomNpcs.MODID, name)); }
-                        else { materialTextures.put(name, new ResourceLocation(name)); }
+                        if (name.startsWith("#")) { materialTextures.put(name, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name.replace("#", ""))); }
+                        else if (!name.contains(":")) { materialTextures.put(name, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name)); }
+                        else { materialTextures.put(name, Identifier.parse(name)); }
                     }
                     catch (Throwable ignored) {
-                        LogWriter.warn("Location \"" + name + "\" is not suitable for creating a ResourceLocation!");
+                        LogWriter.warn("Location \"" + name + "\" is not suitable for creating a Identifier!");
                         materialTextures.put(name, MISSING_TEXTURE_LOCATION);
                     }
                 }
-                ResourceLocation key = materialTextures.get(name);
-                ResourceLocation location = key;
+                Identifier key = materialTextures.get(name);
+                Identifier location = key;
                 String path = location.getPath();
                 boolean reset= false;
                 if (!path.startsWith("textures/")) { path = "textures/" + path; reset = true; }
                 if (!path.endsWith(".png")) { path += ".png"; reset = true; }
-                if (reset) { location = new ResourceLocation(location.getNamespace(), path); }
+                if (reset) { location = Identifier.fromNamespaceAndPath(location.getNamespace(), path); }
 
                 AbstractTexture texture = mc.textureManager.getTexture(location);
                 AbstractTexture missing = mc.textureManager.getTexture(MISSING_TEXTURE_LOCATION);
                 if (texture != missing) {
                     if (!MATERIALS.containsKey(key)) {
                         if (spriteConstructor == null) {
-                            try { spriteConstructor = TextureAtlasSprite.class.getDeclaredConstructor(ResourceLocation.class, SpriteContents.class, int.class, int.class, int.class, int.class); } catch (Exception ignored) { }
+                            try { spriteConstructor = TextureAtlasSprite.class.getDeclaredConstructor(Identifier.class, SpriteContents.class, int.class, int.class, int.class, int.class); } catch (Exception ignored) { }
                         }
                         if (spriteConstructor != null) {
                             NativeImage image = null;
@@ -165,7 +165,7 @@ public class ParameterizedModel {
                                 SpriteContents spriteContents = new SpriteContents(key, frameSize, image, animation, forge);
                                 try {
                                     spriteConstructor.setAccessible(true);
-                                    ResourceLocation atlasLocation = new ResourceLocation(CustomNpcs.MODID, "objs");
+                                    Identifier atlasLocation = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "objs");
                                     MATERIALS.put(key, new CustomMaterial(atlasLocation, key, spriteConstructor.newInstance(atlasLocation, spriteContents, image.getWidth(), image.getHeight(), 0, 0)));
                                 }
                                 catch (Exception ignored) { }
@@ -175,7 +175,7 @@ public class ParameterizedModel {
                     if (MATERIALS.containsKey(key)) { return MATERIALS.get(key); }
                 }
                 try {
-                    return new Material(new ResourceLocation("minecraft", "textures/atlas/blocks.png"), location);
+                    return new Material(Identifier.fromNamespaceAndPath("minecraft", "textures/atlas/blocks.png"), location);
                 } catch (Exception e) {
                     LogWriter.info("Error create Material: \""+name+"\"");
                     throw new RuntimeException(e);
@@ -198,7 +198,7 @@ public class ParameterizedModel {
             public Transformation getRootTransform() { return Transformation.identity(); }
 
             @Override
-            public @Nullable ResourceLocation getRenderTypeHint() { return null; }
+            public @Nullable Identifier getRenderTypeHint() { return null; }
 
             @Override
             public boolean isComponentVisible(String meshName, boolean def) {

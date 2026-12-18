@@ -20,7 +20,7 @@ import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.AuctionController;
@@ -214,10 +214,10 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
 	}
 
 	@Override
-	public @Nonnull ResourceLocation getTextureLocation(T npc) {
+	public @Nonnull Identifier getTextureLocation(T npc) {
 		if (npc.textureLocation == null) {
 			if (npc.display.skinType == 0) {
-				npc.textureLocation = ResourceLocation.tryParse(npc.display.getSkinTexture());
+				npc.textureLocation = Identifier.tryParse(npc.display.getSkinTexture());
 			} else {
 				if (npc.display.skinType == 1 && npc.display.playerProfile != null) {
 					Minecraft minecraft = Minecraft.getInstance();
@@ -241,7 +241,7 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
 		return npc.textureLocation == null ? DefaultPlayerSkin.getDefaultSkin() : npc.textureLocation;
 	}
 
-	private void loadSkin(File file, ResourceLocation resource, String url, boolean fix64) {
+	private void loadSkin(File file, Identifier resource, String url, boolean fix64) {
 		TextureManager texturemanager = Minecraft.getInstance().getTextureManager();
 		SimpleTexture empty = new SimpleTexture(resource);
 		AbstractTexture object = texturemanager.getTexture(resource, empty);

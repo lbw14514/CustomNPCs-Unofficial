@@ -5,13 +5,13 @@ import com.google.common.collect.Multimap;
 import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
-import net.minecraftforge.api.distmarker.Dist;
+import net.neoforged.api.distmarker.Dist;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilPlayer;
 import noppes.npcs.api.ICustomElement;
@@ -57,7 +57,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
     protected final ItemStack repairItemStack;
     protected final int enchantability;
 
-    public ResourceLocation objModel = null;
+    public Identifier objModel = null;
 
     public CustomArmor(@Nonnull ArmorMaterial armorMaterial, @Nonnull Type itemType, @Nonnull Item.Properties properties,
                        int maxStDam, int damReAmt, int enchantabilityIn, float knockback, float tough, @Nonnull CompoundTag nbtItem) {
@@ -126,7 +126,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
             List<String> listBootLeft = new ArrayList<>();
             for (int i = 0; i < tagList.size(); i++) { listBootLeft.add(tagList.getString(i)); }
             parts.put(EnumParts.FEET_LEFT, listBootLeft);
-            objModel = new ResourceLocation(CustomNpcs.MODID, "models/armor/" + nbtItem.getString("RegistryName") + ".obj");
+            objModel = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/armor/" + nbtItem.getString("RegistryName") + ".obj");
             if (Util.instance.getSide() == Dist.CLIENT) { createCameraData(); }
         }
 

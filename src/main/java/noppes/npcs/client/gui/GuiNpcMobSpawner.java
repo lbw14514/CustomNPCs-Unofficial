@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +15,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -185,8 +187,8 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
       if (showingClones == 0) { return ClientCloneController.Instance.getCloneData(player.createCommandSourceStack(), sel, activeTab); }
       // Vanilla Mobs
       if (minecraft != null && minecraft.level != null) {
-         ResourceLocation loc = EntityUtil.getAllEntities(Minecraft.getInstance().level, false).get(sel);
-         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(loc);
+         Identifier loc = EntityUtil.getAllEntities(Minecraft.getInstance().level, false).get(sel);
+         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(loc);
          if (type != null) {
             Entity entity = type.create(minecraft.level);
             if (entity == null) { return null; }
@@ -235,7 +237,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity living) { selectNpc = living; }
       }
       else if (GuiNpcMobSpawner.showingClones == 1) { // mob
-         for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+         for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
             try {
                Entity e = ent.create(player.level());
                if (e != null && ent.getDescriptionId().equals(scroll.getSelected()) && e instanceof LivingEntity living) {

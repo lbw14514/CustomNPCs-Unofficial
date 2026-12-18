@@ -1,10 +1,12 @@
 package noppes.npcs;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -15,7 +17,6 @@ import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier;
-import net.minecraft.world.level.block.entity.BlockEntityType.Builder;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -24,13 +25,9 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.IForgeRegistry;
-import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.registries.ForgeRegistries.Keys;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.blocks.BlockBorder;
 import noppes.npcs.blocks.BlockBuilder;
@@ -71,7 +68,7 @@ import java.lang.reflect.Constructor;
 import java.util.*;
 import java.util.List;
 
-@EventBusSubscriber(bus = Bus.MOD, modid = CustomNpcs.MODID)
+@EventBusSubscriber(modid = CustomNpcs.MODID)
 public class CustomBlocks {
 
    public static Block redstone;
@@ -155,9 +152,8 @@ public class CustomBlocks {
    @SuppressWarnings("unchecked")
    @SubscribeEvent
    public static void registerBlocks(RegisterEvent event) {
-      if (event.getForgeRegistry() == null) { return; }
       CustomNpcs.debugData.start("Mod");
-      if (event.getRegistryKey() == Keys.FLUIDS) {
+      if (event.getRegistryKey() == net.minecraft.core.registries.Registries.FLUID) {
          File blocksFile = new File(CustomNpcs.Dir, "custom_blocks.js");
          CompoundTag nbtBlocks = getBlocksNbt(blocksFile);
          boolean resave = nbtBlocks.getBoolean("resave");
@@ -211,7 +207,7 @@ public class CustomBlocks {
                   propertyNbt.putString("pushReaction", "DESTROY");
                   resave = true;
                }
-               ResourceLocation location = new ResourceLocation(CustomNpcs.MODID, name);
+               Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
                CustomFluidType fluidType = CustomFluidTypes.getFluidType(location);
                if (fluidType != null) { // register fluid
                   registryNbt = nbtBlock;
@@ -223,15 +219,15 @@ public class CustomBlocks {
                   float explosionResistance = Math.max(0.0F, nbtProperties.contains("explosionResistance", 5) ? nbtProperties.getFloat("explosionResistance") : 1.0f);
                   CustomFluid source = new CustomFluid.Source(location, nbtBlock, fluidType,
                           slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
-                  CustomFluid flowing = new CustomFluid.Flowing(new ResourceLocation(CustomNpcs.MODID, "flowing_" + location.getPath()), nbtBlock,
+                  CustomFluid flowing = new CustomFluid.Flowing(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "flowing_" + location.getPath()), nbtBlock,
                           fluidType, slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
                   BucketItem bucket = new BucketItem(() -> source, (new Item.Properties()).craftRemainder(Items.BUCKET).stacksTo(1));
                   CustomBottleItem bottle = new CustomBottleItem(source, (new Item.Properties()).craftRemainder(Items.GLASS_BOTTLE).stacksTo(LayeredCauldronBlock.MAX_FILL_LEVEL));
                   CustomBlockLiquid block = new CustomBlockLiquid(location, () -> source, getProperty(nbtBlock), nbtBlock);
                   flowing.setLinks(source, flowing, block, bucket, bottle);
                   source.setLinks(source, flowing, block, bucket, bottle);
-                  event.getForgeRegistry().register(flowing.getLocation(), flowing);
-                  event.getForgeRegistry().register(source.getLocation(), source);
+                  registrate(event, flowing.getLocation(), flowing);
+                  registrate(event, source.getLocation(), source);
                   LogWriter.debug("Load Custom Fluid: \"" + location + "\"");
                   customfluid.put(location.toString(), source);
                }
@@ -240,18 +236,18 @@ public class CustomBlocks {
          registryNbt = null;
          if (resave) { Util.instance.saveFile(blocksFile, nbtBlocks); }
       } // 1
-      if (event.getRegistryKey() == Keys.BLOCKS) {
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcredstoneblock", redstone = new BlockNpcRedstone());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmailbox", mailbox = new BlockMailbox(0));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmailbox2", mailbox2 = new BlockMailbox(1));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcmailbox3", mailbox3 = new BlockMailbox(2));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcwaypoint", waypoint = new BlockWaypoint());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcborder", border = new BlockBorder());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcscripted", scripted = new BlockScripted());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcscripteddoor", scripted_door = new BlockScriptedDoor());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npcbuilderblock", builder = new BlockBuilder());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npccopyblock", copy = new BlockCopy());
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":npccarpentybench", carpenty = new BlockCarpentryBench());
+      if (event.getRegistryKey() == net.minecraft.core.registries.Registries.BLOCK) {
+         registrate(event, CustomNpcs.MODID + ":npcredstoneblock", redstone = new BlockNpcRedstone());
+         registrate(event, CustomNpcs.MODID + ":npcmailbox", mailbox = new BlockMailbox(0));
+         registrate(event, CustomNpcs.MODID + ":npcmailbox2", mailbox2 = new BlockMailbox(1));
+         registrate(event, CustomNpcs.MODID + ":npcmailbox3", mailbox3 = new BlockMailbox(2));
+         registrate(event, CustomNpcs.MODID + ":npcwaypoint", waypoint = new BlockWaypoint());
+         registrate(event, CustomNpcs.MODID + ":npcborder", border = new BlockBorder());
+         registrate(event, CustomNpcs.MODID + ":npcscripted", scripted = new BlockScripted());
+         registrate(event, CustomNpcs.MODID + ":npcscripteddoor", scripted_door = new BlockScriptedDoor());
+         registrate(event, CustomNpcs.MODID + ":npcbuilderblock", builder = new BlockBuilder());
+         registrate(event, CustomNpcs.MODID + ":npccopyblock", copy = new BlockCopy());
+         registrate(event, CustomNpcs.MODID + ":npccarpentybench", carpenty = new BlockCarpentryBench());
 
          // Custom Blocks
          List<String> names = new ArrayList<>();
@@ -306,11 +302,11 @@ public class CustomBlocks {
                   }
                   ICustomElement element = customfluid.get(CustomNpcs.MODID + ":custom_fluid_" + name);
                   if (element instanceof CustomFluid fluid && fluid.getBlock() != null) {
-                     registryBlock(location, fluid.getBlock(), names, nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                     registryBlock(location, fluid.getBlock(), names, nbtBlock.getBoolean("CreateDefaultFiles"), event);
                      registryBlock(location + "_cauldron",
                              new CustomCauldronBlock(BlockBehaviour.Properties.copy(Blocks.WATER_CAULDRON),
                                      CauldronInteraction.newInteractionMap(), fluid, nbtBlock),
-                             names, nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                             names, nbtBlock.getBoolean("CreateDefaultFiles"), event);
 
                   }
                   break;
@@ -343,7 +339,7 @@ public class CustomBlocks {
                      }
                      resave = true;
                   }
-                  registryBlock(location, new CustomChest(prop, nbtBlock), names, nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                  registryBlock(location, new CustomChest(prop, nbtBlock), names, nbtBlock.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Chest
                case (byte) 3: {
@@ -353,11 +349,11 @@ public class CustomBlocks {
                   }
                   Block planks = null;
                   if (nbtBlock.contains("Planks", 8)) {
-                     planks = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(nbtBlock.getString("Planks")));
+                     planks = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtBlock.getString("Planks")));
                   }
                   if (planks == null) { planks = Blocks.OAK_PLANKS; }
                   registryBlock(location, new CustomBlockStairs(planks.defaultBlockState(), prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Stairs
                case (byte) 4: {
@@ -366,7 +362,7 @@ public class CustomBlocks {
                      resave = true;
                   }
                   registryBlock(location, new CustomBlockSlab(prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Slab
                case (byte) 5: {
@@ -399,7 +395,7 @@ public class CustomBlocks {
                      resave = true;
                   }
                   registryBlock(location, new CustomBlockPortal(prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Portal
                case (byte) 6: {
@@ -408,7 +404,7 @@ public class CustomBlocks {
                      resave = true;
                   }
                   registryBlock(location, new CustomDoor(prop, getSetType(nbtBlock), nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Door
                default: {
@@ -417,7 +413,7 @@ public class CustomBlocks {
                      resave = true;
                   }
                   registryBlock(location, new CustomBlock(prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event.getForgeRegistry());
+                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
                   break;
                } // Simple
             }
@@ -435,16 +431,16 @@ public class CustomBlocks {
          customblocks.clear();
          for (Map.Entry<ICustomElement, Item> entry : entries) { customblocks.put(entry.getKey(), entry.getValue()); }
       } // 2
-      if (event.getRegistryKey() == Keys.BLOCK_ENTITY_TYPES) {
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tileblockanvil", tile_anvil = (BlockEntityType<TileBlockAnvil>) createTile(TileBlockAnvil::new, carpenty));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilenpcborder", tile_border = (BlockEntityType<TileBorder>) createTile(TileBorder::new, border));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilenpcbuilder", tile_builder = (BlockEntityType<TileBuilder>) createTile(TileBuilder::new, builder));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilenpccopy", tile_copy = (BlockEntityType<TileCopy>) createTile(TileCopy::new, copy));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilemailbox", tile_mailbox = (BlockEntityType<TileMailbox>) createTile(TileMailbox::new, mailbox, mailbox2, mailbox3));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tileredstoneblock", tile_redstoneblock = (BlockEntityType<TileRedstoneBlock>) createTile(TileRedstoneBlock::new, redstone));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilenpcscripted", tile_scripted = (BlockEntityType<TileScripted>) createTile(TileScripted::new, scripted));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilenpcscripteddoor", tile_scripteddoor = (BlockEntityType<TileScriptedDoor>) createTile(TileScriptedDoor::new, scripted_door));
-         event.getForgeRegistry().register(CustomNpcs.MODID + ":tilewaypoint", tile_waypoint = (BlockEntityType<TileWaypoint>) createTile(TileWaypoint::new, waypoint));
+      if (event.getRegistryKey() == net.minecraft.core.registries.Registries.BLOCK_ENTITY_TYPE) {
+         registrate(event, CustomNpcs.MODID + ":tileblockanvil", tile_anvil = (BlockEntityType<TileBlockAnvil>) createTile(TileBlockAnvil::new, carpenty));
+         registrate(event, CustomNpcs.MODID + ":tilenpcborder", tile_border = (BlockEntityType<TileBorder>) createTile(TileBorder::new, border));
+         registrate(event, CustomNpcs.MODID + ":tilenpcbuilder", tile_builder = (BlockEntityType<TileBuilder>) createTile(TileBuilder::new, builder));
+         registrate(event, CustomNpcs.MODID + ":tilenpccopy", tile_copy = (BlockEntityType<TileCopy>) createTile(TileCopy::new, copy));
+         registrate(event, CustomNpcs.MODID + ":tilemailbox", tile_mailbox = (BlockEntityType<TileMailbox>) createTile(TileMailbox::new, mailbox, mailbox2, mailbox3));
+         registrate(event, CustomNpcs.MODID + ":tileredstoneblock", tile_redstoneblock = (BlockEntityType<TileRedstoneBlock>) createTile(TileRedstoneBlock::new, redstone));
+         registrate(event, CustomNpcs.MODID + ":tilenpcscripted", tile_scripted = (BlockEntityType<TileScripted>) createTile(TileScripted::new, scripted));
+         registrate(event, CustomNpcs.MODID + ":tilenpcscripteddoor", tile_scripteddoor = (BlockEntityType<TileScriptedDoor>) createTile(TileScriptedDoor::new, scripted_door));
+         registrate(event, CustomNpcs.MODID + ":tilewaypoint", tile_waypoint = (BlockEntityType<TileWaypoint>) createTile(TileWaypoint::new, waypoint));
          // custom
          List<CustomBlockPortal> portals = new ArrayList<>();
          List<CustomChest> chests = new ArrayList<>();
@@ -453,11 +449,11 @@ public class CustomBlocks {
             else if (element instanceof CustomChest chest) { chests.add(chest); }
          }
          if (!portals.isEmpty()) {
-            event.getForgeRegistry().register(CustomNpcs.MODID + ":tilecustomportal",
+            registrate(event, CustomNpcs.MODID + ":tilecustomportal",
                     tile_custom_portal = (BlockEntityType<CustomTileEntityPortal>) createTile(CustomTileEntityPortal::new, portals.toArray(new Block[0])));
          }
          if (!chests.isEmpty()) {
-            event.getForgeRegistry().register(CustomNpcs.MODID + ":tilecustomchest",
+            registrate(event, CustomNpcs.MODID + ":tilecustomchest",
                     tile_custom_chest = (BlockEntityType<CustomTileEntityChest>) createTile(CustomTileEntityChest::new, chests.toArray(new Block[0])));
          }
       } // 12
@@ -502,7 +498,7 @@ public class CustomBlocks {
       return compound;
    }
 
-   private static void registryBlock(String location, Block block, List<String> names, boolean defFiles, IForgeRegistry<Block> registry) {
+   private static void registryBlock(String location, Block block, List<String> names, boolean defFiles, RegisterEvent event) {
       if (names.contains(location) || Block.getId(block.defaultBlockState()) > 0 || !(block instanceof ICustomElement element)) {
          LogWriter.error("Attempt to load a registered block \"" + location + "\"");
          return;
@@ -518,7 +514,7 @@ public class CustomBlocks {
          else { customblocks.put(element, new ItemNpcBlock(block, new Properties())); }
       }
       names.add(location);
-      registry.register(location, block);
+      registrate(event, location, block);
    }
 
    @SuppressWarnings("deprecation")
@@ -561,15 +557,15 @@ public class CustomBlocks {
       if (nbtProperties.contains("sound", 8)) { properties.sound(getSound(nbtProperties.getString("sound").toLowerCase())); }
       if (nbtProperties.contains("sound", 10)) {
          CompoundTag nbt = nbtProperties.getCompound("sound");
-         SoundEvent breakSound = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbt.getString("breakSound")));
+         SoundEvent breakSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("breakSound")));
          if (breakSound == null) { breakSound = SoundEvents.EMPTY; }
-         SoundEvent stepSound = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbt.getString("stepSound")));
+         SoundEvent stepSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("stepSound")));
          if (stepSound == null) { stepSound = SoundEvents.EMPTY; }
-         SoundEvent placeSound = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbt.getString("placeSound")));
+         SoundEvent placeSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("placeSound")));
          if (placeSound == null) { placeSound = SoundEvents.EMPTY; }
-         SoundEvent hitSound = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbt.getString("hitSound")));
+         SoundEvent hitSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("hitSound")));
          if (hitSound == null) { hitSound = SoundEvents.EMPTY; }
-         SoundEvent fallSound = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbt.getString("fallSound")));
+         SoundEvent fallSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("fallSound")));
          if (fallSound == null) { fallSound = SoundEvents.EMPTY; }
          properties.sound(new SoundType(nbt.contains("volume", 5) ? ValueUtil.correctFloat(nbt.getFloat("volume"), 0.05f, 5.0f) : 1.0f,
                  nbt.contains("pitch", 5) ? ValueUtil.correctFloat(nbt.getFloat("volume"), 0.05f, 5.0f) : 1.0f,
@@ -590,7 +586,7 @@ public class CustomBlocks {
             case "fireimmune" -> properties.isValidSpawn((state, level, pos, entityType) -> entityType.fireImmune());
             default -> properties.isValidSpawn((state, level, pos, entityType) -> {
                String name = NoppesUtilServer.validPath(nbtProperties.getString("isValidSpawn"));
-               EntityType<?> eType = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(name));
+               EntityType<?> eType = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(name));
                return eType != null ? entityType == eType : state.isFaceSturdy(level, pos, Direction.UP) && state.getLightEmission(level, pos) < 14;
             });
          }
@@ -672,12 +668,12 @@ public class CustomBlocks {
       }
       if (nbtProperties.contains("lootFrom", 8)) {
          properties.lootFrom(() -> {
-            @Nullable Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(nbtProperties.getString("lootFrom")));
+            @Nullable Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtProperties.getString("lootFrom")));
             return block != null ? block : Blocks.AIR;
          });
       }
       if (nbtProperties.contains("lootTable", 8)) {
-         ((IBlockBehaviourPropertiesMixin) properties).setDrops(new ResourceLocation(nbtProperties.getString("lootTable")));
+         ((IBlockBehaviourPropertiesMixin) properties).setDrops(Identifier.parse(nbtProperties.getString("lootTable")));
       }
 
       if (nbtProperties.contains("requiredFeatures", 9)) {
@@ -687,7 +683,7 @@ public class CustomBlocks {
             CompoundTag nbt = list.getCompound(i);
             if (nbt.contains("UniverseId", 8) && nbt.contains("Name", 8)) {
                FeatureFlagRegistry.Builder b = new FeatureFlagRegistry.Builder(nbt.getString("UniverseId"));
-               featureFlags.add(b.create(new ResourceLocation(CustomNpcs.MODID, nbt.getString("Name"))));
+               featureFlags.add(b.create(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, nbt.getString("Name"))));
             }
          }
          if (!featureFlags.isEmpty()) { properties.requiredFeatures(featureFlags.toArray(new FeatureFlag[0])); }
@@ -705,21 +701,21 @@ public class CustomBlocks {
 
          SoundType soundType = getSound(blockSetType.getString("SoundType"));
          if (soundType == SoundType.EMPTY) { soundType = SoundType.WOOD; }
-         SoundEvent doorClose = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundDoorClose")));
+         SoundEvent doorClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundDoorClose")));
          if (doorClose == null) { doorClose = SoundEvents.WOODEN_DOOR_CLOSE; }
-         SoundEvent doorOpen = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundDoorOpen")));
+         SoundEvent doorOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundDoorOpen")));
          if (doorOpen == null) { doorOpen = SoundEvents.WOODEN_DOOR_OPEN; }
-         SoundEvent trapDoorClose = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundTrapDoorClose")));
+         SoundEvent trapDoorClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundTrapDoorClose")));
          if (trapDoorClose == null) { trapDoorClose = SoundEvents.WOODEN_TRAPDOOR_CLOSE; }
-         SoundEvent trapDoorOpen = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundTrapDoorOpen")));
+         SoundEvent trapDoorOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundTrapDoorOpen")));
          if (trapDoorOpen == null) { trapDoorOpen = SoundEvents.WOODEN_TRAPDOOR_OPEN; }
-         SoundEvent plateClickOff = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundPlateClickOff")));
+         SoundEvent plateClickOff = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundPlateClickOff")));
          if (plateClickOff == null) { plateClickOff = SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF; }
-         SoundEvent plateClickOn = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundPlateClickOn")));
+         SoundEvent plateClickOn = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundPlateClickOn")));
          if (plateClickOn == null) { plateClickOn = SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON; }
-         SoundEvent buttonClickOff = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundButtonClickOff")));
+         SoundEvent buttonClickOff = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundButtonClickOff")));
          if (buttonClickOff == null) { buttonClickOff = SoundEvents.WOODEN_BUTTON_CLICK_OFF; }
-         SoundEvent buttonClickOn = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(blockSetType.getString("SoundButtonClickOn")));
+         SoundEvent buttonClickOn = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundButtonClickOn")));
          if (buttonClickOn == null) { buttonClickOn = SoundEvents.WOODEN_BUTTON_CLICK_ON; }
          return new BlockSetType(name,
                  !blockSetType.contains("CanOpenByHand", 1) || blockSetType.getBoolean("CanOpenByHand"),
@@ -730,7 +726,7 @@ public class CustomBlocks {
 
    @SuppressWarnings("ConstantConditions")
    private static BlockEntityType<?> createTile(BlockEntitySupplier<?> factoryIn, Block... blocks) {
-      return Builder.of(factoryIn, blocks).build(null);
+      return new BlockEntityType(factoryIn, blocks);
    }
 
    private static MapColor getMapColor(@Nonnull String name) {
@@ -927,4 +923,9 @@ public class CustomBlocks {
       };
    }
 
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static void registrate(RegisterEvent event, Object name, Object value) {
+      Identifier id = name instanceof Identifier ? (Identifier) name : Identifier.parse(String.valueOf(name));
+      net.minecraft.core.Registry.register((net.minecraft.core.Registry) event.getRegistry(), id, value);
+   }
 }

@@ -1,5 +1,7 @@
 package noppes.npcs.entity.data;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.*;
 
 import com.mojang.brigadier.StringReader;
@@ -14,7 +16,7 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -349,8 +351,8 @@ public class DataScenes {
 
                IItemStack itemstack = null;
                if (!args[1].equalsIgnoreCase("none")) {
-                  ResourceLocation resourcelocation = ResourceLocation.tryParse(args[1]);
-                  Item item = ForgeRegistries.ITEMS.getValue(resourcelocation);
+                  Identifier Identifier = Identifier.tryParse(args[1]);
+                  Item item = BuiltInRegistries.ITEM.getValue(Identifier);
                   if (item != null) {
                      int ix = args.length >= 3 ? ValueUtil.correctInt(Integer.parseInt(args[2]), 1, 64) : 1;
                      itemstack = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(new ItemStack(item, ix));
@@ -395,8 +397,8 @@ public class DataScenes {
 
                ItemStack stack = ItemStackWrapper.MCItem(npc.inventory.getProjectile());
                if (args.length > 2) {
-                  ResourceLocation resourceLocationX = ResourceLocation.tryParse(args[2]);
-                  Item itemX = ForgeRegistries.ITEMS.getValue(resourceLocationX);
+                  Identifier resourceLocationX = Identifier.tryParse(args[2]);
+                  Item itemX = BuiltInRegistries.ITEM.getValue(resourceLocationX);
                   stack = itemX != null ? new ItemStack(itemX, 1) : ItemStack.EMPTY;
                }
                EntityProjectile projectile = npc.shoot(entityX, 100, stack, false);

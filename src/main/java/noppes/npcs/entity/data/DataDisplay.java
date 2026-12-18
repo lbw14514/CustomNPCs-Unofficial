@@ -1,5 +1,7 @@
 package noppes.npcs.entity.data;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.google.common.collect.Iterables;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
@@ -10,7 +12,7 @@ import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.BossEvent.BossBarColor;
@@ -470,8 +472,8 @@ public class DataDisplay implements INPCDisplay {
          }
          modeldata.setEntity(null);
       } else {
-         ResourceLocation resource = ResourceLocation.tryParse(id);
-         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(resource);
+         Identifier resource = Identifier.tryParse(id);
+         EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(resource);
          if (type == null) {
             throw new CustomNPCsException("Unknown entity id: " + id);
          }

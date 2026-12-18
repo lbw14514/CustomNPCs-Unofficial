@@ -6,7 +6,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -51,7 +51,7 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
       }
    }
 
-   public static final ResourceLocation GUI_ICONS_LOCATION = new ResourceLocation("minecraft", "textures/gui/icons.png");
+   public static final Identifier GUI_ICONS_LOCATION = Identifier.fromNamespaceAndPath("minecraft", "textures/gui/icons.png");
    protected final RoleCompanion role;
    protected boolean isEating = false;
 

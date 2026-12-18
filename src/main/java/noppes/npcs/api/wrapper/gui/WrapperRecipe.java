@@ -6,7 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -25,7 +25,7 @@ public class WrapperRecipe {
 
     public final @Nonnull Map<Integer, ItemStack[]> ingredients = new TreeMap<>(); // -> ItemStack[].length == 0 ... 16 max (not null)
     public @Nonnull Availability availability = new Availability();
-    public @Nonnull ResourceLocation id = new ResourceLocation(CustomNpcs.MODID, "");
+    public @Nonnull Identifier id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "");
     public @Nonnull ItemStack product = ItemStack.EMPTY;
     public boolean isGlobal = true;
     public boolean isKnown = false;
@@ -41,7 +41,7 @@ public class WrapperRecipe {
     public void clear() {
         ingredients.clear();
         availability.clear();
-        id = new ResourceLocation(CustomNpcs.MODID, "");
+        id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "");
         product = ItemStack.EMPTY;
         group = Component.empty();
         parent = null;

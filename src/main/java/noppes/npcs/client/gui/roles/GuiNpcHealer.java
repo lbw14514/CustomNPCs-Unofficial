@@ -8,7 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import noppes.npcs.client.gui.util.GuiNPCInterface2;
 import noppes.npcs.constants.EnumGuiType;
@@ -31,7 +31,7 @@ public class GuiNpcHealer
 
    // New from Unofficial (BetaZavr)
    private final Map<Component, Component> displays = new LinkedHashMap<>(); // [display name, registry name]
-   private final Map<Component, ResourceLocation> potions = new TreeMap<>(Comparator.comparing(Component::getString)); // [registry name, registry ID]
+   private final Map<Component, Identifier> potions = new TreeMap<>(Comparator.comparing(Component::getString)); // [registry name, registry ID]
    private int range = 8;
    private int speed = 10;
    private int amplifier = 0;
@@ -45,7 +45,7 @@ public class GuiNpcHealer
 
       backGui = EnumGuiType.MainMenuAdvanced;
       job = (JobHealer)npc.job;
-      for (ResourceLocation rl : BuiltInRegistries.MOB_EFFECT.keySet()) {
+      for (Identifier rl : BuiltInRegistries.MOB_EFFECT.keySet()) {
          MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(rl);
          potions.put(Component.empty().append(Component.translatable("effect." + rl.toString().replace(":", "."))
                  .withStyle(potion == null ? ChatFormatting.LIGHT_PURPLE :
@@ -223,7 +223,7 @@ public class GuiNpcHealer
             GuiTextFieldNop.unfocus();
             job.effects.clear();
             Registry<MobEffect> r = BuiltInRegistries.MOB_EFFECT;
-            for (ResourceLocation rl : r.keySet()) {
+            for (Identifier rl : r.keySet()) {
                int id = r.getId(r.get(rl));
                HealerSettings hs = new HealerSettings(id, range, speed, amplifier, type);
                job.effects.put(id, hs);

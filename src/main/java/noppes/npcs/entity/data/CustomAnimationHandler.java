@@ -3,7 +3,7 @@ package noppes.npcs.entity.data;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -54,7 +54,7 @@ public class CustomAnimationHandler {
     protected final LivingEntity entity;
     protected final Random rnd = new Random();
     protected boolean completeAnimation = false;
-    protected ResourceLocation animationSound = null;
+    protected Identifier animationSound = null;
     protected boolean canSetBaseRotationAngles = true;
     protected int timeTicks = -1;
     protected int speedTicks = -1;

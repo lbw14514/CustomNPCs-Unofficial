@@ -9,7 +9,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -115,7 +115,7 @@ public class DropSet implements Container, ICustomDrop {
     @Override
     @SuppressWarnings("deprecation")
     public IEnchantSet addEnchant(String enchantName) {
-        return addEnchant(BuiltInRegistries.ENCHANTMENT.get(new ResourceLocation(enchantName)));
+        return addEnchant(BuiltInRegistries.ENCHANTMENT.get(Identifier.parse(enchantName)));
     }
 
     public void clear() { item = ItemStack.EMPTY; }
@@ -180,7 +180,7 @@ public class DropSet implements Container, ICustomDrop {
         // Tags
         if (!tags.isEmpty()) {
             for (DropNbtSet dns : tags) {
-                if (dns.getValues().length > 0 && (dns.getChance() >= 1.0d || dns.getChance() * addChance / 100.0d < Math.random())) {
+                if (dns.stream().length > 0 && (dns.getChance() >= 1.0d || dns.getChance() * addChance / 100.0d < Math.random())) {
                     ItemStackWrapper iStack = dItem.getCapability(ItemStackWrapper.ITEMSCRIPTEDDATA_CAPABILITY, null).orElse(ItemStackWrapper.AIR);
                     if (iStack != ItemStackWrapper.AIR) { dns.createAndPut(iStack); }
                 }

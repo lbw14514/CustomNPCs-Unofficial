@@ -6,11 +6,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.CustomNpcsPermissions;
@@ -56,7 +56,7 @@ public class SPacketDimensionsGet extends PacketServerBasic {
       ListTag list = new ListTag();
       List<ServerLevel> all = new ArrayList<>();
       for (String id : DimensionController.getLineKeys()) {
-         ServerLevel level = CustomNpcs.Server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(id)));
+         ServerLevel level = CustomNpcs.Server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(id)));
          CompoundTag nbt = new CompoundTag();
          nbt.putBoolean("deleted", level == null);
          nbt.putBoolean("loaded", level != null && level.isLoaded(BlockPos.ZERO));

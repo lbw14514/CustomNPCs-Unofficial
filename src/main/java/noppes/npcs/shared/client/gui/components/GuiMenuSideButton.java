@@ -3,7 +3,7 @@ package noppes.npcs.shared.client.gui.components;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
@@ -14,7 +14,7 @@ import javax.annotation.Nonnull;
 
 public class GuiMenuSideButton extends GuiButtonNop {
 
-   public static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/menusidebutton.png");
+   public static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/menusidebutton.png");
 
    // New from Unofficial (BetaZavr)
    protected boolean isRight = false;

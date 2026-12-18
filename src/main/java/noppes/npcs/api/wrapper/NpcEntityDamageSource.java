@@ -4,7 +4,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -54,7 +54,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
     public static @Nonnull NpcEntityDamageSource create(String name, Entity source) {
         return new NpcEntityDamageSource(cashDamages.getOrDefault(name,
                 source.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(
-                        ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(CustomNpcs.MODID, name)))), source);
+                        ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name)))), source);
     }
 
     @Nullable
@@ -150,7 +150,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
     @Override
     public void setType(String damageType) {
         if (damageType == null || damageType.isEmpty()) { damageType = "npc"; }
-        ResourceKey<DamageType> resourceKey = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(CustomNpcs.MODID, damageType));
+        ResourceKey<DamageType> resourceKey = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, damageType));
         type = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(resourceKey);
     }
 

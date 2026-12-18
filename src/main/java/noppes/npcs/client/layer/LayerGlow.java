@@ -7,9 +7,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.client.renderer.RenderCustomNpc;
 import noppes.npcs.entity.EntityCustomNpc;
 
@@ -25,7 +25,7 @@ public class LayerGlow<T extends EntityCustomNpc, M extends HumanoidModel<T>> ex
    public void render(@Nonnull PoseStack matrixStackIn, @Nonnull MultiBufferSource typeBuffer, int packedLightIn, T npc, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
       if (!npc.display.getOverlayTexture().isEmpty()) {
          if (npc.textureGlowLocation == null) {
-            npc.textureGlowLocation = new ResourceLocation(npc.display.getOverlayTexture());
+            npc.textureGlowLocation = Identifier.parse(npc.display.getOverlayTexture());
          }
          VertexConsumer iVertexBuilder;
          if (npc.display.isOverlayGlowing()) {

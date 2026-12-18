@@ -1,6 +1,6 @@
 package noppes.npcs.api;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import noppes.npcs.api.block.IBlock;
 import noppes.npcs.api.interfaces.ParamName;
@@ -22,7 +22,7 @@ public interface ILayerBlockModel {
     List<String> getOBJVisibleMeshes();
 
     @SuppressWarnings("unused")
-    Map<String, ResourceLocation> getOBJMaterialsReplase();
+    Map<String, Identifier> getOBJMaterialsReplase();
 
     INbt getNbt();
 
@@ -57,7 +57,7 @@ public interface ILayerBlockModel {
     @SuppressWarnings("unused")
     void setOBJModel(@ParamName("path") String path,
                      @ParamName("objVisibleMeshes") List<String> objVisibleMeshes,
-                     @ParamName("objMaterialsReplase") Map<String, ResourceLocation> objMaterialsReplase);
+                     @ParamName("objMaterialsReplase") Map<String, Identifier> objMaterialsReplase);
 
     @SuppressWarnings("unused")
     void setOffset(@ParamName("x") float x, @ParamName("y") float y, @ParamName("z") float z);

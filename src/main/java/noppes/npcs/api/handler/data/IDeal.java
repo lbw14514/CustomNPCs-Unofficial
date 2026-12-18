@@ -1,7 +1,7 @@
 package noppes.npcs.api.handler.data;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import noppes.npcs.api.IContainer;
 import noppes.npcs.api.interfaces.ParamName;
@@ -83,17 +83,17 @@ public interface IDeal {
 
     void setCaseCommand(@ParamName("command") String command);
 
-    ResourceLocation getCaseObjModel();
+    Identifier getCaseObjModel();
 
-    void setCaseObjModel(@ParamName("objModel") ResourceLocation objModel);
+    void setCaseObjModel(@ParamName("objModel") Identifier objModel);
 
-    ResourceLocation getCaseSound();
+    Identifier getCaseSound();
 
-    void setCaseSound(@ParamName("sound") ResourceLocation sound);
+    void setCaseSound(@ParamName("sound") Identifier sound);
 
-    ResourceLocation getCaseTexture();
+    Identifier getCaseTexture();
 
-    void setCaseTexture(@ParamName("texture") ResourceLocation texture);
+    void setCaseTexture(@ParamName("texture") Identifier texture);
 
     boolean showInCase();
 

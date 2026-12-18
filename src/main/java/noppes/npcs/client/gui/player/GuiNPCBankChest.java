@@ -12,7 +12,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -47,10 +47,10 @@ import java.util.*;
 
 public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> {
 
-   protected final ResourceLocation bg = new ResourceLocation(CustomNpcs.MODID, "textures/gui/extrasmallbg.png");
-   public static final ResourceLocation INVENTORY_ITEMS = new ResourceLocation(CustomNpcs.MODID, "textures/gui/bank/inventory.png");
-   public static final ResourceLocation INVENTORY_EMPTY = new ResourceLocation(CustomNpcs.MODID, "textures/gui/bank/empty.png");
-   public static final ResourceLocation SAFE = new ResourceLocation(CustomNpcs.MODID, "textures/gui/bank/safe.png");
+   protected final Identifier bg = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/extrasmallbg.png");
+   public static final Identifier INVENTORY_ITEMS = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/bank/inventory.png");
+   public static final Identifier INVENTORY_EMPTY = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/bank/empty.png");
+   public static final Identifier SAFE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/bank/safe.png");
 
    public static double startXMouse = 0;
    public static double startYMouse = 0;
@@ -709,7 +709,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       graphics.pose().pushPose();
       graphics.pose().translate(0.0F, 0.0F, 100.0F);
       if (itemstack.isEmpty() && slotIn.isActive()) {
-         Pair<ResourceLocation, ResourceLocation> pair = slotIn.getNoItemIcon();
+         Pair<Identifier, Identifier> pair = slotIn.getNoItemIcon();
          if (pair != null) {
             TextureAtlasSprite textureatlassprite = minecraft.getTextureAtlas(pair.getFirst()).apply(pair.getSecond());
             graphics.blit(xPos, yPos, 0, 16, 16, textureatlassprite);

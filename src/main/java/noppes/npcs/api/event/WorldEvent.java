@@ -1,6 +1,6 @@
 package noppes.npcs.api.event;
 
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.event.TickEvent;
 import noppes.npcs.api.interfaces.EventFunction;
 import noppes.npcs.api.interfaces.EventName;
 import noppes.npcs.api.IPos;

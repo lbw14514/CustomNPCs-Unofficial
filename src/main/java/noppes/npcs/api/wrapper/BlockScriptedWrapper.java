@@ -1,14 +1,16 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.EventHooks;
 import noppes.npcs.NoppesUtilServer;
@@ -49,13 +51,13 @@ public class BlockScriptedWrapper
       ILayerBlockModel lbm = tile.getMainModel();
       if (name == null) { lbm.setItemModel(null); }
       else {
-         ResourceLocation loc = ResourceLocation.tryParse(NoppesUtilServer.validLocation(name));
+         Identifier loc = Identifier.tryParse(NoppesUtilServer.validLocation(name));
          if (loc == null) { lbm.setItemModel(null); }
          else {
-            Block block = ForgeRegistries.BLOCKS.getValue(loc);
+            Block block = BuiltInRegistries.BLOCK.getValue(loc);
             if (block != null) { lbm.setBlockModel(BlockWrapper.createNew(tile.getLevel(), tile.getBlockPos(), block.defaultBlockState())); }
             else {
-               Item item = ForgeRegistries.ITEMS.getValue(loc);
+               Item item = BuiltInRegistries.ITEM.getValue(loc);
                if (item != null) { lbm.setItemModel(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(new ItemStack(item))); }
                else { lbm.setOBJModel(loc.toString()); }
             }
@@ -69,19 +71,19 @@ public class BlockScriptedWrapper
    @Override
    public void setObjModel(String path, String[] objVisibleMeshes, String[][] objMaterialsReplase) {
       List<String > ovm = new ArrayList<>();
-      Map<String, ResourceLocation> omr = new HashMap<>();
+      Map<String, Identifier> omr = new HashMap<>();
       if (objVisibleMeshes != null) { ovm.addAll(List.of(objVisibleMeshes)); }
       if (objMaterialsReplase != null) {
           for (String[] strings : objMaterialsReplase) {
               if (strings != null && strings.length > 1 && strings[0] != null && strings[1] != null) {
-                  omr.put(strings[0], new ResourceLocation(NoppesUtilServer.validLocation(strings[1])));
+                  omr.put(strings[0], Identifier.parse(NoppesUtilServer.validLocation(strings[1])));
               }
           }
       }
       setObjModel(path, ovm, omr);
    }
 
-   public void setObjModel(String path, List<String> objVisibleMeshes, Map<String, ResourceLocation> objMaterialsReplase) {
+   public void setObjModel(String path, List<String> objVisibleMeshes, Map<String, Identifier> objMaterialsReplase) {
       tile.getMainModel().setOBJModel(path, objVisibleMeshes, objMaterialsReplase);
    }
 

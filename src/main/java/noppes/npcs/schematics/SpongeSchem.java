@@ -1,5 +1,7 @@
 package noppes.npcs.schematics;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.mojang.serialization.Dynamic;
 import java.io.ByteArrayOutputStream;
 import java.util.*;
@@ -219,7 +221,7 @@ public class SpongeSchem implements ISchematic {
          }
       }
 
-      var5 = ForgeRegistries.BLOCKS.iterator();
+      var5 = BuiltInRegistries.BLOCK.iterator();
 
       while(var5.hasNext()) {
          Block block = (Block)var5.next();

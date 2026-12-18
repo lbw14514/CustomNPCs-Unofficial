@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.level.Level;
@@ -178,7 +178,7 @@ public class SchematicController {
    public SchematicWrapper load(String name) {
       InputStream stream = null;
       if (included.contains(name)) {
-         ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "schematics/" + name);
+         Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "schematics/" + name);
          Resource ir = CustomNpcs.Server.getServerResources().resourceManager().getResource(resource).orElse(null);
          if (ir != null) {
             try { stream = ir.open(); }

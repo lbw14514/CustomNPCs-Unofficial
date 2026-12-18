@@ -1,10 +1,12 @@
 package noppes.npcs.blocks.tiles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
@@ -33,7 +35,7 @@ public class TileDoor extends TileNpcEntity {
    }
 
    public void setDoorNBT(CompoundTag compound) {
-      this.blockModel = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(compound.getString("ScriptDoorBlockModel")));
+      this.blockModel = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(compound.getString("ScriptDoorBlockModel")));
       if (this.blockModel == null || !(this.blockModel instanceof DoorBlock)) { blockModel = CustomBlocks.scripted_door; }
    }
 
@@ -43,8 +45,8 @@ public class TileDoor extends TileNpcEntity {
    }
 
    public void getDoorNBT(CompoundTag compound) {
-      ResourceLocation registryName = ForgeRegistries.BLOCKS.getKey(blockModel);
-      if (registryName == null) { registryName = new ResourceLocation(CustomNpcs.MODID, "npcscripteddoortool"); }
+      Identifier registryName = BuiltInRegistries.BLOCK.getKey(blockModel);
+      if (registryName == null) { registryName = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "npcscripteddoortool"); }
       compound.putString("ScriptDoorBlockModel", registryName.toString());
    }
 

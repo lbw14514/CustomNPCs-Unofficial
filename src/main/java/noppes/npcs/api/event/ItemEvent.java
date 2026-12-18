@@ -1,7 +1,7 @@
 package noppes.npcs.api.event;
 
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.interfaces.EventName;
 import noppes.npcs.api.IDamageSource;
 import noppes.npcs.api.entity.IEntity;
@@ -20,9 +20,8 @@ public class ItemEvent extends CustomNPCsEvent {
       item = itemIn;
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ATTACK)
-   public static class AttackEvent extends ItemEvent {
+   public static class AttackEvent extends ItemEvent implements ICancellableEvent {
       public final int type;
       public final Object target;
       public final IPlayer<?> player;
@@ -45,9 +44,8 @@ public class ItemEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.INTERACT)
-   public static class InteractEvent extends ItemEvent {
+   public static class InteractEvent extends ItemEvent implements ICancellableEvent {
       public final int type;
       public final Object target;
       public IPlayer<?> player;
@@ -72,9 +70,8 @@ public class ItemEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.TOSSED)
-   public static class TossedEvent extends ItemEvent {
+   public static class TossedEvent extends ItemEvent implements ICancellableEvent {
       public IEntityItem<?> entity;
       public IPlayer<?> player;
 
@@ -85,9 +82,8 @@ public class ItemEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.SPAWN)
-   public static class SpawnEvent extends ItemEvent {
+   public static class SpawnEvent extends ItemEvent implements ICancellableEvent {
       public IEntityItem<?> entity;
 
       public SpawnEvent(IItemScripted item, IEntityItem<?> entityIn) {

@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.player;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import noppes.npcs.CustomNpcs;
@@ -16,7 +16,7 @@ import java.util.Map;
 
 public class GuiNpcQuestChooseReward extends GuiNPCInterface {
 
-    protected static final ResourceLocation SLOT = new ResourceLocation(CustomNpcs.MODID, "textures/gui/itemsetup.png");
+    protected static final Identifier SLOT = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/itemsetup.png");
     protected final Map<Integer, ItemStack> rewardItems;
     protected final Quest quest;
 

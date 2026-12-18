@@ -3,7 +3,7 @@ package noppes.npcs.mixin.client.multiplayer;
 import com.google.common.base.MoreObjects;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.client.controllers.ClientSkinController;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +22,7 @@ public abstract class NetworkPlayerInfoMixin {
       method = {"getSkinLocation"},
       cancellable = true
    )
-   public void getSkinLocation(CallbackInfoReturnable<ResourceLocation> cir) {
+   public void getSkinLocation(CallbackInfoReturnable<Identifier> cir) {
       cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(profile.getName()), cir.getReturnValue()));
    }
 

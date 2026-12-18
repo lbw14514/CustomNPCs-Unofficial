@@ -5,7 +5,7 @@ import java.util.List;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import noppes.npcs.api.NpcAPI;
@@ -131,11 +131,11 @@ public class NBTTags {
       return list;
    }
 
-   public static List<ResourceLocation> getResourceLocationList(ListTag tagList) {
-      List<ResourceLocation> list = new ArrayList<>();
+   public static List<Identifier> getResourceLocationList(ListTag tagList) {
+      List<Identifier> list = new ArrayList<>();
       for(int i = 0; i < tagList.size(); ++i) {
          CompoundTag compound = tagList.getCompound(i);
-         ResourceLocation line = ResourceLocation.tryParse(compound.getString("Line"));
+         Identifier line = Identifier.tryParse(compound.getString("Line"));
          list.add(line);
       }
       return list;
@@ -272,9 +272,9 @@ public class NBTTags {
       return nbtList;
    }
 
-   public static ListTag nbtResourceLocationList(List<ResourceLocation> list) {
+   public static ListTag nbtResourceLocationList(List<Identifier> list) {
       ListTag nbtList = new ListTag();
-      for (ResourceLocation s : list) {
+      for (Identifier s : list) {
          CompoundTag compound = new CompoundTag();
          compound.putString("Line", s.toString());
          nbtList.add(compound);

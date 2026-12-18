@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -40,22 +40,22 @@ public class SubGuiNpcQuestTypeItem
         implements ITextfieldListener {
 
    public static Screen parent;
-   protected final Map<Integer, ResourceLocation> dataDimIDs = new HashMap<>();
+   protected final Map<Integer, Identifier> dataDimIDs = new HashMap<>();
    protected final @Nonnull QuestObjective task;
    protected final Slot slot;
    protected GuiCustomScrollNop scroll;
 
-   public static Object[] setDimensionsTo(String currentDim, Map<Integer, ResourceLocation> dataDimIDs) {
+   public static Object[] setDimensionsTo(String currentDim, Map<Integer, Identifier> dataDimIDs) {
       int p = 0;
       int i = 1;
       dataDimIDs.clear();
       List<String> dimMap = DimensionController.getLineKeys();
       Object[] dimIDs = new Object[dimMap.size() + 1];
       dimIDs[0] = "minecraft:any";
-      dataDimIDs.put(0, new ResourceLocation("minecraft:any"));
+      dataDimIDs.put(0, Identifier.parse("minecraft:any"));
       for (String line : dimMap) {
          dimIDs[i] = line;
-         dataDimIDs.put(i, new ResourceLocation(line));
+         dataDimIDs.put(i, Identifier.parse(line));
          if (dimIDs[i].equals(currentDim)) { p = i; }
          i++;
       }

@@ -9,18 +9,18 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.RegisterRecipeBookCategoriesEvent;
 import net.minecraftforge.client.event.RegisterShadersEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomItems;
@@ -44,10 +44,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = CustomNpcs.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = CustomNpcs.MODID, value = Dist.CLIENT)
 public class ClientRegisterEvents {
 
-    private static final Map<ResourceLocation, ShaderData> SHADERS = new HashMap<>();
+    private static final Map<Identifier, ShaderData> SHADERS = new HashMap<>();
 
     /** HUD Bar Interface */
     @SubscribeEvent
@@ -151,6 +151,6 @@ public class ClientRegisterEvents {
 
     }
 
-    public static ShaderData getShader(ResourceLocation id) { return SHADERS.get(id); }
+    public static ShaderData getShader(Identifier id) { return SHADERS.get(id); }
 
 }

@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
@@ -40,7 +40,7 @@ public class FishingHookRendererMixin {
 
     @Final @Shadow private static RenderType RENDER_TYPE;
 
-    @Final @Unique private static Map<ResourceLocation, RenderType> NPCS$CUSTOM_RENDER_TYPES = new HashMap<>();
+    @Final @Unique private static Map<Identifier, RenderType> NPCS$CUSTOM_RENDER_TYPES = new HashMap<>();
 
     @Inject(method = "render(Lnet/minecraft/world/entity/projectile/FishingHook;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("HEAD"),
@@ -64,7 +64,7 @@ public class FishingHookRendererMixin {
                     Matrix4f matrix4f = posestack$pose.pose();
                     Matrix3f matrix3f = posestack$pose.normal();
                     RenderType renderType = RENDER_TYPE;
-                    ResourceLocation customTexture = item.getFishingHookTexture();
+                    Identifier customTexture = item.getFishingHookTexture();
                     if (customTexture != null) {
                         renderType = NPCS$CUSTOM_RENDER_TYPES.get(customTexture);
                         if (renderType == null) { NPCS$CUSTOM_RENDER_TYPES.put(customTexture, renderType = RenderType.entityTranslucent(customTexture)); }
@@ -127,10 +127,10 @@ public class FishingHookRendererMixin {
         }
     }
 
-    @Inject(method = "getTextureLocation(Lnet/minecraft/world/entity/projectile/FishingHook;)Lnet/minecraft/resources/ResourceLocation;",
+    @Inject(method = "getTextureLocation(Lnet/minecraft/world/entity/projectile/FishingHook;)Lnet/minecraft/resources/Identifier;",
             at = @At("HEAD"),
             cancellable = true)
-    public void getTextureLocation(FishingHook hook, CallbackInfoReturnable<ResourceLocation> cir) {
+    public void getTextureLocation(FishingHook hook, CallbackInfoReturnable<Identifier> cir) {
         CustomFishingRod item = npcs$getCustomFishingRodData(hook);
         if (item != null && item.getFishingHookTexture() != null) {
             cir.setReturnValue(item.getFishingHookTexture());

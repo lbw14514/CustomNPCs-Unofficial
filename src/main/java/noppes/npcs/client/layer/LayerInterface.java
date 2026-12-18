@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.client.parts.ModelData;
 import noppes.npcs.client.parts.ModelPartData;
@@ -91,7 +91,7 @@ public abstract class LayerInterface<T extends EntityNPCInterface, M extends Hum
    }
 
    public RenderType getRenderType(ModelPartData data) {
-      ResourceLocation resource = npc.textureLocation;
+      Identifier resource = npc.textureLocation;
       if (!data.playerTexture) {
          resource = data.getResource();
       }

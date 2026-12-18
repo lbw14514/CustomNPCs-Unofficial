@@ -8,17 +8,17 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.gui.ModListScreen;
 import net.minecraftforge.client.gui.widget.ModListWidget;
 import net.minecraftforge.common.ForgeI18n;
 import net.minecraftforge.common.util.MavenVersionStringHelper;
-import net.minecraftforge.common.util.Size2i;
-import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.VersionChecker;
+import net.neoforged.neoforge.common.util.Size2i;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.VersionChecker;
 import net.minecraftforge.forgespi.language.IModInfo;
 import net.minecraftforge.resource.PathPackResources;
 import net.minecraftforge.resource.ResourcePackLoader;
@@ -64,7 +64,7 @@ public class ModListScreenMixin {
             if (npcs$setInfo == null) {
                 for (Class<?> subclass : ModListScreen.class.getDeclaredClasses()) {
                     if (subclass.getSimpleName().equals("InfoPanel")) {
-                        npcs$setInfo = subclass.getDeclaredMethod("setInfo", List.class, ResourceLocation.class, Size2i.class);
+                        npcs$setInfo = subclass.getDeclaredMethod("setInfo", List.class, Identifier.class, Size2i.class);
                         break;
                     }
                 }
@@ -91,7 +91,7 @@ public class ModListScreenMixin {
             List<String> lines = new ArrayList<>();
             VersionChecker.CheckResult verCheck = VersionChecker.getResult(selectedMod);
 
-            Pair<ResourceLocation, Size2i> logoData = selectedMod.getLogoFile()
+            Pair<Identifier, Size2i> logoData = selectedMod.getLogoFile()
                     .map(logoFile-> {
                         TextureManager tm = minecraft.getTextureManager();
                         final PathPackResources resourcePack = ResourcePackLoader.getPackFor(selectedMod.getModId())
@@ -119,7 +119,7 @@ public class ModListScreenMixin {
                             }
                         }
                         catch (IOException ignored) { }
-                        return Pair.<ResourceLocation, Size2i>of(null, new Size2i(0, 0));})
+                        return Pair.<Identifier, Size2i>of(null, new Size2i(0, 0));})
                     .orElse(Pair.of(null, new Size2i(0, 0)));
 
             String displayName = selectedMod.getDisplayName();

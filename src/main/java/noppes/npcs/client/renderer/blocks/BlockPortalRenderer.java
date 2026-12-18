@@ -7,9 +7,9 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.blocks.custom.CustomBlockPortal;
 import noppes.npcs.client.ClientRegisterEvents;
@@ -101,7 +101,7 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
                 .endVertex();
     }
 
-    public static RenderType getRenderType(String name, ResourceLocation sky, ResourceLocation portal) {
+    public static RenderType getRenderType(String name, Identifier sky, Identifier portal) {
         String key = name + "_" + sky + "_" + portal;
         return cash.computeIfAbsent(key, k -> CustomPortalRenderType.create(name, sky, portal));
     }
@@ -114,10 +114,10 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
             super(name, format, mode, bufferSize, affectsCrumbling, sortOnUpload, setupState, clearState);
         }
 
-        static RenderType create(String name, ResourceLocation sky, ResourceLocation texture) {
+        static RenderType create(String name, Identifier sky, Identifier texture) {
             Supplier<ShaderInstance> shaderSupplier = GameRenderer::getRendertypeEndPortalShader;
             VertexFormat vertexFormat = DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP;
-            ShaderData shaderData = ClientRegisterEvents.getShader(new ResourceLocation(CustomNpcs.MODID, name));
+            ShaderData shaderData = ClientRegisterEvents.getShader(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name));
             if (shaderData != null) {
                 shaderSupplier = () -> shaderData.shader;
                 vertexFormat = shaderData.format;

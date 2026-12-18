@@ -4,7 +4,7 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraftforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import noppes.npcs.client.particles.CustomParticleType;
 import noppes.npcs.shared.common.util.LogWriter;
 import noppes.npcs.util.ModData;

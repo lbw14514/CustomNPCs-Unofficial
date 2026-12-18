@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.wrapper.gui.CustomGuiButtonWrapper;
@@ -27,8 +27,8 @@ import org.jetbrains.annotations.NotNull;
 
 public class GuiModelColor extends GuiCustom implements ITextfieldListener {
 
-   protected static final ResourceLocation colorPicker = new ResourceLocation("moreplayermodels","textures/gui/color.png");
-   protected static final ResourceLocation colorGui = new ResourceLocation("moreplayermodels","textures/gui/color_gui.png");
+   protected static final Identifier colorPicker = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/gui/color.png");
+   protected static final Identifier colorGui = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/gui/color_gui.png");
    protected final CustomGuiButton button;
    protected final GuiModelColor.ColorCallback callback;
    protected int colorX;

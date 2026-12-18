@@ -4,11 +4,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.constants.EnumMenuType;
 import noppes.npcs.entity.EntityNPCInterface;
@@ -64,7 +64,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
             ServerLevel level;
             MinecraftServer server = player.getServer() != null ? player.getServer() : CustomNpcs.Server;
             if (compound.contains("NPCDIM", 8) && server != null) {
-                level = server.getLevel(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("NPCDIM"))));
+                level = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("NPCDIM"))));
             }
             else { level = (ServerLevel) player.level(); }
             if (level != null) {

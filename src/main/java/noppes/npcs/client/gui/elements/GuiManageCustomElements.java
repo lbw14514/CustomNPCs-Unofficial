@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -260,9 +260,9 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
         String name = NoppesUtilServer.validPath(particle.nbtData.contains("Texture", 8) ?
                 particle.nbtData.getString("Texture") :
                 particle.nbtData.getString("RegistryName"));
-        ResourceLocation texture = new ResourceLocation(CustomNpcs.MODID, "textures/particle/" + name + ".png");
+        Identifier texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + name + ".png");
         if (particle.nbtData.contains("OBJModel", 8)) {
-            ResourceLocation obj = new ResourceLocation(CustomNpcs.MODID, "models/particle/" + particle.nbtData.getString("OBJModel") + ".obj");
+            Identifier obj = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/particle/" + particle.nbtData.getString("OBJModel") + ".obj");
             if (objParticle == null || !objParticle.modelLocation.equals(obj)) {
                 objParticle = ModelBuffer.getParameterizedModel(obj, null, null, false, 0);
             }

@@ -36,7 +36,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.RecipeBook;
@@ -55,11 +55,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.settings.KeyMappingLookup;
 import net.minecraftforge.client.settings.KeyModifier;
-import net.minecraftforge.common.MinecraftForge;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraftforge.common.util.LogicalSidedProvider;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.LogicalSide;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import noppes.npcs.*;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.NpcAPI;
@@ -202,7 +202,7 @@ public class ClientProxy extends CommonProxy {
             return gui;
          });
          new MusicController();
-         MinecraftForge.EVENT_BUS.register(new ClientTickHandler());
+         NeoForge.EVENT_BUS.register(new ClientTickHandler());
          new PresetController(CustomNpcs.Dir);
          if (CustomNpcs.EnableUpdateChecker) {
             VersionChecker checker = new VersionChecker();
@@ -227,17 +227,17 @@ public class ClientProxy extends CommonProxy {
 
          for (ICustomElement element : CustomItems.customitems) {
             if (element instanceof CustomShield shield) {
-               ItemProperties.register(shield, new ResourceLocation("blocking"),
+               ItemProperties.register(shield, Identifier.parse("blocking"),
                        (stack, level, entity, option) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             }
             else if (element instanceof CustomBow bow) {
-               ItemProperties.register(bow, new ResourceLocation("pull"),
+               ItemProperties.register(bow, Identifier.parse("pull"),
                        (stack, level, entity, option) -> entity == null || entity.getUseItem() != stack ? 0.0F : (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / bow.getSpeed());
-               ItemProperties.register(bow, new ResourceLocation("pulling"),
+               ItemProperties.register(bow, Identifier.parse("pulling"),
                        (stack, level, entity, option) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             }
             else if (element instanceof CustomFishingRod fishingRod) {
-               ItemProperties.register(fishingRod, new ResourceLocation("cast"), (stack, level, entity, option) -> {
+               ItemProperties.register(fishingRod, Identifier.parse("cast"), (stack, level, entity, option) -> {
                   if (entity == null) { return 0.0F; }
                   boolean isMainStack = entity.getMainHandItem() == stack;
                   boolean isOffStack = !isMainStack && entity.getOffhandItem() == stack;
@@ -263,7 +263,7 @@ public class ClientProxy extends CommonProxy {
 
    @Deprecated
    public void postload() {
-      MinecraftForge.EVENT_BUS.register(new ClientEventHandler());
+      NeoForge.EVENT_BUS.register(new ClientEventHandler());
       Minecraft mc = Minecraft.getInstance();
       mc.getItemColors().register((stack, tintIndex) -> new Color(0x8B4513).getRGB(), CustomItems.mount);
       mc.getItemColors().register((stack, tintIndex) -> {
@@ -315,7 +315,7 @@ public class ClientProxy extends CommonProxy {
 
    public static Screen getGui(EnumGuiType gui, EntityNPCInterface npc, FriendlyByteBuf buf) {
       ClientEvent.PreGetGuiCustomNpcs preEvent = new ClientEvent.PreGetGuiCustomNpcs(npc, gui, buf);
-      MinecraftForge.EVENT_BUS.post(preEvent);
+      NeoForge.EVENT_BUS.post(preEvent);
       if (preEvent.isCanceled()) { return null; }
       if (preEvent.returnGui != null) { return preEvent.returnGui; }
       Minecraft mc = Minecraft.getInstance();
@@ -411,7 +411,7 @@ public class ClientProxy extends CommonProxy {
          }
       }
       ClientEvent.PostGetGuiCustomNpcs postEvent = new ClientEvent.PostGetGuiCustomNpcs(preEvent.npc, preEvent.guiType, preEvent.buffer, returnGui);
-      MinecraftForge.EVENT_BUS.post(postEvent);
+      NeoForge.EVENT_BUS.post(postEvent);
       if (postEvent.buffer != null) { postEvent.buffer.release(); }
       if (postEvent.isCanceled()) { return null; }
       return postEvent.returnGui;
@@ -434,7 +434,7 @@ public class ClientProxy extends CommonProxy {
       if (player.level().isClientSide()) {
          if (guiscreen instanceof Screen screen) {
             ClientEvent.NextToGuiCustomNpcs event = new ClientEvent.NextToGuiCustomNpcs(NoppesUtilServer.getEditingNpc(player), minecraft.screen, screen);
-            MinecraftForge.EVENT_BUS.post(event);
+            NeoForge.EVENT_BUS.post(event);
             if (event.returnGui != null && !event.isCanceled()) { minecraft.setScreen(event.returnGui); }
          }
          else if (guiscreen instanceof EnumGuiType guiType) {
@@ -498,7 +498,7 @@ public class ClientProxy extends CommonProxy {
             textFont = new TrueTypeFont(new Font(fontType, java.awt.Font.PLAIN, fontSize), 1.0F);
             useCustomFont = !fontType.equalsIgnoreCase("minecraft");
             if (!useCustomFont || fontType.isEmpty() || fontType.equalsIgnoreCase("default")) {
-               textFont = new TrueTypeFont(new ResourceLocation(CustomNpcs.MODID, "fonts/jetbrainsmono.ttf"), fontSize, 1.0F);
+               textFont = new TrueTypeFont(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "fonts/jetbrainsmono.ttf"), fontSize, 1.0F);
             }
          } catch (Throwable t) {
             LogWriter.except(t);
@@ -608,8 +608,8 @@ public class ClientProxy extends CommonProxy {
    @Override
    public void playSound(SoundSource category, String sound, double x, double y, double z, float volume, float pitch, boolean streaming, boolean looping) {
       if (category != SoundSource.MUSIC) {
-         if (streaming) { MusicController.Instance.playStreaming(new ResourceLocation(sound), getPlayer(), looping); }
-         else { MusicController.Instance.playMusic(new ResourceLocation(sound), getPlayer(), looping); }
+         if (streaming) { MusicController.Instance.playStreaming(Identifier.parse(sound), getPlayer(), looping); }
+         else { MusicController.Instance.playMusic(Identifier.parse(sound), getPlayer(), looping); }
       }
       else {
          MusicController.Instance.playSound(category, sound, x, y, z, volume, pitch);
@@ -620,7 +620,7 @@ public class ClientProxy extends CommonProxy {
    public void stopSound(int category, String sound) {
       SoundSource source = SoundSource.values()[ValueUtil.onlyPositiveInt(category, SoundSource.values().length)];
       if (sound == null || sound.isEmpty()) { Minecraft.getInstance().getSoundManager().stop(null, source); }
-      else { MusicController.Instance.stopSound(new ResourceLocation(NoppesUtilServer.validLocation(sound)), source); }
+      else { MusicController.Instance.stopSound(Identifier.parse(NoppesUtilServer.validLocation(sound)), source); }
    }
 
    @Override

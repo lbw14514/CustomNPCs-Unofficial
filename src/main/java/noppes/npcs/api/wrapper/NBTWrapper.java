@@ -32,7 +32,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public boolean getBoolean(String key) {
-      return compound.getBoolean(key);
+      return compound.getBooleanOr(key, false);
    }
 
    @Override
@@ -42,7 +42,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public short getShort(String key) {
-      return compound.getShort(key);
+      return compound.getShortOr(key, (short) 0);
    }
 
    @Override
@@ -52,7 +52,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public int getInteger(String key) {
-      return compound.getInt(key);
+      return compound.getIntOr(key, 0);
    }
 
    @Override
@@ -62,7 +62,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public byte getByte(String key) {
-      return compound.getByte(key);
+      return compound.getByteOr(key, (byte) 0);
    }
 
    @Override
@@ -72,7 +72,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public long getLong(String key) {
-      return compound.getLong(key);
+      return compound.getLongOr(key, 0L);
    }
 
    @Override
@@ -82,7 +82,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public double getDouble(String key) {
-      return compound.getDouble(key);
+      return compound.getDoubleOr(key, 0.0d);
    }
 
    @Override
@@ -92,7 +92,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public float getFloat(String key) {
-      return compound.getFloat(key);
+      return compound.getFloatOr(key, 0.0f);
    }
 
    @Override
@@ -102,7 +102,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public String getString(String key) {
-      return compound.getString(key);
+      return compound.getStringOr(key, "");
    }
 
    @Override
@@ -112,7 +112,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public byte[] getByteArray(String key) {
-      return compound.getByteArray(key);
+      return compound.getByteArray(key).orElse(new byte[0]);
    }
 
    @Override
@@ -122,7 +122,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public int[] getIntegerArray(String key) {
-      return compound.getIntArray(key);
+      return compound.getIntArray(key).orElse(new int[0]);
    }
 
    @Override
@@ -132,7 +132,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public Object[] getList(String key, int type) {
-      ListTag list = compound.getList(key, type);
+      ListTag list = compound.getListOrEmpty(key);
       Object[] nbts = new Object[list.size()];
       for(int i = 0; i < list.size(); ++i) {
          switch (list.getElementType()) {
@@ -149,7 +149,7 @@ public class NBTWrapper implements INbt {
                break;
             }
             case 3: {
-               nbts[i] = list.getInt(i);
+               nbts[i] = list.getIntOr(i, 0);
                break;
             }
             case 4: {
@@ -157,11 +157,11 @@ public class NBTWrapper implements INbt {
                break;
             }
             case 5: {
-               nbts[i] = list.getFloat(i);
+               nbts[i] = list.getFloatOr(i, 0.0f);
                break;
             }
             case 6: {
-               nbts[i] = list.getDouble(i);
+               nbts[i] = list.getDoubleOr(i, 0.0d);
                break;
             }
             case 7: {
@@ -169,15 +169,15 @@ public class NBTWrapper implements INbt {
                break;
             }
             case 8: {
-               nbts[i] = list.getString(i);
+               nbts[i] = list.getStringOr(i, "");
                break;
             }
             case 10: {
-               nbts[i] = new NBTWrapper(list.getCompound(i));
+               nbts[i] = new NBTWrapper(list.getCompoundOrEmpty(i));
                break;
             }
             case 11: {
-               nbts[i] = list.getIntArray(i);
+               nbts[i] = list.getIntArray(i).orElse(new int[0]);
                break;
             }
             case 12: {

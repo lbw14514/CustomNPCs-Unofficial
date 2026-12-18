@@ -1,12 +1,11 @@
 package noppes.npcs.client;
 
 import net.minecraft.client.KeyMapping;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.handler.data.IKeySetting;
 import noppes.npcs.controllers.KeyController;
@@ -14,7 +13,6 @@ import noppes.npcs.controllers.data.KeyConfig;
 
 @OnlyIn(Dist.CLIENT)
 @EventBusSubscriber(
-   bus = Bus.MOD,
    modid = CustomNpcs.MODID,
    value = {Dist.CLIENT}
 )

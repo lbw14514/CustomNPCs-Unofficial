@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.shared.client.model.ModelPlaneRenderer;
@@ -16,10 +16,10 @@ import noppes.npcs.shared.common.util.NopVector3f;
 
 public class MpmPartEyes extends MpmPartAbstractClient {
 
-   private static final ResourceLocation glint = new ResourceLocation("moreplayermodels", "textures/parts/eyes/glint.png");
-   private static final ResourceLocation brows = new ResourceLocation("moreplayermodels", "textures/parts/eyes/brows.png");
-   private static final ResourceLocation pupils = new ResourceLocation("moreplayermodels", "textures/parts/eyes/pupils.png");
-   private static final ResourceLocation sclera = new ResourceLocation("moreplayermodels", "textures/parts/eyes/sclera.png");
+   private static final Identifier glint = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/parts/eyes/glint.png");
+   private static final Identifier brows = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/parts/eyes/brows.png");
+   private static final Identifier pupils = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/parts/eyes/pupils.png");
+   private static final Identifier sclera = Identifier.fromNamespaceAndPath("moreplayermodels", "textures/parts/eyes/sclera.png");
    private static final NopModelPart sclera1;
    private static final NopModelPart sclera2;
    private static final NopModelPart sclera1M;
@@ -40,7 +40,7 @@ public class MpmPartEyes extends MpmPartAbstractClient {
    private static final NopModelPart brows2;
    public int type;
 
-   public MpmPartEyes(int type, ResourceLocation id) {
+   public MpmPartEyes(int type, Identifier id) {
       this.type = type;
       this.id = id;
       this.menu = "part.buildin";

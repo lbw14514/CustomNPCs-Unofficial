@@ -1,5 +1,7 @@
 package noppes.npcs.command;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -11,7 +13,7 @@ import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -45,8 +47,8 @@ public class CmdSlay {
       slayMap.put("xporbs", ExperienceOrb.class);
       slayMap.put("npcs", EntityNPCInterface.class);
 
-      for (ResourceLocation resource : ForgeRegistries.ENTITY_TYPES.getKeys()) {
-         EntityType<?> ent = ForgeRegistries.ENTITY_TYPES.getValue(resource);
+      for (Identifier resource : BuiltInRegistries.ENTITY_TYPE.keySet()) {
+         EntityType<?> ent = BuiltInRegistries.ENTITY_TYPE.getValue(resource);
          if (ent != null && ent.getCategory() != MobCategory.MISC) {
             String name = ent.getDescriptionId();
             try {

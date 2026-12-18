@@ -8,11 +8,11 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.api.client.IRenderSystem;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.shared.client.gui.components.custom.CustomGuiEntityDisplay;
@@ -92,9 +92,9 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void drawTexture(GuiGraphics graphics, String resourceLocation, float x, float y, int u, int v, float width, float height, boolean revers) {
-        if (resourceLocation == null || resourceLocation.isEmpty()) { return; }
-        ResourceLocation location = new ResourceLocation(resourceLocation);
+    public void drawTexture(GuiGraphics graphics, String Identifier, float x, float y, int u, int v, float width, float height, boolean revers) {
+        if (Identifier == null || Identifier.isEmpty()) { return; }
+        Identifier location = Identifier.parse(Identifier);
 
         RenderSystem.setShaderTexture(0, location);
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
@@ -136,9 +136,9 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void drawOBJ(GuiGraphics graphics, String resourceLocation, List<String> visibleMeshes, Map<String, ResourceLocation> materialTextures, int lightMap, int overlay) {
-        if (resourceLocation == null || !resourceLocation.isEmpty()) { return; }
-        ModelBuffer.render(graphics.pose(), graphics.bufferSource(), new ResourceLocation(resourceLocation), visibleMeshes, materialTextures,
+    public void drawOBJ(GuiGraphics graphics, String Identifier, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay) {
+        if (Identifier == null || !Identifier.isEmpty()) { return; }
+        ModelBuffer.render(graphics.pose(), graphics.bufferSource(), Identifier.parse(Identifier), visibleMeshes, materialTextures,
                 ValueUtil.correctInt(lightMap, 0, LightTexture.FULL_BRIGHT),
                 ValueUtil.correctInt(overlay, 0, OverlayTexture.NO_OVERLAY), 0);
     }

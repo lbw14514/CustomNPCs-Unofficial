@@ -3,9 +3,9 @@ package noppes.npcs.client.renderer.obj;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.*;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.shared.common.util.LogWriter;
 
 import java.util.*;
@@ -17,7 +17,7 @@ public class ModelBuffer {
     /** parameterized rendered models */
     protected static final Map<String, ParameterizedModel> MODELS = new HashMap<>(); // list of parameterized
     /** missing models so as not to freeze the client */
-    private static final List<ResourceLocation> NOT_FOUND = new ArrayList<>();
+    private static final List<Identifier> NOT_FOUND = new ArrayList<>();
 
     /**
      * Attempting to display an OBJ model
@@ -34,9 +34,9 @@ public class ModelBuffer {
      */
     public static void render(PoseStack matrixStack,
                               MultiBufferSource bufferSource,
-                              ResourceLocation modelLocation,
+                              Identifier modelLocation,
                               List<String> visibleMeshes,
-                              Map<String, ResourceLocation> materialTextures,
+                              Map<String, Identifier> materialTextures,
                               int lightMap, int overlay, int colorMask) {
         render(getParameterizedModel(modelLocation, visibleMeshes, materialTextures, false, colorMask), matrixStack, bufferSource, lightMap, overlay);
     }
@@ -70,9 +70,9 @@ public class ModelBuffer {
      * @param colorMask - color of the mask applied to the model
      * @return generated custom model
      */
-    public static ParameterizedModel getParameterizedModel(ResourceLocation modelLocation,
+    public static ParameterizedModel getParameterizedModel(Identifier modelLocation,
                                                            List<String> visibleMeshes,
-                                                           Map<String, ResourceLocation> materialTextures,
+                                                           Map<String, Identifier> materialTextures,
                                                            boolean reverseNormals, int colorMask) {
         if (modelLocation == null || NOT_FOUND.contains(modelLocation)) { return null; }
 
@@ -84,7 +84,7 @@ public class ModelBuffer {
         return model;
     }
 
-    private static String getKey(ResourceLocation modelLocation, List<String> visibleMeshes, Map<String, ResourceLocation> materialTextures,
+    private static String getKey(Identifier modelLocation, List<String> visibleMeshes, Map<String, Identifier> materialTextures,
                                  boolean reverseNormals, int colorMask) {
         StringBuilder key = new StringBuilder(String.valueOf(modelLocation));
         if (visibleMeshes != null) {
@@ -95,7 +95,7 @@ public class ModelBuffer {
             key.append("]");
         }
         if (materialTextures != null) {
-            TreeMap<String, ResourceLocation> map = materialTextures instanceof TreeMap ? (TreeMap<String, ResourceLocation>) materialTextures : new TreeMap<>(materialTextures);
+            TreeMap<String, Identifier> map = materialTextures instanceof TreeMap ? (TreeMap<String, Identifier>) materialTextures : new TreeMap<>(materialTextures);
             key.append(";{");
             for (String material : map.keySet()) { key.append("_").append(material).append("=").append(map.get(material)).append(","); }
             key.append("}");

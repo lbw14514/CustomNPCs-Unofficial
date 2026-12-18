@@ -1,9 +1,11 @@
 package noppes.npcs.blocks.custom;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -46,12 +48,12 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
         SoundEvent fillingSound;
         SoundEvent emptySound;
         if (nbtData.contains("SoundBucketFill", 8)) {
-            SoundEvent event = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtData.getString("SoundBucketFill")));
+            SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundBucketFill")));
             fillingSound = Objects.requireNonNullElse(event, SoundEvents.BUCKET_FILL_LAVA);
         }
         else { fillingSound = SoundEvents.BUCKET_FILL_LAVA; }
         if (nbtData.contains("SoundBucketEmpty", 8)) {
-            SoundEvent event = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation(nbtData.getString("SoundBucketEmpty")));
+            SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundBucketEmpty")));
             emptySound = Objects.requireNonNullElse(event, SoundEvents.BUCKET_EMPTY_LAVA);
         }
         else { emptySound = SoundEvents.BUCKET_EMPTY_LAVA; }

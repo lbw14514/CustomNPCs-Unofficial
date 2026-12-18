@@ -12,7 +12,7 @@ import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.commands.synchronization.SuggestionProviders;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.SchematicController;
 import noppes.npcs.schematics.SchematicWrapper;
@@ -21,8 +21,8 @@ public class CmdSchematics {
 
    public static final List<String> names = new ArrayList<>();
 
-   public static final SuggestionProvider<CommandSourceStack> SCHEMAS = SuggestionProviders.register(new ResourceLocation(CustomNpcs.MODID, "schemas"), (context, builder) -> SharedSuggestionProvider.suggest(names.stream(), builder));
-   public static final SuggestionProvider<CommandSourceStack> ROTATION = SuggestionProviders.register(new ResourceLocation(CustomNpcs.MODID, "rotation"), (context, builder) -> SharedSuggestionProvider.suggest(new String[]{"0", "90", "180", "270"}, builder));
+   public static final SuggestionProvider<CommandSourceStack> SCHEMAS = SuggestionProviders.register(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "schemas"), (context, builder) -> SharedSuggestionProvider.suggest(names.stream(), builder));
+   public static final SuggestionProvider<CommandSourceStack> ROTATION = SuggestionProviders.register(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "rotation"), (context, builder) -> SharedSuggestionProvider.suggest(new String[]{"0", "90", "180", "270"}, builder));
 
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
        return ((((Commands.literal("schema")

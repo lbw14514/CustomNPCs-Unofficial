@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.model;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.*;
 
 import net.minecraft.client.Minecraft;
@@ -101,7 +103,7 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
    public void scrollClicked(GuiCustomScrollNop scroll) {
       if (!scroll.hasSelected()) { playerdata.setEntity(null); }
       else {
-         playerdata.setEntity(ForgeRegistries.ENTITY_TYPES.getKey(types.get(scroll.getNormalSelected())));
+         playerdata.setEntity(BuiltInRegistries.ENTITY_TYPE.getKey(types.get(scroll.getNormalSelected())));
          if (scroll.getNormalSelected().getContents() instanceof TranslatableContents trComp && trComp.getKey().contains("geckoaddon")) {
             npc.display.setSkinTexture(CustomNpcs.MODID + ":textures/entity/humanmale/steve.png");
          }
@@ -131,7 +133,7 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
       Map<Component, EntityType<? extends Entity>> data = new TreeMap<>(Comparator.comparing(
               (c) -> c.getString().toLowerCase(), new ComponentOrderComparator()
       ));
-      for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
          try {
             Entity e = ent.create(level);
             if (e != null) {

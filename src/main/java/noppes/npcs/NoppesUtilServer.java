@@ -18,7 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,8 +44,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PlayMessages;
 import noppes.npcs.api.ICustomElement;
@@ -262,7 +262,7 @@ public class NoppesUtilServer {
             MixinNetworkConstants.getPlayChannel().sendTo(msg, player.connection.connection, NetworkDirection.PLAY_TO_CLIENT);
             player.containerMenu = c;
             player.initMenu(player.containerMenu);
-            MinecraftForge.EVENT_BUS.post(new PlayerContainerEvent.Open(player, c));
+            NeoForge.EVENT_BUS.post(new PlayerContainerEvent.Open(player, c));
          }
       }
    }
@@ -831,7 +831,7 @@ public class NoppesUtilServer {
       StringBuilder valid = new StringBuilder();
       boolean isChange = false;
       for (char ch : path.toCharArray()) {
-         if (ResourceLocation.validNamespaceChar(ch)) { valid.append(ch); }
+         if (Identifier.validNamespaceChar(ch)) { valid.append(ch); }
          else {
             if (Character.isUpperCase(ch)) {
                char lowerCh = Character.toLowerCase(ch);
@@ -854,7 +854,7 @@ public class NoppesUtilServer {
       StringBuilder valid = new StringBuilder();
       boolean isChange = false;
       for (char ch : path.toCharArray()) {
-         if (ResourceLocation.validPathChar(ch)) { valid.append(ch); }
+         if (Identifier.validPathChar(ch)) { valid.append(ch); }
          else {
             if (Character.isUpperCase(ch)) {
                char lowerCh = Character.toLowerCase(ch);

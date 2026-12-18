@@ -7,7 +7,7 @@ import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,11 +18,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.eventbus.api.BusBuilder;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.server.permission.PermissionAPI;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.bus.api.BusBuilder;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.server.permission.PermissionAPI;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import nikedemos.markovnames.generators.MarkovGenerator;
 import noppes.npcs.*;
 import noppes.npcs.api.*;
@@ -167,7 +167,7 @@ public class WrapperNpcAPI extends NpcAPI {
       else if (levels.isEmpty()) {
          for (Level level : CustomNpcs.Server.getAllLevels()) { levels.add(level); }
       }
-      ResourceLocation loc = ResourceLocation.tryParse(dimensionName);
+      Identifier loc = Identifier.tryParse(dimensionName);
       for (Level level : levels) {
          if (level.dimension().location().equals(loc)) { return getIWorld(level); }
       }
@@ -399,7 +399,7 @@ public class WrapperNpcAPI extends NpcAPI {
    public IDimensionHandler getCustomDimension() { return null; }
 
    @Override
-   public ResourceData getResourceData(ResourceLocation texture, int u, int v, int width, int height) { return new ResourceData(texture, u, v, width, height); }
+   public ResourceData getResourceData(Identifier texture, int u, int v, int width, int height) { return new ResourceData(texture, u, v, width, height); }
 
    @Override
    public List<?> createList() { return new ArrayList<>(); }

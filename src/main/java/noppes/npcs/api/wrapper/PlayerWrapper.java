@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -215,7 +217,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
 
    @Override
    public int inventoryItemCount(String id) {
-      Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id));
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.tryParse(id));
       if (item == null) { throw new CustomNPCsException("Unknown item id: " + id); }
       return inventoryItemCount(new ItemStack(item, 1));
    }
@@ -255,7 +257,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
 
    @Override
    public boolean removeItem(String id, int amount) {
-      Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id));
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.tryParse(id));
       if (item == null) { throw new CustomNPCsException("Unknown item id: " + id); }
       return removeItem(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(new ItemStack(item, 1)), amount);
    }
@@ -274,7 +276,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
 
    @Override
    public boolean giveItem(String id, int amount) {
-      Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id));
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.tryParse(id));
       if (item == null) { return false; }
       ItemStack mcStack = new ItemStack(item);
       IItemStack itemStack = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(mcStack);
@@ -346,7 +348,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    @Override
    public boolean hasAdvancement(String achievement) {
       if (entity instanceof ServerPlayer player) {
-         Advancement advancement = Objects.requireNonNull(player.getServer()).getAdvancements().getAdvancement(Objects.requireNonNull(ResourceLocation.tryParse(achievement)));
+         Advancement advancement = Objects.requireNonNull(player.getServer()).getAdvancements().getAdvancement(Objects.requireNonNull(Identifier.tryParse(achievement)));
          if (advancement == null) { throw new CustomNPCsException("Advancement doesnt exist"); }
          AdvancementProgress progress = player.getServer().getPlayerList().getPlayerAdvancements(player).getOrStartProgress(advancement);
          return progress.isDone();
@@ -486,7 +488,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    public void playMusic(String sound, boolean background, boolean loops) {
       if (sound != null && !sound.isEmpty()) {
          if (entity instanceof ServerPlayer player) {
-            Packets.send(player, new PacketPlayMusic(new ResourceLocation(NoppesUtilServer.validLocation(sound)), !background, loops));
+            Packets.send(player, new PacketPlayMusic(Identifier.parse(NoppesUtilServer.validLocation(sound)), !background, loops));
          }
          else {
             CustomNpcs.proxy.playSound(SoundSource.MUSIC, sound, entity.getX(), entity.getY(), entity.getZ(), 1.0f, 1.0f, background, loops);
@@ -662,7 +664,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
 
    @Override
    public int inventoryItemCount(String id, int amount) {
-      Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id));
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.tryParse(id));
       if (item == null) { throw new CustomNPCsException("Unknown item id: " + id); }
       return inventoryItemCount(new ItemStack(item, 1));
    }
@@ -717,7 +719,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    @Override
    public void stopSound(int category, String sound) {
       if (entity instanceof ServerPlayer player) {
-         Packets.send(player, new PacketStopSound(new ResourceLocation(sound == null ? "" : sound), category < 0 ? -1 : category));
+         Packets.send(player, new PacketStopSound(Identifier.parse(sound == null ? "" : sound), category < 0 ? -1 : category));
       }
       else { CustomNpcs.proxy.stopSound(category, sound); }
    }

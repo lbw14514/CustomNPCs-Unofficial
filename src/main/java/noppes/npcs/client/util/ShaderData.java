@@ -5,7 +5,7 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 
@@ -15,18 +15,17 @@ import java.io.InputStreamReader;
 
 public class ShaderData {
 
-    public final ResourceLocation id;
+    public final Identifier id;
     public final VertexFormat format;
     public ShaderInstance shader;
 
-    private ShaderData(ResourceLocation idIn, VertexFormat formatIn) {
+    private ShaderData(Identifier idIn, VertexFormat formatIn) {
         id = idIn;
         format = formatIn;
     }
 
     public static ShaderData of(File file) {
-        return new ShaderData(new ResourceLocation(CustomNpcs.MODID,
-                NoppesUtilServer.validPath(file.getName().toLowerCase().replace(".json", ""))),
+        return new ShaderData(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, NoppesUtilServer.validPath(file.getName().toLowerCase().replace(".json", ""))),
                 parseVertexFormat(file));
     }
 

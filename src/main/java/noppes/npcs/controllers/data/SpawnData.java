@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.Weight;
 import net.minecraft.util.random.WeightedEntry;
 import noppes.npcs.NBTTags;
@@ -13,7 +13,7 @@ import javax.annotation.Nonnull;
 
 public class SpawnData implements WeightedEntry {
 
-   public List<ResourceLocation> biomes = new ArrayList<>();
+   public List<Identifier> biomes = new ArrayList<>();
    protected Weight weight = Weight.of(10);
    public String name = "";
    public boolean liquid = false;

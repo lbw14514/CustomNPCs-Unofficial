@@ -1,5 +1,7 @@
 package noppes.npcs.roles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.Objects;
 import java.util.Stack;
 import net.minecraft.core.BlockPos;
@@ -148,7 +150,7 @@ public class JobBuilder extends JobInterface implements IJobBuilder {
    public boolean isBuilding() { return build != null && build.enabled && !build.finished && build.started; }
 
    private String blockToString(BlockData data) {
-      return data.state.getBlock() == Blocks.AIR ? Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(Items.IRON_PICKAXE)).toString() : itemToString(data.getStack());
+      return data.state.getBlock() == Blocks.AIR ? Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(Items.IRON_PICKAXE)).toString() : itemToString(data.getStack());
    }
 
    public void placeBlock() {

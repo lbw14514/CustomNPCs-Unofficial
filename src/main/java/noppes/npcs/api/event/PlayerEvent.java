@@ -9,7 +9,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.*;
 import noppes.npcs.api.block.IBlock;
 import noppes.npcs.api.entity.IEntity;
@@ -73,9 +73,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.CHAT)
-   public static class ChatEvent extends PlayerEvent {
+   public static class ChatEvent extends PlayerEvent implements ICancellableEvent {
       public String message;
 
       public ChatEvent(IPlayer<?> player, String messageIn) {
@@ -136,9 +135,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.DAMAGED)
-   public static class DamagedEvent extends PlayerEvent {
+   public static class DamagedEvent extends PlayerEvent implements ICancellableEvent {
 
       public boolean clearTarget = false;
       public final IDamageSource damageSource;
@@ -164,9 +162,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.DIED)
-   public static class DiedEvent extends PlayerEvent {
+   public static class DiedEvent extends PlayerEvent implements ICancellableEvent {
       public final IDamageSource damageSource;
       public final String type;
       public final IEntity<?> source;
@@ -179,15 +176,13 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.RANGED_LAUNCHED)
-   public static class RangedLaunchedEvent extends PlayerEvent {
+   public static class RangedLaunchedEvent extends PlayerEvent implements ICancellableEvent {
       public RangedLaunchedEvent(IPlayer<?> player) { super(player); }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.DAMAGED_ENTITY)
-   public static class DamagedEntityEvent extends PlayerEvent {
+   public static class DamagedEntityEvent extends PlayerEvent implements ICancellableEvent {
       public final IDamageSource damageSource;
       public final IEntity<?> target;
       public float damage;
@@ -220,9 +215,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.PICKUP)
-   public static class PickUpEvent extends PlayerEvent {
+   public static class PickUpEvent extends PlayerEvent implements ICancellableEvent {
       public final IItemStack item;
 
       public PickUpEvent(IPlayer<?> player, IItemStack itemIn) {
@@ -231,9 +225,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.TOSS)
-   public static class TossEvent extends PlayerEvent {
+   public static class TossEvent extends PlayerEvent implements ICancellableEvent {
       public final IItemStack item;
 
       public TossEvent(IPlayer<?> player, IItemStack itemIn) {
@@ -242,9 +235,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.BROKEN)
-   public static class BreakEvent extends PlayerEvent {
+   public static class BreakEvent extends PlayerEvent implements ICancellableEvent {
       public final IBlock block;
       public int exp;
       public BreakEvent(IPlayer<?> player, IBlock blockIn, int expIn) {
@@ -254,9 +246,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ATTACK)
-   public static class AttackEvent extends PlayerEvent {
+   public static class AttackEvent extends PlayerEvent implements ICancellableEvent {
       public final int type;
       public final Object target;
       public final IDamageSource damageSource;
@@ -276,9 +267,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.INTERACT)
-   public static class InteractEvent extends PlayerEvent {
+   public static class InteractEvent extends PlayerEvent implements ICancellableEvent {
       public final int type;
       public final Object target;
 
@@ -327,9 +317,8 @@ public class PlayerEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.ITEM_FISHED)
-   public static class ItemFished extends PlayerEvent {
+   public static class ItemFished extends PlayerEvent implements ICancellableEvent {
 
       public int rodDamage;
       public IItemStack[] stacks;
@@ -391,9 +380,8 @@ public class PlayerEvent extends CustomNPCsEvent {
 
    }
 
-   @Cancelable
    @EventName(EnumScriptType.CUSTOM_TELEPORT)
-   public static class CustomTeleport extends PlayerEvent {
+   public static class CustomTeleport extends PlayerEvent implements ICancellableEvent {
 
       public IPos pos;
       public IPos portal;
@@ -408,9 +396,8 @@ public class PlayerEvent extends CustomNPCsEvent {
 
    }
 
-   @Cancelable
    @EventName(EnumScriptType.PLEASED)
-   public static class PlaceEvent extends PlayerEvent {
+   public static class PlaceEvent extends PlayerEvent implements ICancellableEvent {
 
       public IBlock block;
 
@@ -421,9 +408,8 @@ public class PlayerEvent extends CustomNPCsEvent {
 
    }
 
-   @Cancelable
    @EventName(EnumScriptType.SEND_COMMAND)
-   public static class CommandEvent extends PlayerEvent {
+   public static class CommandEvent extends PlayerEvent implements ICancellableEvent {
       public String command;
       public String[] parameters;
 

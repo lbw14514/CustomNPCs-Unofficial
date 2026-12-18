@@ -11,7 +11,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
@@ -389,11 +389,11 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
    public INbt getEntityNbt() {
       CompoundTag compound = new CompoundTag();
       this.entity.saveWithoutId(compound);
-      ResourceLocation resourcelocation = EntityType.getKey(entity.getType());
+      Identifier Identifier = EntityType.getKey(entity.getType());
       if (getType() == 1) {
-         resourcelocation = new ResourceLocation("minecraft", "player");
+         Identifier = Identifier.fromNamespaceAndPath("minecraft", "player");
       }
-      compound.putString("id", resourcelocation.toString());
+      compound.putString("id", Identifier.toString());
       return new NBTWrapper(compound);
    }
 

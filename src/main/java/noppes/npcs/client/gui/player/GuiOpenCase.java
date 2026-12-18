@@ -13,7 +13,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -30,8 +30,8 @@ public class GuiOpenCase extends GuiBasic {
 
     protected final Screen parent;
     protected final Map<ItemStack, Integer> map = new LinkedHashMap<>();
-    protected final ResourceLocation objModel;
-    protected final Map<String, ResourceLocation> materialTextures = new HashMap<>();
+    protected final Identifier objModel;
+    protected final Map<String, Identifier> materialTextures = new HashMap<>();
     protected int scrollX;
     protected int step;
     protected long startTicks = 0L;

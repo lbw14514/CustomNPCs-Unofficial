@@ -9,7 +9,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
@@ -34,7 +34,7 @@ import java.util.Map;
 public class YDEScrollNop extends GuiBasic
         implements IComponentGui, ITextfieldListener, ITextChangeListener, ICustomScrollListener {
 
-    public static final ResourceLocation resource = getResource("animation/yde_buttons.png");
+    public static final Identifier resource = getResource("animation/yde_buttons.png");
 
     // scroll vars
     protected float scrollX = 0;

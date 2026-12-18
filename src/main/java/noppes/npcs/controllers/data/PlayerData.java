@@ -8,7 +8,7 @@ import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,9 +17,9 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.NpcAPI;
@@ -44,7 +44,7 @@ import javax.annotation.Nullable;
 public class PlayerData
 implements ICapabilityProvider, ICustomPlayerData {
 
-   private static final ResourceLocation key = new ResourceLocation(CustomNpcs.MODID, "playerdata");
+   private static final Identifier key = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "playerdata");
    public static Capability<PlayerData> PLAYERDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() { });
 
    private final LazyOptional<PlayerData> instance;

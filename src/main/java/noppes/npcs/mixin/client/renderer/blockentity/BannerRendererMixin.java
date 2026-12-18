@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.BannerBlock;
 import net.minecraft.world.level.block.WallBannerBlock;
@@ -49,7 +49,7 @@ public class BannerRendererMixin {
     )
     public void npcS$render(BannerBlockEntity tile, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay, CallbackInfo ci) {
         if (tile instanceof ITileEntityBanner mix) {
-            ResourceLocation resource = mix.npcs$getResourceFlag();
+            Identifier resource = mix.npcs$getResourceFlag();
             if (resource == null) {
                 Faction faction = FactionController.instance.getFaction(mix.npcs$getFactionId());
                 if (faction != null) { resource = faction.flag; }

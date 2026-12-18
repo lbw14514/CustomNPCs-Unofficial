@@ -5,7 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import noppes.npcs.CustomNpcs;
@@ -17,11 +17,11 @@ import javax.annotation.Nonnull;
 
 public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> {
 
-    private static final ResourceLocation BACK_TEXTURE = new ResourceLocation(CustomNpcs.MODID, "textures/gui/smallbg.png");
-    private static final ResourceLocation TABS_TEXTURE = new ResourceLocation("textures/gui/container/creative_inventory/tabs.png");
-    private static final ResourceLocation ROW_TEXTURE = new ResourceLocation("textures/gui/container/creative_inventory/tab_items.png");
-    private static final ResourceLocation LOCK_TEXTURE = new ResourceLocation("textures/gui/widgets.png");
-    private static final ResourceLocation SLOT_TEXTURE = new ResourceLocation(CustomNpcs.MODID, "textures/gui/slot.png");
+    private static final Identifier BACK_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/smallbg.png");
+    private static final Identifier TABS_TEXTURE = Identifier.parse("textures/gui/container/creative_inventory/tabs.png");
+    private static final Identifier ROW_TEXTURE = Identifier.parse("textures/gui/container/creative_inventory/tab_items.png");
+    private static final Identifier LOCK_TEXTURE = Identifier.parse("textures/gui/widgets.png");
+    private static final Identifier SLOT_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/slot.png");
 
     private final int guiColor;
     private final int[] guiColorArr;

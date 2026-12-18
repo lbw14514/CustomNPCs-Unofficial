@@ -16,7 +16,7 @@ import java.util.*;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import noppes.npcs.shared.client.model.util.BatchRenderer;
 import noppes.npcs.shared.client.model.util.CustomRenderStates;
@@ -43,15 +43,15 @@ public class Model2DRenderer extends NopModelPart {
    private float rotationOffsetX;
    private float rotationOffsetY;
    private float rotationOffsetZ;
-   public static ResourceLocation textureOverride = null;
-   private final ResourceLocation location;
+   public static Identifier textureOverride = null;
+   private final Identifier location;
    private float scaleX = 1.0F;
    private float scaleY = 1.0F;
    private float thickness = 1.0F;
-   private final Map<ResourceLocation, Polygon[]> compiled = new HashMap<>();
+   private final Map<Identifier, Polygon[]> compiled = new HashMap<>();
    VertexBuffer cache;
 
-   public Model2DRenderer(int texWidth, int texHeight, int x, int y, int widthIn, int heightIn, ResourceLocation locationIn) {
+   public Model2DRenderer(int texWidth, int texHeight, int x, int y, int widthIn, int heightIn, Identifier locationIn) {
       super(texWidth, texHeight, 0, 0);
       width = widthIn;
       height = heightIn;
@@ -65,7 +65,7 @@ public class Model2DRenderer extends NopModelPart {
       init(location);
    }
 
-   public Polygon[] init(ResourceLocation location) {
+   public Polygon[] init(Identifier location) {
       Polygon[] polygons = compiled.get(location);
       if (polygons == null && location != null && !location.toString().isEmpty()) {
          if (ResourceDownloader.contains(location)) {
@@ -246,7 +246,7 @@ public class Model2DRenderer extends NopModelPart {
       render(textureOverride != null ? textureOverride : location, mstack, builder, lightMapUV, overlayUV, red, green, blue, alpha);
    }
 
-   public void render(ResourceLocation location, PoseStack mstack, VertexConsumer builder, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
+   public void render(Identifier location, PoseStack mstack, VertexConsumer builder, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
       if (visible && location != null && !location.toString().isEmpty()) {
          mstack.pushPose();
          translateAndRotate(mstack);
@@ -263,7 +263,7 @@ public class Model2DRenderer extends NopModelPart {
       }
    }
 
-   public void render(ResourceLocation resource, PoseStack mstack, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
+   public void render(Identifier resource, PoseStack mstack, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
       if (visible && resource != null) {
          Minecraft.getInstance().getTextureManager().bindForSetup(resource);
          CustomRenderStates.entityCutout(resource);
@@ -300,7 +300,7 @@ public class Model2DRenderer extends NopModelPart {
       }
    }
 
-   public void renderModel(ResourceLocation resource, Matrix3f matrix3f, Matrix4f matrix4f, VertexConsumer builder, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
+   public void renderModel(Identifier resource, Matrix3f matrix3f, Matrix4f matrix4f, VertexConsumer builder, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
       Polygon[] polygons = init(resource);
       if (polygons != null) {
          for (Polygon p : polygons) {

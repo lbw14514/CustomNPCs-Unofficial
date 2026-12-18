@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -11,8 +13,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.item.INPCToolItem;
@@ -77,7 +79,7 @@ public class ItemBuilder extends Item implements INPCToolItem, ISpecBuilder {
         if (builder.inv.getCountEmpty() == 0 || st.isEmpty()) { return; }
         BlockEntity tile = player.level().getBlockEntity(pos);
         if (tile != null) { st.setTag(tile.saveWithFullMetadata()); }
-        String name = Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(st.getItem())) +
+        String name = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(st.getItem())) +
                 (st.getDamageValue() != 0 ? " [" + st.getDamageValue() + "]" : "");
         int emp = 0;
         for (int i = 1; i < 10; i++) {

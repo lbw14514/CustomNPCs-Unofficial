@@ -23,7 +23,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.SynchedEntityData.DataItem;
 import net.minecraft.network.syncher.SynchedEntityData.DataValue;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -76,11 +76,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraftforge.entity.IEntityAdditionalSpawnData;
-import net.minecraftforge.event.ServerChatEvent;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.event.ServerChatEvent;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.minecraftforge.network.NetworkHooks;
 import noppes.npcs.*;
 import noppes.npcs.ai.CombatHandler;
@@ -198,9 +198,9 @@ public abstract class EntityNPCInterface
    public EntityAILook lookAi;
    public EntityAIAnimation animateAi;
    public List<LivingEntity> interactingEntities = new ArrayList<>();
-   public ResourceLocation textureLocation = null;
-   public ResourceLocation textureGlowLocation = null;
-   public ResourceLocation textureCloakLocation = null;
+   public Identifier textureLocation = null;
+   public Identifier textureGlowLocation = null;
+   public Identifier textureCloakLocation = null;
    public int currentAnimation = 0;
    public int animationStart = 0;
    public int npcVersion = VersionCompatibility.ModRev;
@@ -723,7 +723,7 @@ public abstract class EntityNPCInterface
       float f = amount;
       boolean isBlockedDamage = false;
       if (amount > 0.0F && isDamageSourceBlocked(source)) {
-         net.minecraftforge.event.entity.living.ShieldBlockEvent ev = net.minecraftforge.common.ForgeHooks.onShieldBlock(this, source, amount);
+         net.neoforged.neoforge.event.entity.living.ShieldBlockEvent ev = net.minecraftforge.common.ForgeHooks.onShieldBlock(this, source, amount);
          if(!ev.isCanceled()) {
             if(ev.shieldTakesDamage()) hurtCurrentlyUsedShield(amount);
             amount -= ev.getBlockedDamage();
@@ -1109,7 +1109,7 @@ public abstract class EntityNPCInterface
       if (line != null) {
          if (line.getShowText() && !line.getText().isEmpty()) {
             ServerChatEvent event = new ServerChatEvent(getFakeChatPlayer(), line.getText(), Component.translatable(line.getText().replace("%", "%%")));
-            if (CustomNpcs.NpcSpeachTriggersChatEvent && (MinecraftForge.EVENT_BUS.post(event) || event.getMessage() == null)) { return; }
+            if (CustomNpcs.NpcSpeachTriggersChatEvent && (NeoForge.EVENT_BUS.post(event) || event.getMessage() == null)) { return; }
             line.setText(event.getMessage().getString().replace("%%", "%"));
          }
          List<Player> inRange = level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(20.0D, 20.0D, 20.0D));
@@ -1717,7 +1717,7 @@ public abstract class EntityNPCInterface
       if (this instanceof EntityCustomNpc cNpc) { cNpc.modelData.load(compound.getCompound("ModelData")); }
       display.load(compound);
       if (compound.contains("HomeDimension", Tag.TAG_STRING)) {
-         homeDimensionId = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("HomeDimension")));
+         homeDimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("HomeDimension")));
       }
       refreshDimensions();
    }

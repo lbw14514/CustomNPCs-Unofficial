@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.RecipeBook;
@@ -85,20 +85,20 @@ public class CommonProxy {
    public void syncRecipeManager() {
       RecipeManager manager = CustomNpcs.proxy.getRecipeManager();
       if (manager == null) { return; }
-      Map<RecipeType<?>, Map<ResourceLocation, Recipe<?>>> recipes = ((IRecipeManagerMixin) manager).getRecipes();
-      Map<ResourceLocation, Recipe<?>> byName = ((IRecipeManagerMixin) manager).getByName();
+      Map<RecipeType<?>, Map<Identifier, Recipe<?>>> recipes = ((IRecipeManagerMixin) manager).getRecipes();
+      Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) manager).getByName();
       // new
-      Map<RecipeType<?>, Map<ResourceLocation, Recipe<?>>> newRecipes = Maps.newHashMap();
-      Map<ResourceLocation, Recipe<?>> newByName = Maps.newHashMap(byName);
+      Map<RecipeType<?>, Map<Identifier, Recipe<?>>> newRecipes = Maps.newHashMap();
+      Map<Identifier, Recipe<?>> newByName = Maps.newHashMap(byName);
       // collect
-      for (Map.Entry<RecipeType<?>, Map<ResourceLocation, Recipe<?>>> entry : new ArrayList<>(recipes.entrySet())) {
+      for (Map.Entry<RecipeType<?>, Map<Identifier, Recipe<?>>> entry : new ArrayList<>(recipes.entrySet())) {
          if (entry.getKey() != RecipeType.CRAFTING) {
             newRecipes.put(entry.getKey(), entry.getValue());
          }
          else {
-            Map<ResourceLocation, Recipe<?>> map = new HashMap<>();
+            Map<Identifier, Recipe<?>> map = new HashMap<>();
             if (recipes.get(entry.getKey()) != null) {
-               for (Map.Entry<ResourceLocation, Recipe<?>> entryCr : new ArrayList<>(recipes.get(RecipeType.CRAFTING).entrySet())) {
+               for (Map.Entry<Identifier, Recipe<?>> entryCr : new ArrayList<>(recipes.get(RecipeType.CRAFTING).entrySet())) {
                   if (!(entryCr.getValue() instanceof RecipeCarpentry)) { map.put(entryCr.getKey(), entryCr.getValue()); }
                }
             }
@@ -123,8 +123,8 @@ public class CommonProxy {
 
    protected void syncRecipe(RecipeBook book) {
       RecipeManager manager = CustomNpcs.proxy.getRecipeManager();
-      Map<ResourceLocation, Recipe<?>> byName = ((IRecipeManagerMixin) manager).getByName();
-      Set<ResourceLocation> known = ((IRecipeBookMixin) book).getKnown();
+      Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) manager).getByName();
+      Set<Identifier> known = ((IRecipeBookMixin) book).getKnown();
       known.removeIf(id -> !byName.containsKey(id));
       ((IRecipeBookMixin) book).getHighlight().removeIf(id -> !byName.containsKey(id));
       RecipeController rData = RecipeController.getInstance();

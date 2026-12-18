@@ -9,7 +9,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
@@ -53,7 +53,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    // New from Unofficial (BetaZavr)
    protected @Nonnull NonNullList<Ingredient> ingredients;
    protected @Nonnull ItemStack result;
-   protected @Nonnull ResourceLocation id;
+   protected @Nonnull Identifier id;
    protected @Nonnull String group;
    protected int width;
    protected int height;
@@ -61,7 +61,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    protected boolean isKnown = false;
    protected boolean showInRecipeBook = true;
 
-   public RecipeCarpentry(@Nonnull ResourceLocation idIn, @Nonnull String groupIn, int widthIn, int heightIn, boolean isGlobalIn, boolean isShapedIn, @Nonnull NonNullList<Ingredient> recipeItemsIn, @Nonnull ItemStack resultIn) {
+   public RecipeCarpentry(@Nonnull Identifier idIn, @Nonnull String groupIn, int widthIn, int heightIn, boolean isGlobalIn, boolean isShapedIn, @Nonnull NonNullList<Ingredient> recipeItemsIn, @Nonnull ItemStack resultIn) {
       id = idIn;
       group = groupIn;
       width = widthIn;
@@ -80,12 +80,12 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    }
 
    public static RecipeCarpentry create(CompoundTag compound) {
-      RecipeCarpentry recipe = new RecipeCarpentry(new ResourceLocation(CustomNpcs.MODID, ""), "", 0, 0, true, true, NonNullList.create(), ItemStack.EMPTY);
+      RecipeCarpentry recipe = new RecipeCarpentry(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, ""), "", 0, 0, true, true, NonNullList.create(), ItemStack.EMPTY);
       recipe.loadFrom(compound);
       return recipe;
    }
 
-   public static RecipeCarpentry createRecipe(@Nonnull ResourceLocation location, String group, boolean isGlobal, boolean isShaped, ItemStack result, Object... objects) {
+   public static RecipeCarpentry createRecipe(@Nonnull Identifier location, String group, boolean isGlobal, boolean isShaped, ItemStack result, Object... objects) {
       StringBuilder lineData = new StringBuilder();
       int size = 0;
       int width = 0;
@@ -274,10 +274,10 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    public boolean isSpecial() { return !showInRecipeBook; }
 
    @Override
-   public @Nonnull ResourceLocation getId() { return id; }
+   public @Nonnull Identifier getId() { return id; }
 
    @Override
-   public @Nonnull ResourceLocation getMCId() { return id; }
+   public @Nonnull Identifier getMCId() { return id; }
 
    @Override
    public INbt getNbt() { return new NBTWrapper(saveTo()); }
@@ -358,8 +358,8 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    }
 
    public void loadFrom(CompoundTag compound) {
-      if (compound.contains("ID", 8)) { id = new ResourceLocation(CustomNpcs.MODID, NoppesUtilServer.validPath(compound.getString("ID"))); }
-      else { id = new ResourceLocation(NoppesUtilServer.validLocation(compound.getString("Id"))); }
+      if (compound.contains("ID", 8)) { id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, NoppesUtilServer.validPath(compound.getString("ID"))); }
+      else { id = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("Id"))); }
       group = compound.getString("Group");
       width = compound.getInt("Width");
       height = compound.getInt("Height");
@@ -504,7 +504,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       }
    }
 
-   public void setId(ResourceLocation newId) {
+   public void setId(Identifier newId) {
       if (newId != null && !id.equals(newId) && CustomNpcs.Server != null) {
          id = newId;
          RecipeController.getInstance().updateToAll();
@@ -538,7 +538,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       }
 
       @Override
-      public @Nonnull RecipeCarpentry fromJson(@Nonnull ResourceLocation idIn, @Nonnull JsonObject jsonObject) {
+      public @Nonnull RecipeCarpentry fromJson(@Nonnull Identifier idIn, @Nonnull JsonObject jsonObject) {
          NonNullList<Ingredient> ingredients = itemsFromJson(GsonHelper.getAsJsonArray(jsonObject, "ingredients"));
          if (ingredients.isEmpty()) {
             throw new JsonParseException("No ingredients for shapeless recipe");
@@ -565,7 +565,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       }
 
       @Override
-      public RecipeCarpentry fromNetwork(@Nonnull ResourceLocation idIn, FriendlyByteBuf buf) {
+      public RecipeCarpentry fromNetwork(@Nonnull Identifier idIn, FriendlyByteBuf buf) {
          int width = buf.readVarInt(); // width
          int height = buf.readVarInt(); // height
          String group = buf.readUtf(); // group

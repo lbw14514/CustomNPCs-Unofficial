@@ -16,13 +16,13 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.ClientTickHandler;
 import noppes.npcs.client.NoppesUtil;
@@ -52,12 +52,12 @@ import java.util.List;
 public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
         implements ITextfieldListener, ITextChangeListener, IGuiError, IGuiClose, IGuiData {
 
-   protected static final ResourceLocation mEnvelope = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/envelope.png");
-   protected static final ResourceLocation mList = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/list.png");
-   protected static final ResourceLocation mRansom = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/ransom.png");
-   protected static final ResourceLocation mTable = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/table.png");
-   protected static final ResourceLocation mSendBox = new ResourceLocation(CustomNpcs.MODID, "textures/gui/mail/send_box.png");
-   protected static final ResourceLocation widgets = new ResourceLocation("textures/gui/widgets.png");
+   protected static final Identifier mEnvelope = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/envelope.png");
+   protected static final Identifier mList = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/list.png");
+   protected static final Identifier mRansom = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/ransom.png");
+   protected static final Identifier mTable = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/table.png");
+   protected static final Identifier mSendBox = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/mail/send_box.png");
+   protected static final Identifier widgets = Identifier.parse("textures/gui/widgets.png");
    public static PlayerMail mail = new PlayerMail();
    public static Screen parent;
 

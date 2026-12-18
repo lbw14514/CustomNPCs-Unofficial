@@ -4,7 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import noppes.npcs.api.entity.data.IMiniMapData;
@@ -34,7 +34,7 @@ public class PlayerMiniMapData implements IPlayerData, IPlayerMiniMap {
         if (modName.equals("non")) { return new MiniMapData(); }
         MiniMapData mmd = new MiniMapData();
         mmd.dimIDs.clear();
-        mmd.dimIDs.add(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimensionId)));
+        mmd.dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimensionId)));
         mmd.id = points.size();
         if (modName.equals("voxelmap")) { mmd.icon = ""; }
         points.add(mmd);

@@ -2,7 +2,7 @@ package moe.plushie.armourers_workshop.api;
 
 import moe.plushie.armourers_workshop.api.skin.ISkinDescriptor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 public final class ArmourersWorkshopApi {
 

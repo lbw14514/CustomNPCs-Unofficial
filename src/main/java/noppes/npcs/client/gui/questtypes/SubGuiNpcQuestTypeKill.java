@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.AABB;
@@ -42,7 +42,7 @@ public class SubGuiNpcQuestTypeKill
 
    protected Screen parent;
    protected final QuestObjective task;
-   protected final Map<Integer, ResourceLocation> dataDimIDs = new HashMap<>();
+   protected final Map<Integer, Identifier> dataDimIDs = new HashMap<>();
    protected final Map<Component, Entity> dataEntities = new HashMap<>();
    protected GuiCustomScrollNop scroll;
    protected final Map<Component, EntityType<? extends Entity>> types;

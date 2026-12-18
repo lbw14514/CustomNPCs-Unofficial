@@ -1,6 +1,6 @@
 package noppes.npcs.api.event;
 
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.interfaces.EventName;
 import noppes.npcs.api.entity.IPlayer;
 import noppes.npcs.api.handler.data.IQuest;
@@ -50,16 +50,14 @@ public class QuestEvent extends CustomNPCsEvent {
       public QuestCompletedEvent(IPlayer<?> player, IQuest quest) { super(player, quest); }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.QUEST_START)
-   public static class QuestStartEvent extends QuestEvent {
+   public static class QuestStartEvent extends QuestEvent implements ICancellableEvent {
       public QuestStartEvent(IPlayer<?> player, IQuest quest) { super(player, quest); }
    }
 
    // New from Unofficial (BetaZavr)
-   @Cancelable
    @EventName(EnumScriptType.QUEST_CANCELED)
-   public static class QuestCanceledEvent extends QuestEvent {
+   public static class QuestCanceledEvent extends QuestEvent implements ICancellableEvent {
       public QuestCanceledEvent(IPlayer<?> player, IQuest quest) { super(player, quest); }
    }
 

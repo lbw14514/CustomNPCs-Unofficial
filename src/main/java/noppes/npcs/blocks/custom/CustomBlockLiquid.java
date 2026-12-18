@@ -1,7 +1,7 @@
 package noppes.npcs.blocks.custom;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -19,9 +19,9 @@ public class CustomBlockLiquid extends LiquidBlock implements ICustomElement {
 
     public static final HashMap<String, GameRules.Key<GameRules.BooleanValue>> gameRules = new HashMap<>();
     protected final @Nonnull CompoundTag nbtData;
-    public final @Nonnull ResourceLocation name;
+    public final @Nonnull Identifier name;
 
-    public CustomBlockLiquid(@Nonnull ResourceLocation nameIn, @Nonnull Supplier<? extends CustomFluid> supplier, @Nonnull BlockBehaviour.Properties property, @Nonnull CompoundTag nbtBlock) {
+    public CustomBlockLiquid(@Nonnull Identifier nameIn, @Nonnull Supplier<? extends CustomFluid> supplier, @Nonnull BlockBehaviour.Properties property, @Nonnull CompoundTag nbtBlock) {
         super(supplier, property);
         nbtData = nbtBlock;
         name = nameIn;

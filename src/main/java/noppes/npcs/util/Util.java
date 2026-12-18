@@ -12,7 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -36,11 +36,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilPlayer;
@@ -482,7 +482,7 @@ public class Util implements IMethods {
     @Override
     public @NotNull IEntity<?> transferEntity(IEntity<?> entity, String dimensionId, IPos pos) {
         if (entity.getWorld().getMCLevel().isClientSide() || entity.getWorld().getMCLevel().getServer() == null) { return entity; }
-        ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimensionId));
+        ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimensionId));
         ServerLevel level = entity.getWorld().getMCLevel().getServer().getLevel(dimension);
         if (level == null) { return entity; }
         return Objects.requireNonNull(NpcAPI.Instance()).getIEntity(transferEntity(entity.getMCEntity(), level, pos.getX(), pos.getY(), pos.getZ(), entity.getRotation(), entity.getPitch()));
@@ -1455,7 +1455,7 @@ public class Util implements IMethods {
     }
 
     public Entity teleportEntity(MinecraftServer server, Entity entity, String dimensionIn, double x, double y, double z) {
-        ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimensionIn));
+        ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimensionIn));
         return teleportEntity(server, entity, dimension, x, y, z);
     }
 

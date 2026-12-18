@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.shared.common.util.NopVector2i;
 import org.joml.Matrix4f;
 
@@ -27,7 +27,7 @@ public class BatchRenderer {
       return instance;
    }
 
-   public void add(RenderType renderType, ResourceLocation resource, int id, VertexFormat format, Matrix4f matrix, int vertexCount, NopVector2i texPos, int light, int overlay, float red, float green, float blue, float alpha) {
+   public void add(RenderType renderType, Identifier resource, int id, VertexFormat format, Matrix4f matrix, int vertexCount, NopVector2i texPos, int light, int overlay, float red, float green, float blue, float alpha) {
       if (renderType == null) {
          renderType = lastType;
       }
@@ -121,7 +121,7 @@ public class BatchRenderer {
    static class Batch {
       final Matrix4f matrix;
       final int vertexCount;
-      final ResourceLocation resource;
+      final Identifier resource;
       final int id;
       final VertexFormat format;
       final int light1;
@@ -134,7 +134,7 @@ public class BatchRenderer {
       final float alpha;
       final NopVector2i texPos;
 
-      public Batch(ResourceLocation resource, int id, VertexFormat format, Matrix4f matrix, int vertexCount, NopVector2i texPos, int light, int overlay, float red, float green, float blue, float alpha) {
+      public Batch(Identifier resource, int id, VertexFormat format, Matrix4f matrix, int vertexCount, NopVector2i texPos, int light, int overlay, float red, float green, float blue, float alpha) {
          this.resource = resource;
          this.id = id;
          this.format = format;

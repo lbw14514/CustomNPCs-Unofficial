@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.roles;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.client.gui.select.SubGuiSoundSelection;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.components.GuiButtonNop;
@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 public class SubGuiNpcConversationLine extends GuiBasic implements ITextfieldListener {
 
    public @Nonnull String line;
-   public @Nullable ResourceLocation sound;
+   public @Nullable Identifier sound;
 
    public SubGuiNpcConversationLine(@Nonnull String lineIn, @Nonnull String soundIn) {
       super();
@@ -24,7 +24,7 @@ public class SubGuiNpcConversationLine extends GuiBasic implements ITextfieldLis
       imageHeight = 119;
 
       line = lineIn;
-      sound = new ResourceLocation(soundIn);
+      sound = Identifier.parse(soundIn);
    }
 
    @Override

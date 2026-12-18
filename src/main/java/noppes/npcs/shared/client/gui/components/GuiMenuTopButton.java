@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
@@ -19,7 +19,7 @@ import javax.annotation.Nonnull;
 
 public class GuiMenuTopButton extends GuiButtonNop {
 
-   public static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/menutopbutton.png");
+   public static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/menutopbutton.png");
    public boolean rotated = false;
 
    public GuiMenuTopButton(IGuiInterface gui, int id, Object label, int x, int y) {

@@ -1,5 +1,7 @@
 package noppes.npcs;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.google.common.util.concurrent.ListenableFutureTask;
 import com.mojang.brigadier.context.CommandContext;
 
@@ -11,7 +13,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -20,16 +22,16 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.event.CommandEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.SaveToFile;
-import net.minecraftforge.event.entity.player.PlayerEvent.StartTracking;
-import net.minecraftforge.event.entity.player.PlayerEvent.StopTracking;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.event.CommandEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.SaveToFile;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.StopTracking;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.api.wrapper.ItemStackWrapper;
 import noppes.npcs.api.wrapper.WrapperEntityData;
@@ -63,7 +65,7 @@ public class ServerEventsHandler {
    private void doKillQuest(Player player, LivingEntity entity, boolean forAll) {
       PlayerData pdata = PlayerData.get(player);
       PlayerQuestData playerQuestData = pdata.questData;
-      @Nullable ResourceLocation loc = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+      @Nullable Identifier loc = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
       String entityRegName = loc == null ? "" : loc.toString();
       String entityClass = entity.getClass().getSimpleName();
       if (entity instanceof Player) { entityClass = "Player"; }

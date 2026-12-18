@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import noppes.npcs.client.model.ModelPony;
 import noppes.npcs.client.model.ModelPonyArmor;
@@ -28,9 +28,9 @@ public class RenderNPCPony<T extends EntityNpcPony, M extends ModelPony<T>> exte
 		this.modelArmor = new ModelPonyArmor<>(0.5F);
 	}
 
-	public @NotNull ResourceLocation getTextureLocation(T pony) {
+	public @NotNull Identifier getTextureLocation(T pony) {
 		boolean check = pony.textureLocation == null || pony.textureLocation != pony.checked;
-		ResourceLocation loc = super.getTextureLocation(pony);
+		Identifier loc = super.getTextureLocation(pony);
 		if (check) {
 			Resource resource = Minecraft.getInstance().getResourceManager().getResource(loc).orElse(null);
 			if (resource != null) {

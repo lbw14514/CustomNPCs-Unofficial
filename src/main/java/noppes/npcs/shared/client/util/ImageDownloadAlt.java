@@ -12,10 +12,10 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.SimpleTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.shared.SharedReferences;
 import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
@@ -30,10 +30,10 @@ public class ImageDownloadAlt extends SimpleTexture {
    private final String imageUrl;
    private final boolean fix64;
    private final Runnable r;
-   public final ResourceLocation location;
+   public final Identifier location;
    public boolean uploaded = false;
 
-   public ImageDownloadAlt(File file, String url, ResourceLocation locationIn, ResourceLocation defaultLocation, boolean fix64In, Runnable rIn) {
+   public ImageDownloadAlt(File file, String url, Identifier locationIn, Identifier defaultLocation, boolean fix64In, Runnable rIn) {
       super(defaultLocation);
       location = locationIn;
       cacheFile = file;

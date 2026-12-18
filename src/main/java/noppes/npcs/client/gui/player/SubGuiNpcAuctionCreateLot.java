@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -36,7 +36,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         implements ISliderListener, ITextfieldListener {
 
     public static GuiNpcAuction parent;
-    protected final ResourceLocation slots;
+    protected final Identifier slots;
     protected ItemStack lastStack = ItemStack.EMPTY;
     protected int commission = 0;
     protected boolean canCreate;
@@ -49,13 +49,13 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
 
     public SubGuiNpcAuctionCreateLot(ContainerAuctionCreateLot container, Inventory inv, Component ignoredTitle) {
         super(container, inv, Component.empty());
-        background = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/background_" + container.auction.getTextureType() + ".png");
+        background = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/background_" + container.auction.getTextureType() + ".png");
         widthTexture = 256;
         heightTexture = 256;
         imageWidth = 256;
         imageHeight = 203;
 
-        slots = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/inventory_" + container.auction.getTextureType() + ".png");
+        slots = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/inventory_" + container.auction.getTextureType() + ".png");
     }
 
     @Override
@@ -139,7 +139,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 .setHoverTexts(Component.translatable("auction.hover.create.max", count));
         /* TODO: addTextField Count */
         // done
-        ResourceLocation bt = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + menu.auction.getTextureType() + ".png");
+        Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + menu.auction.getTextureType() + ".png");
         addButton(2, x, y, "gui.done")
                 .setSize(60, 16)
                 .setTexture(bt)
@@ -266,7 +266,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         // done + currency
         GuiButtonNop button = getButton(2);
         String currency = menu.lot.getCurrencyType() ? CustomNpcs.displayCurrencies : CustomNpcs.displayDonation;
-        ResourceLocation resource = menu.lot.getCurrencyType() ? GuiBasic.MONEY : GuiBasic.DONAT;
+        Identifier resource = menu.lot.getCurrencyType() ? GuiBasic.MONEY : GuiBasic.DONAT;
         if (button != null && prise != null) {
             MutableComponent hover = Component.translatable("auction.hover.create",
                     Util.instance.getOldFormattedText(Component.translatable(menu.auction.getName())));

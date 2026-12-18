@@ -1,7 +1,7 @@
 package noppes.npcs.controllers.data;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.PacketSync;
@@ -41,8 +41,8 @@ public class DialogGuiSettings {
     public int npcPosX;
     public int npcPosY;
 
-    public ResourceLocation backTexture;
-    public ResourceLocation windowTexture;
+    public Identifier backTexture;
+    public Identifier windowTexture;
 
     public void load(CompoundTag compound) {
         showNPC = compound.getBoolean("ShowNPC");
@@ -70,8 +70,8 @@ public class DialogGuiSettings {
 
         backTexture = null;
         windowTexture = null;
-        if (compound.contains("BackTexture", 8)) { backTexture = new ResourceLocation(compound.getString("BackTexture")); }
-        if (compound.contains("WindowTexture", 8)) { windowTexture = new ResourceLocation(compound.getString("WindowTexture")); }
+        if (compound.contains("BackTexture", 8)) { backTexture = Identifier.parse(compound.getString("BackTexture")); }
+        if (compound.contains("WindowTexture", 8)) { windowTexture = Identifier.parse(compound.getString("WindowTexture")); }
     }
 
     public CompoundTag save() {
@@ -191,8 +191,8 @@ public class DialogGuiSettings {
         if (CustomNpcs.Server != null) { Packets.sendAll(new PacketSync(10, save(), false)); }
     }
 
-    public ResourceLocation getBackgroundTexture() { return backTexture; }
+    public Identifier getBackgroundTexture() { return backTexture; }
 
-    public ResourceLocation getWindowTexture() { return windowTexture; }
+    public Identifier getWindowTexture() { return windowTexture; }
 
 }

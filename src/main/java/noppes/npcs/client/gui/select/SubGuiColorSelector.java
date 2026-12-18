@@ -10,7 +10,7 @@ import javax.imageio.ImageIO;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.FastColor;
 import noppes.npcs.CustomNpcs;
@@ -24,7 +24,7 @@ public class SubGuiColorSelector
         extends GuiBasic
         implements ITextfieldListener, ISliderListener {
 
-   protected static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID , "textures/gui/color.png");
+   protected static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/color.png");
 
    protected final BufferedImage bufferedimage;
    protected int colorX;

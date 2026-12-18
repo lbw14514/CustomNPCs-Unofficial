@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos.MutableBlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
@@ -35,7 +35,7 @@ import net.minecraft.world.level.entity.EntitySectionStorage;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.ForgeEventFactory;
 import noppes.npcs.controllers.SpawnController;
 import noppes.npcs.controllers.data.SpawnData;
 import noppes.npcs.entity.EntityCustomNpc;
@@ -122,7 +122,7 @@ public class NPCSpawning {
          int x = j1 + (level.random.nextInt(b1) - level.random.nextInt(b1));
          int z = l1 + (level.random.nextInt(b1) - level.random.nextInt(b1));
          BlockPos pos = new BlockPos(x, k1, z);
-         ResourceLocation name = level.registryAccess().registryOrThrow(Registries.BIOME).getKey(level.getBiome(pos).value());
+         Identifier name = level.registryAccess().registryOrThrow(Registries.BIOME).getKey(level.getBiome(pos).value());
          SpawnData data = SpawnController.instance.getRandomSpawnData(name);
          if (data != null && !data.getCompound().isEmpty() && canCreatureTypeSpawnAtLocation(data, level, pos)) {
             spawnData(data, level, pos);

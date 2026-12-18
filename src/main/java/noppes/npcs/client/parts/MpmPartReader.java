@@ -17,7 +17,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.shared.client.util.AssetsFinder;
@@ -29,21 +29,21 @@ import noppes.npcs.shared.common.util.NopVector3i;
 
 public class MpmPartReader {
 
-   public static Map<ResourceLocation, MpmPart> PARTS = new HashMap<>();
+   public static Map<Identifier, MpmPart> PARTS = new HashMap<>();
    public static Map<String, List<AnimationContainer>> ANIMATIONS = new HashMap<>();
 
    public static void reload() {
       Map<String, List<AnimationContainer>> mapA = new HashMap<>();
-      List<ResourceLocation> list = AssetsFinder.find("animations", ".json");
-      Iterator<ResourceLocation> var2 = list.iterator();
+      List<Identifier> list = AssetsFinder.find("animations", ".json");
+      Iterator<Identifier> var2 = list.iterator();
       while(true) {
-         ResourceLocation loc;
+         Identifier loc;
          Resource r;
          do {
             if (!var2.hasNext()) {
                ANIMATIONS = mapA;
-               Map<ResourceLocation, MpmPart> map = new HashMap<>();
-               for (ResourceLocation l : AssetsFinder.find("parts", ".json")) {
+               Map<Identifier, MpmPart> map = new HashMap<>();
+               for (Identifier l : AssetsFinder.find("parts", ".json")) {
                   MpmPart part = loadPart(l);
                   if (part != null) {
                      map.put(l, part);
@@ -54,7 +54,7 @@ public class MpmPartReader {
                PARTS.put(ModelEyeData.RESOURCE, new MpmPartEyes(0, ModelEyeData.RESOURCE));
                PARTS.put(ModelEyeData.RESOURCE_RIGHT, new MpmPartEyes(1, ModelEyeData.RESOURCE_RIGHT));
                PARTS.put(ModelEyeData.RESOURCE_LEFT, new MpmPartEyes(2, ModelEyeData.RESOURCE_LEFT));
-               for (Entry<ResourceLocation, MpmPart> entry : PARTS.entrySet()) {
+               for (Entry<Identifier, MpmPart> entry : PARTS.entrySet()) {
                   if (entry.getValue().parentId != null && !PARTS.containsKey(entry.getValue().parentId)) {
                      LogWriter.error("Error in " + entry.getKey().toString() + " - Unable to find parent " + entry.getValue().parentId);
                      Notify(Component.literal("Error in " + entry.getKey().toString() + " - Unable to find parent " + entry.getValue().parentId));
@@ -85,7 +85,7 @@ public class MpmPartReader {
       }
    }
 
-   private static MpmPart loadPart(ResourceLocation location) {
+   private static MpmPart loadPart(Identifier location) {
       Resource r = Minecraft.getInstance().getResourceManager().getResource(location).orElse(null);
       if (r != null) {
          try {
@@ -107,7 +107,7 @@ public class MpmPartReader {
                part.isEnabled = !root.has("enabled") || root.get("enabled").getAsBoolean();
                part.id = location;
                part.name = getRequiredString(root, "name");
-               part.texture = root.has("texture") ? ResourceLocation.tryParse(root.get("texture").getAsString()) : null;
+               part.texture = root.has("texture") ? Identifier.tryParse(root.get("texture").getAsString()) : null;
                part.menu = getRequiredString(root, "menu");
                part.author = getRequiredString(root, "author");
                part.translate = jsonVector3f(root.get("translate"));
@@ -122,7 +122,7 @@ public class MpmPartReader {
                part.bodyPart = BodyPart.valueOf(getRequiredString(root, "body_part").toUpperCase());
                part.load(root.has("render_data") ? root.get("render_data").getAsJsonObject() : null);
                if (root.has("parent")) {
-                  part.parentId = ResourceLocation.tryParse(root.get("parent").getAsString());
+                  part.parentId = Identifier.tryParse(root.get("parent").getAsString());
                }
 
                part.animationType = root.has("animation_type") ? PartBehaviorType.valueOf(root.get("animation_type").getAsString().toUpperCase()) : PartBehaviorType.NONE;

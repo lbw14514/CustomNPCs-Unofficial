@@ -1,13 +1,13 @@
 package noppes.npcs.client.model;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.constants.EnumParts;
 import noppes.npcs.shared.client.model.Model2DRenderer;
 
 public class ModelHeadwear extends ModelScaleRenderer {
    public ModelHeadwear() {
       super(null, EnumParts.HEAD);
-      ResourceLocation location = new ResourceLocation("minecraft", "");
+      Identifier location = Identifier.fromNamespaceAndPath("minecraft", "");
       Model2DRenderer right = new Model2DRenderer(64, 64, 32, 8, 8, 8, location);
       right.setPos(-4.641F, 0.8F, 4.64F);
       right.setScale(0.58F);

@@ -17,7 +17,7 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.RenderType.CompositeState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Vector4f;
 
 public class CustomRenderStates extends RenderStateShard {
@@ -31,7 +31,7 @@ public class CustomRenderStates extends RenderStateShard {
    public static final RenderType OBJ_OUTLINE_RENDER_TYPE;
    protected static final ShaderStateShard RENDERTYPE_ENTITY_CUTOUT_SHADER;
    public static ShaderInstance posTexNormalShader;
-   private static final Function<ResourceLocation, RenderType> ENTITY_CUTOUT;
+   private static final Function<Identifier, RenderType> ENTITY_CUTOUT;
 
    public CustomRenderStates(String nameIn, Runnable setupStateIn, Runnable clearStateIn) {
       super(nameIn, setupStateIn, clearStateIn);
@@ -41,11 +41,11 @@ public class CustomRenderStates extends RenderStateShard {
       return OBJ_RENDER_TYPES[blending << 1 | (glow ? 1 : 0)];
    }
 
-   public static RenderType entityCutout(ResourceLocation location) {
+   public static RenderType entityCutout(Identifier location) {
       return ENTITY_CUTOUT.apply(location);
    }
 
-   public static RenderType getObjRenderType(ResourceLocation texture, int blending, boolean glow) {
+   public static RenderType getObjRenderType(Identifier texture, int blending, boolean glow) {
       if (POS_COL_TEX_LIGHT_FADE_NORMAL == null) {
          Map<String, VertexFormatElement> vertexFormatValues = new HashMap<>();
          vertexFormatValues.put("Position", DefaultVertexFormat.ELEMENT_POSITION);
@@ -69,7 +69,7 @@ public class CustomRenderStates extends RenderStateShard {
       return RenderType.create("lm_obj_translucent_no_cull", POS_COL_TEX_LIGHT_FADE_NORMAL, Mode.TRIANGLES, 256, true, false, renderTypeState);
    }
 
-   public static RenderType getObjColorOnlyRenderType(ResourceLocation texture, int blending, boolean glow) {
+   public static RenderType getObjColorOnlyRenderType(Identifier texture, int blending, boolean glow) {
       if (POS_COL_TEX_LIGHT_FADE_NORMAL == null) {
          Map<String, VertexFormatElement> vertexFormatValues = new HashMap<>();
          vertexFormatValues.put("Position", DefaultVertexFormat.ELEMENT_POSITION);
@@ -90,7 +90,7 @@ public class CustomRenderStates extends RenderStateShard {
       return RenderType.create("lm_obj_translucent_no_cull", POS_COL_TEX_LIGHT_FADE_NORMAL, Mode.TRIANGLES, 256, true, false, renderTypeState);
    }
 
-   public static RenderType getObjOutlineRenderType(ResourceLocation texture) {
+   public static RenderType getObjOutlineRenderType(Identifier texture) {
       if (POS_COL_TEX_LIGHT_FADE_NORMAL == null) {
          Map<String, VertexFormatElement> vertexFormatValues = new HashMap<>();
          vertexFormatValues.put("Position", DefaultVertexFormat.ELEMENT_POSITION);
@@ -107,7 +107,7 @@ public class CustomRenderStates extends RenderStateShard {
       return RenderType.create("lm_obj_outline_no_cull", POS_COL_TEX_LIGHT_FADE_NORMAL, Mode.TRIANGLES, 256, true, false, renderTypeState);
    }
 
-   public static RenderType getSpriteRenderType(ResourceLocation texture) {
+   public static RenderType getSpriteRenderType(Identifier texture) {
       if (POS_COL_TEX_NORMAL == null) {
          Map<String, VertexFormatElement> vertexFormatValues = new HashMap<>();
          vertexFormatValues.put("Position", DefaultVertexFormat.ELEMENT_POSITION);

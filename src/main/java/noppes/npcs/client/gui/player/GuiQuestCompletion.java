@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.client.CustomNpcResourceListener;
 import noppes.npcs.client.TextBlockClient;
@@ -19,11 +19,11 @@ import javax.annotation.Nonnull;
 
 public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonListener {
 
-   protected static final ResourceLocation resource = getResource("smallbg.png");
+   protected static final Identifier resource = getResource("smallbg.png");
    protected final Quest quest;
 
    // New from Unofficial (BetaZavr)
-   protected static final ResourceLocation bookGuiTextures = new ResourceLocation("textures/gui/book.png");
+   protected static final Identifier bookGuiTextures = Identifier.parse("textures/gui/book.png");
    protected TextBlockClient textBlockClient;
    protected int maxLine;
    protected int currentPage = 0;

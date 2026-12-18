@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -11,7 +13,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -105,7 +107,7 @@ public class GuiNpcManageRecipes
                }
             }
          }
-         if (!found) { recipe.id = new ResourceLocation(CustomNpcs.MODID, ""); }
+         if (!found) { recipe.id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, ""); }
       }
       if (recipe.id.getPath().isEmpty() && !data.get(recipe.isGlobal).isEmpty()) {
          if (recipe.group.getString().isEmpty() ||
@@ -142,7 +144,7 @@ public class GuiNpcManageRecipes
          if (!data.get(recipe.isGlobal).get(group).isEmpty()) {
             domen = data.get(recipe.isGlobal).get(group).get(0).id.getNamespace();
             ItemStack stack = data.get(recipe.isGlobal).get(group).get(0).product;
-            @Nullable ResourceLocation registryName = ForgeRegistries.ITEMS.getKey(stack.getItem());
+            @Nullable Identifier registryName = BuiltInRegistries.ITEM.getKey(stack.getItem());
             if (registryName != null) {
                itemName = Component.literal(registryName.toString());
                count = Component.literal("Count: ").withStyle(ChatFormatting.GRAY)
@@ -739,7 +741,7 @@ public class GuiNpcManageRecipes
                String name = NoppesUtilServer.validPath(gui.text[0]);
                RecipeController rData = RecipeController.getInstance();
                while (rData.containsName(name)) { name += "_"; }
-               recipe.id = new ResourceLocation(recipe.id.getNamespace(), name);
+               recipe.id = Identifier.fromNamespaceAndPath(recipe.id.getNamespace(), name);
                Packets.sendServer(new SPacketRecipeSave(recipe.getNbt()));
                wait = true;
                break;
@@ -756,7 +758,7 @@ public class GuiNpcManageRecipes
                RecipeController rData = RecipeController.getInstance();
                while (rData.containsName(name)) { name += "_"; }
                Packets.sendServer(new SPacketRecipeRename(recipe.id.getPath(), name));
-               recipe.id = new ResourceLocation(recipe.id.getNamespace(), name);
+               recipe.id = Identifier.fromNamespaceAndPath(recipe.id.getNamespace(), name);
                wait = true;
                break;
             } // Rename Recipe
@@ -765,7 +767,7 @@ public class GuiNpcManageRecipes
                RecipeController rData = RecipeController.getInstance();
                while (rData.containsName(name)) { name += "_"; }
                recipe.group = Component.literal(NoppesUtilServer.validNamespace(gui.text[0]));
-               recipe.id = new ResourceLocation(CustomNpcs.MODID, name);
+               recipe.id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
                Packets.sendServer(new SPacketRecipeSave(recipe.getNbt()));
                wait = true;
                break;

@@ -11,7 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.gui.IDimensionGetter;
 import noppes.npcs.client.NoppesUtil;
@@ -39,7 +39,7 @@ public class SubGuiNpcQuestTypeManual
 
    protected Screen parent;
    protected final QuestObjective task;
-   protected final Map<Integer, ResourceLocation> dataDimIDs = new HashMap<>();
+   protected final Map<Integer, Identifier> dataDimIDs = new HashMap<>();
 
    public SubGuiNpcQuestTypeManual(EntityNPCInterface npcIn, QuestObjective taskObj, Screen gui) {
       super(npcIn);

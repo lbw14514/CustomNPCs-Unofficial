@@ -1,6 +1,6 @@
 package noppes.npcs.api.event;
 
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.Event;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.wrapper.WrapperNpcAPI;
 

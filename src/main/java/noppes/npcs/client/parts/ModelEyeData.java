@@ -3,7 +3,7 @@ package noppes.npcs.client.parts;
 import java.util.Random;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.PacketEyeBlink;
@@ -13,9 +13,9 @@ import noppes.npcs.shared.common.util.NopVector3f;
 
 public class ModelEyeData extends MpmPartData {
 
-   public static final ResourceLocation RESOURCE = new ResourceLocation("moreplayermodels", "eyes");
-   public static final ResourceLocation RESOURCE_LEFT = new ResourceLocation("moreplayermodels", "eyes_left");
-   public static final ResourceLocation RESOURCE_RIGHT = new ResourceLocation("moreplayermodels", "eyes_right");
+   public static final Identifier RESOURCE = Identifier.fromNamespaceAndPath("moreplayermodels", "eyes");
+   public static final Identifier RESOURCE_LEFT = Identifier.fromNamespaceAndPath("moreplayermodels", "eyes_left");
+   public static final Identifier RESOURCE_RIGHT = Identifier.fromNamespaceAndPath("moreplayermodels", "eyes_right");
    private final Random r = new Random();
    public boolean glint = true;
    public NopVector3f browThickness = new NopVector3f(1.0F, 0.4F, 1.0F);
@@ -112,8 +112,8 @@ public class ModelEyeData extends MpmPartData {
    }
 
    @Override
-   public ResourceLocation getUrlTexture() {
-      ResourceLocation url = super.getUrlTexture();
+   public Identifier getUrlTexture() {
+      Identifier url = super.getUrlTexture();
       return url == null ? MissingTextureAtlasSprite.getLocation() : url;
    }
 

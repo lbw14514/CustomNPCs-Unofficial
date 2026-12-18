@@ -4,7 +4,7 @@ import com.mojang.blaze3d.audio.Channel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.sounds.SoundInstance;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -35,12 +35,12 @@ import java.util.Optional;
 
 public class MusicData {
 
-    protected static final Map<ResourceLocation, Long> durations = new HashMap<>();
+    protected static final Map<Identifier, Long> durations = new HashMap<>();
     public final long duration;
     public final Channel channel;
     public final SoundInstance sound;
     public final String name;
-    public final ResourceLocation resource;
+    public final Identifier resource;
     public final SoundSource category;
     private final ClientLevel level;
 

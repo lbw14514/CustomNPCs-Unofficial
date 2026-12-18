@@ -6,9 +6,9 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
@@ -20,15 +20,15 @@ import java.util.function.Consumer;
 public class CustomFluidType extends FluidType implements ICustomElement {
 
     protected final @Nonnull CompoundTag nbtData;
-    protected final @Nonnull ResourceLocation stillTexture;
-    protected final @Nonnull ResourceLocation flowingTexture;
-    protected final @Nonnull ResourceLocation overlayTexture;
+    protected final @Nonnull Identifier stillTexture;
+    protected final @Nonnull Identifier flowingTexture;
+    protected final @Nonnull Identifier overlayTexture;
     protected final @Nonnull Vector3f fogColor;
     protected final int tintColor;
 
-    public CustomFluidType(@Nonnull ResourceLocation stillTextureIn,
-                           @Nonnull ResourceLocation flowingTextureIn,
-                           @Nonnull ResourceLocation overlayTextureIn,
+    public CustomFluidType(@Nonnull Identifier stillTextureIn,
+                           @Nonnull Identifier flowingTextureIn,
+                           @Nonnull Identifier overlayTextureIn,
                            int tintColorIn,
                            @Nonnull Vector3f fogColorIn,
                            @Nonnull Properties properties,
@@ -43,14 +43,14 @@ public class CustomFluidType extends FluidType implements ICustomElement {
     }
 
     @SuppressWarnings("unused")
-    public @Nonnull ResourceLocation getStillTexture() { return stillTexture; }
+    public @Nonnull Identifier getStillTexture() { return stillTexture; }
 
     @SuppressWarnings("unused")
-    public @Nonnull ResourceLocation getFlowingTexture() { return flowingTexture; }
+    public @Nonnull Identifier getFlowingTexture() { return flowingTexture; }
 
     public int getTintColor() { return tintColor; }
 
-    public @Nonnull ResourceLocation getOverlayTexture() { return overlayTexture; }
+    public @Nonnull Identifier getOverlayTexture() { return overlayTexture; }
 
     public @Nonnull Vector3f getFogColor() { return fogColor; }
 
@@ -73,13 +73,13 @@ public class CustomFluidType extends FluidType implements ICustomElement {
     public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
         consumer.accept(new IClientFluidTypeExtensions() {
             @Override
-            public ResourceLocation getStillTexture() { return stillTexture; }
+            public Identifier getStillTexture() { return stillTexture; }
 
             @Override
-            public ResourceLocation getFlowingTexture() { return flowingTexture; }
+            public Identifier getFlowingTexture() { return flowingTexture; }
 
             @Override
-            public @Nonnull ResourceLocation getOverlayTexture() { return overlayTexture; }
+            public @Nonnull Identifier getOverlayTexture() { return overlayTexture; }
 
             @Override
             public int getTintColor() { return tintColor; }

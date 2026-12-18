@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.custom;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,7 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -183,10 +185,10 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
             }
             else {
                 if (nbtData.contains("DimensionID", 8)) {
-                    id = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(nbtData.getString("DimensionID")));
+                    id = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbtData.getString("DimensionID")));
                 }
                 if (nbtData.contains("HomeDimensionID", 8)) {
-                    homeId = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(nbtData.getString("HomeDimensionID")));
+                    homeId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbtData.getString("HomeDimensionID")));
                 }
             }
             if (notRegisterDimension(sLevel.getServer(), id)) { id = Level.OVERWORLD; }
@@ -203,7 +205,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
             if (entityIn instanceof ServerPlayer player) {
                 PlayerEvent.CustomTeleport event = EventHooks.onPlayerTeleport(player, p, pos, getHome ? homeId : id);
                 if (!event.isCanceled()) {
-                    ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NoppesUtilServer.validLocation(event.dimension)));
+                    ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Identifier.parse(NoppesUtilServer.validLocation(event.dimension)));
                     if (notRegisterDimension(sLevel.getServer(), dimension)) { dimension = Level.OVERWORLD; }
                     SPacketDimensionTeleport.teleportPlayer(player, dimension, event.pos.getX() + 0.5d,
                             event.pos.getY(), event.pos.getZ() + 0.5d, entityIn.getYRot(),
@@ -215,7 +217,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
                 if (entityIn instanceof EntityNPCInterface) {
                     NpcEvent.CustomNpcTeleport event = EventHooks.onNpcTeleport((EntityNPCInterface) entityIn, p, pos, getHome ? homeId : id);
                     if (event.isCanceled() || entityIn.getRemovalReason() != null) { return; }
-                    dimension = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NoppesUtilServer.validPath(event.dimension)));
+                    dimension = ResourceKey.create(Registries.DIMENSION, Identifier.parse(NoppesUtilServer.validPath(event.dimension)));
                     if (notRegisterDimension(sLevel.getServer(), dimension)) { dimension = Level.OVERWORLD; }
                 }
                 ServerLevel world = level.getServer().getLevel(dimension);
@@ -248,7 +250,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
                 double d1 = (double) pos.getY() + 0.8D;
                 double d2 = (double) pos.getZ() + rndSource.nextDouble();
                 SimpleParticleType particle = ParticleTypes.CRIT;
-                ParticleType<?> ept = ForgeRegistries.PARTICLE_TYPES.getValue(new ResourceLocation(compound.getString("SpawnParticle")));
+                ParticleType<?> ept = BuiltInRegistries.PARTICLE_TYPE.getValue(Identifier.parse(compound.getString("SpawnParticle")));
                 if (ept instanceof SimpleParticleType p) { particle = p; }
                 level.addParticle(particle, d0, d1, d2, 0.0D, 0.0D, 0.0D);
             }

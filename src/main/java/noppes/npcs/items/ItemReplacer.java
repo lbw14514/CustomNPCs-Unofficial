@@ -1,9 +1,11 @@
 package noppes.npcs.items;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -11,8 +13,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.item.INPCToolItem;
@@ -80,7 +82,7 @@ public class ItemReplacer extends Item implements INPCToolItem, ISpecBuilder {
             st.setTag(tile.serializeNBT());
         }
         String name = "";
-        ResourceLocation regName = ForgeRegistries.ITEMS.getKey(st.getItem());
+        Identifier regName = BuiltInRegistries.ITEM.getKey(st.getItem());
         if (regName != null) { name = regName.toString(); }
         name += st.getDamageValue() != 0 ? " [" + st.getDamageValue() + "]" : "";
         builder.inv.setItem(0, st);

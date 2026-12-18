@@ -8,7 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -28,8 +28,8 @@ import java.util.Objects;
 public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
 
     public @Nonnull Availability availability = new Availability();
-    protected ResourceLocation SKY_TEXTURE;
-    protected ResourceLocation PORTAL_TEXTURE;
+    protected Identifier SKY_TEXTURE;
+    protected Identifier PORTAL_TEXTURE;
     protected float alpha = 0.0f;
     public BlockPos posTp = new BlockPos(0, -1, 0);
     public BlockPos posHomeTp = new BlockPos(0, -1, 0);
@@ -41,19 +41,19 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
         super(CustomBlocks.tile_custom_portal, pos, state);
         type = state.getValue(CustomBlockPortal.TYPE);
         if (state.getBlock() instanceof CustomBlockPortal portal) {
-            SKY_TEXTURE = new ResourceLocation(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
-            PORTAL_TEXTURE = new ResourceLocation(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
+            SKY_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
+            PORTAL_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
             if (portal.getCustomNbt().has("RenderData", 10) && portal.getCustomNbt().getCompound("RenderData").has("Transparency", 5)) {
                 alpha = ValueUtil.correctFloat(portal.getCustomNbt().getCompound("RenderData").getFloat("Transparency"), 0.15f, 1.0f);
             }
         }
     }
 
-    public @Nonnull ResourceLocation getPortalTexture() {
+    public @Nonnull Identifier getPortalTexture() {
         if (PORTAL_TEXTURE == null && level != null) {
             BlockState state = level.getBlockState(worldPosition);
             if (state.getBlock() instanceof CustomBlockPortal portal) {
-                PORTAL_TEXTURE = new ResourceLocation(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
+                PORTAL_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
             }
         }
         return PORTAL_TEXTURE != null ? PORTAL_TEXTURE : TheEndPortalRenderer.END_PORTAL_LOCATION;
@@ -65,15 +65,15 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
             getPortalTexture();
         }
         else {
-            PORTAL_TEXTURE = new ResourceLocation(NoppesUtilServer.validLocation(location));
+            PORTAL_TEXTURE = Identifier.parse(NoppesUtilServer.validLocation(location));
         }
     }
 
-    public @Nonnull ResourceLocation getSkyTexture() {
+    public @Nonnull Identifier getSkyTexture() {
         if (SKY_TEXTURE == null && level != null) {
             BlockState state = level.getBlockState(worldPosition);
             if (state.getBlock() instanceof CustomBlockPortal portal) {
-                SKY_TEXTURE = new ResourceLocation(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
+                SKY_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
             }
         }
         return SKY_TEXTURE != null ? SKY_TEXTURE : TheEndPortalRenderer.END_SKY_LOCATION;
@@ -85,7 +85,7 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
             getSkyTexture();
         }
         else {
-            SKY_TEXTURE = new ResourceLocation(NoppesUtilServer.validLocation(location));
+            SKY_TEXTURE = Identifier.parse(NoppesUtilServer.validLocation(location));
         }
     }
 
@@ -174,10 +174,10 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
     }
 
     public void readDisplay(CompoundTag compound) {
-        dimensionId = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("DimensionID")));
-        homeDimensionId = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("HomeDimensionID")));
-        if (compound.contains("TexturePortal")) { PORTAL_TEXTURE = new ResourceLocation(compound.getString("TexturePortal")); }
-        if (compound.contains("TextureSky")) { SKY_TEXTURE = new ResourceLocation(compound.getString("TextureSky")); }
+        dimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("DimensionID")));
+        homeDimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("HomeDimensionID")));
+        if (compound.contains("TexturePortal")) { PORTAL_TEXTURE = Identifier.parse(compound.getString("TexturePortal")); }
+        if (compound.contains("TextureSky")) { SKY_TEXTURE = Identifier.parse(compound.getString("TextureSky")); }
         type = compound.getInt("Type");
         setAlpha(compound.getFloat("Alpha"));
         availability.load(compound.getCompound("Availability"));

@@ -7,7 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -20,8 +20,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.CustomNpcsPermissions;
 import noppes.npcs.NoppesUtilServer;
@@ -66,7 +66,7 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
          Level level = levelIn;
          Entity entity = null;
          if (compound.contains("NPCDIM", 8)) {
-            ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("NPCDIM")));
+            ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("NPCDIM")));
             if (!level.dimension().equals(levelKey)) {
                MinecraftServer server = level.getServer() != null ? level.getServer() : CustomNpcs.Server;
                if (server != null) { level = server.getLevel(levelKey); }

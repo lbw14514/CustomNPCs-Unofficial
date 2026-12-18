@@ -2,9 +2,9 @@ package noppes.npcs.api.event;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.constants.EnumGuiType;
 import noppes.npcs.entity.EntityNPCInterface;
 
@@ -20,8 +20,7 @@ public class ClientEvent extends CustomNPCsEvent {
         returnGui = returnGuiIn;
     }
 
-    @Cancelable
-    public static class PreGetGuiCustomNpcs extends ClientEvent {
+    public static class PreGetGuiCustomNpcs extends ClientEvent implements ICancellableEvent {
 
         public EnumGuiType guiType;
         public FriendlyByteBuf buffer;
@@ -34,8 +33,7 @@ public class ClientEvent extends CustomNPCsEvent {
 
     }
 
-    @Cancelable
-    public static class PostGetGuiCustomNpcs extends ClientEvent {
+    public static class PostGetGuiCustomNpcs extends ClientEvent implements ICancellableEvent {
 
         public EnumGuiType guiType;
         public FriendlyByteBuf buffer;
@@ -48,8 +46,7 @@ public class ClientEvent extends CustomNPCsEvent {
 
     }
 
-    @Cancelable
-    public static class NextToGuiCustomNpcs extends ClientEvent {
+    public static class NextToGuiCustomNpcs extends ClientEvent implements ICancellableEvent {
 
         public Screen parent;
 
@@ -60,8 +57,7 @@ public class ClientEvent extends CustomNPCsEvent {
 
     }
 
-    @Cancelable
-    public static class SubGuiCustomNpcs extends ClientEvent {
+    public static class SubGuiCustomNpcs extends ClientEvent implements ICancellableEvent {
 
         public Screen oldSubGui;
 

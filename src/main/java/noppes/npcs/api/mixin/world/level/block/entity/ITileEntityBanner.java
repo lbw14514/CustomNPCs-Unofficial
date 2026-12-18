@@ -1,6 +1,6 @@
 package noppes.npcs.api.mixin.world.level.block.entity;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public interface ITileEntityBanner {
 
@@ -8,9 +8,9 @@ public interface ITileEntityBanner {
 
     void npcs$setFactionId(int newFactionId);
 
-    ResourceLocation npcs$getResourceFlag();
+    Identifier npcs$getResourceFlag();
 
     @SuppressWarnings("unused")
-    void npcs$setResourceFlag(ResourceLocation newFactionId);
+    void npcs$setResourceFlag(Identifier newFactionId);
 
 }

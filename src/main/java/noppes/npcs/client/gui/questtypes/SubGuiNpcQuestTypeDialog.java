@@ -11,7 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.gui.IDimensionGetter;
 import noppes.npcs.api.handler.data.IDialog;
@@ -45,7 +45,7 @@ public class SubGuiNpcQuestTypeDialog
 
    protected Screen parent;
    protected final QuestObjective task;
-   protected final Map<Integer, ResourceLocation> dataDimIDs = new HashMap<>();
+   protected final Map<Integer, Identifier> dataDimIDs = new HashMap<>();
    protected String data = "";
 
    public SubGuiNpcQuestTypeDialog(EntityNPCInterface npcIn, QuestObjective taskObj, Screen gui) {

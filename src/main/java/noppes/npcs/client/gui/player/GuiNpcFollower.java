@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -37,8 +37,8 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
    protected final RoleFollower role;
 
    // New from Unofficial (BetaZavr)
-   protected static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/components.png");
-   protected static final ResourceLocation background_2 = new ResourceLocation(CustomNpcs.MODID, "textures/gui/followerhire.png");
+   protected static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/components.png");
+   protected static final Identifier background_2 = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/followerhire.png");
    protected EntityNPCInterface displayNPC;
    protected final int index;
    protected GuiLabel healthL;

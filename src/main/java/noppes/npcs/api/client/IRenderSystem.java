@@ -2,10 +2,10 @@ package noppes.npcs.api.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.api.interfaces.ParamName;
 
 import java.util.List;
@@ -27,7 +27,7 @@ public interface IRenderSystem {
 
     void drawString(@ParamName("graphics") GuiGraphics graphics, @ParamName("text") String text,
                     @ParamName("x") float x, @ParamName("y") float y, @ParamName("color") int color, @ParamName("dropShadow") boolean dropShadow);
-    void drawTexture(@ParamName("graphics") GuiGraphics graphics, @ParamName("resourceLocation") String resourceLocation,
+    void drawTexture(@ParamName("graphics") GuiGraphics graphics, @ParamName("Identifier") String Identifier,
                      @ParamName("x") float x, @ParamName("y") float y, @ParamName("u") int u, @ParamName("v") int v,
                      @ParamName("width") float width, @ParamName("height") float height, @ParamName("revers") boolean revers);
     void draw(@ParamName("graphics") GuiGraphics graphics,
@@ -40,8 +40,8 @@ public interface IRenderSystem {
     void renderEntity(@ParamName("graphics") GuiGraphics graphics, @ParamName("entity") Entity entity,
                       @ParamName("x") int x, @ParamName("y") int y, @ParamName("scale") float scale,
                       @ParamName("yaw") int yaw, @ParamName("pitch") int pitch, @ParamName("followCursor") int followCursor);
-    void drawOBJ(@ParamName("graphics") GuiGraphics graphics, @ParamName("resourceLocation") String resourceLocation,
-                 @ParamName("visibleMeshes") List<String> visibleMeshes, @ParamName("materialTextures") Map<String, ResourceLocation> materialTextures,
+    void drawOBJ(@ParamName("graphics") GuiGraphics graphics, @ParamName("Identifier") String Identifier,
+                 @ParamName("visibleMeshes") List<String> visibleMeshes, @ParamName("materialTextures") Map<String, Identifier> materialTextures,
                  @ParamName("lightMap") int lightMap, @ParamName("overlay") int overlay);
 
 }

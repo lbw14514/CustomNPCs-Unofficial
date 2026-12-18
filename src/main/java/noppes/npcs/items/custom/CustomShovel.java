@@ -1,9 +1,11 @@
 package noppes.npcs.items.custom;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -35,7 +37,7 @@ public class CustomShovel extends ShovelItem implements ICustomElement {
             for (int i = 0; i < list.size(); i++) {
                 CompoundTag nbt = list.getCompound(i);
                 if (nbt.contains("Name", 8)) {
-                    Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(nbt.getString("Name")));
+                    Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getString("Name")));
                     if (block != null && nbt.contains("Speed", 5)) {
                         collectionBlocks.put(block, nbt.getFloat("Speed"));
                     }
@@ -47,7 +49,7 @@ public class CustomShovel extends ShovelItem implements ICustomElement {
             for (int i = 0; i < list.size(); i++) {
                 CompoundTag nbt = list.getCompound(i);
                 if (nbt.contains("Name", 8) && nbt.contains("Speed", 5)) {
-                    collectionBlockTags.put(TagKey.create(Registries.BLOCK, new ResourceLocation(nbt.getString("Name"))),
+                    collectionBlockTags.put(TagKey.create(Registries.BLOCK, Identifier.parse(nbt.getString("Name"))),
                             nbt.getFloat("Speed"));
                 }
             }

@@ -1,7 +1,7 @@
 package noppes.npcs.api.wrapper;
 
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -20,7 +20,7 @@ import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.controllers.PixelmonHelper;
@@ -34,7 +34,7 @@ public class WrapperEntityData implements ICapabilityProvider {
    public static Capability<WrapperEntityData> ENTITYDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
    private final LazyOptional<WrapperEntityData> instance = LazyOptional.of(() -> this);
    public IEntity<?> base;
-   private static final ResourceLocation CNPCS_CAPKEY = new ResourceLocation(CustomNpcs.MODID, "entitydata");
+   private static final Identifier CNPCS_CAPKEY = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "entitydata");
 
    public WrapperEntityData(IEntity<?> base) {
       this.base = base;

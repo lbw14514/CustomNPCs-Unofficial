@@ -21,22 +21,23 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Score;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
 import nikedemos.markovnames.generators.MarkovGenerator;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.wrapper.DataObject;
@@ -251,7 +252,7 @@ public class CustomNpcs {
    public static int CoinCommission = 5;
 
    public static boolean FixUpdateFromPre_1_12 = false;
-   public static CommonProxy proxy = DistExecutor.unsafeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
+   public static CommonProxy proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
    public static CustomNpcs instance;
    public static boolean FreezeNPCs = false;
    public static final String MODID = "customnpcs";
@@ -279,23 +280,18 @@ public class CustomNpcs {
       if (!Dir.exists() && !Dir.mkdir()) { LogWriter.error("Error create config directory"); }
    }
 
-   public CustomNpcs() {
+   public CustomNpcs(IEventBus modEventBus, ModContainer modContainer) {
       instance = this;
-      try {
-         // I'm tired of this warning in logs
-         java.lang.reflect.Method method = FMLJavaModLoadingContext.class.getMethod("get");
-         FMLJavaModLoadingContext context = (FMLJavaModLoadingContext) method.invoke(null);
-         context.getModEventBus().addListener(this::postLoad);
-         context.getModEventBus().addListener(this::setup);
-         context.getModEventBus().addListener(CustomFluidTypes::registerFluidTypes);
-         CustomTabs.CREATIVE_TABS.register(context.getModEventBus());
-         RecipeController.RECIPE_SERIALIZERS.register(context.getModEventBus());
-         CustomParticleTypes.CUSTOM_PARTICLES.register(context.getModEventBus());
-         File dir = new File(FMLPaths.CONFIGDIR.get().toFile(), "..");
-         Config = new ConfigLoader(this, MODNAME, new File(dir, "config"));
-         CmdNoppes.registerArguments(context.getModEventBus());
-      }
-      catch (Exception e) { e.printStackTrace(); }
+      mod = modContainer;
+      modEventBus.addListener(this::postLoad);
+      modEventBus.addListener(this::setup);
+      modEventBus.addListener(CustomFluidTypes::registerFluidTypes);
+      CustomTabs.CREATIVE_TABS.register(modEventBus);
+      RecipeController.RECIPE_SERIALIZERS.register(modEventBus);
+      CustomParticleTypes.CUSTOM_PARTICLES.register(modEventBus);
+      File dir = new File(FMLPaths.CONFIGDIR.get().toFile(), "..");
+      Config = new ConfigLoader(this, MODNAME, new File(dir, "config"));
+      CmdNoppes.registerArguments(modEventBus);
    }
 
    private void postLoad(FMLLoadCompleteEvent event) {
@@ -305,15 +301,19 @@ public class CustomNpcs {
       CmdHeapAnalyzer.cleanupOldHprof();
    }
 
+   // 26.1 移植：Scoreboard.addDirtyListener 已移除 旧逻辑改由 ServerTickHandler 轮询待恢复
+   private void legacyScoreboardDirtyHooksUnavailable() {
+   }
+
    private void setup(FMLCommonSetupEvent event) {
       if (NpcNavRange < 16) { NpcNavRange = 16; }
 
       Packets.register();
-      MinecraftForge.EVENT_BUS.register(new ServerEventsHandler());
-      MinecraftForge.EVENT_BUS.register(new ServerTickHandler());
-      MinecraftForge.EVENT_BUS.register(proxy);
-      MinecraftForge.EVENT_BUS.register(this);
-      MinecraftForge.EVENT_BUS.register(new CustomNpcsPermissions());
+      NeoForge.EVENT_BUS.register(new ServerEventsHandler());
+      NeoForge.EVENT_BUS.register(new ServerTickHandler());
+      NeoForge.EVENT_BUS.register(proxy);
+      NeoForge.EVENT_BUS.register(this);
+      NeoForge.EVENT_BUS.register(new CustomNpcsPermissions());
 
       Objects.requireNonNull(NpcAPI.Instance()).events().register(new AbilityEventHandler());
       proxy.load();
@@ -321,9 +321,9 @@ public class CustomNpcs {
 
       ScriptController controller = new ScriptController();
       if (EnableScripting && !controller.languages.isEmpty()) {
-         MinecraftForge.EVENT_BUS.register(controller);
-         MinecraftForge.EVENT_BUS.register((new ScriptPlayerEventHandler()).registerForgeEvents());
-         MinecraftForge.EVENT_BUS.register(new ScriptItemEventHandler());
+         NeoForge.EVENT_BUS.register(controller);
+         NeoForge.EVENT_BUS.register((new ScriptPlayerEventHandler()).registerForgeEvents());
+         NeoForge.EVENT_BUS.register(new ScriptItemEventHandler());
       }
 
       setPrivateValue(RangedAttribute.class, (RangedAttribute)Attributes.MAX_HEALTH, Double.MAX_VALUE, 1);
@@ -402,38 +402,7 @@ public class CustomNpcs {
          EntityNPCInterface.CommandPlayer = new FakePlayer(level, EntityNPCInterface.CommandProfile);
          EntityNPCInterface.GenericPlayer = new FakePlayer(level, EntityNPCInterface.GenericProfile);
       }
-      for (ServerLevel serverLevel : Server.getAllLevels()) {
-         level = serverLevel;
-         ServerScoreboard board = level.getScoreboard();
-         board.addDirtyListener(() -> {
-            Iterator<String> var1 = Availability.scores.iterator();
-            while (true) {
-               Objective so;
-               do {
-                  if (!var1.hasNext()) {
-                     debugData.end("Mod");
-                     return;
-                  }
-                  String objective = var1.next();
-                  so = board.getObjective(objective);
-               } while (so == null);
-               for (ServerPlayer player : Server.getPlayerList().getPlayers()) {
-                  if (!board.hasPlayerScore(player.getScoreboardName(), so) && board.getObjectiveDisplaySlotCount(so) == 0) {
-                     player.connection.send(new ClientboundSetObjectivePacket(so, 0));
-                  }
-                  Map<Objective, Score> map = ((IScoreboardMixin) board).getPlayerScores().computeIfAbsent(player.getScoreboardName(), (scoreboardName) -> new HashMap<>());
-                  Score sco = map.computeIfAbsent(so, (ob) -> new Score(board, ob, player.getScoreboardName()));
-                  player.connection.send(new ClientboundSetScorePacket(Method.CHANGE, so.getName(), sco.getOwner(), sco.getScore()));
-               }
-            }
-         });
-         board.addDirtyListener(() -> {
-            List<ServerPlayer> players = Server.getPlayerList().getPlayers();
-            for (ServerPlayer playerMP : players) {
-               VisibilityController.instance.onUpdate(playerMP);
-            }
-         });
-      }
+      legacyScoreboardDirtyHooksUnavailable();
       debugData.end("Mod");
    }
 

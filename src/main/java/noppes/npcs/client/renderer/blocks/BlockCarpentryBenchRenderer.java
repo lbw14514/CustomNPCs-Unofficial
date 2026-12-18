@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.core.BlockPos;
 import noppes.npcs.blocks.BlockCarpentryBench;
 import noppes.npcs.blocks.tiles.TileBlockAnvil;
@@ -16,7 +16,7 @@ import noppes.npcs.client.model.blocks.ModelCarpentryBench;
 public class BlockCarpentryBenchRenderer implements BlockEntityRenderer<TileBlockAnvil> {
 
 	private final ModelCarpentryBench model = new ModelCarpentryBench();
-	private static final ResourceLocation TEXTURE = new ResourceLocation("customnpcs", "textures/models/carpentrybench.png");
+	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("customnpcs", "textures/models/carpentrybench.png");
 	private static final RenderType type = RenderType.entityCutout(TEXTURE);
 
 	public BlockCarpentryBenchRenderer(BlockEntityRendererProvider.Context dispatcher) {

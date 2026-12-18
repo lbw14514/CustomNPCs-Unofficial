@@ -1,6 +1,6 @@
 package noppes.npcs.api.handler.data;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.interfaces.ParamName;
 import noppes.npcs.api.item.IItemStack;
@@ -59,7 +59,7 @@ public interface INpcRecipe {
    IAvailability getAvailability();
 
    @SuppressWarnings("unused")
-   ResourceLocation getMCId();
+   Identifier getMCId();
 
    INbt getNbt();
 

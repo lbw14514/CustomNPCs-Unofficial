@@ -15,10 +15,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.subgui.IPartSetting;
 import noppes.npcs.client.gui.select.SubGuiColorSelector;
@@ -45,7 +45,7 @@ import java.util.stream.Collectors;
 public class GuiModelPart extends GuiBasic {
 
     public static PlayerModel<LivingEntity> biped;
-    protected static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/components.png");
+    protected static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/components.png");
     protected static final int SIZE = 53;
 
     protected final GuiCreationParts parent;
@@ -78,7 +78,7 @@ public class GuiModelPart extends GuiBasic {
         part = mpmPartIn;
 
         all.add(part);
-        for (Map.Entry<ResourceLocation, MpmPart> entry : MpmPartReader.PARTS.entrySet()) {
+        for (Map.Entry<Identifier, MpmPart> entry : MpmPartReader.PARTS.entrySet()) {
             if (entry.getValue().parentId != null && entry.getValue().parentId.equals(part.id)) {
                 all.add(entry.getValue());
             }

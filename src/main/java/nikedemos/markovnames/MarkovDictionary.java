@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Random;
 import java.util.Map.Entry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.shared.common.util.LogWriter;
@@ -103,7 +103,7 @@ public class MarkovDictionary {
 
    public void applyDictionary(String dictionaryFile, int seqLen) throws IOException {
       StringBuilder input = new StringBuilder();
-      ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "markovnames/" + dictionaryFile);
+      Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "markovnames/" + dictionaryFile);
       Resource ir = CustomNpcs.Server.getServerResources().resourceManager().getResource(resource).orElse(null);
       if (ir != null) {
          InputStream stream = ir.open();

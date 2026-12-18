@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.CustomNpcs;
 
@@ -16,7 +16,7 @@ import java.awt.*;
 
 public abstract class AbstractTab extends AbstractButton {
 
-   protected static final ResourceLocation texture = new ResourceLocation(CustomNpcs.MODID, "textures/gui/tabs.png");
+   protected static final Identifier texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/tabs.png");
    protected final ItemStack renderStack;
    protected final int id;
 

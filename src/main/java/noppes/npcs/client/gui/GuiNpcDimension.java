@@ -14,7 +14,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
@@ -169,7 +169,7 @@ public class GuiNpcDimension extends GuiNPCInterface
          boolean isDel = nbt.getBoolean("deleted");
          boolean isLoad = nbt.getBoolean("loaded");
          ChatFormatting color = isDel ? ChatFormatting.DARK_GRAY : ChatFormatting.GRAY;
-         ResourceKey<Level> id = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(NoppesUtilServer.validLocation(nbt.getString("name"))));
+         ResourceKey<Level> id = ResourceKey.create(Registries.DIMENSION, Identifier.parse(NoppesUtilServer.validLocation(nbt.getString("name"))));
          Component key = Component.empty()
                  .append(Component.literal("\"").withStyle(color))
                  .append(Component.translatable(nbt.getString("name")).withStyle(isDel ? ChatFormatting.GRAY : ChatFormatting.RESET))

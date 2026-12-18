@@ -8,7 +8,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import noppes.npcs.NoppesUtilServer;
@@ -47,7 +47,7 @@ public class Dialog implements ICompatibilty, IDialog {
    public Availability availability = new Availability();
    public FactionOptions factionOptions = new FactionOptions();
    public PlayerMail mail = new PlayerMail();
-   public ResourceLocation sound;
+   public Identifier sound;
    public String command = "";
    public boolean hideNPC = false;
    public boolean showWheel = false;
@@ -94,7 +94,7 @@ public class Dialog implements ICompatibilty, IDialog {
       // New from Unofficial (BetaZavr)
       sound = null;
       if (compound.contains("DialogSound", 8)) {
-         sound = new ResourceLocation(NoppesUtilServer.validLocation(compound.getString("DialogSound")));
+         sound = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("DialogSound")));
       }
       if (compound.contains("DialogStopSound", 1)) { stopSound = compound.getBoolean("DialogStopSound"); }
       if (compound.contains("DialogShowFits", 1)) { showFits = compound.getBoolean("DialogShowFits"); }
@@ -270,7 +270,7 @@ public class Dialog implements ICompatibilty, IDialog {
          slot = compound.getInt("Slot");
          name = compound.getString("NpcName");
          uuid = compound.getUUID("UUID");
-         dim = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("Dimension")));
+         dim = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("Dimension")));
       }
 
       public CompoundTag save() {

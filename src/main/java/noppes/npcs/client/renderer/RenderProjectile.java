@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -19,8 +19,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.entity.EntityProjectile;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
@@ -31,8 +31,8 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
 	
 
 	public boolean renderWithColor = true;
-	private static final ResourceLocation ARROW_TEXTURES = new ResourceLocation("textures/entity/projectiles/arrow.png");
-	private static final ResourceLocation field_110798_h = new ResourceLocation("textures/misc/enchanted_item_glint.png");
+	private static final Identifier ARROW_TEXTURES = Identifier.parse("textures/entity/projectiles/arrow.png");
+	private static final Identifier field_110798_h = Identifier.parse("textures/misc/enchanted_item_glint.png");
 
     private boolean crash = false;
     private boolean crash2 = false;
@@ -131,12 +131,12 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
         //RenderSystem.enableLighting();
     }
 
-    protected ResourceLocation func_110779_a(EntityProjectile projectile) {
+    protected Identifier func_110779_a(EntityProjectile projectile) {
         return projectile.isArrow() ? ARROW_TEXTURES : TextureAtlas.LOCATION_BLOCKS;
     }
 
     @Override
-	public ResourceLocation getTextureLocation(T par1Entity) {
+	public Identifier getTextureLocation(T par1Entity) {
         return par1Entity.isArrow() ? ARROW_TEXTURES : TextureAtlas.LOCATION_BLOCKS;
 	}
 

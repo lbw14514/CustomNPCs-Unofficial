@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.google.gson.Gson;
 import com.mojang.blaze3d.audio.Channel;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -36,7 +38,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -64,8 +66,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.*;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.client.RenderTypeHelper;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
@@ -75,10 +77,10 @@ import net.minecraftforge.client.event.sound.PlaySoundSourceEvent;
 import net.minecraftforge.client.event.sound.PlayStreamingSourceEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.model.data.ModelData;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.EventHooks;
@@ -154,13 +156,13 @@ public class ClientEventHandler {
     public static final Map<Player, ChatMessages> chatMessages = new HashMap<>();
 
     // New from Unofficial (BetaZavr)
-    private static final ResourceLocation[] BORDER = new ResourceLocation[16];
-    private static final ResourceLocation[] COMPASS_ICONS = new ResourceLocation[32];
-    private static final ResourceLocation CREATIVE_TABS = new ResourceLocation("textures/gui/container/creative_inventory/tabs.png");
-    private static final ResourceLocation BOOK = new ResourceLocation("textures/item/written_book.png");
+    private static final Identifier[] BORDER = new Identifier[16];
+    private static final Identifier[] COMPASS_ICONS = new Identifier[32];
+    private static final Identifier CREATIVE_TABS = Identifier.parse("textures/gui/container/creative_inventory/tabs.png");
+    private static final Identifier BOOK = Identifier.parse("textures/item/written_book.png");
 
     // Quest compass
-    public static final ResourceLocation RESOURCE_COMPASS = new ResourceLocation(CustomNpcs.MODID + ":models/util/compass.obj");
+    public static final Identifier RESOURCE_COMPASS = Identifier.parse(CustomNpcs.MODID + ":models/util/compass.obj");
     public static final Map<Integer, ParameterizedModel> COMPASS_FASE = new HashMap<>();
     public static ParameterizedModel COMPASS_BODY;
     public static ParameterizedModel COMPASS_DIAL;
@@ -190,12 +192,12 @@ public class ClientEventHandler {
 
     static {
         for (int i = 0; i < 16; i++) {
-            BORDER[i] = new ResourceLocation(CustomNpcs.MODID, "textures/util/border/" + (i < 10 ? "0" + i : i) + ".png");
+            BORDER[i] = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/util/border/" + (i < 10 ? "0" + i : i) + ".png");
         }
         for (int i =0; i < 32; i++) {
             String id = String.valueOf(i);
             if (id.length() < 2) { id = "0" + id; }
-            COMPASS_ICONS[i] = new ResourceLocation("textures/item/compass_" + id + ".png");
+            COMPASS_ICONS[i] = Identifier.parse("textures/item/compass_" + id + ".png");
         }
     }
 
@@ -625,10 +627,10 @@ public class ClientEventHandler {
                     GuiButtonNop button = new GuiButtonNop(null, 150, 3, 3, (b) -> {
                         int v = ((GuiButtonNop) b).getValue() - 1;
                         try { field.set(TitleScreen.CUBE_MAP, v); }  catch (Exception ignored) { }
-                        ResourceLocation[] images = ((ICubeMapMixin) TitleScreen.CUBE_MAP).getImages();
+                        Identifier[] images = ((ICubeMapMixin) TitleScreen.CUBE_MAP).getImages();
                         for(int i = 0; i < 6; ++i) {
-                            if (v < 0) { images[i] = new ResourceLocation("textures/gui/title/background/panorama_" + i + ".png"); }
-                            else { images[i] = new ResourceLocation(CustomNpcs.MODID, "textures/gui/title/background/" + v + "/panorama_" + i + ".png"); }
+                            if (v < 0) { images[i] = Identifier.parse("textures/gui/title/background/panorama_" + i + ".png"); }
+                            else { images[i] = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/title/background/" + v + "/panorama_" + i + ".png"); }
                         }
                     },
                             (int) field.get(TitleScreen.CUBE_MAP) + 1, Component.literal("MC"),
@@ -2074,7 +2076,7 @@ public class ClientEventHandler {
                     MiniMapData mmd = new MiniMapData();
                     mmd.name = (String) wc.getDeclaredMethod("getName").invoke(waypoint); // String
                     mmd.type = wc.getDeclaredMethod("getType").invoke(waypoint).toString(); // Normal, Death
-                    mmd.icon = (String) wc.getDeclaredMethod("getIcon").invoke(waypoint); // ResourceLocation
+                    mmd.icon = (String) wc.getDeclaredMethod("getIcon").invoke(waypoint); // Identifier
                     mmd.pos = new BlockPosWrapper(null, (BlockPos) wc.getDeclaredMethod("getBlockPos").invoke(waypoint)); // BlockPos
                     mmd.color = new Color((int) wc.getDeclaredMethod("getR").invoke(waypoint),
                             (int) wc.getDeclaredMethod("getG").invoke(waypoint),
@@ -2083,7 +2085,7 @@ public class ClientEventHandler {
                     Collection<String> dimensions = (Collection<String>) wc.getDeclaredMethod("getDimensions")
                             .invoke(waypoint);
                     mmd.dimIDs = new ArrayList<>();
-                    for (String dim : dimensions) { mmd.dimIDs.add(ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dim))); }
+                    for (String dim : dimensions) { mmd.dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.parse(dim))); }
                     mmd.id = points.size();
                     points.add(mmd);
                     MiniMapData mmp = mm.get(mmd);
@@ -2802,9 +2804,9 @@ public class ClientEventHandler {
                             if (taskType >= 0 && taskType <= EnumQuestTask.values().length) {
                                 matrixStack.pushPose();
                                 if (!COMPASS_FASE.containsKey(taskType)) {
-                                    Map<String, ResourceLocation> m = new HashMap<>();
-                                    m.put("#material", new ResourceLocation(CustomNpcs.MODID, "util/compass"));
-                                    m.put("#task", new ResourceLocation(CustomNpcs.MODID, "util/task_" + taskType));
+                                    Map<String, Identifier> m = new HashMap<>();
+                                    m.put("#material", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/compass"));
+                                    m.put("#task", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/task_" + taskType));
                                     COMPASS_FASE.put(taskType, ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("fase"), m,  false, 0));
                                 }
@@ -2846,7 +2848,7 @@ public class ClientEventHandler {
                 MutableComponent rayPos = Component.empty();
                 if (entity != null) {
                     dist = Math.round(mc.player.distanceTo(entity) * 10.0d) / 10.0d;
-                    ResourceLocation res = EntityType.getKey(entity.getType());
+                    Identifier res = EntityType.getKey(entity.getType());
                     rayName = Component.empty()
                             .append(Component.literal(" [" + res + "] ").withStyle(ChatFormatting.GRAY))
                             .append(Component.literal(entity.getName().getString()).withStyle(ChatFormatting.RESET));
@@ -2882,7 +2884,7 @@ public class ClientEventHandler {
                             }
                         }
                         rayName = Component.empty()
-                                .append(Component.literal(" [" + ForgeRegistries.BLOCKS.getKey(state.getBlock()) + "] ").withStyle(ChatFormatting.GRAY))
+                                .append(Component.literal(" [" + BuiltInRegistries.BLOCK.getKey(state.getBlock()) + "] ").withStyle(ChatFormatting.GRAY))
                                 .append(state.getBlock().getName().withStyle(ChatFormatting.RESET));
                         String stateText = state.toString();
                         if (stateText.contains("[")) {
@@ -2952,7 +2954,7 @@ public class ClientEventHandler {
             else if (!mc.player.getOffhandItem().isEmpty()) {
                 st = mc.player.getOffhandItem();
                 rayName = Component.empty()
-                        .append(Component.literal(" [" + ForgeRegistries.ITEMS.getKey(st.getItem()) + "] ").withStyle(ChatFormatting.GRAY))
+                        .append(Component.literal(" [" + BuiltInRegistries.ITEM.getKey(st.getItem()) + "] ").withStyle(ChatFormatting.GRAY))
                         .append(st.getItem().getName(st));
 
                 rayTitle = Component.empty()

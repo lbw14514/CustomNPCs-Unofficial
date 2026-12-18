@@ -1,7 +1,7 @@
 package noppes.npcs.potions;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectCategory;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
@@ -12,7 +12,7 @@ import javax.annotation.Nonnull;
 
 public class PotionData implements ICustomElement {
 
-    public final @Nonnull ResourceLocation location;
+    public final @Nonnull Identifier location;
     public final @Nonnull CompoundTag nbtData;
 
     public final @Nonnull CustomMobEffect EFFECT;
@@ -20,7 +20,7 @@ public class PotionData implements ICustomElement {
     public final @Nonnull CustomPotion LONG;
     public final @Nonnull CustomPotion STRONG;
 
-    public PotionData(@Nonnull ResourceLocation locationIn, @Nonnull CompoundTag nbtPotionIn) {
+    public PotionData(@Nonnull Identifier locationIn, @Nonnull CompoundTag nbtPotionIn) {
         location = locationIn;
         nbtData = nbtPotionIn;
         EFFECT = new CustomMobEffect(getMobEffectCategory(nbtData), location, nbtData);

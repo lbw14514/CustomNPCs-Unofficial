@@ -21,7 +21,7 @@ import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.DefaultPlayerSkin;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import noppes.npcs.CustomNpcs;
@@ -37,7 +37,7 @@ import org.lwjgl.opengl.GL11;
 
 public class SkinUtil {
 
-   private static final HashSet<ResourceLocation> createdSkins = new HashSet<>();
+   private static final HashSet<Identifier> createdSkins = new HashSet<>();
 
    public static void resetSkin(UUID uuid) {
       if (uuid == null) { return; }
@@ -49,7 +49,7 @@ public class SkinUtil {
       if (connection == null) { return; }
       PlayerInfo playerInfo = connection.getPlayerInfo(uuid);
       if (playerInfo == null) { return; }
-      Map<MinecraftProfileTexture.Type, ResourceLocation> map = ((IPlayerInfoMixin) playerInfo).getTextureLocations();
+      Map<MinecraftProfileTexture.Type, Identifier> map = ((IPlayerInfoMixin) playerInfo).getTextureLocations();
       map.clear();
       for (SkinData skinData : data.values()) {
          if (!skinData.isValid()) {
@@ -65,7 +65,7 @@ public class SkinUtil {
    public static void createPlayerSkin(SkinData skinData) {
       TextureManager texturemanager = Minecraft.getInstance().getTextureManager();
       ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
-      ResourceLocation location = skinData.getLocation();
+      Identifier location = skinData.getLocation();
       if (skinData.isUrl()) {
          if (createdSkins.contains(location)) { return; }
          String locSkin = String.format("assets/%s/%s", location.getNamespace(), location.getPath());
@@ -124,7 +124,7 @@ public class SkinUtil {
       createdSkins.add(location);
    }
 
-   private static BufferedImage readBufferedImage(ResourceManager resourceManager, ResourceLocation location) {
+   private static BufferedImage readBufferedImage(ResourceManager resourceManager, Identifier location) {
       if (resourceManager == null || location == null) { return null; }
       InputStream imageStream = null;
       try {
@@ -241,7 +241,7 @@ public class SkinUtil {
    // New from Unofficial (BetaZavr)
    public static void checkTexture(@Nonnull EntityNPCInterface npc) {
       if (npc.display.skinType == 0) {
-         ResourceLocation skin = new ResourceLocation(npc.display.getSkinTexture());
+         Identifier skin = Identifier.parse(npc.display.getSkinTexture());
          if (skin.getNamespace().equals(CustomNpcs.MODID) &&
                  (skin.getPath().toLowerCase().contains("textures/entity/custom/female_") ||
                          skin.getPath().toLowerCase().contains("textures/entity/custom/male_"))) {

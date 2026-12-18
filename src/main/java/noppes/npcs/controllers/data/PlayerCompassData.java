@@ -6,7 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.FloatTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.IPos;
@@ -146,7 +146,7 @@ public class PlayerCompassData implements ICompassData, IPlayerData {
 
     @Override
     public void setDimensionID(String dimensionId) {
-        ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(dimensionId));
+        ResourceKey<Level> dim = ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimensionId));
         if (CustomNpcs.Server == null || CustomNpcs.Server.getLevel(dim) != null) { dimension = dim; }
     }
 

@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.util.GuiNPCInterface2;
 import noppes.npcs.client.model.animation.EmotionConfig;
@@ -28,7 +28,7 @@ import java.util.TreeMap;
 public class GuiNpcEmotion extends GuiNPCInterface2
         implements ICustomScrollListener, IGuiData, ITextfieldListener, ISliderListener {
 
-    public static final ResourceLocation etns = new ResourceLocation(CustomNpcs.MODID, "textures/gui/emotion/buttons.png");
+    public static final Identifier etns = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/emotion/buttons.png");
 
     public EntityNPCInterface npcEmtn;
     public int elementType = 0; // 0 - eye, 1 - pupil, 2 - brow, 3 - mouth

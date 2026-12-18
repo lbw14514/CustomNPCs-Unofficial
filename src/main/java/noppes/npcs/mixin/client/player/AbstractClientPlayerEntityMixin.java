@@ -4,7 +4,7 @@ import com.google.common.base.MoreObjects;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import noppes.npcs.client.controllers.ClientSkinController;
@@ -25,7 +25,7 @@ public abstract class AbstractClientPlayerEntityMixin extends Player {
       method = {"getSkinTextureLocation"},
       cancellable = true
    )
-   public void getSkinLocation(CallbackInfoReturnable<ResourceLocation> cir) {
+   public void getSkinLocation(CallbackInfoReturnable<Identifier> cir) {
       cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(this.getDisplayName().getString()), cir.getReturnValue()));
    }
 

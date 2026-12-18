@@ -5,7 +5,7 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +31,7 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
     @Shadow @Nullable private List<Pair<Holder<BannerPattern>, DyeColor>> patterns;
 
     @Unique public int npcs$factionId = -1;
-    @Unique public ResourceLocation npcs$resourceFlag = null;
+    @Unique public Identifier npcs$resourceFlag = null;
 
     @Override
     public int npcs$getFactionId() { return npcs$factionId; }
@@ -44,10 +44,10 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
     }
 
     @Override
-    public ResourceLocation npcs$getResourceFlag() { return npcs$resourceFlag; }
+    public Identifier npcs$getResourceFlag() { return npcs$resourceFlag; }
 
     @Override
-    public void npcs$setResourceFlag(ResourceLocation newResourceFlag) {
+    public void npcs$setResourceFlag(Identifier newResourceFlag) {
         npcs$resourceFlag = newResourceFlag;
         if (npcs$resourceFlag != null) { npcs$clearMain(); }
     }
@@ -64,7 +64,7 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
             needClear = true;
         }
         if (compound.contains("FlagResource", 8)) {
-            npcs$resourceFlag = new ResourceLocation(NoppesUtilServer.validLocation(compound.getString("FlagResource")));
+            npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("FlagResource")));
             needClear = true;
         }
         if (needClear) { npcs$clearMain(); }
@@ -85,7 +85,7 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
                 needClear = true;
             }
             if (compound.contains("FlagResource", 8)) {
-                npcs$resourceFlag = new ResourceLocation(NoppesUtilServer.validLocation(compound.getString("FlagResource")));
+                npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("FlagResource")));
                 needClear = true;
             }
             if (needClear) { npcs$clearMain(); }

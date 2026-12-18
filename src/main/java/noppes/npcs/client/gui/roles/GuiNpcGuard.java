@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.roles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.*;
 import java.util.Map.Entry;
 
@@ -39,7 +41,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
       super(npc);
       backGui = EnumGuiType.MainMenuAdvanced;
       role = (JobGuard) npc.job;
-      for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
          try {
             Entity entity = ent.create(player.level());
             if (entity != null) {
@@ -169,7 +171,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
          } // <
          case 13: {
             role.targets.clear();
-            for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                try {
                   Entity entity = ent.create(player.level());
                   if (entity != null) {

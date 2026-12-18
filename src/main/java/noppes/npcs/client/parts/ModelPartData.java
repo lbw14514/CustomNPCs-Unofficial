@@ -4,17 +4,17 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class ModelPartData {
 
-   private static final Map<String, ResourceLocation> resources = new HashMap<>();
+   private static final Map<String, Identifier> resources = new HashMap<>();
    public int color = new Color(0xFFFFFF).getRGB();
    public byte type = 0;
    public byte pattern = 0;
    public boolean playerTexture = false;
    public String name;
-   private ResourceLocation location;
+   private Identifier location;
 
    public ModelPartData(String nameIn) {
       name = nameIn;
@@ -41,11 +41,11 @@ public class ModelPartData {
       }
    }
 
-   public ResourceLocation getResource() {
+   public Identifier getResource() {
        if (location == null) {
            String texture = name + "/" + type;
            if ((location = resources.get(texture)) == null) {
-               location = ResourceLocation.tryParse("moreplayermodels:textures/" + texture + ".png");
+               location = Identifier.tryParse("moreplayermodels:textures/" + texture + ".png");
                resources.put(texture, location);
            }
        }

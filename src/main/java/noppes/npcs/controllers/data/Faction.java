@@ -5,7 +5,7 @@ import java.util.Iterator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NBTTags;
@@ -33,7 +33,7 @@ public class Faction implements IFaction {
    // New from Unofficial (BetaZavr)
    public HashSet<Integer> frendFactions = new HashSet<>();
    public MutableComponent description = Component.empty();
-   public ResourceLocation flag = new ResourceLocation(CustomNpcs.MODID + ":textures/cloak/mojang.png");
+   public Identifier flag = Identifier.parse(CustomNpcs.MODID + ":textures/cloak/mojang.png");
 
    public Faction() { }
 
@@ -186,7 +186,7 @@ public class Faction implements IFaction {
          flag = null;
          return;
       }
-      flag = new ResourceLocation(NoppesUtilServer.validLocation(flagPath));
+      flag = Identifier.parse(NoppesUtilServer.validLocation(flagPath));
    }
 
 }

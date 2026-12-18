@@ -14,7 +14,7 @@ import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.client.sounds.Weighted;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
@@ -239,7 +239,7 @@ public class SubGuiSoundSelection extends ResourceSelection {
 
    @Override
    protected void loadFiles() {
-      Map<String, TreeMap<ResourceLocation, Long>> cache = resourcesData.get(suffix);
+      Map<String, TreeMap<Identifier, Long>> cache = resourcesData.get(suffix);
       if (cache != null) { data.putAll(cache); return; }
       resetFiles();
       resourcesData.put(suffix, new TreeMap<>(data));
@@ -249,19 +249,19 @@ public class SubGuiSoundSelection extends ResourceSelection {
    protected void resetFiles() {
       data.clear();
       handler = Minecraft.getInstance().getSoundManager();
-      Collection<ResourceLocation> set = handler.getAvailableSounds();
-      for (ResourceLocation location : set) { addFile(location); }
+      Collection<Identifier> set = handler.getAvailableSounds();
+      for (Identifier location : set) { addFile(location); }
    }
 
    @Override
-   protected void addFile(ResourceLocation location) {
+   protected void addFile(Identifier location) {
       WeighedSoundEvents event = handler.getSoundEvent(location);
       if (event == null) { return; }
       String path = location.getPath();
       String domain = location.getNamespace();
       if (!data.containsKey(domain)) { data.put(domain, new TreeMap<>()); }
       else {
-         for (ResourceLocation r : data.get(domain).keySet()) {
+         for (Identifier r : data.get(domain).keySet()) {
             if (r.getPath().equals(path)) { return; }
          }
       }

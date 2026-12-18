@@ -22,7 +22,7 @@ import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.RandomSource;
 import noppes.npcs.shared.common.util.LRUHashMap;
@@ -57,7 +57,7 @@ public class TrueTypeFont {
         tabWidth = getOrCreateGlyph('a').width * 3.0f;
     }
 
-    public TrueTypeFont(ResourceLocation resource, float fontSize, float scaleIn) {
+    public TrueTypeFont(Identifier resource, float fontSize, float scaleIn) {
         Resource resourceTTF = Minecraft.getInstance().getResourceManager().getResource(resource).orElse(null);
         if (resourceTTF != null) {
             try {

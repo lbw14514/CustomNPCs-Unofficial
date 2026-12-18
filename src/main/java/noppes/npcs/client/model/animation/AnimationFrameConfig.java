@@ -5,7 +5,7 @@ import java.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.FloatTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.entity.data.IAnimationFrame;
@@ -56,7 +56,7 @@ public class AnimationFrameConfig implements IAnimationFrame {
      * 7:right stack
      */
     public final Map<Integer, PartConfig> parts = new TreeMap<>();
-    public ResourceLocation sound = null;
+    public Identifier sound = null;
     public int emotionId = -1;
 
     public AnimationFrameConfig(int id) {
@@ -313,14 +313,14 @@ public class AnimationFrameConfig implements IAnimationFrame {
     public void setStartSound(String sound) {
         if (sound == null || sound.isEmpty()) { this.sound = null; }
         if (sound != null) {
-            this.sound = new ResourceLocation(sound);
+            this.sound = Identifier.parse(sound);
             if (this.sound.getPath().isEmpty() || this.sound.getPath().isEmpty()) {
                 this.sound = null;
             }
         }
     }
 
-    public void setStartSound(ResourceLocation resource) { this.sound = resource; }
+    public void setStartSound(Identifier resource) { this.sound = resource; }
 
     @Override
     public int getStartEmotion() { return emotionId; }

@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -9,7 +11,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.Nameable;
@@ -22,7 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fluids.IFluidBlock;
+import net.neoforged.neoforge.fluids.IFluidBlock;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.CustomNPCsException;
@@ -176,7 +178,7 @@ public class BlockWrapper implements IBlock {
    @Override
    public BlockWrapper setBlock(String name) {
       if (level != null) {
-         Block block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(name));
+         Block block = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(name));
          if (block != null) {
             BlockState st = block.defaultBlockState();
             level.getMCLevel().setBlock(iPos.blockPos, st, 2);
@@ -214,7 +216,7 @@ public class BlockWrapper implements IBlock {
    public IData getStoreddata() { return storeddata; }
 
    @Override
-   public String getName() { return Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(getMCBlockState().getBlock())).toString(); }
+   public String getName() { return Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(getMCBlockState().getBlock())).toString(); }
 
    @Override
    public String getStateName() { return getMCBlockState().toString(); }

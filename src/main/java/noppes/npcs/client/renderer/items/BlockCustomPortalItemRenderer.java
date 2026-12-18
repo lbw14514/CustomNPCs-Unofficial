@@ -6,11 +6,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.blocks.custom.CustomBlockPortal;
 import noppes.npcs.client.renderer.blocks.BlockPortalRenderer;
@@ -42,8 +42,8 @@ public class BlockCustomPortalItemRenderer extends BlockEntityWithoutLevelRender
             return;
         }
 
-        ResourceLocation sky = new ResourceLocation(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
-        ResourceLocation texture = new ResourceLocation(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
+        Identifier sky = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
+        Identifier texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
         VertexConsumer consumer = buffer.getBuffer(BlockPortalRenderer.getRenderType(portal.getCustomName(), sky, texture));
         Matrix4f matrix = pose.last().pose();
 

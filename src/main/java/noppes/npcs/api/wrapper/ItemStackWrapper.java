@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import com.google.common.collect.Multimap;
 import com.google.gson.JsonParseException;
 
@@ -11,7 +13,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Component.Serializer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -34,7 +36,7 @@ import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.common.capabilities.CapabilityToken;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilPlayer;
@@ -53,7 +55,7 @@ import org.jetbrains.annotations.NotNull;
 public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<CompoundTag> {
 
    protected static final EquipmentSlot[] VALID_EQUIPMENT_SLOTS = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
-   protected static final ResourceLocation key = new ResourceLocation(CustomNpcs.MODID, "itemscripteddata");
+   protected static final Identifier key = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "itemscripteddata");
 
    public static Capability<ItemStackWrapper> ITEMSCRIPTEDDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
    public static ItemStackWrapper AIR = new ItemStackWrapper(ItemStack.EMPTY);
@@ -149,7 +151,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public void addEnchantment(String id, int strenght) {
-      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(ResourceLocation.tryParse(id));
+      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(Identifier.tryParse(id));
       if (ench == null) { throw new CustomNPCsException("Unknown enchant id:" + id); }
       item.enchant(ench, strenght);
    }
@@ -159,7 +161,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public boolean hasEnchant(String id) {
-      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(ResourceLocation.tryParse(id));
+      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(Identifier.tryParse(id));
       if (ench == null) { throw new CustomNPCsException("Unknown enchant id:" + id); }
       if (!isEnchanted()) { return false; }
       ListTag list = item.getEnchantmentTags();
@@ -172,7 +174,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public boolean removeEnchant(String id) {
-      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(ResourceLocation.tryParse(id));
+      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(Identifier.tryParse(id));
       if (ench == null) { throw new CustomNPCsException("Unknown enchant id:" + id); }
       if (!isEnchanted()) { return false; }
       ListTag list = item.getEnchantmentTags();
@@ -205,7 +207,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public String getName() {
-      return Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item.getItem())).toString();
+      return Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item.getItem())).toString();
    }
 
    @Override

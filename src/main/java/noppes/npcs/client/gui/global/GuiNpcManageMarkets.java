@@ -9,7 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -219,7 +219,7 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
                     htsAD.put(i++, totalInfo);
                     stacks.add(stack);
                     if (deal != null && deal.isCase()) {
-                        ResourceLocation objCase = deal.getCaseObjModel();
+                        Identifier objCase = deal.getCaseObjModel();
                         if (objCase != null) {
                             try {
                                 Optional<Resource> res = minecraft.getResourceManager().getResource(objCase);
@@ -236,7 +236,7 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
                         if (objCase == null) { allPrefixes.add(ResourceData.EMPTY); }
                         else {
                             ResourceData rd = new ResourceData(objCase, 0, 0, 1, 1);
-                            rd.materialTextures.put("#material", new ResourceLocation("minecraft", "entity/chest/normal"));
+                            rd.materialTextures.put("#material", Identifier.fromNamespaceAndPath("minecraft", "entity/chest/normal"));
                             rd.rotateX = -15.0f;
                             rd.rotateY = -75.0f;
                             rd.tH = -2.0f;
@@ -258,7 +258,7 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
                     marcetDeals.add(tdi.key);
                     marcetStacks.add(tdi.stack);
                     if (deal.isCase()) {
-                        ResourceLocation objCase = deal.getCaseObjModel();
+                        Identifier objCase = deal.getCaseObjModel();
                         if (objCase != null) {
                             try {
                                 Optional<Resource> res = minecraft.getResourceManager().getResource(objCase);
@@ -275,7 +275,7 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
                         if (objCase == null) { marcetPrefixes.add(ResourceData.EMPTY); }
                         else {
                             ResourceData rd = new ResourceData(objCase, 0, 0, 1, 1);
-                            rd.materialTextures.put("#material", new ResourceLocation("minecraft", "entity/chest/normal"));
+                            rd.materialTextures.put("#material", Identifier.fromNamespaceAndPath("minecraft", "entity/chest/normal"));
                             rd.rotateX = -15.0f;
                             rd.rotateY = -75.0f;
                             rd.tH = -2.0f;

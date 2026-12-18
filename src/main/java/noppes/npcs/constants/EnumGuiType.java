@@ -1,6 +1,6 @@
 package noppes.npcs.constants;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 
 public enum EnumGuiType {
@@ -88,11 +88,11 @@ public enum EnumGuiType {
    EntityLivingInventory(true);
 
    public boolean hasContainer;
-   public final ResourceLocation resource;
+   public final Identifier resource;
 
    EnumGuiType() {
       hasContainer = false;
-      resource = new ResourceLocation(CustomNpcs.MODID, "gui" + ordinal());
+      resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "gui" + ordinal());
    }
 
    EnumGuiType(boolean hasContainerIn) {
@@ -101,7 +101,7 @@ public enum EnumGuiType {
    }
 
    @SuppressWarnings("unused")
-   public static EnumGuiType getEnum(ResourceLocation location) {
+   public static EnumGuiType getEnum(Identifier location) {
       for (EnumGuiType type : values()) {
          if (type.resource.equals(location)) { return type; }
       }

@@ -2,8 +2,8 @@ package noppes.npcs.controllers.data;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
 import noppes.npcs.api.handler.data.IPlayerData;
 import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.api.wrapper.OverlayWrapper;
@@ -18,9 +18,9 @@ import java.util.stream.Collectors;
 public class PlayerOverlayData implements IPlayerData {
 
     protected static final String dataName = "OverlayData";
-    protected static final ResourceLocation ALL_ELEMENTS = new ResourceLocation("all");
+    protected static final Identifier ALL_ELEMENTS = Identifier.parse("all");
 
-    protected final Map<ResourceLocation, Boolean> showElementTypes = new HashMap<>();
+    protected final Map<Identifier, Boolean> showElementTypes = new HashMap<>();
     protected final Set<Integer> overlays = new HashSet<>();
     public final ScreenSize screenSize = new ScreenSize(0, 0);
     public final Set<Integer> keyPress = new HashSet<>();
@@ -33,39 +33,39 @@ public class PlayerOverlayData implements IPlayerData {
 
     public PlayerOverlayData() {
         showElementTypes.put(ALL_ELEMENTS, true);
-        showElementTypes.put(new ResourceLocation("vignette"), true);
-        showElementTypes.put(new ResourceLocation("spyglass"), true);
-        showElementTypes.put(new ResourceLocation("helmet"), true);
-        showElementTypes.put(new ResourceLocation("frostbite"), true);
-        showElementTypes.put(new ResourceLocation("portal"), true);
-        showElementTypes.put(new ResourceLocation("hotbar"), true);
-        showElementTypes.put(new ResourceLocation("crosshair"), true);
-        showElementTypes.put(new ResourceLocation("boss_event_progress"), true);
-        showElementTypes.put(new ResourceLocation("player_health"), true);
-        showElementTypes.put(new ResourceLocation("armor_level"), true);
-        showElementTypes.put(new ResourceLocation("food_level"), true);
-        showElementTypes.put(new ResourceLocation("air_level"), true);
-        showElementTypes.put(new ResourceLocation("mount_health"), true);
-        showElementTypes.put(new ResourceLocation("jump_bar"), true);
-        showElementTypes.put(new ResourceLocation("experience_bar"), true);
-        showElementTypes.put(new ResourceLocation("item_name"), true);
-        showElementTypes.put(new ResourceLocation("sleep_fade"), true);
-        showElementTypes.put(new ResourceLocation("potion_icons"), true);
-        showElementTypes.put(new ResourceLocation("debug_text"), true);
-        showElementTypes.put(new ResourceLocation("fps_graph"), true);
-        showElementTypes.put(new ResourceLocation("record_overlay"), true);
-        showElementTypes.put(new ResourceLocation("title_text"), true);
-        showElementTypes.put(new ResourceLocation("subtitles"), true);
-        showElementTypes.put(new ResourceLocation("scoreboard"), true);
-        showElementTypes.put(new ResourceLocation("chat_panel"), true);
-        showElementTypes.put(new ResourceLocation("player_list"), true);
+        showElementTypes.put(Identifier.parse("vignette"), true);
+        showElementTypes.put(Identifier.parse("spyglass"), true);
+        showElementTypes.put(Identifier.parse("helmet"), true);
+        showElementTypes.put(Identifier.parse("frostbite"), true);
+        showElementTypes.put(Identifier.parse("portal"), true);
+        showElementTypes.put(Identifier.parse("hotbar"), true);
+        showElementTypes.put(Identifier.parse("crosshair"), true);
+        showElementTypes.put(Identifier.parse("boss_event_progress"), true);
+        showElementTypes.put(Identifier.parse("player_health"), true);
+        showElementTypes.put(Identifier.parse("armor_level"), true);
+        showElementTypes.put(Identifier.parse("food_level"), true);
+        showElementTypes.put(Identifier.parse("air_level"), true);
+        showElementTypes.put(Identifier.parse("mount_health"), true);
+        showElementTypes.put(Identifier.parse("jump_bar"), true);
+        showElementTypes.put(Identifier.parse("experience_bar"), true);
+        showElementTypes.put(Identifier.parse("item_name"), true);
+        showElementTypes.put(Identifier.parse("sleep_fade"), true);
+        showElementTypes.put(Identifier.parse("potion_icons"), true);
+        showElementTypes.put(Identifier.parse("debug_text"), true);
+        showElementTypes.put(Identifier.parse("fps_graph"), true);
+        showElementTypes.put(Identifier.parse("record_overlay"), true);
+        showElementTypes.put(Identifier.parse("title_text"), true);
+        showElementTypes.put(Identifier.parse("subtitles"), true);
+        showElementTypes.put(Identifier.parse("scoreboard"), true);
+        showElementTypes.put(Identifier.parse("chat_panel"), true);
+        showElementTypes.put(Identifier.parse("player_list"), true);
     }
 
     @Override
     public CompoundTag save(CompoundTag compound) {
         CompoundTag overlayNBT = new CompoundTag();
         ListTag list = new ListTag();
-        for (Map.Entry<ResourceLocation, Boolean> entry : showElementTypes.entrySet()) {
+        for (Map.Entry<Identifier, Boolean> entry : showElementTypes.entrySet()) {
             CompoundTag nbt = new CompoundTag();
             nbt.putString("K", entry.getKey().toString());
             nbt.putBoolean("V", entry.getValue());
@@ -141,7 +141,7 @@ public class PlayerOverlayData implements IPlayerData {
                     default -> "scoreboard";
                 };
             }
-            showElementTypes.put(new ResourceLocation(location), nbt.getBoolean("V"));
+            showElementTypes.put(Identifier.parse(location), nbt.getBoolean("V"));
         }
 
         overlays.clear();
@@ -203,7 +203,7 @@ public class PlayerOverlayData implements IPlayerData {
 
     public ScreenSize getWindowSize() { return screenSize; }
 
-    public boolean isShowElementType(ResourceLocation id) {
+    public boolean isShowElementType(Identifier id) {
         if (showElementTypes.containsKey(ALL_ELEMENTS) &&
                 !showElementTypes.get(ALL_ELEMENTS)) { return false; }
         Boolean value = showElementTypes.get(id);

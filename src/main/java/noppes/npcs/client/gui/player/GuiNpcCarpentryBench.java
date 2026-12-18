@@ -5,12 +5,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.client.CustomNpcResourceListener;
 import noppes.npcs.client.gui.util.GuiContainerNPCInterface;
 import noppes.npcs.containers.ContainerCarpentryBench;
@@ -24,7 +24,7 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
         implements RecipeUpdateListener {
 
    // from CraftingScreen
-   protected final ResourceLocation RECIPE_BUTTON_LOCATION = new ResourceLocation("minecraft", "textures/gui/recipe_button.png");
+   protected final Identifier RECIPE_BUTTON_LOCATION = Identifier.fromNamespaceAndPath("minecraft", "textures/gui/recipe_button.png");
    protected final RecipeBookComponent recipeBookComponent = new RecipeBookComponent();
    protected boolean widthTooNarrow;
 

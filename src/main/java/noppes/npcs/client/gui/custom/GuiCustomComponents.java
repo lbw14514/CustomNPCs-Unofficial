@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.IComponentsWrapper;
 import noppes.npcs.api.gui.ICustomGuiComponent;
@@ -44,7 +44,7 @@ import noppes.npcs.shared.client.gui.listeners.PostRenderable;
 
 public class GuiCustomComponents {
 
-   public static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/components.png");
+   public static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/components.png");
    protected List<IItemSlot> slots = new ArrayList<>();
    protected int draggingId = -1;
    public Map<Integer, IComponentGui> components = new HashMap<>();

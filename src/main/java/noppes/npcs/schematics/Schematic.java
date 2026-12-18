@@ -1,5 +1,7 @@
 package noppes.npcs.schematics;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.io.*;
 import java.nio.file.Files;
 import java.util.*;
@@ -291,7 +293,7 @@ public class Schematic implements ISchematic {
          int[] ids;
          if (tempIds.containsKey(blockStates[i])) { ids = tempIds.get(blockStates[i]); }
          else {
-            ids = new int[] { ((ForgeRegistry<Block>) ForgeRegistries.BLOCKS).getID(blockStates[i].getBlock()), 0 };
+            ids = new int[] { ((ForgeRegistry<Block>) BuiltInRegistries.BLOCK).getID(blockStates[i].getBlock()), 0 };
             for (Map.Entry<String, BlockState> entry : staticBlockIds.entrySet()) {
                if (entry.getValue() == blockStates[i]) {
                   try {
@@ -321,7 +323,7 @@ public class Schematic implements ISchematic {
       Map<Block, List<BlockState>> states = new HashMap<>();
       for (BlockState state : Block.BLOCK_STATE_REGISTRY) {
          Block block = state.getBlock();
-         if (!blockIds.containsKey(block)) { blockIds.put(block, "" + ((ForgeRegistry<Block>) ForgeRegistries.BLOCKS).getID(block)); }
+         if (!blockIds.containsKey(block)) { blockIds.put(block, "" + ((ForgeRegistry<Block>) BuiltInRegistries.BLOCK).getID(block)); }
          if (!states.containsKey(block)) { states.put(block, new ArrayList<>()); }
          if (!states.get(block).contains(state)) { states.get(block).add(state); }
       }

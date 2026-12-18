@@ -3,14 +3,14 @@ package noppes.npcs.containers.slots;
 import com.mojang.datafixers.util.Pair;
 import moe.plushie.armourers_workshop.api.ArmourersWorkshopApi;
 import moe.plushie.armourers_workshop.api.skin.ISkinDescriptor;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 import javax.annotation.Nonnull;
 
@@ -28,7 +28,7 @@ public class SlotNPCArmor extends Slot {
 
    @Override
    @OnlyIn(Dist.CLIENT)
-   public Pair<ResourceLocation, ResourceLocation> getNoItemIcon() {
+   public Pair<Identifier, Identifier> getNoItemIcon() {
       return Pair.of(InventoryMenu.BLOCK_ATLAS, SlotCompanionArmor.ARMOR_SLOT_TEXTURES[armorType.getIndex()]);
    }
 

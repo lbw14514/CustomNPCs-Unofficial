@@ -13,15 +13,15 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.handler.data.IDeal;
@@ -55,11 +55,11 @@ import java.util.*;
 public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
         implements IGuiData, ITextfieldListener, ITextChangeListener {
 
-   public static final ResourceLocation BUTTONS = new ResourceLocation(CustomNpcs.MODID, "textures/gui/trade/buttons.png");
-   public static final ResourceLocation HOVERS = new ResourceLocation(CustomNpcs.MODID, "textures/gui/trade/hovers.png");
-   public static final ResourceLocation INV = new ResourceLocation(CustomNpcs.MODID, "textures/gui/trade/player_inventory.png");
-   public static final ResourceLocation SCROLL = new ResourceLocation(CustomNpcs.MODID, "textures/gui/trade/scroll.png");
-   public static final ResourceLocation ICONS = new ResourceLocation(CustomNpcs.MODID, "textures/gui/trade/sections.png");
+   public static final Identifier BUTTONS = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/trade/buttons.png");
+   public static final Identifier HOVERS = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/trade/hovers.png");
+   public static final Identifier INV = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/trade/player_inventory.png");
+   public static final Identifier SCROLL = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/trade/scroll.png");
+   public static final Identifier ICONS = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/trade/sections.png");
    public static Marcet marcet;
    protected static Component search = Component.empty();
    protected static boolean isIdSort = true;
@@ -105,7 +105,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    protected int hoverY;
    protected int hoverMaxY;
    // model rotate
-   protected Map<String, ResourceLocation> materialTextures = new HashMap<>();
+   protected Map<String, Identifier> materialTextures = new HashMap<>();
    protected ParameterizedModel CHEST_FULL;
    protected float rotateX = 0.0f;
    protected float rotateZ = 0.0f;
@@ -807,8 +807,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       protected final DealMarkup dm;
       protected final boolean inTrade;
       // case
-      protected ResourceLocation objCase;
-      protected Map<String, ResourceLocation> materialTextures = new HashMap<>();
+      protected Identifier objCase;
+      protected Map<String, Identifier> materialTextures = new HashMap<>();
       protected boolean type;
       protected boolean start;
       protected int rncd;

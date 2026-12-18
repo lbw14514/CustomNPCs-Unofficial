@@ -7,7 +7,7 @@ import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.enchantment.Enchantment;
 import noppes.npcs.api.entity.data.IEnchantSet;
 import noppes.npcs.util.ValueUtil;
@@ -108,7 +108,7 @@ public class EnchantSet implements IEnchantSet {
     @SuppressWarnings("all")
     @Override
     public boolean setEnchant(String name) {
-        Enchantment newEnch = BuiltInRegistries.ENCHANTMENT.get(new ResourceLocation(name));
+        Enchantment newEnch = BuiltInRegistries.ENCHANTMENT.get(Identifier.parse(name));
         if (newEnch != null) {
             ench = newEnch;
             return true;

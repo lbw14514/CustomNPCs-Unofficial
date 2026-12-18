@@ -2,7 +2,7 @@ package noppes.npcs.containers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -63,7 +63,7 @@ public class ContainerCarpentryBench extends RecipeBookMenu<CraftingContainer> {
       MinecraftServer server = level.getServer();
       if (!level.isClientSide && server != null && playerIn instanceof ServerPlayer player) {
          ItemStack itemstack = ItemStack.EMPTY;
-         Map<ResourceLocation, Recipe<?>> byName = ((IRecipeManagerMixin) server.getRecipeManager()).getByName();
+         Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) server.getRecipeManager()).getByName();
          for (Recipe<?> recipe : new ArrayList<>(byName.values())) {
             if (recipe instanceof RecipeCarpentry npcRecipe && !npcRecipe.isGlobal() &&
                     npcRecipe.matches(craftingContainer, level) && resultContainer.setRecipeUsed(level, player, recipe)) {

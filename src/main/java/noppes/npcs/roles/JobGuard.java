@@ -1,5 +1,7 @@
 package noppes.npcs.roles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -48,7 +50,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
       // OLD loads
       if (npc != null) {
          if (compound.getBoolean("GuardAttackAnimals")) {
-            for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
                if (entityO != null && entityO.getClass().isAssignableFrom(Animal.class) && !targets.contains(name)) {
@@ -57,7 +59,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
             }
          }
          if (compound.getBoolean("GuardAttackMobs")) {
-            for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
                if (entityO != null && entityO.getClass().isAssignableFrom(Mob.class) &&
@@ -68,7 +70,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
             }
          }
          if (compound.getBoolean("GuardAttackCreepers")) {
-            for (EntityType<?> ent : ForgeRegistries.ENTITY_TYPES.getValues()) {
+            for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
                if (entityO != null && entityO.getClass().isAssignableFrom(Creeper.class) && !targets.contains(name)) {

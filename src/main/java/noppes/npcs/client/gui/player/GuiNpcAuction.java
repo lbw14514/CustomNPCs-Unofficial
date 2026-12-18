@@ -6,9 +6,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.constants.EnumGuiType;
 import noppes.npcs.controllers.AuctionController;
@@ -30,7 +30,7 @@ public class GuiNpcAuction extends GuiBasic {
     protected final float SCALE = 0.95f;
     protected GuiAuctionScrollNop scroll;
     protected AuctionHouse auction;
-    protected final ResourceLocation buttons;
+    protected final Identifier buttons;
     public boolean createLot;
 
     public GuiNpcAuction(AuctionHouse auctionIn) {
@@ -39,8 +39,8 @@ public class GuiNpcAuction extends GuiBasic {
 
         auction = auctionIn.copy();
         int type = auction.getTextureType();
-        background = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/background_" + type + ".png");
-        buttons = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + type + ".png");
+        background = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/background_" + type + ".png");
+        buttons = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + type + ".png");
     }
 
     @Override
@@ -69,7 +69,7 @@ public class GuiNpcAuction extends GuiBasic {
         add(scroll);
         y = scroll.getY() + scroll.height + 2;
         // found
-        ResourceLocation bt = new ResourceLocation(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + auction.getTextureType() + ".png");
+        Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + auction.getTextureType() + ".png");
         int w = (int) (imageWidth * 0.35f);
         addTextField(20, x + 1, y + 1, w, 12, "")
                 .setMaxStringLength(20);

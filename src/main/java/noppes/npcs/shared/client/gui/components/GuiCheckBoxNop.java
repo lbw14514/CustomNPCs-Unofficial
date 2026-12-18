@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
@@ -16,7 +16,7 @@ import javax.annotation.Nonnull;
 
 public class GuiCheckBoxNop extends GuiButtonNop {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/checkbox.png");
+    private static final Identifier TEXTURE = Identifier.parse("textures/gui/checkbox.png");
     protected boolean selected;
     protected Component trueLabel;
     protected Component falseLabel;

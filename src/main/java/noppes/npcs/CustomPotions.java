@@ -2,11 +2,10 @@ package noppes.npcs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
+import net.minecraft.resources.Identifier;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import noppes.npcs.potions.PotionData;
 import noppes.npcs.shared.common.util.LogWriter;
 import noppes.npcs.util.Util;
@@ -14,15 +13,14 @@ import noppes.npcs.util.Util;
 import java.io.File;
 import java.util.*;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = CustomNpcs.MODID)
+@EventBusSubscriber(modid = CustomNpcs.MODID)
 public class CustomPotions {
 
     public static final Map<String, PotionData> CUSTOMS = new HashMap<>();
 
     @SubscribeEvent
     public static void registers(RegisterEvent event) {
-        if (event.getForgeRegistry() == null) { return; }
-        if (event.getRegistryKey() == ForgeRegistries.Keys.MOB_EFFECTS) {
+        if (event.getRegistryKey() == net.minecraft.core.registries.Registries.MOB_EFFECT) {
             // Custom Items
             File itemsFile = new File(CustomNpcs.Dir, "custom_items.js");
             CompoundTag nbtItems = CustomItems.getItemsNbt(itemsFile);
@@ -41,7 +39,7 @@ public class CustomPotions {
                     nbtPotion.putString("RegistryName", name);
                     resave = true;
                 }
-                ResourceLocation location = new ResourceLocation(CustomNpcs.MODID, "custom_potion_" + name);
+                Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "custom_potion_" + name);
                 if (BuiltInRegistries.MOB_EFFECT.get(location) == null) {
                     PotionData data = new PotionData(location, nbtPotion);
                     CUSTOMS.put(location.getPath(), data);
@@ -51,20 +49,25 @@ public class CustomPotions {
                         resave = true;
                     }
                     LogWriter.info("Load Custom Potion MobEffect \"" + location + "\"");
-                    event.getForgeRegistry().register(data.location, data.EFFECT);
+                    registrate(event, data.location, data.EFFECT);
                 }
                 else { LogWriter.error("Attempt to load a registered potion \"" + location + "\""); }
             }
             if (resave) { Util.instance.saveFile(itemsFile, nbtItems); }
         } // 4
-        if (event.getRegistryKey() == ForgeRegistries.Keys.POTIONS) {
+        if (event.getRegistryKey() == net.minecraft.core.registries.Registries.POTION) {
             for (PotionData data : CUSTOMS.values()) {
                 LogWriter.info("Load Custom Potion \"" + data.location + "\"");
-                event.getForgeRegistry().register(data.location, data.POTION);
-                event.getForgeRegistry().register(new ResourceLocation(data.location.getNamespace(), data.location.getPath() + "_long"), data.LONG);
-                event.getForgeRegistry().register(new ResourceLocation(data.location.getNamespace(), data.location.getPath() + "_strong"), data.STRONG);
+                registrate(event, data.location, data.POTION);
+                registrate(event, Identifier.fromNamespaceAndPath(data.location.getNamespace(), data.location.getPath() + "_long"), data.LONG);
+                registrate(event, Identifier.fromNamespaceAndPath(data.location.getNamespace(), data.location.getPath() + "_strong"), data.STRONG);
             }
         } // 10
     }
 
+   @SuppressWarnings({"unchecked", "rawtypes"})
+   private static void registrate(RegisterEvent event, Object name, Object value) {
+      Identifier id = name instanceof Identifier ? (Identifier) name : Identifier.parse(String.valueOf(name));
+      net.minecraft.core.Registry.register((net.minecraft.core.Registry) event.getRegistry(), id, value);
+   }
 }

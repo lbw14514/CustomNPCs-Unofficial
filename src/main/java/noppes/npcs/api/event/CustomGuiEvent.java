@@ -1,6 +1,6 @@
 package noppes.npcs.api.event;
 
-import net.minecraftforge.eventbus.api.Cancelable;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.interfaces.EventName;
 import noppes.npcs.api.entity.IPlayer;
 import noppes.npcs.api.gui.IButton;
@@ -39,9 +39,8 @@ public class CustomGuiEvent extends CustomNPCsEvent {
       }
    }
 
-   @Cancelable
    @EventName(EnumScriptType.CUSTOM_GUI_SLOT_CLICKED)
-   public static class SlotClickEvent extends CustomGuiEvent.SlotEvent {
+   public static class SlotClickEvent extends CustomGuiEvent.SlotEvent implements ICancellableEvent {
       public final int dragType;
       public final String clickType;
 

@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.api.gui.ICustomGuiComponent;
 import noppes.npcs.api.wrapper.gui.CustomGuiTexturedRectWrapper;
@@ -24,7 +24,7 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
    protected CustomGuiTexturedRectWrapper component;
    protected List<Component> hoverText;
    protected GuiCustom parent;
-   protected ResourceLocation texture;
+   protected Identifier texture;
    public int textureX;
    public int textureY;
    public int textureMaxX;
@@ -44,7 +44,7 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
    @Override
    public void init() {
       id = component.getId();
-      texture = ResourceLocation.tryParse(component.getTexture());
+      texture = Identifier.tryParse(component.getTexture());
       setX(component.getPosX());
       setY(component.getPosY());
       setWidth(component.getWidth());
@@ -138,7 +138,7 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       BufferUploader.drawWithShader(bufferbuilder.end());
    }
 
-   public void setTexture(ResourceLocation textureIn) { texture = textureIn; }
+   public void setTexture(Identifier textureIn) { texture = textureIn; }
 
    @Override
    public ICustomGuiComponent component() { return component; }

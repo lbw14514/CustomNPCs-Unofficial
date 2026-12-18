@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.subgui.IPartSetting;
 import noppes.npcs.client.gui.model.GuiCreationParts;
@@ -36,7 +36,7 @@ import java.awt.*;
 
 public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, IPartSetting {
 
-    protected static final ResourceLocation resource = new ResourceLocation(CustomNpcs.MODID, "textures/gui/components.png");
+    protected static final Identifier resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/components.png");
 
     protected final MpmPart part;
     protected final MpmPartData data;
@@ -178,7 +178,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
         partGui.isHovered = false;
 
         partGui.customRender(graphics, mouseX, mouseY, partialTicks);;
-        ResourceLocation location;
+        Identifier location;
         if (data.usePlayerSkin) { location = parent.npc.textureLocation; }
         else { location = data.getDefaultTexture() == null ? data.getUrlTexture() : data.getDefaultTexture(); }
         if (location == null) { return; }

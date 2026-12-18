@@ -1,12 +1,12 @@
 package noppes.npcs.util;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.server.permission.PermissionAPI;
-import net.minecraftforge.server.permission.handler.IPermissionHandler;
-import net.minecraftforge.server.permission.nodes.PermissionDynamicContext;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
-import net.minecraftforge.server.permission.nodes.PermissionTypes;
+import net.neoforged.neoforge.server.permission.PermissionAPI;
+import net.neoforged.neoforge.server.permission.handler.IPermissionHandler;
+import net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.CustomNpcsPermissions;
 import noppes.npcs.api.CustomNPCsException;
@@ -20,14 +20,14 @@ import java.util.UUID;
 // DefaultPermissionHandler
 public class CustomPermissionHandler implements IPermissionHandler {
 
-    public static final ResourceLocation IDENTIFIER = new ResourceLocation(CustomNpcs.MODID, CustomNpcs.MODID + "_handler");
+    public static final Identifier IDENTIFIER = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, CustomNpcs.MODID + "_handler");
 
     public CustomPermissionHandler(Collection<PermissionNode<?>> permissions) {
         CustomNpcsPermissions.permissionHandler = this;
     }
 
     @Override
-    public ResourceLocation getIdentifier() { return IDENTIFIER; }
+    public Identifier getIdentifier() { return IDENTIFIER; }
 
     @Override
     public Set<PermissionNode<?>> getRegisteredNodes() { return new HashSet<>(CustomNpcsPermissions.permissions.keySet()); }

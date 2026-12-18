@@ -6,10 +6,10 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.potions.CustomMobEffect;
@@ -21,7 +21,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
 
     protected final @Nonnull CustomMobEffect effect;
     protected final @Nonnull Minecraft mc;
-    protected ResourceLocation resource;
+    protected Identifier resource;
     protected boolean isLoad = false;
     protected boolean visibleInInventory;
     protected boolean visibleInGui;
@@ -71,7 +71,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
 
     private void load() {
         if (isLoad) { return; }
-        resource = new ResourceLocation(CustomNpcs.MODID, "textures/mob_effect/" + effect.getCustomName() + ".png");
+        resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/mob_effect/" + effect.getCustomName() + ".png");
         CompoundTag nbtData = effect.getCustomNbt().getMCNBT();
         visibleInInventory = !nbtData.contains("VisibleInInventory", 1) || nbtData.getBoolean("VisibleInInventory");
         visibleInGui = !nbtData.contains("VisibleInGui", 1) || nbtData.getBoolean("VisibleInGui");

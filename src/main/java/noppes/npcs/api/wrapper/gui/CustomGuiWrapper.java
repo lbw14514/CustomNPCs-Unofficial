@@ -4,9 +4,9 @@ import java.util.UUID;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.server.permission.nodes.PermissionNode;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.api.entity.IPlayer;
 import noppes.npcs.api.gui.ICustomGui;
@@ -88,8 +88,8 @@ public class CustomGuiWrapper
    public boolean getDoesPauseGame() { return pauseGame; }
 
    @Override
-   public void setBackgroundTexture(String resourceLocation) {
-      background.texture = resourceLocation;
+   public void setBackgroundTexture(String Identifier) {
+      background.texture = Identifier;
    }
 
    @SuppressWarnings("all")

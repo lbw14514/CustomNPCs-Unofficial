@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.phys.AABB;
@@ -33,7 +33,7 @@ import java.awt.*;
 public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
         implements ITextfieldListener, ITextChangeListener {
 
-    protected static final ResourceLocation inventory = getResource("baseinventory.png");
+    protected static final Identifier inventory = getResource("baseinventory.png");
     protected final ContainerBuilderSettings container;
     protected final BuilderData builder;
     protected int maxRange = 10;

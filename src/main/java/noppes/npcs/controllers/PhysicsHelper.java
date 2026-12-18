@@ -2,7 +2,7 @@ package noppes.npcs.controllers;
 
 import java.util.Set;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import org.apache.logging.log4j.LogManager;
 
 public class PhysicsHelper {

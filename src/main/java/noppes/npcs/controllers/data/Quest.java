@@ -8,13 +8,13 @@ import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.*;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.api.ICompatibilty;
@@ -110,8 +110,8 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
    @DatabaseColumn(name = "extra_button_text", type = DatabaseColumn.Type.TEXT)
    public String extraButtonText = "";
    @DatabaseColumn(name = "icon", type = DatabaseColumn.Type.JSON)
-   public ResourceLocation icon = new ResourceLocation(CustomNpcs.MODID, "textures/quest/icon/q_0.png");
-   public ResourceLocation texture = null;
+   public Identifier icon = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest/icon/q_0.png");
+   public Identifier texture = null;
    @DatabaseColumn(name = "reward_type", type = DatabaseColumn.Type.ENUM)
    public EnumRewardType rewardType = EnumRewardType.RANDOM_ONE;
    @DatabaseColumn(name = "completer", type = DatabaseColumn.Type.VARCHAR)
@@ -170,12 +170,12 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
       if (compound.contains("QuestIcon", 8)) {
          String loc = compound.getString("QuestIcon");
          if (loc.contains("quest icon")) { loc = loc.replace("quest icon", "quest/icon"); }
-         icon = new ResourceLocation(NoppesUtilServer.validLocation(loc));
+         icon = Identifier.parse(NoppesUtilServer.validLocation(loc));
       } else {
-         icon = new ResourceLocation(CustomNpcs.MODID, "textures/quest/icon/q_0.png");
+         icon = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/quest/icon/q_0.png");
       }
       if (compound.contains("QuestTexture", 8)) {
-         texture = new ResourceLocation(NoppesUtilServer.validLocation(compound.getString("QuestTexture")));
+         texture = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("QuestTexture")));
       } else { texture = null; }
       extraButtonText = compound.getString("ExtraButtonText");
       level = compound.getInt("QuestLevel");
@@ -599,7 +599,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
       public void load(CompoundTag compound) {
          clear();
          if (compound.contains("CompleterPosDimension", Tag.TAG_STRING)) {
-            dimension = ResourceKey.create(Registries.DIMENSION, new ResourceLocation(compound.getString("CompleterPosDimension")));
+            dimension = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("CompleterPosDimension")));
          }
          if (compound.contains("CompleterPos", Tag.TAG_INT_ARRAY)) {
             int[] pos = compound.getIntArray("CompleterPos");

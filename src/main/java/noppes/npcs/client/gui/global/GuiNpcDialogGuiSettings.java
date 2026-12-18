@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.select.SubGuiColorSelector;
@@ -28,10 +28,10 @@ public class GuiNpcDialogGuiSettings
         extends GuiNPCInterface2
         implements ISliderListener, ITextfieldListener {
 
-    protected final ResourceLocation[] resources = {
-            new ResourceLocation(CustomNpcs.MODID, "textures/gui/screens/overworld.png"),
-            new ResourceLocation(CustomNpcs.MODID, "textures/gui/screens/netherworld.png"),
-            new ResourceLocation(CustomNpcs.MODID, "textures/gui/screens/endworld.png")
+    protected final Identifier[] resources = {
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/screens/overworld.png"),
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/screens/netherworld.png"),
+            Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/screens/endworld.png")
     };
     protected final DialogGuiSettings guiSettings;
     protected int dialogHeight;
@@ -582,12 +582,12 @@ public class GuiNpcDialogGuiSettings
             } // blurring line
             case 6: {
                 if (textField.isEmpty()) { guiSettings.backTexture = null; }
-                else { guiSettings.backTexture = new ResourceLocation(textField.getValue()); }
+                else { guiSettings.backTexture = Identifier.parse(textField.getValue()); }
                 break;
             } // background texture
             case 7: {
                 if (textField.isEmpty()) { guiSettings.windowTexture = null; }
-                else { guiSettings.windowTexture = new ResourceLocation(textField.getValue()); }
+                else { guiSettings.windowTexture = Identifier.parse(textField.getValue()); }
                 break;
             } // window texture
         }

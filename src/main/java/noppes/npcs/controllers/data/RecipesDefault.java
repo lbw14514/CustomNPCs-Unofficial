@@ -1,7 +1,7 @@
 package noppes.npcs.controllers.data;
 
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -18,8 +18,8 @@ import javax.annotation.Nonnull;
 public class RecipesDefault {
 
    /**
-    * @param nameIn - ResourceLocation path name
-    * @param group - ResourceLocation namespace name
+    * @param nameIn - Identifier path name
+    * @param group - Identifier namespace name
     * @param result - product
     * @param isShaped - strict recipe according to the crafting table
     * @param isKnown - players can know it without being detected
@@ -33,7 +33,7 @@ public class RecipesDefault {
       while (rData.containsName(name)) { name += "_"; }
       NonNullList<Ingredient> ingredients = NonNullList.create();
       for (int slotId = 0; slotId < stacks.length; slotId ++) { ingredients.add(slotId, Ingredient.of(stacks[slotId])); }
-      RecipeCarpentry recipe = new RecipeCarpentry(new ResourceLocation(CustomNpcs.MODID, name), group, wight, height,
+      RecipeCarpentry recipe = new RecipeCarpentry(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name), group, wight, height,
               wight <= 3 && height <= 3, isShaped, ingredients, result);
       recipe.isKnown = isKnown;
       recipe.availability.clear();

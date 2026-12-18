@@ -1,7 +1,7 @@
 package noppes.npcs.items.custom;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -27,7 +27,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
     protected final ItemStack repairItemStack;
     protected final int enchantability;
     protected final int fishingLineColor;
-    protected final ResourceLocation fishingLineTexture;
+    protected final Identifier fishingLineTexture;
 
     public CustomFishingRod(@Nonnull Item.Properties properties, @Nonnull CompoundTag nbtItem) {
         super(properties);
@@ -39,7 +39,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
 
         fishingLineColor = nbtData.contains("FishingLineColor", 3) ? nbtData.getInt("FishingLineColor") : 0;
         fishingLineTexture = nbtData.contains("FishingHookTexture", 8) ?
-                new ResourceLocation(CustomNpcs.MODID, "textures/entity/" + nbtData.getString("FishingHookTexture") + ".png") : null;
+                Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + nbtData.getString("FishingHookTexture") + ".png") : null;
     }
 
     @Override
@@ -94,6 +94,6 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
 
     public int getFishingLineColor() { return fishingLineColor; }
 
-    public ResourceLocation getFishingHookTexture() { return fishingLineTexture; }
+    public Identifier getFishingHookTexture() { return fishingLineTexture; }
 
 }

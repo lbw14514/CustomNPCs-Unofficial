@@ -1,6 +1,8 @@
 package noppes.npcs.api.wrapper;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -84,7 +86,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
 
    @SuppressWarnings("unused")
    public void addPotionEffect(String effect, int duration, int strength, boolean hideParticles) {
-      addPotionEffect(ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(effect)), duration, strength, hideParticles);
+      addPotionEffect(BuiltInRegistries.MOB_EFFECT.getValue(Identifier.parse(effect)), duration, strength, hideParticles);
    }
 
    @Override

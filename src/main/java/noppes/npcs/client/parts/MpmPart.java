@@ -2,17 +2,17 @@ package noppes.npcs.client.parts;
 
 import com.google.gson.JsonObject;
 import java.util.List;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.shared.common.util.NopVector3f;
 
 public class MpmPart {
 
    public boolean isEnabled;
-   public ResourceLocation id;
-   public ResourceLocation parentId;
+   public Identifier id;
+   public Identifier parentId;
    public String name;
-   public ResourceLocation texture;
+   public Identifier texture;
    public String menu;
    public PartRenderType renderType;
    public PartBehaviorType animationType;

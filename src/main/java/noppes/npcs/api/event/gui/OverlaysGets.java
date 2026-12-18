@@ -2,14 +2,13 @@ package noppes.npcs.api.event.gui;
 
 import com.google.common.collect.ImmutableList;
 import net.minecraftforge.client.gui.overlay.NamedGuiOverlay;
-import net.minecraftforge.eventbus.api.Cancelable;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
+import net.neoforged.bus.api.Event;
 import noppes.npcs.api.interfaces.IgnoreForAPI;
 import noppes.npcs.api.interfaces.ParamName;
 
-@Cancelable
 @IgnoreForAPI
-public class OverlaysGets extends Event {
+public class OverlaysGets extends Event implements ICancellableEvent {
 
     private ImmutableList<NamedGuiOverlay> arrayList;
 

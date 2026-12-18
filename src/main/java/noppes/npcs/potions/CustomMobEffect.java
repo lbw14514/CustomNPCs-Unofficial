@@ -1,15 +1,15 @@
 package noppes.npcs.potions;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 import noppes.npcs.EventHooks;
 import noppes.npcs.api.ICustomElement;
@@ -33,7 +33,7 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
     protected final @Nonnull ItemStack cureItem;
 
     @SuppressWarnings("unused")
-    public CustomMobEffect(@Nonnull MobEffectCategory category, @Nonnull ResourceLocation location, @Nonnull CompoundTag nbtPotion) {
+    public CustomMobEffect(@Nonnull MobEffectCategory category, @Nonnull Identifier location, @Nonnull CompoundTag nbtPotion) {
         super(category, nbtPotion.getInt("LiquidColor"));
         nbtData = nbtPotion;
 
