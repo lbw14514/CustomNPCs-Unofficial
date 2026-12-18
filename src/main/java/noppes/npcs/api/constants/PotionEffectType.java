@@ -1,5 +1,6 @@
 package noppes.npcs.api.constants;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
 
@@ -42,6 +43,11 @@ public enum PotionEffectType {
 
    public static MobEffect getMCType(int effect) {
       return effect != 0 && effect != 666 ? BuiltInRegistries.MOB_EFFECT.byId(effect) : null;
+   }
+
+   public static Holder<MobEffect> getHolder(int effect) {
+      MobEffect mobEffect = getMCType(effect);
+      return mobEffect == null ? null : BuiltInRegistries.MOB_EFFECT.wrapAsHolder(mobEffect);
    }
 
    final int type;

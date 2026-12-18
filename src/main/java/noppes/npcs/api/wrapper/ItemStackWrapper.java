@@ -87,7 +87,7 @@ public class ItemStackWrapper implements IItemStack {
    public void setAttribute(String name, double value) { setAttribute(name, value, -1); }
 
    private static Holder<Attribute> findAttribute(String name) {
-      return BuiltInRegistries.ATTRIBUTE.stream().filter(h -> h.value().getDescriptionId().equals(name)).findFirst().orElse(null);
+      return BuiltInRegistries.ATTRIBUTE.stream().filter(a -> a.getDescriptionId().equals(name)).findFirst().map(BuiltInRegistries.ATTRIBUTE::wrapAsHolder).orElse(null);
    }
 
    @Override
@@ -313,12 +313,10 @@ public class ItemStackWrapper implements IItemStack {
       item.set(DataComponents.LORE, new ItemLore(lines));
    }
 
-   @Override
    public CompoundTag serializeNBT() {
       return getMCNbt();
    }
 
-   @Override
    public void deserializeNBT(CompoundTag nbt) {
       setMCNbt(nbt);
    }

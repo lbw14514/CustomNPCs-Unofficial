@@ -346,7 +346,7 @@ public class EntityProjectile extends ThrowableProjectile {
                if (effect != 0) {
                   if (effect != 666) {
                      p = PotionEffectType.getMCType(effect);
-                     if (p != null) { entityLiving.addEffect(new MobEffectInstance(p, duration * 20, amplify)); }
+                     net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> holder2 = PotionEffectType.getHolder(effect); if (holder2 != null) { entityLiving.addEffect(new MobEffectInstance(holder2, duration * 20, amplify)); }
                   } else {
                      entityLiving.setRemainingFireTicks(duration * 20);
                   }
@@ -402,10 +402,10 @@ public class EntityProjectile extends ThrowableProjectile {
          if (effect != 0) {
             AABB axisAlignedBB = getBoundingBox().inflate(explosiveRadius * 2.0D, explosiveRadius * 2.0D, explosiveRadius * 2.0D);
             List<LivingEntity> list1 = level().getEntitiesOfClass(LivingEntity.class, axisAlignedBB);
-            p = PotionEffectType.getMCType(effect);
+            net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> holder = PotionEffectType.getHolder(effect);
             for (LivingEntity entity : list1) {
                if (effect != 666) {
-                  if (p != null) { entity.addEffect(new MobEffectInstance(p, duration * 20, amplify)); }
+                  if (holder != null) { entity.addEffect(new MobEffectInstance(holder, duration * 20, amplify)); }
                } else {
                   entity.setRemainingFireTicks(duration * 20);
                }

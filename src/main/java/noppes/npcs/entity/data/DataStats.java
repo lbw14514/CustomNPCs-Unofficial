@@ -1,7 +1,6 @@
 package noppes.npcs.entity.data;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.CustomNPCsException;
@@ -31,7 +30,7 @@ public class DataStats implements INPCStats {
    public boolean ignoreCobweb = false;
    public int healthRegen = 1;
    public int combatRegen = 0;
-   public MobType creatureType;
+   public int creatureType;
    public DataMelee melee;
    public DataRanged ranged;
    private final EntityNPCInterface npc;
@@ -45,7 +44,7 @@ public class DataStats implements INPCStats {
    private float chanceBlockDamage = 2.0f;
 
    public DataStats(EntityNPCInterface npcIn) {
-      creatureType = MobType.UNDEFINED;
+      creatureType = 0;
       npc = npcIn;
       melee = new DataMelee(npc);
       ranged = new DataRanged(npc);
@@ -167,22 +166,12 @@ public class DataStats implements INPCStats {
 
    @Override
    public int getCreatureType() {
-      if (creatureType == MobType.UNDEAD) { return 1; }
-      else if (creatureType == MobType.ARTHROPOD) { return 2; }
-      else if (creatureType == MobType.ILLAGER) { return 3; }
-      else if (creatureType == MobType.WATER) { return 4; }
-      return 0;
+      return creatureType;
    }
 
    @Override
    public void setCreatureType(int type) {
-      creatureType = switch (type) {
-         case 1 -> MobType.UNDEAD;
-         case 2 -> MobType.ARTHROPOD;
-         case 3 -> MobType.ILLAGER;
-         case 4 -> MobType.WATER;
-         default -> MobType.UNDEFINED;
-      };
+      creatureType = (type >= 1 && type <= 4) ? type : 0;
    }
 
    @Override

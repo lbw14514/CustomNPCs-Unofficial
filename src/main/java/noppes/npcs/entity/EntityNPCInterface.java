@@ -181,7 +181,7 @@ public abstract class EntityNPCInterface
    public String linkedName = "";
    public long linkedLast = 0L;
    public LinkedNpcController.LinkedData linkedData;
-   public EntityDimensions baseSize = new EntityDimensions(0.6F, 1.8F, false);
+   public EntityDimensions baseSize = EntityDimensions.scalable(0.6F, 1.8F);
    public float scaleX = 0.9375F;
    public float scaleY = 0.9375F;
    public float scaleZ = 0.9375F;
@@ -243,7 +243,7 @@ public abstract class EntityNPCInterface
       faction = getFaction();
       setFaction(faction.id);
       updateAI = true;
-      bossInfo = new ServerBossEvent(getDisplayName(), BossBarColor.PURPLE, BossBarOverlay.PROGRESS);
+      bossInfo = new ServerBossEvent(UUID.randomUUID(), getDisplayName(), BossBarColor.PURPLE, BossBarOverlay.PROGRESS);
       bossInfo.setVisible(false);
       // New from Unofficial (BetaZavr)
       if (isClientSide()) { SkinUtil.checkTexture(this); }
@@ -281,17 +281,17 @@ public abstract class EntityNPCInterface
    }
 
    @Override
-   protected void defineSynchedData() {
-      super.defineSynchedData();
-      entityData.define(RoleData, "");
-      entityData.define(JobData, "");
-      entityData.define(FactionData, 0);
-      entityData.define(Animation, 0);
-      entityData.define(Walking, false);
-      entityData.define(Interacting, false);
-      entityData.define(IsDead, false);
-      entityData.define(Attacking, false);
-      entityData.define(AimRotationYaw, 361.0f);
+   protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(RoleData, "");
+      builder.define(JobData, "");
+      builder.define(FactionData, 0);
+      builder.define(Animation, 0);
+      builder.define(Walking, false);
+      builder.define(Interacting, false);
+      builder.define(IsDead, false);
+      builder.define(Attacking, false);
+      builder.define(AimRotationYaw, 361.0f);
    }
 
    @Override
@@ -403,7 +403,7 @@ public abstract class EntityNPCInterface
             if (EventHooks.onNPCAttacksMelee(this, event)) { return false; }
             amount = event.damage;
          }
-         attackEntity = entity.hurt(damageSource, amount);
+         entity.hurt(damageSource, amount); attackEntity = true;
          if (attackEntity) {
             if (getOwner() instanceof Player && entity instanceof LivingEntity) { ((ILivingEntityMixin) entity).setLastHurtByPlayerTime(100); }
             if (stats.melee.getKnockback() > 0) {
@@ -417,7 +417,7 @@ public abstract class EntityNPCInterface
          if (stats.melee.getEffectType() != 0) {
             if (stats.melee.getEffectType() != 666) {
                if (entity instanceof LivingEntity living) {
-                  living.addEffect(new MobEffectInstance(Objects.requireNonNull(PotionEffectType.getMCType(stats.melee.getEffectType())), stats.melee.getEffectTime() * 20, stats.melee.getEffectStrength()));
+                  living.addEffect(new MobEffectInstance(Objects.requireNonNull(PotionEffectType.getHolder(stats.melee.getEffectType())), stats.melee.getEffectTime() * 20, stats.melee.getEffectStrength()));
                }
             }
             else { entity.setRemainingFireTicks(stats.melee.getEffectTime() * 20); }
@@ -429,7 +429,7 @@ public abstract class EntityNPCInterface
    @Override
    protected float tickHeadTurn(float targetYaw, float movementSpeed) {
       if (!isAlive()) { return 0.0F; }
-      return super.tickHeadTurn(targetYaw, movementSpeed);
+      super.tickHeadTurn(targetYaw); return;
    }
 
    @Override
@@ -1068,9 +1068,6 @@ public abstract class EntityNPCInterface
    protected int decreaseAirSupply(int par1) { return !stats.canDrown ? par1 : super.decreaseAirSupply(par1); }
 
    @Override
-   public @Nonnull MobType getMobType() { return stats == null ? MobType.UNDEFINED : stats.creatureType; }
-
-   @Override
    public int getAmbientSoundInterval() { return 160; }
 
    @Override
@@ -1626,7 +1623,7 @@ public abstract class EntityNPCInterface
    @Override
    public boolean canBeAffected(@Nonnull MobEffectInstance effect) {
       if (stats.potionImmune) { return false; }
-      return (getMobType() != MobType.ARTHROPOD || effect.getEffect() != MobEffects.POISON) && super.canBeAffected(effect);
+      return super.canBeAffected(effect);
    }
 
    public boolean isAttacking() { return entityData.get(Attacking); }
