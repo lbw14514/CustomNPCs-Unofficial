@@ -34,7 +34,7 @@ public class GuiWrapper {
 
    public void init(Minecraft mc, int width, int height) {
       GuiTextFieldNop.unfocus();
-      if (subgui != null) { subgui.init(mc, width, height); }
+      if (subgui != null) { subgui.init(width, height); }
       onlyScroll = null;
       components.clear();
    }
@@ -44,7 +44,7 @@ public class GuiWrapper {
       else {
          for (IComponentGui component : new ArrayList<>(components)) {
             if (component instanceof Screen screen) { screen.tick(); }
-            else if (component instanceof EditBox box) { box.tick(); }
+            else if (component instanceof EditBox box) { }
             else if (component instanceof GuiTextArea area) { area.tick(); }
          }
       }
@@ -52,14 +52,14 @@ public class GuiWrapper {
 
    public boolean mouseScrolled(double mouseX, double mouseY, double scrolled) {
       if (subgui != null) {
-         subgui.mouseScrolled(mouseX, mouseY, scrolled);
+         subgui.mouseScrolled(mouseX, mouseY, 0.0D, scrolled);
          return true;
       }
       // first scrolls
       for (IComponentGui component : new ArrayList<>(components)) {
          if (component.getElementType() == GuiComponentType.SCROLL &&
                  component instanceof GuiEventListener element &&
-                 element.mouseScrolled(mouseX, mouseY, scrolled)) {
+                 element.mouseScrolled(mouseX, mouseY, 0.0D, scrolled)) {
             return true;
          }
       }
@@ -67,7 +67,7 @@ public class GuiWrapper {
       for (IComponentGui component : new ArrayList<>(components)) {
          if (component.getElementType() != GuiComponentType.SCROLL &&
                  component instanceof GuiEventListener element &&
-                 element.mouseScrolled(mouseX, mouseY, scrolled)) {
+                 element.mouseScrolled(mouseX, mouseY, 0.0D, scrolled)) {
             return true;
          }
       }
@@ -78,7 +78,7 @@ public class GuiWrapper {
 
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       if (subgui != null) {
-         subgui.mouseClicked(mouseX, mouseY, mouseButton);
+         subgui.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
          return true;
       }
       if (GuiTextArea.getActive() != null && GuiTextArea.getActive().mouseClicked(mouseX, mouseY, mouseButton)) {
@@ -88,7 +88,7 @@ public class GuiWrapper {
       for (IComponentGui component : new ArrayList<>(components)) {
          if ((component.getElementType() == GuiComponentType.TEXT_FIELD || component.getElementType() == GuiComponentType.TEXT_AREA) &&
                  component instanceof GuiEventListener element &&
-                 element.mouseClicked(mouseX, mouseY, mouseButton)) {
+                 element.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
             return true;
          }
       }
@@ -98,7 +98,7 @@ public class GuiWrapper {
                  component.getElementType() != GuiComponentType.TEXT_AREA &&
                  component.getElementType() != GuiComponentType.SCROLL &&
                  component instanceof GuiEventListener element &&
-                 element.mouseClicked(mouseX, mouseY, mouseButton)) {
+                 element.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
             return true;
          }
       }
@@ -106,7 +106,7 @@ public class GuiWrapper {
       for (IComponentGui component : new ArrayList<>(components)) {
          if (component.getElementType() == GuiComponentType.SCROLL &&
                  component instanceof GuiEventListener element &&
-                 element.mouseClicked(mouseX, mouseY, mouseButton)) {
+                 element.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
             return true;
          }
       }
@@ -115,7 +115,7 @@ public class GuiWrapper {
 
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
       if (subgui != null) {
-         subgui.mouseDragged(mouseX, mouseY, mouseButton, dx, dy);
+         subgui.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
          return true;
       }
       GuiSliderNop slider = null;
@@ -124,18 +124,18 @@ public class GuiWrapper {
       }
       if (slider != null && slider.mouseDragged(mouseX, mouseY, mouseButton, dx, dy)) { return true; }
       for (IComponentGui component : new ArrayList<>(components)) {
-         if (component instanceof GuiEventListener element && element.mouseDragged(mouseX, mouseY, mouseButton, dx, dy)) { return true; }
+         if (component instanceof GuiEventListener element && element.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy)) { return true; }
       }
       return false;
    }
 
    public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
       if (subgui != null) {
-         subgui.mouseReleased(mouseX, mouseY, mouseButton);
+         subgui.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
          return true;
       }
       for (IComponentGui component : new ArrayList<>(components)) {
-         if (component instanceof GuiEventListener element && element.mouseReleased(mouseX, mouseY, mouseButton)) {
+         if (component instanceof GuiEventListener element && element.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)))) {
             return true;
          }
       }
@@ -144,7 +144,7 @@ public class GuiWrapper {
 
    public boolean charTyped(char typedChar, int keyCode) {
       if (subgui != null) {
-         subgui.charTyped(typedChar, keyCode);
+         subgui.charTyped(new net.minecraft.client.input.CharacterEvent((int) typedChar));
          return true;
       }
       // first text_fields and scrolls
@@ -152,13 +152,13 @@ public class GuiWrapper {
          if (component.getElementType() != GuiComponentType.TEXT_FIELD &&
                  component.getElementType() != GuiComponentType.TEXT_AREA &&
                  component.getElementType() != GuiComponentType.SCROLL &&
-                 component instanceof GuiEventListener element && element.charTyped(typedChar, keyCode)) {
+                 component instanceof GuiEventListener element && element.charTyped(new net.minecraft.client.input.CharacterEvent((int) typedChar))) {
             return true;
          }
       }
       // then all the others
       for (IComponentGui component : new ArrayList<>(components)) {
-         if (component instanceof GuiEventListener element && element.charTyped(typedChar, keyCode)) {
+         if (component instanceof GuiEventListener element && element.charTyped(new net.minecraft.client.input.CharacterEvent((int) typedChar))) {
             return true;
          }
       }
@@ -167,7 +167,7 @@ public class GuiWrapper {
 
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (subgui != null) {
-         subgui.keyPressed(keyCode, scanCode, modifiers);
+         subgui.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers));
          return true;
       }
       boolean active = GuiTextFieldNop.getActive() != null;
@@ -191,7 +191,7 @@ public class GuiWrapper {
             }
          }
          for (IComponentGui component : new ArrayList<>(components)) {
-            if (component instanceof GuiEventListener element && element.keyPressed(keyCode, scanCode, modifiers)) {
+            if (component instanceof GuiEventListener element && element.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers))) {
                return true;
             }
          }

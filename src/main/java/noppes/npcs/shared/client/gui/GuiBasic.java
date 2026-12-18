@@ -125,7 +125,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
       LegacyRenderCompat.noop();
-      matrixStack.translate(x, y);
+      matrixStack.translate((float) x, (float) y);
       matrixStack.scale(scale, scale);
       graphics.item(stack, 0, 0);
       if (count == null) { graphics.itemDecorations(Minecraft.getInstance().font, stack, 0, 0); }
@@ -574,7 +574,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
          int y = vector2ic.y();
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         matrixStack.translate(x, y);
+         matrixStack.translate((float) x, (float) y);
          matrixStack.scale(scale, scale);
          toolHeight = collections.size() * font.getHeight() + 1;
 

@@ -66,7 +66,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    public GuiBasicContainer(T cont, Inventory inv, Component titleIn, int width, int height) {
       super(cont, inv, titleIn, width, height);
       player = Minecraft.getInstance().player;
-      this.title = titleIn;
    }
 
    @Override
