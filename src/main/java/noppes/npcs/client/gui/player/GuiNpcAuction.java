@@ -61,7 +61,7 @@ public class GuiNpcAuction extends GuiBasic {
                 Util.instance.getOldFormattedText(Component.translatable(auction.name).withStyle(ChatFormatting.RESET)))
                 .withStyle(ChatFormatting.YELLOW);
         addLabel(0, x + (imageWidth - font.width(title)) / 2, y, title)
-                .setSize(imageWidth - 10, 10)
+                .withSize(imageWidth - 10, 10)
                 .setColor(CustomNpcs.MainColor.getRGB());
         x += 5;
         if (scroll == null) { scroll = new GuiAuctionScrollNop(this, auction); }
@@ -76,20 +76,20 @@ public class GuiNpcAuction extends GuiBasic {
                 .setMaxStringLength(20);
         int wB = (imageWidth - w - 26) / 4;
         addButton(50, x + w + 4, y, "gui.found")
-                .setSize(wB, 14)
+                .withSize(wB, 14)
                 .setTexture(bt)
                 .setUV(0, 0, 256, 28)
                 .setIsAnim(true);
         // pay
         addButton(51, x + w + wB + 12, y, "auction.bid")
-                .setSize(wB, 14)
+                .withSize(wB, 14)
                 .setIsEnabled(scroll.selectedLot != null && auction.clientAvailabilityBuyout)
                 .setTexture(bt)
                 .setUV(0, 112, 128, 28)
                 .setAlignLeft()
                 .setIsAnim(true);
         addButton(52, x + w + (wB + 2) * 2 + 10, y, "auction.buyout")
-                .setSize(wB, 14)
+                .withSize(wB, 14)
                 .setIsEnabled(scroll.selectedLot != null && auction.clientAvailabilityBuyout && scroll.selectedLot.canBuyout())
                 .setTexture(bt)
                 .setUV(128, 112, 128, 28)
@@ -97,7 +97,7 @@ public class GuiNpcAuction extends GuiBasic {
                 .setIsAnim(true);
         // create
         addButton(53, x + w + (wB + 2) * 3 + 10, y, "auction.create")
-                .setSize(wB, 14)
+                .withSize(wB, 14)
                 .setIsEnabled(auction.clientAvailabilityLot)
                 .setTexture(bt)
                 .setUV(0, 0, 256, 28)
@@ -109,7 +109,7 @@ public class GuiNpcAuction extends GuiBasic {
                     .append(": " + Util.instance.getTextReducedNumber(value, true, true, true))
                     .append(CustomNpcs.displayCurrencies));
             addLabel(1, x + imageWidth - (auction.getCurrencyType() == 0 ? 140 : 70), y + 16, money)
-                    .setSize(w + 2, 10)
+                    .withSize(w + 2, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setHoverTexts(Component.translatable("inventory.hover.currency")
                             .append(" " + value + CustomNpcs.displayCurrencies));
@@ -120,7 +120,7 @@ public class GuiNpcAuction extends GuiBasic {
                     .append(": " + Util.instance.getTextReducedNumber(PlayerData.get(player).game.getDonat(), true, true, true))
                     .append(CustomNpcs.displayDonation));
             addLabel(2, x + imageWidth - 70, y + 16, donat)
-                    .setSize(w + 2, 10)
+                    .withSize(w + 2, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setHoverTexts(Component.translatable("inventory.hover.donat")
                             .append(" " + value + CustomNpcs.displayDonation));

@@ -105,36 +105,36 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
       }
       addLabel(2, guiLeft + 4, guiTop + 172, "nbt.edit");
       addButton(0, guiLeft + 128, guiTop + 166, "nbt.edit")
-              .setSize(59, 20)
+              .withSize(59, 20)
               .setIsEnabled(compound != null && !compound.isEmpty());
       addButton(2, guiLeft + 189, guiTop + 166, "gui.fast")
-              .setSize(59, 20)
+              .withSize(59, 20)
               .setIsEnabled(compound != null && !compound.isEmpty());
       addLabel(0, guiLeft + 4, guiTop + 167, "")
-              .setSize(58, 12)
+              .withSize(58, 12)
               .setAlignLeft()
               .setColor(0xFFA00000);
       addLabel(1, guiLeft + 4, guiTop + 177, "")
-              .setSize(imageWidth - 8, 12)
+              .withSize(imageWidth - 8, 12)
               .setAlignLeft()
               .setColor(0xFFA00000);
       addButton(66, guiLeft + 128, guiTop + 190, "gui.close")
               .setSize(120, 20);
       GuiButtonNop button = addButton(67, guiLeft + 4, guiTop + 190, "gui.save")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setIsEnabled(!onlyClient);
       if (!onlyClient) {
          if (errorMessage != null) {
             button.setIsEnabled(false);
             int i = errorMessage.indexOf(" at: ");
             if (i > 0) {
-               getLabel(0).setSize(58, 12)
+               getLabel(0).withSize(58, 12)
                        .setMessage(errorMessage.substring(0, i));
-               getLabel(1).setSize(imageWidth - 8, 12)
+               getLabel(1).withSize(imageWidth - 8, 12)
                        .setMessage(errorMessage.substring(i));
             }
             else {
-               getLabel(0).setSize(imageWidth - 8, 12)
+               getLabel(0).withSize(imageWidth - 8, 12)
                        .setMessage(errorMessage);
             }
          }

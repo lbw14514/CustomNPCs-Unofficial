@@ -50,7 +50,7 @@ public class GuiNpcConversation extends GuiNPCInterface2
       addLabel(lId++, x0 + 1, y - 10, Component.translatable("conversation.line").append(":"))
               .setSize(100, 10);
       addLabel(lId++, x0 + 165, y - 10, "_[?]_")
-              .setSize(25, 10)
+              .withSize(25, 10)
               .setHoverTexts("job.conversation.hover.info");
       data.clear();
       // create 0 line
@@ -101,7 +101,7 @@ public class GuiNpcConversation extends GuiNPCInterface2
          addLabel(lId++, x1, (y += 23) + 3, Component.translatable("parameter.iline.text").append(":"))
                  .setSize(130, 10);
          addButton(0, x2, y, "selectServer.edit")
-                 .setSize(70, 20)
+                 .withSize(70, 20)
                  .setHoverTexts("job.conversation.hover.edit.message");
          // delay
          y += 24;
@@ -121,10 +121,10 @@ public class GuiNpcConversation extends GuiNPCInterface2
          Quest quest = QuestController.instance.get(job.quest);
          if (quest != null) { qTitle = quest.getLineKey(); }
          addButton(1, x2, y, qTitle)
-                 .setSize(108, 20)
+                 .withSize(108, 20)
                  .setHoverTexts("job.conversation.hover.quest");
          addButton(2, x2 + 110, y, "X")
-                 .setSize(20, 20)
+                 .withSize(20, 20)
                  .setIsEnabled(quest != null)
                  .setHoverTexts(Component.translatable("manager.hover.quest.del", quest != null ? quest.title : ""));
          // quest delay
@@ -138,7 +138,7 @@ public class GuiNpcConversation extends GuiNPCInterface2
          addLabel(lId++, x1, (y += 22) + 5, Component.translatable("availability.name").append(":"))
                  .setSize(70, 10);
          addButton(3, x2, y, "selectServer.edit")
-                 .setSize(130, 20)
+                 .withSize(130, 20)
                  .setHoverTexts("availability.hover");
          // range
          addLabel(lId, x1, (y += 22) + 5, Component.translatable("gui.range").append(":"))
@@ -149,7 +149,7 @@ public class GuiNpcConversation extends GuiNPCInterface2
                  .setHoverTexts("job.conversation.hover.range");
          // type
          addButton(4, x2 + 34, y, false, job.mode ? 0 : 1, "gui.always", "gui.playernearby")
-                 .setSize(96, 20)
+                 .withSize(96, 20)
                  .setHoverTexts(Component.translatable("job.conversation.hover.type",
                          Component.translatable("gui.always").getString(),
                          Component.translatable("gui.playernearby").getString()));

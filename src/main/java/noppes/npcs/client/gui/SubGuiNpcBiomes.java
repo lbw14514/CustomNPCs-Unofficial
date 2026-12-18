@@ -56,7 +56,7 @@ public class SubGuiNpcBiomes extends GuiBasic implements ICustomScrollListener {
       addButton(3, x0, y += 28, ">>").setSize(55, 20);
       addButton(4, x0, y + 22, "<<").setSize(55, 20);
       addButton(66, guiLeft + 260, guiTop + 194, "gui.done")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("hover.back");
    }
 

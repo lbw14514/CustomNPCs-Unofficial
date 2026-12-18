@@ -125,7 +125,7 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
               .setHoverTexts("inv.hover.drops.maxxp");
       // xp loot mode
       addButton(10, guiLeft + 107, guiTop + 88, false, inventory.lootMode ? 1 : 0, "stats.normal", "inv.auto")
-              .setSize(62, 20)
+              .withSize(62, 20)
               .setHoverTexts("inv.hover.auto.xp");
       // drop type
       addLabel(2, guiLeft + 176, guiTop + 5, "inv.npcInventory")
@@ -133,7 +133,7 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
       addLabel(3, guiLeft + 8, guiTop + 101, "inv.inventory")
               .setSize(166, 12);
       addButton(0, guiLeft + 260, guiTop + 4, false, inventory.dropType, "inv.use.drops.0", "inv.use.drops.1", "inv.use.drops.2")
-              .setSize(100, 20)
+              .withSize(100, 20)
               .setHoverTexts("inv.hover.drops.type");
       // max amount
       addTextField(2, guiLeft + 364, guiTop + 5, 48, 18, "" + inventory.limitation)
@@ -153,17 +153,17 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
 
       // Templates
       addLabel(4, guiLeft + 176, guiTop + 27, "gui.templates")
-              .setSize(96, 12)
+              .withSize(96, 12)
               .setIsVisible(inventory.dropType != 0);
       add(scrollTemplates.setPos(guiLeft + 175, guiTop + 38)
-              .setSize(inventory.dropType == 1 ? 238 : 99, 174)
+              .withSize(inventory.dropType == 1 ? 238 : 99, 174)
               .setIsVisible(inventory.dropType != 0)
               .setNormalList(templateList)
               .setSelected(inventory.saveDropsName));
 
       // Drops
       addLabel(5, guiLeft + (inventory.dropType == 0 ? 176 : 277), guiTop + 27, "inv.drops")
-              .setSize(inventory.dropType == 0 ? 236 : 138, 12)
+              .withSize(inventory.dropType == 0 ? 236 : 138, 12)
               .setIsVisible(inventory.dropType != 1);
       LinkedHashMap<Integer, List<Component>> hts = new LinkedHashMap<>();
       List<ItemStack> stacks = new ArrayList<>();
@@ -180,23 +180,23 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
          }
       }
       add(scrollDrops.setPos(guiLeft + (inventory.dropType == 2 ? 276 : 175), guiTop + 38)
-              .setSize(inventory.dropType == 2 ? 140 : 238, 157)
+              .withSize(inventory.dropType == 2 ? 140 : 238, 157)
               .setUnsortedList(new ArrayList<>(dropsData.keySet()))
               .setHoverTexts(hts)
               .setStacks(stacks)
               .setIsVisible(inventory.dropType != 1));
       addButton(1, guiLeft + (inventory.dropType == 2 ? 277 : 176), guiTop + 197, "gui.add")
-              .setSize(inventory.dropType == 2 ? 45 : 60, 15)
+              .withSize(inventory.dropType == 2 ? 45 : 60, 15)
               .setIsVisible(inventory.dropType != 1)
               .setIsEnabled(dropsData.size() < CustomNpcs.MaxItemInDropsNPC)
               .setHoverTexts("inv.hover.add.drop", "" + CustomNpcs.MaxItemInDropsNPC);
       addButton(2, guiLeft + (inventory.dropType == 2 ? 371 : 300), guiTop + 197, "selectServer.edit")
-              .setSize(inventory.dropType == 2 ? 45 : 60, 15)
+              .withSize(inventory.dropType == 2 ? 45 : 60, 15)
               .setIsVisible(inventory.dropType != 1)
               .setIsEnabled(scrollDrops.hasSelected())
               .setHoverTexts("inv.hover.edit.drop", dropName);
       addButton(3, guiLeft + (inventory.dropType == 2 ? 324 : 238), guiTop + 197, "gui.remove")
-              .setSize(inventory.dropType == 2 ? 45 : 60, 15)
+              .withSize(inventory.dropType == 2 ? 45 : 60, 15)
               .setIsVisible(inventory.dropType != 1)
               .setIsEnabled(scrollDrops.hasSelected())
               .setHoverTexts("inv.hover.del.drop", dropName);

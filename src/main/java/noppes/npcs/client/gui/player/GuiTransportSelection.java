@@ -71,7 +71,7 @@ public class GuiTransportSelection extends GuiNPCInterface
       List<Component> list = new ArrayList<>(data.keySet());
       add(scroll.setPos(guiLeft + 10, guiTop + 20)
               .setNormalList(list));
-      if (list.size() * (font.lineHeight + 3) < 165) { scroll.setSize(156, 170).disabledSearch(); }
+      if (list.size() * (font.lineHeight + 3) < 165) { scroll.withSize(156, 170).disabledSearch(); }
       else { scroll.enabledSearch().setSize(156, 165); }
       if (!data.isEmpty()) {
          List<Component> suffixes = new ArrayList<>();

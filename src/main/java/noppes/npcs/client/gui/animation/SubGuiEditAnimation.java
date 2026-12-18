@@ -1047,11 +1047,11 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         // type
         addLabel(lId++, x, (y += 26) - 10, "animation.place");
         addButton(0, x, y, true, blockType, blockNames)
-                .setSize(105, 10)
+                .withSize(105, 10)
                 .setHoverTexts("animation.hover.block.type");
         // size
         addButton(1, x + 107, y, false, blockSize, blockSizes)
-                .setSize(17, 10)
+                .withSize(17, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1059,7 +1059,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.block.size");
         // back color
         addButton(2, workU + 2, workV + 23, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(GuiNpcAnimation.backColor == 0xFF000000 ? new Color(0xFF00FFFF).getRGB() : new Color(0xFF008080).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1067,7 +1067,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setUV(0, 96, 0, 0)
                 .setHoverTexts("animation.hover.color");
         addButton(26, workU + 2, workV + 31, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(ModelNpcAlt.editAnimDataSelect.showArmor ? new Color(0xFFFF7200).getRGB() : new Color(0xFF6F3200).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1075,7 +1075,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setUV(0, 96, 0, 0)
                 .setHoverTexts("animation.hover.show.armor");
         addButton(46, workU + 2, workV + 39, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(ModelNpcAlt.editAnimDataSelect.alpha >= 1.0f ? new Color(0xFFFFFEBF).getRGB() : new Color(0xFF787758).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1083,7 +1083,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setUV(0, 96, 0, 0)
                 .setHoverTexts("animation.hover.show.alpha");
         addButton(47, workU + 2, workV + 47, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(baseRotation == 0.0f || baseRotation == npcAnim.getYRot() ? new Color(0xFF96FFC0).getRGB() : new Color(0xFF426C53).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1095,11 +1095,11 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         Object[] lFrames = new Object[anim.frames.size()];
         for (int i = 0; i < anim.frames.size(); i++) { lFrames[i] = i + "/" + (anim.frames.size() - 1); }
         addButton(3, x, y, true, frame.id, lFrames)
-                .setSize(60, 10)
+                .withSize(60, 10)
                 .setHoverTexts("animation.hover.frame", "" + (frame.id + 1));
         // add frame
         addButton(4, x + 106, y - 10, "")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1107,7 +1107,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.frame.add");
         // del frame
         addButton(5, x + 116, y - 10, "")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1116,11 +1116,11 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.frame.del");
         // frame smooth animated
         addCheckBox(11, x + 62, y - 2, "gui.smooth", "gui.linearly", frame.isSmooth())
-                .setSize(74, 12)
+                .withSize(74, 12)
                 .setHoverTexts("animation.hover.smooth." + frame.isSmooth());
         // clear frame
         addButton(6, x + 126, y - 10, "")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1150,7 +1150,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (anim.type == AnimationKind.ATTACKING) {
             hasExtend = true;
             addCheckBox(36, x, y += 14, "animation.now.attack", "animation.notyet.attack", frame.isNowDamage())
-                    .setSize(136, 12)
+                    .withSize(136, 12)
                     .setHoverTexts("animation.hover.now.attack");
         }
         // show stack in right hand
@@ -1161,7 +1161,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         addButton(37, x + 20, y += 9, true, frame.getHoldRightStackType(),
                 "animation.stack.type.0", "animation.stack.type.1", "animation.stack.type.3", "animation.stack.type.4",
                 "animation.stack.type.5", "animation.stack.type.6", "animation.stack.type.7", "animation.stack.type.8")
-                .setSize(116, 10)
+                .withSize(116, 10)
                 .setHoverTexts("animation.hover.stack.type."+type);
         // show stack in left hand
         addLabel(lId++, x + 20, y += 10, "animation.hold.left");
@@ -1170,13 +1170,13 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         addButton(38, x + 20, y += 9, true, frame.getHoldLeftStackType(),
                 "animation.stack.type.0", "animation.stack.type.1", "animation.stack.type.3", "animation.stack.type.4",
                 "animation.stack.type.5", "animation.stack.type.6", "animation.stack.type.7", "animation.stack.type.8")
-                .setSize(116, 10)
+                .withSize(116, 10)
                 .setHoverTexts("animation.hover.stack.type."+type);
         // Part
         addLabel(lId++, x, y += 13, isMotion ? "animation.motion" :  isHitbox ? "animation.hitbox" : "animation.parts");
         // show part names
         addButton(29, workU + 2, y, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(CustomNpcs.colorAnimHoverPart + 0xFF000000)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1187,7 +1187,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         // show hitbox names
         if (anim.type == AnimationKind.ATTACKING) {
             addButton(45, workU + 2, y + 12, "")
-                    .setSize(8, 8)
+                    .withSize(8, 8)
                     .setColor(0xFFFAF700)
                     .setTexture(ANIMATION_BUTTONS)
                     .setDefBack(false)
@@ -1210,7 +1210,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (isHitbox && toolType == 0) { toolType = 1; }
         // add part / hitbox
         addButton(7, x + 106, y, "")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1218,7 +1218,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(isHitbox ? "animation.hover.hitbox.add" : isMotion ? "animation.hover.not.in.motion" : "animation.hover.part.add");
         // del part / hitbox
         addButton(8, x + 116, y, "")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1226,7 +1226,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(isHitbox ? "animation.hover.hitbox.add" : isMotion ? "animation.hover.not.in.motion" : "animation.hover.part.del");
         // clear part
         addButton(9, x + 126, y, "")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1236,13 +1236,13 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                         .append(Component.translatable("animation.hover.shift.0")));
         // used part in frame
         addCheckBox(10, x, y += 10, "gui.disabled", "gui.enabled", part.isDisable())
-                .setSize(67, 14)
+                .withSize(67, 14)
                 .setIsEnabled(!isMotion && !isHitbox)
                 .setHoverTexts(Component.translatable("animation.hover.part.disabled." + !part.isDisable())
                         .append(Component.translatable("animation.hover.shift.1")));
         // show part in frame
         addCheckBox(22, x + 69, y, "gui.show", "gui.noshow", part.isShow())
-                .setSize(67, 14)
+                .withSize(67, 14)
                 .setIsEnabled(!isMotion && !isHitbox)
                 .setHoverTexts(Component.translatable("animation.hover.part.show." + part.isShow())
                         .append(Component.translatable("animation.hover.shift.1")));
@@ -1250,7 +1250,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         StringBuilder color = new StringBuilder(Integer.toHexString(CustomNpcs.colorAnimHoverPart));
         while (color.length() < 6) { color.insert(0, "0"); }
         addButton(12, x, y += 15, color.toString())
-                .setSize(67, 10)
+                .withSize(67, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1271,7 +1271,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         addTextField(3, x, y + 10, 135, 12, frame.getStartSound())
                 .setHoverTexts("animation.hover.sound");
         addButton(27, x + 135 - 17, y, "S")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1280,7 +1280,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.select.sound")
                 .setShowShadow(false);
         addButton(28, x + 135 - 8, y, "X")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1297,7 +1297,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         // show equipment mainhand
         addLabel(lId, x, y += 26, "animation.show.stacks");
         addButton(39, x + 2, y += 10, "")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setUV(0, frame.showMainHand ? 0 : 96, 24, 24)
@@ -1306,7 +1306,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setShowShadow(false);
         // show equipment offhand
         addButton(40, x + 16, y, "")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setUV(24, frame.showOffHand ? 0 : 96, 24, 24)
@@ -1315,7 +1315,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setShowShadow(false);
         // show equipment helmet
         addButton(41, x + 30, y, "")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setUV(48, frame.showHelmet ? 0 : 96, 24, 24)
@@ -1324,7 +1324,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setShowShadow(false);
         // show equipment body
         addButton(42, x + 44, y, "")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setUV(72, frame.showBody ? 0 : 96, 24, 24)
@@ -1333,7 +1333,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setShowShadow(false);
         // show equipment legs
         addButton(43, x + 58, y, "")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setUV(96, frame.showLegs ? 0 : 96, 24, 24)
@@ -1342,7 +1342,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setShowShadow(false);
         // show equipment feet's
         addButton(44, x + 72, y, "")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setUV(120, frame.showFeets ? 0 : 96, 24, 24)
@@ -1351,7 +1351,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setShowShadow(false);
         // exit
         addButton(66, x, winV + winH - 12, "gui.back")
-                .setSize(50, 10)
+                .withSize(50, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1361,7 +1361,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         Component hAgain= Component.translatable("animation.hover.again");
         // simple mesh
         addButton(13, workU + 25, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(meshType == 0 ? 0xFFD93070 : 0xFF360C1C)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1370,7 +1370,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(Component.translatable("animation.hover.mesh.0").append(hAgain));
         // xz mesh
         addButton(14, workU + 34, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(meshType == 1 ? 0xFF6830D9 : 0xFF1A0C36)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1379,7 +1379,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(Component.translatable("animation.hover.mesh.1").append(hAgain));
         // xy mesh
         addButton(15, workU + 43, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(meshType == 2 ? 0xFF30D980 : 0xFF0C3620)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1388,7 +1388,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(Component.translatable("animation.hover.mesh.2").append(hAgain));
         // zy mesh
         addButton(16, workU + 52, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(meshType == 3 ? 0xFFD7D930 : 0xFF35360C)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1397,7 +1397,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(Component.translatable("animation.hover.mesh.3").append(hAgain));
         // show hit box
         addButton(17, workU + 61, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(showHitBox ? 0 : 0xFF808080)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1406,7 +1406,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts(Component.translatable("animation.hover.hitbox").append(hAgain));
         // align xy
         addButton(49, workU + 79, workV + 2, "x")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(0xFF8555BA)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1415,7 +1415,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.align.xy");
         // align zy
         addButton(50, workU + 79, workV + 11, "z")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(0xFF8555BA)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1424,7 +1424,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.align.zy");
         // align xz
         addButton(51, workU + 88, workV + 2, "y")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(0xFF8555BA)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1433,7 +1433,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.align.xz");
         // align revers
         addButton(52, workU + 97, workV + 11, "r")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(0xFF557DBA)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1442,7 +1442,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.align.revers");
         // reset scale
         addButton(18, workU + workS - 10, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1450,7 +1450,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.reset.scale");
         // reset pos
         addButton(19, workU + 2, workV + workS - 10, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1458,7 +1458,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.reset.pos");
         // reset rot
         addButton(20, workU + workS - 10, workV + workS - 10, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1466,7 +1466,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.reset.rot");
         // part or anim
         addButton(21, workU + workS / 2 - 11, workV + workS - 12, "")
-                .setSize(18, 10)
+                .withSize(18, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1481,12 +1481,12 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setColor(GuiNpcAnimation.backColor == 0xFF000000 ? 0xFFFFFFFF : 0xFF000000);
         // set animation part tick
         addButton(53, workU + workS / 2 - 56, workV + workS - 24, true, 0, "")
-                .setSize(108, 10)
+                .withSize(108, 10)
                 .setHoverTexts("animation.hover.part.all.ticks")
                 .setIsVisible(onlyCurrentPart);
         // show tools
         addButton(35, workU + 5, y, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1495,7 +1495,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.show.tools");
         // tool pos
         addButton(23, workU + 2, y += 10, "")
-                .setSize(14, 14)
+                .withSize(14, 14)
                 .setColor(toolType == 1 ? new Color(0xFFFF4040).getRGB() : new Color(0xFFFFFFFF).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1505,7 +1505,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.tool.0");
         // tool rot
         addButton(24, workU + 2, y += 16, "")
-                .setSize(14, 14)
+                .withSize(14, 14)
                 .setColor(toolType == 0 ? new Color(0xFF40FF40).getRGB() : new Color(0xFFFFFFFF).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1515,7 +1515,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .setHoverTexts("animation.hover.tool.1");
         // tool scale
         addButton(25, workU + 2, y + 16, "")
-                .setSize(14, 14)
+                .withSize(14, 14)
                 .setColor(toolType == 2 ? new Color(0xFF4040FF).getRGB() : new Color(0xFFFFFFFF).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -1549,7 +1549,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             hitboxes.setColorLine(0xFAF700);
         }
         hitboxes.setPoint(getButton(45));
-        if (scrollHitboxes == null) { scrollHitboxes = addScroll(1).setSize(112, 112).disabledSearch(); }
+        if (scrollHitboxes == null) { scrollHitboxes = addScroll(1).withSize(112, 112).disabledSearch(); }
         List<Component> lHitboxes = new ArrayList<>();
         int i = 0;
         LinkedHashMap<Integer, List<Component>> hts = new LinkedHashMap<>();
@@ -1629,7 +1629,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 }
             }
             tools.addSlider(i, x + 9, y + i * f, sliderValues[i])
-                    .setSize(75, 8)
+                    .withSize(75, 8)
                     .setHoverTexts("animation.hover." + (toolType == 0 ? "rotation" : toolType == 1 ? "offset" : "scale"),
                             i == 0 ? "X" : i == 1 ? "Y" : "Z");
             double m = -180.0d, n = 180.0d;
@@ -1666,7 +1666,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                     .setHoverTexts("animation.hover." + (toolType == 0 ? "rotation" : toolType == 1 ? "offset" : "scale"),
                             i == 0 ? "X" : i == 1 ? "Y" : "Z");
             tools.addButton(30 + i, x + 130, y + i * f, "X")
-                    .setSize(8, 8)
+                    .withSize(8, 8)
                     .setTexture(ANIMATION_BUTTONS)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -1681,13 +1681,13 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             float sliderValue = part.rotation[3] * 0.159155f + 0.5f;
             float textToFields = Math.round(part.rotation[3] * 180000.0f / Math.PI) / 1000.0f;
             tools.addSlider(3, x + 9, y, sliderValue)
-                    .setSize(75, 8)
+                    .withSize(75, 8)
                     .setHoverTexts("animation.hover.rotation", "X 1");
             tools.addTextField(8, x + 86, y, 42, 8, "" + textToFields)
                     .setMinMaxDefault(-180.0d, 180.0d, textToFields)
                     .setHoverTexts("animation.hover.rotation", "X 1");
             tools.addButton(33, x + 130, y, "X")
-                    .setSize(8, 8)
+                    .withSize(8, 8)
                     .setTexture(ANIMATION_BUTTONS)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -1700,13 +1700,13 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             sliderValue = part.rotation[4] * 0.318310f + 0.5f;
             textToFields = Math.round(part.rotation[4] * 180000.0f / Math.PI) / 1000.0f;
             tools.addSlider(4, x + 9, y, sliderValue)
-                    .setSize(75, 8)
+                    .withSize(75, 8)
                     .setHoverTexts("animation.hover.rotation", "Y 1");
             tools.addTextField(9, x + 86, y, 42, 8, "" + textToFields)
                     .setMinMaxDefault(-90.0d, 90.0d, textToFields)
                     .setHoverTexts("animation.hover.rotation", "Y 1");
             tools.addButton(34, x + 130, y, "X")
-                    .setSize(8, 8)
+                    .withSize(8, 8)
                     .setTexture(ANIMATION_BUTTONS)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -1749,7 +1749,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         }
         partNames.setPoint(getButton(29));
         if (scrollParts == null) {
-            scrollParts = addScroll(0).setSize(67, 130)
+            scrollParts = addScroll(0).withSize(67, 130)
                     .setHoverTexts("animation.hover.part.sel")
                     .disabledSearch();
         }

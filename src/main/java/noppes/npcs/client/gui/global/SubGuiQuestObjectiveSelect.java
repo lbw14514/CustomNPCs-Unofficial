@@ -95,28 +95,28 @@ public class SubGuiQuestObjectiveSelect extends GuiNPCInterface {
         addLabel(80, x0, y, "task.chose")
                 .setSize(imageWidth - 8, 10);
         addButton(71, x0, y += 12, "enum.quest.item")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.0");
         addButton(72, x1, y, "enum.quest.craft")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.1");
         addButton(73, x0, y += 22, "enum.quest.kill")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.2");
         addButton(74, x1, y, "enum.quest.area_kill")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.3");
         addButton(75, x0, y += 22, "enum.quest.dialog")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.4");
         addButton(76, x1, y, "enum.quest.location")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.5");
         addButton(77, x0, y + 22, "enum.quest.manual")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("drop.hover.task.6");
         addButton(66, x0, guiTop + 142, "gui.back")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("hover.back");
     }
 

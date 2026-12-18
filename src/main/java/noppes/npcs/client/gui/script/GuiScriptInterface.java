@@ -99,13 +99,13 @@ public class GuiScriptInterface
          if (!showFunctions) {
             boolean hasCode = container != null && !container.script.isEmpty();
             addButton(102, x, y += 22, "gui.clear")
-                    .setSize(60, 20)
+                    .withSize(60, 20)
                     .setIsEnabled(hasCode);
             addButton(101, x + 61, y, "gui.paste")
-                    .setSize(60, 20)
+                    .withSize(60, 20)
                     .setIsEnabled(!NoppesStringUtils.getClipboardContents().isEmpty());
             addButton(100, x, y + 21, "gui.copy")
-                    .setSize(60, 20)
+                    .withSize(60, 20)
                     .setIsEnabled(hasCode);
             addButton(105, x + 61, y + 21, "gui.remove")
                     .setSize(60, 20);
@@ -113,7 +113,7 @@ public class GuiScriptInterface
                     .setSize(60, 20);
             Map<String, Long> map = languages.get(noppes.npcs.util.Util.instance.deleteColor(handler.getLanguage()));
             addButton(107, x + 61, y + 43, "script.loadscript")
-                    .setSize(60, 20)
+                    .withSize(60, 20)
                     .setIsEnabled(map != null && !map.isEmpty());
             GuiCustomScrollNop scroll = addScroll(0).setPos(x, y = guiTop + 93)
                     .setUnselectable()
@@ -121,16 +121,16 @@ public class GuiScriptInterface
                     .setSize(120, imageHeight - 120);
             if (container != null) { scroll.setList(container.scripts); }
             addButton(118, x, y + 2 + scroll.height, "gui.encrypt")
-                    .setSize(80, 20)
+                    .withSize(80, 20)
                     .setIsEnabled(!(this instanceof GuiScriptClient) && container != null && container.canEncryptCode())
                     .setHoverTexts("encrypt.hover.encrypt");
          } // scripts
          else {
             int h = (imageHeight - 34) / 2;
             addScroll(1).setPos(x, guiTop + 26)
-                    .setSize(120, h).setList(methods);
+                    .withSize(120, h).setList(methods);
             addScroll(2).setPos(x, guiTop + 29 + h)
-                    .setSize(120, h)
+                    .withSize(120, h)
                     .setList(new ArrayList<>(ScriptContainer.DATA.keySet()));
          } // functions
       } // scripts
@@ -146,11 +146,11 @@ public class GuiScriptInterface
          int x = guiLeft + 7 + ta.getWidth();
          addButton(100, x, guiTop + 125, map.size() < 2 ? Component.translatable("gui.copy") :
                  Component.translatable("gui.copy").append(" ").append(Component.translatable("gui.all")))
-                 .setSize(80, 20)
+                 .withSize(80, 20)
                  .setHoverTexts("script.hover.log.copy.all");
          addButton(102, x, guiTop + 146, map.size() < 2 ? Component.translatable("gui.clear") :
                  Component.translatable("gui.clear").append(" ").append(Component.translatable("gui.all")))
-                 .setSize(80, 20)
+                 .withSize(80, 20)
                  .setHoverTexts("script.hover.log.clear.all");
          if (map.size() > 1) {
             List<String> selects = new ArrayList<>();
@@ -168,10 +168,10 @@ public class GuiScriptInterface
             getButton(100).setX(x + 82);
             getButton(102).setX(x + 82);
             addButton(120, x, guiTop + 125, "gui.copy")
-                    .setSize(80, 20)
+                    .withSize(80, 20)
                     .setHoverTexts("script.hover.log.copy");
             addButton(121, x, guiTop + 146, "gui.clear")
-                    .setSize(80, 20)
+                    .withSize(80, 20)
                     .setHoverTexts("script.hover.log.clear");
          }
          addLabel(1, x, guiTop + 15, "script.language");

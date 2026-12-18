@@ -39,7 +39,7 @@ public class GuiBorderBlock extends GuiNPCInterface
       int y = guiTop + 40;
       // availability
       addButton(4, x - 20, y, "availability.available")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("border.hover.availability");
       int color = new Color(0xFFFFFF).getRGB();
       // height
@@ -59,11 +59,11 @@ public class GuiBorderBlock extends GuiNPCInterface
       // gm type
       addLabel(2, xl, (y += 24) + 5, "gui.creative").setColor(color);
       addYesNo(5, x - 1, y, tile.creative)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("border.hover.creative");
       // exit
       addButton(66, x - 20, guiTop + 188, "gui.done")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("hover.exit");
    }
 

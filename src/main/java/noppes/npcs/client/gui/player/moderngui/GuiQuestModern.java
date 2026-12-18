@@ -74,11 +74,11 @@ public class GuiQuestModern
         grabMouse(false);
         guiTop = height - imageHeight;
         addButton(0, 720, 326, "")
-                .setSize(78, 20)
+                .withSize(78, 20)
                 .setTexture(GuiDialogModern.DECOMPOSED)
                 .setUV(36, 26, 78, 20);
         addButton(1, 812, 326, "")
-                .setSize(78, 20)
+                .withSize(78, 20)
                 .setTexture(GuiDialogModern.DECOMPOSED)
                 .setUV(36, 26, 78, 20);
 

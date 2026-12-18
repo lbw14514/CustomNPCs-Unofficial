@@ -62,51 +62,51 @@ public class SubGuiDialogEdit
       addLabel(lID++, x + 150, y + 5, "ID: " + dialog.id)
               .setSize(36, 12);
       addButton(24, x + 188, y, "gui.reset")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("hover.reset.id");
       // exit
       addButton(66, x + 240, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("hover.back");
       // text
       addLabel(lID++, xl, (y += 22) + 5, "dialog.dialogtext")
               .setSize(114, 12);
       addButton(3, x, y, "selectServer.edit")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("dialog.hover.text");
       // availability
       addLabel(lID++, xl, (y += 22) + 5, "availability.options")
               .setSize(114, 12);
       addButton(4, x, y, "selectServer.edit")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("availability.hover");
       // faction
       addLabel(lID++, xl, (y += 22) + 5, "faction.options")
               .setSize(114, 12);
       addButton(5, x, y, "selectServer.edit")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("dialog.hover.faction");
       // options
       addLabel(lID++, xl, (y += 22) + 5, "dialog.options")
               .setSize(114, 12);
       addButton(6, x, y, "selectServer.edit")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("dialog.hover.options");
       // quest
       GuiButtonNop button = addButton(7, xl, y += 22, "availability.selectquest")
-              .setSize(166, 20)
+              .withSize(166, 20)
               .setHoverTexts("dialog.hover.quests");
       if (dialog.hasQuest()) { button.setDisplayText(dialog.getQuest().getTitle()); }
       addButton(8, xl + 168, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("dialog.hover.quests.del");
       // mail
       button = addButton(13, xl, y += 22, "mailbox.setup")
-              .setSize(166, 20)
+              .withSize(166, 20)
               .setHoverTexts("dialog.hover.mail");
       if (!dialog.mail.title.isEmpty()) { button.setDisplayText(dialog.mail.title); }
       addButton(14, xl + 168, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("dialog.hover.mail.del");
       // sound
       addLabel(lID++, xl, (y += 28) + 5,  "gui.selectSound")
@@ -115,7 +115,7 @@ public class SubGuiDialogEdit
               .setHoverTexts("dialog.hover.sound");
       // sound select
       addButton(9, xl + 326, y - 1, "mco.template.button.select")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("dialog.hover.sound.del");
       // texture
       addLabel(lID++, xl, (y += 22) + 5, "gui.texture")
@@ -123,25 +123,25 @@ public class SubGuiDialogEdit
       addTextField(4, xl + 70, y, 252, 18, dialog.texture)
               .setHoverTexts("dialog.hover.texture");
       addButton(16, xl + 326, y - 1, "mco.template.button.select")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("dialog.hover.texture.del");
       y = guiTop + 26;
       xl = guiLeft + 200;
       x = guiLeft + 330;
       addCheckBox(11, xl, y, "dialog.hideNPC", null, dialog.hideNPC)
-              .setSize(180, 14)
+              .withSize(180, 14)
               .setHoverTexts("dialog.hover.hidenpc");
       addCheckBox(12, xl, y += 16, "dialog.showWheel", null, dialog.showWheel)
-              .setSize(180, 14)
+              .withSize(180, 14)
               .setHoverTexts("dialog.hover.wheel");
       addCheckBox(15, xl, y += 16, "dialog.disableEsc", null, dialog.disableEsc)
-              .setSize(180, 14)
+              .withSize(180, 14)
               .setHoverTexts("dialog.hover.esc");
       addCheckBox(17, xl, y += 16, "dialog.sound.stop", null, dialog.stopSound)
-              .setSize(180, 14)
+              .withSize(180, 14)
               .setHoverTexts("dialog.hover.sound.stop");
       addCheckBox(18, xl, y + 16, "dialog.showFits", null, dialog.showFits)
-              .setSize(180, 14)
+              .withSize(180, 14)
               .setHoverTexts("dialog.hover.show.fits");
       // delay
       y = guiTop + 137;
@@ -154,7 +154,7 @@ public class SubGuiDialogEdit
       addLabel(lID, xl, (y -= 22) + 5, "advMode.command")
               .setSize(128, 12);
       addButton(10, x, y, "selectServer.edit")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("dialog.hover.command");
    }
 

@@ -141,18 +141,18 @@ public class SubGuiNPCLinesEdit extends GuiNPCInterface
         addTextField(1, x + 37, y + 1, 155, 18, line == null ? "" : line.getSound())
                 .setHoverTexts("lines.hover.sound");
         addButton(2, guiLeft + imageWidth - 55, y, "availability.select")
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("bard.hover.select");
         // select
         addButton(0, guiLeft + imageWidth - 107, y += 22, "gui.add")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("lines.hover.add");
         addButton(1, guiLeft + imageWidth - 25, y, "X")
-                .setSize(20, 20)
+                .withSize(20, 20)
                 .setHoverTexts("lines.hover.remove");
         // back
         addButton(66, x, y, "gui.done")
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("hover.back");
     }
 

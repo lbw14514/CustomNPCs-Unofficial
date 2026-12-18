@@ -42,11 +42,11 @@ public class SubGuiNpcAvailabilityScoreboard
       boolean isSelect = !select.getString().isEmpty();
       // title
       addLabel(1, guiLeft + 6, guiTop + 4, "availability.available.6")
-              .setSize(imageWidth - 12, 12)
+              .withSize(imageWidth - 12, 12)
               .setCenter(imageWidth - 12);
       // exit
       addButton(66, guiLeft + 6, guiTop + 192, "gui.done")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setHoverTexts("hover.back");
       // data
       if (scroll == null) { scroll = addScroll(6).setSize(imageWidth - 12, imageHeight - 66); }
@@ -84,7 +84,7 @@ public class SubGuiNpcAvailabilityScoreboard
       if (isSelect) { p = dataSets.get(select).scoreboardType.ordinal(); }
       addButton(0, guiLeft + 6, guiTop + imageHeight - 46, false, p,
               "availability.smaller", "availability.equals", "availability.bigger")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setIsEnabled(isSelect)
               .setHoverTexts("availability.hover.enum.type");
       // name
@@ -95,12 +95,12 @@ public class SubGuiNpcAvailabilityScoreboard
               .setMinMaxDefault(Integer.MIN_VALUE, Integer.MAX_VALUE, 0)
               .setHoverTexts("availability.hover.scoreboard.value");
       addButton(2, guiLeft + 290, guiTop + imageHeight - 46, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setIsEnabled(isSelect)
               .setHoverTexts("availability.hover.remove");
       // extra
       addButton(3, guiLeft + imageWidth - 76, guiTop + 192, "availability.more")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setIsEnabled(isSelect)
               .setHoverTexts("availability.hover.more");
    }

@@ -86,7 +86,7 @@ public class GuiNpcRedstoneBlock extends GuiNPCInterface implements IGuiData, IT
                  .setMinMaxDefault(minRange, maxRange, 10);
       }
       addButton(66, guiLeft + 40, guiTop + 190, "gui.done")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("hover.exit");
    }
 

@@ -131,10 +131,10 @@ public abstract class ResourceSelection
         guiLeft += offsetX;
         int h = guiTop + imageHeight - 25;
         addButton(2, guiLeft + 296, h, "gui.done")
-                .setSize(65, 20)
+                .withSize(65, 20)
                 .setHoverTexts("selection.hover.done");
         addButton(1, guiLeft + 5, h, "gui.cancel")
-                .setSize(65, 20)
+                .withSize(65, 20)
                 .setHoverTexts("hover.back");
         if (scroll == null) { scroll = addScroll(0).setSize(scrollWidth, 180); }
         Component domain = Component.literal("All Data in Game (mods)/");
@@ -195,7 +195,7 @@ public abstract class ResourceSelection
         }
         add(scroll.setPos(guiLeft + 5, guiTop + 19));
         addLabel(0, guiLeft + 6, guiTop + 6, domain)
-                .setSize(250, 10)
+                .withSize(250, 10)
                 .setColor(new Color(0xFF000000).getRGB());
         addButton(66, guiLeft + imageWidth - 17, guiTop + 5, "X")
                 .setSize(12, 12);

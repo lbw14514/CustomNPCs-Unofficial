@@ -638,6 +638,11 @@ public class GuiTextArea
    }
 
    @Override
+   public GuiTextArea withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
    public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;

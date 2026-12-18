@@ -68,7 +68,7 @@ public class SubGuiDropAttribute extends GuiNPCInterface implements ITextfieldLi
         addLabel(lId++, x + 35, (y += 17) + 2, Component.translatable("drop.slot").append(":"))
                 .setSize(31, 10);
         addButton(70, x + 68, y, false, attribute.slot + 1, slots)
-                .setSize(52, 16)
+                .withSize(52, 16)
                 .setHoverTexts("drop.hover.attribute.slot");
         // chance
         addLabel(lId, x + 35, (y += 19) + 2, Component.translatable("drop.chance").append(":"));
@@ -77,7 +77,7 @@ public class SubGuiDropAttribute extends GuiNPCInterface implements ITextfieldLi
                 .setHoverTexts("drop.hover.attribute.chance");
         // done
         addButton(66, x + 19, y + 17, "gui.done")
-                .setSize(80, 16)
+                .withSize(80, 16)
                 .setIsEnabled(check())
                 .setHoverTexts("hover.back");
     }

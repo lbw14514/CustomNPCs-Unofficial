@@ -82,7 +82,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
             // link buttons
             // -> options
             b0 = addButton(0, imageWidth - 4, imageHeight / 2 - 4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -90,7 +90,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                     .setHoverTexts("yde.hover.node.dialog.next.option");
             // <- back to options
             b1 = addButton(1, -4, imageHeight / 2 - 4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -98,7 +98,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                     .setHoverTexts("yde.hover.node.dialog.back.option");
             // -> npc
             b2 = addButton(2, -4, (int) (imageHeight * 0.8f - 4.0f), "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -106,7 +106,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                     .setHoverTexts("yde.hover.node.dialog.npc");
             // -> quest
             b3 = addButton(3, imageWidth / 2 - 4, imageHeight - 4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -124,7 +124,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
             while (color.length() < 6) { color.insert(0, 0); }
             int wB = (imageWidth - 8) / 3;
             addButton(4, 2, y += h0 * 2, color)
-                    .setSize(wB, 12)
+                    .withSize(wB, 12)
                     .setTexture(YDE_BUTTONS)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -134,7 +134,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                     .setHoverTexts("color.hover");
             // type
             addButton(5, 4 + wB, y, false, yde_option.option.optionType.get(), SubGuiNpcDialogOption.options)
-                    .setSize(wB, 12)
+                    .withSize(wB, 12)
                     .setTexture(YDE_BUTTONS)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -158,7 +158,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                             ids.append(subOption.dialogId);
                         }
                         addLabel(1, 5 + wB, y + h0 * 2, ids.toString())
-                                .setSize(w, 10)
+                                .withSize(w, 10)
                                 .setCustomFont(UtilYDE.FONT)
                                 .setHoverTexts("dialog.option.hover.dialogs");
                     }
@@ -174,7 +174,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
             }
             // -> next dialog
             b0 = addButton(0, imageWidth - 4, imageHeight / 2 - 4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -182,7 +182,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                     .setHoverTexts("yde.hover.node.option.next.dialog");
             // <- back to dialog
             b1 = addButton(1, -4, imageHeight / 2 - 4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -192,7 +192,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         else if (node.type == EnumYDEType.QUEST) {
             // <- back to dialog
             b0 = addButton(0, imageWidth / 2 - 4, -4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -202,7 +202,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         else if (node.type == EnumYDEType.NPC) {
             // <- back to dialog
             b0 = addButton(0, imageWidth - 4,  imageHeight / 2 - 4, "")
-                    .setSize(7, 7)
+                    .withSize(7, 7)
                     .setTexture(INFO)
                     .setDefBack(false)
                     .setIsAnim(true)

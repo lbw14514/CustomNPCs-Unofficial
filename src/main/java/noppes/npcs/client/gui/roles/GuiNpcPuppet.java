@@ -66,22 +66,22 @@ public class GuiNpcPuppet extends GuiNPCInterface
       int x1 = x0 + w + 2;
       int y = guiTop + 14;
       addLabel(lId++, x0, y + 3, "puppet.standing")
-              .setSize(w, 10)
+              .withSize(w, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       addYesNo(30, x1, y, npc.puppet.whileStanding)
               .setSize(80, 16);
       addLabel(lId++, x0, (y += 18) + 3, "puppet.walking")
-              .setSize(w, 10)
+              .withSize(w, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       addYesNo(31, x1, y, npc.puppet.whileMoving)
               .setSize(80, 16);
       addLabel(lId++, x0, (y += 18) + 3, "puppet.attacking")
-              .setSize(w, 10)
+              .withSize(w, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       addYesNo(32, x1, y, npc.puppet.whileAttacking)
               .setSize(80, 16);
       addLabel(lId++, x0, (y += 18) + 3, "puppet.animation")
-              .setSize(w, 10)
+              .withSize(w, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       addYesNo(33, x1, y, npc.puppet.animate)
               .setSize(80, 16);
@@ -90,7 +90,7 @@ public class GuiNpcPuppet extends GuiNPCInterface
          Object[] numbs = new Object[8];
          for (int i = 1; i < 9; i++) { numbs[i - 1] = i; }
          addLabel(lId, x0 + 20, y + 3, Component.translatable("stats.speed").append(":"))
-                 .setSize(w, 10)
+                 .withSize(w, 10)
                  .setColor(CustomNpcs.MainColor.getRGB());
          addButton(34, x1 + 14, y, true, npc.puppet.animationSpeed, numbs)
                  .setSize(80, 16);
@@ -118,10 +118,10 @@ public class GuiNpcPuppet extends GuiNPCInterface
          int x = scroll.getX();
          y = scroll.getY() + scroll.getHeight() + 2;
          addButton(67, x, y, "gui.start")
-                 .setSize(70, 16)
+                 .withSize(70, 16)
                  .setIsEnabled(!isStart);
          addButton(68, x + 72, y, "gui.end")
-                 .setSize(70, 16)
+                 .withSize(70, 16)
                  .setIsEnabled(isStart);
       }
    }
@@ -135,21 +135,21 @@ public class GuiNpcPuppet extends GuiNPCInterface
       addButton(29, x1, y, false, config.disabled ? 1 : 0, "gui.enabled", "gui.disabled")
               .setSize(80, 16);
       addLabel(10, x0, (y += 18) + 3, "X:")
-              .setSize(12, 10)
+              .withSize(12, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       GuiSliderNop slider = addSlider(10, x1, y, (config.rotationX + 1.0F) / 2.0F)
               .setSize(120, 16);
       float percent = slider.getValue() * 360.0F;
       addTextField(10, x2, y + 1, 35, 14, Math.round(percent * 10.0f) / 10.0f);
       addLabel(11, x0, (y += 18) + 3, "Y:")
-              .setSize(12, 10)
+              .withSize(12, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       slider = addSlider(11, x1, y, (config.rotationY + 1.0F) / 2.0F)
               .setSize(120, 16);
       percent = slider.getValue() * 360.0F;
       addTextField(11, x2, y + 1, 35, 14, Math.round(percent * 10.0f) / 10.0f);
       addLabel(12, x0, (y += 18) + 3, "Z:")
-              .setSize(12, 10)
+              .withSize(12, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       slider = addSlider(12, x1, y, (config.rotationZ + 1.0F) / 2.0F)
               .setSize(120, 16);

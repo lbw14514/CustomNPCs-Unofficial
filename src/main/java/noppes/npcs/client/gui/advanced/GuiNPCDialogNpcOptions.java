@@ -64,26 +64,26 @@ public class GuiNPCDialogNpcOptions
       add(scroll.setPos(guiLeft + 5, guiTop + 14));
       // add
       addButton(1, guiLeft + 220, guiTop + 14, "gui.add")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setHoverTexts("dialog.hover.add");
       // del
       addButton(2, guiLeft + 220, guiTop + 36, "gui.remove")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setIsEnabled(selectedSlot >= 0)
               .setHoverTexts("dialog.hover.del");
       // edit
       addButton(3, guiLeft + 220, guiTop + 58, "advanced.editingmode")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setIsEnabled(selectedSlot >= 0)
               .setHoverTexts("dialog.hover.change");
       // up pos
       addButton(4, guiLeft + 220, guiTop + 102, "type.up")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setIsEnabled(selectedSlot >= 0 && selectedSlot >= 1)
               .setHoverTexts("dialog.hover.up");
       // down pos
       addButton(5, guiLeft + 220, guiTop + 124, "type.down")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setIsEnabled(selectedSlot >= 0 && selectedSlot < (data.size() - 1))
               .setHoverTexts("dialog.hover.down");
       // help

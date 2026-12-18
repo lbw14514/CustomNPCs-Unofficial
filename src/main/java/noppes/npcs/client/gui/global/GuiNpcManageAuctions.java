@@ -66,7 +66,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
         int y = guiTop + 14;
         if (scrollAuctions == null) {
             scrollAuctions = addScroll(0)
-                    .setSize(w0, imageHeight + 2).disabledSearch();
+                    .withSize(w0, imageHeight + 2).disabledSearch();
         }
         if (scrollForbiddenItems == null) {
             scrollForbiddenItems = addScroll(1)
@@ -119,11 +119,11 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
         add(scrollForbiddenItems.setPos(x3, y));
         // Buttons
         addButton(0, x0, y + scrollAuctions.getHeight() + 2, "gui.add")
-                .setSize(wB, 16)
+                .withSize(wB, 16)
                 .setIsEnabled(aData.auctionHouses.size() < 16)
                 .setHoverTexts("auction.manage.hover.add.home");
         addButton(1, x0 + wB + 2, y + scrollAuctions.getHeight() + 2, "gui.remove")
-                .setSize(wB, 16)
+                .withSize(wB, 16)
                 .setIsEnabled(select != null && aData.auctionHouses.size() > 1)
                 .setHoverTexts("auction.manage.hover.del.home");
         // Forbidden items
@@ -131,11 +131,11 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
                 .setSize(scrollForbiddenItems.getWidth() - 2, 10);
         wB = (scrollForbiddenItems.getWidth() - 2) / 2;
         addButton(2, x3, y + scrollForbiddenItems.getHeight() + 2, "gui.add")
-                .setSize(wB, 16)
+                .withSize(wB, 16)
                 .setIsEnabled(select != null)
                 .setHoverTexts("auction.manage.hover.add.item");
         addButton(3, x3 + wB + 2, y + scrollForbiddenItems.getHeight() + 2, "gui.remove")
-                .setSize(wB, 16)
+                .withSize(wB, 16)
                 .setIsEnabled(select != null && scrollForbiddenItems.hasSelected())
                 .setHoverTexts("auction.manage.hover.del.item");
 
@@ -171,12 +171,12 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
                         "auction.manage.hover.commission.max",
                         "auction.manage.hover.commission.info");
         GuiSliderNop s_1 = addSlider(1, x2 + 43, y, 0.068966f * min - 0.034483f)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.commission",
                         "auction.manage.hover.commission.min",
                         "auction.manage.hover.commission.info");
         GuiSliderNop s_2 = addSlider(2, x2 + 43, y += 16, 0.068966f * max - 0.034483f)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.commission",
                         "auction.manage.hover.commission.max",
                         "auction.manage.hover.commission.info");
@@ -207,12 +207,12 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
                         "auction.manage.hover.duration.max",
                         "auction.manage.hover.duration.info");
         s_1 = addSlider(3, x2 + 43, y, 0.000232f * (float) minL - 0.002320f)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.duration",
                         "auction.manage.hover.duration.min",
                         "auction.manage.hover.duration.info");
         s_2 = addSlider(4, x2 + 43, y += 16, 0.000232f * (float) maxL - 0.002320f)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.duration",
                         "auction.manage.hover.duration.max",
                         "auction.manage.hover.duration.info");
@@ -234,7 +234,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
                 .setIsEnabled(select != null)
                 .setHoverTexts("auction.manage.hover.bid.raise");
         addSlider(5, x2 + 43, y, 0.125f * min - 0.25f)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.bid.raise");
         // Initial Bid
         label = Component.translatable("auction.manage.init.bid").append(":");
@@ -248,7 +248,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
                 .setIsEnabled(select != null)
                 .setHoverTexts("auction.manage.hover.initial.bid");
         addSlider(6, x2 + 43, y, 0.022222f * min - 0.111111f)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.initial.bid");
         // Max Lots
         label = Component.translatable("auction.manage.max.lots").append(":");
@@ -262,7 +262,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
                 .setIsEnabled(select != null)
                 .setHoverTexts("auction.manage.hover.max.lots");
         addSlider(7, x2 + 43, y, 0.01f * (float) minL)
-                .setSize(58, 14)
+                .withSize(58, 14)
                 .setHoverTexts("auction.manage.hover.max.lots");
         // is money
         label = Component.translatable("gui.type").append(" (")
@@ -272,7 +272,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
         addLabel(lId++, x, (y += 18) + 2, label)
                 .setSize(Math.min(wLabel, lW), 10);
         addButton(4, x2 - 1, y - 1, false, select != null ? select.getCurrencyType() : 0, "auction.manage.all", "auction.manage.only.money", "auction.manage.only.donate")
-                .setSize(102, 16)
+                .withSize(102, 16)
                 .setIsEnabled(select != null)
                 .setHoverTexts("auction.manage.hover.money.type");
         // game GUI
@@ -283,7 +283,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
         addLabel(lId, x, (y += 18) + 2, label)
                 .setSize(Math.min(wLabel, lW), 10);
         addButton(5, x2 - 1, y - 1, false, select != null ? select.getTextureType() : 0, "0", "1", "2")
-                .setSize(42, 16)
+                .withSize(42, 16)
                 .setHoverTexts("auction.manage.hover.texture.type");
     }
 

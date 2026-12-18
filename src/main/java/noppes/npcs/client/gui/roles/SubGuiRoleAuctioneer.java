@@ -59,10 +59,10 @@ public class SubGuiRoleAuctioneer extends GuiNPCInterface implements IGuiData, I
         if (data.containsValue(id) && !select.getString().isEmpty()) { scroll.setSelected(select); }
         add(scroll.setPos(x, y));
         addLabel(0, x + 2, y - 10, "auctioneer.select")
-                .setSize(170, 12)
+                .withSize(170, 12)
                 .setHoverTexts("auctioneer.hover.role.list");
         addButton(66, guiLeft + 50, guiTop + 190, "gui.done")
-                .setSize(90, 20)
+                .withSize(90, 20)
                 .setHoverTexts("hover.back");
     }
 

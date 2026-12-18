@@ -128,36 +128,36 @@ public class GuiNPCMarks
       if (selectedMark == null) { selectedMark = data.getNewMark(); }
       // type
       addButton(0, guiLeft + 140, guiTop + 14, true, selectedMark.getType(), marks)
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("mark.hover.type");
       // color
       StringBuilder color = new StringBuilder(Integer.toHexString(selectedMark.getColor()));
       while (color.length() < 6) { color.insert(0, "0"); }
       addButton(1, guiLeft + 140, guiTop + 36, color.toString())
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("color.hover")
               .setColor(selectedMark.getColor());
       // availability
       addButton(2, guiLeft + 140, guiTop + 58,  "availability.options")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("availability.hover");
       // add
       addButton(3, guiLeft + 5, guiTop + imageHeight - 9, "gui.add")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setIsEnabled(selectedMark.getType() > 0)
               .setHoverTexts("mark.hover.add");
       // del
       addButton(4, guiLeft + 71, guiTop + imageHeight - 9, "gui.remove")
-              .setSize(64, 20)
+              .withSize(64, 20)
               .setIsEnabled(scroll.hasSelected())
               .setHoverTexts("mark.hover.del");
       // is rotation
       addButton(5, guiLeft + 140, guiTop + 80, false, selectedMark.rotate ? 0 : 1, "movement.rotation", "ai.standing")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("mark.hover.rotate");
       // view
       addButton(6, guiLeft + 140, guiTop + 102, false, selectedMark.is3d ? 0 : 1, "3D", "2D")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("mark.hover.is3d");
       // list
       dataDisplay.marks.clear();

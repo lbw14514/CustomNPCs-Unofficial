@@ -62,24 +62,24 @@ public class SubGuiNpcJobHealerSettings
         addLabel(5, x0, guiTop + y + 5, "beacon.affect")
                 .setSize(121, 12);
         addButton(1, x1, guiTop + y, false, healerSettings.type, "faction.friendly", "faction.unfriendly", "spawner.all")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("beacon.hover.type");
         y += 24;
         addLabel(6, x0, guiTop + y + 5, "beacon.applicability")
                 .setSize(121, 12);
         addButton(2, x1, guiTop + y, false, healerSettings.isMassive ? 0 : 1, "beacon.massive", "beacon.not.massive")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("beacon.hover.massive");
         y += 24;
         addCheckBox(3, x0, guiTop + y, "beacon.on.him.self", null, healerSettings.onHimself)
-                .setSize(168, 15)
+                .withSize(168, 15)
                 .setHoverTexts("beacon.hover.on.him.self");
         y += 17;
         addCheckBox(4, x0, guiTop + y, "beacon.on.mobs", null, healerSettings.possibleOnMobs)
-                .setSize(168, 15)
+                .withSize(168, 15)
                 .setHoverTexts("beacon.hover.on.mobs");
         addButton(66, guiLeft + 61, guiTop + imageHeight - 24, "gui.done")
-                .setSize(45, 20)
+                .withSize(45, 20)
                 .setHoverTexts("hover.back");
     }
 

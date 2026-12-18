@@ -60,10 +60,10 @@ public class SubGuiNpcSelectTrader extends GuiNPCInterface implements IGuiData, 
       if (data.containsValue(id) && !select.getString().isEmpty()) { scroll.setSelected(select); }
       add(scroll.setPos(x, y));
       addLabel(0, x + 2, y - 10, "market.select")
-              .setSize(170, 12)
+              .withSize(170, 12)
               .setHoverTexts("market.hover.role.list");
       addButton(66, guiLeft + 50, guiTop + 190, "gui.done")
-              .setSize(90, 20)
+              .withSize(90, 20)
               .setHoverTexts("hover.back");
    }
 

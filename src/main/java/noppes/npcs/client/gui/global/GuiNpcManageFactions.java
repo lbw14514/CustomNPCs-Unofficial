@@ -65,15 +65,15 @@ public class GuiNpcManageFactions
       int y = guiTop + 8;
       // add
       addButton(0, x, y, "gui.add")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.add");
       // del
       addButton(1, x, y += 18, "gui.remove")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.del");
       // get flag
       addButton(11, x, y + 87, "gui.get")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setIsVisible(faction.id > -1)
               .setHoverTexts("faction.hover.flag.get");
       // factions list
@@ -98,7 +98,7 @@ public class GuiNpcManageFactions
       StringBuilder color = new StringBuilder(Integer.toHexString(faction.color));
       while (color.length() < 6) { color.insert(0, "0"); }
       addButton(10, guiLeft + 40, guiTop + 26, color.toString())
-              .setSize(60, 16)
+              .withSize(60, 16)
               .setHoverTexts("faction.hover.color")
               .setColor(faction.color);
       addLabel(1, guiLeft + 8, guiTop + 31, "gui.color");
@@ -107,47 +107,47 @@ public class GuiNpcManageFactions
       y = guiTop + 26;
       int x0 = guiLeft + 8;
       addButton(24, x, y, "gui.reset")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("hover.reset.id");
       // points
       addLabel(2, x0, (y += 18) + 5, "faction.points");
       addButton(2, x, y, "selectServer.edit")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.points");
       // hidden
       addLabel(3, x0, (y += 18) + 5, "faction.hidden");
       addYesNo(3, x, y, faction.hideFaction)
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.hide");
       // attacked
       addLabel(4, x0, (y += 18) + 5, "faction.attacked");
       addYesNo(4, x, y, faction.getsAttacked)
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.mobs");
       // death points
       addLabel(5, x0, (y += 18) + 5, "faction.ondeath");
       addButton(5, x, y, "faction.points")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.dead.points");
       // hostiles
       addLabel(6, x0, (y += 18) + 5, "faction.hostiles");
       addButton(6, x, y, "selectServer.edit")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.hostiles");
       // friends
       addLabel(7, x0, (y += 18) + 5, "faction.friends");
       addButton(7, x, y, "selectServer.edit")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.addfrends");
       // description
       addLabel(8, x0, (y += 18) + 5, "faction.description");
       addButton(8, x, y, "selectServer.edit")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.description");
       // flag
       addLabel(9, x0, (y += 18) + 5, "faction.flag");
       addButton( 9, x, y, "selectServer.edit")
-              .setSize(45, 16)
+              .withSize(45, 16)
               .setHoverTexts("faction.hover.flag.txr");
       addTextField(1, x0, y + 18, 208, 16, faction.flag.toString())
               .setHoverTexts("faction.hover.flag.txr");

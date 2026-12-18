@@ -41,99 +41,99 @@ public class GuiNpcGlobalMainMenu extends GuiNPCInterface2 {
       boolean enabled = permissions[0] || isAdmin;
       boolean isWip = player.getName().getString().startsWith("BetaZavr");
       addButton(2, r0, y, "global.banks")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.banks", !enabled ? notEdit : null);
       enabled = permissions[1] || isAdmin;
       addButton(3, r0, (y += 22), "menu.factions")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.factions", !enabled ? notEdit : null);
       enabled = permissions[2] || isAdmin;
       addButton(4, r0, (y += 22), "dialog.dialogs")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.dialogs", !enabled ? notEdit : null);
       addButton(5, r0 + 120, y, "GUI")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.dialogs.gui", !enabled ? notEdit : null);
       enabled = (permissions[2] && permissions[3]) || isAdmin;
       addButton(20, r0 + 120, y + 22, "global.game.edit")
-              .setSize(44, 20)
+              .withSize(44, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.game.edit", !enabled ? notEdit : null, "gui.wip")
               .layerColor = 0xFFF00000;
       enabled = permissions[3] || isAdmin;
       addButton(11, r0, (y += 22), "quest.quests")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.quests", !enabled ? notEdit : null);
       enabled = permissions[4] || isAdmin;
       addButton(12, r0, (y += 22), "global.transport")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.transports", !enabled ? notEdit : null);
       enabled = permissions[5] || isAdmin;
       addButton(13, r0, (y += 22), "global.playerdata")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.playerdatas", !enabled ? notEdit : null);
       enabled = permissions[6] || isAdmin;
       addButton(14, r0, (y += 22), "global.recipes")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.recipes", !enabled ? notEdit : null);
       enabled = permissions[7] || isAdmin;
       addButton(15, r0, (y += 22), Component.translatable("global.naturalspawn")
               .append(" ")
               .append(Component.translatable("gui.deprecated")))
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.naturalspawns", !enabled ? notEdit : null);
       enabled = permissions[8] || isAdmin;
       addButton(16, r0, y + 22, "global.linked")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.linkeds", !enabled ? notEdit : null);
       // New from Unofficial (BetaZavr)
       y = guiTop + 10;
       enabled = permissions[9] || isAdmin;
       addButton(17, r1, y, "global.market")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.markets", !enabled ? notEdit : null);
       enabled = permissions[10] || isAdmin && isWip;
       addButton(18, r1, (y += 22), "global.auctions")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.auctions", !enabled ? notEdit : null);
       enabled = permissions[11] || isAdmin;
       addButton(19, r1, y += 22, "global.mail")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.mail", !enabled ? notEdit : null);
       enabled = permissions[12] || isAdmin && isWip;
       addButton(21, r1, y += 22, "global.elements")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.elements", !enabled ? notEdit : null, "gui.wip")
               .layerColor = 0xFF808080;
       enabled = permissions[13] || isAdmin && isWip;
       addButton(22, r1, y += 22, "global.dungeons")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.dungeons", !enabled ? notEdit : null, "gui.wip")
               .layerColor = 0xFFF00000;
       enabled = permissions[15] || isAdmin;
       addButton(23, r1, y += 22, "global.drop.templates")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.drop.templates", !enabled ? notEdit : null);
       y += 44;
       enabled = permissions[14] || isAdmin;
       addButton(26, r1, y + 22, "global.permissions")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setIsEnabled(enabled)
               .setHoverTexts("global.hover.permissions", !enabled ? notEdit : null);
    }

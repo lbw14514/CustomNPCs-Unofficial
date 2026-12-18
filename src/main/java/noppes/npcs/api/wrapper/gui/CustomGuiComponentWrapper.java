@@ -113,9 +113,10 @@ public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
    }
 
    @Override
-   public void setSize(int widthIn, int heightIn) {
+   public ICustomGuiComponent setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;
+      return this;
    }
 
    @Override

@@ -577,6 +577,11 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
    }
 
    @Override
+   public GuiTextFieldNop withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
    public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;

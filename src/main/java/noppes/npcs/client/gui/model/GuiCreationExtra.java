@@ -244,7 +244,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
       public void init() {
          addScroll(1)
                  .setPos(guiLeft + 120, guiTop + 20)
-                 .setSize(120, 200)
+                 .withSize(120, 200)
                  .setList(PixelmonHelper.getPixelmonList())
                  .setSelected(PixelmonHelper.getName(entity));
       }
@@ -266,7 +266,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
       public void init() {
          GuiCustomScrollNop scrollIn = addScroll(1)
                  .setPos(guiLeft + 120, guiTop + 20)
-                 .setSize(120, 200)
+                 .withSize(120, 200)
                  .setList(CobblemonHelper.getTypes());
          Identifier rt = CobblemonHelper.getType(entity);
          if (rt != null) { scrollIn.setSelected(rt.toString()); }

@@ -48,7 +48,7 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
          topPos = guiTop;
          b.setPosition(guiLeft + 5, height / 2 - 49);
       })
-              .setSize(20, 19)
+              .withSize(20, 19)
               .setTexture(RECIPE_BUTTON_LOCATION)
               .setUV(0, 0, 20 ,19);
       button.isSimple = true;

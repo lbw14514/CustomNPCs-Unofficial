@@ -76,15 +76,15 @@ public class SubGuiSoundSelection extends ResourceSelection {
          }
       }
       addButton(5, guiLeft + 216, h, options.size() > 1, option, options.toArray(new Object[0]))
-              .setSize(78, 20)
+              .withSize(78, 20)
               .setIsEnabled(options.size() > 1)
               .setHoverTexts("selection.sound.hover.options");
       addButton(3, guiLeft + 144, h, "gui.play")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setIsEnabled(selectDir != null && resource != null && scroll.hasSelected())
               .hasSound = false;
       addButton(4, guiLeft + 72, h, "gui.copy")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setIsEnabled(selectDir != null && resource != null && scroll.hasSelected());
       if (selectDir != null && !selectDir.getNamespace().isEmpty()) {
          LinkedHashMap<Integer, List<Component>> map = new LinkedHashMap<>();
@@ -95,7 +95,7 @@ public class SubGuiSoundSelection extends ResourceSelection {
          scroll.setHoverTexts(map);
       }
       name = new GuiLabel(this, 1, "", guiLeft + 6, guiTop + imageHeight - 36)
-              .setSize(imageWidth - 93, 10)
+              .withSize(imageWidth - 93, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       if (musicData != null) {
          name.setMessage(Component.literal(musicData.name)
@@ -103,7 +103,7 @@ public class SubGuiSoundSelection extends ResourceSelection {
                  .append(Component.literal(musicData.resource.getPath().replaceAll("/", ".")).withStyle(ChatFormatting.GRAY)));
       }
       time = new GuiLabel(this, 2, "", guiLeft + imageWidth - 85, guiTop + imageHeight - 36)
-              .setSize(80, 10)
+              .withSize(80, 10)
               .setColor(CustomNpcs.MainColor.getRGB())
               .setAlignCenter();
    }

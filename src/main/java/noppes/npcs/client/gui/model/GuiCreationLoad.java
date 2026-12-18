@@ -28,7 +28,7 @@ public class GuiCreationLoad extends GuiCreationScreenInterface implements ICust
       list.clear();
       for (Preset preset : PresetController.instance.presets.values()) { list.add(preset.name); }
       add(scroll.setPos(guiLeft, guiTop + 45)
-              .setSize(100, imageHeight - 96)
+              .withSize(100, imageHeight - 96)
               .setList(list));
       addButton(10, guiLeft, guiTop + imageHeight - 46, "gui.remove")
               .setSize(120, 20);

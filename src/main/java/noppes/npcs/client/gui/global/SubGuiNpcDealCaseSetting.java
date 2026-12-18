@@ -60,7 +60,7 @@ public class SubGuiNpcDealCaseSetting extends GuiNPCInterface implements ITextfi
                 .setSize(166, 12);
         Identifier texture = deal.getCaseTexture();
         addTextField(2, x, y += 12, 166, 12, texture)
-                .setSize(166, 12)
+                .withSize(166, 12)
                 .setHoverTexts("market.hover.case.texture");
         // sound
         addLabel(lId++, x, y += 14, "market.case.sound")
@@ -83,7 +83,7 @@ public class SubGuiNpcDealCaseSetting extends GuiNPCInterface implements ITextfi
                 .setSize(166, 12);
         // exit
         addButton(66, x, guiTop + imageHeight - 20, "gui.back")
-                .setSize(80, 16)
+                .withSize(80, 16)
                 .setHoverTexts("hover.back");
     }
 

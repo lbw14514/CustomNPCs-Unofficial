@@ -90,17 +90,17 @@ public class SubGuiQuestEdit
       addLabel(lId++, x2, y + 5, "ID: " + quest.id)
               .setSize(60, 12);
       addButton(24, x2  + 62, y, "gui.reset")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts("hover.reset.id");
       // exit
       addButton(66, guiLeft + 361, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("hover.back");
       // end text
       addLabel(lId++, x0, (y += 22) + 5, "quest.completedtext")
               .setSize(105, 12);
       addButton(3, x1, y, quest.completeText.isEmpty() ? "selectServer.edit" : "advanced.editingmode")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("quest.hover.edit.quest.completedtext");
       // level
       addLabel(lId++, x2, y + 5, "type.level")
@@ -109,32 +109,32 @@ public class SubGuiQuestEdit
       lvls[0] = "gui.none";
       for (int g = 1; g <= CustomNpcs.MaxLv; g++) { lvls[g] = g; }
       addButton(23, x2 + 62, y, true, quest.level, lvls)
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts("quest.hover.edit.quest.level");
       // log text
       addLabel(lId++, x0, (y += 22) +5, "quest.questlogtext")
               .setSize(105, 12);
       addButton(4, x1, y, quest.logText.isEmpty() ? "selectServer.edit" : "advanced.editingmode")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("quest.hover.edit.quest.questlogtext");
       // cancelable
       addButton(22, x2, y, false, quest.isCancelable() ? 0 : 1, "quest.cancelable.true", "quest.cancelable.false")
-              .setSize(103, 20)
+              .withSize(103, 20)
               .setHoverTexts("quest.hover.edit.quest.cancelable");
       // extra options
       addButton(9, x2 + 105, y, "gui.extraoptions")
-              .setSize(104, 20)
+              .withSize(104, 20)
               .setColor(0xFF00FFF0)
               .setHoverTexts("quest.hover.edit.quest.extra");
       // reward
       addLabel(lId++, x0, (y += 22) + 5, "quest.reward")
               .setSize(105, 12);
       addButton(5, x1, y, quest.rewardItems.isEmpty() && quest.rewardExp <= 0 ? "selectServer.edit" : "advanced.editingmode")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("quest.hover.edit.quest.reward");
       // cancelable error info
       addLabel(50, x2, y, "quest.has." + (quest.forgetDialogues.length > 0 || quest.forgetQuests.length > 0))
-              .setSize(120, 12)
+              .withSize(120, 12)
               .setIsVisible(quest.isCancelable());
       // Tasks (?)
       add(getTasksLabel(x2, y +10));
@@ -150,18 +150,18 @@ public class SubGuiQuestEdit
          }
       }
       addButton(17, x2 + 135, y, "type.down")
-              .setSize(36, 20)
+              .withSize(36, 20)
               .setIsEnabled(!selectTask.getString().isEmpty() && pos > -1 && pos < tasksData.size() - 1)
               .setHoverTexts("quest.hover.edit.quest.down");
       addButton(16, x2 + 173, y, "type.up")
-              .setSize(36, 20)
+              .withSize(36, 20)
               .setIsEnabled(!selectTask.getString().isEmpty() && pos != 0)
               .setHoverTexts("quest.hover.edit.quest.up");
       // faction
       addLabel(lId++, x0, (y += 22) + 5, "faction.options")
               .setSize(105, 12);
       addButton(10, x1, y, quest.factionOptions.hasOptions() ? "advanced.editingmode" : "selectServer.edit")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("quest.hover.edit.quest.faction");
       // tasks
       scrollTasks.setPos(x2, y);
@@ -169,22 +169,22 @@ public class SubGuiQuestEdit
       addLabel(lId++, x0, (y += 22) + 5, "advMode.command")
               .setSize(105, 12);
       addButton(15, x1, y, quest.command.isEmpty() ? "selectServer.edit" : "advanced.editingmode")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("quest.hover.edit.quest.command");
       // repeat
       addLabel(lId, x0, (y += 32) + 5, "gui.repeatable")
               .setSize(61, 12);
       addButton(8, x0 + 62, y, true, quest.repeat.ordinal(),
               "gui.no", "gui.yes", "quest.mcdaily", "quest.mcweekly", "quest.rldaily", "quest.rlweekly")
-              .setSize(103, 20)
+              .withSize(103, 20)
               .setHoverTexts("quest.hover.edit.quest.repeat");
       // mail
       GuiButtonNop button = addButton(13, x0, y += 22, "mailbox.setup")
-              .setSize(144, 20)
+              .withSize(144, 20)
               .setHoverTexts("quest.hover.edit.quest.mail");
       if (!quest.mail.title.isEmpty()) { button.setDisplayText(quest.mail.title); }
       addButton(14, x0 + 146, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("quest.hover.edit.quest.del.mail");
       // next quest
       button = addButton(11, x0, y += 22, "quest.next")
@@ -204,23 +204,23 @@ public class SubGuiQuestEdit
       else { button.setHoverTexts("quest.hover.edit.quest.next"); }
       
       addButton(12, x0 + 146, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("quest.hover.edit.quest.del.next");
       // tasks settings
       addButton(18, x2, y, false, quest.step, "attribute.slot.0", "quest.task.step.1", "quest.task.step.2")
-              .setSize(51, 20)
+              .withSize(51, 20)
               .setIsEnabled(!tasksData.isEmpty())
               .setHoverTexts("quest.hover.edit.quest.step");
       addButton(19, x2 += 53, y, "gui.add")
-              .setSize(51, 20)
+              .withSize(51, 20)
               .setIsEnabled(tasksData.size() < 9)
               .setHoverTexts("quest.hover.edit.quest.add");
       addButton(20, x2 += 53, y, "gui.remove")
-              .setSize(51, 20)
+              .withSize(51, 20)
               .setIsEnabled(scrollTasks.hasSelected())
               .setHoverTexts("quest.hover.edit.quest.del");
       addButton(21, x2 + 53, y, "selectServer.edit")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setIsEnabled(!selectTask.getString().isEmpty())
               .setHoverTexts("quest.hover.edit.quest.edit");
    }
@@ -436,7 +436,7 @@ public class SubGuiQuestEdit
       }
       else { task = Component.literal("[?]").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD); }
       return new GuiLabel(this, 51, Component.translatable("gui.tasks").append(task), x, y)
-              .setSize(120, 10)
+              .withSize(120, 10)
               .setHoverTexts(Component.translatable("quest.hover.edit.quest.tasks",
                       Util.instance.getOldFormattedText(Component.translatable("quest.hover.edit.is.get." + isGet[0], isGet[1], isGet[2]))));
    }

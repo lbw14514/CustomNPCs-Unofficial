@@ -64,13 +64,13 @@ public class SubGuiScriptEncrypt extends GuiNPCInterface {
                 .setHoverTexts(Component.translatable("encrypt.hover.path", path + "default" + ext));
         getTextField(0).prohibitedSpecialChars = GuiTextFieldNop.filePath;
         addCheckBox(0, x + 1, y += 22, "encrypt.only.tab", "encrypt.all.scripts", onlyTab)
-                .setSize(164, 16)
+                .withSize(164, 16)
                 .setHoverTexts("encrypt.hover.type." + onlyTab);
         addButton(66, x, y += 20, "gui.back")
-                .setSize(82, 20)
+                .withSize(82, 20)
                 .setHoverTexts("hover.back");
         addButton(1, x + 84, y, "gui.encrypt")
-                .setSize(82, 20)
+                .withSize(82, 20)
                 .setHoverTexts("encrypt.hover.encrypt");
     }
 }

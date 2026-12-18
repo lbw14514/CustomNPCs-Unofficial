@@ -82,7 +82,7 @@ public class GuiCustomWindowNop extends GuiBasic
         setBackground("bgfilled.png");
         listener = gui;
         exit = addButton(2500, width - 11, 3, "X")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -90,7 +90,7 @@ public class GuiCustomWindowNop extends GuiBasic
                 .setColor(new Color(0xFF404040).getRGB());
         exit.layerColor = new Color(0xFFFF0000).getRGB();
         lock = addButton(2501, width - 20, 3, false, 0, "", "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS_SLOTS)
                 .setDefBack(false)
                 .setIsAnim(true)

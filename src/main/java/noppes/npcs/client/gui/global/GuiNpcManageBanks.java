@@ -94,11 +94,11 @@ public class GuiNpcManageBanks
       // add bank
       y += scroll.height + 24;
       addButton(6, x, y, "gui.add")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setHoverTexts("bank.hover.add");
       // del bank
       addButton(7, x + scroll.width - 50, y, "gui.remove")
-              .setSize(50, 20)
+              .withSize(50, 20)
               .setIsEnabled(!selected.getString().isEmpty() && data.size() > 1)
               .setHoverTexts(Component.translatable("bank.hover.del")
                       .append(change));
@@ -108,7 +108,7 @@ public class GuiNpcManageBanks
       y = guiTop + 6;
       int lId = 0;
       addLabel(lId++, x0, y + 4, Component.translatable("gui.name").append(":"))
-              .setSize(68, 10)
+              .withSize(68, 10)
               .setIsVisible(!selected.getString().isEmpty());
       addTextField(0, x, y, 202, 18, bank.name)
               .setIsVisible(!selected.getString().isEmpty())
@@ -118,22 +118,22 @@ public class GuiNpcManageBanks
       // cells
       y += 22;
       addLabel(lId++, x0, y + 4, Component.translatable("gui.ceil", ":"))
-              .setSize(68, 10)
+              .withSize(68, 10)
               .setIsVisible(!selected.getString().isEmpty());
       List<String> csIds = new ArrayList<>();
       for (int i = 0; i < bank.ceilSettings.size(); i++) { csIds.add("" + (i + 1)); }
       addButton(0, x, y, true, ceil, csIds.toArray(new Object[0]))
-              .setSize(66, 20)
+              .withSize(66, 20)
               .setIsVisible(!selected.getString().isEmpty())
               .setHoverTexts(Component.translatable("bank.hover.ceil", "" + bank.ceilSettings.size()));
       // add ceil
       addButton(1, x + 68, y, "gui.add")
-              .setSize(66, 20)
+              .withSize(66, 20)
               .setIsVisible(!selected.getString().isEmpty())
               .setHoverTexts(Component.translatable("bank.hover.ceil.add").append(change));
       // del ceil
       addButton(2, x + 137, y, "gui.remove")
-              .setSize(66, 20)
+              .withSize(66, 20)
               .setIsVisible(!selected.getString().isEmpty())
               .setIsEnabled(ceil > 0)
               .setHoverTexts(Component.translatable("bank.hover.ceil.add").append(change));
@@ -144,7 +144,7 @@ public class GuiNpcManageBanks
       int mc = cs.maxCells;
       // min
       addLabel(lId++, x0, y + 4, Component.translatable("gui.start").append(":"))
-              .setSize(68, 10)
+              .withSize(68, 10)
               .setIsVisible(!selected.getString().isEmpty());
       addTextField(1, x + 1, y + 1, 64, 18, "" + sc)
               .setIsVisible(!selected.getString().isEmpty())
@@ -152,7 +152,7 @@ public class GuiNpcManageBanks
               .setHoverTexts(Component.translatable("bank.hover.slots.min").append(change));
       // max
       addLabel(lId++, x + 68, y + 4, Component.translatable("gui.max").append(":"))
-              .setSize(48, 10)
+              .withSize(48, 10)
               .setIsVisible(!selected.getString().isEmpty());
       addTextField(2, x + 138, y + 1, 64, 18, "" + mc)
               .setIsVisible(!selected.getString().isEmpty())
@@ -160,7 +160,7 @@ public class GuiNpcManageBanks
               .setHoverTexts(Component.translatable("bank.hover.slots.max").append(change));
       // is public
       addCheckBox(3, x0, (y += 22), "bank.public.true", "bank.public.false", bank.isPublic)
-              .setSize(180, 16)
+              .withSize(180, 16)
               .setIsVisible(!selected.getString().isEmpty())
               .setHoverTexts("bank.hover.public");
       // setting names
@@ -175,12 +175,12 @@ public class GuiNpcManageBanks
       addButton(8, x0 + 182, y, "")
               .setTexture(Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png")) // lock
               .setUV(bank.owner.isEmpty() ? 20 : 0, 146, 20, 20)
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setIsVisible(!selected.getString().isEmpty() && bank.isPublic)
               .setHoverTexts(hoverOwner);
       // is free
       addCheckBox(4, x0, y + 22, "bank.free.true", "bank.free.false", cs.isFree)
-              .setSize(180, 16)
+              .withSize(180, 16)
               .setIsVisible(!selected.getString().isEmpty())
               .setHoverTexts("bank.hover.free");
 
@@ -188,7 +188,7 @@ public class GuiNpcManageBanks
       x = guiLeft + 201;
       y = guiTop + 95;
       addLabel(lId++, x - 22, y, Component.translatable("bank.tab.cost").append(":"))
-              .setSize(68, 10)
+              .withSize(68, 10)
               .setIsVisible(!selected.getString().isEmpty());
       addTextField(3, x, y += 31, 51, 12, "" + cs.openMoney)
               .setIsVisible(!selected.getString().isEmpty())
@@ -200,7 +200,7 @@ public class GuiNpcManageBanks
               .setHoverTexts("bank.hover.open.donat");
       // upgrade money
       addLabel(lId, x - 22, y += 14, Component.translatable("bank.upg.cost").append(":"))
-              .setSize(68, 10)
+              .withSize(68, 10)
               .setIsVisible(!selected.getString().isEmpty());
       addTextField(4, x, y += 31, 51, 12, "" + cs.upgradeMoney)
               .setIsVisible(!selected.getString().isEmpty())

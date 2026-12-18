@@ -157,6 +157,11 @@ public class GuiButtonNop extends Button implements IComponentGui {
    }
 
    @Override
+   public GuiButtonNop withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
    public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;

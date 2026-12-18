@@ -122,7 +122,7 @@ public class GuiBlockBuilder extends GuiNPCInterface
          addLabel(5, x0, y + 5, "movement.rotation").setSize(66, 12);
 
          addButton(6, x0 - 1, y += 22, "availability.options")
-                 .setSize(120, 20)
+                 .withSize(120, 20)
                  .setHoverTexts("builder.hover.availability");
          addButton(10, x0 - 1, y + 22, "schematic.instantBuild")
                  .setSize(120, 20);

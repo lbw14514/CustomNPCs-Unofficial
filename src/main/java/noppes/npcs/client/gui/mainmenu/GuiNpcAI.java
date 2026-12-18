@@ -59,29 +59,29 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
               .append(Component.translatable("ai.hover.if.see." + npc.ais.onAttack));
       if (ai.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addButton(0, x1, y, false, npc.ais.onAttack, "gui.retaliate", "gui.panic", "gui.retreat", "gui.nothing")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ai.aiDisabled)
               .setHoverTexts(mess);
       addLabel(lId++, x0, (y += hStep) + 7, "ai.door")
               .setSize(w, 10);
       addButton(1, x1, y, false, npc.ais.doorInteract, "gui.break", "gui.open", "gui.disabled")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.door");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.swim")
               .setSize(w, 10);
       addYesNo(7, x1, y, npc.ais.canSwim)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.water");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.shelter")
               .setSize(w, 10);
       addButton(9, x1, y, false, npc.ais.findShelter, "gui.darkness", "gui.sunlight", "gui.disabled")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.found.refuge");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.clearlos")
               .setSize(w, 10);
 
       addButton(10, x1, y, false, npc.ais.directLOS.ordinal(), directs)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ai.aiDisabled)
               .setHoverTexts(net.minecraft.network.chat.Component.translatable("ai.hover.found.target")
                       .append("<br>").append(Component.translatable("ai.hover.direct."+npc.ais.directLOS.name().toLowerCase())));
@@ -90,18 +90,18 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
       mess = Component.translatable("ai.hover.stealth");
       if (ai.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addYesNo(23, x1, y, ai.attackInvisible)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ai.aiDisabled)
               .setHoverTexts(mess);
       addLabel(lId++, x0, (y += hStep) + 7, "ai.movement")
               .setSize(w, 10);
       addButton(2, x1, y, "selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.set.walking");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.disabled")
               .setSize(w, 10);
       addYesNo(25, x1, y, ai.aiDisabled)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setColor(ai.aiDisabled ? new Color(0xFFF02020).getRGB() : new Color(0xFF20F020).getRGB())
               .setHoverTexts("ai.hover.disabled");
       // R2
@@ -111,19 +111,19 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
       addLabel(lId++, x0, y + 7, "ai.avoidwater")
               .setSize(w, 10);
       addYesNo(5, x1, y, ai.avoidsWater)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.non.water");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.return")
               .setSize(w, 10);
       addYesNo(6, x1, y, ai.returnToStart)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.back.home");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.leapattarget")
               .setSize(w, 10);
       mess = Component.translatable("ai.hover.jump");
       if (ai.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addYesNo(15, x1, y, ai.canLeap)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ai.aiDisabled && ai.onAttack == 0)
               .setHoverTexts(mess);
       addLabel(lId, x0, (y += hStep) + 5, "ai.mountcontrol");
@@ -132,7 +132,7 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
       addLabel(lId++, x0, (y += hStep) + 7, "ai.cansprint")
               .setSize(w, 10);
       addYesNo(16, x1, y, ai.canSprint)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.run", "" + (int) ((double) npc.stats.aggroRange / 3.0d));
       addLabel(lId++, x0, (y += hStep) + 7, "ai.hurt.resistant.time")
               .setSize(w, 10);
@@ -142,7 +142,7 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
       addLabel(lId++, x0, (y += hStep) + 7, "ai.can.be.collide")
               .setSize(w, 10);
       addYesNo(18, x1, y, ai.canBeCollide)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("ai.hover.can.be.collide");
       addLabel(lId++, x0, (y += hStep) + 7, "ai.tacticalvariant")
               .setSize(w, 10);
@@ -151,7 +151,7 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
               .append(Component.translatable("ai.hover.attack.type." + ai.tacticalVariant.name().toLowerCase()));
       if (ai.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addButton(17, x1, y, false, ai.tacticalVariant.ordinal(), tactics)
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ai.aiDisabled && ai.onAttack == 0)
               .setHoverTexts(mess);
       if (ai.tacticalVariant != EnumNpcTactics.RUSH && ai.tacticalVariant != EnumNpcTactics.NONE) {

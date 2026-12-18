@@ -80,26 +80,26 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
          for (int slot = 0; slot < 3; ++slot) {
             if (role.rentalItems.getItem(slot).isEmpty()) { continue; }
             addButton(slot, x, y += 16, "follower.extend")
-                    .setSize(54, 14)
+                    .withSize(54, 14)
                     .setHoverTexts("follower.hover.extend");
             int days = role.rates.get(slot);
             addLabel(lId++, x + 79, y + 2, Component.literal("= " + days + " ")
                     .append(Component.translatable(days == 1 ? "follower.day": "follower.days")))
-                    .setSize(90, 10)
+                    .withSize(90, 10)
                     .setHoverTexts(Component.translatable("gui.time")
                             .append(" ≈ ")
                             .append(Util.instance.ticksToElapsedTime(days * 28800L, false, true, false)));
          }
          if (role.rates.containsKey(3) && role.rentalMoney > 0) {
             addButton(3, x, y += 16, "follower.extend")
-                    .setSize(54, 14)
+                    .withSize(54, 14)
                     .setHoverTexts("follower.hover.extend");
             moneyL = addLabel(lId++, x + 56, y + 2, Component.literal(Util.instance.getTextReducedNumber(role.rentalMoney, true, true, false))
                     .append(role.rentalIsDonat ? CustomNpcs.displayCurrencies : CustomNpcs.displayDonation));
             int days = role.rates.get(3);
             addLabel(lId++, moneyL.getX() + moneyL.getWidth() + 14, y + 2, Component.literal("= " + days + " ")
                     .append(Component.translatable(days == 1 ? "follower.day": "follower.days")))
-                    .setSize(90 - moneyL.getWidth(), 10)
+                    .withSize(90 - moneyL.getWidth(), 10)
                     .setHoverTexts(Component.translatable("gui.time")
                             .append(" ≈ ")
                             .append(Util.instance.ticksToElapsedTime(days * 28800L, false, true, false)));
@@ -115,10 +115,10 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
       // buttons
       x--;
       addButton(5, x, y += 12, false, role.isFollowing ? 0 : 1, "follower.waiting", "follower.following")
-              .setSize(50, 14)
+              .withSize(50, 14)
               .setHoverTexts("follower.hover.move");
       addButton(6, x + 54, y, "follower.fire")
-              .setSize(50, 14)
+              .withSize(50, 14)
               .setHoverTexts("follower.hover.fire");
    }
 

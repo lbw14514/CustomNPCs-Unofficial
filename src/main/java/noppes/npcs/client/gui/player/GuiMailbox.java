@@ -394,31 +394,31 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
       x = guiLeft + 8;
       int y = guiTop + 202;
       addButton(0, x, y, "mailbox.read")
-              .setSize(58, 14)
+              .withSize(58, 14)
               .setTexture(buttons)
               .setIsEnabled(selected != null)
               .setHoverTexts("mailbox.hover.read");
       addButton(1, x + 59, y, "mailbox.write")
-              .setSize(58, 14)
+              .withSize(58, 14)
               .setTexture(buttons)
               .setHoverTexts("mailbox.hover.write");
       addButton(2, x + 118, y, "gui.remove")
-              .setSize(58, 14)
+              .withSize(58, 14)
               .setTexture(buttons)
               .setIsEnabled(selected != null)
               .setHoverTexts("mailbox.hover.del");
       addButton(3, x, y += 16, "gui.remove.all")
-              .setSize(58, 14)
+              .withSize(58, 14)
               .setTexture(buttons)
               .setIsEnabled(!list.isEmpty())
               .setHoverTexts("mailbox.hover.delall");
       addButton(4, x + 59, y, "gui.clear")
-              .setSize(58, 14)
+              .withSize(58, 14)
               .setTexture(buttons)
               .setIsEnabled(!list.isEmpty())
               .setHoverTexts("mailbox.hover.clear");
       addButton(5, x + 118, y, "display.hover.X")
-              .setSize(58, 14)
+              .withSize(58, 14)
               .setTexture(buttons)
               .setHoverTexts("hover.exit");
    }

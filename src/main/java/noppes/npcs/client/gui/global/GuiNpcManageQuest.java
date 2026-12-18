@@ -102,23 +102,23 @@ public class GuiNpcManageQuest
       int x = guiLeft + 350, y = guiTop + 8;
       addLabel(3, guiLeft + 356, guiTop + 8, "quest.quests");
       addButton(13, x, y += 10, "selectServer.edit")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedQuest.getString().isEmpty())
               .setHoverTexts("manager.hover.quest.edit", selectedQuest);
       addButton(12, x, y += 17, "gui.remove")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedQuest.getString().isEmpty())
               .setHoverTexts("manager.hover.quest.del", selectedQuest);
       addButton(11, x, y += 17, "gui.add")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.quest.add", selectedCategory);
       addButton(10, x, y += 21, "gui.copy")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedQuest.getString().isEmpty())
               .setHoverTexts("manager.hover.quest.copy", selectedQuest);
       addButton(9, x, y += 17, "gui.paste")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(copyQuest != null)
               .setHoverTexts("manager.hover.quest.paste." + (copyQuest != null), copyQuest != null ? copyQuest.getLineKey() : "");
       GuiButtonNop checkBox = addCheckBox(14, x, y + 17, "gui.name", "ID", GuiNpcManageQuest.sortByName)
@@ -129,15 +129,15 @@ public class GuiNpcManageQuest
       y = guiTop + 140;
       addLabel(2, x + 2, y, "gui.categories");
       addButton(3, x, y += 10, "selectServer.edit")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.category.edit");
       addButton(2, x, y += 17, "gui.remove")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.category.del");
       addButton(1, x, y + 17, "gui.add")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setHoverTexts("manager.hover.category.add");
 
       if (scrollCategories == null) { scrollCategories = addScroll(0).setSize(170, 198); }

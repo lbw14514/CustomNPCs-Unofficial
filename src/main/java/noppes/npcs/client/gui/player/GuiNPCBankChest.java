@@ -108,7 +108,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       }
       title.append(Component.translatable(menu.data.bank.name).withStyle(ChatFormatting.BOLD));
       addLabel(0, guiLeft + 5, guiTop + 5, title)
-              .setSize(imageWidth - 10, 10)
+              .withSize(imageWidth - 10, 10)
               .setColor(color);
       // currency to open or upgrade
       stack = ItemStack.EMPTY;
@@ -140,7 +140,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
             int y = v + slot.y - 22; // upgrade button up + right or center
             boolean showButton = player.isCreative() || canUpgrade ? menu.items.getContainerSize() < cs.maxCells : menu.ceil < menu.data.bank.ceilSettings.size();
             addButton(0, x, y, canUpgrade ? "bank.upgrade" : "bank.unlock")
-                    .setSize(51, 18)
+                    .withSize(51, 18)
                     .setIsEnabled(showButton);
             // size -> open / upgrade
             if (canUpgrade) {
@@ -158,25 +158,25 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                   else if (ceilsUpdate == 20) { p = 3; }
                   else if (ceilsUpdate != 1) { p = 4; ceilsUpdate = s; }
                   addButton(14, x + 52, y, true, p , list.toArray(new Object[0]))
-                          .setSize(37, 18)
+                          .withSize(37, 18)
                           .setIsEnabled(showButton)
                           .setIsVisible(cs.maxCells - menu.items.getContainerSize() > 0);
                }
             }
             if (money > 0) {
                addLabel(1, guiLeft + 21, y + (donat > 0 ? -1 : 4), Util.instance.getTextReducedNumber(money, true, true, false) + CustomNpcs.displayCurrencies)
-                       .setSize(38, 10)
+                       .withSize(38, 10)
                        .setColor(color);
             }
             if (donat > 0) {
                addLabel(2, guiLeft + 21, y + (money > 0 ? 11 : 4), Util.instance.getTextReducedNumber(money, true, true, false) + CustomNpcs.displayCurrencies)
-                       .setSize(38, 10)
+                       .withSize(38, 10)
                        .setColor(color);
             }
          }
          else {
             addLabel(10, u + slot.x + 6, v + slot.y - 18, "")
-                    .setSize(162, 10)
+                    .withSize(162, 10)
                     .setColor(color);
          }
          // clear items
@@ -197,7 +197,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                        setScreen(guiYesNo);
                     }
                  })
-                 .setSize(14, 14)
+                 .withSize(14, 14)
                  .setTexture(INVENTORY_ITEMS)
                  .setUV(190, 20, 24, 24)
                  .setDefBack(false)
@@ -211,16 +211,16 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          int x = guiLeft + imageWidth + 7;
          int y = guiTop + 15;
          addButton(11, x, y, "bank.lock")
-                 .setSize(80, 18)
+                 .withSize(80, 18)
                  .setIsEnabled(menu.items.getContainerSize() > 0 && !cs.openStack.isEmpty())
                  .setHoverTexts("bank.hover.lock");
          int size = Math.max(menu.data.bank.ceilSettings.get(menu.ceil).startCells, menu.items.getContainerSize() - ceilsUpdate);
          addButton(12, x, y += 21, "bank.regrade")
-                 .setSize(80, 18)
+                 .withSize(80, 18)
                  .setIsEnabled(menu.items.getContainerSize() > cs.startCells)
                  .setHoverTexts(Component.translatable("bank.hover.regrade", ((char) 167) + "6" + (menu.items.getContainerSize() - size)));
          addButton(13, x, y + 21, "gui.reset")
-                 .setSize(80, 18)
+                 .withSize(80, 18)
                  .setIsEnabled(!menu.items.isEmpty() || menu.items.getContainerSize() != cs.startCells)
                  .setHoverTexts("bank.hover.reset");
       }
@@ -259,7 +259,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          addButton(9, (width - imageWidth) / 2 - 29, (height - imageHeight) / 2 + 109, "")
                  .setTexture(Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png")) // lock
                  .setUV(menu.data.bank.owner.isEmpty() ? 20 : 0, 146, 20, 20)
-                 .setSize(20, 20)
+                 .withSize(20, 20)
                  .setIsVisible(isOwner)
                  .setHoverTexts("bank.hover.settings");
       }

@@ -39,22 +39,22 @@ public class GuiNpcBard extends GuiNPCInterface2 implements ITextfieldListener {
               .setHoverTexts("bard.hover.song");
       // select sound
       addButton(0, x2, y, "gui.selectSound")
-              .setSize(98, 20)
+              .withSize(98, 20)
               .setHoverTexts("bard.hover.select");
       // del sound
       addButton(1, x2 + 100, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("bard.hover.del");
       // is streamer
       addButton(2, x0, y += 30, false, job.isStreamer ? 0 : 1, "bard.jukebox", "bard.background")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts(Component.translatable("bard.hover.range." + (job.isStreamer ? 0 : 1))
                       .append(Component.translatable("bard.hover.range.2")));
       addButton(3, x1, y, false, job.hasOffRange ? 0 : 1, "bard.hasoff", "bard.hason")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("bard.hover.dist." + (job.hasOffRange ? 0 : 1));
       addButton(4, x2, y, false, job.isRange ? 0 : 1, "type.range", "parameter.position")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("bard.hover.type." + job.isRange);
       addLabel(5, x0, (y += 30) + 6, Component.translatable("bard.loops").append(":"))
               .setSize(120, 10);

@@ -78,7 +78,7 @@ public class GuiNpcPather
          if (scroll != null && scroll.getSelectedIndex() == i) { pos = arr; }
          i++;
       }
-      if (scroll == null) { scroll = addScroll(0).setSize(166, 187).disabledSearch(); }
+      if (scroll == null) { scroll = addScroll(0).withSize(166, 187).disabledSearch(); }
       int x0 = guiLeft + 5;
       add(scroll.setUnsortedList(list).setPos(x0, guiTop + 16).setSelected(sel));
       int y = guiTop + 19 + scroll.height;

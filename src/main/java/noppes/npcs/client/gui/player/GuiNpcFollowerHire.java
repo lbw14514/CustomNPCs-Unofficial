@@ -56,7 +56,7 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
             int days = role.rates.get(slot);
             addLabel(lId++, x + 79, y + 2, Component.literal("= " + days + " ")
                     .append(Component.translatable(days == 1 ? "follower.day": "follower.days")))
-                    .setSize(66, 10)
+                    .withSize(66, 10)
                     .setIsVisible(!role.infiniteDays)
                     .setHoverTexts(Component.translatable("gui.time")
                             .append(" ≈ ")
@@ -65,14 +65,14 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
       }
       if (role.rates.containsKey(3) && role.rentalMoney > 0) {
          addButton(3, x, y += 18, "follower.hire")
-                 .setSize(54, 14)
+                 .withSize(54, 14)
                  .setHoverTexts("follower.hover.extend");
          moneyL = addLabel(lId++, x + 56, y + 2, Component.literal(Util.instance.getTextReducedNumber(role.rentalMoney, true, true, false))
                  .append(role.rentalIsDonat ? CustomNpcs.displayCurrencies : CustomNpcs.displayDonation));
          int days = role.rates.get(3);
          addLabel(lId, moneyL.getX() + moneyL.getWidth() + 14, y + 2, Component.literal("= " + days + " ")
                  .append(Component.translatable(days == 1 ? "follower.day": "follower.days")))
-                 .setSize(66 - moneyL.getWidth(), 10)
+                 .withSize(66 - moneyL.getWidth(), 10)
                  .setIsVisible(!role.infiniteDays)
                  .setHoverTexts(Component.translatable("gui.time")
                          .append(" ≈ ")

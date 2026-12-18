@@ -111,23 +111,23 @@ public class SubGuiEditBankAccess extends GuiNPCInterface
         }
         // white / black list
         addCheckBox(2, x, (y += scroll.height + 24), "bank.iswhite", "bank.isblack", white)
-                .setSize(82, 12)
+                .withSize(82, 12)
                 .setHoverTexts("bank.hover." + (white ? "iswhite" : "isblack"));
         // changed
         addCheckBox(3, x + 86, y, "bank.changed.true", "bank.changed.false", isChanging)
-                .setSize(82, 12)
+                .withSize(82, 12)
                 .setHoverTexts("bank.hover.changed." + isChanging);
         // exit
         addButton(66, x += 1, (y += 14), "gui.back")
-                .setSize(54, 20)
+                .withSize(54, 20)
                 .setHoverTexts("hover.back");
         // add
         addButton(0, x += 56, y, "gui.add")
-                .setSize(54, 20)
+                .withSize(54, 20)
                 .setHoverTexts("bank.hover.player.add");
         // del
         addButton(1, x + 56, y, "gui.remove")
-                .setSize(54, 20)
+                .withSize(54, 20)
                 .setIsEnabled(scroll.hasSelected())
                 .setHoverTexts("bank.hover.player.del");
     }

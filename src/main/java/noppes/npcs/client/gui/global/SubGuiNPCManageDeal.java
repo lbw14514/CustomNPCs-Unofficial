@@ -242,10 +242,10 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
         addLabel(lId++, x, y + 1, Component.translatable("gui.type").append(":"))
                 .setSize(20, 12);
         addButton(4, x + 22, y, false, deal.isCase() ? 1 : 0, "enum.entity.item", "gui.case")
-                .setSize(80, 14)
+                .withSize(80, 14)
                 .setHoverTexts("market.hover.deal.type");
         addButton(66, guiLeft + imageWidth - 17, y - 2, "X")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setHoverTexts("hover.back");
         ICustomDrop[] caseItems = deal.getCaseItems();
         if (scroll == null) { scroll = addScroll(0).setSize(102, 116); }
@@ -265,14 +265,14 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
             }
             scroll.setUnsortedList(list).setStacks(stacks).setHoverTexts(hts);
             addButton(5, x, y, "gui.add")
-                    .setSize(32, 14)
+                    .withSize(32, 14)
                     .setHoverTexts("market.hover.case.add");
             addButton(6, x + 34, y, "gui.remove")
-                    .setSize(32, 14)
+                    .withSize(32, 14)
                     .setIsEnabled(scroll.hasSelected())
                     .setHoverTexts("market.hover.case.del");
             addButton(7, x + 68, y, "selectServer.edit")
-                    .setSize(34, 14)
+                    .withSize(34, 14)
                     .setIsEnabled(scroll.hasSelected())
                     .setHoverTexts("market.hover.case.edit");
         }
@@ -281,7 +281,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
         x = guiLeft + 174;
         y = guiTop + 4;
         addLabel(lId++, x, y, "marcet.deal.settings")
-                .setSize(200, 12)
+                .withSize(200, 12)
                 .setHoverTexts("market.hover.deal.section");
         addLabel(lId++, x, (y += 14) + 1, "market.currency")
                 .setSize(98, 12);
@@ -315,26 +315,26 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
         addLabel(lId++, x, (y += 15) + 1, "gui.ignoreDamage")
                 .setSize(98, 12);
         addButton(0, x + 100, y, false, deal.getIgnoreDamage() ? 1 : 0, "gui.ignoreDamage.0", "gui.ignoreDamage.1")
-                .setSize(80, 14)
+                .withSize(80, 14)
                 .setHoverTexts("recipe.hover.damage");
         addLabel(lId++, x, (y += 16) + 1, "gui.ignoreNBT")
                 .setSize(98, 12);
         addButton(1, x + 100, y, false, deal.getIgnoreNBT() ? 1 : 0, "gui.ignoreNBT.0", "gui.ignoreNBT.1")
-                .setSize(80, 14)
+                .withSize(80, 14)
                 .setHoverTexts("recipe.hover.nbt");
         addLabel(lId++, x, (y += 16) + 1, "availability.options")
                 .setSize(98, 12);
         addButton(2, x + 100, y, "selectServer.edit")
-                .setSize(80, 14)
+                .withSize(80, 14)
                 .setHoverTexts("availability.hover");
         addLabel(lId++, x, (y += 16) + 1, "market.case.color")
                 .setSize(98, 12);
         add(new GuiColorButtonNop(this, 8, x + 100, y, deal.getRarityColor())
-                .setSize(80, 14)
+                .withSize(80, 14)
                 .setHoverTexts("market.hover.deal.color"));
         materialTextures.clear();
         addCheckBox(10, x, y += 16, "market.deal.barter.true", "market.deal.barter.false", false)
-                .setSize(200, 12)
+                .withSize(200, 12)
                 .setIsEnabled(false);
         if (deal.isCase()) {
             addCheckBox(11, x, y += 16, "market.deal.show.case.info.true", "market.deal.show.case.info.false", deal.showInCase())
@@ -342,7 +342,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
             addLabel(lId, x, (y += 17) + 1, Component.translatable("gui.case").append(":"))
                     .setSize(98, 12);
             addButton(9, x + 100, y, "selectServer.edit")
-                    .setSize(80, 14)
+                    .withSize(80, 14)
                     .setHoverTexts("market.hover.deal.case");
             objCase = deal.getCaseObjModel();
             if (objCase != null) {
@@ -358,7 +358,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
         else {
             objCase = null;
             addButton(3, x, y + 16, false, deal.getType(), "market.deal.type.0", "market.deal.type.1", "market.deal.type.2")
-                    .setSize(200, 14)
+                    .withSize(200, 14)
                     .setHoverTexts("market.hover.set.type");
             menu.setSlotPos(0, slotPoses[0]);
         }

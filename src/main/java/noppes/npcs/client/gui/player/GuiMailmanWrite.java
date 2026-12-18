@@ -188,7 +188,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          }
       }
       error = addLabel(2, x - 10, guiTop + 145, "")
-              .setSize(150, 10)
+              .withSize(150, 10)
               .setColor(new Color(0xFFFF0000).getRGB());
       // moneys
       if (menu.canEdit) {
@@ -214,44 +214,44 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       y = guiTop + 149;
       if (menu.canEdit && !menu.canSend) {
          addButton(0, x + 52, y, "gui.done")
-                 .setSize(50, 14)
+                 .withSize(50, 14)
                  .setTexture(GuiMailbox.buttons)
                  .setUV(0, 120, 0, 0);
       } // dialog/quest add to
       else if (menu.canEdit) {
          addButton(0, x + 52, y, "mailbox.send")
-                 .setSize(50, 14)
+                 .withSize(50, 14)
                  .setTexture(GuiMailbox.buttons)
                  .setUV(0, 120, 0, 0);
       } // write
       if (!menu.canEdit && !menu.canSend) {
          if (mail.ransom > 0) {
             addButton(6, x + 220, y - 42, "gui.pay")
-                    .setSize(74, 14)
+                    .withSize(74, 14)
                     .setTexture(GuiMailbox.buttons)
                     .setUV(0, 120, 0, 0);
          }
          else if (mail.money > 0) {
             addButton(6, x + 220, y - 42, "gui.take")
-                    .setSize(50, 14)
+                    .withSize(50, 14)
                     .setTexture(GuiMailbox.buttons)
                     .setUV(0, 120, 0, 0)
                     .setHoverTexts("display.hover.X");
          }
          addButton(4, x, y, "gui.remove")
-                 .setSize(50, 14)
+                 .withSize(50, 14)
                  .setTexture(GuiMailbox.buttons)
                  .setUV(0, 120, 0, 0);
          if (!mail.isReturned()) {
             addButton(7, x + 52, y, "mailbox.back")
-                    .setSize(50, 14)
+                    .withSize(50, 14)
                     .setTexture(GuiMailbox.buttons)
                     .setUV(0, 120, 0, 0);
          }
       } // read -> delete
       if (!menu.canEdit || menu.canSend) {
          addButton(3, x + 104, y, !menu.canEdit ? "gui.back" : "gui.cancel")
-                 .setSize(50, 14)
+                 .withSize(50, 14)
                  .setTexture(GuiMailbox.buttons)
                  .setUV(0, 120, 0, 0)
                  .setHoverTexts("display.hover.X");

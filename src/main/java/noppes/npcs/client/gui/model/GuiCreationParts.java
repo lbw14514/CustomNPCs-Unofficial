@@ -166,7 +166,7 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
         add(scroll.setUnsortedList(partData)
                 .setSelected(selectedPart)
                 .setPos(guiLeft, guiTop + 46)
-                .setSize(120, imageHeight - 50)
+                .withSize(120, imageHeight - 50)
                 .disabledSearch());
         if (!dataParts.containsKey(selectedPart)) { return; }
         // mini gui parts

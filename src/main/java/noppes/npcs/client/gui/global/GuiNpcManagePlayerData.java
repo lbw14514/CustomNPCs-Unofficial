@@ -68,47 +68,47 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
       int w = 99;
       // main buttons
       addButton(1, x, y, "playerdata.players")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.list");
       addButton(2, x, (y += 22), "quest.quest")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.quests");
       addButton(3, x, (y += 22), "dialog.dialog")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.dialogs");
       addButton(4, x, (y += 22), "global.transport")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.transports");
       addButton(5, x, (y += 22), "global.banks")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.banks");
       addButton(6, x, (y += 22), "menu.factions")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.factions");
       addButton(9, x, (y += 22), "gui.game")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.game");
       addButton(7, x, (y += 22), "gui.wipe")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.wipe");
       addButton(12, x, y + 22, "gui.cleaning")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("data.hover.cleaning");
       // edit data buttons
       y = guiTop + 170;
       x = guiLeft + 7;
       w = 73;
       addButton(8, x, (y += 22), "gui.add")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("hover.add");
       addButton(0, (x += w + 3), y, "gui.remove")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("hover.delete");
       addButton(10, (x += w + 3), y, "gui.remove.all")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("hover.delete.all");
       addButton(11, x + w + 3, y, "selectServer.edit")
-              .setSize(w, 20)
+              .withSize(w, 20)
               .setHoverTexts("hover.edit");
       initButtons();
       if (selection == EnumPlayerData.Game) {

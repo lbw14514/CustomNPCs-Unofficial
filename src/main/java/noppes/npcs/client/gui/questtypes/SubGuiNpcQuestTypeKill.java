@@ -68,11 +68,11 @@ public class SubGuiNpcQuestTypeKill
       int w = 210;
       // is part name
       addCheckBox(1, x0, y, "quest.kill.part.name", null, task.isPartName())
-              .setSize(208, 14)
+              .withSize(208, 14)
               .setHoverTexts("quest.hover.part.name");
       // check title
       addCheckBox(2, x0, y += 16, Component.translatable("quest.kill.add.title", Component.translatable("gui.title")), null, task.isAndTitle())
-              .setSize(208, 14)
+              .withSize(208, 14)
               .setHoverTexts("quest.hover.add.title", Component.translatable("gui.title"));
       // info
       addLabel(lId++, x0, y += 16, "quest.npc.to")
@@ -147,7 +147,7 @@ public class SubGuiNpcQuestTypeKill
       // gui elements
       if (scroll == null) { scroll = addScroll(0); }
       add(scroll.setPos(guiLeft + 220, guiTop + 14)
-              .setSize(130, 198)
+              .withSize(130, 198)
               .setUnsortedList(list)
               .setHoverTexts(hts)
       );
@@ -165,7 +165,7 @@ public class SubGuiNpcQuestTypeKill
       }
       // exit
       addButton(66, x0, guiTop + imageHeight - 21, "gui.back")
-              .setSize(98, 16)
+              .withSize(98, 16)
               .setHoverTexts("hover.back");
       // range to area kill
       if (task.getEnumType() == EnumQuestTask.AREAKILL) {
@@ -212,7 +212,7 @@ public class SubGuiNpcQuestTypeKill
               Component.translatable("minecraft:any").getString() :
               (String) dimIDs[p];
       addButton(4, x0 + 10, y - 1, false, p, dimIDs)
-              .setSize(w - 8, 16)
+              .withSize(w - 8, 16)
               .setHoverTexts(Component.translatable("quest.hover.compass.dim", hover).append(compass));
       // region ID
       addLabel(lId++, x0, (y += 17) + 2, "P:")
@@ -226,7 +226,7 @@ public class SubGuiNpcQuestTypeKill
       addTextField(15, x0 + 65, y, 131, 14, task.compassEntityName)
               .setHoverTexts(Component.translatable("quest.hover.compass.entity").append(compass));
       addButton(9, x0 + 198, y, "")
-              .setSize(14, 14)
+              .withSize(14, 14)
               .setIsAnim(true)
               .setTexture(GuiBasic.ANIMATION_BUTTONS)
               .setUV(220, 96, 36, 36)
@@ -234,15 +234,15 @@ public class SubGuiNpcQuestTypeKill
               .layerColor = task.colorCompass | 0xFF000000;
       // mini map point
       addCheckBox(5, x0, y += 16, "quest.set.minimap.point", null, task.isSetPointOnMiniMap())
-              .setSize(150, 16)
+              .withSize(150, 16)
               .setHoverTexts("quest.hover.set.minimap.point");
       // tp
       addButton(11, x0, y += 16, "TP")
-              .setSize(20, 16)
+              .withSize(20, 16)
               .setHoverTexts("hover.teleport");
       // set player pos
       addButton(10, x0 + 22, y, "S")
-              .setSize(16, 16)
+              .withSize(16, 16)
               .setHoverTexts(Component.translatable("quest.hover.compass.set").append(compass));
    }
 

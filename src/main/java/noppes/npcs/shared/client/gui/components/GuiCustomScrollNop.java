@@ -108,6 +108,11 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       multipleSelection = isMultipleSelection;
    }
 
+   public GuiCustomScrollNop withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
    public void setSize(int widthIn, int heightIn) {
       textField.setWidth(widthIn - 2);
       height = heightIn - textFieldHeight();

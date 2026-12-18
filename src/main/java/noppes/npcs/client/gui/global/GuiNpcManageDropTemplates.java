@@ -89,25 +89,25 @@ public class GuiNpcManageDropTemplates extends GuiNPCInterface2
         y += scrollTemplates.getHeight() + 12;
         int wb = (w - 4 * 2) / 4;
         addButton(1, r0, y, "gui.add")
-                .setSize(wb, 16)
+                .withSize(wb, 16)
                 .setHoverTexts("inv.hover.new.template");
         addButton(2, r0 + wb + 2, y, "gui.copy")
-                .setSize(wb, 16)
+                .withSize(wb, 16)
                 .setIsEnabled(scrollTemplates.hasSelected() && temp != null)
                 .setHoverTexts("inv.hover.copy.template");
         addButton(3, r0 + (wb + 2) * 2, y, "selectServer.edit")
-                .setSize(wb, 16)
+                .withSize(wb, 16)
                 .setIsEnabled(scrollTemplates.hasSelected())
                 .setHoverTexts("inv.hover.rename.template");
         addButton(4, r0 + (wb + 2) * 3 + 1, y, "gui.remove")
-                .setSize(wb, 16)
+                .withSize(wb, 16)
                 .setIsEnabled(scrollTemplates.hasSelected())
                 .setHoverTexts("inv.hover.del.template");
 
         // Right side - template content
         y = guiTop + 5;
         addLabel(1, r1 + 1, y, Component.translatable("gui.groups").append(" [?]:"))
-                .setSize(165, 12)
+                .withSize(165, 12)
                 .setHoverTexts("inv.hover.group.id");
         // Group buttons
         y += scrollGroups.getHeight() + 12;
@@ -129,10 +129,10 @@ public class GuiNpcManageDropTemplates extends GuiNPCInterface2
         addButton(20, r1, y, "gui.add")
                 .setSize(wb, 16);
         addButton(21, r1 + wb + 3, y, "selectServer.edit")
-                .setSize(wb, 16)
+                .withSize(wb, 16)
                 .setIsEnabled(scrollItems.hasSelected());
         addButton(22, r1 + (wb + 3) * 2, y, "gui.remove")
-                .setSize(wb, 16)
+                .withSize(wb, 16)
                 .setIsEnabled(scrollItems.hasSelected())
                 .setHoverTexts("inv.hover.del.drop");
         updateItems();

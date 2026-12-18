@@ -37,10 +37,10 @@ public class SubGuiRoleDialog extends GuiNPCInterface2 implements ITextfieldList
       addLabel(lId++, x0, y + 5, Component.translatable("dialog.starttext").append(":"))
               .setSize(120, 10);
       addButton(0, x0 + 122, y,"selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("role.dialog.hover.text");
       addLabel(lId++, x2, y + 5, "_[?]_")
-              .setSize(25, 10)
+              .withSize(25, 10)
               .setHoverTexts("role.dialog.hover.info");
       addLabel(lId++, x0, y += 22, Component.translatable("dialog.options").append(":"))
               .setSize(280, 10);
@@ -51,7 +51,7 @@ public class SubGuiRoleDialog extends GuiNPCInterface2 implements ITextfieldList
          addTextField(i, x1, y + 1, 280, 18, role.options.get(i))
                  .setHoverTexts(Component.translatable("role.dialog.hover.option", "" + i));
          addButton(i, x2, y, "selectServer.edit")
-                 .setSize(60, 20)
+                 .withSize(60, 20)
                  .setHoverTexts("role.dialog.hover.option.text");
          y += 22;
       }

@@ -76,11 +76,11 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                                 Util.instance.getOldFormattedText(Component.translatable(menu.auction.name).withStyle(ChatFormatting.RESET)))
                         .withStyle(ChatFormatting.YELLOW));
         addLabel(lId++, x0 + (imageWidth - font.width(title.getString())) / 2, y, title)
-                .setSize(imageWidth - 10, 10)
+                .withSize(imageWidth - 10, 10)
                 .setColor(color);
         // price
         addLabel(lId++, x0, y += 11, Component.translatable("auction.buyout.price").append(":"))
-                .setSize(w0, 10)
+                .withSize(w0, 10)
                 .setColor(color);
         prise = addTextField(0, x1 + 1, y, w0, 12, menu.lot.getBuyoutPrice())
                 .setMinMaxDefault(0, Integer.MAX_VALUE, menu.lot.getBuyoutPrice())
@@ -88,7 +88,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         // duration
         addLabel(lId++, x0, y += 16, Component.translatable("gui.time").append(" (")
                 .append(Component.translatable("mailbox.minutes")).append("):"))
-                .setSize(w0, 10)
+                .withSize(w0, 10)
                 .setColor(color);
         long duration = menu.lot.getDuration() / 60000L;
         float a = -1.0f / (float) ((menu.auction.getDelays()[0] - menu.auction.getDelays()[1]) / 60000L);
@@ -98,12 +98,12 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 .setMaxStringLength(12)
                 .setHoverTexts("auction.manage.hover.duration");
         addSlider(0, x1 + 54, y + 1, a * duration - b)
-                .setSize(110, 10)
+                .withSize(110, 10)
                 .setHoverTexts("auction.manage.hover.duration");
         commission = menu.auction.calculateCommission(menu.lot.getBuyoutPrice(), menu.lot.getDuration());
         // can buyout
         addCheckBox(0, x0, y += 15, "auction.can.buyout.true", "auction.can.buyout.false", menu.lot.canBuyout())
-                .setSize(w0, 14)
+                .withSize(w0, 14)
                 .setColor(color)
                 .setHoverTexts("auction.hover.can.buyout");
         // currency type
@@ -118,24 +118,24 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 .setColor(color);
         // description
         addLabel(lId++, x0, y += 15, Component.translatable("auction.description").append(":"))
-                .setSize(imageWidth - 10, 10)
+                .withSize(imageWidth - 10, 10)
                 .setColor(color);
         addTextField(2, x0 + 1, y += 12, imageWidth - 12, 12, menu.lot.getDescription())
                 .setHoverTexts("auction.hover.description")
                 .setMaxStringLength(1000);
         // inventory
         addLabel(lId++, x0, y += 16, "container.inventory")
-                .setSize(imageWidth - 10, 10)
+                .withSize(imageWidth - 10, 10)
                 .setColor(color);
         // commission
         addLabel(lId, x0 + 167, y + 32, Component.translatable("auction.manage.commission").append(":"))
-                .setSize(imageWidth - 10, 10)
+                .withSize(imageWidth - 10, 10)
                 .setColor(color);
         // max count
         int x = guiLeft + imageWidth - 65;
         y = guiTop + imageHeight - 22;
         addCheckBox(3, x - 52, y + 1, "gui.max", null, false)
-                .setSize(50, 14)
+                .withSize(50, 14)
                 .setColor(color)
                 .setIsVisible(!menu.lot.getStack().isEmpty())
                 .setHoverTexts(Component.translatable("auction.hover.create.max", count));
@@ -143,12 +143,12 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         // done
         Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + menu.auction.getTextureType() + ".png");
         addButton(2, x, y, "gui.done")
-                .setSize(60, 16)
+                .withSize(60, 16)
                 .setTexture(bt)
                 .setUV(0, 0, 256, 28)
                 .setIsAnim(true);
         addButton(66, x0, y, "gui.cancel")
-                .setSize(60, 16)
+                .withSize(60, 16)
                 .setTexture(bt)
                 .setUV(0, 0, 256, 28)
                 .setIsAnim(true)

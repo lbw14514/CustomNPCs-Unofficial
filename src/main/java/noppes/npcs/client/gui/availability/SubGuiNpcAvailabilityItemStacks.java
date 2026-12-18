@@ -111,11 +111,11 @@ public class SubGuiNpcAvailabilityItemStacks
         int lId = 0;
         // title
         addLabel(lId++, x - 1, y - 12, "availability.available.8")
-                .setSize(imageWidth - 12, 12)
+                .withSize(imageWidth - 12, 12)
                 .setCenter(imageWidth - 12);
         // exit
         addButton(66, guiLeft + imageWidth / 2 - 35, guiTop + 189, "gui.done")
-                .setSize(70, 18)
+                .withSize(70, 18)
                 .setHoverTexts("hover.back");
         // data
         List<Component> list = new ArrayList<>();
@@ -157,19 +157,19 @@ public class SubGuiNpcAvailabilityItemStacks
         addLabel(lId++, x + 1, y, "gui.ignoreDamage")
                 .setSize(60, 12);
         addYesNo(0, x, y += 10, aData != null && aData.ignoreDamage)
-                .setSize(50, 14)
+                .withSize(50, 14)
                 .setHoverTexts("gui.ignoreDamage." + (aData != null && aData.ignoreDamage ? 1 : 0));
         // ignore nbt
         addLabel(lId++, x + 1, y += 15, "gui.ignoreNBT")
                 .setSize(60, 12);
         addYesNo(1, x, y += 10, aData != null && aData.ignoreNBT)
-                .setSize(50, 14)
+                .withSize(50, 14)
                 .setHoverTexts("gui.ignoreNBT." + (aData != null && aData.ignoreNBT ? 1 : 0));
         // type
         addLabel(lId++, x + 1, y += 15, "gui.type")
                 .setSize(60, 12);
         addButton(2, x, y + 10, "availability." + (aData == null ? "always" : aData.type.name().toLowerCase()))
-                .setSize(50, 14)
+                .withSize(50, 14)
                 .setHoverTexts("availability.hover.stack.type." + (aData == null ? "always" : aData.type.name().toLowerCase()));
         // id slot
         addLabel(lId, x + 20, y + 31, "ID: " + cont.slot.getSlotIndex())

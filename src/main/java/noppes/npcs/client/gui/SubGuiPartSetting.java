@@ -233,7 +233,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
         int x1 = guiLeft + w + 8;
         int y = guiTop + 5;
         addButton(66, guiLeft + imageWidth - 24, y, "x")
-                .setSize(20, 20)
+                .withSize(20, 20)
                 .setHoverTexts("hover.back");
         if (data instanceof ModelEyeData eyeData) {
             int x2 = guiLeft + 56;
@@ -258,7 +258,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
                             @Override
                             public void preColor(int colorIn) {  }
                         })))
-                        .setSize(50, 20)
+                        .withSize(50, 20)
                         .setColor(color));
                 y += 50;
             }
@@ -281,7 +281,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             addLabel(lId++, x0, y + 5, "eye.pupil").setSize(48, 10);
             addButton(26, x2, y, true, eyeData.eyeSize, "gui.normal", "gui.big").setSize(100, 20);
             addButton(27, x3, y, true, eyeData.mirror ? 1 : 0, "gui.normal", "gui.mirror")
-                    .setSize(100, 20)
+                    .withSize(100, 20)
                     .setIsVisible(eyeData.glint || eyeData.skinType == 1 || eyeData.skinType == 2);
             addLabel(lId++, x0, (y += 25) + 5, "gui.position").setSize(48, 10);
             addButton(29, x2, y, true, eyeData.eyePos.y + 2,
@@ -309,14 +309,14 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
                         @Override
                         public void preColor(int colorIn) {  }
                     })))
-                    .setSize(50, 20)
+                    .withSize(50, 20)
                     .setColor(browColor));
             addButton(35, x3 + 55, y, true, (int) (eyeData.browThickness.y * 10.0f), "gui.disabled", "1", "2", "3", "4", "5", "6", "7", "8")
                     .setSize(70, 20);
             addLabel(lId++, x0, (y += 25) + 5, "eye.blink").setSize(48, 10);
             addYesNo(37, x2, y, eyeData.disableBlink).setSize(50, 20);
             addLabel(lId, x3 - 50, y + 5, "eye.lid")
-                    .setSize(48, 10)
+                    .withSize(48, 10)
                     .setIsVisible(!eyeData.disableBlink);
             int lidColor = ColorUtil.rgbToColor(eyeData.lidColor);
             StringBuilder str2 = new StringBuilder(Integer.toHexString(lidColor));
@@ -334,13 +334,13 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
                         @Override
                         public void preColor(int colorIn) {  }
                     })))
-                    .setSize(50, 20)
+                    .withSize(50, 20)
                     .setColor(lidColor)
                     .setIsVisible(!eyeData.disableBlink));
             return;
         }
         addCheckBox(3, guiLeft + 118, y, null, null, SubGuiTextureSelection.dark)
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setHoverTexts("texture.hover.dark");
         if (part.disableCustomTextures) { return; }
         y = guiTop + 112;

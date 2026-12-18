@@ -64,7 +64,7 @@ public class SubGuiNpcMeleeProperties extends GuiBasic implements ITextfieldList
       addLabel(5, guiLeft + 5, guiTop + 135, "stats.meleeeffect");
       int effect = stats.getEffectType();
       addButton(5, guiLeft + 85, guiTop + 130, true, effect, potionNames)
-              .setSize(100, 20)
+              .withSize(100, 20)
               .setHoverTexts("stats.hover.attack.effects");
       if (stats.getEffectType() != 0) {
          addLabel(6, guiLeft + 5, guiTop + 165, "gui.time");
@@ -76,12 +76,12 @@ public class SubGuiNpcMeleeProperties extends GuiBasic implements ITextfieldList
             Object[] numbs = new Object[11];
             for (int i = 0; i < 11; i++) { numbs[i] = i; }
             addButton(7, guiLeft + 85, guiTop + 190, true, stats.getEffectStrength(), numbs)
-                    .setSize(52, 20)
+                    .withSize(52, 20)
                     .setHoverTexts("stats.hover.effect.power");
          }
       }
       addButton(66, guiLeft + 164, guiTop + 192, "gui.done")
-              .setSize(90, 20)
+              .withSize(90, 20)
               .setHoverTexts("hover.back");
    }
 

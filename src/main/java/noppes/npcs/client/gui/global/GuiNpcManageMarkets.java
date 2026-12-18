@@ -320,30 +320,30 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
         int bw = (w - 2) / 3;
         // add market
         addButton(0, x0, y, "gui.add")
-                .setSize(bw, 20)
+                .withSize(bw, 20)
                 .setHoverTexts("market.hover.market.add");
         // del market
         addButton(1, x0 + 2 + bw, y, "gui.remove")
-                .setSize(bw, 20)
+                .withSize(bw, 20)
                 .setIsEnabled(marcetId > 0 && selectedMarcet != null && mData.markets.size() > 1)
                 .setHoverTexts("market.hover.market.del");
         // edit market
         addButton(2, x0 + (2 + bw) * 2, y, "selectServer.edit")
-                .setSize(bw, 20)
+                .withSize(bw, 20)
                 .setIsEnabled(selectedMarcet != null)
                 .setHoverTexts("market.hover.market.settings");
         // add deal
         addButton(3, x2, y, "gui.add")
-                .setSize(bw, 20)
+                .withSize(bw, 20)
                 .setHoverTexts("market.hover.deal.add");
         // del deal
         addButton(4, x2 + 2 + bw, y, "gui.remove")
-                .setSize(bw, 20)
+                .withSize(bw, 20)
                 .setIsEnabled(dealId >= 0 && selectedDeal != null && dataDeals.size() > 1)
                 .setHoverTexts("market.hover.deal.del");
         // edit deal
         addButton(5, x2 + (2 + bw) * 2, y, "selectServer.edit")
-                .setSize(bw, 20)
+                .withSize(bw, 20)
                 .setIsEnabled(selectedDeal != null)
                 .setHoverTexts("market.hover.deal.settings");
         // market tabs
@@ -354,39 +354,39 @@ public class GuiNpcManageMarkets extends GuiNPCInterface2
             i++;
         }
         addButton(6, x1, y, true, tabSelect, tabs)
-                .setSize(w, 20)
+                .withSize(w, 20)
                 .setHoverTexts("market.hover.section");
         // work buttons
         int x3 = x2 - 43;
         y = guiTop + 44;
         // add
         addButton(7, x3, y, "<")
-                .setSize(41, 20)
+                .withSize(41, 20)
                 .setIsEnabled(scrollAllDeals.hasSelected())
                 .setHoverTexts("market.hover.add.deal");
         // del
         addButton(8, x3, y += 22, ">")
-                .setSize(41, 20)
+                .withSize(41, 20)
                 .setIsEnabled(scrollDeals.hasSelected())
                 .setHoverTexts("market.hover.del.deal");
         // add all
         addButton(9, x3, y += 22, "<<")
-                .setSize(41, 20)
+                .withSize(41, 20)
                 .setIsEnabled(!scrollAllDeals.getList().isEmpty())
                 .setHoverTexts("market.hover.add.deals");
         // del all
         addButton(10, x3, y += 22, ">>")
-                .setSize(41, 20)
+                .withSize(41, 20)
                 .setIsEnabled(!scrollDeals.getList().isEmpty())
                 .setHoverTexts("market.hover.del.deals");
         // up
         addButton(11, x3, y += 28, Component.literal("↑ ").append(Component.translatable("gui.up")))
-                .setSize(41, 20)
+                .withSize(41, 20)
                 .setIsEnabled(scrollDeals.getSelectedIndex() > 0)
                 .setHoverTexts("hover.up");
         // down
         addButton(12, x3, y + 22, Component.literal("↓ ").append(Component.translatable("gui.down")))
-                .setSize(41, 20)
+                .withSize(41, 20)
                 .setIsEnabled(scrollDeals.getSelectedIndex() >= 0 && scrollDeals.getSelectedIndex() < scrollDeals.getNormalList().size() - 1)
                 .setHoverTexts("hover.down");
     }

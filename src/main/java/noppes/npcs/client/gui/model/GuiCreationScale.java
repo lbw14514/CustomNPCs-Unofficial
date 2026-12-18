@@ -46,7 +46,7 @@ public class GuiCreationScale extends GuiCreationScreenInterface implements ISli
       }
       add(scroll.setPos(guiLeft, guiTop + 46)
               .setUnsortedList(list)
-              .setSize(120, imageHeight - 50)
+              .withSize(120, imageHeight - 50)
               .disabledSearch());
       ModelPartConfig config = playerdata.getPartConfig(selected);
       int x0 = guiLeft + 122;

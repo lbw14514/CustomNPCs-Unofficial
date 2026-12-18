@@ -461,7 +461,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         String hover = "info.item.cloner.empty.0";
         if (parent.frame.parts.containsKey(addPart.parentPart)) { hover = parent.frame.parts.get(addPart.parentPart).name; }
         addButton(0, x, y, true, p, dataPartIDs.keySet())
-                .setSize(83, 12)
+                .withSize(83, 12)
                 .setHoverTexts(Component.translatable("animation.add.part.hover.part.ids", Component.translatable(hover).getString()));
         addTextField(1, x + 83 + 2, y, 35, 12, "" + addPart.parentPart)
                 .setMinMaxDefault(-1, Integer.MAX_VALUE, addPart.parentPart)
@@ -469,7 +469,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         // model type
         addLabel(lId++, x + 1, (y += 24) - 10, Component.translatable("gui.model").append(":"));
         addButton(3, x, y, false, typeModel, "gui.normal", "gui.obj")
-                .setSize(50, 10)
+                .withSize(50, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -478,7 +478,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         // part type
         addLabel(lId++, x + 56, y - 10, Component.translatable("gui.type").append(":"));
         addButton(4, x + 55, y, false, typePart, "gui.normal", "gui.joint")
-                .setSize(50, 10)
+                .withSize(50, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -581,7 +581,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("animation.add.part.hover.rot", "Z");
         // only
         addButton(1, workU + workS / 2 - 25, workV + workS + 1, false, onlyPart ? 1 : 0, "gui.normal", "gui.only")
-                .setSize(50, 10)
+                .withSize(50, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -589,7 +589,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("animation.add.part.hover.only");
         // back color
         addButton(2, workU + 2, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setColor(GuiNpcAnimation.backColor == 0xFF000000 ?  new Color(0xFF00FFFF).getRGB() :  new Color(0xFF008080).getRGB())
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
@@ -598,7 +598,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("animation.hover.color");
         // reset scale
         addButton(18, workU + workS - 10, workV + 2, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -606,7 +606,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("animation.hover.reset.scale");
         // reset pos
         addButton(19, workU + 2, workV + workS - 10, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -614,7 +614,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("animation.hover.reset.pos");
         // reset rot
         addButton(20, workU + workS - 10, workV + workS - 10, "")
-                .setSize(8, 8)
+                .withSize(8, 8)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -622,7 +622,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("animation.hover.reset.rot");
         // exit
         addButton(66, guiLeft + 5, guiTop + imageHeight - 15, "gui.back")
-                .setSize(50, 10)
+                .withSize(50, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -630,7 +630,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                 .setHoverTexts("hover.back");
         // done
         addButton(65, guiLeft + imageWidth - 54, guiTop + imageHeight - 15, "gui.done")
-                .setSize(50, 10)
+                .withSize(50, 10)
                 .setTexture(ANIMATION_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)

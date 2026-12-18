@@ -231,7 +231,7 @@ public class GuiNpcAnimation extends GuiNPCInterface
         int x = guiLeft + 8;
         int y = guiTop + 14;
         if (scrollType == null) {
-            scrollType = addScroll(0).setSize(120, 198)
+            scrollType = addScroll(0).withSize(120, 198)
                     .setUnsortedList(new ArrayList<>(dataType.keySet()))
                     .setHoverTexts(typeHovers);
         }
@@ -281,7 +281,7 @@ public class GuiNpcAnimation extends GuiNPCInterface
             i++;
         }
         if (scrollAnimations == null) {
-            scrollAnimations = addScroll(1).setSize(120, 198)
+            scrollAnimations = addScroll(1).withSize(120, 198)
                     .setHoverTexts("animation.hover.anim.list");
         }
         add(scrollAnimations.setPos(x, y)
@@ -315,26 +315,26 @@ public class GuiNpcAnimation extends GuiNPCInterface
                 .setSize(120, 10);
         // create
         addButton(0, x, y, "markov.generate")
-                .setSize(60, 20)
+                .withSize(60, 20)
                 .setHoverTexts("animation.hover.anim.create");
         // back color
         addButton(4, x + 148, y, false, backColor == 0xFF000000 ? 0 : 1, "b", "w")
-                .setSize(10, 10)
+                .withSize(10, 10)
                 .setHoverTexts("animation.hover.color");
         // copy
         addButton(1, x, y += 22, "gui.copy")
-                .setSize(60, 20)
+                .withSize(60, 20)
                 .setIsEnabled(anim != null)
                 .setHoverTexts("animation.hover.anim.copy");
         // del
         boolean isOP = anim != null && !anim.immutable;
         addButton(2, x, y += 22, "gui.remove")
-                .setSize(60, 20)
+                .withSize(60, 20)
                 .setIsEnabled(isOP)
                 .setHoverTexts("animation.hover.anim.del");
         // edit
         addButton(3, x, y + 22, "gui.edit")
-                .setSize(60, 20)
+                .withSize(60, 20)
                 .setIsEnabled(isOP || player.getName().getString().startsWith("BetaZavr"))
                 .setHoverTexts("animation.hover.anim.edit");
         resetAnimation();

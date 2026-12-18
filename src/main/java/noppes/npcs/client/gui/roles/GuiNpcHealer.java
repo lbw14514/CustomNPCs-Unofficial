@@ -149,7 +149,7 @@ public class GuiNpcHealer
       addLabel(3, x0, (y += 22) + 5, "beacon.affect")
               .setSize(100, 10);
       addButton(1, x1 - 39, y, false, type, "faction.friendly", "faction.unfriendly", "spawner.all")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts(Component.translatable("beacon.hover.type").append(toall));
       addLabel(4, x2, y + 5, "beacon.amplifier")
               .setSize(100, 10);
@@ -160,23 +160,23 @@ public class GuiNpcHealer
               .setMinMaxDefault(1, 4, 1)
               .setHoverTexts(Component.translatable("beacon.hover.power", lv).append(toall));
       addButton(11, guiLeft + 177, (y -= 165), ">")
-              .setSize(61, 20)
+              .withSize(61, 20)
               .setIsEnabled(options.hasSelected())
               .setHoverTexts("hover.add.element");
       addButton(12, guiLeft + 177, (y += 22), "<")
-              .setSize(61, 20)
+              .withSize(61, 20)
               .setIsEnabled(configured.hasSelected())
               .setHoverTexts("hover.del.element");
       addButton(13, guiLeft + 177, (y += 44), ">>")
-              .setSize(61, 20)
+              .withSize(61, 20)
               .setIsEnabled(!potions.isEmpty())
               .setHoverTexts("hover.add.all.element");
       addButton(14, guiLeft + 177, (y += 22), "<<")
-              .setSize(61, 20)
+              .withSize(61, 20)
               .setIsEnabled(!displays.isEmpty())
               .setHoverTexts("hover.del.all.element");
       addButton(0, guiLeft + 177, y + 33, "gui.edit")
-              .setSize(61, 20)
+              .withSize(61, 20)
               .setIsEnabled(configured.hasSelected())
               .setHoverTexts("beacon.hover.edit.element");
    }

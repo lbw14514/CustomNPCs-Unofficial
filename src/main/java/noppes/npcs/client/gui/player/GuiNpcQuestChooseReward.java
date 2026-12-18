@@ -44,7 +44,7 @@ public class GuiNpcQuestChooseReward extends GuiNPCInterface {
             addButton(entry.getKey() + 1, x + (entry.getKey() % 9) * 18,
                     y + ((int) Math.floor(entry.getKey() / 9.0f) * 18),
                     "")
-                    .setSize(18, 18)
+                    .withSize(18, 18)
                     .setTexture(SLOT)
                     .setUV(7, 112, 18, 18)
                     .setStacks(entry.getValue())

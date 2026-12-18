@@ -63,7 +63,7 @@ public class SubGuiEditIngredients extends GuiBasic {
         addLabel(0, guiLeft + 8, guiTop + 5, "gui.recipe.del")
                 .setSize(imageWidth - 16, 10);
         addButton(66, guiLeft + 57, guiTop + 54, "gui.done")
-                .setSize(60, 20)
+                .withSize(60, 20)
                 .setHoverTexts("hover.back");
     }
 

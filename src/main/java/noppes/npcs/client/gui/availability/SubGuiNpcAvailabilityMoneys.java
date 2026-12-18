@@ -69,7 +69,7 @@ public class SubGuiNpcAvailabilityMoneys extends GuiNPCInterface implements ITex
         }
         // title
         addLabel(lId++, x0 - 2, y, "availability.available.9")
-                .setSize(imageWidth - 8, 12)
+                .withSize(imageWidth - 8, 12)
                 .setCenter(imageWidth - 12);
         // money
         addLabel(lId++, x0, y += 16, Component.translatable("gui.money").append(":"))
@@ -79,7 +79,7 @@ public class SubGuiNpcAvailabilityMoneys extends GuiNPCInterface implements ITex
                 .setHoverTexts("availability.hover.money.value");
         if (dataM != null) { getTextField(0).setValue(""); }
         addButton(0, x1, y, false, m, types)
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("availability.hover.money.type");
         // donat
         addLabel(lId, x0, y += 24, Component.translatable("gui.donat").append(":"))
@@ -89,11 +89,11 @@ public class SubGuiNpcAvailabilityMoneys extends GuiNPCInterface implements ITex
                 .setHoverTexts("availability.hover.donat.value");
         if (dataD != null) { getTextField(1).setValue(""); }
         addButton(1, x1, y, false, d, types)
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("availability.hover.money.type");
         // exit
         addButton(66, x0, guiTop + imageHeight - 26, "gui.back")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("hover.back");
     }
 

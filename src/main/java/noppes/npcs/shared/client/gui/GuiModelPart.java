@@ -198,12 +198,12 @@ public class GuiModelPart extends GuiBasic {
         addCheckBox(0, x, y, Component.empty(), null, selected)
                 .setSize(12, 12);
         addButton(1, x, y += 13, Component.empty())
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setHoverTexts("hover.set.color")
                 .setTexture(resource)
                 .setUV(98, 0, 24, 24);
         addButton(2, x, y += 13, Component.empty())
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setHoverTexts("gui.settings")
                 .setTexture(resource)
                 .setUV(144, 0, 21, 21);
@@ -211,7 +211,7 @@ public class GuiModelPart extends GuiBasic {
             Object[] variants = new Object[all.size()];
             for (int i = 0; i < all.size(); i++) { variants[i] = i + 1; }
             addButton(3, x - 24, y + 27, true, 0, variants)
-                    .setSize(36, 12)
+                    .withSize(36, 12)
                     .setHoverTexts("part.hover.variant");
         }
     }

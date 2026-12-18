@@ -478,7 +478,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       ceilHeight = (int) Math.floor(((float) imageHeight - 36.0f) / 24.0f);
       // gm buttons
       addButton(2, invPosX, invPosY - 22, "remote.reset")
-              .setSize(76, 20)
+              .withSize(76, 20)
               .setIsVisible(player.isCreative())
               .setHoverTexts("market.hover.reset");
       // section tabs
@@ -609,7 +609,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       int y = imageHeight - 45;
       boolean enableBuy = selectDealData != null && selectDealData.deal != null && selectDealData.deal.getType() != 1;
       GuiButtonNop buyButton = addButton(0, x, y, Component.literal("   ").append(Component.translatable("gui.buy")))
-              .setSize(scrollWidth - 5, 20)
+              .withSize(scrollWidth - 5, 20)
               .setTexture(BUTTONS)
               .setUV(0, 144, 128, 20)
               .setIsEnabled(enableBuy);
@@ -636,7 +636,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       // sell
       boolean enableSell = selectDealData != null && selectDealData.deal != null  && selectDealData.deal.getType() != 0;
       GuiButtonNop sellButton = addButton(1, x, y + 20, Component.translatable("gui.sell").append("   "))
-              .setSize(scrollWidth - 5, 20)
+              .withSize(scrollWidth - 5, 20)
               .setTexture(BUTTONS)
               .setUV(128, 144, 128, 20)
               .setIsEnabled(enableSell);
@@ -699,7 +699,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
       add(new TradeButtonBiDirectional(this, 6, y, scrollWidth - 5));
       addCheckBox(11, 3, 3, "type.id", "N", isIdSort)
-              .setSize(26, 12)
+              .withSize(26, 12)
               .setHoverTexts(Component.translatable("hover.sort", Component.translatable("market.deals").getString(), Component.translatable(isIdSort ? "type.id" : "gui.name")));
       add(new MarcetTextField(this, 28, imageHeight - 19, scrollWidth - 31)
                  .setHoverTexts("market.hover.is.search"));

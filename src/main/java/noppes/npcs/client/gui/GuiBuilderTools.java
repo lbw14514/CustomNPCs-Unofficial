@@ -178,7 +178,7 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
                     .setHoverTexts(hover);
         }
         addButton(1, guiLeft + 120, y += 18, true, builder.facing, "builder.fasing.0", "builder.fasing.1", "builder.fasing.2")
-                .setSize(99, 20)
+                .withSize(99, 20)
                 .setHoverTexts("builder.hover.fasing");
         double[] vs = new double[10];
         double total = 0;
@@ -206,11 +206,11 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
         }
         if (type < 3) {
             addCheckBox(5, guiLeft + 120, y + 22, "block.minecraft.air", null, builder.addAir)
-                    .setSize(99, 15)
+                    .withSize(99, 15)
                     .setHoverTexts("schematic.air");
             if (type == 2) {
                 addCheckBox(6, guiLeft + 172, guiTop + 145, "drop.type.all", null, builder.replaceAir)
-                        .setSize(70, 15)
+                        .withSize(70, 15)
                         .setHoverTexts("schematic.replace");
             }
         }

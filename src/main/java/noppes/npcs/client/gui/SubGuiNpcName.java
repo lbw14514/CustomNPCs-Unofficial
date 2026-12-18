@@ -29,22 +29,22 @@ public class SubGuiNpcName extends GuiBasic implements ITextfieldListener, IGuiD
       int x = guiLeft + 4;
       int y = guiTop + 4;
       addButton(66, guiLeft + imageWidth - 24, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("hover.back");
       addTextField(0, x, y += 50, 226, 20, display.getName())
               .setHoverTexts("display.hover.name");
       addButton(1, x, y += 22, true, display.getMarkovGeneratorId(),
               "markov.roman.name", "markov.japanese.name", "markov.slavic.name", "markov.welsh.name", "markov.sami.name",
               "markov.oldNorse.name", "markov.ancientGreek.name", "markov.aztec.name", "markov.classicCNPCs.name", "markov.spanish.name")
-              .setSize(200, 20)
+              .withSize(200, 20)
               .setHoverTexts("display.hover.group.name");
       addButton(2, x + 60, y += 22, true, display.getMarkovGender(),
               "markov.gender.either", "markov.gender.male", "markov.gender.female")
-              .setSize(120, 20)
+              .withSize(120, 20)
               .setHoverTexts("display.hover.group.either");
       addLabel(2, x + 1, y + 5, "markov.gender.name");
       addButton(3, x, y + 42, "markov.generate")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setHoverTexts("display.hover.random.name");
    }
 

@@ -198,7 +198,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         }
         scroll.setCustomFont(UtilYDE.FONT)
                 .setPos(leftTab.getX() + 2, leftTab.getY() + 14)
-                .setSize(leftTab.imageWidth - 4, leftTab.imageHeight / 2 - 34)
+                .withSize(leftTab.imageWidth - 4, leftTab.imageHeight / 2 - 34)
                 .setNormalList(categories)
                 .setSelected(selectedCategory);
         scroll.border = YDEController.windowLineColor;
@@ -217,7 +217,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                 .setIsAnim(true)
                 .setUV(0, 0, 200, 20)
                 .setColor(YDEController.textColor)
-                .setSize(40, 16)
+                .withSize(40, 16)
                 .setIsEnabled(scroll.hasSelected());
         leftTab.addButton(2, 88, leftTab.imageHeight / 2 - 18, "gui.edit")
                 .setCustomFont(UtilYDE.FONT)
@@ -226,7 +226,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                 .setIsAnim(true)
                 .setUV(0, 0, 200, 20)
                 .setColor(YDEController.textColor)
-                .setSize(70, 16)
+                .withSize(70, 16)
                 .setIsEnabled(scroll.hasSelected());
         if (helper == null) { helper = addScroll(25).setIsVisible(false); }
         helper.setCustomFont(UtilYDE.FONT)
@@ -598,7 +598,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                 Component ignore = Component.literal(ig.toString()).withStyle(ChatFormatting.GRAY);
                 List<Component> list = Lists.newArrayList(h0, h1, h2, h5, ignore, h3, h4);
                 helper.setPos((int) (xMouse - w - 5), (int) (yMouse + 5))
-                        .setSize(w + 2, (UtilYDE.FONT.getHeight() + 4) * list.size() + 4)
+                        .withSize(w + 2, (UtilYDE.FONT.getHeight() + 4) * list.size() + 4)
                         .setIsEnabled(false)
                         .setIsVisible(true)
                         .setUnsortedList(list)
@@ -1499,7 +1499,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
             List<Component> list = Lists.newArrayList(h0, h1, h2, h3, ignore, h5);
             helper.setPos(x, y)
-                    .setSize(w0 + 2, (UtilYDE.FONT.getHeight() + 4) * list.size() + 4)
+                    .withSize(w0 + 2, (UtilYDE.FONT.getHeight() + 4) * list.size() + 4)
                     .setIsEnabled(true)
                     .setIsVisible(true)
                     .setUnsortedList(list)
@@ -1604,7 +1604,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         .setIsAnim(true)
                         .setUV(0, 80, 200, 20)
                         .setColor(YDEController.textColor)
-                        .setSize(50, h0)
+                        .withSize(50, h0)
                         .setIsFocused(tabId == 0);
                 rightTab.yde_scroll.addTopButton(1, 0, 0, "availability.available")
                         .setIsEnabled(rightTab.yde_scroll.availability != null)
@@ -1614,7 +1614,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         .setIsAnim(true)
                         .setUV(0, 80, 200, 20)
                         .setColor(YDEController.textColor)
-                        .setSize(50, h0)
+                        .withSize(50, h0)
                         .setIsFocused(tabId == 1);
                 rightTab.yde_scroll.addTopButton(2, 0, 0, "mailbox.write")
                         .setCustomFont(UtilYDE.FONT)
@@ -1623,7 +1623,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         .setIsAnim(true)
                         .setUV(0, 80, 200, 20)
                         .setColor(YDEController.textColor)
-                        .setSize(50, h0)
+                        .withSize(50, h0)
                         .setIsFocused(tabId == 2);
                 if (tabId == 0) {
                     // title
@@ -1649,7 +1649,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         .setIsAnim(true)
                         .setUV(0, 80, 200, 20)
                         .setColor(YDEController.textColor)
-                        .setSize(50, h0)
+                        .withSize(50, h0)
                         .setIsFocused(tabId == 0);
                 rightTab.yde_scroll.addTopButton(1, 0, 0, "availability.available")
                         .setIsEnabled(rightTab.yde_scroll.availability != null)
@@ -1659,7 +1659,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         .setIsAnim(true)
                         .setUV(0, 80, 200, 20)
                         .setColor(YDEController.textColor)
-                        .setSize(50, h0)
+                        .withSize(50, h0)
                         .setIsFocused(tabId == 1);
                 if (tabId == 0) {
                     // title
@@ -1690,7 +1690,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                             .setColor(YDEController.textColor)
                             .setSize(w - 2, h);
                     rightTab.yde_scroll.addButton(4, x, y += h, color)
-                            .setSize(w / 3 * 2, h)
+                            .withSize(w / 3 * 2, h)
                             .setTexture(YDE_BUTTONS)
                             .setDefBack(false)
                             .setIsAnim(true)
@@ -1704,7 +1704,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                             .setColor(YDEController.textColor)
                             .setSize(w - 2, h);
                     rightTab.yde_scroll.addButton(5, x, y += h, false, yde_option.option.optionType.get(), SubGuiNpcDialogOption.options)
-                            .setSize(w / 3 * 2, h)
+                            .withSize(w / 3 * 2, h)
                             .setTexture(YDE_BUTTONS)
                             .setDefBack(false)
                             .setIsAnim(true)
@@ -1722,7 +1722,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                             .setColor(YDEController.textColor)
                             .setSize(w - 2, h);
                     rightTab.yde_scroll.addButton(3, 5, y += h, false, yde_option.option.iconId, list.toArray(new Object[0]))
-                            .setSize(h * 2, h * 2)
+                            .withSize(h * 2, h * 2)
                             .setTexture(GuiDialogInteract.icons.get(yde_option.option.iconId))
                             .setDefBack(true)
                             .setUV(0, 0, 256, 256)
@@ -1759,7 +1759,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         if (del != null) { yde_option.option.dialogs.remove(del); }
                         GuiCustomScrollNop scroll = rightTab.yde_scroll.addScroll(3)
                                 .disabledSearch()
-                                .setSize(129, 100)
+                                .withSize(129, 100)
                                 .setPos(rightTab.yde_scroll.guiLeft + 1, rightTab.yde_scroll.guiTop + (y += h))
                                 .setHoverScale(guiScale, 1.0f)
                                 .setUnsortedList(keys)
@@ -1769,7 +1769,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         x = scroll.width + 2;
                         int wB = scroll.height / 2;
                         rightTab.yde_scroll.addButton(9, x, y, "↑")
-                                .setSize(h, wB)
+                                .withSize(h, wB)
                                 .setTexture(YDE_VERT_BUTTONS)
                                 .setDefBack(false)
                                 .setIsAnim(true)
@@ -1779,7 +1779,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                                 .setHoverTexts("dialog.option.hover.up");
                         // down
                         rightTab.yde_scroll.addButton(10, x, y + wB, "↓")
-                                .setSize(h, scroll.height - wB)
+                                .withSize(h, scroll.height - wB)
                                 .setTexture(YDE_VERT_BUTTONS)
                                 .setDefBack(false)
                                 .setIsAnim(true)
@@ -1795,7 +1795,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         x = 1;
                         wB = (int) ((float) UtilYDE.FONT.width(addC) / (float) tB * 125.0f);
                         rightTab.yde_scroll.addButton(6, x, y += scroll.height + 1, "gui.add")
-                                .setSize(wB, h)
+                                .withSize(wB, h)
                                 .setTexture(YDE_BUTTONS)
                                 .setDefBack(false)
                                 .setIsAnim(true)
@@ -1806,7 +1806,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         x += wB;
                         wB = (int) ((float) UtilYDE.FONT.width(removeC) / tB * 129.0f);
                         rightTab.yde_scroll.addButton(7, x, y, "gui.remove")
-                                .setSize(wB, h)
+                                .withSize(wB, h)
                                 .setTexture(YDE_BUTTONS)
                                 .setDefBack(false)
                                 .setIsAnim(true)
@@ -1817,7 +1817,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                         //  edit
                         x += wB;
                         rightTab.yde_scroll.addButton(8, x, y, "gui.edit")
-                                .setSize(tB - wB, h)
+                                .withSize(tB - wB, h)
                                 .setTexture(YDE_BUTTONS)
                                 .setDefBack(false)
                                 .setIsAnim(true)
@@ -1832,7 +1832,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                                 YDEController.componentLineColor & 0xFFFFFF | 0xC0000000)
                                 .setScale(0.5f));
                         rightTab.yde_scroll.addButton(11, x, y + 2, "availability.available")
-                                .setSize(w / 3 * 2, h)
+                                .withSize(w / 3 * 2, h)
                                 .setTexture(YDE_BUTTONS)
                                 .setDefBack(false)
                                 .setIsAnim(true)
@@ -1911,13 +1911,13 @@ public class GuiYellowDialogEditor extends GuiBasic
         rightTab.yde_scroll.addLabel(lId++, x, y, Component.translatable("availability.available"))
                 .setCustomFont(UtilYDE.FONT)
                 .setColor(YDEController.textColor)
-                .setSize(w - 2, h)
+                .withSize(w - 2, h)
                 .setAlignCenter();
         y += h + 4;
 
         // Dialog
         rightTab.yde_scroll.addButton(100, x, y, "availability.selectdialog")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1929,7 +1929,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Quest
         rightTab.yde_scroll.addButton(101, x, y, "availability.selectquest")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1941,7 +1941,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Faction
         rightTab.yde_scroll.addButton(102, x, y, "availability.selectfaction")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1953,7 +1953,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Stack
         rightTab.yde_scroll.addButton(103, x, y, "availability.stack")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1965,7 +1965,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Money
         rightTab.yde_scroll.addButton(104, x, y, "availability.currency")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1977,7 +1977,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Scoreboard
         rightTab.yde_scroll.addButton(105, x, y, "availability.selectscoreboard")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -1989,7 +1989,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Names
         rightTab.yde_scroll.addButton(106, x, y, "availability.selectnames")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -2001,7 +2001,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // StoredData
         rightTab.yde_scroll.addButton(107, x, y, "availability.storeddata")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -2013,7 +2013,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // Region
         rightTab.yde_scroll.addButton(108, x, y, "availability.region")
-                .setSize(w, h)
+                .withSize(w, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -2028,7 +2028,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         int x1 = x + wB + 2;
         int x2 = x1 + 42;
         rightTab.yde_scroll.addLabel(lId++, x, y, Component.translatable("availability.daytime"))
-                .setSize(wB, h)
+                .withSize(wB, h)
                 .setCustomFont(UtilYDE.FONT)
                 .setColor(YDEController.textColor);
         y += h;
@@ -2039,7 +2039,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         rightTab.yde_scroll.addButton(109, x, y, false, dayType,
                         "availability.own", "availability.always", "availability.night", "availability.day")
-                .setSize(wB, h)
+                .withSize(wB, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -2084,7 +2084,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         rightTab.yde_scroll.addButton(114, x, y, false, av.healthType,
                         "availability.always", "availability.bigger", "availability.smaller")
-                .setSize(wB, h)
+                .withSize(wB, h)
                 .setTexture(YDE_BUTTONS)
                 .setDefBack(false)
                 .setIsAnim(true)
@@ -2094,7 +2094,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                 .setHoverTexts("availability.hover.health.type");
 
         rightTab.yde_scroll.addSlider(115, x1, y, av.health / 100.0f)
-                .setSize(82, h)
+                .withSize(82, h)
                 .setIsVisible(av.healthType != 0)
                 .setCustomFont(UtilYDE.FONT)
                 .setHoverTexts("availability.hover.health");
@@ -2102,7 +2102,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
         // GM Only checkbox
         GuiCheckBoxNop checkBox = rightTab.yde_scroll.addCheckBox(113, x, y, "availability.type.only.gm", "availability.type.only.gm.false", av.getGMOnly());
-        checkBox.setSize(w, h)
+        checkBox.withSize(w, h)
                 .setCustomFont(UtilYDE.FONT);
         checkBox.setColor(CustomNpcs.MainColor.getRGB(), false);
     }

@@ -223,7 +223,7 @@ public class GuiConfigEntries extends GuiBasic
             }
             if (configElement.isArray()) {
                 addButton(id * 4, valueX, hE, configElement.getTextValue())
-                        .setSize(viewWidth, hW)
+                        .withSize(viewWidth, hW)
                         .setShowShadow(false)
                         .setHoverTexts(hover);
             }
@@ -278,16 +278,16 @@ public class GuiConfigEntries extends GuiBasic
             }
             if (owningScreen.titleLine2 == null) {
                 addLabel(id, labelX, hL, configElement.getLabel())
-                        .setSize(viewWidth, 12)
+                        .withSize(viewWidth, 12)
                         .setColor(configElement.prop.type().equalsIgnoreCase("client") ? 0xD0CF90 :
                                 configElement.prop.type().equalsIgnoreCase("server") ? 0xB090d0 : 0x90D0CF)
                         .setHoverTexts(hover);            }
             addButton(id * 4 + 2, controlX, hE, "↶")
-                    .setSize(hW, hW)
+                    .withSize(hW, hW)
                     .setIsEnabled(!configElement.isDefault())
                     .setHoverTexts("fml.configgui.tooltip.resetToDefault");
             addButton(id * 4 + 3, resetX, hE, "☄")
-                    .setSize(hW, hW)
+                    .withSize(hW, hW)
                     .setIsEnabled(configElement.isChanged())
                     .setHoverTexts("fml.configgui.tooltip.undoChanges");
             id++;
@@ -343,7 +343,12 @@ public class GuiConfigEntries extends GuiBasic
     public GuiConfigEntries setCustomFont(ClientProxy.FontContainer font) { return this; }
 
     @Override
-    public void setSize(int widthIn, int heightIn) {
+    public GuiConfigEntries withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
+   public void setSize(int widthIn, int heightIn) {
         width = widthIn;
         height = heightIn;
    }

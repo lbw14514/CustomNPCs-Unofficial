@@ -66,7 +66,7 @@ public class SubGuiDropValueNbt  extends GuiNPCInterface implements ITextfieldLi
         addLabel(lId++, x, y - 10, Component.translatable("drop.tag.type",
                 name,
                 Component.translatable("tag.type." + t).getString()))
-                .setSize(162, 10)
+                .withSize(162, 10)
                 .setHoverTexts("drop.hover.tag.name");
         // path
         addTextField(93, x, y, 163, 14, tag.getPath())
@@ -99,7 +99,7 @@ public class SubGuiDropValueNbt  extends GuiNPCInterface implements ITextfieldLi
             if (tagIds[i].equals("tag.type." + tag.getType())) { posId = i; }
         }
         addButton(90, x + 82, y, true, posId, tagIds)
-                .setSize(80, 16)
+                .withSize(80, 16)
                 .setHoverTexts(Component.translatable("drop.hover.tag.type", name));
         // list type
         int posListId = 0;
@@ -107,12 +107,12 @@ public class SubGuiDropValueNbt  extends GuiNPCInterface implements ITextfieldLi
             if (tagListIds[i].equals("tag.type." + tag.getTypeList())) { posListId = i; }
         }
         addButton(92, x + 82, y += 18, true, posListId, tagListIds)
-                .setSize(80, 16)
+                .withSize(80, 16)
                 .setIsVisible(t == 9)
                 .setHoverTexts(Component.translatable("drop.hover.tag.listtype", name));
         // done
         addButton(66, x, y, "gui.done")
-                .setSize(80, 16)
+                .withSize(80, 16)
                 .setIsEnabled(check())
                 .setHoverTexts("hover.back");
     }

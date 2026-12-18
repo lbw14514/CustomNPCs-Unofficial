@@ -83,7 +83,7 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
       }
       else { showEntities(); }
       addButton(0, guiLeft + 171, guiTop + 170, "gui.done")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts("hover.exit");
       addButton(1, guiLeft + 171, guiTop + 192, "gui.cancel")
               .setSize(80, 20);

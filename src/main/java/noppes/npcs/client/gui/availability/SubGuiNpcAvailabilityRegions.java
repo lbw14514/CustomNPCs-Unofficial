@@ -76,11 +76,11 @@ public class SubGuiNpcAvailabilityRegions
         boolean isSelect = !select.getString().isEmpty();
         // title
         addLabel(1, x - 1, guiTop + 4, "availability.available.7")
-                .setSize(imageWidth - 8, 12)
+                .withSize(imageWidth - 8, 12)
                 .setCenter(imageWidth - 12);
         // exit
         addButton(66, x, y, "gui.done")
-                .setSize(70, 20)
+                .withSize(70, 20)
                 .setHoverTexts("hover.back");
         // data
         int selID = -1;
@@ -152,13 +152,13 @@ public class SubGuiNpcAvailabilityRegions
         if (isSelect && data.containsKey(select) && availability.regions.containsKey(data.get(scroll.getNormalSelected()))) { aData = availability.regions.get(data.get(scroll.getNormalSelected())); }
         // tp
         addButton(0, x += 73, y, "TP")
-                .setSize(20, 20)
+                .withSize(20, 20)
                 .setIsEnabled(isSelect)
                 .setHoverTexts("hover.teleport");
         // type
         addButton(1, x + 23, y, false, aData == null ? 0 : aData.ordinal() + 1,
                 "gui.disabled", "availability.always", "availability.inside", "availability.outside")
-                .setSize(70, 20)
+                .withSize(70, 20)
                 .setIsEnabled(isSelect)
                 .setHoverTexts("region.hover.available.type");
     }

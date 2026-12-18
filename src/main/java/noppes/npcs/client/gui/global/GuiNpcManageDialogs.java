@@ -153,23 +153,23 @@ public class GuiNpcManageDialogs extends GuiNPCInterface2 implements ICustomScro
       int x = guiLeft + 350, y = guiTop + 8;
       addLabel(3, x + 2, y, "dialog.dialogs");
       addButton(13, x, y += 10, "selectServer.edit")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedDialog.getString().isEmpty())
               .setHoverTexts("manager.hover.dialog.edit", selectedDialog);
       addButton(12, x, y += 17, "gui.remove")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedDialog.getString().isEmpty())
               .setHoverTexts("manager.hover.dialog.del", selectedDialog);
       addButton(11, x, y += 17, "gui.add")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.dialog.add", selectedCategory);
       addButton(10, x, y += 21, "gui.copy")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.dialog.copy", selectedDialog);
       addButton(9, x, y += 17, "gui.paste")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(copyDialog != null)
               .setHoverTexts("manager.hover.dialog.paste." + (copyDialog != null), (copyDialog != null ? copyDialog.getKey() : ""));
       GuiButtonNop checkBox = addCheckBox(14, x, y + 17, "gui.name", "ID", sortByName)
@@ -182,17 +182,17 @@ public class GuiNpcManageDialogs extends GuiNPCInterface2 implements ICustomScro
       addLabel(2, x + 2, y, "gui.categories");
       // edit
       addButton(3, x, y += 10, "selectServer.edit")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.category.edit");
       // del
       addButton(2, x, y += 17, "gui.remove")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setIsEnabled(!selectedCategory.getString().isEmpty())
               .setHoverTexts("manager.hover.category.del");
       // add
       addButton(1, x, y + 17, "gui.add")
-              .setSize(64, 15)
+              .withSize(64, 15)
               .setHoverTexts("manager.hover.category.add");
       if (scrollCategories == null) { scrollCategories = addScroll(0).setSize(170, imageHeight - 3); }
       scrollCategories.setNormalList(new ArrayList<>(categoryData.keySet()));

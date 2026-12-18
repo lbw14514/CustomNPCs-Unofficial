@@ -36,7 +36,7 @@ public class SubGuiNpcCommand extends GuiBasic implements ITextfieldListener {
       addLabel(8, x, y + 15, "dialog.commandoptionplayer").setSize(248, 10);
       // exit
       addButton(66, guiLeft + 82, guiTop + 190, "gui.done")
-              .setSize(98, 20)
+              .withSize(98, 20)
               .setHoverTexts("hover.back");
    }
 

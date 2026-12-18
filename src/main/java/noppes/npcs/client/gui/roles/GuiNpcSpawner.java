@@ -84,31 +84,31 @@ public class GuiNpcSpawner extends GuiNPCInterface2
       Component strAlive = Component.translatable("spawner.hover.sp.0");
       // add
       addButton(1, guiLeft + 5, guiTop + 116, "gui.add")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setHoverTexts(Component.translatable("spawner.hover.add").append(strAlive));
       // del
       addButton(2, guiLeft + 63, guiTop + 116, "gui.remove")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(!isDead && slot >= 0)
               .setHoverTexts(Component.translatable("spawner.hover.del").append(strAlive));
       // edit mode
       addButton(3, guiLeft + 121, guiTop + 116, "advanced.editingmode")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(!isDead && slot >= 0)
               .setHoverTexts(Component.translatable("spawner.hover.change").append(strAlive));
       // up
       addButton(4, guiLeft + 5, guiTop + 138, "type.up")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(!isDead && slot >= 0 && slot >= 1)
               .setHoverTexts(Component.translatable("spawner.hover.up").append(strAlive));
       // down
       addButton(5, guiLeft + 63, guiTop + 138, "type.down")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(!isDead && slot >= 0 && slot < (aliveScroll.getList().size() - 1))
               .setHoverTexts(Component.translatable("spawner.hover.down").append(strAlive));
       // clear
       addButton(6, guiLeft + 121, guiTop + 138, "gui.clear")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(!aliveScroll.getList().isEmpty())
               .setHoverTexts(Component.translatable("spawner.hover.clear").append(strAlive));
       addLabel(4, guiLeft + 6, guiTop + 166, "type.offset");
@@ -132,41 +132,41 @@ public class GuiNpcSpawner extends GuiNPCInterface2
               .setMinMaxDefault(0, 5, set[2])
               .setHoverTexts(Component.translatable("spawner.hover.axis.offset", "Z").append(strAlive));
       addCheckBox(7, guiLeft + 5, guiTop + 176, "spawner.despawn", null, job.getDespawnOnTargetLost(false))
-              .setSize(170, 14)
+              .withSize(170, 14)
               .setHoverTexts(Component.translatable("spawner.hover.des.tr.lost").append(strAlive));
       addLabel(8, guiLeft + 5, guiTop + 195, "spawner.type");
       addButton(8, guiLeft + 63, guiTop + 190, false, job.getSpawnType(false), "spawner.one", "spawner.all", "spawner.random")
-              .setSize(55, 20)
+              .withSize(55, 20)
               .setHoverTexts(Component.translatable("spawner.hover.type.0."+job.getSpawnType(false)).append(strAlive));
       // Dead
       Component strDead = Component.translatable("spawner.hover.sp.1");
       // add
       addButton(9, guiLeft + 180, guiTop + 116, "gui.add")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setHoverTexts(Component.translatable("spawner.hover.add").append(strDead));
       // del
       addButton(10, guiLeft + 238, guiTop + 116, "gui.remove")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(slot >= 0)
               .setHoverTexts(Component.translatable("spawner.hover.del").append(strDead));
       // edit mode
       addButton(11, guiLeft + 296, guiTop + 116, "advanced.editingmode")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(isDead && slot >= 0)
               .setHoverTexts(Component.translatable("spawner.hover.change").append(strDead));
       // up
       addButton(12, guiLeft + 180, guiTop + 138, "type.up")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(isDead && slot >= 0 && slot >= 1)
               .setHoverTexts(Component.translatable("spawner.hover.up").append(strDead));
       // down
       addButton(13, guiLeft + 238, guiTop + 138, "type.down")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(isDead && slot >= 0 && slot < (deadScroll.getList().size() - 1))
               .setHoverTexts(Component.translatable("spawner.hover.down").append(strDead));
       // clear
       addButton(14, guiLeft + 296, guiTop + 138, "gui.clear")
-              .setSize(56, 20)
+              .withSize(56, 20)
               .setIsEnabled(!deadScroll.getList().isEmpty())
               .setHoverTexts(Component.translatable("spawner.hover.clear").append(strDead));
       addLabel(9, guiLeft + 181, guiTop + 166, "type.offset");
@@ -190,19 +190,19 @@ public class GuiNpcSpawner extends GuiNPCInterface2
               .setMinMaxDefault(0, 5, set[2])
               .setHoverTexts(Component.translatable("spawner.hover.axis.offset", "Z").append(strDead));
       addCheckBox(15, guiLeft + 180, guiTop + 176, "spawner.despawn", null, job.getDespawnOnTargetLost(true))
-              .setSize(170, 14)
+              .withSize(170, 14)
               .setHoverTexts(Component.translatable("spawner.hover.des.tr.lost").append(strAlive));
       addLabel(13, guiLeft + 180, guiTop + 195, "spawner.type");
       addButton(16, guiLeft + 238, guiTop + 190, false, job.getSpawnType(true), "spawner.one", "spawner.all", "spawner.random")
-              .setSize(55, 20)
+              .withSize(55, 20)
               .setHoverTexts(Component.translatable("spawner.hover.type.1."+job.getSpawnType(true)).append(strAlive));
       // Both
       Component strBoth = Component.translatable("spawner.hover.sp.2");
       addCheckBox(17, guiLeft + 357, guiTop + 161, "type.exact", null, job.exact)
-              .setSize(98, 14)
+              .withSize(98, 14)
               .setHoverTexts(Component.translatable("spawner.hover.exact").append(strBoth));
       addCheckBox(18, guiLeft + 357, guiTop + 176, "script.update", null, job.resetUpdate)
-              .setSize(98, 14)
+              .withSize(98, 14)
               .setHoverTexts(Component.translatable("spawner.hover.reset").append(strBoth));
       // cooldown
       addLabel(14, guiLeft + 358, guiTop + 132, "spawner.cooldown")

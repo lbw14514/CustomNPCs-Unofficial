@@ -86,19 +86,19 @@ public class SubGuiNpcQuestTypeItem
       addLabel(lId++, x0, y + 2, "quest.takeitems")
               .setSize(113, 10);
       addYesNo(0, x1, y, task.isItemLeave())
-              .setSize(50, 14)
+              .withSize(50, 14)
               .setHoverTexts("quest.hover.edit.item.leave");
       // ignore damage
       addLabel(lId++, x0, (y += 15) + 2, "gui.ignoreDamage")
               .setSize(113, 10);
       addYesNo(1, x1, y, task.isIgnoreDamage())
-              .setSize(50, 14)
+              .withSize(50, 14)
               .setHoverTexts("quest.hover.edit.item.ign.dam");
       // ignore nbt
       addLabel(lId++, x0, (y += 15) + 2, "gui.ignoreNBT")
               .setSize(113, 10);
       addYesNo(2, x1, y, task.isItemIgnoreNBT())
-              .setSize(50, 14)
+              .withSize(50, 14)
               .setHoverTexts("quest.hover.edit.item.ign.nbt");
       // item amount
       addLabel(lId++, x0, (y += 15) + 2, "quest.itemamount")
@@ -126,7 +126,7 @@ public class SubGuiNpcQuestTypeItem
               .setHoverTexts(Component.translatable("quest.hover.compass.pos", "Z").append(compass));
       // tp
       addButton(11, x0 + 150, y - 1, "tp")
-              .setSize(14, 14)
+              .withSize(14, 14)
               .setHoverTexts("hover.teleport");
       // R
       addLabel(lId++, x0, (y += 14) + 2, "R:")
@@ -140,7 +140,7 @@ public class SubGuiNpcQuestTypeItem
       addTextField(15, x0 + 47, y, 101, 12, task.compassEntityName)
               .setHoverTexts(Component.translatable("quest.hover.compass.entity").append(compass));
       addButton(9, x0 + 150, y - 1, "")
-              .setSize(14, 14)
+              .withSize(14, 14)
               .setIsAnim(true)
               .setTexture(GuiBasic.ANIMATION_BUTTONS)
               .setUV(220, 96, 36, 36)
@@ -156,7 +156,7 @@ public class SubGuiNpcQuestTypeItem
               Component.translatable("minecraft:any").getString() :
               (String) dimIDs[p];
       addButton(4, x0 + 29, y - 1, false, p, dimIDs)
-              .setSize(74, 16)
+              .withSize(74, 16)
               .setHoverTexts(Component.translatable("quest.hover.compass.dim", hover).append(compass));
       // region ID
       addLabel(lId, x0 + 105, y + 2, "P:")
@@ -166,15 +166,15 @@ public class SubGuiNpcQuestTypeItem
               .setHoverTexts(Component.translatable("quest.hover.compass.reg", task.regionID).append(compass));
       // set player pos
       addButton(10, x0 + 147, y - 1, "S")
-              .setSize(16, 16)
+              .withSize(16, 16)
               .setHoverTexts(Component.translatable("quest.hover.compass.set").append(compass));
       // exit
       addButton(66, x0, y = guiTop + imageHeight - 25, "gui.back")
-              .setSize(40, 20)
+              .withSize(40, 20)
               .setHoverTexts("hover.back");
       // mini map point
       addCheckBox(5, x0 + 42, y + 2, "quest.set.minimap.point", null, task.isSetPointOnMiniMap())
-              .setSize(imageWidth - 52, 16)
+              .withSize(imageWidth - 52, 16)
               .setHoverTexts("quest.hover.set.minimap.point");
    }
 

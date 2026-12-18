@@ -88,7 +88,7 @@ public class SubGuiNpcRangeProperties extends GuiBasic implements ITextfieldList
       addTextField(7, x1, y, 100, 20, ranged.getSound(0))
               .setHoverTexts("stats.hover.sound.shot");
       addButton(7, x4, y, "mco.template.button.select")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("hover.set");
       addLabel(lId++, x0, y + 5, "stats.firesound").setSize(73, 12);
       // hitting sound
@@ -96,7 +96,7 @@ public class SubGuiNpcRangeProperties extends GuiBasic implements ITextfieldList
       addTextField(11, x1, y, 100, 20, ranged.getSound(1))
               .setHoverTexts("stats.hover.sound.hurt");
       addButton(11, x4, y, "mco.template.button.select")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("hover.set");
       addLabel(lId++, x0, y + 5, "stats.hittingsound").setSize(73, 12);
       // hit sound
@@ -104,7 +104,7 @@ public class SubGuiNpcRangeProperties extends GuiBasic implements ITextfieldList
       addTextField(10, x1, y, 100, 20, ranged.getSound(2))
               .setHoverTexts("stats.hover.sound.live");
       addButton(10, x4, y, "mco.template.button.select")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("hover.set");
       addLabel(lId++, x0, y + 5, "stats.hitsound").setSize(73, 12);
       // aim while shooting
@@ -120,12 +120,12 @@ public class SubGuiNpcRangeProperties extends GuiBasic implements ITextfieldList
                       (ranged.getRange() / 2.0d)));
       if (ranged.getFireType() != 0) { hover.append(Component.translatable("stats.hover.availability.3")); }
       addButton(13, x1 + 20, y, true, ranged.getFireType(), fireType)
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts(hover);
       addLabel(lId, x0, y + 5, "stats.indirect").setSize(73, 12);
       // exit
       addButton(66, x4 + 3, guiTop + 190, "gui.done")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("hover.back");
    }
 

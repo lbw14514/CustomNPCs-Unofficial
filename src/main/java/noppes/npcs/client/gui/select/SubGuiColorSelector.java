@@ -140,12 +140,12 @@ public class SubGuiColorSelector
               .setIsFocused(true)
               .setMaxStringLength(hasAlpha ? 8 : 6);
       addButton(66, guiLeft + 112, guiTop + 198, "gui.done")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("hover.back");
       if (hasAlpha) {
          alpha = ARGB.alpha(color) / 255.0f;
          alphaSlider = addSlider(0, guiLeft + 30, guiTop + 173, alpha)
-                 .setSize(84, 14)
+                 .withSize(84, 14)
                  .setHoverTexts("color.alpha");
          alphaField = addTextField(1, guiLeft + 117, guiTop + 170, 30, 20, "" + ((int) (alpha * 255.0f)))
                  .setMinMaxDefault(0, 255, ((int) (alpha * 255.0f)));

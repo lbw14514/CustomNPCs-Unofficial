@@ -70,15 +70,15 @@ public class GuiPermissionsEdit extends GuiBasic implements ICustomScrollListene
                 .setSize(w - 14, 12);
         int y = guiTop + imageHeight - 25;
         addButton(0, names.getX(), y, "gui.add")
-                .setSize(w / 2 - 1, 20)
+                .withSize(w / 2 - 1, 20)
                 .setIsEnabled(permissions.hasSelected())
                 .setHoverTexts("permission.hover.add");
         addButton(1, names.getX() + w / 2 + 1, y, "gui.remove")
-                .setSize(w / 2 - 1, 20)
+                .withSize(w / 2 - 1, 20)
                 .setIsEnabled(names.hasSelected())
                 .setHoverTexts("permission.hover.del");
         addButton(66, guiLeft + imageWidth - 16, guiTop + 4, "X")
-                .setSize(12, 12)
+                .withSize(12, 12)
                 .setHoverTexts("hover.exit");
     }
 

@@ -87,7 +87,7 @@ public class SubGuiNpcResistanceProperties extends GuiNPCInterface
          else if (t < 0) { mes.append(Component.translatable("stats.hover.resist.1", t)); }
          else { mes.append(Component.translatable("stats.hover.resist.2", t)); }
          addSlider(0, guiLeft + 4, y,(float) t * 0.001667f + 0.833333f)
-                 .setSize(248, 14)
+                 .withSize(248, 14)
                  .setString((t == 0 ? "" : (((char) 167) + (t < 0 ? "c" : "a+"))) + String.valueOf(t).replace(".", ",") + "%")
                  .setHoverTexts(mes);
          addTextField(0, guiLeft + 4, y + 16, 60, 14, t)
@@ -95,7 +95,7 @@ public class SubGuiNpcResistanceProperties extends GuiNPCInterface
                  .setHoverTexts(mes);
       }
       addButton(66, guiLeft + 190, y + 16, "gui.done")
-              .setSize(60, 14)
+              .withSize(60, 14)
               .setHoverTexts("hover.back");
    }
 

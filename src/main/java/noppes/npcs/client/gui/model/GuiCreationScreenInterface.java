@@ -91,7 +91,7 @@ public abstract class GuiCreationScreenInterface extends GuiNPCInterface impleme
             NoppesUtil.openGUI(player, new GuiNpcDisplay(npc));
          }).setSize(20, 20));
          addLabel(0, guiLeft + 120, guiTop + imageHeight - 10, Message)
-                 .setSize(imageWidth - 120, 20)
+                 .withSize(imageWidth - 120, 20)
                  .setColor(CustomNpcs.MainColor.getRGB());
          addSlider(500, guiLeft + xOffset + 142, guiTop + 210, rotation)
                  .setSize(120, 20);

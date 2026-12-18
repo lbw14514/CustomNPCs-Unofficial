@@ -78,7 +78,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
       addButton(2, x, y += 138, "spawner.mobspawner")
               .setSize(82, 20);
       addButton(66, x, y + 22, "gui.done")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts("hover.exit");
       if (showingClones != 0 && showingClones != 2) { showEntities(); }
       else {

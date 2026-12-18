@@ -44,48 +44,48 @@ public class SubGuiNpcAvailability
               .setCenter(imageWidth - 12);
       // colloquium 1
       addButton(0, x, y, "availability.selectdialog")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.selectdialog")
               .layerColor = availability.dialogues.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       addButton(1, x, y += h + 2, "availability.selectquest")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.selectquest")
               .layerColor = availability.quests.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       addButton(2, x, y += h + 2, "availability.selectfaction")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.selectfaction")
               .layerColor = availability.factions.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
 
       addButton(8, x, y += h + 2, "availability.stack")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.stack")
               .layerColor = availability.stacks.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       addButton(10, x, y + h + 2, "availability.currency")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.currency")
               .layerColor = availability.moneys.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       // colloquium 2
       x += 124;
       y = guiTop + 16;
       addButton(3, x, y, "availability.selectscoreboard")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.selectscoreboard")
               .layerColor = availability.scoreboards.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       addButton(6, x, y += h + 2, "availability.selectnames")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.selectnames")
               .layerColor = availability.playerNames.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       addButton(7, x, y += h + 2, "availability.storeddata")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.storeddata")
               .layerColor = availability.storeddata.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       addButton(9, x, y + h + 2, "availability.region")
-              .setSize(120, h)
+              .withSize(120, h)
               .setHoverTexts("availability.hover.region")
               .layerColor = availability.regions.isEmpty() ? 0xFFC0C0C0 : 0xFF00C000;
       // exit
       addButton(66, guiLeft + 82, guiTop + 192, "gui.done")
-              .setSize(98, h)
+              .withSize(98, h)
               .setHoverTexts("hover.back");
       // day type
       x = guiLeft + 6;
@@ -96,7 +96,7 @@ public class SubGuiNpcAvailability
       addButton(50, x0, y, false,
               availability.daytime[0] == availability.daytime[1] ? 1 : availability.daytime[0] == 18 && availability.daytime[1] == 6 ? 2 : availability.daytime[0] == 6 && availability.daytime[1] == 18 ? 3 : 1,
               "availability.own", "availability.always", "availability.night", "availability.day")
-              .setSize(70, h)
+              .withSize(70, h)
               .setHoverTexts("availability.hover.daytime.0");
       // start day time
       addTextField(52, x0 + 75, y + 1, 40, h - 2, availability.daytime[0])
@@ -119,10 +119,10 @@ public class SubGuiNpcAvailability
       addLabel(52, x, (y += 22) + 4, "availability.health")
               .setSize(74, 12);
       addButton(4, x0, y, false, availability.healthType, "availability.always", "availability.bigger", "availability.smaller")
-              .setSize(70, h)
+              .withSize(70, h)
               .setHoverTexts("availability.hover.health.type");
       addSlider(5, x0 + 75, y, availability.health / 100.0f)
-              .setSize(93, 18)
+              .withSize(93, 18)
               .setIsVisible(availability.healthType != 0)
               .setHoverTexts("availability.hover.health");
    }

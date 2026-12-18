@@ -53,10 +53,14 @@ public class GuiLabel extends AbstractWidget implements GuiEventListener, ICompo
    }
 
    @Override
-   public GuiLabel setSize(int widthIn, int ignoredHeight) {
+   public void setSize(int widthIn, int ignoredHeight) {
       if (widthIn < 0) { widthIn *= -1; }
       setWidth(widthIn);
       setHeight((customFont != null ? customFont.getHeight() : Minecraft.getInstance().font.lineHeight) + 2);
+   }
+
+   public GuiLabel withSize(int widthIn, int ignoredHeight) {
+      setSize(widthIn, ignoredHeight);
       return this;
    }
 

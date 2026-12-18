@@ -43,10 +43,10 @@ public class GuiNpcItemGiver extends GuiContainerNPCInterface2<ContainerNpcItemG
               "role.cooldown.timer", "role.cooldown.one", "quest.rldaily")
               .setSize(140, 20);
       addLabel(0, x + 1, guiTop + 59, Component.translatable("spawner.cooldown").append(":"))
-              .setSize(55, 10)
+              .withSize(55, 10)
               .setIsVisible(role.isOnTimer());
       addLabel(2, x + 116, guiTop + 59, "gui.sec")
-              .setSize(33, 10)
+              .withSize(33, 10)
               .setIsVisible(role.isOnTimer());
       addTextField(0, x + 58, guiTop + 55, 55, 18, role.cooldown)
               .setMinMaxDefault(0, Integer.MAX_VALUE, role.cooldown)

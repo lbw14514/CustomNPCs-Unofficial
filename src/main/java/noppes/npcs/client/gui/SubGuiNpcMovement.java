@@ -29,11 +29,11 @@ public class SubGuiNpcMovement extends GuiBasic implements ITextfieldListener {
       addLabel(0, x0, y + 3, "movement.type")
               .setSize(lw, 10);
       addButton(0, x1, y, false, ai.getMovingType(), "ai.standing", "ai.wandering", "ai.movingpath")
-              .setSize(100, 16)
+              .withSize(100, 16)
               .setHoverTexts("ai.hover.walking.type");
       y += 18;
       addButton(15, x1, y, false, ai.movementType, "movement.ground", "movement.flying", "movement.swimming")
-              .setSize(100, 16)
+              .withSize(100, 16)
               .setHoverTexts("ai.hover.walking");
       addLabel(15, x0, y + 3, "movement.navigation")
               .setSize(lw, 10);
@@ -46,11 +46,11 @@ public class SubGuiNpcMovement extends GuiBasic implements ITextfieldListener {
                  .setMinMaxDefault(32, 1000, 10);
          addLabel(10, x0, y + 3, "gui.active range");
          addYesNo(5, x1, y += 18, ai.npcInteracting)
-                 .setSize(50, 16)
+                 .withSize(50, 16)
                  .setHoverTexts("ai.hover.interact");
          addLabel(5, x0, y + 3, "movement.wanderinteract");
          addYesNo(9, x1, y += 18, ai.movingPause)
-                 .setSize(80, 16)
+                 .withSize(80, 16)
                  .setHoverTexts("ai.hover.moving.pause");
          addLabel(9, x0, y + 3, "movement.pauses");
       }
@@ -75,13 +75,13 @@ public class SubGuiNpcMovement extends GuiBasic implements ITextfieldListener {
          addButton(3, x1, y += 18, false, ai.animationType,
                  "stats.normal", "movement.sitting", "movement.lying", "movement.hug", "movement.sneaking",
                  "movement.dancing", "movement.aiming", "movement.crawling")
-                 .setSize(100, 16)
+                 .withSize(100, 16)
                  .setHoverTexts("ai.hover.walking.anim");
          addLabel(3, x0, y + 3, "movement.animation")
                  .setSize(lw, 10);
          if (ai.animationType != 2) {
             addButton(4, x1, y += 18, false, ai.getStandingType(), "movement.body", "movement.manual", "movement.stalking", "movement.head")
-                    .setSize(80, 16)
+                    .withSize(80, 16)
                     .setHoverTexts("ai.hover.rotation");
             addLabel(1, x0, y + 3, "movement.rotation")
                     .setSize(lw, 10);
@@ -104,14 +104,14 @@ public class SubGuiNpcMovement extends GuiBasic implements ITextfieldListener {
       if (ai.getMovingType() != 0) {
          addButton(12, x1, y += 18, false, EntityAIAnimation.getWalkingAnimationGuiIndex(ai.animationType),
                  "stats.normal", "movement.sneaking", "movement.aiming", "movement.dancing", "movement.crawling", "movement.hug")
-                 .setSize(100, 16)
+                 .withSize(100, 16)
                  .setHoverTexts("ai.hover.walking.anim");
          addLabel(12, x0, y + 3, "movement.animation")
                  .setSize(lw, 10);
       }
       if (ai.getMovingType() == 2) {
          addButton(8, x1, y += 18, false, ai.movingPattern, "ai.looping", "ai.backtracking")
-                 .setSize(80, 16)
+                 .withSize(80, 16)
                  .setHoverTexts("ai.hover.path.closed");
          addLabel(8, x0, y + 3, "movement.name")
                  .setSize(lw, 10);
@@ -121,7 +121,7 @@ public class SubGuiNpcMovement extends GuiBasic implements ITextfieldListener {
                  .setSize(lw, 10);
       }
       addYesNo(13, x1, y += 18, ai.stopAndInteract)
-              .setSize(60, 16)
+              .withSize(60, 16)
               .setHoverTexts("ai.hover.stop.interact");
       addLabel(13, x0, y + 3, "movement.stopinteract")
               .setSize(lw, 10);
@@ -136,7 +136,7 @@ public class SubGuiNpcMovement extends GuiBasic implements ITextfieldListener {
       addLabel(16, x0, y + 3, "stats.stepheight")
               .setSize(lw, 10);
       addButton(66, guiLeft + 190, guiTop + 190, "gui.done")
-              .setSize(60, 16)
+              .withSize(60, 16)
               .setHoverTexts("hover.back");
    }
 

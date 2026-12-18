@@ -56,26 +56,26 @@ public class GuiNPCFactionSetup extends GuiNPCInterface2
               .setSize(60, 20);
       if (npc.advanced.defendFaction) {
          addCheckBox(5, guiLeft + 4, y += 23, "faction.through.walls", null, npc.advanced.throughWalls)
-                 .setSize(180, 20)
+                 .withSize(180, 20)
                  .setHoverTexts("faction.hover.through.walls");
       }
       // friends
       addLabel(lId++, x0, (y += 23) + 5, "faction.friends");
       addButton(2, x2, y, "selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts(Component.translatable("faction.hover.addfrends")
                       .append(Component.translatable("faction.hover.info.add")));
       // hostiles
       addLabel(lId++, x0, (y += 23) + 5, "faction.hostiles");
       addButton(3, x2, y,"selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts(Component.translatable("faction.hover.addhostiles")
                       .append(Component.translatable("faction.hover.info.add")));
       // on death
       addLabel(lId, x0, (y += 23) + 5, "faction.ondeath")
               .setSize(w, 10);
       addButton(4, x2, y, "faction.points")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("faction.hover.replace");
       if (scrollFactions == null) { scrollFactions = addScroll(0).setSize(200, 208); }
       add(scrollFactions.setPos(x1, guiTop + 4));

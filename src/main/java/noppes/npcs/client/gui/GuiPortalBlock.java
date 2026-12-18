@@ -60,7 +60,7 @@ public class GuiPortalBlock extends GuiNPCInterface
         int lId = 0;
         // availability
         addButton(4, x - 20, y, "availability.available")
-                .setSize(120, 20)
+                .withSize(120, 20)
                 .setHoverTexts("portal.hover.availability");
         int color = new Color(0xFFFFFF).getRGB();
         // dimensions
@@ -79,29 +79,29 @@ public class GuiPortalBlock extends GuiNPCInterface
             }
         }
         addLabel(lId++, xl, (y += 25) + 5, Component.translatable("parameter.dimension.id").append(":"))
-                .setSize(w, 10)
+                .withSize(w, 10)
                 .setColor(color);
         addButton(5, x, y, true, p, dimIDs)
-                .setSize(160, 16)
+                .withSize(160, 16)
                 .setHoverTexts(Component.translatable("portal.hover.dimension.id", dimIDs[p]));
         // position
         int xp = x;
         addLabel(lId++, xl, (y += 24) + 3, "gui.position").setColor(color)
-                .setSize(w - 12, 10)
+                .withSize(w - 12, 10)
                 .setColor(color);
         addLabel(lId++, xp - 12, y + 3, "X:").setColor(color)
-                .setSize(12, 10)
+                .withSize(12, 10)
                 .setColor(color);
         addTextField(0, xp, y, 49, 14, position.getX())
                 .setHoverTexts(Component.translatable("portal.hover.pos.xz", "X"));
         addLabel(lId++, xp += 52, y + 3, "Y:").setColor(color)
-                .setSize(12, 10)
+                .withSize(12, 10)
                 .setColor(color);
         addTextField(1, xp += 12, y, 49, 14, position.getY())
                 .setHoverTexts(Component.translatable("portal.hover.pos.xz", "Y")
                         .append(Component.translatable("portal.hover.pos.y")));
         addLabel(lId++, xp += 52, y + 3, "Z:").setColor(color)
-                .setSize(12, 10)
+                .withSize(12, 10)
                 .setColor(color);
         addTextField(2, xp + 12, y, 49, 14, position.getZ())
                 .setHoverTexts(Component.translatable("portal.hover.pos.xz", "X"));
@@ -110,21 +110,21 @@ public class GuiPortalBlock extends GuiNPCInterface
             String shaderPath = "assets/" + CustomNpcs.MODID + "/shaders/core" + ((CustomBlockPortal) tile.getBlockState().getBlock()).getCustomName();
             // sky texture
             addLabel(lId++, xl, (y += 24) + 3, Component.translatable("portal.texture.sky").append(":")).setColor(color)
-                    .setSize(w, 10)
+                    .withSize(w, 10)
                     .setColor(color);
             addTextField(3, x, y, 177, 14, tile.getSkyTexture())
                     .setHoverTexts(Component.translatable("portal.hover.texture.sky", shaderPath));
 
             // portal texture
             addLabel(lId, xl, (y += 24) + 3, Component.translatable("portal.texture.portal").append(":")).setColor(color)
-                    .setSize(w, 10)
+                    .withSize(w, 10)
                     .setColor(color);
             addTextField(4, x, y, 177, 14, tile.getPortalTexture())
                     .setHoverTexts(Component.translatable("portal.hover.texture.portal", shaderPath));
         }
         // exit
         addButton(66, x - 20, guiTop + 188, "gui.done")
-                .setSize(120, 20)
+                .withSize(120, 20)
                 .setHoverTexts("hover.exit");
     }
 

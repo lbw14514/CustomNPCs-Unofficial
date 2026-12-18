@@ -67,7 +67,7 @@ public class SubGuiDropEnchant extends GuiNPCInterface implements ITextfieldList
             }
         }
         addButton(50, x, y, true, posId, es)
-                .setSize(120, 16)
+                .withSize(120, 16)
                 .setHoverTexts(Component.translatable("drop.hover.enchant.list", enchantmentId));
         x += 1;
         // levels
@@ -96,7 +96,7 @@ public class SubGuiDropEnchant extends GuiNPCInterface implements ITextfieldList
                 .setHoverTexts("drop.hover.enchant.chance");
         // done
         addButton(66, x + 19, y + 17, "gui.done")
-                .setSize(80, 16)
+                .withSize(80, 16)
                 .setHoverTexts("hover.back");
     }
 

@@ -678,7 +678,7 @@ public class ClientEventHandler {
                             graphics.blit(RenderPipelines.GUI_TEXTURED, COMPASS_ICONS[(int) (31L - (System.currentTimeMillis() / 100L) % 32L)], 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
                             matrixStack.popPose();
                         })
-                        .setSize(29, 26)
+                        .withSize(29, 26)
                         .setTexture(CREATIVE_TABS)
                         .setUV(0, 96, 200, 20)
                         .setHoverTexts("quest.hover.compass.settings");
@@ -704,7 +704,7 @@ public class ClientEventHandler {
                             graphics.blit(RenderPipelines.GUI_TEXTURED, BOOK, 0, 0, (float)(0), (float)(2), 256, 256, 256, 256);
                             matrixStack.popPose();
                         })
-                        .setSize(32, 28)
+                        .withSize(32, 28)
                         .setTexture(CREATIVE_TABS)
                         .setUV(0, 128, 200, 20)
                         .setHoverTexts("key.quest.log");

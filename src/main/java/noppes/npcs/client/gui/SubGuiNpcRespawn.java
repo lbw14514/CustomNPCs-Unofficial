@@ -28,7 +28,7 @@ public class SubGuiNpcRespawn extends GuiBasic implements ITextfieldListener {
               .append(Component.translatable("stats.hover.respawn.type." + stats.spawnCycle));
       addButton(0, guiLeft + 122, guiTop + 30, true, stats.spawnCycle,
               "gui.yes", "gui.day", "gui.night", "gui.no", "stats.naturally")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts(mes);
       if (stats.respawnTime > 0) {
          addLabel(3, guiLeft + 5, guiTop + 57, "gui.time")
@@ -43,7 +43,7 @@ public class SubGuiNpcRespawn extends GuiBasic implements ITextfieldListener {
                  .setSize(60, 20);
       }
       addButton(66, guiLeft + 82, guiTop + 190,  "gui.done")
-              .setSize(98, 20)
+              .withSize(98, 20)
               .setHoverTexts("hover.back");
    }
 

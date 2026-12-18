@@ -87,7 +87,12 @@ public class GuiLineNop extends AbstractWidget implements IComponentGui {
     public GuiLineNop setIsFocused(boolean isFocused) { return this; }
 
     @Override
-    public void setSize(int widthIn, int heightIn) {
+    public GuiLineNop withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
+   public void setSize(int widthIn, int heightIn) {
         width = isVertical ? (int) thickness : widthIn;
         height = isVertical ? heightIn : (int) thickness;
    }

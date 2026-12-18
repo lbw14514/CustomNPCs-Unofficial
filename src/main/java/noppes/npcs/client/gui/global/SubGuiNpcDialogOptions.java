@@ -144,13 +144,13 @@ public class SubGuiNpcDialogOptions
       addButton(0, guiLeft + 4, guiTop + 170, "gui.add")
               .setSize(48, 20);
       addButton(1, guiLeft + 54, guiTop + 170, "gui.remove")
-              .setSize(48, 20)
+              .withSize(48, 20)
               .setIsEnabled(scroll.hasSelected());
       addButton(2, guiLeft + 104, guiTop + 170, "selectServer.edit")
-              .setSize(48, 20)
+              .withSize(48, 20)
               .setIsEnabled(scroll.hasSelected());
       addButton(3, guiLeft + 154, guiTop + 170, "type.up")
-              .setSize(48, 20)
+              .withSize(48, 20)
               .setIsEnabled(scroll.hasSelected() && scroll.getSelectedIndex() != 0);
       addButton(4, guiLeft + 204, guiTop + 170, "type.down")
               .setSize(48, 20);

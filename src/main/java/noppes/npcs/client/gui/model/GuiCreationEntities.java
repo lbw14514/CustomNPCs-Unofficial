@@ -90,7 +90,7 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
       add(scroll.setPos(guiLeft, guiTop + 68)
               .setSize(120, imageHeight - 96));
       addLabel(110, guiLeft + 124, guiTop + 5, "gui.simpleRenderer")
-              .setSize(134, 10)
+              .withSize(134, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       add(new GuiButtonYesNo(this, 110, guiLeft + 260, guiTop, playerdata.simpleRender,
               (b) -> playerdata.simpleRender = ((GuiButtonYesNo)b).getBoolean()));

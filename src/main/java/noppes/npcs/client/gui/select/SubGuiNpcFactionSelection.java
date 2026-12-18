@@ -54,10 +54,10 @@ public class SubGuiNpcFactionSelection extends GuiNPCInterface implements ICusto
               .setUnsortedList(list)
               .setSelected(selected));
       addButton(0, guiLeft + 89, guiTop + scroll.height + 39, "mco.template.button.select")
-              .setSize(83, 20)
+              .withSize(83, 20)
               .setIsEnabled(scroll.hasSelected());
       addButton(66, guiLeft + 4, guiTop + scroll.height + 39, "gui.back")
-              .setSize(83, 20)
+              .withSize(83, 20)
               .setHoverTexts("hover.back");
    }
 

@@ -232,7 +232,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             // sort name
             if (button == null) { button = gui.addButton(300, x + 2, yPos, "gui.sort").setHoverTexts("auction.hover.sort"); }
             List<AuctionLine> listIn = data.get(currentPage);
-            button.setSize(buttonWidth, 14)
+            button.withSize(buttonWidth, 14)
                     .setIsEnabled(listIn != null && !listIn.isEmpty())
                     .setTexture(bt)
                     .setUV(0, 0, 256, 28)
@@ -244,7 +244,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             int lId = 500;
             GuiLabel label = gui.getLabel(lId);
             if (label == null) { label = gui.addLabel(lId, leftBid - w + 18, yPos + 1, (currentPage + 1) + "/" + totalPages); }
-            label.setSize(w - 40, 10)
+            label.withSize(w - 40, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setAlignCenter()
                     .setIsVisible(w > 50 && totalPages > 1);
@@ -267,7 +267,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             // sort cost
             button = gui.getButton(301);
             if (button == null) { button = gui.addButton(301, leftBid + 1, yPos, "gui.sort"); }
-            button.setSize(buttonWidth, 14)
+            button.withSize(buttonWidth, 14)
                     .setIsEnabled(listIn != null && !listIn.isEmpty())
                     .setTexture(bt)
                     .setUV(0, 0, 256, 28)
@@ -278,7 +278,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             // sort cost
             button = gui.getButton(302);
             if (button == null) { button = gui.addButton(302, leftBuyout + 1, yPos, "gui.sort"); }
-            button.setSize(buttonWidth, 14)
+            button.withSize(buttonWidth, 14)
                     .setIsEnabled(listIn != null && !listIn.isEmpty())
                     .setTexture(bt)
                     .setUV(0, 0, 256, 28)
@@ -289,7 +289,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             // sort owner
             button = gui.getButton(303);
             if (button == null) { button = gui.addButton(303, leftOwner + 1, yPos, "gui.sort"); }
-            button.setSize(buttonWidth, 14)
+            button.withSize(buttonWidth, 14)
                     .setIsEnabled(listIn != null && !listIn.isEmpty())
                     .setTexture(bt)
                     .setUV(0, 0, 256, 28)
@@ -300,7 +300,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             // sort time
             button = gui.getButton(304);
             if (button == null) { button = gui.addButton(304, leftTime + 1, yPos, "gui.sort"); }
-            button.setSize((width - center) - 3 * (buttonWidth + 3) - 1, 14)
+            button.withSize((width - center) - 3 * (buttonWidth + 3) - 1, 14)
                     .setIsEnabled(listIn != null && !listIn.isEmpty())
                     .setTexture(bt)
                     .setUV(0, 0, 256, 28)
@@ -313,7 +313,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             lId++;
             label = gui.getLabel(lId);
             if (label == null) { label = gui.addLabel(lId, x, y + 2, Component.translatable("gui.name").append(":")); }
-            label.setSize(leftBid - leftName + 12, 10)
+            label.withSize(leftBid - leftName + 12, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setAlignCenter();
             label.setX(x);
@@ -322,7 +322,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             lId++;
             label = gui.getLabel(lId);
             if (label == null) { label = gui.addLabel(lId, leftBid, y + 2, Component.translatable("auction.bid").append(":")); }
-            label.setSize(leftBuyout - leftBid, 10)
+            label.withSize(leftBuyout - leftBid, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setAlignCenter();
             label.setX(leftBid);
@@ -331,7 +331,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             lId++;
             label = gui.getLabel(lId);
             if (label == null) { label = gui.addLabel(lId, leftBuyout, y + 2, Component.translatable("auction.buyout").append(":")); }
-            label.setSize(leftOwner - leftBuyout, 10)
+            label.withSize(leftOwner - leftBuyout, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setAlignCenter();
             label.setX(leftBuyout);
@@ -340,7 +340,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             lId++;
             label = gui.getLabel(lId);
             if (label == null) { label = gui.addLabel(lId, leftOwner, y + 2, Component.translatable("bank.owner").append(":")); }
-            label.setSize(leftTime - leftOwner, 10)
+            label.withSize(leftTime - leftOwner, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setAlignCenter();
             label.setX(leftOwner);
@@ -349,7 +349,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             lId++;
             label = gui.getLabel(lId);
             if (label == null) { label = gui.addLabel(lId, leftTime, y + 2, Component.translatable("gui.time").append(":")); }
-            label.setSize(x + width - leftTime, 10)
+            label.withSize(x + width - leftTime, 10)
                     .setColor(CustomNpcs.MainColor.getRGB())
                     .setAlignCenter();
             label.setX(leftTime);

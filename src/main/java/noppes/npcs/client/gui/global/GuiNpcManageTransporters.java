@@ -74,11 +74,11 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
         addLabel(0, guiLeft + 5, y - 10, "gui.categories");
         y += categories.height + 24;
         addButton(0, x, y, "gui.add")
-                .setSize(49, 16)
+                .withSize(49, 16)
                 .setHoverTexts("manager.hover.transport.add");
 
         addButton(1, x + 51, y, "gui.remove")
-                .setSize(49, 16)
+                .withSize(49, 16)
                 .setIsEnabled(categories.hasSelected())
                 .setHoverTexts(Component.translatable("manager.hover.transport.del", "\"" + categories.getSelected() + "\""));
 
@@ -93,7 +93,7 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
         addLabel(1, guiLeft + 113, y - 10, "gui.location");
         y += locations.height + 24;
         addButton(2, x, y, "transporter.travel")
-                .setSize(100, 16)
+                .withSize(100, 16)
                 .setIsEnabled(locations.hasSelected())
                 .setHoverTexts("hover.teleport");
 
@@ -145,7 +145,7 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
                 y += 34;
                 addLabel(11, x + 2, y - 11, Component.translatable("gui.type").append(":"));
                 addButton(3, x, y, false, container.location.type, "transporter.discovered", "transporter.start", "transporter.interaction")
-                        .setSize(140, 20)
+                        .withSize(140, 20)
                         .setHoverTexts("manager.hover.transport.type");
             }
         }

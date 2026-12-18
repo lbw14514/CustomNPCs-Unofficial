@@ -232,6 +232,11 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    }
 
    @Override
+   public GuiSliderNop withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
    public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;

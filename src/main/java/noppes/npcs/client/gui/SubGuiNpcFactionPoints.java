@@ -43,7 +43,7 @@ public class SubGuiNpcFactionPoints extends GuiBasic implements ITextfieldListen
       if (textField3.getX() > textField4.getX()) { textField4.setX(textField3.getX()); }
       else { textField3.setX(textField4.getX()); }
       addButton(66, guiLeft + 20, guiTop + 192, "gui.done")
-              .setSize(90, 20)
+              .withSize(90, 20)
               .setHoverTexts("hover.back");
    }
 

@@ -41,7 +41,7 @@ public class GuiNpcWaypoint extends GuiNPCInterface implements IGuiData, ITextfi
                  .setMinMaxDefault(2, 60, 10);
          // exit
          addButton(0, guiLeft + 40, guiTop + 190,"gui.done")
-                 .setSize(120, 20)
+                 .withSize(120, 20)
                  .setHoverTexts("hover.exit");
       }
    }

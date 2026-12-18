@@ -90,11 +90,11 @@ public class SubGuiNpcQuestTypeDialog
       int y = guiTop + 15;
       // add
       addButton(1, x + 24, y, data.isEmpty() ? "dialog.selectoption" : data)
-              .setSize(210, 20)
+              .withSize(210, 20)
               .setHoverTexts("quest.hover.edit.dialog.add");
       // del
       addButton(2, x, y, "X")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("quest.hover.edit.dialog.del");
       // X
       Component compass = Component.translatable("quest.hover.compass");
@@ -131,7 +131,7 @@ public class SubGuiNpcQuestTypeDialog
               Component.translatable("minecraft:any").getString() :
               (String) dimIDs[p];
       addButton(4, x + 9, y - 1, false, p, dimIDs)
-              .setSize(180, 16)
+              .withSize(180, 16)
               .setHoverTexts(Component.translatable("quest.hover.compass.dim", hover).append(compass));
       // region ID
       addLabel(lId++, x, (y += 17) + 2, "P:")
@@ -145,7 +145,7 @@ public class SubGuiNpcQuestTypeDialog
       addTextField(15, x + 54, y, 101, 14, task.compassEntityName)
               .setHoverTexts(Component.translatable("quest.hover.compass.entity").append(compass));
       addButton(9, x + 220, y, "")
-              .setSize(14, 14)
+              .withSize(14, 14)
               .setIsAnim(true)
               .setTexture(GuiBasic.ANIMATION_BUTTONS)
               .setUV(220, 96, 36, 36)
@@ -153,19 +153,19 @@ public class SubGuiNpcQuestTypeDialog
               .layerColor = task.colorCompass | 0xFF000000;
       // mini map point
       addCheckBox(5, x, y += 17, "quest.set.minimap.point", null, task.isSetPointOnMiniMap())
-              .setSize(194, 16)
+              .withSize(194, 16)
               .setHoverTexts("quest.hover.set.minimap.point");
       // tp
       addButton(11, x + 196, y, "TP")
-              .setSize(20, 16)
+              .withSize(20, 16)
               .setHoverTexts("hover.teleport");
       // set player pos
       addButton(10, x + 218, y, "S")
-              .setSize(16, 16)
+              .withSize(16, 16)
               .setHoverTexts(Component.translatable("quest.hover.compass.set").append(compass));
       // exit
       addButton(66, x, y + 17, "gui.back")
-              .setSize(40, 20)
+              .withSize(40, 20)
               .setHoverTexts("hover.back");
    }
 

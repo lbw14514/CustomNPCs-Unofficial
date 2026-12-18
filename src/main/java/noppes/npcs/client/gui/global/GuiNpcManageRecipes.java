@@ -219,7 +219,7 @@ public class GuiNpcManageRecipes
       int y = guiTop + 191;
       // Global type
       addButton(0, guiLeft + 6, y, true, recipe.isGlobal ? 0 : 1, "menu.global", "block.customnpcs.npccarpentybench")
-              .setSize(163, 20)
+              .withSize(163, 20)
               .setHoverTexts("recipe.hover.type")
               .layerColor = recipe.isGlobal ?
               new Color(0x4000FF00).getRGB() :
@@ -232,19 +232,19 @@ public class GuiNpcManageRecipes
       }
       // Groups
       addButton(1, guiLeft + 172, y, "gui.add")
-              .setSize(59, 20)
+              .withSize(59, 20)
               .setHoverTexts("recipe.hover.add.group");
       addButton(2, guiLeft + 234, y, "gui.remove")
-              .setSize(59, 20)
+              .withSize(59, 20)
               .setIsEnabled(groups.hasSelected() && isModRecipe)
               .setHoverTexts("recipe.hover.del.group");
       // Recipes
       addButton(3, guiLeft + 294, y, "gui.copy")
-              .setSize(59, 20)
+              .withSize(59, 20)
               .setIsEnabled(!isModRecipe || recipes.getList().size() < 16)
               .setHoverTexts("recipe.hover.add.recipe");
       addButton(4, guiLeft + 356, y, "gui.remove")
-              .setSize(59, 20)
+              .withSize(59, 20)
               .setIsEnabled(recipes.hasSelected() && isModRecipe)
               .setHoverTexts("recipe.hover.del.recipe");
       // Recipe settings
@@ -252,29 +252,29 @@ public class GuiNpcManageRecipes
          y = guiTop + 4;
          addLabel(2, guiLeft + 6, y + 5, "availability.options");
          addButton(8, x, y, "selectServer.edit")
-                 .setSize(50, 20)
+                 .withSize(50, 20)
                  .setIsEnabled(isValid)
                  .setHoverTexts("availability.hover")
                  .layerColor = recipe.availability.hasOptions() ? green : 0;
          addButton(9, x, y += 21, false, recipe.isShaped ? 1 : 0, "gui.shaped.0", "gui.shaped.1")
-                 .setSize(50, 20)
+                 .withSize(50, 20)
                  .setIsEnabled(isValid)
                  .setHoverTexts("recipe.hover.shared")
                  .layerColor = isValid ? recipe.isShaped ? green :
                  new Color(0xFF7070FF).getRGB() :
                  new Color(0x0).getRGB();
          addButton(7, x, y += 21, false, recipe.isKnown ? 1 : 0, "gui.known.0", "gui.known.1")
-                 .setSize(50, 20)
+                 .withSize(50, 20)
                  .setIsEnabled(isValid)
                  .setHoverTexts("recipe.hover.known")
                  .layerColor = isValid ? recipe.isKnown ? green : red : 0;
          addButton(5, x, y += 21, false, recipe.ignoreDamage ? 0 : 1, "gui.ignoreDamage.0", "gui.ignoreDamage.1")
-                 .setSize(50, 20)
+                 .withSize(50, 20)
                  .setHoverTexts("recipe.hover.damage")
                  .layerColor = isValid ? recipe.ignoreDamage ? green : red : 0;
 
          addButton(6, x, y + 21, false, recipe.ignoreNBT ? 0 : 1, "gui.ignoreNBT.0", "gui.ignoreNBT.1")
-                 .setSize(50, 20)
+                 .withSize(50, 20)
                  .setHoverTexts("recipe.hover.nbt")
                  .layerColor = isValid ? recipe.ignoreNBT ? green : red : 0;
       }
@@ -291,7 +291,7 @@ public class GuiNpcManageRecipes
                  minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL)) { hover.append("<br>").append(line); }
       }
       addButton(10, guiLeft + 7 + craftOffset + (recipe.isGlobal ? 61 : 76), guiTop + 14 + craftOffset + (int) ((recipe.isGlobal ? 1.0 : 1.5) * 19.0), "")
-              .setSize(30, 30)
+              .withSize(30, 30)
               .setTexture(GuiBasic.ANIMATION_BUTTONS)
               .setDefBack(false)
               .setIsAnim(true)
@@ -309,7 +309,7 @@ public class GuiNpcManageRecipes
          for (int w = 0; w < s; ++w) {
             int slotId = w + h * s;
             addButton(11 + slotId, guiLeft + craftOffset + w * 19 + 7, guiTop + craftOffset + h * 19 + 20, "")
-                    .setSize(18, 18)
+                    .withSize(18, 18)
                     .setTexture(GuiBasic.ANIMATION_BUTTONS)
                     .setDefBack(false)
                     .setIsAnim(true)
@@ -323,7 +323,7 @@ public class GuiNpcManageRecipes
       }
       // Clear
       addButton(28, guiLeft + 92, guiTop + 77, "")
-              .setSize(18, 18)
+              .withSize(18, 18)
               .setTexture(GuiBasic.ANIMATION_BUTTONS)
               .setDefBack(false)
               .setIsAnim(true)

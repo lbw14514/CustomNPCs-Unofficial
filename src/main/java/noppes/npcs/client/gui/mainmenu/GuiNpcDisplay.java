@@ -66,16 +66,16 @@ public class GuiNpcDisplay
       addTextField(0, x1 + 1, y, 206, 20, display.getName())
               .setHoverTexts("display.hover.name");
       addButton(0, x2 + 46, y, false, display.getShowName(), "display.show", "display.hide", "display.showAttacking")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setHoverTexts("display.hover.show.name");
       String version = "v." + (CustomNpcs.mod == null ? CustomNpcs.VERSION : CustomNpcs.mod.getModInfo().getVersion());
       addLabel(lID++, x2 + 155 - font.width(version), y + 22, version)
               .setHoverTexts("display.hover.version");
       addButton(14, x2, y, "↻")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("display.hover.random.name");
       addButton(15, x2 + 22, y, "⋮")
-              .setSize(20, 20)
+              .withSize(20, 20)
               .setHoverTexts("display.hover.group.name");
       y += 23;
       addLabel(lID++, x0, y + 5, "gui.title")
@@ -86,7 +86,7 @@ public class GuiNpcDisplay
       addLabel(lID++, x0, y + 5, "display.model")
               .setSize(w, 10);
       addButton(1, x1, y, "selectServer.edit")
-              .setSize(110, 20)
+              .withSize(110, 20)
               .setHoverTexts("display.hover.set.model");
       int tw = font.width(Component.translatable("display.size"));
       int x3 = x2 - 2 - tw;
@@ -103,11 +103,11 @@ public class GuiNpcDisplay
       addTextField(3, x1 + 1, y, 206, 20, display.skinType == 0 ? display.getSkinTexture() : display.skinType == 1 ? display.getSkinPlayer() : display.getSkinUrl())
               .setHoverTexts("display.hover.skin." + display.skinType);
       addButton(3, x2, y, "mco.template.button.select")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(display.skinType == 0)
               .setHoverTexts("display.hover.texture.set");
       addButton(2, x2 + 62, y, false, display.skinType, "display.texture", "display.player", "display.url")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("display.hover.texture.type." + display.skinType);
       y += 23;
       addLabel(lID++, x0, y + 5, "display.cape")
@@ -115,7 +115,7 @@ public class GuiNpcDisplay
       addTextField(8, x1 + 1, y, 206, 20, display.getCapeTexture())
               .setHoverTexts("display.hover.cloak");
       addButton(8, x2, y, "display.selectTexture")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("display.hover.texture.cloak");
       y += 23;
       addLabel(lID++, x0, y + 5, "display.overlay")
@@ -123,18 +123,18 @@ public class GuiNpcDisplay
       addTextField(9, x1 + 1, y, 206, 20, display.getOverlayTexture())
               .setHoverTexts("display.hover.eyes");
       addButton(9, x2, y, "mco.template.button.select")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("display.hover.texture.eyes");
       addLabel(lID++, x2 + 63, y + 5, "display.isglowing")
               .setSize(54, 10);
       addYesNo(18, x2 + 116, y, display.isOverlayGlowing())
-              .setSize(40, 20)
+              .withSize(40, 20)
               .setHoverTexts("display.hover.glint");
       y += 23;
       addLabel(lID++, x0, y + 5, "display.livingAnimation")
               .setSize(w, 10);
       addYesNo(5, x1, y, display.getHasLivingAnimation())
-              .setSize(40, 20)
+              .withSize(40, 20)
               .setHoverTexts("display.hover.animation");
       tw = font.width(Component.translatable("display.tint"));
       x3 = x2 - 2 - tw;
@@ -150,17 +150,17 @@ public class GuiNpcDisplay
               .setSize(w, 10);
       addButton(4, x2 + 116, y, false, display.getShadowType(),
               "0%", "50%", "100%", "150%")
-              .setSize(40, 20)
+              .withSize(40, 20)
               .setHoverTexts("display.hover.shadow");
       // Next normal
       y += 23;
       addLabel(lID++, x0, y + 5, "display.visible")
               .setSize(w, 10);
       addButton(7, x1, y, false, display.getVisible(), "gui.yes", "gui.no", "gui.partly")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("display.hover.visible");
       addButton(16, x1 + 62, y,"availability.name")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(CustomNpcs.EnableInvisibleNpcs && display.getVisible() == 1)
               .setHoverTexts("display.hover.visible." + (CustomNpcs.EnableInvisibleNpcs ? 1 : 0));
       tw = font.width(Component.translatable("display.hitbox"));
@@ -168,7 +168,7 @@ public class GuiNpcDisplay
       addLabel(lID++, x3, y + 5, "display.hitbox")
               .setSize(tw + 1, 10);
       addButton(13, x2, y, true, display.getHitboxState(), "stats.normal", "gui.none", "hair.solid")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setHoverTexts("display.hover.interactable");
       // New from Unofficial (BetaZavr)
       addLabel(lID++, x2 + 72, y + 5, "W:")
@@ -213,7 +213,7 @@ public class GuiNpcDisplay
               .setSize(tw + 1, 10);
       addButton(12, x2, y, true, display.getBossColor(),
               "color.pink", "color.blue", "color.red", "color.green", "color.yellow", "color.purple", "color.white")
-              .setSize(70, 20)
+              .withSize(70, 20)
               .setHoverTexts("display.hover.bar.color");
    }
 

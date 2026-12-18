@@ -48,7 +48,7 @@ public class GuiNpcMobSpawnerAdd extends GuiNPCInterface implements IGuiData, IT
       addButton(0, guiLeft + 4, guiTop + 70, "gui.save")
               .setSize(80, 20);
       addButton(66, guiLeft + 86, guiTop + 70, "gui.cancel")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts("hover.back");
    }
 

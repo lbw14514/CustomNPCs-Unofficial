@@ -54,7 +54,7 @@ public class GuiNpcMobSpawnerMounter extends GuiNPCInterface implements IGuiData
       addButton(2, x, y + 44, "spawner.mountplayer")
               .setSize(82, 20);
       addButton(66, x, y + 74, "gui.done")
-              .setSize(80, 20)
+              .withSize(80, 20)
               .setHoverTexts("hover.exit");
       // tabs
       if (showingClones != 0 && showingClones != 2) { showEntities(); }

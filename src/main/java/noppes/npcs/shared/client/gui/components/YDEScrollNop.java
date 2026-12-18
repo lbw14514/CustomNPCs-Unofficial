@@ -394,7 +394,12 @@ public class YDEScrollNop extends GuiBasic
     }
 
     @Override
-    public void setSize(int widthIn, int heightIn) {
+    public YDEScrollNop withSize(int widthIn, int heightIn) {
+      setSize(widthIn, heightIn);
+      return this;
+   }
+
+   public void setSize(int widthIn, int heightIn) {
         height = heightIn;
         width = widthIn;
         scrollX = Math.min(scrollX, maxScrollX);

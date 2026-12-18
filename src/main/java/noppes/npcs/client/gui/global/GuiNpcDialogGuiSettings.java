@@ -342,18 +342,18 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, y + 1, "gui.type")
                 .setSize(43, 12);
         addButton(1, x1, y, true, guiSettings.getType(), "gui.left", "gui.center", "gui.right")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("dialog.gui.settings.hover.place");
         // npc in left
         addCheckBox(2, x1 + 63, y - 1, "gui.left", "gui.right", guiSettings.npcInLeft)
-                .setSize(83, 14)
+                .withSize(83, 14)
                 .setIsVisible(guiSettings.getType() == 1)
                 .setHoverTexts("dialog.gui.settings.hover.in.left");
         // width
         addLabel(lId++, x0, (y += 16) + 1, "scale.width")
                 .setSize(43, 12);
         addSlider(0, x1, y + 3, 2.0f * (float) guiSettings.getWidth() - 0.8f)
-                .setSize(108, 8)
+                .withSize(108, 8)
                 .setHoverTexts("dialog.gui.settings.hover.width");
         addTextField(0, x1 + 110, y, 30, 13, (int) (guiSettings.getWidth() * 100.0d))
                 .setMinMaxDefault(40, 90, (int) (guiSettings.getWidth() * 100.0d))
@@ -364,7 +364,7 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, (y += 15) + 1, "schematic.height")
                 .setSize(43, 12);
         addSlider(1, x1, y + 3, 1.666667f * (float) guiSettings.getOptionHeight() - 0.25f)
-                .setSize(108, 8)
+                .withSize(108, 8)
                 .setHoverTexts("dialog.gui.settings.hover.height");
         addTextField(1, x1 + 110, y, 30, 13, (int) (guiSettings.getOptionHeight() * 100.0d))
                 .setMinMaxDefault(15, 75, (int) (guiSettings.getOptionHeight() * 100.0d))
@@ -376,14 +376,14 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, (y += 18) + 1, "NPC: ")
                 .setSize(43, 12);
         addCheckBox(3, x1, y, "availability.visible", "availability.invisible", guiSettings.showNPC)
-                .setSize(83, 14)
+                .withSize(83, 14)
                 .setHoverTexts("dialog.gui.settings.hover.visible");
             // pos x
         addLabel(lId++, x1 - 12, (y += 15) + 1, "X: ")
                 .setSize(43, 12);
         float[] pos = guiSettings.getNpcPos();
         addSlider(2, x1, y + 3, pos[0] + 0.5f)
-                .setSize(108, 8)
+                .withSize(108, 8)
                 .setHoverTexts("dialog.gui.settings.hover.pos", "X");
         addTextField(2, x1 + 110, y, 30, 13, (int) (100.0f * pos[0]))
                 .setMinMaxDefault(-50, 50, (int) (100.0f * pos[0]))
@@ -394,7 +394,7 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x1 - 12, (y += 15) + 1, "Y: ")
                 .setSize(43, 12);
         addSlider(3, x1, y + 3, 2.0f * pos[1] + 0.5f)
-                .setSize(108, 8)
+                .withSize(108, 8)
                 .setHoverTexts("dialog.gui.settings.hover.pos", "Y");
         addTextField(3, x1 + 110, y, 30, 13, Math.round(100.0f * pos[1]))
                 .setMinMaxDefault(-25, 25, Math.round(100.0f * pos[1]))
@@ -405,7 +405,7 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, (y += 15) + 1, "model.scale")
                 .setSize(43, 12);
         addSlider(4, x1, y + 3, 0.206186f * guiSettings.getNpcScale() - 0.030928f)
-                .setSize(108, 8)
+                .withSize(108, 8)
                 .setHoverTexts("dialog.gui.settings.hover.scale");
         addTextField(4, x1 + 110, y, 30, 13, Math.round(100.0f * guiSettings.getNpcScale()))
                 .setMinMaxDefault(15, 500, Math.round(100.0f * guiSettings.getNpcScale()))
@@ -416,7 +416,7 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, (y += 15) + 1, "gui.conversion")
                 .setSize(43, 12);
         addSlider(5, x1, y + 3, 4.0f * guiSettings.getBlurringLine())
-                .setSize(108, 8)
+                .withSize(108, 8)
                 .setHoverTexts("dialog.gui.settings.hover.blurring.line");
         addTextField(5, x1 + 110, y, 30, 13, Math.round(100.0f * guiSettings.getBlurringLine()))
                 .setMinMaxDefault(0, 25, Math.round(100.0f * guiSettings.getBlurringLine()))
@@ -431,10 +431,10 @@ public class GuiNpcDialogGuiSettings
         addButton(6, x2, y - 1, "mco.template.button.select")
                 .setSize(50, 15);
         add(new GuiColorButtonNop(this, 5, x2 + 52, y - 1, guiSettings.backBorderColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.back.color"));
         addButton(100, guiLeft + imageWidth - 67, y, true, screenID + 1, "over", "nether", "end")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("dialog.gui.settings.hover.place");
         // window color
         addLabel(lId++, x0, (y += 15) + 1, "gui.texture")
@@ -444,7 +444,7 @@ public class GuiNpcDialogGuiSettings
         addButton(7, x2, y - 1, "mco.template.button.select")
                 .setSize(50, 15);
         add(new GuiColorButtonNop(this, 4, x2 + 52, y - 1, guiSettings.backWindowColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.win.color"));
         // colors
         x1 += 30;
@@ -454,15 +454,15 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, (y += 15) + 1, "dialog.gui.settings.line.v")
                 .setSize(73, 12);
         addButton(8, x1, y, true, guiSettings.getShowVerticalLines(), 0, 1, 2)
-                .setSize(35, 14)
+                .withSize(35, 14)
                 .setHoverTexts("dialog.gui.settings.hover.line.v.type");
         add(new GuiColorButtonNop(this, 9, x1 + 37, y + 7, guiSettings.linesColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.line.color"));
         addLabel(lId++, x0, (y += 15) + 1, "dialog.gui.settings.line.h")
                 .setSize(73, 12);
         addButton(10, x1, y, true, guiSettings.getShowHorizontalLines(), 0, 1, 2)
-                .setSize(35, 14)
+                .withSize(35, 14)
                 .setHoverTexts("dialog.gui.settings.hover.line.h.type");
             // options
         x0 = x1 + 69;
@@ -471,17 +471,17 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, y + 1, "dialog.gui.settings.line.option.slot")
                 .setSize(73, 12);
         add(new GuiColorButtonNop(this, 11, x1, y, guiSettings.scrollLineColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.line.option.slot"));
         addLabel(lId++, x0, (y += 15) + 1, "dialog.gui.settings.line.option.select")
                 .setSize(73, 12);
         add(new GuiColorButtonNop(this, 12, x1, y, guiSettings.hoverLineColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.line.option.select"));
         addLabel(lId++, x0, (y += 15) + 1, "dialog.gui.settings.option.back")
                 .setSize(73, 12);
         add(new GuiColorButtonNop(this, 13, x1, y, guiSettings.selectOptionLeftColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.option.back"));
             // select
         x0 = x1 + 32;
@@ -490,12 +490,12 @@ public class GuiNpcDialogGuiSettings
         addLabel(lId++, x0, y + 1, "dialog.gui.settings.pointer.color")
                 .setSize(73, 12);
         add(new GuiColorButtonNop(this, 14, x1, y, guiSettings.pointerColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.hover.pointer.color"));
         addLabel(lId, x0, (y += 15) + 1, "dialog.gui.settings.slider.color")
                 .setSize(73, 12);
         add(new GuiColorButtonNop(this, 15, x1, y, guiSettings.sliderColor)
-                .setSize(30, 15)
+                .withSize(30, 15)
                 .setHoverTexts("dialog.gui.settings.slider.color"));
     }
 

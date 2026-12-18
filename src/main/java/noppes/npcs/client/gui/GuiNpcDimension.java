@@ -65,32 +65,32 @@ public class GuiNpcDimension extends GuiNPCInterface
       DimensionHandler handler = DimensionHandler.getInstance();
       // title
       addLabel(0, x0, y, "gui.dimensions")
-              .setSize(imageWidth - 10, 10)
+              .withSize(imageWidth - 10, 10)
               .setCenter(imageWidth - 10);
       // scroll
       add(scroll.setPos(x0, y += 10));
       ResourceKey<Level> id = data.getOrDefault(scroll.getNormalSelected(), Level.OVERWORLD);
       // tp to
       addButton(4, x1, y, "TP")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(scroll.hasSelected() &&
                       !handler.isDelete(id))
               .setHoverTexts("dimensions.hover.tp");
       // settings
       addButton(1, x1, y += 22, "gui.settings")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(scroll.hasSelected() &&
                       handler.getMCWorldInfo(id) != null &&
                       !handler.isDelete(id))
               .setHoverTexts("dimensions.hover.settings");
       // add
       addButton(2, x1, y += 44, "gui.add")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setHoverTexts("dimensions.hover.add");
       // del
       addButton(3, x1, y + 22,
               handler.isDelete(id) ? "gui.restore" : "gui.remove")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(scroll.hasSelected() &&
                       !id.identifier().getPath().equals("custom_dimension") &&
                       id.identifier().getNamespace().equals(CustomNpcs.MODID) &&

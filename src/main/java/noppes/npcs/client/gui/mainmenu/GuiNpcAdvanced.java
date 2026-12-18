@@ -60,13 +60,13 @@ public class GuiNpcAdvanced extends GuiNPCInterface2 implements IGuiData {
       // line 1
       addLabel(lId++, x, y + 5, "role.name");
       addButton(3, x + 230, y, "selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ais.aiDisabled && npc.role.getEnumType().hasSettings);
       if (ais.aiDisabled) { getButton(3).setHoverTexts("hover.ai.disabled"); }
       MutableComponent mess = Component.translatable("advanced.menu.hover.role." + npc.role.getType());
       if (ais.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addButton(8, x + 70, y, true, npc.role.getType(), RoleType.getNames())
-              .setSize(155, 20)
+              .withSize(155, 20)
               .setIsEnabled(!ais.aiDisabled)
               .setHoverTexts(mess);
       // line 2
@@ -77,11 +77,11 @@ public class GuiNpcAdvanced extends GuiNPCInterface2 implements IGuiData {
       if (id > 9) { id--; } // puppet is now separate
       if (ais.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addButton(5, x + 70, y, true, id, JobType.getNames())
-              .setSize(155, 20)
+              .withSize(155, 20)
               .setIsEnabled(!ais.aiDisabled)
               .setHoverTexts(mess);
       addButton(4, x + 230, y, "selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ais.aiDisabled && npc.job.getEnumType().hasSettings
                       && npc.job.getType() != 0 && npc.job.getType() != 8 && npc.job.getType() != 10);
 
@@ -110,46 +110,46 @@ public class GuiNpcAdvanced extends GuiNPCInterface2 implements IGuiData {
          }
       }
       addButton(2, x + 70, y, true, npc.advanced.animationType, animationTypes)
-              .setSize(155, 20)
+              .withSize(155, 20)
               .setIsEnabled(!ais.aiDisabled)
               .setHoverTexts(hoverAnim);
       addButton(1, x + 230, y, "selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(!ais.aiDisabled && bo);
       // New from Unofficial (BetaZavr): line 4
       addLabel(lId, x, (y += 22) + 5, "advanced.emotion");
       addButton(17, x + 230, y, "selectServer.edit")
-              .setSize(60, 20)
+              .withSize(60, 20)
               .setIsEnabled(false) // eye
               .setHoverTexts(Component.translatable("animation.hover.eye",
                       Component.translatable("gui.help.general").getString(),
                       Component.translatable("selectServer.edit").getString()), "gui.wip");
       addButton(7, x, y += 24, "advanced.lines")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.says");
       addButton(9, x1 += 126, y, "menu.factions")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.faction");
       addButton(10, x, y += 22, "dialog.dialogs")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.dialogs");
       addButton(11, x1, y, "advanced.sounds")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.sounds");
       addButton(12, x, y += 22, "advanced.night")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.night");
       addButton(13, x1, y, "global.linked")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.lines");
       mess = Component.translatable("advanced.menu.hover.scenes");
       if (ais.aiDisabled) { mess.append(Component.translatable("hover.ai.disabled")); }
       addButton(14, x, y += 22, "advanced.scenes")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setIsEnabled(!ais.aiDisabled)
               .setHoverTexts(mess);
       addButton(15, x1, y, "advanced.marks")
-              .setSize(195, 20)
+              .withSize(195, 20)
               .setHoverTexts("advanced.menu.hover.marks");
    }
 

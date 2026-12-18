@@ -122,13 +122,13 @@ public class SubGuiNpcAvailabilityStoredData
         super.init();
         // title
         addLabel(1, guiLeft + 6, guiTop + 4, "availability.available.5")
-                .setSize(imageWidth - 12, 12)
+                .withSize(imageWidth - 12, 12)
                 .setCenter(imageWidth - 12);
         // title
         // exit
         int y = guiTop + imageHeight - 46;
         addButton(66, guiLeft + 6, y + 22, "gui.done")
-                .setSize(70, 20)
+                .withSize(70, 20)
                 .setHoverTexts("hover.back");
         // data list
         data.clear();
@@ -168,10 +168,10 @@ public class SubGuiNpcAvailabilityStoredData
         int i = 0;
         for (EnumAvailabilityStoredData easd : EnumAvailabilityStoredData.values()) { enumNames[i++] = "availability." + easd.name().toLowerCase(); }
         addButton(0, guiLeft + 6, y, false, select == null || select.type == null ? 0 : select.type.ordinal(), enumNames)
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("availability.hover.sdtype." + (select == null || select.type == null  ? 0 : select.type.ordinal()));
         addButton(2, guiLeft + 290, y, "X")
-                .setSize(20, 20)
+                .withSize(20, 20)
                 .setIsEnabled(select != null)
                 .setHoverTexts("availability.hover.remove");
         // key
@@ -185,7 +185,7 @@ public class SubGuiNpcAvailabilityStoredData
                 .setHoverTexts("availability.hover.sd.value");
         // extra
         addButton(3, guiLeft + imageWidth - 76, y + 22, "availability.more")
-                .setSize(70, 20)
+                .withSize(70, 20)
                 .setHoverTexts("availability.hover.more");
     }
 

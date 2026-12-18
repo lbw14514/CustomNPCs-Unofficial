@@ -45,7 +45,7 @@ public class SubGuiNpcFactionOptions
       addLabel(1, x0 + 1, y, Component.translatable("faction.options").append(":"))
               .setSize(123, 10);
       addLabel(2, x1 + 1, y, Component.translatable("gui.settings").append(":"))
-              .setSize(123, 10)
+              .withSize(123, 10)
               .setIsVisible(scroll.hasSelected());
       add(scroll.setPos(x0, y += 11));
       FactionOption fo = null;
@@ -56,11 +56,11 @@ public class SubGuiNpcFactionOptions
               .setEditableIn(scroll.hasSelected())
               .setHoverTexts("faction.hover.option.points");
       addButton(1, x1, y + 22, false, fo != null && fo.decreaseFactionPoints ? 1 : 0, "gui.add", "gui.decrease")
-              .setSize(90, 20)
+              .withSize(90, 20)
               .setIsVisible(scroll.hasSelected())
               .setHoverTexts("faction.hover.option.decrease");
       addButton(66, x1, guiTop + imageHeight - 25, "gui.back")
-              .setSize(90, 20)
+              .withSize(90, 20)
               .setHoverTexts("hover.back");
    }
 

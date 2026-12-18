@@ -47,11 +47,11 @@ public class SubGuiNpcAvailabilityFaction
         boolean isSelect = !select.getString().isEmpty();
         // title
         addLabel(1, guiLeft + 6, guiTop + 4, "availability.available.2")
-                .setSize(imageWidth - 12, 12)
+                .withSize(imageWidth - 12, 12)
                 .setCenter(imageWidth - 12);
         // exit
         addButton(66, guiLeft + 6, guiTop + 192, "gui.done")
-                .setSize(70, 20)
+                .withSize(70, 20)
                 .setHoverTexts("hover.back");
         // data
         if (scroll == null) { scroll = addScroll(6).setSize(imageWidth - 12, imageHeight - 66); }
@@ -105,24 +105,24 @@ public class SubGuiNpcAvailabilityFaction
         // type
         addButton(0, guiLeft + 6, guiTop + imageHeight - 46, false, p,
                 "availability.always", "availability.is", "availability.isnot")
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("availability.hover.enum.type");
         // faction type
         addButton(4, guiLeft + 58, guiTop + imageHeight - 46, false, s,
                 "faction.friendly", "faction.neutral", "faction.unfriendly")
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("availability.hover.faction.type");
         // select
         addButton(1, guiLeft + 110, guiTop + imageHeight - 46, "availability.select")
-                .setSize(140, 20)
+                .withSize(140, 20)
                 .setHoverTexts("availability.hover.faction");
         // del
         addButton(2, guiLeft + 290, guiTop + imageHeight - 46, "X")
-                .setSize(20, 20)
+                .withSize(20, 20)
                 .setHoverTexts("availability.hover.remove");
         // extra
         addButton(3, guiLeft + imageWidth - 76, guiTop + 192, "availability.more")
-                .setSize(70, 20)
+                .withSize(70, 20)
                 .setIsEnabled(isSelect)
                 .setHoverTexts("availability.hover.more");
         updateGuiButtons();

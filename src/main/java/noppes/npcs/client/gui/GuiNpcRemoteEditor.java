@@ -61,36 +61,36 @@ public class GuiNpcRemoteEditor
       int x = guiLeft + 170;
       int y = guiTop + 4;
       addButton(0, x, y, "selectServer.edit")
-              .setSize(82, 18)
+              .withSize(82, 18)
               .setIsEnabled(selectEntity != null && !(selectEntity instanceof Player))
               .setHoverTexts("wand.hover.edit");
       // del
       addButton(1, x, y += 20, "selectServer.delete")
-              .setSize(82, 18)
+              .withSize(82, 18)
               .setIsEnabled(selectEntity != null)
               .setHoverTexts("wand.hover.del");
       // reset
       addButton(2, x, y += 20, "gui.reset")
-              .setSize(82, 18)
+              .withSize(82, 18)
               .setIsEnabled(selectEntity instanceof EntityNPCInterface)
               .setHoverTexts("wand.hover.reset");
       // tp
       addButton(4, x, y + 20, "remote.tp")
-              .setSize(82, 18)
+              .withSize(82, 18)
               .setIsEnabled(selectEntity != null)
               .setHoverTexts("wand.hover.tp");
       // reset all
       addButton(5, x, y = guiTop + 174, "remote.resetall")
-              .setSize(82, 18)
+              .withSize(82, 18)
               .setHoverTexts("wand.hover.resetall");
       // freeze
       addButton(3, x, y + 20, "remote.freeze")
-              .setSize(82, 18)
+              .withSize(82, 18)
               .setHoverTexts("wand.hover.freeze");
       // New from Unofficial (BetaZavr)
       // all entities
       addCheckBox(6, x, guiTop + 87, Component.empty(), null, GuiNpcRemoteEditor.all)
-              .setSize(12, 12)
+              .withSize(12, 12)
               .setHoverTexts("wand.hover.showall");
       // global
       addSideButton(7, guiLeft + imageWidth, guiTop + 8, "menu.global")

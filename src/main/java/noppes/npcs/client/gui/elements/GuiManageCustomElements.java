@@ -101,7 +101,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
         addLabel(1, x1, y + 18, "gui.manage.elements")
                 .setSize(92, 10);
         addButton(0, x0, y += 12, true, currentType, typeNames)
-                .setSize(120, 16)
+                .withSize(120, 16)
                 .layerColor = currentType == 1 ? 0xFFBEE72E : currentType == 2 ? 0xFFE72E97 : 0xFF2EA8E7;
         y += 18;
         // Left scroll: subtypes (creation variants)
@@ -109,7 +109,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
             scrollSubtypes = addScroll(0, false)
                     .disabledSearch();
         }
-        add(scrollSubtypes.setSize(120, 166)
+        add(scrollSubtypes.withSize(120, 166)
                 .setUnsortedList(new ArrayList<>(subtypes.get(currentType)))
                 .setPos(x0, y));
         if (!scrollSubtypes.hasSelected()) { scrollSubtypes.setSelected(0); }
@@ -124,7 +124,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
             refreshElementsList();
             scrollElements.type = currentType;
         }
-        add(scrollElements.setSize(120, 166)
+        add(scrollElements.withSize(120, 166)
                 .setPos(x1, y));
         if (!scrollElements.hasSelected()) {scrollElements.setSelected(0); }
         y += scrollSubtypes.height + 2;

@@ -132,7 +132,7 @@ public class SubGuiNpcMarketSettings extends GuiNPCInterface
         if (marcet.updateTime >= 5) {
             y += 22;
             addButton(0, x, y, false, marcet.limitedType, "market.limited.0", "market.limited.1", "market.limited.2")
-                    .setSize(170, 20)
+                    .withSize(170, 20)
                     .setHoverTexts("market.hover.only.currency." + marcet.limitedType);
         }
         // tabs
@@ -159,23 +159,23 @@ public class SubGuiNpcMarketSettings extends GuiNPCInterface
         if (!scroll.hasSelected()) { scroll.setSelected(0); }
         // update message
         addButton(1, x, y += 22, "lines.title")
-                .setSize(170, 20)
+                .withSize(170, 20)
                 .setHoverTexts("market.hover.message");
         // isLimited
         addCheckBox(2, x, y += 20, "market.select.limited.true", "market.select.limited.false", marcet.isLimited)
-                .setSize(170, 18)
+                .withSize(170, 18)
                 .setHoverTexts("market.hover.limited");
         // show XP
         addCheckBox(3, x, y += 20, "market.select.show.xp.true", "market.select.show.xp.false", marcet.showXP)
-                .setSize(170, 18)
+                .withSize(170, 18)
                 .setHoverTexts("market.hover.show.xp");
         // add new section
         addButton(5, x + 175, y, "type.add")
-                .setSize(37, 20)
+                .withSize(37, 20)
                 .setHoverTexts("market.hover.section.add");
         // del section
         addButton(6, x + 213, y, "type.del")
-                .setSize(35, 20)
+                .withSize(35, 20)
                 .setIsEnabled(marcet.sections.size() > 1 && scroll.hasSelected())
                 .setHoverTexts("market.hover.section.del");
         // levels
@@ -188,7 +188,7 @@ public class SubGuiNpcMarketSettings extends GuiNPCInterface
         addLabel(lID++, x + 2, (y += 25) + 5, "gui.type")
                 .setSize(48, 12);
         addButton(4, x + 22, y, true, level, values)
-                .setSize(50, 20)
+                .withSize(50, 20)
                 .setHoverTexts("market.hover.extra.slot");
         // extra markup
         MarkupData md = marcet.markup.get(level);
@@ -223,12 +223,12 @@ public class SubGuiNpcMarketSettings extends GuiNPCInterface
             addLabel(lID, x + 76, (y += 22) + 5, "dialog.icon")
                     .setSize(42, 12);
             addButton(7, x + 120, y, true, icon, icons)
-                    .setSize(50, 20)
+                    .withSize(50, 20)
                     .setHoverTexts("market.hover.section.icon");
         }
         // exit
         addButton(66, x, guiTop + imageHeight - 24, "gui.done")
-                .setSize(60, 20)
+                .withSize(60, 20)
                 .setHoverTexts("hover.back");
     }
 

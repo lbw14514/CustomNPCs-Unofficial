@@ -1748,7 +1748,7 @@ public class GuiLog
                  .setCustomFont(ClientProxy.LogFont)
                  .setColor(questLogColor);
          addSlider(0, x0, y, compassData.scale - 0.5f)
-                 .setSize((int) (94.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (94.0f * scaleW), (int) (fontHeight * scaleH))
                  .setString(("" + compassData.scale).replace(".", ","))
                  .setShowShadow(false)
                  .setHoverTexts("quest.hover.compass.edit.scale");
@@ -1758,7 +1758,7 @@ public class GuiLog
                     .setCustomFont(ClientProxy.LogFont)
                     .setColor(questLogColor);
             addSlider(1, x0, y, compassData.incline * -0.022222f + 0.5f)
-                    .setSize((int) (94.0f * scaleW), (int) (fontHeight * scaleH))
+                    .withSize((int) (94.0f * scaleW), (int) (fontHeight * scaleH))
                     .setString(("" + (45.0f + compassData.incline * -1.0f)).replace(".", ","))
                     .setHoverTexts("quest.hover.compass.edit.incline");
             // Rotation
@@ -1766,38 +1766,38 @@ public class GuiLog
                     .setCustomFont(ClientProxy.LogFont)
                     .setColor(questLogColor);
             addSlider(2, x0, y, compassData.rot * 0.016667f + 0.5f)
-                    .setSize((int) (94.0f * scaleW), (int) (fontHeight * scaleH))
+                    .withSize((int) (94.0f * scaleW), (int) (fontHeight * scaleH))
                     .setString(("" + compassData.rot).replace(".", ","))
                     .setHoverTexts("quest.hover.compass.edit.rotation");
          }
          y = (int) (guiLTop + 64.0f * scaleH);
          addCheckBox(0, x1, y, "quest.screen.show.quest", null, compassData.showQuestName)
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setColor(questLogColor)
                  .setCustomFont(ClientProxy.LogFont);
          addCheckBox(1, x1, y += (int) (14.0f * scaleH), "quest.screen.show.task", null, compassData.showTaskProgress)
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setColor(questLogColor)
                  .setCustomFont(ClientProxy.LogFont);
          addCheckBox(3, x1, y += (int) (17.0f * scaleH), "quest.screen.show.dial", null, compassData.showDial)
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setColor(questLogColor)
                  .setCustomFont(ClientProxy.LogFont);
          addCheckBox(4, x1, y += (int) (14.0f * scaleH), "quest.screen.compass.type.0", "quest.screen.compass.type.4", compassData.showOfPlayer)
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setColor(questLogColor)
                  .setCustomFont(ClientProxy.LogFont);
 
          addCheckBox(5, x1, y += (int) (17.0f * scaleH), "quest.screen.is.flat", "quest.screen.is.3d", compassData.isFlat)
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setColor(questLogColor)
                  .setCustomFont(ClientProxy.LogFont);
          addCheckBox(6, x1, y += (int) (14.0f * scaleH), "quest.screen.log.is.fast", "quest.screen.log.is.slow", compassData.questLogIsFast)
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setColor(questLogColor)
                  .setCustomFont(ClientProxy.LogFont);
          addButton(2, x1, y + (int) (14.0f * scaleH), "")
-                 .setSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
+                 .withSize((int) (104.0f * scaleW), (int) (fontHeight * scaleH))
                  .setTexture(ANIMATION_BUTTONS)
                  .setUV(0, 96, 200, 20)
                  .setIsVisible(player.isCreative())

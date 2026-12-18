@@ -180,13 +180,13 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
                 .setHoverTexts("builder.hover.list", "" + maxRange);
         if (type == 3) {
             addCheckBox(5, guiLeft + 120, guiTop + 72, "block.minecraft.air", null, builder.addAir)
-                    .setSize(99, 15)
+                    .withSize(99, 15)
                     .setHoverTexts("schematic.schem.air");
             addCheckBox(6, guiLeft + 120, guiTop + 87, "drop.type.all", null, builder.replaceAir)
-                    .setSize(70, 15)
+                    .withSize(70, 15)
                     .setHoverTexts("schematic.schem.replace");
             addCheckBox(7, guiLeft + 120, guiTop + 102,  "gui.solid", null, builder.isSolid)
-                    .setSize(70, 15)
+                    .withSize(70, 15)
                     .setHoverTexts("schematic.schem.solid");
         }
     }

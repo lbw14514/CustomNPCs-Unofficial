@@ -70,14 +70,14 @@ public class SubGuiNpcQuestReward extends GuiBasic
               .setSize(12, 12);
       // add/del/edit item
       addButton(1, x0, y += scroll.getHeight() + 1, "gui.add")
-              .setSize(60, 14)
+              .withSize(60, 14)
               .setHoverTexts("quest.hover.reward.add");
       addButton(2, x0 + 62, y, "gui.remove")
-              .setSize(60, 14)
+              .withSize(60, 14)
               .setIsEnabled(scroll.hasSelected())
               .setHoverTexts("quest.hover.reward.del");
       addButton(3, x0 + 124, y, "selectServer.edit")
-              .setSize(60, 14)
+              .withSize(60, 14)
               .setIsEnabled(scroll.hasSelected())
               .setHoverTexts("quest.hover.reward.edit");
       // type
@@ -85,7 +85,7 @@ public class SubGuiNpcQuestReward extends GuiBasic
       addLabel(0, x1 - 2 - font.width(label), (y += h + 2) + 2, label);
       addButton(0, x1, y, false, quest.rewardType.ordinal(),
               "drop.type.all", "drop.type.one", "drop.type.random")
-              .setSize(62, h)
+              .withSize(62, h)
               .setHoverTexts("quest.hover.edit.reward.type");
       // xp
       label = Component.translatable("quest.exp").append(":");
@@ -109,7 +109,7 @@ public class SubGuiNpcQuestReward extends GuiBasic
               .setHoverTexts(Component.translatable("quest.hover.edit.reward.donat", ((char) 167) + "6" + max));
       // show reward text
       addCheckBox(4, x0, y + h + 1, "gui.enabled", "gui.disabled", quest.showRewardText)
-              .setSize(97, 12)
+              .withSize(97, 12)
               .setHoverTexts("quest.hover.edit.reward.show");
    }
 

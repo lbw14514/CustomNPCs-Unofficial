@@ -86,7 +86,7 @@ public class SubGuiDataSend extends GuiNPCInterface implements ITextfieldListene
                 .setMinMaxDefault(min, max, year)
                 .setHoverTexts(Component.translatable("hover.data.year", "" + min, "" + max));
         addButton(0, guiLeft + 4, guiTop + 44, "gui.done")
-                .setSize(80, 20)
+                .withSize(80, 20)
                 .setHoverTexts("hover.back");
         addButton(1, guiLeft + 90, guiTop + 44, "gui.cancel")
                 .setSize(80, 20);

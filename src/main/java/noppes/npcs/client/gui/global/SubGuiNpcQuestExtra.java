@@ -203,7 +203,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
         addLabel(lId++, x0, y + 2, "quest.icon")
                 .setSize(142, 10);
         addButton(0, x2, y, "availability.select")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("quest.hover.edit.quest.icon.sel");
         addTextField(0, x0, y += 16, 203, 16, quest.icon.toString())
                 .setHoverTexts("quest.hover.edit.quest.icon.path");
@@ -211,48 +211,48 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
         addLabel(lId++, x0, (y += 18) + 2, "quest.texture")
                 .setSize(142, 10);
         addButton(3, x2, y, "availability.select")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("quest.hover.edit.quest.texture.sel");
         addTextField(1, x0, y += 16, 203, 16, quest.texture)
                 .setHoverTexts("quest.hover.edit.quest.texture.path");
         // completion npc
         addButton(1, x0, y += 19, false, quest.completion.ordinal(), "quest.npc", "quest.instant")
-                .setSize(108, 14)
+                .withSize(108, 14)
                 .setHoverTexts("quest.hover.edit.quest.completion");
         addButton(2, x1, y, "availability.select")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("quest.hover.edit.quest.completion.npc");
         addCheckBox(9, guiLeft + 5, y += 18, "quest.completer.strict.true", "quest.completer.strict.false", quest.completer.isStrict())
-                .setSize(170, 14)
+                .withSize(170, 14)
                 .setHoverTexts("quest.hover.completer.strict");
         // reward text
         addLabel(lId++, guiLeft + 5, (y += 16) + 2, "quest.questrewardtext")
                 .setSize(108, 10);
         addButton(4, x1, y, quest.rewardText.isEmpty() ? "selectServer.edit" : "advanced.editing mode")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("quest.hover.edit.reward.text");
         // extra button
         addLabel(lId++, guiLeft + 5, (y += 16) + 2, "quest.extra.button.type")
                 .setSize(108, 10);
         addButton(5, x1, y, true, quest.extraButton, "gui.none", "1", "2", "3", "4", "5")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("quest.hover.extra.button.type", EnumScriptType.QUEST_LOG_BUTTON.function);
         // extra button text
         addLabel(lId, guiLeft + 5, (y += 16) + 2, "quest.extra.button.text")
                 .setSize(108, 10);
         addButton(6, x1, y, "selectServer.edit")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setIsEnabled(quest.extraButton > 0).setHoverTexts("quest.hover.extra.button.text");
         // progress in chat / window
         addCheckBox(7, x0, (y += 17), "quest.show.progress.in.chat", null, quest.showProgressInChat)
-                .setSize(242, 14)
+                .withSize(242, 14)
                 .setHoverTexts("quest.hover.show.in.chat");
         addCheckBox(8, x0, y + 16, "quest.show.progress.in.window", null, quest.showProgressInWindow)
-                .setSize(242, 14)
+                .withSize(242, 14)
                 .setHoverTexts("quest.hover.show.in.window");
         // exit
         addButton(66, x0, guiTop + imageHeight - 19, "gui.done")
-                .setSize(60, 14)
+                .withSize(60, 14)
                 .setHoverTexts("hover.back");
     }
 

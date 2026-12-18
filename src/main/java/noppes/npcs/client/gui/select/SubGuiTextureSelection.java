@@ -63,7 +63,7 @@ public class SubGuiTextureSelection extends ResourceSelection {
    public void init() {
       super.init();
       addCheckBox(3, guiLeft + scrollWidth - 7, guiTop + 5, null, null, dark)
-              .setSize(12, 12)
+              .withSize(12, 12)
               .setHoverTexts("texture.hover.dark");
    }
 

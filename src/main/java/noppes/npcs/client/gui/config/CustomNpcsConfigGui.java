@@ -97,17 +97,17 @@ public class CustomNpcsConfigGui extends GuiBasic {
         addButton(2000, width / 2 - buttonWidthHalf, height - 29, "gui.done")
                 .setSize(100, 20);
         addLabel(2001, width / 2 - buttonWidthHalf + 105, height - 25, "☄")
-                .setSize(8, 12)
+                .withSize(8, 12)
                 .setColor(0xFFFFFF);
         addButton(2001, width / 2 - buttonWidthHalf + 115, height - 29, "gui.default")
-                .setSize(90, 20)
+                .withSize(90, 20)
                 .setHoverTexts("fml.configgui.tooltip.resetToDefault");
 
         addLabel(2002, width / 2 - buttonWidthHalf + 210, height - 25, "↶")
-                .setSize(8, 12)
+                .withSize(8, 12)
                 .setColor(0xFFFFFF);
         addButton(2002, width / 2 - buttonWidthHalf + 220, height - 29, "gui.restore")
-                .setSize(90, 20)
+                .withSize(90, 20)
                 .setHoverTexts("fml.configgui.tooltip.undoChanges");
         addCheckBox(2003, width / 2 - buttonWidthHalf + 315, height - 26, "fml.configgui.applyGlobally", null, true);
         if (getSubGui() instanceof GuiBasic subgui) {
