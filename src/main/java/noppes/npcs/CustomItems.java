@@ -1,5 +1,7 @@
 package noppes.npcs;
 
+import net.minecraft.tags.BlockTags;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.core.BlockPos;
@@ -189,7 +191,7 @@ public class CustomItems {
                   break;
                } // Weapon
                case (byte) 2: {
-                  Tier tier = getTier(nbtItem);
+                  ToolMaterial tier = getTier(nbtItem);
                   Properties property = getProperty(nbtItem);
                   Item item = switch (nbtItem.getStringOr("ToolClass", "").toLowerCase()) {
                      case "axe" -> new CustomAxe(tier, property, nbtItem);
@@ -433,32 +435,26 @@ public class CustomItems {
       return properties;
    }
 
-   private static Tier getTier(CompoundTag nbtItem) {
+   private static ToolMaterial getTier(CompoundTag nbtItem) {
       CompoundTag tier = nbtItem.getCompoundOrEmpty("Tier");
       int uses = tier.contains("MaxStackDamage") ? tier.getIntOr("MaxStackDamage", 0) : 250;
       int level = tier.contains("HarvestLevel") ? tier.getIntOr("HarvestLevel", 0) : 0;
       int enchantability = tier.contains("Enchantability") ? tier.getIntOr("Enchantability", 0) : 15;
       float speed = tier.contains("Efficiency") ? tier.getFloatOr("Efficiency", 0.0f) : 2.0f;
       float damage = tier.contains("EntityDamage") ? tier.getFloatOr("EntityDamage", 0.0f) : 0.0f;
-      Ingredient ingredient;
-      if (tier.contains("RepairItem")) { ingredient = noppes.npcs.util.Util.ingredientOf(StackNbt.load(tier.getCompoundOrEmpty("RepairItem"))); }
-      else if (tier.contains("RepairItemTag")) { ingredient = Ingredient.of(TagKey.create(Registries.ITEM, Identifier.parse(tier.getStringOr("RepairItemTag", "")))); }
-      else { ingredient = Ingredient.of(ItemTags.PLANKS); }
-
-      return new Tier() {
-         @Override
-         public int getUses() { return uses; }
-         @Override
-         public float getSpeed() { return speed; }
-         @Override
-         public float getAttackDamageBonus() { return damage; }
-         @Override
-         public int getLevel() { return level; }
-         @Override
-         public int getEnchantmentValue() { return enchantability; }
-         @Override
-         public @Nonnull Ingredient getRepairIngredient() { return ingredient; }
+      net.minecraft.tags.TagKey<Item> repairItems = ItemTags.PLANKS;
+      if (tier.contains("RepairItemTag")) {
+         repairItems = TagKey.create(Registries.ITEM, Identifier.parse(tier.getStringOr("RepairItemTag", "")));
+      }
+      net.minecraft.tags.TagKey<Block> incorrectForDrops = switch (level) {
+         case 0 -> BlockTags.INCORRECT_FOR_WOODEN_TOOL;
+         case 1 -> BlockTags.INCORRECT_FOR_STONE_TOOL;
+         case 2 -> BlockTags.INCORRECT_FOR_IRON_TOOL;
+         case 3 -> BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
+         default -> BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
       };
+      // 26.1 ToolMaterial 用标签表达修复材料 单件 RepairItem 暂时只能退回默认木板标签 待后续用 REPAIRABLE 组件精确还原
+      return new ToolMaterial(incorrectForDrops, uses, speed, damage, enchantability, repairItems);
    }
 
    public static void registerDispenser() {

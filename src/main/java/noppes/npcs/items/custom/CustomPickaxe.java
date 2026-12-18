@@ -8,8 +8,8 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import noppes.npcs.api.ICustomElement;
@@ -20,14 +20,14 @@ import javax.annotation.Nonnull;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CustomPickaxe extends PickaxeItem implements ICustomElement {
+public class CustomPickaxe extends Item implements ICustomElement {
 
     protected final @Nonnull CompoundTag nbtData;
     protected final Map<Block, Float> collectionBlocks = new HashMap<>();
     protected final Map<TagKey<Block>, Float> collectionBlockTags = new HashMap<>();
 
-    public CustomPickaxe(@Nonnull Tier tier, @Nonnull Properties properties, @Nonnull CompoundTag nbtItem) {
-        super(tier,0, nbtItem.contains("SpeedAttack") ? (float) nbtItem.getDoubleOr("SpeedAttack", 0.0d) : -2.8f, properties);
+    public CustomPickaxe(@Nonnull ToolMaterial tier, @Nonnull Properties properties, @Nonnull CompoundTag nbtItem) {
+        super(properties.pickaxe(tier, 0.0F, nbtItem.contains("SpeedAttack") ? (float) nbtItem.getDoubleOr("SpeedAttack", 0.0d) : -2.8f));
         nbtData = nbtItem;
 
         if (nbtItem.contains("CollectionBlocks")) {
@@ -68,12 +68,12 @@ public class CustomPickaxe extends PickaxeItem implements ICustomElement {
 
     @Override
     @SuppressWarnings("deprecation")
-    public boolean isCorrectToolForDrops(@Nonnull BlockState state) {
+    public boolean isCorrectToolForDrops(@Nonnull ItemStack stack, @Nonnull BlockState state) {
         for (Map.Entry<Block, Float> entry : collectionBlocks.entrySet()) {
             if (state.is(entry.getKey())) { return true; }
         }
         // vanilla
-        return super.isCorrectToolForDrops(state);
+        return super.isCorrectToolForDrops(stack, state);
     }
 
     @Override
