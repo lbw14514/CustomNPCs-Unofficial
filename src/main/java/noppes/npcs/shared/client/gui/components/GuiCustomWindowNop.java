@@ -122,7 +122,7 @@ public class GuiCustomWindowNop extends GuiBasic
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (drawDefaultBackground) {
             PoseStack matrixStack = graphics.pose();
             matrixStack.pushPose();

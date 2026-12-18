@@ -185,7 +185,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
                matrixStack.popPose();
                GuiBasic.renderStackInGUI(graphics, itemstack, x, y, 0.0f, 0.8f, null);
                if (isMouseHover(mouseX, mouseY, x, y, 13, 13)) {
-                  graphics.renderTooltip(font, getTooltipFromContainerItem(itemstack), itemstack.getTooltipImage(), itemstack, mouseX, mouseY);
+                  graphics.setTooltipForNextFrame(font, getTooltipFromContainerItem(itemstack), itemstack.getTooltipImage(), itemstack, mouseX, mouseY);
                }
             }
          }

@@ -372,7 +372,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      super.renderBackground(graphics);
+      super.extractBackground(graphics, mouseX, mouseY, partialTicks);
       PoseStack matrixStack = graphics.pose();
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (errTick != 0L && minecraft.level != null && errTick < minecraft.level.getGameTime()) {

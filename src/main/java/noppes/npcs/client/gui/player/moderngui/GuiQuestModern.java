@@ -101,7 +101,7 @@ public class GuiQuestModern
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         graphics.fillGradient(0, 0, width, height, 0x66000000, 0x66000000);
         if (dialogNpc != null) {
             drawNpc(graphics, dialogNpc,

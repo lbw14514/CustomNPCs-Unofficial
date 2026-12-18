@@ -100,7 +100,7 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, x - 1, y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
             GuiBasic.renderStackInGUI(graphics, itemstack, x, y, 0.0f, 1.0f, null);
             if (isMouseHover(mouseX, mouseY, x, y, 16, 16)) {
-               graphics.renderTooltip(font, itemstack, mouseX, mouseY);
+               graphics.setTooltipForNextFrame(font, itemstack, mouseX, mouseY);
             }
          }
       }

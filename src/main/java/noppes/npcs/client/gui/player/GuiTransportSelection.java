@@ -115,8 +115,8 @@ public class GuiTransportSelection extends GuiNPCInterface
    }
 
    @Override
-   public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
-      super.renderBackground(graphics);
+   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractBackground(graphics, mouseX, mouseY, partialTicks);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), 176, 222, 256, 256);
       barterItems = null;
       if (data.containsKey(scroll.getNormalSelected())) {

@@ -47,7 +47,7 @@ public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCom
 
    @Override
    protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float f, int xMouse, int yMouse) {
-      super.renderBackground(graphics);
+      super.extractBackground(graphics, mouseX, mouseY, partialTicks);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
       int size;
       if (role.getTalentLevel(EnumCompanionTalent.ARMOR) > 0) {

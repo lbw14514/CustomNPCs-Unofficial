@@ -263,7 +263,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
             if (menu.showProgressBar()) { renderProgressBar(graphics, i, j, merchantoffer); }
 
             if (merchantoffer.isOutOfStock() && isHovering(186, 35, 22, 21, (double)mouseX, (double)mouseY) && menu.canRestock()) {
-               graphics.renderTooltip(font, DEPRECATED_TOOLTIP, mouseX, mouseY);
+               graphics.setTooltipForNextFrame(font, DEPRECATED_TOOLTIP, mouseX, mouseY);
             }*/
 
             TradeOfferButton[] var19 = tradeOfferButtons;
@@ -363,15 +363,15 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
             ItemStack itemstack1;
             if (mouseX < getX() + 20) {
                itemstack1 = menu.getOffers().get(index + scrollOff).getCostA();
-               graphics.renderTooltip(font, itemstack1, mouseX, mouseY);
+               graphics.setTooltipForNextFrame(font, itemstack1, mouseX, mouseY);
             } else if (mouseX < getX() + 50 && mouseX > getX() + 30) {
                itemstack1 = menu.getOffers().get(index + scrollOff).getCostB();
                if (!itemstack1.isEmpty()) {
-                  graphics.renderTooltip(font, itemstack1, mouseX, mouseY);
+                  graphics.setTooltipForNextFrame(font, itemstack1, mouseX, mouseY);
                }
             } else if (mouseX > getX() + 65) {
                itemstack1 = menu.getOffers().get(index + scrollOff).getResult();
-               graphics.renderTooltip(font, itemstack1, mouseX, mouseY);
+               graphics.setTooltipForNextFrame(font, itemstack1, mouseX, mouseY);
             }
          }
       }

@@ -129,7 +129,7 @@ public class GuiNpcAuction extends GuiBasic {
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();

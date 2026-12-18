@@ -263,8 +263,8 @@ public class GuiNpcManageDropTemplates extends GuiNPCInterface2
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
-        super.renderBackground(graphics);
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         if (scrollGroups != null) {
             RenderSystem.enableBlend();
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);

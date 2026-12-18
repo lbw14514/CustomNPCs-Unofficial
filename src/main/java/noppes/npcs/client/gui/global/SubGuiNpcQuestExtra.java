@@ -70,8 +70,8 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
-        super.renderBackground(graphics);
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int u = guiLeft + 182;
         int v = guiTop + 97;
         if (getButton(2) != null) {

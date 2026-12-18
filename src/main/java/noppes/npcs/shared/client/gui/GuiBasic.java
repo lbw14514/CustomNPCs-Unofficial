@@ -471,8 +471,8 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    public void save() { }
 
    @Override
-   public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
-      if (drawDefaultBackground) { super.renderBackground(graphics); }
+   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      if (drawDefaultBackground) { super.extractBackground(graphics, mouseX, mouseY, partialTicks); }
       if (background != null) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();

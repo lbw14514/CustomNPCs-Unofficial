@@ -463,8 +463,8 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    }
 
    @Override
-   public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
-      if (drawDefaultBackground) { super.renderBackground(graphics); }
+   public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      if (drawDefaultBackground) { super.extractBackground(graphics, mouseX, mouseY, partialTicks); }
       if (wrapper.subgui == null) { postDrawBackground(); }
    }
 

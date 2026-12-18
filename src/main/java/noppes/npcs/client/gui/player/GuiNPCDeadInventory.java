@@ -45,8 +45,8 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
-        super.renderBackground(graphics);
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         if (npc.isAlive()) { onClose(); }
         else {
             PoseStack matrixPose = graphics.pose();
