@@ -2,14 +2,9 @@ package noppes.npcs.client;
 
 import noppes.npcs.util.LegacyRenderCompat;
 
-import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
-import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 
 import java.awt.*;
 import java.util.*;
@@ -17,15 +12,9 @@ import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Font.DisplayMode;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.RenderStateShard.CullStateShard;
-import net.minecraft.client.renderer.RenderStateShard.DepthTestStateShard;
-import net.minecraft.client.renderer.RenderStateShard.LightmapStateShard;
-import net.minecraft.client.renderer.RenderStateShard.ShaderStateShard;
-import net.minecraft.client.renderer.RenderStateShard.TransparencyStateShard;
-import net.minecraft.client.renderer.RenderType.CompositeState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -37,17 +26,8 @@ import org.joml.Vector4f;
 public class ChatMessages implements IChatMessages {
 
    protected static final Map<String, ChatMessages> users = new Hashtable<>();
-   protected static final TransparencyStateShard TRANSLUCENT_TRANSPARENCY = new TransparencyStateShard("translucent_transparency", () -> {
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
-   },
-           () -> {
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
-   });
-   protected static final ShaderStateShard shader = new ShaderStateShard(GameRenderer::getPositionColorLightmapShader);
-   protected static final RenderType type = RenderType.create("chatbubble", DefaultVertexFormat.POSITION_COLOR_LIGHTMAP, Mode.QUADS, 256, false, false, CompositeState.builder().setCullState(new CullStateShard(true)).setLightmapState(new LightmapStateShard(true)).setShaderState(shader).createCompositeState(true));
-   protected static final RenderType typeDepth = RenderType.create("chatbubbledepth", DefaultVertexFormat.POSITION_COLOR_LIGHTMAP, Mode.QUADS, 256, false, true, CompositeState.builder().setCullState(new CullStateShard(true)).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setShaderState(shader).setLightmapState(new LightmapStateShard(true)).setDepthTestState(new DepthTestStateShard("always", 519)).createCompositeState(false));
+   protected static final RenderType type = RenderTypes.lines();
+   protected static final RenderType typeDepth = RenderTypes.linesTranslucent();
    protected Map<Long, TextBlockClient> messages = new TreeMap<>();
    protected final int boxLength = 46;
    protected String lastMessage = "";
@@ -70,7 +50,7 @@ public class ChatMessages implements IChatMessages {
    public void renderMessages(PoseStack poseStack, MultiBufferSource typeBuffer, float textscale, boolean inRange, int lightMapUV, boolean isPlayer) {
       Map<Long, TextBlockClient> messages = getMessages();
       if (!messages.isEmpty()) {
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop();
          if (inRange) { render(poseStack, typeBuffer, typeBuffer.getBuffer(typeDepth), textscale, false, lightMapUV, isPlayer); }
          render(poseStack, typeBuffer, typeBuffer.getBuffer(type), textscale, true, lightMapUV, isPlayer);
       }
