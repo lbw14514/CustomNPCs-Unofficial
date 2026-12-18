@@ -165,7 +165,7 @@ public class NoppesUtilServer {
 
             public void sendSystemMessage(@Nonnull Component component) { output.append(component); }
 
-            public boolean shouldInformAdmins() { return level.getGameRules().getBooleanOr(GameRules.RULE_COMMANDBLOCKOUTPUT, false); }
+            public boolean shouldInformAdmins() { return Boolean.TRUE.equals(level.getGameRules().get(GameRules.COMMAND_BLOCK_OUTPUT)); }
 
          };
       }
@@ -176,7 +176,7 @@ public class NoppesUtilServer {
 
             public boolean acceptsSuccess() { return true; }
 
-            public boolean shouldInformAdmins() { return level.getGameRules().getBooleanOr(GameRules.RULE_COMMANDBLOCKOUTPUT, false); }
+            public boolean shouldInformAdmins() { return Boolean.TRUE.equals(level.getGameRules().get(GameRules.COMMAND_BLOCK_OUTPUT)); }
 
             public boolean acceptsFailure() { return true; }
 

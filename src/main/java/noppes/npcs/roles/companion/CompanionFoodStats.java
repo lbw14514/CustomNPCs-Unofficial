@@ -34,7 +34,7 @@ public class CompanionFoodStats {
          if (foodSaturationLevel > 0.0F) { foodSaturationLevel = Math.max(foodSaturationLevel - 1.0F, 0.0F); }
          else if (enumdifficulty != Difficulty.PEACEFUL) { foodLevel = Math.max(foodLevel - 1, 0); }
       }
-      if (npc.level().getGameRules().getBooleanOr(GameRules.RULE_NATURAL_REGENERATION, false) && foodLevel >= 18 && npc.getHealth() > 0.0F && npc.getHealth() < npc.getMaxHealth()) {
+      if (Boolean.TRUE.equals(npc.level().getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)) && foodLevel >= 18 && npc.getHealth() > 0.0F && npc.getHealth() < npc.getMaxHealth()) {
          ++foodTimer;
          if (foodTimer >= 80) {
             npc.heal(1.0F);

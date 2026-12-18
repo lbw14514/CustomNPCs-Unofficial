@@ -41,7 +41,7 @@ public class CommonUtil {
               }
           }
          ServerLevel level = CustomNpcs.Server.getLevel(Level.OVERWORLD);
-         if (level != null && level.getGameRules().getBooleanOr(GameRules.RULE_LOGADMINCOMMANDS, false)) {
+         if (level != null && Boolean.TRUE.equals(level.getGameRules().get(GameRules.LOG_ADMIN_COMMANDS))) {
             LogWriter.info(component.getString());
          }
       }
