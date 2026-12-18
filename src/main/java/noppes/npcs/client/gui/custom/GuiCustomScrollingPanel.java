@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -55,7 +57,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       PoseStack posestack = RenderSystem.getModelViewStack();
       posestack.pushPose();
       posestack.translate((float)comps.x, (float)comps.y, 10.0F);
-      RenderSystem.applyModelViewMatrix();
+      LegacyRenderCompat.noop();
       if (canScroll()) {
          scrollbar.render(graphics, mouseX, mouseY, partialTicks);
          if (isScrolling) {
@@ -94,7 +96,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       }
       matrixStack.popPose();
       posestack.popPose();
-      RenderSystem.applyModelViewMatrix();
+      LegacyRenderCompat.noop();
    }
 
    private void setScrollAmount(int amount) {

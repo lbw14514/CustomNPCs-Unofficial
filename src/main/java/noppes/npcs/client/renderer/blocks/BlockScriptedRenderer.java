@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -59,7 +61,7 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
 			String objModel = layer.getOBJModel();
 			if (!itemModel.isEmpty() || !blockModel.isEmpty() || objModel != null) {
 				matrixStack.pushPose();
-				RenderSystem.enableBlend();
+				LegacyRenderCompat.noop();
 				// offset
 				matrixStack.translate(layer.getOffset(0), layer.getOffset(1), layer.getOffset(2));
 				// rotate

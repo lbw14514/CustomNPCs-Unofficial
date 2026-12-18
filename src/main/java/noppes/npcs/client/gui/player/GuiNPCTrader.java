@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -189,7 +191,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    @Override
    public void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       PoseStack matrixStack = graphics.pose();
       int w;
       int h = (250 - scrollHeight) / 2;
@@ -286,9 +288,9 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                s = (int) (96.0d * f1);
                f0 = 1.0f - f1;
             }
-            RenderSystem.setShaderColor(f0, 1.0f, 0.0f, 1.0f);
+            LegacyRenderCompat.noop(f0, 1.0f, 0.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, INV, imageWidth - 2 - s, imageHeight - 142, (float)(198 - s), (float)(118), s, 24, 256, 256);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          }
          String lv = "enchantment.level." + (md.level + 1);
          if (!Component.translatable(lv).getString().equals(lv)) { lv = Component.translatable(lv).getString(); }
@@ -388,7 +390,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          graphics.disableScissor();
          matrixStack.popPose();
       }
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       if (scrollMaxY != 0) {
          float f0 = (float) -scrollY / (float) scrollMaxY * (float) (imageHeight - 81);
          matrixStack.pushPose();
@@ -893,7 +895,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       @Override
       public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
-         RenderSystem.enableBlend();
+         LegacyRenderCompat.noop();
          GuiNPCTrader parent = (GuiNPCTrader) listener;
          int y = getY() + parent.scrollY;
          isHovered = mouseY > 14 && mouseY < parent.imageHeight - 47 && mouseX >= getX() && mouseY >= y && mouseX < getX() + width && mouseY < y + height;
@@ -972,9 +974,9 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          }
          if (renderStack != null && !renderStack.isEmpty()) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, x + 6, y + 2, (float)(0), (float)(getState(true) * 24), 24, 24, 256, 256);
-            if (!inTrade) { RenderSystem.setShaderColor(0.4F, 0.4F, 0.4F, 1.0F); }
+            if (!inTrade) { LegacyRenderCompat.noop(0.4F, 0.4F, 0.4F, 1.0F); }
             GuiBasic.renderStackInGUI(graphics, renderStack, x + 10, y + 6, 0.0f, 1.0f, null);
-            if (!inTrade) { RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F); }
+            if (!inTrade) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F); }
             if (isHovered && isMouseHover(mouseX, mouseY, x + 6, y + parent.scrollY + 3, 22, 22)) {
                hoverText.clear();
                hoverText.addAll(renderStack.getTooltipLines(mc.player, mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
@@ -1190,7 +1192,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          int wr = width - 39 - wl;
 
          matrixStack.pushPose();
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          matrixStack.translate(getX(), getY(), 0.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 0, 0, (float)(0), (float)(txrY + stateL), 19, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, width - 20, 0, (float)(256 - 19), (float)(txrY + stateR), 19, 20, 256, 256);

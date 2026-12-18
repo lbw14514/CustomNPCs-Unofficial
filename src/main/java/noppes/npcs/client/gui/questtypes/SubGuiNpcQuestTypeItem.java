@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.questtypes;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -226,7 +228,7 @@ public class SubGuiNpcQuestTypeItem
          matrixStack.pushPose();
          matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);
          matrixStack.scale(bgScale, bgScale, bgScale);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth - 4, imageHeight, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, imageWidth - 4, 0, (float)(252), (float)(0), 4, imageHeight, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, slot.x - 1, slot.y - 1, (float)(7), (float)(112), 18, 18, 256, 256);

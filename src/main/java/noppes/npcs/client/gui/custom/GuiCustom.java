@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -77,7 +79,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       PoseStack posestack = RenderSystem.getModelViewStack();
       posestack.pushPose();
       posestack.translate((float) getGuiLeft(), (float) getGuiTop(), 0.0F);
-      RenderSystem.applyModelViewMatrix();
+      LegacyRenderCompat.noop();
       matrixStack.pushPose();
       if (background != null) { background.render(graphics, mouseX, mouseY, partialTicks); }
       components.render(graphics, mouseX - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
@@ -86,7 +88,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
          GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX - getGuiLeft(), mouseY - getGuiTop());
       }
       posestack.popPose();
-      RenderSystem.applyModelViewMatrix();
+      LegacyRenderCompat.noop();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (subgui == null) { renderTooltip(graphics, mouseX, mouseY); }
       matrixStack.popPose();
@@ -94,12 +96,12 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
          matrixStack.pushPose();
          posestack.pushPose();
          posestack.translate(0.0F, 0.0F, 40.0F);
-         RenderSystem.applyModelViewMatrix();
+         LegacyRenderCompat.noop();
          matrixStack.translate(0.0F, 0.0F, 40.0F);
          subgui.render(graphics, mouseX, mouseY, partialTicks);
          matrixStack.popPose();
          posestack.popPose();
-         RenderSystem.applyModelViewMatrix();
+         LegacyRenderCompat.noop();
       }
    }
 

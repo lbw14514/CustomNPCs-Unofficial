@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.io.IOException;
@@ -27,7 +29,7 @@ public class CustomNpcResourceListener implements ResourceManagerReloadListener 
 
       ResourceSelection.resourcesData.clear();
       MpmPartReader.reload();
-      RenderSystem.recordRenderCall(() -> {
+      LegacyRenderCompat.noop(() -> {
          try {
             CustomRenderStates.posTexNormalShader = new ShaderInstance(manager, Identifier.fromNamespaceAndPath("moreplayermodels", "position_tex_normal"), CustomRenderStates.POS_TEX_NORMAL);
          } catch (IOException e) {

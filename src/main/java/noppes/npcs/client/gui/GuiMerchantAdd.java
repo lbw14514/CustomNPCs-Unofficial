@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -98,7 +100,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       graphics.centeredText(minecraft.font, Component.translatable("gui.wait"), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
       matrixStack.pushPose();
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, x + GuiBasic.getPosX.apply(pos_0) - 1, y + GuiBasic.getPosY.apply(pos_0) - 1, (float)(0), (float)(12), 6, 6, 256, 256);
       int pos_1 = pos_0 - 1;
       if (pos_1 < 0) { pos_1 += 8; }
@@ -182,7 +184,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
    }
 
    private void renderButtonArrows(@NotNull GuiGraphicsExtractor graphics, MerchantOffer merchantOffer, int x, int y) {
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       if (merchantOffer.isOutOfStock()) {
          graphics.blit(RenderPipelines.GUI_TEXTURED, VILLAGER_LOCATION, x + 5 + 35 + 20, y + 3, 25.0F, 171.0F, 10, 9, 512, 256);
       } else {
@@ -276,7 +278,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
                merchantscreen$tradeofferbutton.visible = merchantscreen$tradeofferbutton.index < menu.getOffers().size();
             }
 
-            RenderSystem.enableDepthTest();
+            LegacyRenderCompat.noop();
             break;
          }
       }

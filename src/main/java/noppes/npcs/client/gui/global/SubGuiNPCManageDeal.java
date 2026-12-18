@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import java.awt.*;
@@ -155,11 +157,11 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
             graphics.fillGradient(x0 + 1, y2, x1, y1, 0x0, color);
         }
         // Slots
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         for (int slotId = deal.isCase() ? 1 : 0; slotId < 10; ++slotId) {
             int x = guiLeft + slotPoses[slotId][0];
             int y = guiTop + slotPoses[slotId][1];
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, x - 1, y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
         }
         int color = new Color(0x80000000).getRGB();

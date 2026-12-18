@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.select;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -98,7 +100,7 @@ public class SubGuiColorSelector
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       // background
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, colorX, colorY, (float)(0), (float)(0), 120, 120, 256, 256);
       hoverTexture = !(mouseX < (double) colorX) && !(mouseX > (double) (colorX + 117)) && !(mouseY < (double) colorY) && !(mouseY > (double) (colorY + 117));
       if (textfield == null) { return; }

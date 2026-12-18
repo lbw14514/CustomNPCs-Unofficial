@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -36,9 +38,9 @@ public class GuiAchievement implements Toast {
          firstDrawTime = delta;
          newDisplay = false;
       }
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.setShaderTexture(0, TEXTURE);
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(0, TEXTURE);
       graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, (float)(0), (float)(32 * type), 160, 32, 256, 256);
       int color1 = new Color(0xFFFFFF00).getRGB();
       int color2 = new Color(0xFFFFFFFF).getRGB();

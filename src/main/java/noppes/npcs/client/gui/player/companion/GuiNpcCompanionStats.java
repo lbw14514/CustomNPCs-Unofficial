@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -109,9 +111,9 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
    }
 
    private void drawHealth(GuiGraphicsExtractor graphics, int y) {
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.setShaderTexture(0, GUI_ICONS_LOCATION);
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(0, GUI_ICONS_LOCATION);
       int max = role.getTotalArmorValue();
       int k;
       if (role.talents.containsKey(EnumCompanionTalent.ARMOR) || max > 0) {

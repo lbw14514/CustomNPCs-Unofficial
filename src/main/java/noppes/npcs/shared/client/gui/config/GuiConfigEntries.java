@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.config;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -352,8 +354,8 @@ public class GuiConfigEntries extends GuiBasic
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        RenderSystem.enableBlend();
-        RenderSystem.enableDepthTest();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop();
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.enableScissor(guiLeft, guiTop, guiRight, guiBottom);
         // background
@@ -494,8 +496,8 @@ public class GuiConfigEntries extends GuiBasic
     }
 
     private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
-        RenderSystem.setShaderTexture(0, GuiCustomScrollNop.resource);
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+        LegacyRenderCompat.noop(0, GuiCustomScrollNop.resource);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + width - 10, guiTop, 0.0f);
@@ -509,11 +511,11 @@ public class GuiConfigEntries extends GuiBasic
         h1 = scrollHeight - h0;
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + width - 9.0f, guiTop + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
-        RenderSystem.setShaderColor(color, color, color, 1.0F);
+        LegacyRenderCompat.noop(color, color, color, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
         matrixStack.popPose();
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
     }
 
 }

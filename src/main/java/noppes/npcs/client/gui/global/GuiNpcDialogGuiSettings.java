@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -141,7 +143,7 @@ public class GuiNpcDialogGuiSettings
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.pushPose();
         // window:
         int x = guiLeft + 199;
@@ -154,7 +156,7 @@ public class GuiNpcDialogGuiSettings
         graphics.fillGradient(0, 0, 427, 240, 0xFFC6C6C6, 0xFFC6C6C6);
         if (screenID > -1 && screenID < 3) {
             matrixStack.pushPose();
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.scale(1.66796875f, 0.9375f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resources[screenID], 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();

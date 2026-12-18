@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.tabs;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -60,11 +62,11 @@ public abstract class AbstractTab extends AbstractButton {
             active = id == 0;
          }
          else { active = id != 0; }
-         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          int yTexPos = isFocused() ? 32 : 2;
          int ySize = isFocused() ? 32 : 29;
          int xOffset = active ? 0 : 28;
-         RenderSystem.setShaderTexture(0, texture);
+         LegacyRenderCompat.noop(0, texture);
          graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, getY(), (float)(xOffset), (float)(yTexPos), 28, ySize, 256, 256);
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);
@@ -89,7 +91,7 @@ public abstract class AbstractTab extends AbstractButton {
 
    protected void drawHoveringText(@Nonnull GuiGraphicsExtractor graphics, @Nonnull Component message, int x, int y) {
       y -= 12;
-      RenderSystem.disableDepthTest();
+      LegacyRenderCompat.noop();
       int k = minecraft.font.width(message);
       int i1 = 8;
 
@@ -110,7 +112,7 @@ public abstract class AbstractTab extends AbstractButton {
 
       graphics.text(minecraft.font, message, x, y, -1);
       graphics.pose().popMatrix();
-      RenderSystem.enableDepthTest();
+      LegacyRenderCompat.noop();
    }
 
    public abstract void onTabClicked();

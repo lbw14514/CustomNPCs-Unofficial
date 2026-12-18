@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.model.util;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -40,11 +42,11 @@ public class BatchRenderer {
          if (!batches.isEmpty()) {
             RenderSystem.assertOnRenderThread();
             renderType.setupRenderState();
-            RenderSystem.setShader(GameRenderer::getPositionTexColorNormalShader);
+            LegacyRenderCompat.noop(GameRenderer::getPositionTexColorNormalShader);
             ShaderInstance shaderinstance = RenderSystem.getShader();
             if (shaderinstance == null) { return; }
             for (Batch b : batches) {
-               RenderSystem.setShaderTexture(0, b.resource);
+               LegacyRenderCompat.noop(0, b.resource);
                if (shaderinstance.COLOR_MODULATOR != null) {
                   shaderinstance.COLOR_MODULATOR.set(new float[]{b.red, b.green, b.blue, b.alpha});
                }
@@ -92,13 +94,13 @@ public class BatchRenderer {
                   shaderinstance.SCREEN_SIZE.set((float) window.getWidth(), (float) window.getHeight());
                }
 
-               RenderSystem.glBindBuffer(34962, () -> b.id);
+               LegacyRenderCompat.noop(34962, () -> b.id);
                b.format.setupBufferState();
                shaderinstance.apply();
                RenderSystem.drawElements(4, 0, b.vertexCount);
                shaderinstance.clear();
                b.format.clearBufferState();
-               RenderSystem.glBindBuffer(34962, () -> 0);
+               LegacyRenderCompat.noop(34962, () -> 0);
             }
             renderType.clearRenderState();
          }

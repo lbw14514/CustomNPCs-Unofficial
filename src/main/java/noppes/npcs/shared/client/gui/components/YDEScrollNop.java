@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -127,7 +129,7 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.popPose();
 
             // draw scrolling
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
+            LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
             double xPos = mouseX - guiLeft;
             double yPos = mouseY - guiTop;
             drawHorizontalScrollBar(graphics, isScrollingX ? 0.5f : xPos >= 1 && xPos < width - 11 && yPos >= height - 10 && yPos < height - 1 ? 0.75f : 1.0f);
@@ -410,11 +412,11 @@ public class YDEScrollNop extends GuiBasic
     }
 
     private void drawHorizontalScrollBar(GuiGraphicsExtractor graphics, float gray) {
-        RenderSystem.setShaderTexture(0, resource);
+        LegacyRenderCompat.noop(0, resource);
         PoseStack matrixStack = graphics.pose();
 
         matrixStack.pushPose();
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         matrixStack.translate(guiLeft + 1.0f, guiTop + height - 10.0f, 0.0f);
         matrixStack.scale(0.5f, 0.5f, 0.5f);
 
@@ -441,7 +443,7 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.pushPose();
             matrixStack.translate(guiLeft + 2.0f + thumbX, guiTop + height - 9.0f, 0.0f);
             matrixStack.scale(0.5f, 0.5f, 0.5f);
-            RenderSystem.setShaderColor(gray, gray, gray, 1.0F);
+            LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
 
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(240), thumbWidth, 16, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, thumbWidth, 0, (float)(220 - thumbWidth), (float)(240), thumbWidth, 16, 256, 256);
@@ -451,11 +453,11 @@ public class YDEScrollNop extends GuiBasic
     }
 
     private void drawVerticalScrollBar(GuiGraphicsExtractor graphics, float gray) {
-        RenderSystem.setShaderTexture(0, resource);
+        LegacyRenderCompat.noop(0, resource);
         PoseStack matrixStack = graphics.pose();
 
         matrixStack.pushPose();
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         matrixStack.translate(guiLeft + width - 10.0f, guiTop + tabHeight, 0.0f);
         matrixStack.scale(0.5f, 0.5f, 0.5f);
 
@@ -484,7 +486,7 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.pushPose();
             matrixStack.translate(guiLeft + width - 9.0f, guiTop + tabHeight + 1.0f + thumbY, 0.0f);
             matrixStack.scale(0.5f, 0.5f, 0.5f);
-            RenderSystem.setShaderColor(gray, gray, gray, 1.0F);
+            LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
 
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(240), (float)(0), 16, thumbHeight, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, thumbHeight, (float)(240), (float)(256 - thumbHeight), 16, thumbHeight, 256, 256);

@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -22,11 +24,11 @@ public class OverlayEventHandler {
    public static void onRenderOverlay(Post event) {
       CustomNpcs.debugData.start("Mod");
       if (event.getOverlay().id() == VanillaGuiOverlay.FROSTBITE.id()) {
-         RenderSystem.enableBlend();
-         RenderSystem.blendFuncSeparate(770, 771, 1, 0);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop();
+         LegacyRenderCompat.noop(770, 771, 1, 0);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          for (Overlay overlay : OverlayController.getInstance().getOverlays()) { overlay.render(event.getGuiGraphics()); }
-         RenderSystem.disableBlend();
+         LegacyRenderCompat.noop();
       }
       CustomNpcs.debugData.end("Mod");
    }

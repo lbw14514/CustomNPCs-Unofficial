@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -358,7 +360,7 @@ public class GuiCreationNewParts
          posestack.pushPose();
          posestack.translate(0.0D, 0.0D, 100.0D + (double) zPos);
          posestack.scale(1.0F, 1.0F, -1.0F);
-         RenderSystem.applyModelViewMatrix();
+         LegacyRenderCompat.noop();
          PoseStack matrixStack = new PoseStack();
          matrixStack.translate((float) getX(), (float)(getY() - listener.scrollingPanel.comps.scrollAmount), 1.0F);
          matrixStack.pushPose();
@@ -367,7 +369,7 @@ public class GuiCreationNewParts
          BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
          VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
          Lighting.setupForEntityInInventory();
-         RenderSystem.runAsFancy(() -> {
+         LegacyRenderCompat.noop(() -> {
             GuiCreationNewParts.biped.leftLeg.visible = !part.hiddenParts.contains(BodyPart.LEFT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
             GuiCreationNewParts.biped.leftPants.visible = GuiCreationNewParts.biped.leftPants.visible && GuiCreationNewParts.biped.leftLeg.visible;
             GuiCreationNewParts.biped.rightLeg.visible = !part.hiddenParts.contains(BodyPart.RIGHT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
@@ -456,7 +458,7 @@ public class GuiCreationNewParts
          matrixStack.popPose();
          posestack.popPose();
          entityRendererManager.setRenderShadow(true);
-         RenderSystem.applyModelViewMatrix();
+         LegacyRenderCompat.noop();
       }
 
       public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int xMouse, int yMouse, float tick) { }
@@ -499,8 +501,8 @@ public class GuiCreationNewParts
             }
          }
          guiY = getY() + 16;
-         RenderSystem.setShaderTexture(0, GuiCreationNewParts.colorWheel);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, GuiCreationNewParts.colorWheel);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          int size = 14;
          x1 = getX() + SIZE - 15;
          x2x = x1 + size;
@@ -514,20 +516,20 @@ public class GuiCreationNewParts
          }
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.colorWheel, x1, y1, 0.0F, 0.0F, size, size, size, size);
          guiY += 15;
-         RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, GuiCreationNewParts.buttonsResource);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          if (all.size() > 1) {
             x1 = getX() + SIZE - 17;
             x2x = x1 + 6;
             y2 = guiY + 8;
-            RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop(0, GuiCreationNewParts.buttonsResource);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             hoverL = xMouse >= x1 && yMouse >= guiY && xMouse < x2x && yMouse < y2;
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.buttonsResource, x1, guiY, (float)(0), (float)(hoverL ? 76 : 60), 6, 8, 256, 256);
             String s = "" + all.indexOf(part);
             graphics.text(minecraft.font, s, (int)((float)x1 + 9.5F - (float) minecraft.font.width(s) / 2.0F), (int)((float)guiY + 0.5F), 0);
-            RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop(0, GuiCreationNewParts.buttonsResource);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             x1 = getX() + SIZE - 5;
             x2x = x1 + 6;
             y2 = guiY + 8;
@@ -750,7 +752,7 @@ public class GuiCreationNewParts
          posestack.pushPose();
          posestack.translate(leftPos + 10, topPos + 10, 150.0D);
          posestack.scale(1.0F, 1.0F, -1.0F);
-         RenderSystem.applyModelViewMatrix();
+         LegacyRenderCompat.noop();
          PoseStack matrixStack = new PoseStack();
          matrixStack.pushPose();
          EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
@@ -758,7 +760,7 @@ public class GuiCreationNewParts
          BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
          VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
          Lighting.setupForEntityInInventory();
-         RenderSystem.runAsFancy(() -> {
+         LegacyRenderCompat.noop(() -> {
             GuiCreationNewParts.biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);
             GuiCreationNewParts.biped.jacket.visible = GuiCreationNewParts.biped.jacket.visible && GuiCreationNewParts.biped.body.visible;
             GuiCreationNewParts.biped.head.visible = !part.hiddenParts.contains(BodyPart.HEAD);
@@ -774,7 +776,7 @@ public class GuiCreationNewParts
          matrixStack.popPose();
          posestack.popPose();
          entityRendererManager.setRenderShadow(true);
-         RenderSystem.applyModelViewMatrix();
+         LegacyRenderCompat.noop();
       }
 
       @Override

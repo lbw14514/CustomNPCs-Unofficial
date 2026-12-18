@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -443,7 +445,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       }
       // Animations
       matrixStack.pushPose();
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       if (tick >= 0) {
          if (tick == 0) { partialTicks = 0.0f; }
          float part = (float) tick + partialTicks;
@@ -908,20 +910,20 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                // envelope
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 93.0f, guiTop + 63.0f, 1.0f);
-               RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f - cos);
+               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f - cos);
                graphics.blit(RenderPipelines.GUI_TEXTURED, mEnvelope, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 97.0f, guiTop + 64.0f, 1.0f);
-               RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f - cos);
+               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f - cos);
                graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(0), 156, 134, 256, 256);
                matrixStack.popPose();
                // list
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 97.0f + cos * 28.0f, guiTop + 64.0f + cos * 19.5f, 2.0f);
                matrixStack.scale(1.31092f - 0.47059f * cos, 1.09836f - 0.31967f * cos, 1.0f);
-               RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, cos);
+               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, cos);
                graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(134), 119, 122, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
@@ -935,14 +937,14 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 97.0f + 28.0f, guiTop + 64.0f + 19.5f, 1.0f);
                matrixStack.scale(1.31092f - 0.47059f, 1.09836f - 0.31967f, 1.0f);
-               RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f - cos);
+               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f - cos);
                graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(0), (float)(134), 119, 122, 256, 256);
                matrixStack.popPose();
 
                matrixStack.pushPose();
                matrixStack.translate(guiLeft + 130.0f + cos * 7.5f, guiTop + 88.0f + cos * 7.125f, 2.0f);
                matrixStack.scale(0.85f - 0.15f * cos, 0.85f - 0.15f * cos, 1.0f);
-               RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, cos);
+               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, cos);
                graphics.blit(RenderPipelines.GUI_TEXTURED, mList, 0, 0, (float)(156), (float)(0), 100, 95, 256, 256);
                matrixStack.popPose();
                if (tick == 0) {
@@ -1042,7 +1044,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       // Player Money
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       if (menu.canSend) {
          int x = guiLeft + 166;
          int y = guiTop + 150;

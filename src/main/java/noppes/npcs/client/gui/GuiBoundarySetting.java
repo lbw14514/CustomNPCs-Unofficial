@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -226,9 +228,9 @@ public class GuiBoundarySetting extends GuiNPCInterface
     }
 
     public static void drawLine(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int color, float wLine) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.lineWidth(wLine);
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop(wLine);
 
         float red = (float) (color >> 16 & 255) / 255.0F;
         float green = (float) (color >> 8 & 255) / 255.0F;
@@ -238,7 +240,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
         Matrix4f matrix4f = graphics.pose().last().pose();
         Matrix3f matrix3f = graphics.pose().last().setNormal();
         VertexConsumer vertices = graphics.bufferSource().getBuffer(RenderTypes.lines());
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 
         vertices.addVertex(matrix4f, left, top, 0.0f)
                 .setColor(red, green, blue, alpha)
@@ -249,7 +251,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
                 .setNormal(matrix3f, -1.0F, -1.0F, 0.0F)
                 ;
 
-        RenderSystem.disableBlend();
+        LegacyRenderCompat.noop();
     }
 
     private void drawRegion(GuiGraphicsExtractor graphics, int work, float mu, float mv, float su, float sv, float sy) {

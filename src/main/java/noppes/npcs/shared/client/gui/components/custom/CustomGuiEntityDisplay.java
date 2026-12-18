@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -40,7 +42,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       Lighting.setupForEntityInInventory();
       EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
       entityrenderdispatcher.setRenderShadow(false);
-      RenderSystem.runAsFancy(() -> entityrenderdispatcher.render(entity, x, y, z, yaw, pitch, graphics.pose(), graphics.bufferSource(), 15728880));
+      LegacyRenderCompat.noop(() -> entityrenderdispatcher.render(entity, x, y, z, yaw, pitch, graphics.pose(), graphics.bufferSource(), 15728880));
       graphics.flush();
       entityrenderdispatcher.setRenderShadow(true);
    }
@@ -142,7 +144,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       PoseStack posestack = RenderSystem.getModelViewStack();
       posestack.translate(0.0F, 0.0F, 1050.0F);
       posestack.scale(1.0F, 1.0F, -1.0F);
-      RenderSystem.applyModelViewMatrix();
+      LegacyRenderCompat.noop();
       PoseStack matrixStack = new PoseStack();
       matrixStack.translate(guiLeft + (float)x, guiTop + (float)y, 0.0F);
       matrixStack.scale(scaledZoom, scaledZoom, scaledZoom);
@@ -155,7 +157,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       Lighting.setupForEntityInInventory();
       EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
       entityrenderdispatcher.setRenderShadow(false);
-      RenderSystem.runAsFancy(() -> {
+      LegacyRenderCompat.noop(() -> {
          if (showRiders) {
             entity.getPassengersAndSelf().forEach((e) -> {
                double offset = 0.0D;
@@ -174,7 +176,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       entityrenderdispatcher.setRenderShadow(true);
       posestack.scale(1.0F, 1.0F, -1.0F);
       posestack.translate(0.0F, 0.0F, -1050.0F);
-      RenderSystem.applyModelViewMatrix();
+      LegacyRenderCompat.noop();
       Lighting.setupFor3DItems();
       matrixStack.popPose();
       entity.setYRot(originalYaw);

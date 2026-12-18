@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper.client;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
@@ -32,10 +34,10 @@ public class WrapperRenderSystem implements IRenderSystem {
     public WrapperRenderSystem(Minecraft mc) { this.minecraft = mc; }
 
     @Override
-    public void enableBlend() { RenderSystem.enableBlend(); }
+    public void enableBlend() { LegacyRenderCompat.noop(); }
 
     @Override
-    public void disableBlend() { RenderSystem.disableBlend(); }
+    public void disableBlend() { LegacyRenderCompat.noop(); }
 
     @Override
     public PoseStack pushPose(GuiGraphicsExtractor graphics) {
@@ -52,7 +54,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void color(float red, float green, float blue, float alpha) { RenderSystem.setShaderColor(red, green, blue, alpha); }
+    public void color(float red, float green, float blue, float alpha) { LegacyRenderCompat.noop(red, green, blue, alpha); }
 
     @Override
     public void translate(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().translate(x, y); }
@@ -96,8 +98,8 @@ public class WrapperRenderSystem implements IRenderSystem {
         if (Identifier == null || Identifier.isEmpty()) { return; }
         Identifier location = Identifier.parse(Identifier);
 
-        RenderSystem.setShaderTexture(0, location);
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        LegacyRenderCompat.noop(0, location);
+        LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
 
         float w = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_WIDTH);
         float h = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_HEIGHT);

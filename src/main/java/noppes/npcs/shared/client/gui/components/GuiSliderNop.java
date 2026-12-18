@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -107,12 +109,12 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    @Override
    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderTexture(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.enableDepthTest();
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
       int h0 = height / 2;
       int h1 = height - h0;
       int x = getX();
@@ -166,9 +168,9 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
-         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShaderTexture(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
+         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
          int lvt_4_1_ = (isHovered || isFocused() ? 2 : 1) * 20;
          int x = getX() + (int)((double)sliderValue * (double)(getWidth() - 8));
          int y = getY();

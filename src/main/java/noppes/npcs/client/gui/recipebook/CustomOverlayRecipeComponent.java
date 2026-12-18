@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.recipebook;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.google.common.collect.Lists;
@@ -133,7 +135,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             time += partialTicks;
             // background
             PoseStack matrixStack = graphics.pose();
-            RenderSystem.enableBlend();
+            LegacyRenderCompat.noop();
             matrixStack.pushPose();
             matrixStack.translate(0.0F, 0.0F, 1000.0F);
             int i = recipeButtons.size() <= 16 ? MAX_ROW : MAX_ROW_LARGE;
@@ -141,7 +143,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             int v = Mth.ceil((float) recipeButtons.size() / (float)i);
             graphics.blitNineSliced(RECIPE_BOOK_LOCATION, x, y, u * BUTTON_SIZE + 8, v * BUTTON_SIZE + 8,
                     MAX_ROW, 32, 32, 82, 208);
-            RenderSystem.disableBlend();
+            LegacyRenderCompat.noop();
             // recipes
             for(OverlayRecipeButton recipeButton : recipeButtons) { recipeButton.render(graphics, mouseX, mouseY, partialTicks); }
             matrixStack.popPose();

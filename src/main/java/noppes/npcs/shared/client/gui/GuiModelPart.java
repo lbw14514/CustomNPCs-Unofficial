@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.platform.Lighting;
@@ -241,7 +243,7 @@ public class GuiModelPart extends GuiBasic {
         if (part.menu.equals("part.arms")) { matrixStack.translate(10.0D, 5.0D, 0.0D); }
         else if (part.menu.equals("part.body")) { matrixStack.translate(6.0D, 0.0D, 0.0D); }
         matrixStack.scale(1.0F, 1.0F, -1.0F);
-        RenderSystem.applyModelViewMatrix();
+        LegacyRenderCompat.noop();
 
         matrixStack.pushPose();
         EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
@@ -250,7 +252,7 @@ public class GuiModelPart extends GuiBasic {
         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
 
         Lighting.setupForFlatItems();
-        RenderSystem.runAsFancy(() -> {
+        LegacyRenderCompat.noop(() -> {
             biped.leftLeg.visible = !part.hiddenParts.contains(BodyPart.LEFT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
             biped.leftPants.visible = biped.leftPants.visible && biped.leftLeg.visible;
             biped.rightLeg.visible = !part.hiddenParts.contains(BodyPart.RIGHT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
@@ -342,7 +344,7 @@ public class GuiModelPart extends GuiBasic {
 
         matrixStack.popPose();
         entityRendererManager.setRenderShadow(true);
-        RenderSystem.applyModelViewMatrix();
+        LegacyRenderCompat.noop();
     }
 
 }

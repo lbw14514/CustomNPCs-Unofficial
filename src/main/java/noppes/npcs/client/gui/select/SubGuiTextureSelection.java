@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.select;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import java.awt.*;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -90,7 +92,7 @@ public class SubGuiTextureSelection extends ResourceSelection {
       PoseStack matrixStack = graphics.pose();
       // background
       matrixStack.pushPose();
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       int x = guiLeft + 266;
       int y = guiTop + 6;
       int w = 80;
@@ -119,10 +121,10 @@ public class SubGuiTextureSelection extends ResourceSelection {
       if (resource != null) {
          float scale = 80.0f / 256.0f;
          matrixStack.pushPose();
-         RenderSystem.enableBlend();
+         LegacyRenderCompat.noop();
          matrixStack.translate(x, y, 0.0f);
          matrixStack.scale(scale, scale, 1.0f);
-         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          try {
             int tX = 0;
             int tY = 0;
@@ -139,7 +141,7 @@ public class SubGuiTextureSelection extends ResourceSelection {
             }
             GuiNpcUtil.drawTexturedModalRect(graphics, resource, tX, tY, tW, tH, tS);
          } catch (Exception e) { LogWriter.error("Error:", e); }
-         RenderSystem.disableBlend();
+         LegacyRenderCompat.noop();
          matrixStack.popPose();
       }
       if (npc != null && displayEntity != null && type >= 0 && type <= 2) {

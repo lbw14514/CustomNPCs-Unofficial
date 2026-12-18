@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.util.LightCoordsUtil;
@@ -224,10 +226,10 @@ public class ClientEventHandler {
         // Bound
         if (rotation % 2 == 0) { renderSelectionBox(matrixStack, bufferSource, new BlockPos(schem.schema.getWidth(), schem.schema.getHeight(), schem.schema.getLength())); }
         else { renderSelectionBox(matrixStack, bufferSource, new BlockPos(schem.schema.getLength(), schem.schema.getHeight(), schem.schema.getWidth())); }
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.depthMask(false);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 0.5F);
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop(false);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 0.5F);
         try {
             for(int i = 0, j = 0;
                 i < schem.size && (PlayerData.get(mc.player).overlay.isPressedCtrl() || j < 25000);
@@ -249,8 +251,8 @@ public class ClientEventHandler {
             }
         }
         catch (Exception e) { LogWriter.error("Error preview builder block", e); }
-        RenderSystem.depthMask(true);
-        RenderSystem.disableBlend();
+        LegacyRenderCompat.noop(true);
+        LegacyRenderCompat.noop();
         matrixStack.popPose();
     }
 
@@ -409,7 +411,7 @@ public class ClientEventHandler {
                 if (renderer != null) {
                     tile.setLevel(level);
                     renderer.render(tile, partialTick, matrixStack, buffer, light, overlay);
-                    RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 0.5F);
+                    LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 0.5F);
                 }
             }
         }
@@ -840,7 +842,7 @@ public class ClientEventHandler {
                 float red;
                 float green;
                 float blue;
-                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
                 for (Quest quest : new ArrayList<>(QuestController.instance.quests.values())) {
                     try {
                         for (QuestObjective task : List.of(quest.questInterface.tasks)) {
@@ -853,7 +855,7 @@ public class ClientEventHandler {
                                 blue = ARGB.blue(task.colorCompass) / 255.0f;
 
                                 event.getPoseStack().pushPose();
-                                RenderSystem.enableBlend();
+                                LegacyRenderCompat.noop();
                                 event.getPoseStack().translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
                                 event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
                                 LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), aabb,
@@ -861,7 +863,7 @@ public class ClientEventHandler {
                                 renderFilledBox(bufferSource.getBuffer(RenderTypes.debugFilledBox()),
                                         event.getPoseStack().last().pose(),
                                         aabb, true, red, green, blue, 0.15f);
-                                RenderSystem.disableBlend();
+                                LegacyRenderCompat.noop();
                                 event.getPoseStack().popPose();
                             }
                         }
@@ -871,7 +873,7 @@ public class ClientEventHandler {
             }
         }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) {
-            if (!schemes.isEmpty()) { RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F); }
+            if (!schemes.isEmpty()) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F); }
             // Show block tool hitboxes
             ItemStack mainStack = mc.player.getMainHandItem();
             ItemStack offStack = mc.player.getOffhandItem();
@@ -883,7 +885,7 @@ public class ClientEventHandler {
                 if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.ENTITY) { highlightedEntity = ((EntityHitResult) mc.hitResult).getEntity(); }
                 if (highlightedEntity != null && !entities.contains(highlightedEntity)) { entities.add(highlightedEntity); }
                 event.getPoseStack().pushPose();
-                RenderSystem.enableBlend();
+                LegacyRenderCompat.noop();
                 event.getPoseStack().translate(- event.getCamera().position().x, - event.getCamera().position().y, - event.getCamera().position().z);
                 for (Entity entity : entities) {
                     AABB bounds = entity.getBoundingBox();
@@ -911,7 +913,7 @@ public class ClientEventHandler {
                         event.getPoseStack().popPose();
                     }
                 }
-                RenderSystem.disableBlend();
+                LegacyRenderCompat.noop();
                 event.getPoseStack().popPose();
             }
             // Show NPC moving path
@@ -932,19 +934,19 @@ public class ClientEventHandler {
                         mc.hitResult instanceof BlockHitResult result && result.getType() != HitResult.Type.MISS) {
                     final BlockPos pos = getPos(result);
                     event.getPoseStack().pushPose();
-                    RenderSystem.enableBlend();
+                    LegacyRenderCompat.noop();
                     event.getPoseStack().translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
                     event.getPoseStack().translate(-event.getCamera().position().x, -event.getCamera().position().y, -event.getCamera().position().z);
                     event.getPoseStack().mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
                     LevelRenderer.renderLineBox(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()),
                             new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d),
                             1.0f, 0.50f, 1.0f, 1.0f);
-                    RenderSystem.disableBlend();
+                    LegacyRenderCompat.noop();
                     event.getPoseStack().popPose();
                 }
             }
             // Show Regions
-            RenderSystem.enableBlend();
+            LegacyRenderCompat.noop();
             double dist = 250.0d;
             for (Zone3D reg : BorderController.getInstance().getRegionsInWorld(mc.level.dimension().identifier())) {
                 if (mc.player.isCreative()) { dist = Math.max(250.0d, Math.max(Math.max(reg.getMaxX(), reg.getMaxY()), reg.getMaxZ()) * 2.0d); }
@@ -952,8 +954,8 @@ public class ClientEventHandler {
                 if (mc.player.isCreative()) { renderRegion(event.getPoseStack(), bufferSource, event.getCamera(), event.getPartialTick(), reg, id); }
                 else if (reg.showInClient) { renderRegion(event.getPoseStack(), bufferSource, event.getCamera(), reg, -1); }
             }
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            RenderSystem.disableBlend();
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop();
             // minimaps
             if (mc.player.level().getGameTime() % 100 == 0 && secs != System.currentTimeMillis() / 1000) {
                 secs = System.currentTimeMillis() / 1000;
@@ -1608,9 +1610,9 @@ public class ClientEventHandler {
         if (reg.size() > 1) {
             matrixStack.pushPose();
             matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
-            RenderSystem.setShaderColor(red, green, blue, 1.0f);
-            RenderSystem.setShaderTexture(0, BORDER[(int) (time % 16L)]);
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
+            LegacyRenderCompat.noop(red, green, blue, 1.0f);
+            LegacyRenderCompat.noop(0, BORDER[(int) (time % 16L)]);
+            LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
             Matrix4f matrix4f = matrixStack.last().pose();
             BufferBuilder buffer = Tesselator.getInstance().getBuilder();
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
@@ -1631,19 +1633,19 @@ public class ClientEventHandler {
             }
             matrixStack.scale(1.0F, 1.0F, 1.0F);
             BufferUploader.drawWithShader(buffer.end());
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             matrixStack.popPose();
         }
         // Polygons up and down
         if (reg.size() > 2) {
             matrixStack.pushPose();
             matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
-            RenderSystem.setShaderTexture(0, BORDER[(int) (time % 16L)]);
-            RenderSystem.setShader(GameRenderer::getPositionTexShader);
+            LegacyRenderCompat.noop(0, BORDER[(int) (time % 16L)]);
+            LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
             Matrix4f matrix4f = matrixStack.last().pose();
             BufferBuilder buffer = Tesselator.getInstance().getBuilder();
             buffer.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX);
-            RenderSystem.setShaderColor(red, green, blue, 1.0f);
+            LegacyRenderCompat.noop(red, green, blue, 1.0f);
             List<float[][]> triangleList = reg.getTriangleList();
             float texU0, texV0, texU1, texV1, texU2, texV2;
             for (int i = 0; i < 2; i++) {
@@ -1661,7 +1663,7 @@ public class ClientEventHandler {
                 }
             }
             BufferUploader.drawWithShader(buffer.end());
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             matrixStack.popPose();
         }
         RenderSystem.enableCull(); // Returning to standard rendering mode
@@ -1949,7 +1951,7 @@ public class ClientEventHandler {
                 g = 0.0f;
                 b = 1.0f;
             }
-            RenderSystem.enableBlend();
+            LegacyRenderCompat.noop();
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() + s[0] - dx, pos.getY() + s[1] - dy, pos.getZ() + s[2] - dz);
             LevelRenderer.renderLineBox(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
@@ -2264,7 +2266,7 @@ public class ClientEventHandler {
                     hoverText.add(Component.literal("" + donat));
                 } // donat
                 if (!hoverText.isEmpty()) {
-                    RenderSystem.disableDepthTest();
+                    LegacyRenderCompat.noop();
                     GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX, mouseY);
                 }
             }
@@ -2322,10 +2324,10 @@ public class ClientEventHandler {
                 }
             } // living
             time = System.currentTimeMillis() % 3000;
-            if (time < 1500) { RenderSystem.setShaderColor(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (float) time / 1500.f); }
-            else { RenderSystem.setShaderColor(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (3000.0f - (float) time) / 1500.f); }
+            if (time < 1500) { LegacyRenderCompat.noop(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (float) time / 1500.f); }
+            else { LegacyRenderCompat.noop(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (3000.0f - (float) time) / 1500.f); }
             matrixStack.scale(0.5f, 0.5f, 0.5f);
-            RenderSystem.enableBlend();
+            LegacyRenderCompat.noop();
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiMailbox.icons, -16, -16, (float)(0), (float)(0), 32, 32, 256, 256);
             matrixStack.popPose();
         }
@@ -2530,9 +2532,9 @@ public class ClientEventHandler {
                         if (qt < 40) { qt++; }
                         matrixStack.translate(uvPos[0], uvPos[1], 0.0d);
                         // Named
-                        RenderSystem.enableBlend();
-                        RenderSystem.defaultBlendFunc();
-                        RenderSystem.disableDepthTest();
+                        LegacyRenderCompat.noop();
+                        LegacyRenderCompat.noop();
+                        LegacyRenderCompat.noop();
                         if (compassData.showQuestName || compassData.showTaskProgress) {
                             matrixStack.pushPose();
                             float yOffset = compassData.isFlat ? 14.0f : 30.0f;
@@ -2585,7 +2587,7 @@ public class ClientEventHandler {
                             }
                             matrixStack.popPose();
                         }
-                        RenderSystem.enableDepthTest();
+                        LegacyRenderCompat.noop();
                         // Model
                         matrixStack.pushPose();
                         matrixStack.translate(0.0f, compassData.isFlat ? 6.5f : -16.0f * compassData.scale + 29.0f, 0.0f);
@@ -2600,8 +2602,8 @@ public class ClientEventHandler {
                             } // right
                             matrixStack.translate(l, 0.0f, 0.0f);
                             // background
-                            RenderSystem.enableBlend();
-                            RenderSystem.defaultBlendFunc();
+                            LegacyRenderCompat.noop();
+                            LegacyRenderCompat.noop();
                             matrixStack.pushPose();
                             matrixStack.translate(-101.5f, -7.0f, 0.0f);
                             matrixStack.scale(0.5f, 0.5f, 0.5f);
@@ -2620,8 +2622,8 @@ public class ClientEventHandler {
                                 matrixStack.pushPose();
                                 matrixStack.translate(yaw * - 2.222222f, -6.0f, 0.0f);
                                 //divisions
-                                RenderSystem.enableBlend();
-                                RenderSystem.defaultBlendFunc();
+                                LegacyRenderCompat.noop();
+                                LegacyRenderCompat.noop();
                                 matrixStack.pushPose();
                                 matrixStack.translate(-0.5f, 1.0f, 0.0f);
                                 matrixStack.scale(0.5f, 0.5f, 0.5f);
@@ -2644,9 +2646,9 @@ public class ClientEventHandler {
                                 IRayTraceRotate angles = Util.instance.getAngles3D(mc.player.getX(), mc.player.getY() + mc.player.getEyeHeight(), mc.player.getZ(), point[0], point[1], point[2]);
                                 if (range == 1 || angles.getDistance() > range) {
                                     matrixStack.pushPose();
-                                    RenderSystem.enableBlend();
-                                    RenderSystem.defaultBlendFunc();
-                                    RenderSystem.setShaderColor(ARGB.red(taskColor) / 255.0f,
+                                    LegacyRenderCompat.noop();
+                                    LegacyRenderCompat.noop();
+                                    LegacyRenderCompat.noop(ARGB.red(taskColor) / 255.0f,
                                             ARGB.green(taskColor) / 255.0f,
                                             ARGB.blue(taskColor) / 255.0f,
                                             ValueUtil.correctFloat(-0.0175f * (float) (angles.getDistance() - range) + 1.175f, 0.3f, 1.0f));
@@ -2682,9 +2684,9 @@ public class ClientEventHandler {
                                     float a = 48.0f / (speed - (speed / 148.0f * 100.0f));
                                     float t = (System.currentTimeMillis() % (speed * 2L)) - speed;
                                     matrixStack.pushPose();
-                                    RenderSystem.enableBlend();
-                                    RenderSystem.defaultBlendFunc();
-                                    RenderSystem.setShaderColor(ARGB.red(taskColor) / 255.0f,
+                                    LegacyRenderCompat.noop();
+                                    LegacyRenderCompat.noop();
+                                    LegacyRenderCompat.noop(ARGB.red(taskColor) / 255.0f,
                                             ARGB.green(taskColor) / 255.0f,
                                             ARGB.blue(taskColor) / 255.0f,
                                             0.5f);
@@ -2720,7 +2722,7 @@ public class ClientEventHandler {
                                         matrixStack.popPose();
                                     } // up
                                 } // found
-                                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+                                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
                                 matrixStack.popPose();
                             }
                             matrixStack.popPose();

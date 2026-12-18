@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -211,7 +213,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       }
 
       // draw scrolling
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       if (scrollHeight < height - 2) {
          double xPos = mouseX - x;
          double yPos = mouseY - y;
@@ -277,7 +279,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
 
    protected void drawItems(GuiGraphicsExtractor graphics) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       int xOffset = listHeight < height - 2 ? 0 : 10;
       int displayIndex = 0;
       int alpha = 255 << 24;
@@ -492,10 +494,10 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    }
 
    private void drawScrollBar(GuiGraphicsExtractor graphics, float gray) {
-      RenderSystem.setShaderTexture(0, resource);
+      LegacyRenderCompat.noop(0, resource);
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
       matrixStack.translate(x + width - 10, y, 0.0f);
       int h0 = height / 2;
       int h1 = height - h0;
@@ -507,7 +509,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       h1 = scrollHeight - h0;
       matrixStack.pushPose();
       matrixStack.translate(x + width - 9.0f, y + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
-      RenderSystem.setShaderColor(gray, gray, gray, 1.0F);
+      LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
       matrixStack.popPose();

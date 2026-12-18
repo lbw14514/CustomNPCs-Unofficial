@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -340,7 +342,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int u = (width - imageWidth) / 2 - 8;
       int v = (height - imageHeight) / 2;
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       PoseStack matrixStack = graphics.pose();
       // safe
       matrixStack.pushPose();
@@ -350,7 +352,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       matrixStack.popPose();
       // scroll bar
       if (menu.items.getContainerSize() > 0) {
-         if (!isMany) { RenderSystem.setShaderColor(0.5f, 0.5f, 0.5f, 1.0F); }
+         if (!isMany) { LegacyRenderCompat.noop(0.5f, 0.5f, 0.5f, 1.0F); }
          // place
          matrixStack.pushPose();
          matrixStack.translate(u + 181.5, v + 18, 0.0f);
@@ -365,7 +367,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, -30, (float)(215), (float)(0), 20, 30, 256, 256); // up
          graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(215), (float)(30), 20, 31, 256, 256); // down
          matrixStack.popPose();
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       }
       // Slots
       hoverSlot = null;
@@ -390,7 +392,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                   hoverSlot = slot;
                   if (hoverSlot.isHighlightable()) {
                      renderSlotHighlight(graphics, xs, ys, 0, getSlotColor(s));
-                     RenderSystem.enableBlend();
+                     LegacyRenderCompat.noop();
                   }
                }
             }
@@ -783,8 +785,8 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          if (!visible) { return; }
          Minecraft mc = Minecraft.getInstance();
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-         RenderSystem.enableBlend();
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+         LegacyRenderCompat.noop();
          PoseStack matrixStack = graphics.pose();
          // animation
          matrixStack.pushPose();
@@ -795,10 +797,10 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          else {
             if (isHovered) {
                float f = ((IMouseHandlerMixin) mc.mouseHandler).getActiveButton() == 0 ? 0.5f : 0.75f;
-               RenderSystem.setShaderColor(f, f, f, alpha);
+               LegacyRenderCompat.noop(f, f, f, alpha);
             }
             graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(txrY), txrW, txrH, 256, 256);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
          } // up or down
          matrixStack.popPose();
          // text

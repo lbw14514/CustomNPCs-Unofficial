@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -100,7 +102,7 @@ public class SubGuiEditText extends GuiBasic implements ITextfieldListener {
       matrixStack.pushPose();
       matrixStack.translate(guiLeft, guiTop, 0.0f);
       matrixStack.scale(bgScale, bgScale, bgScale);
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       if (imageWidth > 256) {
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 1, (float)(0), (float)(218), 250, imageHeight, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 250, imageHeight - 1, (float)(256 - (imageWidth - 250)), (float)(218), imageWidth - 250, imageHeight, 256, 256);

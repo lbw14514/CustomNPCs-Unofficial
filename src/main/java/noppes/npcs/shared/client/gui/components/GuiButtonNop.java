@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -196,8 +198,8 @@ public class GuiButtonNop extends Button implements IComponentGui {
       isHovered = visible && mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
       if (!visible) { return; }
       Minecraft mc = Minecraft.getInstance();
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+      LegacyRenderCompat.noop();
 
       PoseStack matrixStack = graphics.pose();
       if (render != null) { render.onRender(this, graphics, mouseX, mouseY, partialTicks); }
@@ -210,7 +212,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
             graphics.fill(x, y, x + width, y + height, 0xFFA0A0A0);
          }
          if (layerColor != 0) {
-            RenderSystem.setShaderColor((float) ARGB.red(layerColor) / 255.0f,
+            LegacyRenderCompat.noop((float) ARGB.red(layerColor) / 255.0f,
                     (float) ARGB.green(layerColor) / 255.0f,
                     (float) ARGB.blue(layerColor) / 255.0f,
                     (float) ARGB.alpha(layerColor) / 255.0f);
@@ -251,7 +253,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
             matrixStack.popPose();
          }
       }
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 
       matrixStack.pushPose();
       @Nonnull Component label = getMessage();
@@ -265,7 +267,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          if (label.getString().contains("<")) { matrixStack.translate(width + w - 2 - ox, 0.0f, 0.0f); }
          else { matrixStack.translate(- w + 2 + ox, 0.0f, 0.0f); }
       }
-      if (!active) { RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 0.5F); }
+      if (!active) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 0.5F); }
       int color = getFGColor() | Mth.ceil(alpha * 255.0F) << 24;
       if (isScissor) {
          renderString(graphics, label, getX() + 2, getY(), getX() + getWidth() - 2, getY() + getHeight(),
@@ -274,7 +276,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          if (customFont != null) { customFont.draw(graphics, label, getX() + 2, getY(), color); }
          else { graphics.text(mc.font, label, getX() + 2 - mc.font.width(label) / 2, getY(), color, showShadow); }
       }
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       matrixStack.popPose();
 
       if (renderStacks != null && renderStacks.length != 0 && (listener == null || !listener.hasSubGui())) {

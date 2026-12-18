@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -111,7 +113,7 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             float scale = size <= 0.0f ? 7.0f : 36.0f / size;
 
             matrixStack.pushPose();
-            RenderSystem.enableBlend();
+            LegacyRenderCompat.noop();
             matrixStack.translate(guiLeft + 170, guiTop + 111, 100.0f);
             matrixStack.scale(scale, scale, scale);
             matrixStack.mulPose(Axis.YP.rotationDegrees(45.0f));

@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture.Type;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -125,7 +127,7 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
 			float red = (float)(npc.display.getTint() >> 16 & 255) / 255.0F;
 			float green = (float)(npc.display.getTint() >> 8 & 255) / 255.0F;
 			float blue = (float)(npc.display.getTint() & 255) / 255.0F;
-			RenderSystem.setShaderColor(red, green, blue, 1.0F);
+			LegacyRenderCompat.noop(red, green, blue, 1.0F);
 		}
 	}
 

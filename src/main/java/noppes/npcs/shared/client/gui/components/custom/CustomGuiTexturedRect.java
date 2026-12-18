@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
@@ -91,9 +93,9 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       isHovered = mouseX >= x && mouseY >= y && mouseX < r && mouseY < b;
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.setShaderTexture(0, texture);
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(0, texture);
       Matrix4f m = matrixStack.last().pose();
       if (textureMaxX > 0 && textureMaxY > 0) { graphics.blit(texture, x, y, (float)textureX, (float)textureY, width, height, textureMaxX, textureMaxY); }
       else if (!hasRepeatingTexture) { draw(m, (float) x, (float) y, (float) textureX, (float) textureY, (float) width, (float) height); }

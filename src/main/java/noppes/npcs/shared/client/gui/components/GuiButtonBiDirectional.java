@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -42,9 +44,9 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       PoseStack matrixStack = graphics.pose();
 
       matrixStack.pushPose();
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-      RenderSystem.setShaderTexture(0, resource);
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+      LegacyRenderCompat.noop(0, resource);
       matrixStack.translate(getX(), getY(), 0.0f);
       float scale = (float) height / 20.0f;
       matrixStack.scale(1.0f, scale, 1.0f);
@@ -67,7 +69,7 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
          if (listener != null) { listener.setHoverText(hoverText); }
          else { GuiTooltipUtils.renderTooltip(graphics, Minecraft.getInstance().font, hoverText, Optional.empty(), mouseX, mouseY); }
       }
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
    }
 
    @Override

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -537,8 +539,8 @@ public class GuiLog
       matrixStack.popPose();
 
       // place
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
       matrixStack.pushPose();
       matrixStack.translate(guiLeft, guiTopLog, 0.0f);
       matrixStack.scale(scaleW, scaleH, 1.0f);
@@ -710,7 +712,7 @@ public class GuiLog
             matrixStack.popPose();
          }
          Color c = new Color(f.color);
-         RenderSystem.setShaderColor(c.getRed() / 255.0f, c.getGreen() / 255.0f, c.getBlue() / 255.0f, 1.0f);
+         LegacyRenderCompat.noop(c.getRed() / 255.0f, c.getGreen() / 255.0f, c.getBlue() / 255.0f, 1.0f);
 
          matrixStack.pushPose();
          matrixStack.scale(scaleW, scaleH, 1.0f);
@@ -742,14 +744,14 @@ public class GuiLog
          }
          int em = (int) (89.0f * w), ew = 89 - em;
          if (em > 0) {
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 0.65f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 0.65f);
             matrixStack.pushPose();
             matrixStack.scale(scaleW, scaleH, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 90 - em, 12, (float)(256 - em), (float)(71), em, 3, 256, 256);
             matrixStack.popPose();
          }
          if (ew > 0) {
-            RenderSystem.setShaderColor(h.getRed() / 255.0f, h.getGreen() / 255.0f, h.getBlue() / 255.0f, 0.65f);
+            LegacyRenderCompat.noop(h.getRed() / 255.0f, h.getGreen() / 255.0f, h.getBlue() / 255.0f, 0.65f);
             matrixStack.pushPose();
             matrixStack.scale(scaleW, scaleH, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 1, 12, (float)(167), (float)(71), ew, 3, 256, 256);
@@ -790,7 +792,7 @@ public class GuiLog
          matrixStack.translate(90.0f * scaleW, scaleH, 0.0f);
          matrixStack.scale(0.175f, 0.11f, 1.0f);
          matrixStack.scale(scaleW, scaleH, 1.0f);
-         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, f.flag, 0, 0, (float)(4), (float)(4), 40, 128, 256, 256);
          matrixStack.popPose();
          i++;
@@ -894,14 +896,14 @@ public class GuiLog
                graphics.disableScissor();
                matrixStack.popPose();
 
-               RenderSystem.enableBlend();
-               RenderSystem.defaultBlendFunc();
-               RenderSystem.disableDepthTest();
+               LegacyRenderCompat.noop();
+               LegacyRenderCompat.noop();
+               LegacyRenderCompat.noop();
                matrixStack.pushPose();
                matrixStack.translate(guiLLeft + 16.5f * scaleW, guiLTop - 4.0f * scaleH, 2.0f);
                matrixStack.scale(scaleW, scaleH, 1.0f);
                graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(193), (float)(0), 63, 52, 256, 256);
-               RenderSystem.enableDepthTest();
+               LegacyRenderCompat.noop();
                matrixStack.popPose();
             }
             first = (int) (44.0f * scaleH);
@@ -915,7 +917,7 @@ public class GuiLog
             if (page * 2 > mapText.size()) { page = (int) Math.floor(mapText.size() / 2.0f); }
             List<String> list = mapText.get(page * 2 + l);
             if (list != null) {
-               RenderSystem.disableDepthTest();
+               LegacyRenderCompat.noop();
                matrixStack.pushPose();
                matrixStack.translate(guiLLeft, guiLTop, 3.0d);
                int h = 0;
@@ -975,7 +977,7 @@ public class GuiLog
                   h++;
                }
                matrixStack.popPose();
-               RenderSystem.enableDepthTest();
+               LegacyRenderCompat.noop();
             }
          }
          // buttons
@@ -1025,7 +1027,7 @@ public class GuiLog
                matrixStack.translate(0.0f, 31.0f * scaleH, 0.0f);
             }
 
-            RenderSystem.setShaderColor(color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, 1.0f);
+            LegacyRenderCompat.noop(color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, 1.0f);
             matrixStack.pushPose();
             matrixStack.scale(scaleW, scaleH, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(0), 98, 30, 256, 256);
@@ -1037,7 +1039,7 @@ public class GuiLog
             matrixStack.translate(3.0f * scaleW, 3.0f * scaleH, 0.0f);
             matrixStack.scale(0.09375f, 0.09375f, 1.0f);
             matrixStack.scale(scaleW, scaleH, 1.0f);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, quest.icon, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
 
@@ -1177,7 +1179,7 @@ public class GuiLog
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       wrapper.graphics = graphics;
       wrapper.mouseX = mouseX;
       wrapper.mouseY = mouseY;
@@ -1193,8 +1195,8 @@ public class GuiLog
 
       // Animations
       matrixStack.pushPose();
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
       if (tick >= 0) {
          if (tick == 0) { partialTicks = 0.0f; }
          float part = (float) tick + partialTicks;

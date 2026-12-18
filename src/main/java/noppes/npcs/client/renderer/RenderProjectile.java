@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -130,7 +132,7 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
             //RenderSystem.disableLighting();
         }
         matrixStack.popPose();
-        //RenderSystem.enableLighting();
+        //LegacyRenderCompat.noop();
     }
 
     protected Identifier func_110779_a(EntityProjectile projectile) {

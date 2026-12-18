@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import java.awt.*;
@@ -79,13 +81,13 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             v = getButton(2).getY() + 2;
         }
         PoseStack matrixStack = graphics.pose();
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
         // Back on NPC
         int color = new Color(0xFF404040).getRGB();
         matrixStack.pushPose();
         matrixStack.translate(u + 5.0f, v + 3.0f, 1.0f);
         graphics.fill(-6, -6, 61, 61, color);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, SHEET, -5, -5, (float)(34), (float)(54), 65, 65, 256, 256);
         matrixStack.popPose();
 
@@ -93,7 +95,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             // NPC
             matrixStack.pushPose();
             graphics.enableScissor((u + 10), (v + 11), (u + 54), (v + 44));
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             matrixStack.translate(0.0f, 0.0f, 10.0f);
             String modelName;
             if (showNpc.display.getModel() != null) { modelName = showNpc.display.getModel(); }
@@ -106,11 +108,11 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             matrixStack.popPose();
 
             // Fase
-            RenderSystem.enableBlend();
+            LegacyRenderCompat.noop();
             matrixStack.pushPose();
-            RenderSystem.disableDepthTest();
+            LegacyRenderCompat.noop();
             matrixStack.translate(u + 1.0f, v + 1.0f, 150.0f);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, TABS, 0, 0, (float)(193), (float)(0), 63, 52, 256, 256);
             matrixStack.popPose();
 
@@ -119,7 +121,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             u += 1;
             v += 51;
             matrixStack.pushPose();
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.translate(0.0f, 0.0f, 200.0f);
             GuiButtonNop.renderString(graphics, name, u, v, u + 63, v +10,
                     CustomNpcs.QuestLogColor.getRGB(), false,
@@ -136,7 +138,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             }
             matrixStack.pushPose();
             matrixStack.translate(u, v, 100.0f);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, SHEET, -1, -1, (float)(34), (float)(20), 11, 11, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, TABS, 0, 0, (float)(116 + quest.extraButton * 9), (float)(0), 9, 9, 256, 256);
             matrixStack.popPose();
@@ -152,7 +154,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
 
         matrixStack.translate(u + 1.0f, v + 1.0f, 1.0f);
         graphics.fill(-1, -1,  33, 33, color);
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         graphics.blit(RenderPipelines.GUI_TEXTURED, SHEET, 0, 0, (float)(34), (float)(54), 32, 32, 256, 256);
         matrixStack.popPose();
 
@@ -160,7 +162,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             matrixStack.pushPose();
             matrixStack.translate(u + 1.0f, v + 1.0f, 1.0f);
             matrixStack.scale(0.125f, 0.125f, 1.0f);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, quest.icon, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }
@@ -175,7 +177,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
         matrixStack.pushPose();
         matrixStack.translate(u + 1.0f, v + 1.0f, 1.0f);
         graphics.fill(-1, -1, 33, 33, color);
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         graphics.blit(RenderPipelines.GUI_TEXTURED, SHEET, 0, 0, (float)(34), (float)(54), 32, 32, 256, 256);
         matrixStack.popPose();
 
@@ -183,7 +185,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
             matrixStack.pushPose();
             matrixStack.translate(u + 1.0f, v + 1.0f, 1.0f);
             matrixStack.scale(0.125f, 0.125f, 1.0f);
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, quest.texture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popPose();
         }

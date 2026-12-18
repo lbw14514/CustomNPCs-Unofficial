@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.util;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.MemoryTracker;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -17,7 +19,7 @@ public class CTextureUtil {
    private static final float[] COLOR_GAMMAS = new float[256];
 
    public static void deleteTexture(int textureId) {
-      RenderSystem.deleteTexture(textureId);
+      LegacyRenderCompat.noop(textureId);
    }
 
    public static int uploadTextureImage(int textureId, BufferedImage texture) {
@@ -33,9 +35,9 @@ public class CTextureUtil {
       deleteTexture(glTextureId);
       bind(glTextureId);
       if (mipmapLevels >= 0) {
-         RenderSystem.texParameter(3553, 33085, mipmapLevels);
-         RenderSystem.texParameter(3553, 33082, 0);
-         RenderSystem.texParameter(3553, 33083, mipmapLevels);
+         LegacyRenderCompat.noop(3553, 33085, mipmapLevels);
+         LegacyRenderCompat.noop(3553, 33082, 0);
+         LegacyRenderCompat.noop(3553, 33083, mipmapLevels);
          GlStateManager._texParameter(3553, 34049, 0.0F);
       }
 
@@ -58,8 +60,8 @@ public class CTextureUtil {
          bufferedimage.getRGB(0, 0, i, j, aint, 0, i);
          IntBuffer intbuffer = BufferUtils.createIntBuffer(i * j);
          intbuffer.put(aint);
-         RenderSystem.activeTexture(33984);
-         RenderSystem.bindTextureForSetup(textureId);
+         LegacyRenderCompat.noop(33984);
+         LegacyRenderCompat.noop(textureId);
          GL11.glPixelStorei(3312, 0);
          GL11.glPixelStorei(3313, 0);
          GL11.glPixelStorei(3314, 0);
@@ -74,11 +76,11 @@ public class CTextureUtil {
 
    private static void setTextureClamped(boolean p_110997_0_) {
       if (p_110997_0_) {
-         RenderSystem.texParameter(3553, 10242, 10496);
-         RenderSystem.texParameter(3553, 10243, 10496);
+         LegacyRenderCompat.noop(3553, 10242, 10496);
+         LegacyRenderCompat.noop(3553, 10243, 10496);
       } else {
-         RenderSystem.texParameter(3553, 10242, 10497);
-         RenderSystem.texParameter(3553, 10243, 10497);
+         LegacyRenderCompat.noop(3553, 10242, 10497);
+         LegacyRenderCompat.noop(3553, 10243, 10497);
       }
 
    }
@@ -89,11 +91,11 @@ public class CTextureUtil {
 
    private static void setTextureBlurMipmap(boolean p_147954_0_, boolean p_147954_1_) {
       if (p_147954_0_) {
-         RenderSystem.texParameter(3553, 10241, p_147954_1_ ? 9987 : 9729);
-         RenderSystem.texParameter(3553, 10240, 9729);
+         LegacyRenderCompat.noop(3553, 10241, p_147954_1_ ? 9987 : 9729);
+         LegacyRenderCompat.noop(3553, 10240, 9729);
       } else {
-         RenderSystem.texParameter(3553, 10241, p_147954_1_ ? 9986 : 9728);
-         RenderSystem.texParameter(3553, 10240, 9728);
+         LegacyRenderCompat.noop(3553, 10241, p_147954_1_ ? 9986 : 9728);
+         LegacyRenderCompat.noop(3553, 10240, 9728);
       }
 
    }

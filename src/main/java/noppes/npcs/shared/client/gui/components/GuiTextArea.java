@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Font;
@@ -194,9 +196,9 @@ public class GuiTextArea
          }
       }
       if (hasVerticalScrollbar()) {
-         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShaderTexture(0, GuiCustomScrollNop.resource);
+         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, GuiCustomScrollNop.resource);
          int sbSize = (int) Math.max((1.0f * container.visibleLines / container.linesCount * height), 2);
          int posX2 = getX() + width - 6;
          int posY3 = (int) ((getY() + 1.0f * scrolledLine / container.linesCount * (height - 4)) + 1);

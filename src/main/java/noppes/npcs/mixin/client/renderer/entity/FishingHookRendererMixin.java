@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.renderer.entity;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -58,7 +60,7 @@ public class FishingHookRendererMixin {
                 // fishing rod float
                 pose.pushPose();
                     pose.pushPose();
-                    RenderSystem.enableBlend();
+                    LegacyRenderCompat.noop();
                     pose.scale(0.5F, 0.5F, 0.5F);
                     pose.mulPose(entityRenderDispatcher.cameraOrientation());
                     pose.mulPose(Axis.YP.rotationDegrees(180.0F));
@@ -76,7 +78,7 @@ public class FishingHookRendererMixin {
                     vertexconsumer.addVertex(matrix4f, 0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
                     vertexconsumer.addVertex(matrix4f, 0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
                     vertexconsumer.addVertex(matrix4f, -0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-                    RenderSystem.disableBlend();
+                    LegacyRenderCompat.noop();
                     pose.popPose();
                 // fishing rod line
                 int i = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;

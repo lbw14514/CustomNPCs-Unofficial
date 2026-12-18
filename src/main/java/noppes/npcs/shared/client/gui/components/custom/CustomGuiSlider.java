@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -113,12 +115,12 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       if (!visible) { return; }
       Minecraft minecraft = Minecraft.getInstance();
       Font font = minecraft.font;
-      RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderTexture(0, WIDGETS_LOCATION);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.enableDepthTest();
+      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+      LegacyRenderCompat.noop(0, WIDGETS_LOCATION);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
       graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX(), getY(), (float)(0), (float)(46), width / 2, height, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + width / 2, getY(), (float)(200 - width / 2), (float)(46), width / 2, height, 256, 256);
       renderBg(graphics);
@@ -169,9 +171,9 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    @Override
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
-         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShaderTexture(0, WIDGETS_LOCATION);
+         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, WIDGETS_LOCATION);
          int lvt_4_1_ = (isHovered ? 2 : 1) * 20;
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);

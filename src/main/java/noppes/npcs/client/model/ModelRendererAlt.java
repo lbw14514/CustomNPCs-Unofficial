@@ -1,5 +1,7 @@
 package noppes.npcs.client.model;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -189,7 +191,7 @@ public class ModelRendererAlt {
         float finalA = al > 0.0f ? al : 1.0f;
 
         if (textureLocation != null) {
-            RenderSystem.setShaderTexture(0, textureLocation);
+            LegacyRenderCompat.noop(0, textureLocation);
         }
 
         // Render the box

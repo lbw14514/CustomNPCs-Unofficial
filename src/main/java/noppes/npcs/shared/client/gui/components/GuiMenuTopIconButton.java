@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -48,20 +50,20 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + height;
-         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-         RenderSystem.setShaderTexture(0, resource);
+         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+         LegacyRenderCompat.noop(0, resource);
          graphics.pose().pushMatrix();
          graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + (active ? 2 : 0), (float)(0), (float)(active ? 32 : 0), 28, 28, 256, 256);
          GuiBasic.renderStackInGUI(graphics, item, getX() + 6, getY() + 10, 100.0f, 1.0f, null);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.pose().popMatrix();
       }
    }
 
    protected void drawHoveringText(GuiGraphicsExtractor graphics, List<Component> list, int x, int y, Font font) {
       if (!list.isEmpty()) {
-         RenderSystem.disableDepthTest();
+         LegacyRenderCompat.noop();
          int k = 0;
          Iterator<Component> var7 = list.iterator();
 
@@ -99,7 +101,7 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
          }
 
          graphics.pose().popMatrix();
-         RenderSystem.enableDepthTest();
+         LegacyRenderCompat.noop();
       }
    }
 

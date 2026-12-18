@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
 import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -36,12 +38,12 @@ public class ChatMessages implements IChatMessages {
 
    protected static final Map<String, ChatMessages> users = new Hashtable<>();
    protected static final TransparencyStateShard TRANSLUCENT_TRANSPARENCY = new TransparencyStateShard("translucent_transparency", () -> {
-      RenderSystem.enableBlend();
-      RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
    },
            () -> {
-      RenderSystem.disableBlend();
-      RenderSystem.defaultBlendFunc();
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
    });
    protected static final ShaderStateShard shader = new ShaderStateShard(GameRenderer::getPositionColorLightmapShader);
    protected static final RenderType type = RenderType.create("chatbubble", DefaultVertexFormat.POSITION_COLOR_LIGHTMAP, Mode.QUADS, 256, false, false, CompositeState.builder().setCullState(new CullStateShard(true)).setLightmapState(new LightmapStateShard(true)).setShaderState(shader).createCompositeState(true));
@@ -68,8 +70,8 @@ public class ChatMessages implements IChatMessages {
    public void renderMessages(PoseStack poseStack, MultiBufferSource typeBuffer, float textscale, boolean inRange, int lightMapUV, boolean isPlayer) {
       Map<Long, TextBlockClient> messages = getMessages();
       if (!messages.isEmpty()) {
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShader(GameRenderer::getPositionColorLightmapShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(GameRenderer::getPositionColorLightmapShader);
          if (inRange) { render(poseStack, typeBuffer, typeBuffer.getBuffer(typeDepth), textscale, false, lightMapUV, isPlayer); }
          render(poseStack, typeBuffer, typeBuffer.getBuffer(type), textscale, true, lightMapUV, isPlayer);
       }

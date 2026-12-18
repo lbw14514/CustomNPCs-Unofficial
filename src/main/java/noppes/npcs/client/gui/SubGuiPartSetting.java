@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -146,7 +148,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             matrixStack.translate(guiLeft + 10, guiTop + 11, 1.0f);
 
             matrixStack.scale(1.0F, 1.0F, -1.0F);
-            RenderSystem.applyModelViewMatrix();
+            LegacyRenderCompat.noop();
 
             matrixStack.pushPose();
             EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
@@ -155,7 +157,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
 
             Lighting.setupForFlatItems();
-            RenderSystem.runAsFancy(() -> {
+            LegacyRenderCompat.noop(() -> {
                 GuiModelPart.biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);
                 GuiModelPart.biped.jacket.visible = GuiModelPart.biped.jacket.visible && GuiModelPart.biped.body.visible;
                 GuiModelPart.biped.head.visible = !part.hiddenParts.contains(BodyPart.HEAD);
@@ -172,7 +174,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
 
             matrixStack.popPose();
             entityRendererManager.setRenderShadow(true);
-            RenderSystem.applyModelViewMatrix();
+            LegacyRenderCompat.noop();
             super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
         }

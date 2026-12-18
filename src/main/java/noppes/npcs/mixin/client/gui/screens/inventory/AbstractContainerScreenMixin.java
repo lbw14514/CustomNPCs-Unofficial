@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.gui.screens.inventory;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import noppes.npcs.util.StackNbt;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -115,13 +117,13 @@ public class AbstractContainerScreenMixin {
             if (color != null) {
                 PoseStack matrixStack = graphics.pose();
                 matrixStack.pushPose();
-                RenderSystem.enableBlend();
+                LegacyRenderCompat.noop();
                 matrixStack.translate(slotIn.x, slotIn.y, 1.0F);
                 matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
-                RenderSystem.setShaderColor(color[0], color[1], color[2], color[3]);
+                LegacyRenderCompat.noop(color[0], color[1], color[2], color[3]);
                 GuiNpcUtil.drawTexturedModalRect(graphics, NPCS$RARITY_LOCATIONS[type], 0, 0, 256, 256, 256.0f);
-                RenderSystem.disableBlend();
-                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+                LegacyRenderCompat.noop();
+                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
                 matrixStack.popPose();
             }
         }

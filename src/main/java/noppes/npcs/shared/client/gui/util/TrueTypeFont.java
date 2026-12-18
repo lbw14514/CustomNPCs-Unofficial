@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.util;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -86,9 +88,9 @@ public class TrueTypeFont {
         int b = color & 255;
         if (a == 0) { a = 255; }
 
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.setShaderColor(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
 
         posestack.pushPose();
         posestack.translate(x, y, 0.0F);
@@ -133,7 +135,7 @@ public class TrueTypeFont {
                     Glyph renderGlyph = obfuscated ? getObfuscatedGlyph(gl.originalChar, gl) : gl;
                     // ITALIC: Move the top of the character to the right
                     float italicOffset = italic ? glHeight * -0.3f : 0f;
-                    RenderSystem.setShaderTexture(0, renderGlyph.texture);
+                    LegacyRenderCompat.noop(0, renderGlyph.texture);
                     posestack.pushPose();
                     // Apply italic transformation to ONE character
                     if (italic) {
@@ -178,14 +180,14 @@ public class TrueTypeFont {
             }
         }
         posestack.popPose();
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         return (int) (x + currentX * scale) + 1;
     }
 
     public void fillGradient(Matrix4f m, float x, float y, float textureX, float textureY, float width, float height, int r, int g, int b) {
         float f = 0.00390625F;
         float zLevel = 0.0f;
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        LegacyRenderCompat.noop(GameRenderer::getPositionTexColorShader);
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         builder.addVertex(m, x, y + height, zLevel)
@@ -207,7 +209,7 @@ public class TrueTypeFont {
         Matrix4f m = posestack.last().pose();
         float zLevel = 0.0f;
 
-        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        LegacyRenderCompat.noop(GameRenderer::getPositionColorShader);
 
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
@@ -319,7 +321,7 @@ public class TrueTypeFont {
             int[] pixels = new int[TEXTURE_SIZE * TEXTURE_SIZE];
             cache.bufferedImage.getRGB(0, 0, TEXTURE_SIZE, TEXTURE_SIZE, pixels, 0, TEXTURE_SIZE);
             IntBuffer intbuffer = BufferUtils.createIntBuffer(pixels.length).put(pixels).flip();
-            RenderSystem.bindTextureForSetup(cache.textureId);
+            LegacyRenderCompat.noop(cache.textureId);
             GL11.glPixelStorei(GL11.GL_UNPACK_ROW_LENGTH, 0);
             GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_ROWS, 0);
             GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_PIXELS, 0);
@@ -380,7 +382,7 @@ public class TrueTypeFont {
     private float textureScale() { return 0.5F; }
 
     public void dispose() {
-        for (TextureCache cache : textures) { RenderSystem.deleteTexture(cache.textureId); }
+        for (TextureCache cache : textures) { LegacyRenderCompat.noop(cache.textureId); }
         textCache.clear();
     }
 

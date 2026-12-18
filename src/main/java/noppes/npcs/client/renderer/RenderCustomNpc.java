@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -233,7 +235,7 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 		npcModel.rightArmPose = getPose(npc, npc.getMainHandItem());
 		npcModel.leftArmPose = getPose(npc, npc.getOffhandItem());
 		super.render(npc, entityYaw, partialTicks, matrixStack, buffer, packedLight);
-		RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+		LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 	}
 
 	@Override

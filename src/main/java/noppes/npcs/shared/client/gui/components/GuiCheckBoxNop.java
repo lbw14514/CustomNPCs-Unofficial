@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -45,9 +47,9 @@ public class GuiCheckBoxNop extends GuiButtonNop {
         }
         isHovered = visible && mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
         if (!visible) { return; }
-        RenderSystem.enableDepthTest();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+        LegacyRenderCompat.noop();
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate((float) getX(), (float) getY(), 0.0f);
@@ -55,7 +57,7 @@ public class GuiCheckBoxNop extends GuiButtonNop {
         matrixStack.scale(s, s, 1.0f);
         graphics.blit(TEXTURE, 0, 0, isFocused() ? 20.0F : 0.0F, selected ? 20.0F : 0.0F, 20, 20, 64, 64);
         matrixStack.popPose();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         renderString(graphics, getMessage(), getX() + height + 1, getY(), getX() + width - 1, getY() + height,
                 getFGColor() | Mth.ceil(alpha * 255.0F) << 24, showShadow, alignText, false, customFont);
     }

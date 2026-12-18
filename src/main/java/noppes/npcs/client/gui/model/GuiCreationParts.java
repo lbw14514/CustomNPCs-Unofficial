@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.model;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -97,8 +99,8 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + 123.0f, 3.0f, 0.0f);
         matrixStack.scale(bgScale, bgScale, bgScale);
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         int maxRow = ValueUtil.correctInt((int) Math.ceil((float) h / 248.0f), 2, 10);
         int tileHeight = h / maxRow;
         int lastTileHeight = h - tileHeight * (maxRow - 1);
@@ -137,8 +139,8 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
     }
 
     private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
-        RenderSystem.setShaderTexture(0, resource);
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+        LegacyRenderCompat.noop(0, resource);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + 267, 7, 0.0f);
@@ -153,11 +155,11 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
 
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + 268, 7 + (int) ((float) scrollY / (float) listHeight * (float)(h - 10)) + 1.0f, 0.0f);
-        RenderSystem.setShaderColor(color, color, color, 1.0F);
+        LegacyRenderCompat.noop(color, color, color, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
         matrixStack.popPose();
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -31,10 +33,10 @@ public class BlockCopyRenderer extends BlockRendererInterface<TileCopy>{
     @Override
 	public void render(TileCopy tile, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay) {
         matrixStack.pushPose();
-        RenderSystem.setShaderColor(1, 1, 1, 1);
+        LegacyRenderCompat.noop(1, 1, 1, 1);
 
         //RenderHelper.enableStandardItemLighting();
-        RenderSystem.disableBlend();
+        LegacyRenderCompat.noop();
         drawSelectionBox(matrixStack, buffer, new BlockPos(tile.width, tile.height, tile.length));
         matrixStack.translate(0.5f, 0.5f, 0.5f);
         matrixStack.mulPose(Axis.YP.rotationDegrees(180));

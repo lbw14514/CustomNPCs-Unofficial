@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -37,9 +39,9 @@ public class GuiMenuTopButton extends GuiButtonNop {
       if (visible) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
-         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShaderTexture(0, texture != null ? texture : resource);
+         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, texture != null ? texture : resource);
          int h = height - (isFocused() ? 0 : 2);
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + h;
          if (render != null) { render.onRender(this, graphics, mouseX, mouseY, partialTicks); }
@@ -53,7 +55,7 @@ public class GuiMenuTopButton extends GuiButtonNop {
                graphics.fill(x, y, x + width, y + h, 0xFFA0A0A0);
             }
             if (layerColor != 0) {
-               RenderSystem.setShaderColor((float) ARGB.red(layerColor) / 255.0f,
+               LegacyRenderCompat.noop((float) ARGB.red(layerColor) / 255.0f,
                        (float) ARGB.green(layerColor) / 255.0f,
                        (float) ARGB.blue(layerColor) / 255.0f,
                        (float) ARGB.alpha(layerColor) / 255.0f);

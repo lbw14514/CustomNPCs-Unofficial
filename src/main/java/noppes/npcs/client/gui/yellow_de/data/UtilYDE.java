@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.yellow_de.data;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -32,9 +34,9 @@ public class UtilYDE {
      * @param turned - is turned
      */
     public static void renderSpline(GuiGraphicsExtractor graphics, float[] p0, float[] p1, boolean hovered, boolean turned, int color, float zDepth) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.enableDepthTest();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop();
         int r = ARGB.red(color);
         int g = ARGB.green(color);
         int b = ARGB.blue(color);
@@ -134,12 +136,12 @@ public class UtilYDE {
 
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
-        RenderSystem.enableBlend();
-        RenderSystem.setShaderColor(rC, gC, bC, hovered ? 1.0f : 0.75f);
+        LegacyRenderCompat.noop();
+        LegacyRenderCompat.noop(rC, gC, bC, hovered ? 1.0f : 0.75f);
         matrixStack.translate(point[0] - 3.5f * scale, point[1] - 3.5f * scale, 0.0f);
         matrixStack.scale(0.5f * scale, 0.5f * scale, 0.5f * scale);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(18), 14, 14, 256, 256);
-        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.popPose();
     }
 

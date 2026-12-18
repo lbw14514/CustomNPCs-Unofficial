@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -2400,7 +2402,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     @SuppressWarnings("unused")
     private void drawCRect(GuiGraphicsExtractor graphics, int left, int top, int right, int bottom, int color) {
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
         graphics.fill(left, top, right, bottom, color);
     }
 
@@ -2591,11 +2593,11 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 drawLine(graphics, 0.0f, i, 0.0f, 11.0d, 2, 1.0f, 1.0f, 1.0f);
             }
         }
-        RenderSystem.disableBlend();
+        LegacyRenderCompat.noop();
         matrixStack.popPose();
 
         // npc
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
         matrixStack.translate(0.5f, 0.0f, -0.5f);
         EntityNPCInterface showNPC = getDisplayNpc();
         if (npc.ais.bodyOffsetX != 5.0f) {

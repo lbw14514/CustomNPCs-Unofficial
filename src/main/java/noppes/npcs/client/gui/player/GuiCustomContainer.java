@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -71,7 +73,7 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
         int top = (height - imageHeight) / 2;
         int h = menu.height + 107;
 
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 
         if (guiColorArr != null && guiColorArr.length > 1) {
             // Gradient background
@@ -88,7 +90,7 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
                 float r = r0 * (1.0f - sd) + r1 * sd;
                 float g = g0 * (1.0f - sd) + g1 * sd;
                 float b = b0 * (1.0f - sd) + b1 * sd;
-                RenderSystem.setShaderColor(r, g, b, 1.0f);
+                LegacyRenderCompat.noop(r, g, b, 1.0f);
                 // Draw thin strips for gradient
                 int w = i <= h - 4 ? i : 222 + i - h;
                 graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + i, (float)(0), (float)(w), 176, 1, 256, 256);
@@ -100,14 +102,14 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
                 float r = (float) (guiColor >> 16 & 255) / 255.0F;
                 float g = (float) (guiColor >> 8 & 255) / 255.0F;
                 float b = (float) (guiColor & 255) / 255.0F;
-                RenderSystem.setShaderColor(r, g, b, 1.0F);
+                LegacyRenderCompat.noop(r, g, b, 1.0F);
             }
             graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top, (float)(0), (float)(0), 176, h - 4, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + h - 4, (float)(0), (float)(218), 176, 4, 256, 256);
         }
 
         // Reset color
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 
         // Draw slots
         graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, left, top, (float)(0), (float)(0), 0, 0, 256, 256); // Bind texture

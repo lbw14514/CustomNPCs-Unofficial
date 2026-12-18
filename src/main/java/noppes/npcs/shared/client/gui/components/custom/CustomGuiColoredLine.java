@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -26,14 +28,14 @@ public class CustomGuiColoredLine extends GuiLabel implements IComponentCustomGu
 
    protected static final ShaderStateShard RENDERTYPE_GUI_SHADER = new ShaderStateShard(GameRenderer::getPositionColorShader);
    protected static final TransparencyStateShard TRANSLUCENT_TRANSPARENCY = new TransparencyStateShard("translucent_transparency", () -> {
-      RenderSystem.lineWidth(10.0F);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
+      LegacyRenderCompat.noop(10.0F);
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop();
    },
            () -> {
-      RenderSystem.disableBlend();
-      RenderSystem.lineWidth(1.0F);
-      RenderSystem.defaultBlendFunc();
+      LegacyRenderCompat.noop();
+      LegacyRenderCompat.noop(1.0F);
+      LegacyRenderCompat.noop();
    });
    protected static final DepthTestStateShard L_EQUAL_DEPTH_TEST = new DepthTestStateShard("<=", 515);
    protected static final RenderType type = RenderType.create("gui", DefaultVertexFormat.POSITION_COLOR, Mode.LINES, 256, false, false, CompositeState.builder().setShaderState(RENDERTYPE_GUI_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setDepthTestState(L_EQUAL_DEPTH_TEST).createCompositeState(false));

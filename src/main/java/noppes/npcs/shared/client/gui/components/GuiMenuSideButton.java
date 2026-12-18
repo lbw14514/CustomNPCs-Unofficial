@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -32,7 +34,7 @@ public class GuiMenuSideButton extends GuiButtonNop {
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       int w = width + (active ? isRight ? -2 : 2 : 0);
       isHovered = mouseX >= getX() - (isRight ? 0 : width) && mouseY >= getY() && mouseX < getX() + w - (isRight ? 0 : width) && mouseY < getY() + height;
       int state = active ? 0 : (isHovered ? 2 : 1) * 22;

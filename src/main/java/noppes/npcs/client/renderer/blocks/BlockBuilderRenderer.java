@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -28,8 +30,8 @@ public class BlockBuilderRenderer<T extends TileBuilder> extends BlockRendererIn
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null || !player.isCreative()) { return; }
         matrixStack.pushPose();
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-        RenderSystem.disableBlend();
+        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+        LegacyRenderCompat.noop();
         if (tile.getSchematic() == null) {
             drawSelectionBox(matrixStack, buffer, new BlockPos(2, 2, 2));
         }

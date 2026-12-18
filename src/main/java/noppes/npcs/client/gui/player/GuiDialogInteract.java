@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
@@ -374,11 +376,11 @@ public class GuiDialogInteract
                  guiSettings.getNpcScale(), guiSettings.getType() == 2 || (guiSettings.getType() == 1 && !guiSettings.npcInLeft) ? 40 : -40,
                  -15, dialog.showWheel ? 0 : 3);
       }
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
       // Dialog text lines
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       matrixStack.pushPose();
       matrixStack.translate(0.0F, 0.5F, 100.065F);
       int time = 1 + (int) ((System.currentTimeMillis() - startTime) / (1000L / CustomNpcs.DialogShowFitsSpeed));
@@ -386,7 +388,7 @@ public class GuiDialogInteract
       showOptions = true;
       matrixStack.pushPose();
       graphics.enableScissor(guiLeft, 0, width - 13, dialogHeight - 3);
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       for (TextBlockClient textBlock : new ArrayList<>(lines)) {
          int left = ClientProxy.Font.width(textBlock.getName() + ": ");
          if (l >= lineStart) { drawString(graphics, textBlock.getName() + ": ", 0, textBlock.color, l); }
@@ -433,8 +435,8 @@ public class GuiDialogInteract
                   s += 1;
                }
                matrixStack.pushPose();
-               RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-               RenderSystem.enableBlend();
+               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
+               LegacyRenderCompat.noop();
                matrixStack.translate(dt.left, pH, 0.0f);
                float sc = (Math.max(dt.uS, dt.vS)) / 256.0f;
                matrixStack.scale(sc / 2.0f, sc / 2.0f, 1.0f);
@@ -731,11 +733,11 @@ public class GuiDialogInteract
                   matrixStack.pushPose();
                   matrixStack.translate(guiLeft + 0.5f + addX, dialogHeight + i * fontHeight + 1.0f, 1.0f);
                   int color = !tOpt.isEnable ? 0x808080 : option.optionColor;
-                  RenderSystem.setShaderColor((float) (color >> 16 & 255) / 255.0F, (float) (color >> 8 & 255) / 255.0F, (float) (color & 255) / 255.0F, 1.0F);
+                  LegacyRenderCompat.noop((float) (color >> 16 & 255) / 255.0F, (float) (color >> 8 & 255) / 255.0F, (float) (color & 255) / 255.0F, 1.0F);
                   float s = 11.0f / 256.0f;
                   matrixStack.scale(s, s, s);
                   graphics.blit(RenderPipelines.GUI_TEXTURED, icons.get(iconId), 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-                  RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                  LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
                   matrixStack.popPose();
                }
             }
@@ -776,10 +778,10 @@ public class GuiDialogInteract
    protected void drawWheel(GuiGraphicsExtractor graphics) {
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
-      RenderSystem.enableBlend();
+      LegacyRenderCompat.noop();
       int center = guiSettings.dialogWidth / 2;
       matrixStack.translate(guiLeft + center, guiTop + dialogHeight + 14, 0.0f);
-      RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
 
       // background
       graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 0, 0, (float)(0), (float)(0), 63, 40, 256, 256);

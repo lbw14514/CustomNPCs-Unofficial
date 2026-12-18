@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.util;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -45,7 +47,7 @@ public class ImageDownloadAlt extends SimpleTexture {
    public void setImage(NativeImage image) {
       Minecraft.getInstance().execute(() -> {
          uploaded = true;
-         if (!RenderSystem.isOnRenderThread()) { RenderSystem.recordRenderCall(() -> upload(image)); }
+         if (!RenderSystem.isOnRenderThread()) { LegacyRenderCompat.noop(() -> upload(image)); }
          else { upload(image); }
          r.run();
       });

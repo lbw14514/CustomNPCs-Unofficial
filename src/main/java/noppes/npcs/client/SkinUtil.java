@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.google.common.collect.Lists;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.blaze3d.platform.TextureUtil;
@@ -147,7 +149,7 @@ public class SkinUtil {
       IntBuffer intbuffer = ByteBuffer.allocateDirect(4 * width * height).order(ByteOrder.nativeOrder()).asIntBuffer();
       intbuffer.put(lvt_8_1_);
       intbuffer.flip();
-      RenderSystem.activeTexture(33984);
+      LegacyRenderCompat.noop(33984);
       RenderSystem.bindTexture(id);
       initTexture(intbuffer, width, height);
    }

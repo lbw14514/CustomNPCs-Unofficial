@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.yellow_de;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.google.common.collect.Lists;
@@ -284,7 +286,7 @@ public class GuiYellowDialogEditor extends GuiBasic
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
         // Grid
         matrixStack.pushPose();
         matrixStack.translate(0.0f, 0.0f, -1.0f);
@@ -452,7 +454,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         float scale = 2.0f / guiScale;
         xMouse = mouseX / scale;
         yMouse = mouseY / scale;
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
         // tabs
         PoseStack matrixStack = graphics.pose();
         int tabHeight = leftTab.imageHeight / 2;
@@ -561,7 +563,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         matrixStack.popPose();
         if ((hoverIsGame || (CustomNpcs.ShowDescriptions && GuiBasic.showHoverText)) && !hoverText.isEmpty()) {
             if (!hoverIsGame) { hoverText.add(Component.translatable("hover.alt.h")); }
-            RenderSystem.disableDepthTest();
+            LegacyRenderCompat.noop();
             if (hoverFont == null) { GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX, ValueUtil.correctInt(mouseY, 16, height)); }
             else {
                 scale = 2.0f;

@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.model;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -267,8 +269,8 @@ public class Model2DRenderer extends NopModelPart {
       if (visible && resource != null) {
          Minecraft.getInstance().getTextureManager().bindForSetup(resource);
          CustomRenderStates.entityCutout(resource);
-         RenderSystem.setShader(() -> CustomRenderStates.posTexNormalShader);
-         RenderSystem.setShaderTexture(0, resource);
+         LegacyRenderCompat.noop(() -> CustomRenderStates.posTexNormalShader);
+         LegacyRenderCompat.noop(0, resource);
          RenderSystem.setTextureMatrix(BatchRenderer.createTranslateMatrix((float)texPos.x, (float)texPos.y, 0.0F));
          if (cache == null) {
             cache = new VertexBuffer(Usage.STATIC);

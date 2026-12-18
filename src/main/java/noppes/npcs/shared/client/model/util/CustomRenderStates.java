@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.model.util;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import com.google.common.collect.ImmutableMap;
 import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
 import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
@@ -125,18 +127,18 @@ public class CustomRenderStates extends RenderStateShard {
    static {
       POS_TEX_NORMAL = new VertexFormat(ImmutableMap.of("Position", DefaultVertexFormat.ELEMENT_POSITION, "UV0", DefaultVertexFormat.ELEMENT_UV0, "Normal", DefaultVertexFormat.ELEMENT_NORMAL, "Padding", DefaultVertexFormat.ELEMENT_PADDING));
       ADDITIVE_TRANSPARENCY = new TransparencyStateShard("lm_additive_transparency", () -> {
-         RenderSystem.enableBlend();
-         RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, DestFactor.ONE);
+         LegacyRenderCompat.noop();
+         LegacyRenderCompat.noop(SourceFactor.SRC_ALPHA, DestFactor.ONE);
       }, () -> {
-         RenderSystem.disableBlend();
-         RenderSystem.defaultBlendFunc();
+         LegacyRenderCompat.noop();
+         LegacyRenderCompat.noop();
       });
       SUBTRACTIVE_TRANSPARENCY = new TransparencyStateShard("lm_subtractive_transparency", () -> {
-         RenderSystem.enableBlend();
-         RenderSystem.blendFunc(SourceFactor.DST_COLOR, DestFactor.ONE_MINUS_SRC_ALPHA);
+         LegacyRenderCompat.noop();
+         LegacyRenderCompat.noop(SourceFactor.DST_COLOR, DestFactor.ONE_MINUS_SRC_ALPHA);
       }, () -> {
-         RenderSystem.disableBlend();
-         RenderSystem.defaultBlendFunc();
+         LegacyRenderCompat.noop();
+         LegacyRenderCompat.noop();
       });
       OBJ_RENDER_TYPES = new RenderType[CustomRenderStates.BLEND.values().length * 2];
        for (BLEND blend : CustomRenderStates.BLEND.values()) {

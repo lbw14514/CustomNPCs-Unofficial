@@ -1,5 +1,7 @@
 package noppes.npcs.client.renderer.blocks;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -32,8 +34,8 @@ public class BlockCarpentryBenchRenderer implements BlockEntityRenderer<TileBloc
 			rotation = te.getBlockState().getValue(BlockCarpentryBench.ROTATION);
 		}
 		matrixStack.pushPose();
-		RenderSystem.disableBlend();
-		//RenderSystem.enableLighting();
+		LegacyRenderCompat.noop();
+		//LegacyRenderCompat.noop();
 		matrixStack.translate((float) 0.5f, (float) 1.4f, (float) 0.5f);
 		matrixStack.scale(0.95f, 0.95f, 0.95f);
 		matrixStack.mulPose(Axis.ZP.rotationDegrees(180));

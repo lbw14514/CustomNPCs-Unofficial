@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -279,7 +281,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             if (addPart.location != null) {
                 float scale = 84.0f / 256.0f;
                 matrixStack.pushPose();
-                RenderSystem.enableBlend();
+                LegacyRenderCompat.noop();
                 matrixStack.scale(scale, scale, 1.0f);
                 try { GuiNpcUtil.drawTexturedModalRect(graphics, addPart.location, 0, 0, 256, 256, 256); }
                 catch (Exception ignored) { }
@@ -318,7 +320,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                     graphics.verticalLine(u3 + 1, v0, v2, color);
                     graphics.verticalLine(u4 + 1, v0, v2, color);
                 }
-                RenderSystem.disableBlend();
+                LegacyRenderCompat.noop();
                 matrixStack.popPose();
             }
             matrixStack.popPose();
@@ -368,7 +370,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         // draw model
         matrixStack.pushPose();
         postRender(matrixStack);
-        RenderSystem.enableBlend();
+        LegacyRenderCompat.noop();
         if (onlyPart) { // new part
             if (partRender != null) {
                 matrixStack.translate(-35.0f, -90.0f, 0.0f);

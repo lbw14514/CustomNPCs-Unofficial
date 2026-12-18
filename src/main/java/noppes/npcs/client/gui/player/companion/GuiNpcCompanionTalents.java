@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
+import noppes.npcs.util.LegacyRenderCompat;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -155,15 +157,15 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
       public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          Minecraft mc = Minecraft.getInstance();
          PoseStack matrixStack = graphics.pose();
-         RenderSystem.setShader(GameRenderer::getPositionTexShader);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShaderTexture(0, resource);
+         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop(0, resource);
          ItemStack item = talent.item;
          if (item.getItem() == null) { item = new ItemStack(Blocks.DIRT); }
 
          matrixStack.pushPose();
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.enableBlend();
+         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+         LegacyRenderCompat.noop();
          boolean hover = x < mouseX && x + 24 > mouseX && y < mouseY && y + 24 > mouseY;
          graphics.blit(RenderPipelines.GUI_TEXTURED, resource, x, y, (float)(0), (float)(hover ? 24 : 0), 24, 24, 256, 256);
          graphics.pose().pushMatrix();
