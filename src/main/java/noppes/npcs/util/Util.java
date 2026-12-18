@@ -496,10 +496,10 @@ public class Util implements IMethods {
         else {
             // e.teleportTo()
             if (level == entity.level()) {
-                entity.moveTo(x, y, z, yaw, pitch);
+                entity.snapTo(x, y, z, yaw, pitch);
                 // teleportPassengers()
                 entity.getSelfAndPassengers().forEach((passenger) -> {
-                    Entity.MoveFunction moveFunction = Entity::moveTo;
+                    Entity.MoveFunction moveFunction = Entity::snapTo;
                     for (Entity newPass : passenger.getPassengers()) {
                         if (newPass.hasPassenger(newPass)) {
                             double d0 = entity.getY() + entity.getPassengersRidingOffset() + newPass.getMyRidingOffset();
@@ -513,7 +513,7 @@ public class Util implements IMethods {
                 Entity newE = entity.getType().create(level);
                 if (newE == null) { return entity; }
                 newE.restoreFrom(entity);
-                newE.moveTo(x, y, z, yaw, pitch);
+                newE.snapTo(x, y, z, yaw, pitch);
                 newE.setYHeadRot(yaw);
                 newE.setRemoved(Entity.RemovalReason.CHANGED_DIMENSION);
                 level.addDuringTeleport(newE);
@@ -1472,7 +1472,7 @@ public class Util implements IMethods {
                 else { newEntity = entity.changeDimension(level); }
             }
             if (newEntity == null) { newEntity = entity; }
-            newEntity.moveTo(x, y, z, entity.getYRot(), entity.getXRot());
+            newEntity.snapTo(x, y, z, entity.getYRot(), entity.getXRot());
         }
         return newEntity;
     }

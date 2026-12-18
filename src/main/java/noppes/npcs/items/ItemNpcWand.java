@@ -68,7 +68,7 @@ public class ItemNpcWand extends Item implements INPCToolItem {
          // create new
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, context.getLevel());
          npc.ais.setStartPos(context.getClickedPos().above());
-         npc.moveTo(context.getClickedPos().getX() + 0.5D, npc.getStartYPos(), context.getClickedPos().getZ() + 0.5D, player.getYRot(), player.getXRot());
+         npc.snapTo(context.getClickedPos().getX() + 0.5D, npc.getStartYPos(), context.getClickedPos().getZ() + 0.5D, player.getYRot(), player.getXRot());
          context.getLevel().addFreshEntity(npc);
          npc.setHealth(npc.getMaxHealth());
          CustomNPCsScheduler.runTack(() -> NoppesUtilServer.sendOpenGui(player, EnumGuiType.MainMenuDisplay, npc), 100);

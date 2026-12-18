@@ -580,7 +580,7 @@ public class BuilderData {
                 CompoundTag tag = new CompoundTag();
                 entity.save(tag);
                 Entity newEntity = EntityType.loadEntityRecursive(tag, level, (e) -> {
-                    e.moveTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
+                    e.snapTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                     return e;
                 });
                 if (newEntity != null) { level.addFreshEntity(newEntity); }
@@ -849,7 +849,7 @@ public class BuilderData {
                 CompoundTag tag = new CompoundTag();
                 entity.save(tag);
                 Entity newEntity = EntityType.loadEntityRecursive(tag, level, (e) -> {
-                    e.moveTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
+                    e.snapTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                     return e;
                 });
                 if (newEntity != null) { level.addFreshEntity(newEntity); }

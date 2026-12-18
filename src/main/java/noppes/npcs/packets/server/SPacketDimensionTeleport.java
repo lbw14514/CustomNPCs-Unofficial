@@ -71,7 +71,7 @@ public class SPacketDimensionTeleport extends PacketServerBasic {
             player.sendSystemMessage(Component.literal("Broken transporter. Dimension does not exist"));
             return;
          }
-         player.moveTo(x, y, z, yaw, pitch);
+         player.snapTo(x, y, z, yaw, pitch);
          player.changeDimension(level, new CustomTeleporter(level, new Vec3(x, y, z), yaw, pitch));
       } else {
          player.connection.teleport(x, y, z, yaw, pitch);

@@ -1257,7 +1257,7 @@ public abstract class EntityNPCInterface
             ServerLevel homeLevel = level().getServer().getLevel(homeDimensionId);
             if (homeLevel != null) {
                if (changeDimension(homeLevel) instanceof EntityNPCInterface cnpc) {
-                  cnpc.moveTo(x, y, z, getYRot(), getXRot());
+                  cnpc.snapTo(x, y, z, getYRot(), getXRot());
                   try { cnpc.setUUID(getUUID()); } catch (Exception ignored) { }
                   isTransfer = true;
                }

@@ -151,7 +151,7 @@ public class NPCSpawning {
                   npc.ais.returnToStart = false;
                   npc.ais.setStartPos(pos);
                }
-               entity.moveTo((double)pos.getX() + 0.5D, pos.getY(), (double)pos.getZ() + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
+               entity.snapTo((double)pos.getX() + 0.5D, pos.getY(), (double)pos.getZ() + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
                if (!ForgeEventFactory.checkSpawnPosition(entityLiving, level, MobSpawnType.NATURAL)) { return false; }
                CustomNPCsScheduler.runTack(() -> level.addFreshEntity(entityLiving));
                return true;

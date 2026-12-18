@@ -309,7 +309,7 @@ public class WorldWrapper implements IWorld {
    public void thunderStrike(double x, double y, double z) {
       LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
       if (bolt != null) {
-         bolt.moveTo(x, y, z);
+         bolt.snapTo(x, y, z);
          bolt.setVisualOnly(false);
          level.addFreshEntity(bolt);
       }
