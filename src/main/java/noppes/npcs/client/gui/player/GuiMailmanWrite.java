@@ -1504,7 +1504,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                   if (isMouseHover(mouseX, mouseY, px, py, 18, 18)) {
                      List<Component> list = new ArrayList<>();
                      list.add(Component.translatable("mailbox.hover.ransom.sell"));
-                     list.addAll(slot.getItem().getTooltipLines(player,
+                     list.addAll(slot.getItem().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player,
                              minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
                      setHoverText(list);
                      getLabel(7).setBackColor(new Color(0x80FF0000).getRGB());

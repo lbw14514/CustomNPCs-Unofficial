@@ -265,7 +265,7 @@ public class GuiOpenCase extends GuiBasic {
             graphics.item(stack, 0, 0);
             // hovers
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
-                hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get(0).getValue()).withStyle(ChatFormatting.RESET)); }
                 hoverText.addAll(hovers);
             }
@@ -276,7 +276,7 @@ public class GuiOpenCase extends GuiBasic {
             graphics.item(stack, 0, 0);
             // hover 0
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 - 36, h, 64, 64)) {
-                hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get(0).getValue()).withStyle(ChatFormatting.RESET)); }
                 hoverText.addAll(hovers);
             }
@@ -285,7 +285,7 @@ public class GuiOpenCase extends GuiBasic {
             graphics.item(stack, 0, 0);
             // hover 1
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + 36, h, 64, 64)) {
-                hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get(1).getValue()).withStyle(ChatFormatting.RESET)); }
                 hoverText.addAll(hovers);
             }
@@ -297,7 +297,7 @@ public class GuiOpenCase extends GuiBasic {
             // hover 0
             w0 -= 72;
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
-                hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get(0).getValue()).withStyle(ChatFormatting.RESET)); }
                 hoverText.addAll(hovers);
             }
@@ -307,7 +307,7 @@ public class GuiOpenCase extends GuiBasic {
                 graphics.item(stack, 0, 0);
                 // hover i
                 if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + i * 72, h, 64, 64)) {
-                    hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                    hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                     if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get((i + scrollX) % list.size()).getValue()).withStyle(ChatFormatting.RESET)); }
                     hoverText.addAll(hovers);
                 }
@@ -320,7 +320,7 @@ public class GuiOpenCase extends GuiBasic {
             // hover 0
             w0 -= 108;
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
-                hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get(0).getValue()).withStyle(ChatFormatting.RESET)); }
                 hoverText.addAll(hovers);
             }
@@ -330,7 +330,7 @@ public class GuiOpenCase extends GuiBasic {
                 graphics.item(stack, 0, 0);
                 // hover i
                 if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + i * 72, h, 64, 64)) {
-                    hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                    hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                     if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get((i + scrollX) % list.size()).getValue()).withStyle(ChatFormatting.RESET)); }
                     hoverText.addAll(hovers);
                 }
@@ -343,7 +343,7 @@ public class GuiOpenCase extends GuiBasic {
             // hover 0
             w0 -= 144;
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
-                hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get(0).getValue()).withStyle(ChatFormatting.RESET)); }
                 hoverText.addAll(hovers);
             }
@@ -353,7 +353,7 @@ public class GuiOpenCase extends GuiBasic {
                 graphics.item(stack, 0, 0);
                 // hover i
                 if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + i * 72, h, 64, 64)) {
-                    hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                    hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                     if (hovers.get(0) instanceof MutableComponent component) { component.append(" ").append(Component.literal(" x" + list.get((i + scrollX) % list.size()).getValue()).withStyle(ChatFormatting.RESET)); }
                     hoverText.addAll(hovers);
                 }

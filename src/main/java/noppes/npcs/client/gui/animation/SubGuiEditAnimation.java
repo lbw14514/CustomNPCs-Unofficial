@@ -824,7 +824,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (hoverRight) {
             graphics.fill(1, 1, 17, 17, new Color(0x80FFFFFF).getRGB());
             if (stack != null && !stack.isEmpty()) {
-                List<Component> list = stack.getMCItemStack().getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                List<Component> list = stack.getMCItemStack().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (!list.isEmpty()) { setHoverText(list); }
             }
         }
@@ -851,7 +851,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (hoverLeft) {
             graphics.fill(1, 1, 17, 17, new Color(0x80FFFFFF).getRGB());
             if (stack != null && !stack.isEmpty()) {
-                List<Component> list = stack.getMCItemStack().getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                List<Component> list = stack.getMCItemStack().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 if (!list.isEmpty()) { setHoverText(list); }
             }
         }

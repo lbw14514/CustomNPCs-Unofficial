@@ -1581,13 +1581,13 @@ public class ClientEventHandler {
             float playerZ = (float) mc.player.getZ() + (float) (mc.player.getDeltaMovement().z * partialTicks) - (float) camera.position().z - (float) mc.player.getDeltaMovement().z;
             vertices.addVertex(matrix4f, playerX, playerY, playerZ)
                     .setColor(red, green, blue, 1.0f)
-                    .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                    .setNormal(0.0F, 1.0F, 0.0F)
                     ;
             vertices.addVertex(matrix4f, (float) nearestPoint.x + 0.5f - (float) camera.position().x,
                             (float) (nt[0] + (nt[1] - nt[0]) / 2.0d - camera.position().y),
                             (float) nearestPoint.y + 0.5f - (float) camera.position().z)
                     .setColor(red, green, blue, 1.0f)
-                    .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                    .setNormal(0.0F, 1.0F, 0.0F)
                     ;
         } // nearest vertex
     }
@@ -1690,19 +1690,19 @@ public class ClientEventHandler {
                 for (float[] cl : lines) {
                     vertices.addVertex(matrix4f, cl[0] + x, y, cl[1] + z)
                             .setColor(red, green, blue, 0.5f)
-                            .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                            .setNormal(1.0F, 1.0F, 1.0F)
                             ;
                     vertices.addVertex(matrix4f, cl[2] + x, y, cl[3] + z)
                             .setColor(red, green, blue, 0.5f)
-                            .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                            .setNormal(1.0F, 1.0F, 1.0F)
                             ;
                     vertices.addVertex(matrix4f, cl[0] + x, y, cl[1] + z)
                             .setColor(red, green, blue, 0.5f)
-                            .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                            .setNormal(1.0F, 0.0F, 0.0F)
                             ;
                     vertices.addVertex(matrix4f, cl[2] + x, y, cl[3] + z)
                             .setColor(red, green, blue, 0.5f)
-                            .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                            .setNormal(1.0F, 0.0F, 0.0F)
                             ;
                 }
             }
@@ -1711,19 +1711,19 @@ public class ClientEventHandler {
                 Point p0 = reg.points.get(i);
                 vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
                         .setColor(red, green, blue, 0.5f)
-                        .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                        .setNormal(0.0F, 1.0F, 0.0F)
                         ;
                 vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
                         .setColor(red, green, blue, 0.5f)
-                        .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                        .setNormal(0.0F, 1.0F, 0.0F)
                         ;
                 vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
                         .setColor(red, green, blue, 0.5f)
-                        .setNormal(matrix3f, 0.0F, -1.0F, 0.0F)
+                        .setNormal(0.0F, -1.0F, 0.0F)
                         ;
                 vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
                         .setColor(red, green, blue, 0.5f)
-                        .setNormal(matrix3f, 0.0F, -1.0F, 0.0F)
+                        .setNormal(0.0F, -1.0F, 0.0F)
                         ;
             }
             matrixStack.popPose();
@@ -1770,79 +1770,79 @@ public class ClientEventHandler {
 
         vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 1.0F)
+                .setNormal(1.0F, 0.0F, 1.0F)
                 ;
         vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 1.0F)
+                .setNormal(1.0F, 0.0F, 1.0F)
                 ;
         vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p2.x + x, minY, p2.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         if (maxY - minY > 1) {
             for (float i = 1.0f; i < maxY - minY; i++) {
                 vertices.addVertex(matrix4f, p0.x + x, minY + i, p0.y + z)
                         .setColor(0.75f, 0.75f, 0.75f, alpha)
-                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        .setNormal(0.0F, 0.0F, 1.0F)
                         ;
                 vertices.addVertex(matrix4f, p1.x + x, minY + i, p1.y + z)
                         .setColor(0.75f, 0.75f, 0.75f, alpha)
-                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        .setNormal(0.0F, 0.0F, 1.0F)
                         ;
                 vertices.addVertex(matrix4f, p1.x + x, minY + i, p1.y + z)
                         .setColor(0.75f, 0.75f, 0.75f, alpha)
-                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        .setNormal(0.0F, 0.0F, 1.0F)
                         ;
                 vertices.addVertex(matrix4f, p2.x + x, minY + i, p2.y + z)
                         .setColor(0.75f, 0.75f, 0.75f, alpha)
-                        .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                        .setNormal(0.0F, 0.0F, 1.0F)
                         ;
             }
         }
         vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p2.x + x, maxY, p2.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p1.x + x, minY, p1.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p1.x + x, maxY, p1.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p2.x + x, minY, p2.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, p2.x + x, maxY, p2.y + z)
                 .setColor(0.75f, 0.75f, 0.75f, alpha)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         matrixStack.popPose();
     }
@@ -1860,65 +1860,65 @@ public class ClientEventHandler {
 
         vertices.addVertex(matrix4f, x - sizeS, y - sizeS, z - sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 1.0F, 0.0F, 1.0F)
+                .setNormal(1.0F, 0.0F, 1.0F)
                 ;
         vertices.addVertex(matrix4f, x + sizeS, y + sizeS, z + sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, -1.0F, 0.0F, -1.0F)
+                .setNormal(-1.0F, 0.0F, -1.0F)
                 ;
 
         vertices.addVertex(matrix4f, x - sizeS, y - sizeS, z + sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 1.0F, 1.0F, 0.0F)
+                .setNormal(1.0F, 1.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, x + sizeS, y + sizeS, z - sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, -1.0F, -1.0F, 0.0F)
+                .setNormal(-1.0F, -1.0F, 0.0F)
                 ;
 
         vertices.addVertex(matrix4f, x + sizeS, y - sizeS, z + sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                .setNormal(1.0F, 1.0F, 1.0F)
                 ;
         vertices.addVertex(matrix4f, x - sizeS, y + sizeS, z - sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, -1.0F, -1.0F, -1.0F)
+                .setNormal(-1.0F, -1.0F, -1.0F)
                 ;
 
         vertices.addVertex(matrix4f, x + sizeS, y - sizeS, z - sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 1.0F, 1.0F, 1.0F)
+                .setNormal(1.0F, 1.0F, 1.0F)
                 ;
         vertices.addVertex(matrix4f, x - sizeS, y + sizeS, z + sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, -1.0F, -1.0F, -1.0F)
+                .setNormal(-1.0F, -1.0F, -1.0F)
                 ;
 
         vertices.addVertex(matrix4f, x - sizeS, y, z)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 1.0F, 0.0F, 0.0F)
+                .setNormal(1.0F, 0.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, x + sizeS, y, z)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, -1.0F, 0.0F, 0.0F)
+                .setNormal(-1.0F, 0.0F, 0.0F)
                 ;
 
         vertices.addVertex(matrix4f, x, y - sizeS, z)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 0.0F, 1.0F, 0.0F)
+                .setNormal(0.0F, 1.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, x, y + sizeS, z)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 0.0F, -1.0F, 0.0F)
+                .setNormal(0.0F, -1.0F, 0.0F)
                 ;
 
         vertices.addVertex(matrix4f, x, y, z - sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 0.0F, 0.0F, 1.0F)
+                .setNormal(0.0F, 0.0F, 1.0F)
                 ;
         vertices.addVertex(matrix4f, x, y, z + sizeS)
                 .setColor(red, green, blue, 1.0f)
-                .setNormal(matrix3f, 0.0F, 0.0F, -1.0F)
+                .setNormal(0.0F, 0.0F, -1.0F)
                 ;
 
         matrixStack.popPose();

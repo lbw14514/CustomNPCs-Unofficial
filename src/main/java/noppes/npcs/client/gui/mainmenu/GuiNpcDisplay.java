@@ -47,7 +47,7 @@ public class GuiNpcDisplay
       baseSize = npc.baseSize;
       if (npc instanceof EntityCustomNpc && this.display.getModel() != null) {
          ModelData modeldata = ((EntityCustomNpc) npc).modelData;
-         baseSize = new EntityDimensions(modeldata.entity.getBbWidth(), modeldata.entity.getBbHeight(), false);
+         baseSize = EntityDimensions.scalable(modeldata.entity.getBbWidth(), modeldata.entity.getBbHeight());
       }
       Packets.sendServer(new SPacketMenuGet(EnumMenuType.DISPLAY));
    }

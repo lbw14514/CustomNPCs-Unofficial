@@ -573,7 +573,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             CHEST_FULL = ModelBuffer.getParameterizedModel(selectDealData.deal.getCaseObjModel(), null, materialTextures, true, 0);
          }
          else if (!selectDealData.deal.getProduct().isEmpty()) {
-            temp.addAll(selectDealData.deal.getProduct().getMCItemStack().getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
+            temp.addAll(selectDealData.deal.getProduct().getMCItemStack().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
          }
          if (!temp.isEmpty()) {
             String lastColor;
@@ -969,7 +969,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             if (!inTrade) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F); }
             if (isHovered && isMouseHover(mouseX, mouseY, x + 6, y + parent.scrollY + 3, 22, 22)) {
                hoverText.clear();
-               hoverText.addAll(renderStack.getTooltipLines(mc.player, mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
+               hoverText.addAll(renderStack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.player.level()), mc.player, mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
             }
          }
          // money and barter
@@ -1052,7 +1052,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
                   if (isHovered && isMouseHover(mouseX, mouseY, x + (i * 18) * s, y + parent.scrollY, 16.0f * s, 16.0f * s)) {
                      hoverText.clear();
-                     hovers = stack.getTooltipLines(mc.player, mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                     hovers = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.player.level()), mc.player, mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                      if (hovers.get(0) instanceof Component) {
                         hovers.set(0, Component.literal(hovers.get(0).getString()).append(ChatFormatting.RESET + " x" + sCount));
                      }

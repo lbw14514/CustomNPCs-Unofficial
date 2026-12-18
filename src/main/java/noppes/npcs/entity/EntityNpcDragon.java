@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class EntityNpcDragon extends EntityNPCInterface {
 
-   private final EntityDimensions size = new EntityDimensions(1.8F, 1.4F, false);
+   private final EntityDimensions size = EntityDimensions.scalable(1.8F, 1.4F);
    public double[][] field_40162_d = new double[64][3];
    public int field_40164_e = -1;
    public float prevAnimTime = 0.0F;

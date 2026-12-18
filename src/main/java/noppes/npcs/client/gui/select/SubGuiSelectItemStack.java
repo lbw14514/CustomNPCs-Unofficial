@@ -47,7 +47,7 @@ public class SubGuiSelectItemStack extends GuiBasic {
             hoverPos = -1;
             graphics.fill(x + 1, y + 1, x + 17, y + 17, new Color(0x80FFFFFF).getRGB());
             if (stack != null && !stack.isEmpty()) {
-                list = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                list = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
             }
         }
         if (stack != null && !stack.isEmpty()) {
@@ -63,7 +63,7 @@ public class SubGuiSelectItemStack extends GuiBasic {
                 hoverPos = i;
                 graphics.fill(x + 1, y + 1, x + 17, y + 17, new Color(0x80FFFFFF).getRGB());
                 if (!st.isEmpty()) {
-                    list = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                    list = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 }
             }
             if (st.isEmpty()) { continue; }

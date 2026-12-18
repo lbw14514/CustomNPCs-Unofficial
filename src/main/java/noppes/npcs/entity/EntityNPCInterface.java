@@ -1203,10 +1203,10 @@ public abstract class EntityNPCInterface
          w = w / 5.0f * display.getSize();
          h = h / 5.0f * display.getSize();
       }
-      EntityDimensions size = new EntityDimensions(w, h, false);
+      EntityDimensions size = EntityDimensions.scalable(w, h);
       size = size.scale(display.getSize() * 0.2F);
       if (getHealth() <= 0.0f) {
-         size = new EntityDimensions(size.height / 2.0f, size.width / 3.0f, false);
+         size = EntityDimensions.scalable(size.height / 2.0f, size.width / 3.0f);
       }
       if ((double) (size.width / 2.0F) > level().getMaxEntityRadius()) { level().increaseMaxEntityRadius(size.width / 2.0F); }
       return size;

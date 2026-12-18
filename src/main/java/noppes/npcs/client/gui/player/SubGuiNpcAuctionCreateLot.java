@@ -258,7 +258,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             matrixStack.popMatrix();
             if (heldIsForbidden) { setHoverText("auction.hover.err.item"); }
             else if (!menu.lot.getStack().isEmpty()) {
-                setHoverText(menu.lot.getStack().getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
+                setHoverText(menu.lot.getStack().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
             }
         }
         if (!menu.lot.getStack().isEmpty()) {

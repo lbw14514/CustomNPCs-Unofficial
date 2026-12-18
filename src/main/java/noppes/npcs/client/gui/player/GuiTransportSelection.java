@@ -181,7 +181,7 @@ public class GuiTransportSelection extends GuiNPCInterface
                int v = guiTop + 31 + (slot / 3) * 18;
                renderStackInGUI(graphics, stack, u + 1, v + 1, 50.0f, 1.0f, null);
                if (isMouseHover(mouseX, mouseY, u, v, 18, 18)) {
-                  setHoverText(stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
+                  setHoverText(stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
                }
                slot++;
             }

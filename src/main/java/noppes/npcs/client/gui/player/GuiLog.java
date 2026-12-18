@@ -943,7 +943,7 @@ public class GuiLog
                         int pos = ClientProxy.LogFont.width(preText) + 1;
                         ItemStack stack = stacks[j];
                         if (isMouseHover(mouseX, mouseY, guiLLeft + pos + xPos, guiLTop + yPos, size, size)) {
-                           hover = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                           hover = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                            setHoverText(hover);
                         }
                         renderStackInGUI(graphics, stack, pos + xPos, yPos, 0.0f, scale, "");

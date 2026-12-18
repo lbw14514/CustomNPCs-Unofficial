@@ -74,10 +74,10 @@ public class FishingHookRendererMixin {
                         if (renderType == null) { NPCS$CUSTOM_RENDER_TYPES.put(customTexture, renderType = RenderTypes.entityTranslucent(customTexture)); }
                     }
                     VertexConsumer vertexconsumer = buffer.getBuffer(renderType);
-                    vertexconsumer.addVertex(matrix4f, -0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-                    vertexconsumer.addVertex(matrix4f, 0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-                    vertexconsumer.addVertex(matrix4f, 0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
-                    vertexconsumer.addVertex(matrix4f, -0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(matrix3f, 0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, -0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, 0.5f, -0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, 0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(0.0F, 1.0F, 0.0F);
+                    vertexconsumer.addVertex(matrix4f, -0.5f, 0.5f, 0.0F).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setUv2(packedLight).setNormal(0.0F, 1.0F, 0.0F);
                     LegacyRenderCompat.noop();
                     pose.popPose();
                 // fishing rod line

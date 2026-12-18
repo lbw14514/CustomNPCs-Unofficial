@@ -90,14 +90,14 @@ public class EntityCustomNpc extends EntityNPCFlying {
    @Override
    public @Nonnull EntityDimensions getDimensions(@Nonnull Pose pos) {
       if (modelData == null) {
-         return new EntityDimensions(0.6F, 1.8F, false);
+         return EntityDimensions.scalable(0.6F, 1.8F);
       }
       else {
          Entity entity = modelData.getEntity(this);
          if (entity == null) {
             float height = 1.9F - modelData.getBodyY() + (modelData.getPartConfig(EnumParts.HEAD).scaleY - 1.0F) / 2.0F;
             if (baseSize.height != height) {
-               baseSize = new EntityDimensions(baseSize.width, height, false);
+               baseSize = EntityDimensions.scalable(baseSize.width, height);
             }
             return super.getDimensions(pos);
          } else {
@@ -119,7 +119,7 @@ public class EntityCustomNpc extends EntityNPCFlying {
                if ((double)(width / 2.0F) > level().getMaxEntityRadius()) {
                   level().increaseMaxEntityRadius(width / 2.0D);
                }
-               return new EntityDimensions(width, height, false);
+               return EntityDimensions.scalable(width, height);
             }
          }
       }

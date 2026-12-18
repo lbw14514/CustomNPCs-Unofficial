@@ -49,7 +49,7 @@ public class GuiNpcQuestChooseReward extends GuiNPCInterface {
                     .setUV(7, 112, 18, 18)
                     .setStacks(entry.getValue())
                     .setCurrentStackPos(0)
-                    .setHoverTexts(entry.getValue().getTooltipLines(player,
+                    .setHoverTexts(entry.getValue().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player,
                             minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL))
                     .isSimple = true;
         }

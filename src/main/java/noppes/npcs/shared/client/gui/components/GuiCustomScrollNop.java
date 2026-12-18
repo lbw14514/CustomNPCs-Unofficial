@@ -113,7 +113,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       return this;
    }
 
-   public void setSize(int widthIn, int heightIn) {
+   public GuiCustomScrollNop setSize(int widthIn, int heightIn) {
       textField.setWidth(widthIn - 2);
       height = heightIn - textFieldHeight();
       width = widthIn;
@@ -122,6 +122,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       else { scrollHeight = Integer.MAX_VALUE; }
       maxScrollY = listHeight - height + 2;
       resetRoll();
+      return this;
    }
 
    public GuiCustomScrollNop disabledSearch() {
@@ -242,7 +243,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          else if (hover >= 0 && hover < list.size() && parentAllows) {
             if (hoversTexts.containsKey(hover)) { gui.setHoverText(hoversTexts.get(hover)); }
             else if (stacks != null && hover < stacks.size() && minecraft != null) {
-               gui.setHoverText(stacks.get(hover).getTooltipLines(minecraft.player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
+               gui.setHoverText(stacks.get(hover).getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(minecraft.player.level()), minecraft.player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
             }
          }
       }

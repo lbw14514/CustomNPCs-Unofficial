@@ -244,11 +244,11 @@ public class GuiBoundarySetting extends GuiNPCInterface
 
         vertices.addVertex(matrix4f, left, top, 0.0f)
                 .setColor(red, green, blue, alpha)
-                .setNormal(matrix3f, 1.0F, 1.0F, 0.0F)
+                .setNormal(1.0F, 1.0F, 0.0F)
                 ;
         vertices.addVertex(matrix4f, right, bottom, 0.0f)
                 .setColor(red, green, blue, alpha)
-                .setNormal(matrix3f, -1.0F, -1.0F, 0.0F)
+                .setNormal(-1.0F, -1.0F, 0.0F)
                 ;
 
         LegacyRenderCompat.noop();

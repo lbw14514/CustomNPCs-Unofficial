@@ -186,7 +186,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
     }
 
     @Override
-    public void setSize(int widthIn, int heightIn) {
+    public GuiAuctionScrollNop setSize(int widthIn, int heightIn) {
         height = heightIn;
         width = widthIn;
 
@@ -205,6 +205,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
         else { scrollHeight = Integer.MAX_VALUE; }
         maxScrollY = 0;
         resetRoll();
+      return this;
    }
 
     @Override
@@ -447,7 +448,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
             stack = lotIn.getStack();
             name = Component.empty().append(stack.getDisplayName());
             if (stack.getCount() > 1) { name.append(" x" + stack.getCount()).withStyle(ChatFormatting.DARK_GREEN); }
-            description = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+            description = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
             String moneyType = lotIn.getCurrencyType() ? CustomNpcs.displayCurrencies : CustomNpcs.displayDonation;
             bid = Component.literal(auction.calculateNextBid(lotIn.getCurrentBidPrice()) + "").append(moneyType);
             buyout = Component.literal(lotIn.getBuyoutPrice() + "").append(moneyType);

@@ -19,11 +19,11 @@ public class EntityNpcSlime extends EntityNPCInterface {
       this.scaleY = 2.0F;
       this.scaleZ = 2.0F;
       this.display.setSkinTexture(CustomNpcs.MODID + ":textures/entity/slime/slime.png");
-      this.baseSize = new EntityDimensions(0.8F, 0.8F, false);
+      this.baseSize = EntityDimensions.scalable(0.8F, 0.8F);
    }
 
    public @NotNull EntityDimensions getDimensions(@NotNull Pose pos) {
-      return new EntityDimensions(0.8F, 0.8F, false);
+      return EntityDimensions.scalable(0.8F, 0.8F);
    }
 
    public void tick() {

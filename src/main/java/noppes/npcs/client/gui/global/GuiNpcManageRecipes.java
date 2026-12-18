@@ -287,7 +287,7 @@ public class GuiNpcManageRecipes
       }
       hover.append(Component.translatable("recipe.hover.ingredient.3"));
       if (!recipe.product.isEmpty()) {
-         for (Component line : recipe.product.getTooltipLines(player,
+         for (Component line : recipe.product.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player,
                  minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL)) { hover.append("<br>").append(line); }
       }
       addButton(10, guiLeft + 7 + craftOffset + (recipe.isGlobal ? 61 : 76), guiTop + 14 + craftOffset + (int) ((recipe.isGlobal ? 1.0 : 1.5) * 19.0), "")
@@ -642,7 +642,7 @@ public class GuiNpcManageRecipes
                      hover.append(Component.translatable("recipe.hover.ingredient.2"));
                   }
                   hover.append(Component.translatable("recipe.hover.ingredient.3"));
-                  for (Component line : button.getRenderStack().getTooltipLines(player,
+                  for (Component line : button.getRenderStack().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player,
                           minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL)) { hover.append("<br>").append(line); }
                   button.setHoverTexts(hover);
                }

@@ -97,7 +97,7 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
             List<ItemStack> stacks = new ArrayList<>();
             LinkedHashMap<Integer, List<Component>> hts = new LinkedHashMap<>();
             for (IForbiddenItem fi : select.getForbiddenItems()) {
-                List<Component> hover = fi.getItem().getMCItemStack().getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
+                List<Component> hover = fi.getItem().getMCItemStack().getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(player.level()), player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
                 hts.put(list.size(), hover);
                 MutableComponent sfx = Component.empty();
                 if (fi.isIgnoreDamage() || fi.isIgnoreNBT()) {
