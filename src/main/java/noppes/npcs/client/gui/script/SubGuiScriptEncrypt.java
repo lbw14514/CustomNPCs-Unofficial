@@ -47,7 +47,7 @@ public class SubGuiScriptEncrypt extends GuiNPCInterface {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         graphics.pose().translate(0.0f, 0.0f);
-        renderBackground(graphics);
+        extractBackground(graphics, mouseX, mouseY, partialTicks);
         if (getButton(1) != null && getTextField(0) != null) {
             getButton(1).setIsEnabled(!getTextField(0).getValue().isEmpty());
         }

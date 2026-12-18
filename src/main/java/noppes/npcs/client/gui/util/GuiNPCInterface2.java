@@ -43,7 +43,7 @@ public abstract class GuiNPCInterface2 extends GuiNPCInterface implements INpcMe
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (drawDefaultBackground) { renderBackground(graphics); }
+      if (drawDefaultBackground) { extractBackground(graphics, mouseX, mouseY, partialTicks); }
       if (this instanceof GuiNpcGlobalMainMenu && npc == null) {
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft + 70, guiTop, (float)(0), (float)(0), 142, 220, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, guiLeft + imageWidth - 208, guiTop, (float)(113), (float)(0), 143, 220, 256, 256);

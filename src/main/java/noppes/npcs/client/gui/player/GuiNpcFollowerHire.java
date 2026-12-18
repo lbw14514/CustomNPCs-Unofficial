@@ -123,7 +123,7 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
    }
 
    @Override
-   public void render(@Nonnull GuiGraphicsExtractor graphics,  int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       for (int i = 0; i < 3; ++i) {
          if (getButton(i) != null) {
             getButton(i).setIsEnabled(player.isCreative() || Util.instance.canRemoveItems(player.getInventory().items, role.rentalItems.getItem(i), false, false));

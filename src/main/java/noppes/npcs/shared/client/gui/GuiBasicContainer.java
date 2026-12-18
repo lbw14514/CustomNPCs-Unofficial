@@ -429,7 +429,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          x = 0;
          y = 0;
       }
-      renderBackground(graphics);
+      extractBackground(graphics, mouseX, mouseY, partialTicks);
       super.extractRenderState(graphics, x, y, partialTicks);
       if (title != null && !title.getString().isEmpty()) {
          GuiButtonNop.renderString(graphics, title, guiLeft + 4, guiTop + 5, guiLeft + imageWidth - 8, guiTop + 15,

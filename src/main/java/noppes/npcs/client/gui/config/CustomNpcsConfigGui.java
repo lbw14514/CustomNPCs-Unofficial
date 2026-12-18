@@ -71,7 +71,7 @@ public class CustomNpcsConfigGui extends GuiBasic {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-        renderBackground(graphics);
+        extractBackground(graphics, mouseX, mouseY, partialTicks);
         graphics.centeredText(font, titleLine, width / 2, 8, 0xFFFFFF);
         if (titleLine2 != null) { graphics.centeredText(font, titleLine2, width / 2, 20, 0xFFFFFF); }
 

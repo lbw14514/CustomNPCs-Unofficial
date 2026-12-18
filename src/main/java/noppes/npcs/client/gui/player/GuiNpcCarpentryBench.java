@@ -68,7 +68,7 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      renderBackground(graphics);
+      extractBackground(graphics, mouseX, mouseY, partialTicks);
       if (recipeBookComponent.isVisible() && widthTooNarrow) {
          renderBg(graphics, partialTicks, mouseX, mouseY);
          recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);

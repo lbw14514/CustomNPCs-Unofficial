@@ -126,14 +126,14 @@ public class GuiCreateDimension extends Screen {
     }
 
     @Override
-    public void render(@Nonnull net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my, float pt) {
-        this.renderBackground(g);
-        g.drawCenteredString(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
-        g.drawString(this.font, Component.translatable("dimensions.enter.name"), nameField.getX(), nameField.getY() - 12, 0xA0A0A0);
-        g.drawString(this.font, Component.translatable("selectWorld.enterSeed"), seedField.getX(), seedField.getY() - 12, 0xA0A0A0);
-        nameField.render(g, mx, my, pt);
-        seedField.render(g, mx, my, pt);
-        super.render(g, mx, my, pt);
+    public void extractRenderState(@Nonnull net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my, float pt) {
+        this.extractBackground(g, mx, my, pt);
+        g.centeredText(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
+        g.text(this.font, Component.translatable("dimensions.enter.name"), nameField.getX(), nameField.getY() - 12, 0xA0A0A0);
+        g.text(this.font, Component.translatable("selectWorld.enterSeed"), seedField.getX(), seedField.getY() - 12, 0xA0A0A0);
+        nameField.extractRenderState(g, mx, my, pt);
+        seedField.extractRenderState(g, mx, my, pt);
+        super.extractRenderState(g, mx, my, pt);
     }
 
     @Override

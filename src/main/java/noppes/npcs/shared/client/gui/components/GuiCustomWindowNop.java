@@ -212,7 +212,7 @@ public class GuiCustomWindowNop extends GuiBasic
             wrapper.mouseY = mouseY;
             int x = hasSubGui() ? 0 : mouseX;
             int y = hasSubGui() ? 0 : mouseY;
-            if (drawDefaultBackground) { renderBackground(graphics); }
+            if (drawDefaultBackground) { extractBackground(graphics, mouseX, mouseY, partialTicks); }
             for (IComponentGui component : new ArrayList<>(wrapper.components)) {
                 if (component instanceof Renderable renderable) { renderable.extractRenderState(graphics, x, y, partialTicks); }
             }

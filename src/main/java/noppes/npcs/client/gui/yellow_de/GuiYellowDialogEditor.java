@@ -462,7 +462,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         float catScale = category != null ? category.getScale() : 1.0f;
         wrapper.mouseX = (int) (((hasSubGui() ? 0.0f : xMouse) - centerU) / catScale);
         wrapper.mouseY = (int) (((hasSubGui() ? 0.0f : yMouse) - centerV) / catScale);
-        if (drawDefaultBackground) { renderBackground(graphics); }
+        if (drawDefaultBackground) { extractBackground(graphics, mouseX, mouseY, partialTicks); }
         // super
 
         hovered = null;

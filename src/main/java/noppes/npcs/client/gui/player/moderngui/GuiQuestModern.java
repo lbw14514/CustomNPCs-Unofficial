@@ -115,7 +115,7 @@ public class GuiQuestModern
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        renderBackground(graphics);
+        extractBackground(graphics, mouseX, mouseY, partialTicks);
         int textBlockWidth = 700;
         String takeQuestString = Component.translatable("questgui.doyouaccept").getString();
         int lineCount = getLineCount(takeQuestString, textBlockWidth);

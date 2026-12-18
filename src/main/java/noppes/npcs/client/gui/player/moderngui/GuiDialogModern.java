@@ -88,7 +88,7 @@ public class GuiDialogModern
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        renderBackground(graphics);
+        extractBackground(graphics, mouseX, mouseY, partialTicks);
         int textBlockWidth = (int)(700.0 * wScale);
         int lineCount = getLineCount(dialog.text, textBlockWidth);
         int gap = Math.max(16, Math.min((int)(2.6f * (float)lineCount), 32));

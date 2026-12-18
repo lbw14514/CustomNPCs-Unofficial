@@ -64,7 +64,7 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      renderBackground(graphics);
+      extractBackground(graphics, mouseX, mouseY, partialTicks);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);

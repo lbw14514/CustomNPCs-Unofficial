@@ -171,7 +171,7 @@ public class GuiTransportSelection extends GuiNPCInterface
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      renderBackground(graphics);
+      extractBackground(graphics, mouseX, mouseY, partialTicks);
       if (data.containsKey(scroll.getNormalSelected())) {
          TransportLocation select = TransportController.getInstance().getTransport(data.get(scroll.getNormalSelected()));
          if (select != null && !select.inventory.isEmpty()) {

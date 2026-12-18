@@ -73,7 +73,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       hoverText.clear();
       PoseStack matrixStack = graphics.pose();
-      renderBackground(graphics);
+      extractBackground(graphics, mouseX, mouseY, partialTicks);
       PoseStack posestack = RenderSystem.getModelViewStack();
       posestack.pushPose();
       posestack.translate((float) getGuiLeft(), (float) getGuiTop(), 0.0F);
