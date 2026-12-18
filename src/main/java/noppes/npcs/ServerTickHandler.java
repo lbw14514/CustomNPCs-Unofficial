@@ -5,10 +5,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.TickEvent.LevelTickEvent;
-import net.neoforged.neoforge.event.TickEvent.Phase;
-import net.neoforged.neoforge.event.TickEvent.PlayerTickEvent;
-import net.neoforged.neoforge.event.TickEvent.ServerTickEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.LogicalSide;
 import noppes.npcs.api.event.WorldEvent;
@@ -34,10 +33,9 @@ public class ServerTickHandler {
    public int ticks = 0;
 
    @SubscribeEvent
-   public void cnpcPlayerTick(PlayerTickEvent event) {
-      if (event.side != LogicalSide.SERVER || event.phase != Phase.START) { return; }
-      CustomNpcs.debugData.start(event.player);
-      ServerPlayer player = (ServerPlayer) event.player;
+   public void cnpcPlayerTick(PlayerTickEvent.Pre event) {
+      if (!(event.getEntity() instanceof ServerPlayer player)) { return; }
+      CustomNpcs.debugData.start(player);
       // fixed a bug where NPCs wouldn't attack if they were less than 0.5
       if (player.getHealth() > 0 && player.getHealth() < 1.0f) { player.setHealth(1.0f); }
       PlayerData data = PlayerData.get(player);
@@ -140,12 +138,12 @@ public class ServerTickHandler {
          Packets.send(player, new PacketSync(6, data.overlay.save(new CompoundTag()), false));
          data.overlay.updateClient = false;
       }
-      CustomNpcs.debugData.end(event.player);
+      CustomNpcs.debugData.end(player);
    }
 
    @SubscribeEvent
-   public void cnpcServerTick(ServerTickEvent event) {
-      if (event.side != LogicalSide.SERVER || event.phase != Phase.START) { return; }
+   public void cnpcServerTick(ServerTickEvent.Pre event) {
+      if (!(event.getEntity() instanceof ServerPlayer player)) { return; }
       CustomNpcs.debugData.start("Mod");
       ticks++;
       // New from Unofficial (BetaZavr)
@@ -193,10 +191,10 @@ public class ServerTickHandler {
    }
 
    @SubscribeEvent
-   public void cnpcLevelTick(LevelTickEvent event) {
-      if (event.side == LogicalSide.SERVER && event.phase == Phase.START) {
+   public void cnpcLevelTick(LevelTickEvent.Pre event) {
+      if (event.getLevel() instanceof ServerLevel serverLevel) {
          CustomNpcs.debugData.start("Mod");
-         NPCSpawning.findChunksForSpawning((ServerLevel)event.level);
+         NPCSpawning.findChunksForSpawning(serverLevel);
          CustomNpcs.debugData.end("Mod");
       }
    }

@@ -10,8 +10,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.event.TickEvent.ClientTickEvent;
-import net.neoforged.neoforge.event.TickEvent.Phase;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickEmpty;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
@@ -82,8 +81,7 @@ public class ClientTickHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.LOWEST)
-   public void cnpcClientTick(ClientTickEvent event) {
-      if (event.phase == Phase.END) { return; }
+   public void cnpcClientTick(ClientTickEvent.Pre event) {
       CustomNpcs.debugData.start("Mod");
       Minecraft mc = Minecraft.getInstance();
       PlayerData data = PlayerData.get(mc.player);

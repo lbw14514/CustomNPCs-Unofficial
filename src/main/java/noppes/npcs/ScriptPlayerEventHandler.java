@@ -48,10 +48,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.minecraftforge.common.ForgeHooks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ServerChatEvent;
-import net.neoforged.neoforge.event.TickEvent.ClientTickEvent;
-import net.neoforged.neoforge.event.TickEvent.Phase;
-import net.neoforged.neoforge.event.TickEvent.PlayerTickEvent;
-import net.neoforged.neoforge.event.TickEvent.RenderTickEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.EntityEvent.EntityConstructing;
 import net.neoforged.neoforge.event.entity.item.ItemTossEvent;
@@ -182,10 +181,9 @@ public class ScriptPlayerEventHandler {
    }
 
    @SubscribeEvent
-   public void cnpcPlayerTick(PlayerTickEvent event) {
-      if (event.side != LogicalSide.SERVER || event.phase != Phase.START) { return; }
-      CustomNpcs.debugData.start(event.player);
-      ServerPlayer player = (ServerPlayer) event.player;
+   public void cnpcPlayerTick(PlayerTickEvent.Pre event) {
+      if (!(event.getEntity() instanceof ServerPlayer player)) { return; }
+      CustomNpcs.debugData.start(player);
       PlayerData data = PlayerData.get(player);
       if (player.tickCount % 10 == 0) {
          EventHooks.onPlayerTick(new PlayerEvent.UpdateEvent(data.getIPlayer()));
@@ -207,14 +205,14 @@ public class ScriptPlayerEventHandler {
       }
       data.timers.update();
       // New from Unofficial (BetaZavr)
-      ResourceKey<Level> dimId = event.player.level().dimension();
+      ResourceKey<Level> dimId = player.level().dimension();
       if (!data.game.dimID.equals(dimId)) {
          if (CustomNpcs.SetHomeDimension) {
             player.setRespawnPosition(dimId, player.blockPosition(), player.getYRot(), true, false);
          }
-         data.game.dimID = event.player.level().dimension();
+         data.game.dimID = player.level().dimension();
       }
-      CustomNpcs.debugData.end(event.player);
+      CustomNpcs.debugData.end(player);
    }
 
    @SubscribeEvent
@@ -760,7 +758,7 @@ public class ScriptPlayerEventHandler {
             c = iteratorClasses.next();
             try {
                if (!GenericEvent.class.isAssignableFrom(c) && !EntityConstructing.class.isAssignableFrom(c) &&
-                       !CreateSpawnPosition.class.isAssignableFrom(c) && !RenderTickEvent.class.isAssignableFrom(c) &&
+                       !CreateSpawnPosition.class.isAssignableFrom(c) && !RenderFrameEvent.class.isAssignableFrom(c) &&
                        !ClientTickEvent.class.isAssignableFrom(c) && !ClientCustomPayloadEvent.class.isAssignableFrom(c) && !ItemTooltipEvent.class.isAssignableFrom(c)) {
                   String eventName = ForgeEventHandler.getEventName(c);
                   String className = c.getName().toLowerCase();
