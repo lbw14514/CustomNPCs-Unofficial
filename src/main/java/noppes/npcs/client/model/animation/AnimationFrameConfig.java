@@ -153,15 +153,15 @@ public class AnimationFrameConfig implements IAnimationFrame {
     }
 
     public void load(CompoundTag compound) {
-        id = compound.getInt("ID");
-        setSmooth(compound.getBoolean("IsSmooth"));
-        setSpeed(compound.getInt("Speed"));
-        setEndDelay(compound.getInt("EndDelay"));
-        if (compound.contains("StartSound", 8)) { this.setStartSound(compound.getString("StartSound")); }
-        if (compound.contains("EmotionID", 3)) { this.setStartEmotion(compound.getInt("EmotionID")); }
-        if (compound.contains("IsNowDamage", 1)) { this.isNowDamage = compound.getBoolean("IsNowDamage"); }
-        if (compound.contains("ShowStacks", 7)) {
-            byte[] array = compound.getByteArray("ShowStacks");
+        id = compound.getIntOr("ID", 0);
+        setSmooth(compound.getBooleanOr("IsSmooth", false));
+        setSpeed(compound.getIntOr("Speed", 0));
+        setEndDelay(compound.getIntOr("EndDelay", 0));
+        if (compound.contains("StartSound")) { this.setStartSound(compound.getStringOr("StartSound", "")); }
+        if (compound.contains("EmotionID")) { this.setStartEmotion(compound.getIntOr("EmotionID", 0)); }
+        if (compound.contains("IsNowDamage")) { this.isNowDamage = compound.getBooleanOr("IsNowDamage", false); }
+        if (compound.contains("ShowStacks")) {
+            byte[] array = compound.getByteArray("ShowStacks").orElse(new byte[0]);
             showMainHand = array.length == 0 || array[0] != (byte) 0;
             showOffHand = array.length < 1 || array[1] != (byte) 0;
             showHelmet = array.length < 2 || array[2] != (byte) 0;
@@ -170,21 +170,21 @@ public class AnimationFrameConfig implements IAnimationFrame {
             showFeets = array.length < 5 || array[5] != (byte) 0;
         }
 
-        this.setHoldRightStackType(compound.getInt("HoldRightType"));
-        this.setHoldLeftStackType(compound.getInt("HoldLeftType"));
+        this.setHoldRightStackType(compound.getIntOr("HoldRightType", 0));
+        this.setHoldLeftStackType(compound.getIntOr("HoldLeftType", 0));
         NpcAPI api = NpcAPI.Instance();
-        if (compound.contains("HoldRightStack", 10)) {
+        if (compound.contains("HoldRightStack")) {
             assert api != null;
-            this.setHoldRightStack(api.getIItemStack(ItemStack.of(compound.getCompound("HoldRightStack")))); }
-        if (compound.contains("HoldLeftStack", 10)) {
+            this.setHoldRightStack(api.getIItemStack(ItemStack.of(compound.getCompoundOrEmpty("HoldRightStack")))); }
+        if (compound.contains("HoldLeftStack")) {
             assert api != null;
-            this.setHoldLeftStack(api.getIItemStack(ItemStack.of(compound.getCompound("HoldLeftStack")))); }
+            this.setHoldLeftStack(api.getIItemStack(ItemStack.of(compound.getCompoundOrEmpty("HoldLeftStack")))); }
 
         this.parts.clear();
-        for (int i = 0; i < compound.getList("PartConfigs", 10).size(); i++) {
-            CompoundTag nbt = compound.getList("PartConfigs", 10).getCompound(i);
+        for (int i = 0; i < compound.getListOrEmpty("PartConfigs").size(); i++) {
+            CompoundTag nbt = compound.getListOrEmpty("PartConfigs").getCompoundOrEmpty(i);
             PartConfig pc;
-            if (nbt.contains("Part", 3) && this.parts.containsKey(nbt.getInt("Part"))) { pc = this.parts.get(nbt.getInt("Part")); }
+            if (nbt.contains("Part") && this.parts.containsKey(nbt.getIntOr("Part", 0))) { pc = this.parts.get(nbt.getIntOr("Part", 0)); }
             else { pc = new PartConfig(i, AnimationFrameConfig.getPartType(i)); }
             pc.load(nbt);
             if (pc.type == EnumParts.WRIST_RIGHT || pc.type == EnumParts.WRIST_LEFT || pc.type == EnumParts.FEET_RIGHT || pc.type == EnumParts.FEET_LEFT) { continue; }
@@ -195,15 +195,15 @@ public class AnimationFrameConfig implements IAnimationFrame {
                 this.parts.put(p, new PartConfig(p, AnimationFrameConfig.getPartType(p)));
             }
         }
-        if (compound.contains("Motion", 9) && ((ListTag) Objects.requireNonNull(compound.get("Motion"))).getElementType() == 5) {
-            for (int i = 0; i < 3 && i < compound.getList("Motion", 5).size(); i++) {
-                motions[i] = compound.getList("Motion", 5).getFloat(i);
+        if (compound.contains("Motion") && ((ListTag) Objects.requireNonNull(compound.get("Motion"))).getElementType() == 5) {
+            for (int i = 0; i < 3 && i < compound.getListOrEmpty("Motion").size(); i++) {
+                motions[i] = compound.getListOrEmpty("Motion").getFloatOr(i, 0.0f);
             }
         }
         damageHitboxes.clear();
-        ListTag list = compound.getList("DamageHitboxes", 10);
+        ListTag list = compound.getListOrEmpty("DamageHitboxes");
         for (int i = 0; i < list.size(); i++) {
-            damageHitboxes.put(i, new AnimationDamageHitbox(list.getCompound(i), i));
+            damageHitboxes.put(i, new AnimationDamageHitbox(list.getCompoundOrEmpty(i), i));
         }
         if (damageHitboxes.isEmpty()) {
             damageHitboxes.put(0, new AnimationDamageHitbox(0));

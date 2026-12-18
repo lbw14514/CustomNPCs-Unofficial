@@ -19,7 +19,7 @@ public class CapabilityDispatcherMixin {
    )
    public void serializeNBT(CallbackInfoReturnable<CompoundTag> cir) {
       CompoundTag tag = cir.getReturnValue();
-      if (tag.contains(CustomNpcs.MODID + ":itemscripteddata") && tag.getCompound(CustomNpcs.MODID + ":itemscripteddata").isEmpty()) {
+      if (tag.contains(CustomNpcs.MODID + ":itemscripteddata") && tag.getCompoundOrEmpty(CustomNpcs.MODID + ":itemscripteddata").isEmpty()) {
          tag.remove(CustomNpcs.MODID + ":itemscripteddata");
       }
       cir.setReturnValue(tag);

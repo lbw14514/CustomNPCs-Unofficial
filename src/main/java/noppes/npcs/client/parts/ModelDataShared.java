@@ -65,41 +65,41 @@ public abstract class ModelDataShared {
    }
 
    public void load(CompoundTag compound) {
-      String rl = compound.getString("EntityName");
+      String rl = compound.getStringOr("EntityName", "");
       setEntity(rl.isEmpty() ? null : Identifier.tryParse(rl));
-      arm1.load(compound.getCompound("ArmsConfig"));
-      arm2.load(compound.getCompound("Arms2Config"));
-      body.load(compound.getCompound("BodyConfig"));
-      leg1.load(compound.getCompound("LegsConfig"));
-      leg2.load(compound.getCompound("Legs2Config"));
-      head.load(compound.getCompound("HeadConfig"));
-      extra = compound.getCompound("ExtraData");
-      wingMode = compound.getInt("WingMode");
-      url = compound.getString("CustomSkinUrl");
-      displayName = compound.getString("DisplayName");
-      animation = compound.getInt("Animation");
-      moveAnimation = compound.getInt("MoveAnimation");
-      modelType = compound.getInt("ModelType");
-      lastEdited = compound.getLong("LastEdited");
+      arm1.load(compound.getCompoundOrEmpty("ArmsConfig"));
+      arm2.load(compound.getCompoundOrEmpty("Arms2Config"));
+      body.load(compound.getCompoundOrEmpty("BodyConfig"));
+      leg1.load(compound.getCompoundOrEmpty("LegsConfig"));
+      leg2.load(compound.getCompoundOrEmpty("Legs2Config"));
+      head.load(compound.getCompoundOrEmpty("HeadConfig"));
+      extra = compound.getCompoundOrEmpty("ExtraData");
+      wingMode = compound.getIntOr("WingMode", 0);
+      url = compound.getStringOr("CustomSkinUrl", "");
+      displayName = compound.getStringOr("DisplayName", "");
+      animation = compound.getIntOr("Animation", 0);
+      moveAnimation = compound.getIntOr("MoveAnimation", 0);
+      modelType = compound.getIntOr("ModelType", 0);
+      lastEdited = compound.getLongOr("LastEdited", 0L);
       mpmParts.clear();
-      ListTag list = compound.getList("NewParts", 10);
+      ListTag list = compound.getListOrEmpty("NewParts");
 
       int i;
       for(i = 0; i < list.size(); ++i) {
          MpmPartData part = new MpmPartData();
-         part.setNbt(list.getCompound(i));
+         part.setNbt(list.getCompoundOrEmpty(i));
          if (part.partId.equals(ModelEyeData.RESOURCE) ||
                  part.partId.equals(ModelEyeData.RESOURCE_RIGHT) ||
                  part.partId.equals(ModelEyeData.RESOURCE_LEFT)) {
             part = new ModelEyeData();
-            part.setNbt(list.getCompound(i));
+            part.setNbt(list.getCompoundOrEmpty(i));
          }
          mpmParts.add(part);
       }
-      oldPartData = compound.getList("Parts", 10);
+      oldPartData = compound.getListOrEmpty("Parts");
       if (mpmParts.isEmpty()) {
          for(i = 0; i < list.size(); ++i) {
-            mpmParts.add(EnumParts.convertOldPart(list.getCompound(i)));
+            mpmParts.add(EnumParts.convertOldPart(list.getCompoundOrEmpty(i)));
          }
       }
 

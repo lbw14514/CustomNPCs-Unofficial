@@ -60,8 +60,8 @@ public class SPacketTemplateDropSetSave extends PacketServerBasic {
             DropController dData = DropController.getInstance();
             DropsTemplate template = dData.templates.get(templateId);
             if (template != null) {
-                int slot = compound.getInt("Slot");
-                ItemStack stack = ItemStack.of(compound.getCompound("Item"));
+                int slot = compound.getIntOr("Slot", 0);
+                ItemStack stack = ItemStack.of(compound.getCompoundOrEmpty("Item"));
                 if (stack.isEmpty()) {
                     if (slot < 0) { template.removeGroup(groupId); }
                     else { template.removeDrop(groupId, slot); }

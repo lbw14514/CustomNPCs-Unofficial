@@ -72,8 +72,8 @@ public class PlayerOverlayData implements IPlayerData {
             list.add(nbt);
         }
         overlayNBT.put("ShowElementTypes", list);
-        int[] iK = overlayNBT.getIntArray("KeyPress");
-        int[] iM = overlayNBT.getIntArray("MousePress");
+        int[] iK = overlayNBT.getIntArray("KeyPress").orElse(new int[0]);
+        int[] iM = overlayNBT.getIntArray("MousePress").orElse(new int[0]);
         keyPress.clear();
         mousePress.clear();
         for (int key : iK) { keyPress.add(key); }
@@ -102,21 +102,21 @@ public class PlayerOverlayData implements IPlayerData {
 
     @Override
     public void load(CompoundTag compound) {
-        if (compound == null || !compound.contains(dataName, 10) || !compound.contains("HUDData", 10)) { return; }
-        CompoundTag overlayNBT = compound.contains(dataName, 10) ? compound.getCompound(dataName) : compound.getCompound("HUDData");
-        int[] iK = overlayNBT.getIntArray("KeyPress");
-        int[] iM = overlayNBT.getIntArray("MousePress");
+        if (compound == null || !compound.contains(dataName) || !compound.contains("HUDData")) { return; }
+        CompoundTag overlayNBT = compound.contains(dataName) ? compound.getCompoundOrEmpty(dataName) : compound.getCompoundOrEmpty("HUDData");
+        int[] iK = overlayNBT.getIntArray("KeyPress").orElse(new int[0]);
+        int[] iM = overlayNBT.getIntArray("MousePress").orElse(new int[0]);
         keyPress.clear();
         mousePress.clear();
         for (int key : iK) { keyPress.add(key); }
         for (int key : iM) { mousePress.add(key); }
         showElementTypes.clear();
-        ListTag list = compound.getList("ShowElementTypes", 10);
+        ListTag list = compound.getListOrEmpty("ShowElementTypes");
         for (int i = 0; i < list.size(); i++) {
-            CompoundTag nbt = list.getCompound(i);
-            String location = nbt.getString("K");
-            if (nbt.contains("K", 3)) { // 1.12.2
-                location = switch (nbt.getInt("K")) {
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            String location = nbt.getStringOr("K", "");
+            if (nbt.contains("K")) { // 1.12.2
+                location = switch (nbt.getIntOr("K", 0)) {
                     case 0 -> ALL_ELEMENTS.toString();
                     case 1 -> "helmet";
                     case 2 -> "portal";
@@ -141,17 +141,17 @@ public class PlayerOverlayData implements IPlayerData {
                     default -> "scoreboard";
                 };
             }
-            showElementTypes.put(Identifier.parse(location), nbt.getBoolean("V"));
+            showElementTypes.put(Identifier.parse(location), nbt.getBooleanOr("V", false));
         }
 
         overlays.clear();
-        overlays.addAll(Arrays.stream(overlayNBT.getIntArray("OverlayIDs")).boxed().collect(Collectors.toSet()));
-        if (Util.instance.getSide() == Dist.CLIENT && overlayNBT.contains("Overlays", 9)) {
+        overlays.addAll(Arrays.stream(overlayNBT.getIntArray("OverlayIDs").orElse(new int[0])).boxed().collect(Collectors.toSet()));
+        if (Util.instance.getSide() == Dist.CLIENT && overlayNBT.contains("Overlays")) {
             OverlayController qData = OverlayController.getInstance();
-            list = overlayNBT.getList("Overlays", 10);
+            list = overlayNBT.getListOrEmpty("Overlays");
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbt = list.getCompound(i);
-                if (overlays.contains(nbt.getInt("id"))) {
+                CompoundTag nbt = list.getCompoundOrEmpty(i);
+                if (overlays.contains(nbt.getIntOr("id", 0))) {
                     OverlayWrapper wrapper = new OverlayWrapper(0);
                     wrapper.load(new NBTWrapper(compound));
                     qData.addOverlay(wrapper);

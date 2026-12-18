@@ -104,8 +104,8 @@ public class SPacketPlayerDataSet extends PacketServerBasic {
                         if (f != null && !playerdata.factionData.factionData.containsKey(id)) {
                             playerdata.factionData.factionData.put(id, f.defaultPoints);
                         } // add
-                        if (data.contains("value", Tag.TAG_INT)) {
-                            playerdata.factionData.factionData.put(id, data.getInt("value"));
+                        if (data.contains("value")) {
+                            playerdata.factionData.factionData.put(id, data.getIntOr("value", 0));
                         } // set value
                         break;
                     }

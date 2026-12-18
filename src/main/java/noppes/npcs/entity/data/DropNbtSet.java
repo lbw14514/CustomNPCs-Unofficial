@@ -117,8 +117,8 @@ public class DropNbtSet implements IDropNbtSet {
                             int pos = Integer.parseInt(keyName.substring(keyName.indexOf("[") + 1, keyName.length() - 1));
                             if (pos < 0) { pos = 0;}
                             keyName = keyName.substring(0, keyName.indexOf("["));
-                            if (!compound.contains(keyName, 9)) { compound.put(keyName, new ListTag()); }
-                            ListTag list = compound.getList(keyName, 9);
+                            if (!compound.contains(keyName)) { compound.put(keyName, new ListTag()); }
+                            ListTag list = compound.getListOrEmpty(keyName);
                             if (pos >= list.size()) {
                                 while (pos >= list.size()) {
                                     Tag tag = switch (list.getId() == 0 ? key.contains(".") ? 10 : typeList : list.getId()) {
@@ -145,8 +145,8 @@ public class DropNbtSet implements IDropNbtSet {
                         }
                     }
                     else {
-                        if (!compound.contains(keyName, 10)) { compound.put(keyName, new CompoundTag()); }
-                        compound = compound.getCompound(keyName);
+                        if (!compound.contains(keyName)) { compound.put(keyName, new CompoundTag()); }
+                        compound = compound.getCompoundOrEmpty(keyName);
                     }
                 }
                 else {
@@ -311,13 +311,13 @@ public class DropNbtSet implements IDropNbtSet {
     public String[] getValues() { return values; }
 
     public void load(CompoundTag nbtDS) {
-        type = nbtDS.getInt("Type");
-        typeList = nbtDS.getInt("TypeList");
-        path = nbtDS.getString("Path");
-        chance = nbtDS.getDouble("Chance");
-        String[] vs = new String[nbtDS.getList("Values", 8).size()];
-        for (int i = 0; i < nbtDS.getList("Values", 8).size(); i++) {
-            String ch = checkValue(nbtDS.getList("Values", 8).getString(i), type);
+        type = nbtDS.getIntOr("Type", 0);
+        typeList = nbtDS.getIntOr("TypeList", 0);
+        path = nbtDS.getStringOr("Path", "");
+        chance = nbtDS.getDoubleOr("Chance", 0.0d);
+        String[] vs = new String[nbtDS.getListOrEmpty("Values").size()];
+        for (int i = 0; i < nbtDS.getListOrEmpty("Values").size(); i++) {
+            String ch = checkValue(nbtDS.getListOrEmpty("Values").getStringOr(i, ""), type);
             if (ch != null) { vs[i] = ch; }
         }
         values = vs;

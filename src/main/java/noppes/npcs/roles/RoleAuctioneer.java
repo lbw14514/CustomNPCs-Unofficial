@@ -39,8 +39,8 @@ public class RoleAuctioneer extends RoleInterface {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = RoleType.AUCTIONEER;
-        if (compound.contains("AuctionId", 3)) {
-            auctionId = compound.getInt("AuctionId");
+        if (compound.contains("AuctionId")) {
+            auctionId = compound.getIntOr("AuctionId", 0);
         }
     }
 

@@ -110,8 +110,8 @@ public class SpongeSchem implements ISchematic {
       ListTag tileNBT = new ListTag();
       for (CompoundTag tile : tileData) {
          tile = tile.copy();
-         tile.putIntArray("Pos", new int[]{tile.getInt("x"), tile.getInt("y"), tile.getInt("z")});
-         tile.putString("Id", tile.getString("id"));
+         tile.putIntArray("Pos", new int[]{tile.getIntOr("x", 0), tile.getIntOr("y", 0), tile.getIntOr("z", 0)});
+         tile.putString("Id", tile.getStringOr("id", ""));
          tile.remove("x");
          tile.remove("y");
          tile.remove("z");
@@ -141,39 +141,39 @@ public class SpongeSchem implements ISchematic {
    }
 
    public void load(CompoundTag compound) {
-      if (compound.size() == 1) { compound = compound.getCompound("").getCompound("Schematic"); }
-      if (compound.contains("Name", 8)) { name = compound.getString("Name"); }
-      width = compound.getShort("Width");
-      height = compound.getShort("Height");
-      length = compound.getShort("Length");
-      CompoundTag metadata = compound.getCompound("Metadata");
+      if (compound.size() == 1) { compound = compound.getCompoundOrEmpty("").getCompoundOrEmpty("Schematic"); }
+      if (compound.contains("Name")) { name = compound.getStringOr("Name", ""); }
+      width = compound.getShortOr("Width", (short) 0);
+      height = compound.getShortOr("Height", (short) 0);
+      length = compound.getShortOr("Length", (short) 0);
+      CompoundTag metadata = compound.getCompoundOrEmpty("Metadata");
       timestamp = 0L;
       if (!metadata.isEmpty()) {
-         timestamp = metadata.getLong("Date");
+         timestamp = metadata.getLongOr("Date", 0L);
       }
       int dataVersion = 1631;
       if (compound.contains("DataVersion")) {
-         dataVersion = compound.getInt("DataVersion");
+         dataVersion = compound.getIntOr("DataVersion", 0);
          //if (dataVersion > latestDataVersion) {} if (dataVersion < latestDataVersion) {}
       }
-      int version = compound.getInt("Version");
+      int version = compound.getIntOr("Version", 0);
       if (version < 3) {
-         palette = readPalette(compound.getCompound("Palette"), dataVersion);
-         ListTag tileEntities = compound.getList("BlockEntities", 10);
+         palette = readPalette(compound.getCompoundOrEmpty("Palette"), dataVersion);
+         ListTag tileEntities = compound.getListOrEmpty("BlockEntities");
          if (tileEntities.isEmpty()) {
-            tileEntities = compound.getList("TileEntities", 10);
+            tileEntities = compound.getListOrEmpty("TileEntities");
          }
          tileData = readTileData(tileEntities, dataVersion);
-         data = readBlockData(compound.getByteArray("BlockData"));
+         data = readBlockData(compound.getByteArray("BlockData").orElse(new byte[0]));
       } else {
-         CompoundTag blocks = compound.getCompound("Blocks");
-         palette = readPalette(blocks.getCompound("Palette"), dataVersion);
-         tileData = readTileData(blocks.getList("BlockEntities", 10), dataVersion);
-         data = readBlockData(blocks.getByteArray("Data"));
+         CompoundTag blocks = compound.getCompoundOrEmpty("Blocks");
+         palette = readPalette(blocks.getCompoundOrEmpty("Palette"), dataVersion);
+         tileData = readTileData(blocks.getListOrEmpty("BlockEntities"), dataVersion);
+         data = readBlockData(blocks.getByteArray("Data").orElse(new byte[0]));
       }
       offset = BlockPos.ZERO;
-      if (compound.contains("Offset", 4)) {
-         offset = BlockPos.of(compound.getLong("Offset"));
+      if (compound.contains("Offset")) {
+         offset = BlockPos.of(compound.getLongOr("Offset", 0L));
       }
    }
 
@@ -212,7 +212,7 @@ public class SpongeSchem implements ISchematic {
       int id;
       for(var5 = comp.getAllKeys().iterator(); var5.hasNext(); map.put(blockState, id)) {
          blockState = (String)var5.next();
-         id = comp.getInt(blockState);
+         id = comp.getIntOr(blockState, 0);
          if (dataVersion < latestDataVersion) {
             CompoundTag stateNBT = stateToNBT(blockState);
             Dynamic<Tag> dynamic = new Dynamic<>(NbtOps.INSTANCE, stateNBT);
@@ -247,8 +247,8 @@ public class SpongeSchem implements ISchematic {
       List<CompoundTag> tileData = new ArrayList<>();
        if (!list.isEmpty()) {
            for (int i = 0; i < list.size(); ++i) {
-               CompoundTag data = list.getCompound(i);
-               int[] posArr = data.getIntArray("Pos");
+               CompoundTag data = list.getCompoundOrEmpty(i);
+               int[] posArr = data.getIntArray("Pos").orElse(new int[0]);
                BlockPos pos = new BlockPos(posArr[0], posArr[1], posArr[2]);
                data.putInt("x", pos.getX());
                data.putInt("y", pos.getY());
@@ -270,12 +270,12 @@ public class SpongeSchem implements ISchematic {
 
    private String nbtToState(CompoundTag tagCompound) {
       StringBuilder sb = new StringBuilder();
-      sb.append(tagCompound.getString("Name"));
-      if (tagCompound.contains("Properties", 10)) {
+      sb.append(tagCompound.getStringOr("Name", ""));
+      if (tagCompound.contains("Properties")) {
          sb.append('[');
-         CompoundTag props = tagCompound.getCompound("Properties");
+         CompoundTag props = tagCompound.getCompoundOrEmpty("Properties");
          sb.append(props.getAllKeys()
-                 .stream().map((k) -> k + "=" + props.getString(k)
+                 .stream().map((k) -> k + "=" + props.getStringOr(k, "")
                  .replace("\"", ""))
                  .collect(Collectors.joining(",")));
          sb.append(']');
@@ -433,15 +433,15 @@ public class SpongeSchem implements ISchematic {
                          bb.maxX + 0.25d, bb.maxY + 0.25d, bb.maxZ + 0.25d),
                  (entity) -> !(entity instanceof Projectile || entity instanceof Arrow || entity instanceof Player))) {
             CompoundTag nbtEntity = e.serializeNBT();
-            if (!nbtEntity.contains("UUID", 8)) { nbtEntity.putString("UUID", e.getStringUUID()); }
+            if (!nbtEntity.contains("UUID")) { nbtEntity.putString("UUID", e.getStringUUID()); }
             ListTag posList = new ListTag();
             double[] d = new double[] { e.getX() - p.getX() - 1.0d, e.getY() - p.getY(), e.getZ() - p.getZ() - 1.0d };
             double[] ed = new double[] { d[0], d[1], d[2] };
             if (e instanceof HangingEntity) {
                d = new double[] { e.getX() - p.getX(), e.getY() - 1 - p.getY(), e.getZ() - p.getZ() };
                ed = new double[] { d[0], d[1], d[2] };
-               float er = nbtEntity.getList("Rotation", 5).getFloat(0);
-               byte f = nbtEntity.getByte("Facing");
+               float er = nbtEntity.getListOrEmpty("Rotation").getFloatOr(0, 0.0f);
+               byte f = nbtEntity.getByteOr("Facing", (byte) 0);
                switch (rot) {
                   case 1:
                      f += 1;
@@ -466,7 +466,7 @@ public class SpongeSchem implements ISchematic {
                }
                f %= (byte) 4;
                nbtEntity.putByte("Facing", f);
-               nbtEntity.getList("Rotation", 5).set(0, FloatTag.valueOf(er % 360.0f));
+               nbtEntity.getListOrEmpty("Rotation").set(0, FloatTag.valueOf(er % 360.0f));
                nbtEntity.putInt("TileX", (int) ed[0]);
                nbtEntity.putInt("TileY", (int) ed[1]);
                nbtEntity.putInt("TileZ", (int) ed[2]);

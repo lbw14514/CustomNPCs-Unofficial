@@ -256,26 +256,26 @@ public class RoleCompanion extends RoleInterface {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = RoleType.COMPANION;
-      inventory.load(compound.getCompound("CompanionInventory"));
-      uuid = compound.getString("CompanionOwner");
-      ownerName = compound.getString("CompanionOwnerName");
-      companionID = compound.getInt("CompanionID");
-      stage = EnumCompanionStage.values()[compound.getInt("CompanionStage")];
-      currentExp = compound.getInt("CompanionExp");
-      canAge = compound.getBoolean("CompanionCanAge");
-      ticksActive = compound.getLong("CompanionAge");
-      hasInv = compound.getBoolean("CompanionHasInv");
-      defendOwner = compound.getBoolean("CompanionDefendOwner");
+      inventory.load(compound.getCompoundOrEmpty("CompanionInventory"));
+      uuid = compound.getStringOr("CompanionOwner", "");
+      ownerName = compound.getStringOr("CompanionOwnerName", "");
+      companionID = compound.getIntOr("CompanionID", 0);
+      stage = EnumCompanionStage.values()[compound.getIntOr("CompanionStage", 0)];
+      currentExp = compound.getIntOr("CompanionExp", 0);
+      canAge = compound.getBooleanOr("CompanionCanAge", false);
+      ticksActive = compound.getLongOr("CompanionAge", 0L);
+      hasInv = compound.getBooleanOr("CompanionHasInv", false);
+      defendOwner = compound.getBooleanOr("CompanionDefendOwner", false);
       foodstats.load(compound);
-      ListTag list = compound.getList("CompanionTalents", 10);
+      ListTag list = compound.getListOrEmpty("CompanionTalents");
       talents.clear();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag c = list.getCompound(i);
-         EnumCompanionTalent talent = EnumCompanionTalent.values()[c.getInt("Talent")];
-         talents.put(talent, c.getInt("Exp"));
+         CompoundTag c = list.getCompoundOrEmpty(i);
+         EnumCompanionTalent talent = EnumCompanionTalent.values()[c.getIntOr("Talent", 0)];
+         talents.put(talent, c.getIntOr("Exp", 0));
       }
-      setJob(compound.getInt("CompanionJob"));
-      job.setNBT(compound.getCompound("CompanionJobData"));
+      setJob(compound.getIntOr("CompanionJob", 0));
+      job.setNBT(compound.getCompoundOrEmpty("CompanionJobData"));
       setStats();
    }
 

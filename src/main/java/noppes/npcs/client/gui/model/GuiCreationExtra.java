@@ -81,14 +81,14 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
          if (name.equals("Age")) {
             data.put("Child", new GuiCreationExtra.GuiTypeBoolean("Child", entity.isBaby()));
          } else if (name.equals("Color") && Objects.requireNonNull(base).getId() == 1) {
-            data.put("Color", new GuiCreationExtra.GuiTypeByte("Color", compound.getByte("Color")));
+            data.put("Color", new GuiCreationExtra.GuiTypeByte("Color", compound.getByteOr("Color", (byte) 0)));
          } else if (base != null && base.getId() == 3) {
-            data.put(name, new GuiCreationExtra.GuiTypeInt(name, compound.getInt(name)));
+            data.put(name, new GuiCreationExtra.GuiTypeInt(name, compound.getIntOr(name, 0)));
          } else if (base != null && base.getId() == 1) {
             byte b = ((ByteTag)base).getAsByte();
             if (b == 0 || b == 1) {
                if (playerdata.extra.contains(name)) {
-                  b = playerdata.extra.getByte(name);
+                  b = playerdata.extra.getByteOr(name, (byte) 0);
                }
                data.put(name, new GuiCreationExtra.GuiTypeBoolean(name, b == 1));
             }

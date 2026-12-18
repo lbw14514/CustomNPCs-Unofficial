@@ -14,10 +14,10 @@ public class PlayerTransportData implements IPlayerData {
    public void load(CompoundTag compound) {
       transports.clear();
       if (compound != null) {
-         ListTag list = compound.getList("TransportData", 10);
+         ListTag list = compound.getListOrEmpty("TransportData");
          for (int i = 0; i < list.size(); ++i) {
-            CompoundTag nbt = list.getCompound(i);
-            transports.add(nbt.getInt("Transport"));
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            transports.add(nbt.getIntOr("Transport", 0));
          }
       }
    }

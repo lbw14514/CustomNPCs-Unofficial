@@ -12,11 +12,11 @@ public class AvailabilityStackData {
     public AvailabilityStackData() {}
 
     public AvailabilityStackData(CompoundTag compound) {
-        int t = compound.getInt("type");
+        int t = compound.getIntOr("type", 0);
         if (t < 0) { t *= -1; }
         type = EnumAvailabilityStackData.values()[t % EnumAvailabilityStackData.values().length];
-        ignoreNBT = compound.getBoolean("ignoreNBT");
-        ignoreDamage = compound.getBoolean("ignoreDamage");
+        ignoreNBT = compound.getBooleanOr("ignoreNBT", false);
+        ignoreDamage = compound.getBooleanOr("ignoreDamage", false);
     }
 
     public CompoundTag save() {

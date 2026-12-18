@@ -918,7 +918,7 @@ public class ClientEventHandler {
             // Show rayTrace point
             int id = -1;
             if (mainStack.getItem() instanceof IItemBoundary) {
-                if (mainStack.getTag() != null && mainStack.getTag().contains("RegionID", 3)) { id = mainStack.getTag().getInt("RegionID"); }
+                if (mainStack.getTag() != null && mainStack.getTag().contains("RegionID")) { id = mainStack.getTag().getIntOr("RegionID", 0); }
                 Zone3D reg = BorderController.getInstance().getRegion(id);
                 // choosing a central position to create a new region
                 if ((PlayerData.get(mc.player).overlay.isPressedShift() || reg == null) &&
@@ -2104,7 +2104,7 @@ public class ClientEventHandler {
                 if (minimapSession != null) {
                     Field fl = xhs.getDeclaredField("usable");
                     fl.setAccessible(true);
-                    miniMapLoaded = fl.getBoolean(minimapSession);
+                    miniMapLoaded = fl.getBooleanOr(minimapSession, false);
                 }
                 else { miniMapLoaded = false; }
                 if (!miniMapLoaded) {

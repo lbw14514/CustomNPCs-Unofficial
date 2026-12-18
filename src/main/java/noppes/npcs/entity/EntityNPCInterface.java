@@ -1139,7 +1139,7 @@ public abstract class EntityNPCInterface
    @Override
    public void readAdditionalSaveData(@Nonnull CompoundTag compound) {
       super.readAdditionalSaveData(compound);
-      npcVersion = compound.getInt("ModRev");
+      npcVersion = compound.getIntOr("ModRev", 0);
       VersionCompatibility.CheckNpcCompatibility(this, compound);
       display.load(compound);
       stats.load(compound);
@@ -1152,12 +1152,12 @@ public abstract class EntityNPCInterface
       job.load(compound);
       inventory.load(compound);
       transform.load(compound);
-      killedTime = compound.getLong("KilledTime");
-      totalTicksAlive = compound.getLong("TotalTicksAlive");
-      linkedName = compound.getString("LinkedNpcName");
+      killedTime = compound.getLongOr("KilledTime", 0L);
+      totalTicksAlive = compound.getLongOr("TotalTicksAlive", 0L);
+      linkedName = compound.getStringOr("LinkedNpcName", "");
       if (!isClientSide()) { LinkedNpcController.Instance.loadNpcData(this); }
       Objects.requireNonNull(getAttribute(Attributes.FOLLOW_RANGE)).setBaseValue(CustomNpcs.NpcNavRange);
-      if (compound.contains("Puppet", Tag.TAG_COMPOUND)) { puppet.load(compound.getCompound("Puppet")); }
+      if (compound.contains("Puppet")) { puppet.load(compound.getCompoundOrEmpty("Puppet")); }
       updateAI = true;
    }
 
@@ -1660,12 +1660,12 @@ public abstract class EntityNPCInterface
       compound.put("Job", jobNbt);
       CompoundTag nbt;
       if (job.getEnumType() == JobType.BARD) {
-         nbt = compound.getCompound("Bard");
+         nbt = compound.getCompoundOrEmpty("Bard");
          job.save(nbt);
          compound.put("Bard", nbt);
       }
       if (role.getEnumType() == RoleType.COMPANION) {
-         nbt = compound.getCompound("Companion");
+         nbt = compound.getCompoundOrEmpty("Companion");
          role.save(nbt);
          compound.put("Companion", nbt);
       }
@@ -1682,42 +1682,42 @@ public abstract class EntityNPCInterface
    public void readSpawnData(FriendlyByteBuf buf) { readSpawnData(Objects.requireNonNull(buf.readNbt())); }
 
    public void readSpawnData(CompoundTag compound) {
-      stats.setMaxHealth(compound.getInt("MaxHealth"));
-      ais.setWalkingSpeed(compound.getInt("Speed"));
-      stats.hideKilledBody = compound.getBoolean("DeadBody");
-      ais.setStandingType(compound.getInt("StandingState"));
-      ais.mountControl = compound.getBoolean("MountControl");
-      ais.setMovingType(compound.getInt("MovingState"));
-      ais.orientation = compound.getInt("Orientation");
-      ais.bodyOffsetX = compound.getFloat("PositionXOffset");
-      ais.bodyOffsetY = compound.getFloat("PositionYOffset");
-      ais.bodyOffsetZ = compound.getFloat("PositionZOffset");
+      stats.setMaxHealth(compound.getIntOr("MaxHealth", 0));
+      ais.setWalkingSpeed(compound.getIntOr("Speed", 0));
+      stats.hideKilledBody = compound.getBooleanOr("DeadBody", false);
+      ais.setStandingType(compound.getIntOr("StandingState", 0));
+      ais.mountControl = compound.getBooleanOr("MountControl", false);
+      ais.setMovingType(compound.getIntOr("MovingState", 0));
+      ais.orientation = compound.getIntOr("Orientation", 0);
+      ais.bodyOffsetX = compound.getFloatOr("PositionXOffset", 0.0f);
+      ais.bodyOffsetY = compound.getFloatOr("PositionYOffset", 0.0f);
+      ais.bodyOffsetZ = compound.getFloatOr("PositionZOffset", 0.0f);
       inventory.armor.clear();
-      inventory.armor.putAll(NBTTags.getIItemStackMap(compound.getList("Armor", 10)));
+      inventory.armor.putAll(NBTTags.getIItemStackMap(compound.getListOrEmpty("Armor")));
       inventory.weapons.clear();
-      inventory.weapons.putAll(NBTTags.getIItemStackMap(compound.getList("Weapons", 10)));
+      inventory.weapons.putAll(NBTTags.getIItemStackMap(compound.getListOrEmpty("Weapons")));
       // Old Noppes
-      if (compound.contains("Role", Tag.TAG_INT) && compound.contains("NpcJob", Tag.TAG_INT)) {
-         advanced.setRole(compound.getInt("Role"));
-         advanced.setJob(compound.getInt("NpcJob"));
+      if (compound.contains("Role") && compound.contains("NpcJob")) {
+         advanced.setRole(compound.getIntOr("Role", 0));
+         advanced.setJob(compound.getIntOr("NpcJob", 0));
          role.load(compound);
          job.load(compound);
       }
       // Old BetaZavr
-      if (compound.contains("Role", Tag.TAG_COMPOUND) && compound.contains("Job", Tag.TAG_COMPOUND)) {
-         advanced.setRole(compound.getCompound("Role").getInt("Type"));
-         advanced.setJob(compound.getCompound("Job").getInt("Type"));
-         role.load(compound.getCompound("Role"));
-         job.load(compound.getCompound("Job"));
+      if (compound.contains("Role") && compound.contains("Job")) {
+         advanced.setRole(compound.getCompoundOrEmpty("Role").getIntOr("Type", 0));
+         advanced.setJob(compound.getCompoundOrEmpty("Job").getIntOr("Type", 0));
+         role.load(compound.getCompoundOrEmpty("Role"));
+         job.load(compound.getCompoundOrEmpty("Job"));
       }
-      if (role instanceof RoleTrader && compound.contains("MarketID", Tag.TAG_INT)) { role.load(compound); }
-      if (job.getEnumType() == JobType.BARD) { job.load(compound.getCompound("Bard")); }
-      if (role.getEnumType() == RoleType.COMPANION) { role.load(compound.getCompound("Companion")); }
-      if (compound.contains("Puppet", Tag.TAG_COMPOUND)) { puppet.load(compound.getCompound("Puppet")); }
-      if (this instanceof EntityCustomNpc cNpc) { cNpc.modelData.load(compound.getCompound("ModelData")); }
+      if (role instanceof RoleTrader && compound.contains("MarketID")) { role.load(compound); }
+      if (job.getEnumType() == JobType.BARD) { job.load(compound.getCompoundOrEmpty("Bard")); }
+      if (role.getEnumType() == RoleType.COMPANION) { role.load(compound.getCompoundOrEmpty("Companion")); }
+      if (compound.contains("Puppet")) { puppet.load(compound.getCompoundOrEmpty("Puppet")); }
+      if (this instanceof EntityCustomNpc cNpc) { cNpc.modelData.load(compound.getCompoundOrEmpty("ModelData")); }
       display.load(compound);
-      if (compound.contains("HomeDimension", Tag.TAG_STRING)) {
-         homeDimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("HomeDimension")));
+      if (compound.contains("HomeDimension")) {
+         homeDimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("HomeDimension", "")));
       }
       refreshDimensions();
    }

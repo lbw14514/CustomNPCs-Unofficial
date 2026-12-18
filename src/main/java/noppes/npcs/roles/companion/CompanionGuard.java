@@ -20,7 +20,7 @@ public class CompanionGuard extends CompanionJobInterface {
    }
 
    @Override
-   public void setNBT(CompoundTag compound) { isStanding = compound.getBoolean("CompanionGuardStanding"); }
+   public void setNBT(CompoundTag compound) { isStanding = compound.getBooleanOr("CompanionGuardStanding", false); }
 
    @Override
    public boolean isSelfSufficient() { return isStanding; }

@@ -105,7 +105,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       username = "";
       type = 0;
       errTick = 0;
-      if (mail.message.contains("pages")) { bookPages = mail.message.getList("pages", 8); }
+      if (mail.message.contains("pages")) { bookPages = mail.message.getListOrEmpty("pages"); }
       if (bookPages != null) {
          bookPages = bookPages.copy();
          bookTotalPages = bookPages.size();
@@ -292,7 +292,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          case 1: {
             if (currPage < bookTotalPages - 1) {
                ++currPage;
-               pageEdit.setCursorPos(bookPages.getString(currPage).length(), false);
+               pageEdit.setCursorPos(bookPages.getStringOr(currPage, "").length(), false);
             }
             else if (menu.canEdit) {
                addNewPage();
@@ -304,7 +304,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          case 2: {
             if (currPage > 0) {
                --currPage;
-               pageEdit.setCursorPos(bookPages.getString(currPage).length(), false);
+               pageEdit.setCursorPos(bookPages.getStringOr(currPage, "").length(), false);
             }
             break;
          } // pre page
@@ -392,7 +392,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       if (bookPages != null) {
          c = 0;
          for (int i = 0; i < bookPages.size(); ++i) {
-            if (bookPages.getString(i).isEmpty()) { continue; }
+            if (bookPages.getStringOr(i, "").isEmpty()) { continue; }
             c += CustomNpcs.MailCostSendingLetter[1];
             hasMail = true;
          }
@@ -1111,7 +1111,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          buttonPreviousPage.setIsVisible(false);
          return;
       }
-      buttonNextPage.setIsVisible((menu.canEdit && !bookPages.getString(currPage).isEmpty()) || currPage < bookTotalPages - 1);
+      buttonNextPage.setIsVisible((menu.canEdit && !bookPages.getStringOr(currPage, "").isEmpty()) || currPage < bookTotalPages - 1);
       buttonPreviousPage.setIsVisible(currPage > 0);
    }
 
@@ -1175,7 +1175,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    }
 
    private String getText() {
-      return bookPages != null && currPage >= 0 && currPage < bookPages.size() ? bookPages.getString(currPage) : "";
+      return bookPages != null && currPage >= 0 && currPage < bookPages.size() ? bookPages.getStringOr(currPage, "") : "";
    }
 
    private void setText(String str) {
@@ -1437,7 +1437,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          String s = Component.translatable("book.pageIndicator", currPage + 1, bookTotalPages).getString();
          String totalText = "";
          String drawEnd = "";
-         if (bookPages != null && currPage >= 0 && currPage < bookPages.size()) { totalText = bookPages.getString(currPage); }
+         if (bookPages != null && currPage >= 0 && currPage < bookPages.size()) { totalText = bookPages.getStringOr(currPage, ""); }
          if (menu.canEdit) {
             int cursorPos = pageEdit.getCursorPos();
             cursorPos = Math.min(cursorPos, totalText.length());
@@ -1470,7 +1470,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
             totalText = newText.toString();
          }
          if (buttonNextPage != null && bookPages != null) {
-            buttonNextPage.setIsVisible((menu.canEdit && !bookPages.getString(currPage).isEmpty()) || currPage < bookTotalPages - 1);
+            buttonNextPage.setIsVisible((menu.canEdit && !bookPages.getStringOr(currPage, "").isEmpty()) || currPage < bookTotalPages - 1);
          }
 
          if (minecraft == null) { minecraft = Minecraft.getInstance(); }
@@ -1567,7 +1567,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("TimeWhenReceived", Tag.TAG_LONG)) { mail.load(compound); }
+      if (compound.contains("TimeWhenReceived")) { mail.load(compound); }
       init();
    }
 

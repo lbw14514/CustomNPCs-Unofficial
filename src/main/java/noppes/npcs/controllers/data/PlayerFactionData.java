@@ -28,11 +28,11 @@ public class PlayerFactionData implements IPlayerData {
    @Override
    public void load(CompoundTag compound) {
       factionData.clear();
-      if (compound != null && compound.contains(dataName, 9)) {
-         ListTag list = compound.getList(dataName, 10);
+      if (compound != null && compound.contains(dataName)) {
+         ListTag list = compound.getListOrEmpty(dataName);
          for (int i = 0; i < list.size(); ++i) {
-            CompoundTag nbt = list.getCompound(i);
-            factionData.put(nbt.getInt("Faction"), nbt.getInt("Points"));
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            factionData.put(nbt.getIntOr("Faction", 0), nbt.getIntOr("Points", 0));
          }
       }
    }

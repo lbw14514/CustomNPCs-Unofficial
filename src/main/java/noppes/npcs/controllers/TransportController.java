@@ -72,9 +72,9 @@ public class TransportController {
 
    public void load(CompoundTag compound) {
       clear();
-      lastUsedID = compound.getInt("lastID");
-      ListTag list = compound.getList("NPCTransportCategories", 10);
-      for (int i = 0; i < list.size(); ++i) { loadCategory(list.getCompound(i)); }
+      lastUsedID = compound.getIntOr("lastID", 0);
+      ListTag list = compound.getListOrEmpty("NPCTransportCategories");
+      for (int i = 0; i < list.size(); ++i) { loadCategory(list.getCompoundOrEmpty(i)); }
    }
 
    public void loadCategory(CompoundTag compound) {
@@ -185,7 +185,7 @@ public class TransportController {
    }
 
    public void saveCategory(CompoundTag compound) {
-      int id = compound.getInt("CategoryId");
+      int id = compound.getIntOr("CategoryId", 0);
       if (id < 0) { id = getUniqueIdCategory(); }
       if (categories.containsKey(id)) {
          categories.get(id).load(compound);

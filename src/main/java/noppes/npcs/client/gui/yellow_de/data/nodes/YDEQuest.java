@@ -24,7 +24,7 @@ public class YDEQuest extends YDENode {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = EnumYDEType.QUEST;
-        questId = compound.getInt("QuestID");
+        questId = compound.getIntOr("QuestID", 0);
     }
 
     @Override

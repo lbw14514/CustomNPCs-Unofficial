@@ -59,12 +59,12 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
     @Inject(method = "load", at = @At("TAIL"))
     public void npcs$load(CompoundTag compound, CallbackInfo ci) {
         boolean needClear = false;
-        if (compound.contains("FactionID", 3)) {
-            npcs$factionId = compound.getInt("FactionID");
+        if (compound.contains("FactionID")) {
+            npcs$factionId = compound.getIntOr("FactionID", 0);
             needClear = true;
         }
-        if (compound.contains("FlagResource", 8)) {
-            npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("FlagResource")));
+        if (compound.contains("FlagResource")) {
+            npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("FlagResource", "")));
             needClear = true;
         }
         if (needClear) { npcs$clearMain(); }
@@ -80,12 +80,12 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
         CompoundTag compound = BlockItem.getBlockEntityData(stack);
         if (compound != null) {
             boolean needClear = false;
-            if (compound.contains("FactionID", 3)) {
-                npcs$factionId = compound.getInt("FactionID");
+            if (compound.contains("FactionID")) {
+                npcs$factionId = compound.getIntOr("FactionID", 0);
                 needClear = true;
             }
-            if (compound.contains("FlagResource", 8)) {
-                npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("FlagResource")));
+            if (compound.contains("FlagResource")) {
+                npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("FlagResource", "")));
                 needClear = true;
             }
             if (needClear) { npcs$clearMain(); }

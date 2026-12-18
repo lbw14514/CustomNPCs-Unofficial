@@ -81,7 +81,7 @@ public class SPacketMenuSave extends PacketServerBasic {
             if (isValid != npc.transform.isValid()) { npc.updateAI = true; }
             break;
          }
-         case MOVING_PATH: npc.ais.setMovingPath(NBTTags.getIntegerArraySet(data.getList("MovingPathNew", 10))); break;
+         case MOVING_PATH: npc.ais.setMovingPath(NBTTags.getIntegerArraySet(data.getListOrEmpty("MovingPathNew"))); break;
          case MARK: {
             MarkData mark = MarkData.get(npc);
             mark.setNBT(data);

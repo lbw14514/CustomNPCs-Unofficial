@@ -14,13 +14,13 @@ public class ItemBookWrapper extends ItemStackWrapper implements IItemBook {
    protected ItemBookWrapper(ItemStack item) { super(item); }
 
    @Override
-   public String getTitle() { return getTag().getString("title"); }
+   public String getTitle() { return getTag().getStringOr("title", ""); }
 
    @Override
    public void setTitle(String title) { getTag().putString("title", title); }
 
    @Override
-   public String getAuthor() { return getTag().getString("author"); }
+   public String getAuthor() { return getTag().getStringOr("author", ""); }
 
    @Override
    public void setAuthor(String author) { getTag().putString("author", author); }
@@ -28,9 +28,9 @@ public class ItemBookWrapper extends ItemStackWrapper implements IItemBook {
    @Override
    public String[] getText() {
       List<String> list = new ArrayList<>();
-      ListTag pages = getTag().getList("pages", 8);
+      ListTag pages = getTag().getListOrEmpty("pages");
       for(int i = 0; i < pages.size(); ++i) {
-         list.add(pages.getString(i));
+         list.add(pages.getStringOr(i, ""));
       }
       return list.toArray(new String[0]);
    }

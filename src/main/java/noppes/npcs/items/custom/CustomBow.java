@@ -34,18 +34,18 @@ public class CustomBow extends BowItem implements ICustomElement, Vanishable {
     public CustomBow(@Nonnull Item.Properties properties, @Nonnull CompoundTag nbtItem) {
         super(properties);
         nbtData = nbtItem;
-        itemArrow = nbtItem.contains("Bullet", 10) ? ItemStack.of(nbtItem.getCompound("Bullet")) : ItemStack.EMPTY;
-        isFlame = nbtItem.getBoolean("SetFlame");
+        itemArrow = nbtItem.contains("Bullet") ? ItemStack.of(nbtItem.getCompoundOrEmpty("Bullet")) : ItemStack.EMPTY;
+        isFlame = nbtItem.getBooleanOr("SetFlame", false);
 
-        if (nbtItem.contains("Enchantability", 3) && nbtItem.getInt("Enchantability") > 0) { enchantability = nbtItem.getInt("Enchantability"); }
+        if (nbtItem.contains("Enchantability") && nbtItem.getIntOr("Enchantability", 0) > 0) { enchantability = nbtItem.getIntOr("Enchantability", 0); }
         else { enchantability = 1; }
-        if (nbtItem.contains("RepairItem", 10)) { repairItemStack = ItemStack.of(nbtItem.getCompound("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
-        if (nbtItem.contains("CritChance", 5)) { critChance = nbtItem.getFloat("CritChance"); }
+        if (nbtItem.contains("CritChance")) { critChance = nbtItem.getFloatOr("CritChance", 0.0f); }
         else { critChance = 0.0f; }
-        if (nbtItem.contains("EntityDamage", 6)) { attackDamage = nbtItem.getDouble("EntityDamage"); }
+        if (nbtItem.contains("EntityDamage")) { attackDamage = nbtItem.getDoubleOr("EntityDamage", 0.0d); }
         else { attackDamage = 2.0d; }
-        if (nbtItem.contains("DrawstringSpeed", 5)) { speed = nbtItem.getFloat("DrawstringSpeed"); }
+        if (nbtItem.contains("DrawstringSpeed")) { speed = nbtItem.getFloatOr("DrawstringSpeed", 0.0f); }
         else { speed = 30.0f; }
     }
 
@@ -107,19 +107,19 @@ public class CustomBow extends BowItem implements ICustomElement, Vanishable {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 5;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
     public float getSpeed() { return speed; }
 

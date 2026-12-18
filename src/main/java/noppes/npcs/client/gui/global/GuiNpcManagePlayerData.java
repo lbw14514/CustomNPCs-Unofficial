@@ -114,8 +114,8 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
       if (selection == EnumPlayerData.Game) {
          y = guiTop + 18;
          addLabel(2, guiLeft + 10, y + 5, "gui.money");
-         addTextField(1, guiLeft + 66, y, 120, 20, "" + gameData.getLong("Money"))
-                 .setMinMaxDefault(0, Long.MAX_VALUE, gameData.getLong("Money"))
+         addTextField(1, guiLeft + 66, y, 120, 20, "" + gameData.getLongOr("Money", 0L))
+                 .setMinMaxDefault(0, Long.MAX_VALUE, gameData.getLongOr("Money", 0L))
                  .setHoverTexts("data.hover.money", "" + Long.MAX_VALUE);
          addLabel(3, guiLeft + 10, y + 25, Component.translatable("global.market").append(":"))
                  .setHoverTexts("data.hover.markets");
@@ -356,12 +356,12 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (selection != EnumPlayerData.Game || !compound.contains("GameData", 10)) { return; }
+      if (selection != EnumPlayerData.Game || !compound.contains("GameData")) { return; }
       gameData = compound;
       Map<Integer, Integer> map = new TreeMap<>();
-      for (int i = 0; i < compound.getCompound("GameData").getList("MarketData", 10).size(); i++) {
-         CompoundTag nbt = compound.getCompound("GameData").getList("MarketData", 10).getCompound(i);
-         map.put(nbt.getInt("MarketID"), nbt.getInt("Slot"));
+      for (int i = 0; i < compound.getCompoundOrEmpty("GameData").getListOrEmpty("MarketData").size(); i++) {
+         CompoundTag nbt = compound.getCompoundOrEmpty("GameData").getListOrEmpty("MarketData").getCompoundOrEmpty(i);
+         map.put(nbt.getIntOr("MarketID", 0), nbt.getIntOr("Slot", 0));
       }
       List<Component> list = new ArrayList<>();
       MarcetController mData = MarcetController.getInstance();
@@ -423,9 +423,9 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
                return;
             }
             int id = data.get(scroll.getNormalSelected());
-            for (int i = 0; i < gameData.getCompound("GameData").getList("MarketData", 10).size(); i++) {
-               CompoundTag nbt = gameData.getCompound("GameData").getList("MarketData", 10).getCompound(i);
-               if (id != nbt.getInt("MarketID")) { continue; }
+            for (int i = 0; i < gameData.getCompoundOrEmpty("GameData").getListOrEmpty("MarketData").size(); i++) {
+               CompoundTag nbt = gameData.getCompoundOrEmpty("GameData").getListOrEmpty("MarketData").getCompoundOrEmpty(i);
+               if (id != nbt.getIntOr("MarketID", 0)) { continue; }
                nbt.putInt("Slot", gui.getTextField(0).getInteger());
                break;
             }
@@ -443,7 +443,7 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
          return;
       }
       if (textField.id != 1 || gameData == null || !textField.isLong()) { return; }
-      gameData.getCompound("GameData").putLong("Money", textField.getLong());
+      gameData.getCompoundOrEmpty("GameData").putLong("Money", textField.getLong());
    }
 
    @Override
@@ -490,10 +490,10 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
             int s = 0;
             int id = data.get(scroll.getNormalSelected());
             MarcetController mData = MarcetController.getInstance();
-            for (int i = 0; i < gameData.getCompound("GameData").getList("MarketData", 10).size(); i++) {
-               CompoundTag nbt = gameData.getCompound("GameData").getList("MarketData", 10).getCompound(i);
-               if (id != nbt.getInt("MarketID")) { continue; }
-               s = nbt.getInt("Slot");
+            for (int i = 0; i < gameData.getCompoundOrEmpty("GameData").getListOrEmpty("MarketData").size(); i++) {
+               CompoundTag nbt = gameData.getCompoundOrEmpty("GameData").getListOrEmpty("MarketData").getCompoundOrEmpty(i);
+               if (id != nbt.getIntOr("MarketID", 0)) { continue; }
+               s = nbt.getIntOr("Slot", 0);
                Marcet marcet = mData.getMarcet(id);
                if (marcet == null) { break; }
                m = marcet.markup.size() - 1;

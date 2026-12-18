@@ -25,8 +25,8 @@ public class PotionData implements ICustomElement {
         nbtData = nbtPotionIn;
         EFFECT = new CustomMobEffect(getMobEffectCategory(nbtData), location, nbtData);
 
-        int delay = nbtData.getBoolean("IsInstant") ? 0 :
-                nbtData.contains("BaseDelay", 3) ? nbtData.getInt("BaseDelay") : 200;
+        int delay = nbtData.getBooleanOr("IsInstant", false) ? 0 :
+                nbtData.contains("BaseDelay") ? nbtData.getIntOr("BaseDelay", 0) : 200;
         POTION = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT, ValueUtil.correctInt(delay, 20, Integer.MAX_VALUE), location, nbtData));
         LONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT, ValueUtil.correctInt(delay * 3, 60, Integer.MAX_VALUE), location, nbtData));
         STRONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT, ValueUtil.correctInt(delay / 2, 20, Integer.MAX_VALUE), location, nbtData));
@@ -40,7 +40,7 @@ public class PotionData implements ICustomElement {
     }
 
     private MobEffectCategory getMobEffectCategory(CompoundTag nbtPotion) {
-        return switch (nbtPotion.getString("Category").toLowerCase()) {
+        return switch (nbtPotion.getStringOr("Category", "").toLowerCase()) {
             case "beneficial" -> MobEffectCategory.BENEFICIAL;
             case "harmful" -> MobEffectCategory.HARMFUL;
             default -> MobEffectCategory.NEUTRAL;
@@ -48,18 +48,18 @@ public class PotionData implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 7;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

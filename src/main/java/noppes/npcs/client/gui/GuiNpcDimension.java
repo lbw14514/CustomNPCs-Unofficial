@@ -161,18 +161,18 @@ public class GuiNpcDimension extends GuiNPCInterface
    @Override
    public void setGuiData(CompoundTag compound) {
       data.clear();
-      ListTag dimsData = compound.getList("Data", 10);
+      ListTag dimsData = compound.getListOrEmpty("Data");
       List<Component> list = new ArrayList<>();
       List<Component> suffixes = new ArrayList<>();
       for (int i = 0; i < dimsData.size(); i++) {
-         CompoundTag nbt = dimsData.getCompound(i);
-         boolean isDel = nbt.getBoolean("deleted");
-         boolean isLoad = nbt.getBoolean("loaded");
+         CompoundTag nbt = dimsData.getCompoundOrEmpty(i);
+         boolean isDel = nbt.getBooleanOr("deleted", false);
+         boolean isLoad = nbt.getBooleanOr("loaded", false);
          ChatFormatting color = isDel ? ChatFormatting.DARK_GRAY : ChatFormatting.GRAY;
-         ResourceKey<Level> id = ResourceKey.create(Registries.DIMENSION, Identifier.parse(NoppesUtilServer.validLocation(nbt.getString("name"))));
+         ResourceKey<Level> id = ResourceKey.create(Registries.DIMENSION, Identifier.parse(NoppesUtilServer.validLocation(nbt.getStringOr("name", ""))));
          Component key = Component.empty()
                  .append(Component.literal("\"").withStyle(color))
-                 .append(Component.translatable(nbt.getString("name")).withStyle(isDel ? ChatFormatting.GRAY : ChatFormatting.RESET))
+                 .append(Component.translatable(nbt.getStringOr("name", "")).withStyle(isDel ? ChatFormatting.GRAY : ChatFormatting.RESET))
                  .append(Component.literal("\"").withStyle(color));
          list.add(key);
          data.put(key, id);

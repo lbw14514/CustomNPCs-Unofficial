@@ -183,7 +183,7 @@ public class GuiComponentsWrapper implements IComponentsWrapper {
 
    private List<IItemSlot> getNbtSlots(CompoundTag tag, String key) {
       List<IItemSlot> slots = new ArrayList<>();
-      ListTag list = tag.getList(key, 10);
+      ListTag list = tag.getListOrEmpty(key);
       for (Tag b : list) {
          CustomGuiItemSlotWrapper component = (CustomGuiItemSlotWrapper) CustomGuiComponentWrapper.createFromNBT((CompoundTag) b);
          slots.add(component);
@@ -193,7 +193,7 @@ public class GuiComponentsWrapper implements IComponentsWrapper {
 
    public void setComponentNbt(CompoundTag comp) {
       List<ICustomGuiComponent> componentsIn = new ArrayList<>();
-      ListTag list = comp.getList("components", 10);
+      ListTag list = comp.getListOrEmpty("components");
       for (Tag b : list) { componentsIn.add(CustomGuiComponentWrapper.createFromNBT((CompoundTag) b)); }
       components = componentsIn;
       slots = getNbtSlots(comp, "slots");

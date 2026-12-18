@@ -115,17 +115,17 @@ public class PlayerMiniMapData implements IPlayerData, IPlayerMiniMap {
 
     public void load(CompoundTag compound) {
         if (!compound.contains(dataName)) { return; }
-        CompoundTag nbt = compound.getCompound(dataName);
-        modName = nbt.getString("ModName");
+        CompoundTag nbt = compound.getCompoundOrEmpty(dataName);
+        modName = nbt.getStringOr("ModName", "");
         points.clear();
-        ListTag list = nbt.getList("Data", 10);
+        ListTag list = nbt.getListOrEmpty("Data");
         if (!list.isEmpty()) {
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbtList = list.getCompound(i);
-                if (nbtList.contains("Points", 9) || nbtList.contains("DimensionID", 3)) { // OLD
-                    for (int j = 0; j < nbtList.getList("Points", 10).size(); j++) {
+                CompoundTag nbtList = list.getCompoundOrEmpty(i);
+                if (nbtList.contains("Points") || nbtList.contains("DimensionID")) { // OLD
+                    for (int j = 0; j < nbtList.getListOrEmpty("Points").size(); j++) {
                         MiniMapData mmd = new MiniMapData();
-                        mmd.load(nbtList.getList("Points", 10).getCompound(j));
+                        mmd.load(nbtList.getListOrEmpty("Points").getCompoundOrEmpty(j));
                         points.add(mmd);
                     }
                 } else {

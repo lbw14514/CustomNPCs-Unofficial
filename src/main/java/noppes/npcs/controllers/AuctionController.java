@@ -347,14 +347,14 @@ public class AuctionController implements IAuctionHandler {
                     try {
                         CompoundTag compound = NbtIo.readCompressed(file);
                         if (file.getName().equals("statistics.dat")) {
-                            ListTag nbtList = compound.getList("Statistics", 10);
+                            ListTag nbtList = compound.getListOrEmpty("Statistics");
                             for (int i = 0; i < nbtList.size(); i++) {
-                                CompoundTag stat = nbtList.getCompound(i);
-                                statistics.put(ItemStack.of(stat.getCompound("Key")),
-                                        new Double[] { stat.getDouble("Count"), stat.getDouble("Cost") });
+                                CompoundTag stat = nbtList.getCompoundOrEmpty(i);
+                                statistics.put(ItemStack.of(stat.getCompoundOrEmpty("Key")),
+                                        new Double[] { stat.getDoubleOr("Count", 0.0d), stat.getDoubleOr("Cost", 0.0d) });
                             }
                         } else {
-                            AuctionHouse auction = new AuctionHouse(compound.getInt("ID"));
+                            AuctionHouse auction = new AuctionHouse(compound.getIntOr("ID", 0));
                             auction.load(compound, true);
                             auctionHouses.put(auction.getId(), auction);
                         }

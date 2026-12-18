@@ -76,9 +76,9 @@ public class CustomGuiItemRendererWrapper extends CustomGuiComponentWrapper impl
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      setStack(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(ItemStack.of(nbt.getCompound("stack"))));
-      setScale(nbt.getFloat("scale"));
-      setHoverBox(nbt.getInt("width"), nbt.getInt("height"));
+      setStack(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(ItemStack.of(nbt.getCompoundOrEmpty("stack"))));
+      setScale(nbt.getFloatOr("scale", 0.0f));
+      setHoverBox(nbt.getIntOr("width", 0), nbt.getIntOr("height", 0));
       return this;
    }
 

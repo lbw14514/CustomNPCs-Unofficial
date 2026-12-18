@@ -73,8 +73,8 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
         if (isLoad) { return; }
         resource = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/mob_effect/" + effect.getCustomName() + ".png");
         CompoundTag nbtData = effect.getCustomNbt().getMCNBT();
-        visibleInInventory = !nbtData.contains("VisibleInInventory", 1) || nbtData.getBoolean("VisibleInInventory");
-        visibleInGui = !nbtData.contains("VisibleInGui", 1) || nbtData.getBoolean("VisibleInGui");
+        visibleInInventory = !nbtData.contains("VisibleInInventory") || nbtData.getBooleanOr("VisibleInInventory", false);
+        visibleInGui = !nbtData.contains("VisibleInGui") || nbtData.getBooleanOr("VisibleInGui", false);
         isLoad = true;
     }
 

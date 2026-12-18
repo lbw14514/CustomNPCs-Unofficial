@@ -51,11 +51,11 @@ public class YDEController {
             try { compound = NbtIo.readCompressed(file); }
             catch (Exception e) { LogWriter.error(e); }
         }
-        CompoundTag levelsTag = compound.getCompound("levels");
+        CompoundTag levelsTag = compound.getCompoundOrEmpty("levels");
         for (String worldName : levelsTag.getAllKeys()) {
             if (worldName.contains("_") || worldName.contains(";")) {
                 YDEData data = new YDEData();
-                data.load(levelsTag.getCompound(worldName));
+                data.load(levelsTag.getCompoundOrEmpty(worldName));
                 levels.put(worldName, data);
             }
         }
@@ -114,27 +114,27 @@ public class YDEController {
     }
 
     private void loadColors(CompoundTag compound) {
-        if (compound.contains("BackColor", 3)) { backColor = (compound.getInt("BackColor") & 0xFFFFFF) | alpha; }
-        if (compound.contains("BackHoverColor", 3)) { backHoverColor = (compound.getInt("BackHoverColor") & 0xFFFFFF) | alpha; }
-        if (compound.contains("TextColor", 3)) { textColor = (compound.getInt("TextColor") & 0xFFFFFF) | 0xFF000000; }
-        if (compound.contains("WindowLineColor", 3)) { windowLineColor = (compound.getInt("WindowLineColor") & 0xFFFFFF) | alpha; }
-        if (compound.contains("GridColor", 3)) { gridColor = (compound.getInt("GridColor") & 0xFFFFFF) | alpha; }
+        if (compound.contains("BackColor")) { backColor = (compound.getIntOr("BackColor", 0) & 0xFFFFFF) | alpha; }
+        if (compound.contains("BackHoverColor")) { backHoverColor = (compound.getIntOr("BackHoverColor", 0) & 0xFFFFFF) | alpha; }
+        if (compound.contains("TextColor")) { textColor = (compound.getIntOr("TextColor", 0) & 0xFFFFFF) | 0xFF000000; }
+        if (compound.contains("WindowLineColor")) { windowLineColor = (compound.getIntOr("WindowLineColor", 0) & 0xFFFFFF) | alpha; }
+        if (compound.contains("GridColor")) { gridColor = (compound.getIntOr("GridColor", 0) & 0xFFFFFF) | alpha; }
 
-        if (compound.contains("GridColorEmpty", 3)) { gridColorEmpty = compound.getInt("GridColorEmpty"); }
-        if (compound.contains("SelectLineColor", 3)) { selectLineColor = compound.getInt("SelectLineColor"); }
-        if (compound.contains("ComponentLineColor", 3)) { componentLineColor = compound.getInt("ComponentLineColor"); }
-        if (compound.contains("HoverLineColor", 3)) { hoverLineColor = compound.getInt("HoverLineColor"); }
+        if (compound.contains("GridColorEmpty")) { gridColorEmpty = compound.getIntOr("GridColorEmpty", 0); }
+        if (compound.contains("SelectLineColor")) { selectLineColor = compound.getIntOr("SelectLineColor", 0); }
+        if (compound.contains("ComponentLineColor")) { componentLineColor = compound.getIntOr("ComponentLineColor", 0); }
+        if (compound.contains("HoverLineColor")) { hoverLineColor = compound.getIntOr("HoverLineColor", 0); }
 
-        if (compound.contains("LeftTabColor", 3)) { leftTabColor = compound.getInt("LeftTabColor"); }
-        if (compound.contains("RightTabColor", 3)) { rightTabColor = compound.getInt("RightTabColor"); }
+        if (compound.contains("LeftTabColor")) { leftTabColor = compound.getIntOr("LeftTabColor", 0); }
+        if (compound.contains("RightTabColor")) { rightTabColor = compound.getIntOr("RightTabColor", 0); }
     }
 
     private void loadLastState(CompoundTag compound) {
-        lastCategory = compound.getString("LastCategory");
+        lastCategory = compound.getStringOr("LastCategory", "");
         lastNode.clear();
-        for (int i = 0; i < compound.getList("LastNode", 10).size(); i++) {
-            CompoundTag nbt = compound.getList("LastNode", 10).getCompound(i);
-            lastNode.put(nbt.getString("K"), nbt.getInt("V"));
+        for (int i = 0; i < compound.getListOrEmpty("LastNode").size(); i++) {
+            CompoundTag nbt = compound.getListOrEmpty("LastNode").getCompoundOrEmpty(i);
+            lastNode.put(nbt.getStringOr("K", ""), nbt.getIntOr("V", 0));
         }
     }
 

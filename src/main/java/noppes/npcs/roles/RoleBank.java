@@ -34,7 +34,7 @@ public class RoleBank extends RoleInterface {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = RoleType.BANK;
-      bankId = compound.getInt("RoleBankID");
+      bankId = compound.getIntOr("RoleBankID", 0);
    }
 
    @Override

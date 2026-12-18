@@ -104,21 +104,21 @@ public class TileRedstoneBlock extends TileNpcEntity {
 
    public void load(@NotNull CompoundTag compound) {
       super.load(compound);
-      this.onRange = compound.getInt("BlockOnRange");
-      this.offRange = compound.getInt("BlockOffRange");
-      this.isDetailed = compound.getBoolean("BlockIsDetailed");
+      this.onRange = compound.getIntOr("BlockOnRange", 0);
+      this.offRange = compound.getIntOr("BlockOffRange", 0);
+      this.isDetailed = compound.getBooleanOr("BlockIsDetailed", false);
       if (compound.contains("BlockOnRangeX")) {
          this.isDetailed = true;
-         this.onRangeX = compound.getInt("BlockOnRangeX");
-         this.onRangeY = compound.getInt("BlockOnRangeY");
-         this.onRangeZ = compound.getInt("BlockOnRangeZ");
-         this.offRangeX = compound.getInt("BlockOffRangeX");
-         this.offRangeY = compound.getInt("BlockOffRangeY");
-         this.offRangeZ = compound.getInt("BlockOffRangeZ");
+         this.onRangeX = compound.getIntOr("BlockOnRangeX", 0);
+         this.onRangeY = compound.getIntOr("BlockOnRangeY", 0);
+         this.onRangeZ = compound.getIntOr("BlockOnRangeZ", 0);
+         this.offRangeX = compound.getIntOr("BlockOffRangeX", 0);
+         this.offRangeY = compound.getIntOr("BlockOffRangeY", 0);
+         this.offRangeZ = compound.getIntOr("BlockOffRangeZ", 0);
       }
 
       if (compound.contains("BlockActivated")) {
-         this.isActivated = compound.getBoolean("BlockActivated");
+         this.isActivated = compound.getBooleanOr("BlockActivated", false);
       }
 
       this.availability.load(compound);

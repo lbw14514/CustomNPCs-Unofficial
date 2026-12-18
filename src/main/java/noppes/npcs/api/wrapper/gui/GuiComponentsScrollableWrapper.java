@@ -41,11 +41,11 @@ public class GuiComponentsScrollableWrapper extends GuiComponentsWrapper impleme
 
    public void setComponentNbt(CompoundTag comp) {
       super.setComponentNbt(comp);
-      enabled = comp.getBoolean("enabled");
-      x = comp.getInt("x");
-      y = comp.getInt("y");
-      width = comp.getInt("width");
-      height = comp.getInt("height");
+      enabled = comp.getBooleanOr("enabled", false);
+      x = comp.getIntOr("x", 0);
+      y = comp.getIntOr("y", 0);
+      width = comp.getIntOr("width", 0);
+      height = comp.getIntOr("height", 0);
    }
 
    public boolean isVisible(ICustomGuiComponent component) {

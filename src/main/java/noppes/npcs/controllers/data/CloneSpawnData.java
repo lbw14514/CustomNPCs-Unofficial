@@ -31,11 +31,11 @@ public class CloneSpawnData {
    public static Map<Integer, CloneSpawnData> load(ListTag list) {
       Map<Integer, CloneSpawnData> data = new HashMap<>();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag c = list.getCompound(i);
-         int tab = c.getInt("tab");
-         String name = c.getString("name");
+         CompoundTag c = list.getCompoundOrEmpty(i);
+         int tab = c.getIntOr("tab", 0);
+         String name = c.getStringOr("name", "");
          if (ServerCloneController.Instance == null || ServerCloneController.Instance.hasClone(tab, name)) {
-            data.put(c.getInt("slot"), new CloneSpawnData(tab, name));
+            data.put(c.getIntOr("slot", 0), new CloneSpawnData(tab, name));
          }
       }
       return data;

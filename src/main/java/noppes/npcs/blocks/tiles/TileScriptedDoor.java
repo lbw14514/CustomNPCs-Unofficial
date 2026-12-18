@@ -56,13 +56,13 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
    }
 
    public void setNBT(CompoundTag compound) {
-      scripts = NBTTags.getScript(compound.getList("Scripts", 10), this);
-      scriptLanguage = compound.getString("ScriptLanguage");
-      enabled = compound.getBoolean("ScriptEnabled");
-      prevPower = compound.getInt("BlockPrevPower");
+      scripts = NBTTags.getScript(compound.getListOrEmpty("Scripts"), this);
+      scriptLanguage = compound.getStringOr("ScriptLanguage", "");
+      enabled = compound.getBooleanOr("ScriptEnabled", false);
+      prevPower = compound.getIntOr("BlockPrevPower", 0);
       if (compound.contains("BlockHardness")) {
-         blockHardness = compound.getFloat("BlockHardness");
-         blockResistance = compound.getFloat("BlockResistance");
+         blockHardness = compound.getFloatOr("BlockHardness", 0.0f);
+         blockResistance = compound.getFloatOr("BlockResistance", 0.0f);
       }
 
    }

@@ -45,33 +45,33 @@ public class DialogGuiSettings {
     public Identifier windowTexture;
 
     public void load(CompoundTag compound) {
-        showNPC = compound.getBoolean("ShowNPC");
-        npcInLeft = compound.getBoolean("NPCInLeft");
+        showNPC = compound.getBooleanOr("ShowNPC", false);
+        npcInLeft = compound.getBooleanOr("NPCInLeft", false);
 
-        setType(compound.getInt("WindowType"));
-        setShowVerticalLines(compound.getInt("ShowVerticalLines"));
-        setShowHorizontalLines(compound.getInt("ShowHorizontalLines"));
-        backBorderColor = compound.getInt("BackBorderColor");
-        backWindowColor = compound.getInt("BackWindowColor");
-        linesColor = compound.getInt("LinesColor");
-        scrollLineColor = compound.getInt("ScrollLineColor");
-        hoverLineColor = compound.getInt("HoverLineColor");
-        pointerColor = compound.getInt("PointerColor");
-        sliderColor = compound.getInt("SliderColor");
-        selectOptionLeftColor = compound.getInt("SelectOptionLeftColor");
-        selectOptionRightColor = compound.getInt("SelectOptionRightColor");
+        setType(compound.getIntOr("WindowType", 0));
+        setShowVerticalLines(compound.getIntOr("ShowVerticalLines", 0));
+        setShowHorizontalLines(compound.getIntOr("ShowHorizontalLines", 0));
+        backBorderColor = compound.getIntOr("BackBorderColor", 0);
+        backWindowColor = compound.getIntOr("BackWindowColor", 0);
+        linesColor = compound.getIntOr("LinesColor", 0);
+        scrollLineColor = compound.getIntOr("ScrollLineColor", 0);
+        hoverLineColor = compound.getIntOr("HoverLineColor", 0);
+        pointerColor = compound.getIntOr("PointerColor", 0);
+        sliderColor = compound.getIntOr("SliderColor", 0);
+        selectOptionLeftColor = compound.getIntOr("SelectOptionLeftColor", 0);
+        selectOptionRightColor = compound.getIntOr("SelectOptionRightColor", 0);
 
-        setNpcPos(compound.getFloat("NPCPosX"), compound.getFloat("NPCPosY"));
-        setNpcScale(compound.getFloat("NPCScale"));
-        setBlurringLine(compound.getFloat("BlurringLine"));
+        setNpcPos(compound.getFloatOr("NPCPosX", 0.0f), compound.getFloatOr("NPCPosY", 0.0f));
+        setNpcScale(compound.getFloatOr("NPCScale", 0.0f));
+        setBlurringLine(compound.getFloatOr("BlurringLine", 0.0f));
 
-        setWidth(compound.getDouble("WindowWidth"));
-        setOptionHeight(compound.getDouble("OptionHeight"));
+        setWidth(compound.getDoubleOr("WindowWidth", 0.0d));
+        setOptionHeight(compound.getDoubleOr("OptionHeight", 0.0d));
 
         backTexture = null;
         windowTexture = null;
-        if (compound.contains("BackTexture", 8)) { backTexture = Identifier.parse(compound.getString("BackTexture")); }
-        if (compound.contains("WindowTexture", 8)) { windowTexture = Identifier.parse(compound.getString("WindowTexture")); }
+        if (compound.contains("BackTexture")) { backTexture = Identifier.parse(compound.getStringOr("BackTexture", "")); }
+        if (compound.contains("WindowTexture")) { windowTexture = Identifier.parse(compound.getStringOr("WindowTexture", "")); }
     }
 
     public CompoundTag save() {

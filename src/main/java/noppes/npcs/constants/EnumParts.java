@@ -47,11 +47,11 @@ public enum EnumParts {
 
    public static MpmPartData convertOldPart(CompoundTag compound) {
       MpmPartData part = new MpmPartData();
-      part.color = ColorUtil.colorToRgb(compound.getInt("Color"));
-      part.usePlayerSkin = compound.getBoolean("PlayerTexture");
-      String name = compound.getString("PartName");
-      byte type = compound.getByte("Type");
-      byte pattern = compound.getByte("Pattern");
+      part.color = ColorUtil.colorToRgb(compound.getIntOr("Color", 0));
+      part.usePlayerSkin = compound.getBooleanOr("PlayerTexture", false);
+      String name = compound.getStringOr("PartName", "");
+      byte type = compound.getByteOr("Type", (byte) 0);
+      byte pattern = compound.getByteOr("Pattern", (byte) 0);
       if (name.equals("beard")) {
          if (type == 0) {
             part.partId = Identifier.fromNamespaceAndPath(SharedReferences.modid(), "parts/head/beard.json");

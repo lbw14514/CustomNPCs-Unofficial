@@ -1890,12 +1890,12 @@ public class GuiLog
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("FactionList", 9)) {
+      if (compound.contains("FactionList")) {
          playerFactions.clear();
-         ListTag list = compound.getList("FactionList", 10);
+         ListTag list = compound.getListOrEmpty("FactionList");
          for (int i = 0; i < list.size(); ++i) {
             Faction faction = new Faction();
-            faction.load(list.getCompound(i));
+            faction.load(list.getCompoundOrEmpty(i));
             playerFactions.add(faction);
          }
          PlayerFactionData data = new PlayerFactionData();

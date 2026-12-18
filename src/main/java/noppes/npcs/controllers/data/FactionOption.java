@@ -24,9 +24,9 @@ public class FactionOption {
     }
 
     public void load(CompoundTag compound) {
-        factionId = compound.getInt("FactionID");
-        decreaseFactionPoints = compound.getBoolean("IsDecrease");
-        factionPoints = compound.getInt("Points");
+        factionId = compound.getIntOr("FactionID", 0);
+        decreaseFactionPoints = compound.getBooleanOr("IsDecrease", false);
+        factionPoints = compound.getIntOr("Points", 0);
     }
 
     public CompoundTag save() {

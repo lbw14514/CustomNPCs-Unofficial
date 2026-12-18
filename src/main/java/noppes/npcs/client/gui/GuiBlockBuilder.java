@@ -171,7 +171,7 @@ public class GuiBlockBuilder extends GuiNPCInterface
    @Override
    public void setGuiData(final CompoundTag compound) {
       if (compound.contains("Width")) {
-         wrapper = SchematicController.Instance.load(compound.getString("SchematicName"));
+         wrapper = SchematicController.Instance.load(compound.getStringOr("SchematicName", ""));
          wrapper.rotation = tile.rotation;
          scroll.setSelected(wrapper.schema.getName());
          if (getButton(3) != null) { tile.setDrawSchematic(wrapper, ((GuiButtonYesNo) getButton(3)).getBoolean()); }

@@ -91,11 +91,11 @@ public class CustomGuiSliderWrapper extends CustomGuiComponentWrapper implements
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag compound) {
       super.fromNBT(compound);
-      setFormat(compound.getString("format"));
-      setDecimals(compound.getInt("decimals"));
-      setMin(compound.getFloat("min"));
-      setMax(compound.getFloat("max"));
-      setValue(compound.getFloat("value"));
+      setFormat(compound.getStringOr("format", ""));
+      setDecimals(compound.getIntOr("decimals", 0));
+      setMin(compound.getFloatOr("min", 0.0f));
+      setMax(compound.getFloatOr("max", 0.0f));
+      setValue(compound.getFloatOr("value", 0.0f));
       return this;
    }
 

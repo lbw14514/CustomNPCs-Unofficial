@@ -85,11 +85,11 @@ public class FactionController implements IFactionHandler {
 
    public void loadFactions(DataInputStream stream) throws IOException {
       CompoundTag compound = NbtIo.read(stream);
-      lastUsedID = compound.getInt("lastID");
-      ListTag list = compound.getList("NPCFactions", 10);
+      lastUsedID = compound.getIntOr("lastID", 0);
+      ListTag list = compound.getListOrEmpty("NPCFactions");
       factions.clear();
       for (int i = 0; i < list.size(); ++i) {
-         CompoundTag nbtFaction = list.getCompound(i);
+         CompoundTag nbtFaction = list.getCompoundOrEmpty(i);
          Faction faction = new Faction();
          faction.load(nbtFaction);
          factions.put(faction.id, faction);

@@ -39,7 +39,7 @@ public class SPacketMarcetSave extends PacketServerBasic {
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
         MarcetController mData = MarcetController.getInstance();
-        if (data.contains("MarcetID", 3)) {
+        if (data.contains("MarcetID")) {
             mData.loadMarcet(data);
             mData.save();
         }

@@ -27,14 +27,14 @@ public class Lines {
    }
 
    public void load(CompoundTag compound) {
-      ListTag tagList = compound.getList("Lines", 10);
+      ListTag tagList = compound.getListOrEmpty("Lines");
       lines.clear();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag nbtLine = tagList.getCompound(i);
+         CompoundTag nbtLine = tagList.getCompoundOrEmpty(i);
          Line line = new Line();
-         line.setText(nbtLine.getString("Line"));
-         line.setSound(nbtLine.getString("Song"));
-         lines.put(nbtLine.getInt("Slot"), line);
+         line.setText(nbtLine.getStringOr("Line", ""));
+         line.setSound(nbtLine.getStringOr("Song", ""));
+         lines.put(nbtLine.getIntOr("Slot", 0), line);
       }
    }
 

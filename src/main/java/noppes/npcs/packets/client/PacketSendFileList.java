@@ -27,9 +27,9 @@ public class PacketSendFileList extends PacketBasic {
     @OnlyIn(Dist.CLIENT)
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        for (int i = 0; i < compound.getList("FileList", 10).size(); i++) {
-            CompoundTag tempFile = compound.getList("FileList", 10).getCompound(i);
-            String name = tempFile.getString("name");
+        for (int i = 0; i < compound.getListOrEmpty("FileList").size(); i++) {
+            CompoundTag tempFile = compound.getListOrEmpty("FileList").getCompoundOrEmpty(i);
+            String name = tempFile.getStringOr("name", "");
             if (!ClientProxy.loadFiles.containsKey(name)) { ClientProxy.loadFiles.put(name, new TempFile()); }
             TempFile file = ClientProxy.loadFiles.get(name);
             file.setTitle(tempFile);

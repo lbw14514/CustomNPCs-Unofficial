@@ -27,23 +27,23 @@ public class GameRulesMixin {
             try { if (blocksFile.exists()) { nbtBlocks = NBTJsonUtil.LoadFile(blocksFile); } }
             catch (Exception e) { LogWriter.error("Try Load custom_blocks.js: ", e); }
             boolean hEL = false;
-            if (nbtBlocks.contains("Blocks", 9)) {
-                for (int i = 0; i < nbtBlocks.getList("Blocks", 10).size(); i++) {
-                    String name = nbtBlocks.getList("Blocks", 10).getCompound(i).getString("RegistryName");
+            if (nbtBlocks.contains("Blocks")) {
+                for (int i = 0; i < nbtBlocks.getListOrEmpty("Blocks").size(); i++) {
+                    String name = nbtBlocks.getListOrEmpty("Blocks").getCompoundOrEmpty(i).getStringOr("RegistryName", "");
                     if (name.equals("liquidexample")) {
                         hEL = true;
                         break;
                     }
                 }
             }
-            if (!blocksFile.exists() || !nbtBlocks.contains("Blocks", 9) || !hEL) {
-                if (!nbtBlocks.contains("Blocks", 9)) { nbtBlocks.put("Blocks", new ListTag()); }
+            if (!blocksFile.exists() || !nbtBlocks.contains("Blocks") || !hEL) {
+                if (!nbtBlocks.contains("Blocks")) { nbtBlocks.put("Blocks", new ListTag()); }
                 if (!hEL) {
                     CompoundTag nbt = ModData.getExampleBlocks();
-                    for (int i = 0; i < nbt.getList("Blocks", 10).size(); i++) {
-                        String name = nbt.getList("Blocks", 10).getCompound(i).getString("RegistryName");
+                    for (int i = 0; i < nbt.getListOrEmpty("Blocks").size(); i++) {
+                        String name = nbt.getListOrEmpty("Blocks").getCompoundOrEmpty(i).getStringOr("RegistryName", "");
                         if (name.equals("liquidexample")) {
-                            nbtBlocks.getList("Blocks", 10).add(nbt.getList("Blocks", 10).getCompound(i));
+                            nbtBlocks.getListOrEmpty("Blocks").add(nbt.getListOrEmpty("Blocks").getCompoundOrEmpty(i));
                         }
                     }
                 }
@@ -51,13 +51,13 @@ public class GameRulesMixin {
                     Util.instance.saveFile(blocksFile, nbtBlocks);
                 } catch (Exception e) { LogWriter.error(e); }
             }
-            for (int i = 0; i < nbtBlocks.getList("Blocks", 10).size(); i++) {
-                CompoundTag nbtBlock = nbtBlocks.getList("Blocks", 10).getCompound(i);
+            for (int i = 0; i < nbtBlocks.getListOrEmpty("Blocks").size(); i++) {
+                CompoundTag nbtBlock = nbtBlocks.getListOrEmpty("Blocks").getCompoundOrEmpty(i);
                 // Simple
-                if (nbtBlock.getByte("BlockType") == (byte) 1 &&
-                        nbtBlock.contains("HasInGameRules", 1) && nbtBlock.getBoolean("HasInGameRules")) {
-                    String name = "custom_fluid_" + nbtBlock.getString("RegistryName") + "SourceConversion";
-                    CustomBlockLiquid.gameRules.put(nbtBlock.getString("RegistryName"),
+                if (nbtBlock.getByteOr("BlockType", (byte) 0) == (byte) 1 &&
+                        nbtBlock.contains("HasInGameRules") && nbtBlock.getBooleanOr("HasInGameRules", false)) {
+                    String name = "custom_fluid_" + nbtBlock.getStringOr("RegistryName", "") + "SourceConversion";
+                    CustomBlockLiquid.gameRules.put(nbtBlock.getStringOr("RegistryName", ""),
                             GameRules.register(name, GameRules.Category.UPDATES, GameRules.BooleanValue.create(true)));
                     LogWriter.info("Add Fluid GameRules \"" + name + "\"");
                 }

@@ -26,13 +26,13 @@ public class ModelPartConfig {
    }
 
    public void load(CompoundTag compound) {
-      scaleX = ValueUtil.correctFloat(compound.getFloat("ScaleX"), 0.5f, 1.5f);
-      scaleY = ValueUtil.correctFloat(compound.getFloat("ScaleY"), 0.5f, 1.5f);
-      scaleZ = ValueUtil.correctFloat(compound.getFloat("ScaleZ"), 0.5f, 1.5f);
-      transX = ValueUtil.correctFloat(compound.getFloat("TransX"), -1.0f, 1.0f);
-      transY = ValueUtil.correctFloat(compound.getFloat("TransY"), -1.0f, 1.0f);
-      transZ = ValueUtil.correctFloat(compound.getFloat("TransZ"), -1.0f, 1.0f);
-      notShared = compound.getBoolean("NotShared");
+      scaleX = ValueUtil.correctFloat(compound.getFloatOr("ScaleX", 0.0f), 0.5f, 1.5f);
+      scaleY = ValueUtil.correctFloat(compound.getFloatOr("ScaleY", 0.0f), 0.5f, 1.5f);
+      scaleZ = ValueUtil.correctFloat(compound.getFloatOr("ScaleZ", 0.0f), 0.5f, 1.5f);
+      transX = ValueUtil.correctFloat(compound.getFloatOr("TransX", 0.0f), -1.0f, 1.0f);
+      transY = ValueUtil.correctFloat(compound.getFloatOr("TransY", 0.0f), -1.0f, 1.0f);
+      transZ = ValueUtil.correctFloat(compound.getFloatOr("TransZ", 0.0f), -1.0f, 1.0f);
+      notShared = compound.getBooleanOr("NotShared", false);
    }
 
 

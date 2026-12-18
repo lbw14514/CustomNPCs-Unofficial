@@ -46,10 +46,10 @@ public class JobGuard extends JobInterface implements IJobGuard {
       super.load(compound);
       type = JobType.GUARD;
       targets.clear();
-      targets.addAll(NBTTags.getStringList(compound.getList("GuardTargets", 10)));
+      targets.addAll(NBTTags.getStringList(compound.getListOrEmpty("GuardTargets")));
       // OLD loads
       if (npc != null) {
-         if (compound.getBoolean("GuardAttackAnimals")) {
+         if (compound.getBooleanOr("GuardAttackAnimals", false)) {
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
@@ -58,7 +58,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
                }
             }
          }
-         if (compound.getBoolean("GuardAttackMobs")) {
+         if (compound.getBooleanOr("GuardAttackMobs", false)) {
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());
@@ -69,7 +69,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
                }
             }
          }
-         if (compound.getBoolean("GuardAttackCreepers")) {
+         if (compound.getBooleanOr("GuardAttackCreepers", false)) {
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
                String name = ent.getDescriptionId();
                Entity entityO = ent.create(npc.level());

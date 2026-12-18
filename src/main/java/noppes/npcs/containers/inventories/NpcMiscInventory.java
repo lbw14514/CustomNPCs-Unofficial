@@ -45,7 +45,7 @@ public class NpcMiscInventory extends SimpleContainer {
    }
 
    public NpcMiscInventory load(CompoundTag compound) {
-      NBTTags.getItemStackList(compound.getList("NpcMiscInv", 10), this);
+      NBTTags.getItemStackList(compound.getListOrEmpty("NpcMiscInv"), this);
       return this;
    }
 

@@ -32,7 +32,7 @@ public class JobFollower extends JobInterface implements IJobFollower {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = JobType.FOLLOWER;
-        name = compound.getString("FollowingEntityName");
+        name = compound.getStringOr("FollowingEntityName", "");
     }
 
     @Override

@@ -53,7 +53,7 @@ public class SPacketQuestDropSetSave extends PacketServerBasic {
         CustomNpcs.debugData.start("Packets");
         Quest quest = QuestController.instance.get(questId);
         if (quest != null) {
-            int pos = compound.getInt("Slot");
+            int pos = compound.getIntOr("Slot", 0);
             if (pos < 0 || !quest.rewardItems.containsKey(pos)) {
                 pos = quest.rewardItems.size();
                 DropSet ds = new DropSet(quest);

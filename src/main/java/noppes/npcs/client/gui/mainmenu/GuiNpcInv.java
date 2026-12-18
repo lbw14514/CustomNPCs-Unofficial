@@ -251,7 +251,7 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("NpcInv", 9)) {
+      if (compound.contains("NpcInv")) {
          inventory.load(compound);
          init();
       }

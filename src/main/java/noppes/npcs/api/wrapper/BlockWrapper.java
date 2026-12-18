@@ -88,7 +88,7 @@ public class BlockWrapper implements IBlock {
       BlockState state;
       if (level == null) { state = Blocks.AIR.defaultBlockState(); }
       else { state = NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), compound); }
-      BlockPos pos = BlockPos.of(compound.getLong("BlockPos"));
+      BlockPos pos = BlockPos.of(compound.getLongOr("BlockPos", 0L));
       Block block = state.getBlock();
       if (block instanceof BlockScripted) { return new BlockScriptedWrapper(level, state, pos); }
       else if (block instanceof BlockScriptedDoor) { return new BlockScriptedDoorWrapper(level, state, pos); }

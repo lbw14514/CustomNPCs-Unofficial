@@ -67,24 +67,24 @@ public class PlayerSkinController {
     public void loadPlayerSkins(CompoundTag compound) {
         playerNames.clear();
         data.clear();
-        ListTag list = compound.getList("Data", 10);
-        for (int i = 0; i < list.size(); ++i) { loadPlayerSkin(list.getCompound(i)); }
+        ListTag list = compound.getListOrEmpty("Data");
+        for (int i = 0; i < list.size(); ++i) { loadPlayerSkin(list.getCompoundOrEmpty(i)); }
     }
 
     public UUID loadPlayerSkin(CompoundTag nbtSkin) {
         if (nbtSkin == null) { return null; }
         UUID uuid = nbtSkin.getUUID("UUID");
-        ListTag list = nbtSkin.getList("Textures", 10);
+        ListTag list = nbtSkin.getListOrEmpty("Textures");
         if (list.isEmpty()) {
             playerNames.remove(uuid);
             data.remove(uuid);
             return null;
         }
-        playerNames.put(uuid, nbtSkin.getString("Player"));
+        playerNames.put(uuid, nbtSkin.getStringOr("Player", ""));
         Map<Type, SkinData> skins = new EnumMap<>(Type.class);
-        for (int i = 0; i < nbtSkin.getList("Textures", 10).size(); i++) {
+        for (int i = 0; i < nbtSkin.getListOrEmpty("Textures").size(); i++) {
             SkinData sd = new SkinData();
-            sd.load(nbtSkin.getList("Textures", 10).getCompound(i));
+            sd.load(nbtSkin.getListOrEmpty("Textures").getCompoundOrEmpty(i));
             if (sd.isValid()) { skins.put(sd.type(), sd); }
         }
         data.put(uuid, skins);

@@ -79,28 +79,28 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = RoleType.FOLLOWER;
-      ownerUUID = compound.getString("MercenaryOwner");
-      daysHired = compound.getInt("MercenaryDaysHired");
-      hiredTime = compound.getLong("MercenaryHiredTime");
-      rates = NBTTags.getIntegerIntegerMap(compound.getList("MercenaryDayRates", 10));
-      if (compound.contains("MercenaryInventory", 10)) {
-         int size = compound.getCompound("MercenaryInventory").getInt("NpcMiscInvSize");
+      ownerUUID = compound.getStringOr("MercenaryOwner", "");
+      daysHired = compound.getIntOr("MercenaryDaysHired", 0);
+      hiredTime = compound.getLongOr("MercenaryHiredTime", 0L);
+      rates = NBTTags.getIntegerIntegerMap(compound.getListOrEmpty("MercenaryDayRates"));
+      if (compound.contains("MercenaryInventory")) {
+         int size = compound.getCompoundOrEmpty("MercenaryInventory").getIntOr("NpcMiscInvSize", 0);
          inventory = new NpcMiscInventory(ValueUtil.correctInt(size, 0, 9));
-         inventory.load(compound.getCompound("MercenaryInventory"));
+         inventory.load(compound.getCompoundOrEmpty("MercenaryInventory"));
       }
-      isFollowing = compound.getBoolean("MercenaryIsFollowing");
-      disableGui = compound.getBoolean("MercenaryDisableGui");
-      infiniteDays = compound.getBoolean("MercenaryInfiniteDays");
-      refuseSoulStone = compound.getBoolean("MercenaryRefuseSoulstone");
-      rentalIsDonat = compound.getBoolean("MercenaryRentalIsDonat");
-      dialogHire = compound.getString("MercenaryDialogHired");
-      dialogHired = compound.getString("MercenaryDialog");
-      dialogFarewell = compound.getString("MercenaryDialogFarewell");
+      isFollowing = compound.getBooleanOr("MercenaryIsFollowing", false);
+      disableGui = compound.getBooleanOr("MercenaryDisableGui", false);
+      infiniteDays = compound.getBooleanOr("MercenaryInfiniteDays", false);
+      refuseSoulStone = compound.getBooleanOr("MercenaryRefuseSoulstone", false);
+      rentalIsDonat = compound.getBooleanOr("MercenaryRentalIsDonat", false);
+      dialogHire = compound.getStringOr("MercenaryDialogHired", "");
+      dialogHired = compound.getStringOr("MercenaryDialog", "");
+      dialogFarewell = compound.getStringOr("MercenaryDialogFarewell", "");
       // New from Unofficial (BetaZavr)
-      rentalItems.load(compound.getCompound("MercenaryInv"));
-      rentalMoney = compound.getInt("MercenaryMoney");
-      if (compound.contains("MercenaryDialogFired", 8)) {
-         dialogFired = compound.getString("MercenaryDialogFired");
+      rentalItems.load(compound.getCompoundOrEmpty("MercenaryInv"));
+      rentalMoney = compound.getIntOr("MercenaryMoney", 0);
+      if (compound.contains("MercenaryDialogFired")) {
+         dialogFired = compound.getStringOr("MercenaryDialogFired", "");
       }
    }
 

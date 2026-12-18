@@ -128,10 +128,10 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
     public void setPlacedBy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state,
                             @Nullable LivingEntity placer, @Nonnull ItemStack item) {
         if (level.getBlockEntity(pos) instanceof CustomTileEntityPortal portalTile) {
-            if (nbtData.contains("RenderData", 10)) {
-                CompoundTag nbtRender = nbtData.getCompound("RenderData");
-                if (nbtRender.contains("Transparency", 5)) {
-                    portalTile.setAlpha(nbtRender.getFloat("Transparency"));
+            if (nbtData.contains("RenderData")) {
+                CompoundTag nbtRender = nbtData.getCompoundOrEmpty("RenderData");
+                if (nbtRender.contains("Transparency")) {
+                    portalTile.setAlpha(nbtRender.getFloatOr("Transparency", 0.0f));
                 }
             }
             CustomTileEntityPortal adjacent = null;
@@ -184,11 +184,11 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
                 homeId = tile.homeDimensionId;
             }
             else {
-                if (nbtData.contains("DimensionID", 8)) {
-                    id = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbtData.getString("DimensionID")));
+                if (nbtData.contains("DimensionID")) {
+                    id = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbtData.getStringOr("DimensionID", "")));
                 }
-                if (nbtData.contains("HomeDimensionID", 8)) {
-                    homeId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbtData.getString("HomeDimensionID")));
+                if (nbtData.contains("HomeDimensionID")) {
+                    homeId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(nbtData.getStringOr("HomeDimensionID", "")));
                 }
             }
             if (notRegisterDimension(sLevel.getServer(), id)) { id = Level.OVERWORLD; }
@@ -241,16 +241,16 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
 
     @Override
     public void animateTick(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull RandomSource rndSource) {
-        if (nbtData.contains("RenderData", 10)) {
-            CompoundTag compound = nbtData.getCompound("RenderData");
-            float f0 = compound.contains("ChanceParticle", 3) ?
-                    ValueUtil.correctInt(compound.getInt("ChanceParticle"), 0, 100) / 100.0f : 0.1f;
+        if (nbtData.contains("RenderData")) {
+            CompoundTag compound = nbtData.getCompoundOrEmpty("RenderData");
+            float f0 = compound.contains("ChanceParticle") ?
+                    ValueUtil.correctInt(compound.getIntOr("ChanceParticle", 0), 0, 100) / 100.0f : 0.1f;
             if (Math.random() < f0) {
                 double d0 = (double) pos.getX() + rndSource.nextDouble();
                 double d1 = (double) pos.getY() + 0.8D;
                 double d2 = (double) pos.getZ() + rndSource.nextDouble();
                 SimpleParticleType particle = ParticleTypes.CRIT;
-                ParticleType<?> ept = BuiltInRegistries.PARTICLE_TYPE.getValue(Identifier.parse(compound.getString("SpawnParticle")));
+                ParticleType<?> ept = BuiltInRegistries.PARTICLE_TYPE.getValue(Identifier.parse(compound.getStringOr("SpawnParticle", "")));
                 if (ept instanceof SimpleParticleType p) { particle = p; }
                 level.addParticle(particle, d0, d1, d2, 0.0D, 0.0D, 0.0D);
             }
@@ -277,19 +277,19 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("BlockType", 1)) { return nbtData.getByte("BlockType"); }
+        if (nbtData.contains("BlockType")) { return nbtData.getByteOr("BlockType", (byte) 0); }
         return 1;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 
 }

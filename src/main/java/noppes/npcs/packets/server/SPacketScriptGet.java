@@ -109,36 +109,36 @@ public class SPacketScriptGet extends PacketServerBasic {
             break;
          } // all NPC's
       }
-      if (compound.contains("Methods", ListTag.TAG_LIST)) {
+      if (compound.contains("Methods")) {
          compound.put("Languages", ScriptController.Instance.nbtLanguages(type == 6));
          compound.putString("DirPath", ScriptController.Instance.dir.getAbsolutePath());
          // collect and clear scripts and consoles
          Map<Integer, List<String>> mapScripts = new TreeMap<>();
          Map<Integer, Map<Long, List<String>>> mapConsoles = new TreeMap<>();
-         ListTag scripts = compound.getList("Scripts", 10);
+         ListTag scripts = compound.getListOrEmpty("Scripts");
          for (int i = 0; i < scripts.size(); i++) {
-            CompoundTag scriptNbt = scripts.getCompound(i);
+            CompoundTag scriptNbt = scripts.getCompoundOrEmpty(i);
             // Script
-            if (scriptNbt.contains("Script", 8)) { mapScripts.put(i, Util.instance.getStringData(scriptNbt.getString("Script"))); }
+            if (scriptNbt.contains("Script")) { mapScripts.put(i, Util.instance.getStringData(scriptNbt.getStringOr("Script", ""))); }
             else {
                mapScripts.put(i, new ArrayList<>());
-               ListTag list = scriptNbt.getList("Script", 8);
-               for (int k = 0; k < list.size(); k++) { mapScripts.get(i).add(list.getString(k)); }
+               ListTag list = scriptNbt.getListOrEmpty("Script");
+               for (int k = 0; k < list.size(); k++) { mapScripts.get(i).add(list.getStringOr(k, "")); }
             }
             scriptNbt.put("Script", new ListTag());
             // Console
-            ListTag consoles = scriptNbt.getList("Console", 10);
+            ListTag consoles = scriptNbt.getListOrEmpty("Console");
             for (int j = 0; j < consoles.size(); j++) {
                if (!mapConsoles.containsKey(i)) { mapConsoles.put(i, new LinkedHashMap<>()); }
-               CompoundTag errorNbt = consoles.getCompound(j);
-               long time = errorNbt.getLong("Long");
-               if (errorNbt.contains("String", 8)) {
-                  mapConsoles.get(i).put(time, Util.instance.getStringData(errorNbt.getString("String")));
+               CompoundTag errorNbt = consoles.getCompoundOrEmpty(j);
+               long time = errorNbt.getLongOr("Long", 0L);
+               if (errorNbt.contains("String")) {
+                  mapConsoles.get(i).put(time, Util.instance.getStringData(errorNbt.getStringOr("String", "")));
                }
                else {
                   mapConsoles.get(i).put(time, new ArrayList<>());
-                  ListTag list = errorNbt.getList("String", 8);
-                  for (int k = 0; k < list.size(); k++) { mapConsoles.get(i).get(time).add(list.getString(k)); }
+                  ListTag list = errorNbt.getListOrEmpty("String");
+                  for (int k = 0; k < list.size(); k++) { mapConsoles.get(i).get(time).add(list.getStringOr(k, "")); }
                }
                errorNbt.put("String", new ListTag());
             }

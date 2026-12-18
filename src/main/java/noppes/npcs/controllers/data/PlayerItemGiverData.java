@@ -15,8 +15,8 @@ public class PlayerItemGiverData implements IPlayerData {
    public void load(CompoundTag compound) {
       chained.clear();
       itemGivers.clear();
-      chained.putAll(NBTTags.getIntegerIntegerMap(compound.getList("ItemGiverChained", 10)));
-      itemGivers.putAll(NBTTags.getIntegerLongMap(compound.getList("ItemGiversList", 10)));
+      chained.putAll(NBTTags.getIntegerIntegerMap(compound.getListOrEmpty("ItemGiverChained")));
+      itemGivers.putAll(NBTTags.getIntegerLongMap(compound.getListOrEmpty("ItemGiversList")));
    }
 
    @Override

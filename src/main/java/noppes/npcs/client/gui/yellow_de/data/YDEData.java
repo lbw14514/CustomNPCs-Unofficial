@@ -20,10 +20,10 @@ public class YDEData {
     public final List<YDELink> links = new ArrayList<>();
 
     public void load(CompoundTag compound) {
-        ListTag listNodes = compound.getList("Nodes", 10);
+        ListTag listNodes = compound.getListOrEmpty("Nodes");
         for (int i = 0; i < listNodes.size(); i++) {
-            CompoundTag nbt = listNodes.getCompound(i);
-            YDENode node = switch (EnumYDEType.values()[ValueUtil.onlyPositiveInt(nbt.getInt("Type"), EnumYDEType.values().length)]) {
+            CompoundTag nbt = listNodes.getCompoundOrEmpty(i);
+            YDENode node = switch (EnumYDEType.values()[ValueUtil.onlyPositiveInt(nbt.getIntOr("Type", 0), EnumYDEType.values().length)]) {
                 case CATEGORY -> new YDECategory(this, -1, "");
                 case NPC -> new YDENpc(this, -1, "", null);
                 case OPTION -> new YDEOption(this, -1, "", -1, new DialogOption());
@@ -32,15 +32,15 @@ public class YDEData {
                 default -> new YDEDialog(this, -1, "", -1);
             };
             try {
-                node.load(listNodes.getCompound(i));
+                node.load(listNodes.getCompoundOrEmpty(i));
                 nodes.put(node.id, node);
             }
             catch (Exception e) { LogWriter.error(e); }
         }
-        ListTag listLinks = compound.getList("Links", 10);
+        ListTag listLinks = compound.getListOrEmpty("Links");
         for (int i = 0; i < listLinks.size(); i++) {
             YDELink link = new YDELink(0, 0, EnumYDEType.DIALOG);
-            link.load(listLinks.getCompound(i));
+            link.load(listLinks.getCompoundOrEmpty(i));
             links.add(link);
         }
     }

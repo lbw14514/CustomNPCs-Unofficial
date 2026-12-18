@@ -54,7 +54,7 @@ public class CustomBlock extends Block implements ICustomElement {
             double[] v = new double[] { 0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D };
             for (int i = 0; i < 6; i++) {
                 double s = i < 3 ? 0.0d : 1.0d;
-                if (i < tagList.size()) { s = tagList.getDouble(i); }
+                if (i < tagList.size()) { s = tagList.getDoubleOr(i, 0.0d); }
                 v[i] = s;
             }
             FULL_BLOCK_AABB = Shapes.create(new AABB(v[0], v[1], v[2], v[3], v[4], v[5]));
@@ -117,7 +117,7 @@ public class CustomBlock extends Block implements ICustomElement {
     @Override
     @SuppressWarnings("deprecation")
     public @Nonnull VoxelShape getCollisionShape(@Nonnull BlockState blockState, @Nonnull BlockGetter level, @Nonnull BlockPos pos, @Nonnull CollisionContext context) {
-        if (nbtData.getBoolean("IsPassable")) { return Shapes.empty(); }
+        if (nbtData.getBooleanOr("IsPassable", false)) { return Shapes.empty(); }
         if (FACING != null) {
             return switch (blockState.getValue(FACING)) {
                 case EAST -> EAST_BLOCK_AABB;
@@ -131,31 +131,31 @@ public class CustomBlock extends Block implements ICustomElement {
 
     @Override
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity) {
-        return nbtData.contains("IsLadder", 1) ? nbtData.getBoolean("IsLadder") : super.isLadder(state, level, pos, entity);
+        return nbtData.contains("IsLadder") ? nbtData.getBooleanOr("IsLadder", false) : super.isLadder(state, level, pos, entity);
     }
 
     @Override
     public boolean isValidSpawn(BlockState state, BlockGetter level, BlockPos pos, SpawnPlacements.Type type, @javax.annotation.Nullable EntityType<?> entityType) {
-        return nbtData.contains("IsValidSpawn", 1) ? nbtData.getBoolean("IsValidSpawn") : super.isValidSpawn(state, level, pos, type, entityType);
+        return nbtData.contains("IsValidSpawn") ? nbtData.getBooleanOr("IsValidSpawn", false) : super.isValidSpawn(state, level, pos, type, entityType);
     }
 
     @Override
     protected void createBlockStateDefinition(@Nonnull StateDefinition.Builder<Block, BlockState> stateDefinition) {
-        if (CustomBlocks.registryNbt.contains("Property", 10)) {
-            CompoundTag nbtProperty = CustomBlocks.registryNbt.getCompound("Property");
-            switch (nbtProperty.getByte("Type")) {
+        if (CustomBlocks.registryNbt.contains("Property")) {
+            CompoundTag nbtProperty = CustomBlocks.registryNbt.getCompoundOrEmpty("Property");
+            switch (nbtProperty.getByteOr("Type", (byte) 0)) {
                 case (byte) 1: {
-                    BO = BooleanProperty.create(nbtProperty.getString("Name"));
+                    BO = BooleanProperty.create(nbtProperty.getStringOr("Name", ""));
                     stateDefinition.add(BO);
                     break;
                 }
                 case (byte) 3: {
-                    INT = IntegerProperty.create(nbtProperty.getString("Name"), nbtProperty.getInt("Min"), nbtProperty.getInt("Max"));
+                    INT = IntegerProperty.create(nbtProperty.getStringOr("Name", ""), nbtProperty.getIntOr("Min", 0), nbtProperty.getIntOr("Max", 0));
                     stateDefinition.add(INT);
                     break;
                 }
                 case (byte) 4: {
-                    FACING = DirectionProperty.create(nbtProperty.getString("Name"), Direction.Plane.HORIZONTAL);
+                    FACING = DirectionProperty.create(nbtProperty.getStringOr("Name", ""), Direction.Plane.HORIZONTAL);
                     stateDefinition.add(FACING);
                     break;
                 }
@@ -166,18 +166,18 @@ public class CustomBlock extends Block implements ICustomElement {
     public boolean hasProperty() { return BO != null || INT != null || FACING != null; }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("BlockType", 1)) { return nbtData.getByte("BlockType"); }
+        if (nbtData.contains("BlockType")) { return nbtData.getByteOr("BlockType", (byte) 0); }
         return 2;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

@@ -175,7 +175,7 @@ public class NoppesUtil {
          Map<File, BufferedImage> textures = new HashMap<>();
          File texture = new File(texturesDir, name + ".png");
          float offsetColor = rnd.nextFloat();
-         if (customitem.getCustomNbt().getBoolean("IsOBJModel")) {
+         if (customitem.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
             if (!texture.exists()) {
                textures.put(texture, getBufferImageOffset(getBufferedImage("ba.png", 16, 16), offsetColor));
             }
@@ -201,7 +201,7 @@ public class NoppesUtil {
                   String slot = "helmet";
                   if (customitem instanceof CustomArmor armor) { slot = armor.getType().getName().toLowerCase(); }
                   // Models
-                  if (nbtData.contains("OBJData", 10)) {
+                  if (nbtData.contains("OBJData")) {
                      File armorObjFile = new File(armorDir, name + ".png");
                      if (!armorObjFile.exists()) {
                         textures.put(armorObjFile, getBufferImageOffset(getBufferedImage("am_i.png", 256, 256), offsetColor));
@@ -261,8 +261,8 @@ public class NoppesUtil {
                      textures.put(texture, getBufferImageOffset(getBufferedImage("fr_0.png", 16, 16), offsetColor));
                      textures.put(castFile, getBufferImageOffset(getBufferedImage("fr_1.png", 16, 16), offsetColor));
                   }
-                  if (isExample || nbtData.contains("FishingHookTexture", 8)) {
-                     File hookTextureFile = new File(textEntityDir, nbtData.getString("FishingHookTexture") + ".png");
+                  if (isExample || nbtData.contains("FishingHookTexture")) {
+                     File hookTextureFile = new File(textEntityDir, nbtData.getStringOr("FishingHookTexture", "") + ".png");
                      if (!hookTextureFile.exists()) {
                         textures.put(hookTextureFile, getBufferImageOffset(getBufferedImage("frt.png", 16, 16), offsetColor));
                      }
@@ -330,7 +330,7 @@ public class NoppesUtil {
          Map<File, BufferedImage> textures = new HashMap<>();
          BufferedImage bb = getBufferedImage("bb.png", 16, 16);
          float offsetColor = rnd.nextFloat();
-         if (customblock.getCustomNbt().getBoolean("IsOBJModel")) {
+         if (customblock.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
             File textureFile = new File(textBlocksDir, name + ".png");
             File topFile = new File(textBlocksDir, name + "_top.png");
             if (!textureFile.exists() || !topFile.exists()) {
@@ -357,7 +357,7 @@ public class NoppesUtil {
                      Util.instance.saveFile(flowMCmetaFile, NoppesUtilServer.getDataFile("wmf.dat", fileName, name));
                      // images
                      ICustomElement element = CustomBlocks.customfluid.get(CustomNpcs.MODID + ":custom_fluid_" + name);
-                     int tint = customblock.getCustomNbt().getCompound("FluidType").getInteger("tintColor");
+                     int tint = customblock.getCustomNbt().getCompoundOrEmpty("FluidType").getInteger("tintColor");
                      if (element instanceof CustomFluid fluid && fluid.getBlock() != null) { tint = fluid.getFluidType().getTintColor(); }
                      textures.put(textureFile, getBufferImageTint(getBufferedImage("wo.png", 8, 8), tint));
                      textures.put(flowFile, getBufferedImage("wf.png", 32, 512));
@@ -455,8 +455,8 @@ public class NoppesUtil {
                         }
                      }
                      else if (block.INT != null) {
-                        CompoundTag data = block.getCustomNbt().getMCNBT().getCompound("Property");
-                        for (int i = data.getInt("Min"); i <= data.getInt("Max"); i++) {
+                        CompoundTag data = block.getCustomNbt().getMCNBT().getCompoundOrEmpty("Property");
+                        for (int i = data.getIntOr("Min", 0); i <= data.getIntOr("Max", 0); i++) {
                            File textureFile = new File(textBlocksDir, name + "_" + i + ".png");
                            if (!textureFile.exists()) { textures.put(textureFile, getBufferImageOffset(bb, 0.15f + 0.85f * rnd.nextFloat())); }
                         }
@@ -511,8 +511,8 @@ public class NoppesUtil {
       File modelDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/particle");
       File texturesDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/textures/particle");
       if ((texturesDir.exists() || texturesDir.mkdirs()) && (modelDir.exists() || modelDir.mkdirs())) {
-         if (customparticle.nbtData.contains("OBJModel", 8)) {
-            name = customparticle.nbtData.getString("OBJModel");
+         if (customparticle.nbtData.contains("OBJModel")) {
+            name = customparticle.nbtData.getStringOr("OBJModel", "");
             File modelFile = new File(modelDir, name + ".obj");
             File mtlFile = new File(modelDir, name + ".mtl");
             if (!modelFile.exists() || !mtlFile.exists()) {

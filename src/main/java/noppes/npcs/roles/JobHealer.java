@@ -46,17 +46,17 @@ public class JobHealer extends JobInterface implements IJobHealer {
       super.load(compound);
       type = JobType.HEALER;
       effects.clear();
-      if (compound.contains("HealerData", 9)) {
-         for (int i = 0; i < compound.getList("HealerData", 10).size(); i++) {
-            HealerSettings hs = new HealerSettings(compound.getList("HealerData", 10).getCompound(i));
+      if (compound.contains("HealerData")) {
+         for (int i = 0; i < compound.getListOrEmpty("HealerData").size(); i++) {
+            HealerSettings hs = new HealerSettings(compound.getListOrEmpty("HealerData").getCompoundOrEmpty(i));
             effects.put(hs.id, hs);
          }
       }
-      else if (compound.contains("HealerRange", 3)) { // OLD
-         int range = compound.getInt("HealerRange");
-         int speed = ValueUtil.correctInt(compound.getInt("HealerSpeed"), 10, Integer.MAX_VALUE);
-         byte type = compound.getByte("HealerType");
-         HashMap<Integer, Integer> oldMap = NBTTags.getIntegerIntegerMap(compound.getList("BeaconEffects", 10));
+      else if (compound.contains("HealerRange")) { // OLD
+         int range = compound.getIntOr("HealerRange", 0);
+         int speed = ValueUtil.correctInt(compound.getIntOr("HealerSpeed", 0), 10, Integer.MAX_VALUE);
+         byte type = compound.getByteOr("HealerType", (byte) 0);
+         HashMap<Integer, Integer> oldMap = NBTTags.getIntegerIntegerMap(compound.getListOrEmpty("BeaconEffects"));
          for (int id : oldMap.keySet()) {
             HealerSettings hs = new HealerSettings(id, range, speed, oldMap.get(id), type);
             effects.put(hs.id, hs);

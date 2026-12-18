@@ -82,12 +82,12 @@ public class CustomGuiTimerWrapper extends CustomGuiComponentWrapper implements 
     @Override
     public CustomGuiComponentWrapper fromNBT(CompoundTag compound) {
         super.fromNBT(compound);
-        color = compound.getInt("color");
-        start = compound.getLong("start");
-        now = compound.getLong("now");
-        end = compound.getLong("end");
-        scale = compound.getFloat("scale");
-        reverse = compound.getBoolean("reverse");
+        color = compound.getIntOr("color", 0);
+        start = compound.getLongOr("start", 0L);
+        now = compound.getLongOr("now", 0L);
+        end = compound.getLongOr("end", 0L);
+        scale = compound.getFloatOr("scale", 0.0f);
+        reverse = compound.getBooleanOr("reverse", false);
         return this;
     }
 

@@ -258,7 +258,7 @@ public class GuiNpcDisplay
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("MarkovGeneratorId", 3)) {
+      if (compound.contains("MarkovGeneratorId")) {
          display.load(compound);
          init();
       }

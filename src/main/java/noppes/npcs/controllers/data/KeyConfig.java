@@ -29,10 +29,10 @@ public class KeyConfig implements IKeySetting {
     }
 
     public void load(CompoundTag nbtKey) {
-        name = nbtKey.getString("Name");
-        category = nbtKey.getString("Category");
-        id = nbtKey.getInt("ID");
-        keyId = nbtKey.getInt("KeyID");
+        name = nbtKey.getStringOr("Name", "");
+        category = nbtKey.getStringOr("Category", "");
+        id = nbtKey.getIntOr("ID", 0);
+        keyId = nbtKey.getIntOr("KeyID", 0);
         if (keyId < 0) { keyId *= -1; }
         if (keyId < InputConstants.KEY_1 ||
                 keyId == InputConstants.KEY_RCONTROL || keyId == InputConstants.KEY_LCONTROL ||
@@ -40,7 +40,7 @@ public class KeyConfig implements IKeySetting {
                 keyId == InputConstants.KEY_RALT || keyId == InputConstants.KEY_LALT) {
             keyId = InputConstants.KEY_Z;
         }
-        modifer = nbtKey.getInt("ModiferType") % 4;
+        modifer = nbtKey.getIntOr("ModiferType", 0) % 4;
         if (modifer < 0) { modifer *= -1; }
     }
 

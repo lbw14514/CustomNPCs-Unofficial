@@ -14,7 +14,7 @@ import noppes.npcs.util.Util;
 public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
 
    public static CustomGuiComponentWrapper createFromNBT(CompoundTag nbt) {
-      return switch (nbt.getInt("type")) {
+      return switch (nbt.getIntOr("type", 0)) {
          case 0 -> (new CustomGuiButtonWrapper()).fromNBT(nbt);
          case 1 -> (new CustomGuiLabelWrapper()).fromNBT(nbt);
          case 2 -> (new CustomGuiTexturedRectWrapper()).fromNBT(nbt);
@@ -172,16 +172,16 @@ public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
    }
 
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
-      setId(nbt.getInt("id"));
-      setEnabled(nbt.getBoolean("enabled"));
-      setVisible(nbt.getBoolean("visible"));
+      setId(nbt.getIntOr("id", 0));
+      setEnabled(nbt.getBooleanOr("enabled", false));
+      setVisible(nbt.getBooleanOr("visible", false));
       uniqueId = nbt.getUUID("uniqueId");
-      setPos(nbt.getIntArray("pos")[0], nbt.getIntArray("pos")[1]);
-      setSize(nbt.getIntArray("size")[0], nbt.getIntArray("size")[1]);
+      setPos(nbt.getIntArray("pos").orElse(new int[0])[0], nbt.getIntArray("pos").orElse(new int[0])[1]);
+      setSize(nbt.getIntArray("size").orElse(new int[0])[0], nbt.getIntArray("size").orElse(new int[0])[1]);
       hoverText.clear();
-      if (nbt.contains("hover", 9)) {
-         ListTag list = nbt.getList("hover", 8);
-         for (int i = 0; i < list.size(); ++i) { hoverText.add(Component.Serializer.fromJson(list.getString(i))); }
+      if (nbt.contains("hover")) {
+         ListTag list = nbt.getListOrEmpty("hover");
+         for (int i = 0; i < list.size(); ++i) { hoverText.add(Component.Serializer.fromJson(list.getStringOr(i, ""))); }
       }
       return this;
    }

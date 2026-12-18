@@ -230,9 +230,9 @@ public class GuiNpcAdvanced extends GuiNPCInterface2 implements IGuiData {
             case FARMER -> NoppesUtil.openGUI(player, new GuiJobFarmer(npc));
          }
       }
-      else if (compound.contains("NpcInteractLines", 10)) { npc.advanced.load(compound); }
-      else if (compound.contains("NpcInv", 9)) { npc.inventory.load(compound); }
-      else if (compound.contains("MovementType", 3)) { ais.load(compound); }
+      else if (compound.contains("NpcInteractLines")) { npc.advanced.load(compound); }
+      else if (compound.contains("NpcInv")) { npc.inventory.load(compound); }
+      else if (compound.contains("MovementType")) { ais.load(compound); }
       init();
    }
 

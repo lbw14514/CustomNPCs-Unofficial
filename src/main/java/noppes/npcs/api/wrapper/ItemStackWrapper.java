@@ -101,12 +101,12 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
       if (slot >= -1 && slot <= 5) {
          CompoundTag compound = item.getTag();
          if (compound == null) { item.setTag(compound = new CompoundTag()); }
-         ListTag tagList = compound.getList("AttributeModifiers", 10);
+         ListTag tagList = compound.getListOrEmpty("AttributeModifiers");
          ListTag newList = new ListTag();
          UUID uuid = null;
          for(int i = 0; i < tagList.size(); ++i) {
-            CompoundTag c = tagList.getCompound(i);
-            if (!c.getString("AttributeName").equals(name)) { newList.add(c); }
+            CompoundTag c = tagList.getCompoundOrEmpty(i);
+            if (!c.getStringOr("AttributeName", "").equals(name)) { newList.add(c); }
             else { uuid = c.getUUID("UUID"); }
          }
          if (value != 0.0D) {
@@ -140,10 +140,10 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    public boolean hasAttribute(String name) {
       CompoundTag compound = item.getTag();
       if (compound != null) {
-         ListTag tagList = compound.getList("AttributeModifiers", 10);
+         ListTag tagList = compound.getListOrEmpty("AttributeModifiers");
          for (int i = 0; i < tagList.size(); ++i) {
-            CompoundTag c = tagList.getCompound(i);
-            if (c.getString("AttributeName").equals(name)) { return true; }
+            CompoundTag c = tagList.getCompoundOrEmpty(i);
+            if (c.getStringOr("AttributeName", "").equals(name)) { return true; }
          }
       }
       return false;
@@ -166,8 +166,8 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
       if (!isEnchanted()) { return false; }
       ListTag list = item.getEnchantmentTags();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag compound = list.getCompound(i);
-         if (compound.getString("id").equalsIgnoreCase(id)) { return true; }
+         CompoundTag compound = list.getCompoundOrEmpty(i);
+         if (compound.getStringOr("id", "").equalsIgnoreCase(id)) { return true; }
       }
       return false;
    }
@@ -180,8 +180,8 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
       ListTag list = item.getEnchantmentTags();
       ListTag newList = new ListTag();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag compound = list.getCompound(i);
-         if (!compound.getString("id").equalsIgnoreCase(id)) { newList.add(compound); }
+         CompoundTag compound = list.getCompoundOrEmpty(i);
+         if (!compound.getStringOr("id", "").equalsIgnoreCase(id)) { newList.add(compound); }
       }
       if (list.size() == newList.size()) { return false; }
       CompoundTag compound = item.getTag();
@@ -340,10 +340,10 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    public String[] getLore() {
       CompoundTag compound = item.getTagElement("display");
       if (compound != null && compound.getTagType("Lore") == 9) {
-         ListTag tagList = compound.getList("Lore", 8);
+         ListTag tagList = compound.getListOrEmpty("Lore");
          if (tagList.isEmpty()) { return new String[0]; }
          List<String> lore = new ArrayList<>();
-         for(int i = 0; i < tagList.size(); ++i) { lore.add(tagList.getString(i)); }
+         for(int i = 0; i < tagList.size(); ++i) { lore.add(tagList.getStringOr(i, "")); }
          return lore.toArray(new String[0]);
       }
       return new String[0];
@@ -390,7 +390,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    public void setMCNbt(CompoundTag compound) {
       if (storeddata == null) { return; }
       if (compound == null) { storeddata.clear(); }
-      else { storeddata.setNbt(compound.getCompound("StoredData")); }
+      else { storeddata.setNbt(compound.getCompoundOrEmpty("StoredData")); }
    }
 
    @Override

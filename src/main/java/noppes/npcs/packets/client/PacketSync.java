@@ -54,10 +54,10 @@ public class PacketSync extends PacketBasic {
       PlayerData pd = PlayerData.get(player);
       switch (type) {
          case 1: {
-            ListTag list = data.getList("Data", 10);
+            ListTag list = data.getListOrEmpty("Data");
             for(int i = 0; i < list.size(); ++i) {
                Faction faction = new Faction();
-               faction.load(list.getCompound(i));
+               faction.load(list.getCompoundOrEmpty(i));
                FactionController.instance.factionsSync.put(faction.id, faction);
             }
             if (syncEnd) {
@@ -74,8 +74,8 @@ public class PacketSync extends PacketBasic {
          case 3: {
             if (!data.isEmpty()) {
                QuestCategory category;
-               if (QuestController.instance.categoriesSync.containsKey(data.getInt("Slot"))) {
-                  category = QuestController.instance.categoriesSync.get(data.getInt("Slot"));
+               if (QuestController.instance.categoriesSync.containsKey(data.getIntOr("Slot", 0))) {
+                  category = QuestController.instance.categoriesSync.get(data.getIntOr("Slot", 0));
                }
                else { category = new QuestCategory(); }
                category.load(data);
@@ -102,8 +102,8 @@ public class PacketSync extends PacketBasic {
          case 5: {
             if (!data.isEmpty()) {
                DialogCategory category;
-               if (DialogController.instance.categoriesSync.containsKey(data.getInt("Slot"))) {
-                  category = DialogController.instance.categoriesSync.get(data.getInt("Slot"));
+               if (DialogController.instance.categoriesSync.containsKey(data.getIntOr("Slot", 0))) {
+                  category = DialogController.instance.categoriesSync.get(data.getIntOr("Slot", 0));
                }
                else { category = new DialogCategory(); }
                category.load(data);

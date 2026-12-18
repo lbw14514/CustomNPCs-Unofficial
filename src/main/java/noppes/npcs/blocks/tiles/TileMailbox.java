@@ -23,7 +23,7 @@ public class TileMailbox extends TileNpcEntity {
    @Override
    public void load(@Nonnull CompoundTag compound) {
       super.load(compound);
-      type = compound.getInt("Type");
+      type = compound.getIntOr("Type", 0);
    }
 
    @Override

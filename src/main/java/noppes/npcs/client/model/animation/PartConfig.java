@@ -104,12 +104,12 @@ public class PartConfig implements IAnimationPart {
     }
 
     public void load(CompoundTag compound) {
-        int v = compound.getInt("v");
+        int v = compound.getIntOr("v", 0);
         float pi = (float) Math.PI;
         for (int i = 0; i < 5; i++) {
-            float valueR = compound.getList("Rotation", 5).getFloat(i);
-            float valueO = compound.getList("Offset", 5).getFloat(i);
-            float valueS = compound.getList("Scale", 5).getFloat(i);
+            float valueR = compound.getListOrEmpty("Rotation").getFloatOr(i, 0.0f);
+            float valueO = compound.getListOrEmpty("Offset").getFloatOr(i, 0.0f);
+            float valueS = compound.getListOrEmpty("Scale").getFloatOr(i, 0.0f);
             try {
                 float corr = (float) Math.PI / (i == 4 ? 2.0f : 1.0f);
                 if (v == 0) { rotation[i] = ValueUtil.correctFloat((2.0f * pi * valueR - pi) / (i == 4 ? 2.0f : 1.0f), -corr, corr); }
@@ -126,13 +126,13 @@ public class PartConfig implements IAnimationPart {
                 else { scale[i] = ValueUtil.correctFloat(valueS, 0.0f, 5.0f); }
             } catch (Exception e) { LogWriter.error(e); }
         }
-        id = compound.getInt("Part");
-        if (compound.contains("Disabled", 1)) { disable = compound.getBoolean("Disabled"); }
-        if (compound.contains("Show", 1)) { show = compound.getBoolean("Show"); }
-        if (compound.contains("Name", 8)) { name = compound.getString("Name"); }
+        id = compound.getIntOr("Part", 0);
+        if (compound.contains("Disabled")) { disable = compound.getBooleanOr("Disabled", false); }
+        if (compound.contains("Show")) { show = compound.getBooleanOr("Show", false); }
+        if (compound.contains("Name")) { name = compound.getStringOr("Name", ""); }
         setMainName();
-        if (compound.contains("Type", 3)) {
-            int t = compound.getInt("Type");
+        if (compound.contains("Type")) {
+            int t = compound.getIntOr("Type", 0);
             if (t < 0) { t *= -1; }
             type = EnumParts.values()[t % EnumParts.values().length];
         }

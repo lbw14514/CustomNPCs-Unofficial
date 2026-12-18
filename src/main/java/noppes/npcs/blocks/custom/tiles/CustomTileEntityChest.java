@@ -91,32 +91,32 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
         this.chestTexture = nbtData.isEmpty() ? null
                 : Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/chest/" + blockName + ".png");
 
-        if (nbtData.contains("Name", 8)) {
-            this.name = nbtData.getString("Name");
+        if (nbtData.contains("Name")) {
+            this.name = nbtData.getStringOr("Name", "");
         } else {
             this.name = "custom.chest." + blockName;
         }
 
-        if (nbtData.contains("GUIColor", 3)) {
-            this.guiColor = nbtData.getInt("GUIColor");
+        if (nbtData.contains("GUIColor")) {
+            this.guiColor = nbtData.getIntOr("GUIColor", 0);
         } else {
             this.guiColor = -1;
         }
 
-        if (nbtData.contains("GUIColor", 11)) {
+        if (nbtData.contains("GUIColor")) {
             this.guiColor = -1;
-            this.guiColorArr = nbtData.getIntArray("GUIColor");
+            this.guiColorArr = nbtData.getIntArray("GUIColor").orElse(new int[0]);
         } else {
             this.guiColorArr = null;
         }
 
-        int size = nbtData.contains("Size", 3) ? ValueUtil.correctInt(nbtData.getInt("Size"), 1, 189) : 9;
+        int size = nbtData.contains("Size") ? ValueUtil.correctInt(nbtData.getIntOr("Size", 0), 1, 189) : 9;
         this.items = NonNullList.withSize(size, ItemStack.EMPTY);
 
-        SoundEvent soundOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundOpen")));
+        SoundEvent soundOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getStringOr("SoundOpen", "")));
         this.sound_open = soundOpen != null ? soundOpen : SoundEvents.CHEST_OPEN;
 
-        SoundEvent soundClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundClose")));
+        SoundEvent soundClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getStringOr("SoundClose", "")));
         this.sound_close = soundClose != null ? soundClose : SoundEvents.CHEST_CLOSE;
     }
 
@@ -201,31 +201,31 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
     @Override
     public void load(@Nonnull CompoundTag compound) {
         super.load(compound);
-        if (!compound.contains("Items", 9)) { return; }
-        this.isChest = compound.getBoolean("IsChest");
+        if (!compound.contains("Items")) { return; }
+        this.isChest = compound.getBooleanOr("IsChest", false);
         this.guiColor = -1;
         this.guiColorArr = null;
-        this.name = compound.getString("CustomName");
+        this.name = compound.getStringOr("CustomName", "");
 
-        if (compound.contains("Texture", 8)) {
-            this.chestTexture = Identifier.parse(compound.getString("Texture"));
+        if (compound.contains("Texture")) {
+            this.chestTexture = Identifier.parse(compound.getStringOr("Texture", ""));
         } else {
             this.chestTexture = null;
         }
 
-        if (compound.contains("GUIColor", 11)) {
-            this.guiColorArr = compound.getIntArray("GUIColor");
-        } else if (compound.contains("GUIColor", 3)) {
-            this.guiColor = compound.getInt("GUIColor");
+        if (compound.contains("GUIColor")) {
+            this.guiColorArr = compound.getIntArray("GUIColor").orElse(new int[0]);
+        } else if (compound.contains("GUIColor")) {
+            this.guiColor = compound.getIntOr("GUIColor", 0);
         }
 
-        SoundEvent soundOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(compound.getString("SoundOpen")));
+        SoundEvent soundOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(compound.getStringOr("SoundOpen", "")));
         this.sound_open = soundOpen != null ? soundOpen : SoundEvents.CHEST_OPEN;
 
-        SoundEvent soundClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(compound.getString("SoundClose")));
+        SoundEvent soundClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(compound.getStringOr("SoundClose", "")));
         this.sound_close = soundClose != null ? soundClose : SoundEvents.CHEST_CLOSE;
 
-        int size = compound.contains("Size", 3) ? ValueUtil.correctInt(compound.getInt("Size"), 1, 189) : 9;
+        int size = compound.contains("Size") ? ValueUtil.correctInt(compound.getIntOr("Size", 0), 1, 189) : 9;
         if (size != items.size()) {
             items = NonNullList.withSize(size, ItemStack.EMPTY);
         }

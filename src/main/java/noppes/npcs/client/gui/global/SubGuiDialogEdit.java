@@ -261,9 +261,9 @@ public class SubGuiDialogEdit
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound != null && compound.contains("MinimumID", 3) && dialog.id != compound.getInt("MinimumID")) {
+      if (compound != null && compound.contains("MinimumID") && dialog.id != compound.getIntOr("MinimumID", 0)) {
          Packets.sendServer(new SPacketDialogRemove(dialog.id));
-         dialog.id = compound.getInt("MinimumID");
+         dialog.id = compound.getIntOr("MinimumID", 0);
          Packets.sendServer(new SPacketDialogSave(dialog.category.id, dialog.save(new CompoundTag())));
          init();
       }

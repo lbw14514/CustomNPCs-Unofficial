@@ -22,13 +22,13 @@ public class TransportCategory {
    }
 
    public void load(CompoundTag compound) {
-      id = compound.getInt("CategoryId");
-      title = compound.getString("CategoryTitle");
-      ListTag locs = compound.getList("CategoryLocations", 10);
+      id = compound.getIntOr("CategoryId", 0);
+      title = compound.getStringOr("CategoryTitle", "");
+      ListTag locs = compound.getListOrEmpty("CategoryLocations");
       if (!locs.isEmpty()) {
          for(int ii = 0; ii < locs.size(); ++ii) {
             TransportLocation location = new TransportLocation();
-            location.load(locs.getCompound(ii));
+            location.load(locs.getCompoundOrEmpty(ii));
             location.category = this;
             locations.put(location.id, location);
          }

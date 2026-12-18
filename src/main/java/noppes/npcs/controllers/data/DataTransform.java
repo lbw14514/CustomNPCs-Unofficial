@@ -66,16 +66,16 @@ public class DataTransform {
    }
 
    public void load(CompoundTag compound) {
-      isActive = compound.getBoolean("TransformIsActive");
+      isActive = compound.getBooleanOr("TransformIsActive", false);
       loadOptions(compound);
-      display = hasDisplay ? compound.getCompound("TransformDisplay") : getDisplay();
-      ai = hasAi ? compound.getCompound("TransformAI") : npc.ais.save(new CompoundTag());
-      advanced = hasAdvanced ? compound.getCompound("TransformAdvanced") : getAdvanced();
-      inv = hasInv ? compound.getCompound("TransformInv") : npc.inventory.save(new CompoundTag());
-      stats = hasStats ? compound.getCompound("TransformStats") : npc.stats.save(new CompoundTag());
-      job = hasJob ? compound.getCompound("TransformJob") : getJob();
-      role = hasRole ? compound.getCompound("TransformRole") : getRole();
-      animation = (hasAnimations ? compound.getCompound("TransformAnimations") : npc.animation.save(new CompoundTag()));
+      display = hasDisplay ? compound.getCompoundOrEmpty("TransformDisplay") : getDisplay();
+      ai = hasAi ? compound.getCompoundOrEmpty("TransformAI") : npc.ais.save(new CompoundTag());
+      advanced = hasAdvanced ? compound.getCompoundOrEmpty("TransformAdvanced") : getAdvanced();
+      inv = hasInv ? compound.getCompoundOrEmpty("TransformInv") : npc.inventory.save(new CompoundTag());
+      stats = hasStats ? compound.getCompoundOrEmpty("TransformStats") : npc.stats.save(new CompoundTag());
+      job = hasJob ? compound.getCompoundOrEmpty("TransformJob") : getJob();
+      role = hasRole ? compound.getCompoundOrEmpty("TransformRole") : getRole();
+      animation = (hasAnimations ? compound.getCompoundOrEmpty("TransformAnimations") : npc.animation.save(new CompoundTag()));
    }
 
    public void loadOptions(CompoundTag compound) {
@@ -87,14 +87,14 @@ public class DataTransform {
       boolean oldHasRole = hasRole;
       boolean oldHasJob = hasJob;
       boolean oldHasAnimations = hasAnimations;
-      hasDisplay = compound.getBoolean("TransformHasDisplay");
-      hasAi = compound.getBoolean("TransformHasAI");
-      hasAdvanced = compound.getBoolean("TransformHasAdvanced");
-      hasInv = compound.getBoolean("TransformHasInv");
-      hasStats = compound.getBoolean("TransformHasStats");
-      hasRole = compound.getBoolean("TransformHasRole");
-      hasJob = compound.getBoolean("TransformHasJob");
-      editingModus = compound.getBoolean("TransformEditingModus");
+      hasDisplay = compound.getBooleanOr("TransformHasDisplay", false);
+      hasAi = compound.getBooleanOr("TransformHasAI", false);
+      hasAdvanced = compound.getBooleanOr("TransformHasAdvanced", false);
+      hasInv = compound.getBooleanOr("TransformHasInv", false);
+      hasStats = compound.getBooleanOr("TransformHasStats", false);
+      hasRole = compound.getBooleanOr("TransformHasRole", false);
+      hasJob = compound.getBooleanOr("TransformHasJob", false);
+      editingModus = compound.getBooleanOr("TransformEditingModus", false);
       if (hasDisplay && !oldHasDisplay) { display = getDisplay(); }
       if (hasAi && !oldHasAi) { ai = npc.ais.save(new CompoundTag()); }
       if (hasStats && !oldHasStats) { stats = npc.stats.save(new CompoundTag()); }
@@ -164,7 +164,7 @@ public class DataTransform {
             compoundAdv = getDisplay();
             npc.display.load(NBTTags.nbtMerge(compoundAdv, display));
             if (npc instanceof EntityCustomNpc cNpc) {
-               cNpc.modelData.load(NBTTags.nbtMerge(compoundAdv.getCompound("ModelData"), display.getCompound("ModelData")));
+               cNpc.modelData.load(NBTTags.nbtMerge(compoundAdv.getCompoundOrEmpty("ModelData"), display.getCompoundOrEmpty("ModelData")));
             }
             display = compoundAdv;
          }

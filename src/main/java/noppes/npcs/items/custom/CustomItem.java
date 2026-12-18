@@ -42,42 +42,42 @@ public class CustomItem extends Item implements ICustomElement {
         super(properties);
         nbtData = nbtItem;
 
-        if (nbtItem.contains("SpeedAttack", 6)) { attackSpeed = nbtItem.getDouble("SpeedAttack"); }
+        if (nbtItem.contains("SpeedAttack")) { attackSpeed = nbtItem.getDoubleOr("SpeedAttack", 0.0d); }
         else { attackSpeed = -2.4d; }
-        if (nbtItem.contains("EntityDamage", 6)) { attackDamage = nbtItem.getDouble("EntityDamage"); }
+        if (nbtItem.contains("EntityDamage")) { attackDamage = nbtItem.getDoubleOr("EntityDamage", 0.0d); }
         else { attackDamage = 0.0f; }
 
-        if (nbtItem.contains("CollectionBlocks", 9)) {
-            ListTag list = nbtItem.getList("CollectionBlocks", 10);
+        if (nbtItem.contains("CollectionBlocks")) {
+            ListTag list = nbtItem.getListOrEmpty("CollectionBlocks");
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbt = list.getCompound(i);
-                if (nbt.contains("Name", 8)) {
-                    Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getString("Name")));
-                    if (block != null && nbt.contains("Speed", 5)) {
-                        collectionBlocks.put(block, nbt.getFloat("Speed"));
+                CompoundTag nbt = list.getCompoundOrEmpty(i);
+                if (nbt.contains("Name")) {
+                    Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getStringOr("Name", "")));
+                    if (block != null && nbt.contains("Speed")) {
+                        collectionBlocks.put(block, nbt.getFloatOr("Speed", 0.0f));
                     }
                 }
             }
         }
-        if (nbtItem.contains("CollectionBlockTags", 9)) {
-            ListTag list = nbtItem.getList("CollectionBlockTags", 10);
+        if (nbtItem.contains("CollectionBlockTags")) {
+            ListTag list = nbtItem.getListOrEmpty("CollectionBlockTags");
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbt = list.getCompound(i);
-                if (nbt.contains("Name", 8) && nbt.contains("Speed", 5)) {
-                    collectionBlockTags.put(TagKey.create(Registries.BLOCK, Identifier.parse(nbt.getString("Name"))),
-                            nbt.getFloat("Speed"));
+                CompoundTag nbt = list.getCompoundOrEmpty(i);
+                if (nbt.contains("Name") && nbt.contains("Speed")) {
+                    collectionBlockTags.put(TagKey.create(Registries.BLOCK, Identifier.parse(nbt.getStringOr("Name", ""))),
+                            nbt.getFloatOr("Speed", 0.0f));
                 }
             }
         }
-        if (nbtItem.contains("Enchantability", 3)) { enchantability = nbtItem.getInt("Enchantability"); }
+        if (nbtItem.contains("Enchantability")) { enchantability = nbtItem.getIntOr("Enchantability", 0); }
         else { enchantability = 10; }
-        if (nbtItem.contains("RepairItem", 10)) { repairItemStack = ItemStack.of(nbtItem.getCompound("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = ItemStack.EMPTY; }
 
         if (attackDamage > 0.0d) {
             ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
             builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", attackDamage, AttributeModifier.Operation.ADDITION));
-            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", nbtItem.contains("SpeedAttack", 6) ? (float) nbtItem.getDouble("SpeedAttack") : -2.4f, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", nbtItem.contains("SpeedAttack") ? (float) nbtItem.getDoubleOr("SpeedAttack", 0.0d) : -2.4f, AttributeModifier.Operation.ADDITION));
             defaultModifiers = builder.build();
         }
         else { defaultModifiers = ImmutableMultimap.of(); }
@@ -124,18 +124,18 @@ public class CustomItem extends Item implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 0;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

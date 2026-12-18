@@ -47,11 +47,11 @@ public class TileBorder extends TileNpcEntity implements Predicate<Entity> {
    }
 
    public void readExtraNBT(CompoundTag compound) {
-      availability.load(compound.getCompound("BorderAvailability"));
-      rotation = compound.getInt("BorderRotation");
-      height = compound.getInt("BorderHeight");
-      message = compound.getString("BorderMessage");
-      creative = compound.getBoolean("Bordercreative");
+      availability.load(compound.getCompoundOrEmpty("BorderAvailability"));
+      rotation = compound.getIntOr("BorderRotation", 0);
+      height = compound.getIntOr("BorderHeight", 0);
+      message = compound.getStringOr("BorderMessage", "");
+      creative = compound.getBooleanOr("Bordercreative", false);
    }
 
    @Override
@@ -108,8 +108,8 @@ public class TileBorder extends TileNpcEntity implements Predicate<Entity> {
    }
 
    public void handleUpdateTag(CompoundTag compound) {
-      rotation = compound.getInt("Rotation");
-      height = compound.getInt("Height");
+      rotation = compound.getIntOr("Rotation", 0);
+      height = compound.getIntOr("Height", 0);
    }
 
    public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

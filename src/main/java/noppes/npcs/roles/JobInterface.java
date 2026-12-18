@@ -91,7 +91,7 @@ public abstract class JobInterface implements INPCJob {
    }
 
    // New from Unofficial (BetaZavr)
-   public void load(CompoundTag compound) { type = JobType.get(compound.getInt("Type")); }
+   public void load(CompoundTag compound) { type = JobType.get(compound.getIntOr("Type", 0)); }
 
    public CompoundTag save(CompoundTag compound) {
       compound.putInt("Type", type.get());

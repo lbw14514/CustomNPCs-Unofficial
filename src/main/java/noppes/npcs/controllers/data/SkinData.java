@@ -57,36 +57,36 @@ public class SkinData implements IPlayerSkin {
         url = null;
         location = null;
         cacheResLoc = null;
-        type = switch (nbtSkin.getString("Type").toLowerCase()) {
+        type = switch (nbtSkin.getStringOr("Type", "").toLowerCase()) {
             case "cape" -> Type.CAPE;
             case "elytra" -> Type.ELYTRA;
             default -> Type.SKIN;
         };
-        CompoundTag composite = nbtSkin.getCompound("Composite");
-        gender = composite.getInt("gender");
-        body = composite.getInt("body");
-        bodyColor = composite.getInt("bodyColor");
-        hair = composite.getInt("hair");
-        hairColor = composite.getInt("hairColor");
-        face = composite.getInt("face");
-        eyesColor = composite.getInt("eyesColor");
-        legs = composite.getInt("leg");
-        jacket = composite.getInt("jacket");
-        shoes = composite.getInt("shoes");
+        CompoundTag composite = nbtSkin.getCompoundOrEmpty("Composite");
+        gender = composite.getIntOr("gender", 0);
+        body = composite.getIntOr("body", 0);
+        bodyColor = composite.getIntOr("bodyColor", 0);
+        hair = composite.getIntOr("hair", 0);
+        hairColor = composite.getIntOr("hairColor", 0);
+        face = composite.getIntOr("face", 0);
+        eyesColor = composite.getIntOr("eyesColor", 0);
+        legs = composite.getIntOr("leg", 0);
+        jacket = composite.getIntOr("jacket", 0);
+        shoes = composite.getIntOr("shoes", 0);
         peculiarities.clear();
-        peculiarities.addAll(Arrays.stream(composite.getIntArray("peculiarities")).boxed().toList());
-        if (nbtSkin.contains("CacheResLoc", 8)) { cacheResLoc = Identifier.parse(nbtSkin.getString("CacheResLoc")); }
-        if (nbtSkin.contains("Location", 8)) {
+        peculiarities.addAll(Arrays.stream(composite.getIntArray("peculiarities").orElse(new int[0])).boxed().toList());
+        if (nbtSkin.contains("CacheResLoc")) { cacheResLoc = Identifier.parse(nbtSkin.getStringOr("CacheResLoc", "")); }
+        if (nbtSkin.contains("Location")) {
             url = null;
-            location = Identifier.parse(nbtSkin.getString("Location"));
+            location = Identifier.parse(nbtSkin.getStringOr("Location", ""));
             cacheResLoc = null;
         }
-        if (nbtSkin.contains("URL", 8)) {
-            url = nbtSkin.getString("URL");
+        if (nbtSkin.contains("URL")) {
+            url = nbtSkin.getStringOr("URL", "");
             location = null;
             cacheResLoc = null;
         }
-        if (nbtSkin.contains("Default", 8)) { defaultSkin = Identifier.parse(nbtSkin.getString("Default")); }
+        if (nbtSkin.contains("Default")) { defaultSkin = Identifier.parse(nbtSkin.getStringOr("Default", "")); }
     }
 
     public CompoundTag save() {

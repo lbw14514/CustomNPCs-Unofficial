@@ -54,28 +54,28 @@ public class EmotionFrame
 
     public void readFromNBT(CompoundTag compound) {
         if (compound.isEmpty()) { return; }
-        id = compound.getInt("Part");
-        setSpeed(compound.getInt("Speed"));
-        setEndDelay(compound.getInt("EndDelay"));
-        smooth = compound.getBoolean("IsSmooth");
-        disable = compound.getBoolean("IsDisable");
-        blink = compound.getBoolean("IsBlink");
-        endBlink = compound.getBoolean("IsEndBlink");
-        rndMouth = compound.getBoolean("IsRandomMouth");
-        showMouth = compound.getBoolean("ShowMouth");
+        id = compound.getIntOr("Part", 0);
+        setSpeed(compound.getIntOr("Speed", 0));
+        setEndDelay(compound.getIntOr("EndDelay", 0));
+        smooth = compound.getBooleanOr("IsSmooth", false);
+        disable = compound.getBooleanOr("IsDisable", false);
+        blink = compound.getBooleanOr("IsBlink", false);
+        endBlink = compound.getBooleanOr("IsEndBlink", false);
+        rndMouth = compound.getBooleanOr("IsRandomMouth", false);
+        showMouth = compound.getBooleanOr("ShowMouth", false);
 
-        rotMouth = compound.getFloat("RotationMouth");
-        ListTag listRotEye = compound.getList("RotationEye", 5);
-        ListTag listOffEye = compound.getList("OffsetEye", 5);
-        ListTag listScEye = compound.getList("ScaleEye", 5);
-        ListTag listRotBrow = compound.getList("RotationBrow", 5);
-        ListTag listOffBrow = compound.getList("OffsetBrow", 5);
-        ListTag listScBrow = compound.getList("ScaleBrow", 5);
-        ListTag listRotPupil = compound.getList("RotationPupil", 5);
-        ListTag listOffPupil = compound.getList("OffsetPupil", 5);
-        ListTag listScPupil = compound.getList("ScalePupil", 5);
-        ListTag listOffMouth = compound.getList("OffsetMouth", 5);
-        ListTag listScMouth = compound.getList("ScaleMouth", 5);
+        rotMouth = compound.getFloatOr("RotationMouth", 0.0f);
+        ListTag listRotEye = compound.getListOrEmpty("RotationEye");
+        ListTag listOffEye = compound.getListOrEmpty("OffsetEye");
+        ListTag listScEye = compound.getListOrEmpty("ScaleEye");
+        ListTag listRotBrow = compound.getListOrEmpty("RotationBrow");
+        ListTag listOffBrow = compound.getListOrEmpty("OffsetBrow");
+        ListTag listScBrow = compound.getListOrEmpty("ScaleBrow");
+        ListTag listRotPupil = compound.getListOrEmpty("RotationPupil");
+        ListTag listOffPupil = compound.getListOrEmpty("OffsetPupil");
+        ListTag listScPupil = compound.getListOrEmpty("ScalePupil");
+        ListTag listOffMouth = compound.getListOrEmpty("OffsetMouth");
+        ListTag listScMouth = compound.getListOrEmpty("ScaleMouth");
 
         int max = listRotEye.size();
         if (max < listOffEye.size()) { max = listOffEye.size(); }
@@ -84,17 +84,17 @@ public class EmotionFrame
         if (max < offsetEye.length) { max = offsetEye.length; }
         if (max < scaleEye.length) { max = scaleEye.length; }
         for (int i = 0; i < max; i++) {
-            if (i < rotEye.length && i < listRotEye.size()) { rotEye[i] = listRotEye.getFloat(i); }
-            if (i < offsetEye.length && i < listOffEye.size()) { offsetEye[i] = listOffEye.getFloat(i); }
-            if (i < scaleEye.length && i < listScEye.size()) { scaleEye[i] = listScEye.getFloat(i); }
-            if (i < rotBrow.length && i < listRotBrow.size()) { rotBrow[i] = listRotBrow.getFloat(i); }
-            if (i < offsetBrow.length && i < listOffBrow.size()) { offsetBrow[i] = listOffBrow.getFloat(i); }
-            if (i < scaleBrow.length && i < listScBrow.size()) { scaleBrow[i] = listScBrow.getFloat(i); }
-            if (i < rotPupil.length && i < listRotPupil.size()) { rotPupil[i] = listRotPupil.getFloat(i); }
-            if (i < offsetPupil.length && i < listOffPupil.size()) { offsetPupil[i] = listOffPupil.getFloat(i); }
-            if (i < scalePupil.length && i < listScPupil.size()) { scalePupil[i] = listScPupil.getFloat(i); }
-            if (i < offsetMouth.length && i < listOffMouth.size()) { offsetMouth[i] = listOffMouth.getFloat(i); }
-            if (i < scaleMouth.length && i < listScMouth.size()) { scaleMouth[i] = listScMouth.getFloat(i); }
+            if (i < rotEye.length && i < listRotEye.size()) { rotEye[i] = listRotEye.getFloatOr(i, 0.0f); }
+            if (i < offsetEye.length && i < listOffEye.size()) { offsetEye[i] = listOffEye.getFloatOr(i, 0.0f); }
+            if (i < scaleEye.length && i < listScEye.size()) { scaleEye[i] = listScEye.getFloatOr(i, 0.0f); }
+            if (i < rotBrow.length && i < listRotBrow.size()) { rotBrow[i] = listRotBrow.getFloatOr(i, 0.0f); }
+            if (i < offsetBrow.length && i < listOffBrow.size()) { offsetBrow[i] = listOffBrow.getFloatOr(i, 0.0f); }
+            if (i < scaleBrow.length && i < listScBrow.size()) { scaleBrow[i] = listScBrow.getFloatOr(i, 0.0f); }
+            if (i < rotPupil.length && i < listRotPupil.size()) { rotPupil[i] = listRotPupil.getFloatOr(i, 0.0f); }
+            if (i < offsetPupil.length && i < listOffPupil.size()) { offsetPupil[i] = listOffPupil.getFloatOr(i, 0.0f); }
+            if (i < scalePupil.length && i < listScPupil.size()) { scalePupil[i] = listScPupil.getFloatOr(i, 0.0f); }
+            if (i < offsetMouth.length && i < listOffMouth.size()) { offsetMouth[i] = listOffMouth.getFloatOr(i, 0.0f); }
+            if (i < scaleMouth.length && i < listScMouth.size()) { scaleMouth[i] = listScMouth.getFloatOr(i, 0.0f); }
         }
 
     }

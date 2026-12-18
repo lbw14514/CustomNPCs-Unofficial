@@ -49,10 +49,10 @@ public class MarkupData {
     }
 
     public void setNBT(CompoundTag data) {
-        level = data.getInt("level");
-        xp = data.getInt("xp");
-        buy = data.getFloat("buy");
-        sell = data.getFloat("sell");
+        level = data.getIntOr("level", 0);
+        xp = data.getIntOr("xp", 0);
+        buy = data.getFloatOr("buy", 0.0f);
+        sell = data.getFloatOr("sell", 0.0f);
     }
 
 }

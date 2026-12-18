@@ -69,64 +69,64 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
         if (tough > 0.0f) { ((IArmorItemMixin) this).setToughness(tough); }
         if (enchantabilityIn > 0) { enchantability = enchantabilityIn; }
         else { enchantability = armorMaterial.getEnchantmentValue(); }
-        if (nbtItem.contains("RepairItem", 10)) { repairItemStack = ItemStack.of(nbtItem.getCompound("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
         if (knockback > 0) { ((IArmorItemMixin) this).setKnockbackResistance(knockback); }
-        if (nbtData.contains("OBJData", 10)) {
-            CompoundTag data = nbtData.getCompound("OBJData");
-            ListTag tagList = data.getList("Head Mesh Names", 8);
+        if (nbtData.contains("OBJData")) {
+            CompoundTag data = nbtData.getCompoundOrEmpty("OBJData");
+            ListTag tagList = data.getListOrEmpty("Head Mesh Names");
             List<String> listHead = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listHead.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listHead.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.HEAD, listHead);
-            tagList = data.getList("Body Mesh Names", 8);
+            tagList = data.getListOrEmpty("Body Mesh Names");
             List<String> listBody = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listBody.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listBody.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.BODY, listBody);
-            tagList = data.getList("Arm Right Mesh Names", 8);
+            tagList = data.getListOrEmpty("Arm Right Mesh Names");
             List<String> listArmRight = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listArmRight.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listArmRight.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.ARM_RIGHT, listArmRight);
-            tagList = data.getList("Wrist Right Mesh Names", 8);
+            tagList = data.getListOrEmpty("Wrist Right Mesh Names");
             List<String> listWristRight = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listWristRight.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listWristRight.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.WRIST_RIGHT, listWristRight);
-            tagList = data.getList("Arm Left Mesh Names", 8);
+            tagList = data.getListOrEmpty("Arm Left Mesh Names");
             List<String> listArmLeft = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listArmLeft.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listArmLeft.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.ARM_LEFT, listArmLeft);
-            tagList = data.getList("Wrist Left Mesh Names", 8);
+            tagList = data.getListOrEmpty("Wrist Left Mesh Names");
             List<String> listWristLeft = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listWristLeft.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listWristLeft.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.WRIST_LEFT, listWristLeft);
-            tagList = data.getList("Belt Mesh Names", 8);
+            tagList = data.getListOrEmpty("Belt Mesh Names");
             List<String> listBelt = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listBelt.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listBelt.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.BELT, listBelt);
-            tagList = data.getList("Leg Right Mesh Names", 8);
+            tagList = data.getListOrEmpty("Leg Right Mesh Names");
             List<String> listLegRight = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listLegRight.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listLegRight.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.LEG_RIGHT, listLegRight);
-            tagList = data.getList("Foot Right Mesh Names", 8);
+            tagList = data.getListOrEmpty("Foot Right Mesh Names");
             List<String> listFootRight = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listFootRight.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listFootRight.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.FOOT_RIGHT, listFootRight);
-            tagList = data.getList("Leg Left Mesh Names", 8);
+            tagList = data.getListOrEmpty("Leg Left Mesh Names");
             List<String> listLegLeft = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listLegLeft.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listLegLeft.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.LEG_LEFT, listLegLeft);
-            tagList = data.getList("Foot Left Mesh Names", 8);
+            tagList = data.getListOrEmpty("Foot Left Mesh Names");
             List<String> listFootLeft = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listFootLeft.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listFootLeft.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.FOOT_LEFT, listFootLeft);
-            tagList = data.getList("Boot Right Mesh Names", 8);
+            tagList = data.getListOrEmpty("Boot Right Mesh Names");
             List<String> listBootRight = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listBootRight.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listBootRight.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.FEET_RIGHT, listBootRight);
-            tagList = data.getList("Boot Left Mesh Names", 8);
+            tagList = data.getListOrEmpty("Boot Left Mesh Names");
             List<String> listBootLeft = new ArrayList<>();
-            for (int i = 0; i < tagList.size(); i++) { listBootLeft.add(tagList.getString(i)); }
+            for (int i = 0; i < tagList.size(); i++) { listBootLeft.add(tagList.getStringOr(i, "")); }
             parts.put(EnumParts.FEET_LEFT, listBootLeft);
-            objModel = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/armor/" + nbtItem.getString("RegistryName") + ".obj");
+            objModel = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/armor/" + nbtItem.getStringOr("RegistryName", "") + ".obj");
             if (Util.instance.getSide() == Dist.CLIENT) { createCameraData(); }
         }
 
@@ -148,11 +148,11 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
 
     private void createCameraData() {
         cameraData.clear();
-        CompoundTag display = nbtData.contains("Display", 10) ? nbtData.getCompound("Display") : new CompoundTag();
-        CompoundTag head = display.contains("HEAD", 10) ? nbtData.getCompound("HEAD") : new CompoundTag();
-        CompoundTag chest = display.contains("CHEST", 10) ? nbtData.getCompound("CHEST") : new CompoundTag();
-        CompoundTag legs = display.contains("LEGS", 10) ? nbtData.getCompound("LEGS") : new CompoundTag();
-        CompoundTag feet = display.contains("FEET", 10) ? nbtData.getCompound("FEET") : new CompoundTag();
+        CompoundTag display = nbtData.contains("Display") ? nbtData.getCompoundOrEmpty("Display") : new CompoundTag();
+        CompoundTag head = display.contains("HEAD") ? nbtData.getCompoundOrEmpty("HEAD") : new CompoundTag();
+        CompoundTag chest = display.contains("CHEST") ? nbtData.getCompoundOrEmpty("CHEST") : new CompoundTag();
+        CompoundTag legs = display.contains("LEGS") ? nbtData.getCompoundOrEmpty("LEGS") : new CompoundTag();
+        CompoundTag feet = display.contains("FEET") ? nbtData.getCompoundOrEmpty("FEET") : new CompoundTag();
         for (ItemDisplayContext transformType : ItemDisplayContext.values()) {
             Vector3f rotation = new Vector3f();
             Vector3f translation = new Vector3f();
@@ -161,13 +161,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case THIRD_PERSON_LEFT_HAND: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("thirdperson_lefthand", 10)) {
+                            if (!chest.contains("thirdperson_lefthand")) {
                                 translation.z = 0.5f;
                                 scale.x = 0.5f;
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("thirdperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("thirdperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -175,7 +175,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("thirdperson_lefthand", 10)) {
+                            if (!legs.contains("thirdperson_lefthand")) {
                                 translation.x = -0.15f;
                                 translation.y = 0.35f;
                                 translation.z = 0.5f;
@@ -183,7 +183,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.65f;
                                 scale.z = 0.65f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("thirdperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("thirdperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -191,7 +191,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("thirdperson_lefthand", 10)) {
+                            if (!feet.contains("thirdperson_lefthand")) {
                                 rotation.x = 90.0f;
                                 rotation.y = 180.0f;
                                 translation.x = 1.15f;
@@ -201,7 +201,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.65f;
                                 scale.z = 0.65f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("thirdperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("thirdperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -209,7 +209,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("thirdperson_lefthand", 10)) {
+                            if (!head.contains("thirdperson_lefthand")) {
                                 rotation.y = 180.0f;
                                 translation.x = 1.0f;
                                 translation.y = -0.375f;
@@ -218,7 +218,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("thirdperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("thirdperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -231,14 +231,14 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case THIRD_PERSON_RIGHT_HAND: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("thirdperson_righthand", 10)) {
+                            if (!chest.contains("thirdperson_righthand")) {
                                 translation.x = 0.5f;
                                 translation.z = 0.5f;
                                 scale.x = 0.5f;
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("thirdperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("thirdperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -246,7 +246,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("thirdperson_righthand", 10)) {
+                            if (!legs.contains("thirdperson_righthand")) {
                                 translation.x = 0.5f;
                                 translation.y = 0.35f;
                                 translation.z = 0.5f;
@@ -254,7 +254,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.65f;
                                 scale.z = 0.65f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("thirdperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("thirdperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -262,7 +262,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("firstperson_righthand", 10)) {
+                            if (!feet.contains("firstperson_righthand")) {
                                 rotation.x = 90.0f;
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
@@ -272,7 +272,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.65f;
                                 scale.z = 0.65f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("firstperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("firstperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -280,7 +280,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("thirdperson_righthand", 10)) {
+                            if (!head.contains("thirdperson_righthand")) {
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
                                 translation.y = -0.375f;
@@ -289,7 +289,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("thirdperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("thirdperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -302,7 +302,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case FIRST_PERSON_LEFT_HAND: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("firstperson_lefthand", 10)) {
+                            if (!chest.contains("firstperson_lefthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.57f;
                                 translation.y = 0.1f;
@@ -311,7 +311,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("firstperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("firstperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -319,7 +319,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("firstperson_lefthand", 10)) {
+                            if (!legs.contains("firstperson_lefthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.65f;
                                 translation.y = 0.4f;
@@ -328,7 +328,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("firstperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("firstperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -336,7 +336,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("firstperson_lefthand", 10)) {
+                            if (!feet.contains("firstperson_lefthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.72f;
                                 translation.y = 0.435f;
@@ -345,7 +345,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.85f;
                                 scale.z = 0.85f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("firstperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("firstperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -353,7 +353,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("firstperson_lefthand", 10)) {
+                            if (!head.contains("firstperson_lefthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.57f;
                                 translation.y = -0.225f;
@@ -362,7 +362,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("firstperson_lefthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("firstperson_lefthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -375,7 +375,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case FIRST_PERSON_RIGHT_HAND: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("firstperson_righthand", 10)) {
+                            if (!chest.contains("firstperson_righthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.85f;
                                 translation.y = -0.1f;
@@ -384,7 +384,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.6f;
                                 scale.z = 0.6f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("firstperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("firstperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -392,7 +392,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("firstperson_righthand", 10)) {
+                            if (!legs.contains("firstperson_righthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.95f;
                                 translation.y = 0.25f;
@@ -401,7 +401,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.6f;
                                 scale.z = 0.6f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("firstperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("firstperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -409,7 +409,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("firstperson_righthand", 10)) {
+                            if (!feet.contains("firstperson_righthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.95f;
                                 translation.y = 0.4f;
@@ -418,7 +418,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.85f;
                                 scale.z = 0.85f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("firstperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("firstperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -426,7 +426,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("firstperson_righthand", 10)) {
+                            if (!head.contains("firstperson_righthand")) {
                                 rotation.y = 280.0f;
                                 translation.x = 0.85f;
                                 translation.y = -0.5f;
@@ -435,7 +435,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.6f;
                                 scale.z = 0.6f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("firstperson_righthand"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("firstperson_righthand"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -448,13 +448,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case HEAD: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("head", 10)) {
+                            if (!chest.contains("head")) {
                                 rotation.x = 270.0f;
                                 translation.x = 0.5f;
                                 translation.y = 1.0f;
                                 translation.z = 1.65f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("head"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("head"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -462,13 +462,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("head", 10)) {
+                            if (!legs.contains("head")) {
                                 rotation.x = 270.0f;
                                 translation.x = 0.5f;
                                 translation.y = 1.0f;
                                 translation.z = 1.0f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("head"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("head"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -476,13 +476,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("head", 10)) {
+                            if (!feet.contains("head")) {
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
                                 translation.y = 0.925f;
                                 translation.z = 0.4f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("head"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("head"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -496,7 +496,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case GUI: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("gui", 10)) {
+                            if (!chest.contains("gui")) {
                                 rotation.x = 30.0f;
                                 rotation.y = 45.0f;
                                 translation.x = 0.49f;
@@ -505,7 +505,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.9f;
                                 scale.z = 0.9f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("gui"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("gui"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -513,13 +513,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("gui", 10)) {
+                            if (!legs.contains("gui")) {
                                 rotation.x = 30.0f;
                                 rotation.y = 45.0f;
                                 translation.x = 0.5f;
                                 translation.y = 0.05f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("gui"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("gui"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -527,13 +527,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("gui", 10)) {
+                            if (!feet.contains("gui")) {
                                 rotation.x = 30.0f;
                                 rotation.y = 45.0f;
                                 translation.x = 0.5f;
                                 translation.y = 0.3f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("gui"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("gui"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -541,13 +541,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("gui", 10)) {
+                            if (!head.contains("gui")) {
                                 rotation.x = 30.0f;
                                 rotation.y = 45.0f;
                                 translation.x = 0.5f;
                                 translation.y = -1.0f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("gui"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("gui"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -560,14 +560,14 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case GROUND: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("ground", 10)) {
+                            if (!chest.contains("ground")) {
                                 translation.x = 0.5f;
                                 translation.z = 0.5f;
                                 scale.x = 0.5f;
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("ground"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("ground"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -575,7 +575,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("ground", 10)) {
+                            if (!legs.contains("ground")) {
                                 translation.x = 0.5f;
                                 translation.y = 0.25f;
                                 translation.z = 0.5f;
@@ -583,7 +583,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.6f;
                                 scale.z = 0.6f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("ground"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("ground"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -591,7 +591,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("ground", 10)) {
+                            if (!feet.contains("ground")) {
                                 translation.x = 0.5f;
                                 translation.y = 0.35f;
                                 translation.z = 0.5f;
@@ -599,7 +599,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.65f;
                                 scale.z = 0.65f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("ground"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("ground"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -607,7 +607,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("ground", 10)) {
+                            if (!head.contains("ground")) {
                                 translation.x = 0.5f;
                                 translation.y = -0.375f;
                                 translation.z = 0.5f;
@@ -615,7 +615,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.5f;
                                 scale.z = 0.5f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("ground"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("ground"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -628,13 +628,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                 case FIXED: {
                     switch(getType()) {
                         case CHESTPLATE: {
-                            if (!chest.contains("fixed", 10)) {
+                            if (!chest.contains("fixed")) {
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
                                 translation.y = -0.65f;
                                 translation.z = 0.45f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompound("fixed"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, chest.getCompoundOrEmpty("fixed"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -642,13 +642,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case LEGGINGS: {
-                            if (!legs.contains("fixed", 10)) {
+                            if (!legs.contains("fixed")) {
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
                                 translation.y = 0.05f;
                                 translation.z = 0.475f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompound("fixed"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, legs.getCompoundOrEmpty("fixed"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -656,13 +656,13 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         case BOOTS: {
-                            if (!feet.contains("fixed", 10)) {
+                            if (!feet.contains("fixed")) {
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
                                 translation.y = 0.2f;
                                 translation.z = 0.475f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompound("fixed"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, feet.getCompoundOrEmpty("fixed"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -670,7 +670,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                             break;
                         }
                         default: {
-                            if (!head.contains("fixed", 10)) {
+                            if (!head.contains("fixed")) {
                                 rotation.y = 180.0f;
                                 translation.x = 0.5f;
                                 translation.y = -0.85f;
@@ -679,7 +679,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
                                 scale.y = 0.75f;
                                 scale.z = 0.75f;
                             } else {
-                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompound("fixed"));
+                                Vector3f[] data = setOptional(rotation, translation, scale, head.getCompoundOrEmpty("fixed"));
                                 rotation = data[0];
                                 translation = data[1];
                                 scale = data[2];
@@ -696,23 +696,23 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
     }
 
     private Vector3f[] setOptional(Vector3f rotation, Vector3f translation, Vector3f scale, CompoundTag compound) {
-        if (compound.contains("rotation", 9)) {
-            ListTag list = compound.getList("rotation", 5);
-            if (!list.isEmpty()) { rotation.x = list.getFloat(0); }
-            if (list.size() > 1) { rotation.y = list.getFloat(1); }
-            if (list.size() > 2) { rotation.z = list.getFloat(2); }
+        if (compound.contains("rotation")) {
+            ListTag list = compound.getListOrEmpty("rotation");
+            if (!list.isEmpty()) { rotation.x = list.getFloatOr(0, 0.0f); }
+            if (list.size() > 1) { rotation.y = list.getFloatOr(1, 0.0f); }
+            if (list.size() > 2) { rotation.z = list.getFloatOr(2, 0.0f); }
         }
-        if (compound.contains("translation", 9)) {
-            ListTag list = compound.getList("translation", 5);
-            if (!list.isEmpty()) { translation.x = list.getFloat(0); }
-            if (list.size() > 1) { translation.y = list.getFloat(1); }
-            if (list.size() > 2) { translation.z = list.getFloat(2); }
+        if (compound.contains("translation")) {
+            ListTag list = compound.getListOrEmpty("translation");
+            if (!list.isEmpty()) { translation.x = list.getFloatOr(0, 0.0f); }
+            if (list.size() > 1) { translation.y = list.getFloatOr(1, 0.0f); }
+            if (list.size() > 2) { translation.z = list.getFloatOr(2, 0.0f); }
         }
-        if (compound.contains("scale", 9)) {
-            ListTag list = compound.getList("scale", 5);
-            if (!list.isEmpty()) { scale.x = list.getFloat(0); }
-            if (list.size() > 1) { scale.y = list.getFloat(1); }
-            if (list.size() > 2) { scale.z = list.getFloat(2); }
+        if (compound.contains("scale")) {
+            ListTag list = compound.getListOrEmpty("scale");
+            if (!list.isEmpty()) { scale.x = list.getFloatOr(0, 0.0f); }
+            if (list.size() > 1) { scale.y = list.getFloatOr(1, 0.0f); }
+            if (list.size() > 2) { scale.z = list.getFloatOr(2, 0.0f); }
         }
         return new Vector3f[] { rotation, translation, scale };
     }
@@ -736,18 +736,18 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 3;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

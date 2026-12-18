@@ -112,15 +112,15 @@ public class Schematic implements ISchematic {
                          bb.maxX + 0.25d, bb.maxY + 0.25d, bb.maxZ + 0.25d),
                  (entity) -> !(entity instanceof Projectile || entity instanceof Arrow || entity instanceof Player))) {
             CompoundTag nbtEntity = e.serializeNBT();
-            if (!nbtEntity.contains("UUID", 8)) { nbtEntity.putString("UUID", e.getStringUUID()); }
+            if (!nbtEntity.contains("UUID")) { nbtEntity.putString("UUID", e.getStringUUID()); }
             ListTag posList = new ListTag();
             double[] d = new double[] { e.getX() - p.getX() - 1.0d, e.getY() - p.getY(), e.getZ() - p.getZ() - 1.0d };
             double[] ed = new double[] { d[0], d[1], d[2] };
             if (e instanceof HangingEntity) {
                d = new double[] { e.getX() - p.getX(), e.getY() - 1 - p.getY(), e.getZ() - p.getZ() };
                ed = new double[] { d[0], d[1], d[2] };
-               float er = nbtEntity.getList("Rotation", 5).getFloat(0);
-               byte f = nbtEntity.getByte("Facing");
+               float er = nbtEntity.getListOrEmpty("Rotation").getFloatOr(0, 0.0f);
+               byte f = nbtEntity.getByteOr("Facing", (byte) 0);
                switch (rot) {
                   case 1:
                      f += 1;
@@ -145,7 +145,7 @@ public class Schematic implements ISchematic {
                }
                f %= (byte) 4;
                nbtEntity.putByte("Facing", f);
-               nbtEntity.getList("Rotation", 5).set(0, FloatTag.valueOf(er % 360.0f));
+               nbtEntity.getListOrEmpty("Rotation").set(0, FloatTag.valueOf(er % 360.0f));
                nbtEntity.putInt("TileX", (int) ed[0]);
                nbtEntity.putInt("TileY", (int) ed[1]);
                nbtEntity.putInt("TileZ", (int) ed[2]);
@@ -207,16 +207,16 @@ public class Schematic implements ISchematic {
    public Schematic(String nameIn) { name = nameIn.toLowerCase(); }
 
    public void load(CompoundTag compound) {
-      if (compound.contains("Name", 8)) { name = compound.getString("Name"); }
-      width = compound.getShort("Width");
-      height = compound.getShort("Height");
-      length = compound.getShort("Length");
-      byte[] addId = compound.contains("AddBlocks") ? compound.getByteArray("AddBlocks") : new byte[0];
-      setBlockStates(compound.getByteArray("Blocks"), addId, compound.getByteArray("Data"));
-      entityList = compound.getList("Entities", 10);
-      tileList = compound.getList("TileEntities", 10);
+      if (compound.contains("Name")) { name = compound.getStringOr("Name", ""); }
+      width = compound.getShortOr("Width", (short) 0);
+      height = compound.getShortOr("Height", (short) 0);
+      length = compound.getShortOr("Length", (short) 0);
+      byte[] addId = compound.contains("AddBlocks") ? compound.getByteArray("AddBlocks").orElse(new byte[0]) : new byte[0];
+      setBlockStates(compound.getByteArray("Blocks").orElse(new byte[0]), addId, compound.getByteArray("Data").orElse(new byte[0]));
+      entityList = compound.getListOrEmpty("Entities");
+      tileList = compound.getListOrEmpty("TileEntities");
       offset = BlockPosWrapper.ZERO;
-      if (compound.contains("Offset", 4)) { offset = new BlockPosWrapper(level, BlockPos.of(compound.getLong("Offset"))); }
+      if (compound.contains("Offset")) { offset = new BlockPosWrapper(level, BlockPos.of(compound.getLongOr("Offset", 0L))); }
    }
 
    @Override
@@ -267,7 +267,7 @@ public class Schematic implements ISchematic {
    public int getBlockEntityDimensions() { return tileList == null ? 0 : tileList.size(); }
 
    @Override
-   public CompoundTag getBlockEntity(int i) { return tileList.getCompound(i); }
+   public CompoundTag getBlockEntity(int i) { return tileList.getCompoundOrEmpty(i); }
 
    @Override
    public String getName() { return name; }

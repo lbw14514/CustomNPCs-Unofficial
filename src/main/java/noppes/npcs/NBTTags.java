@@ -21,10 +21,10 @@ public class NBTTags {
    public static void getItemStackList(ListTag tagList, NpcMiscInventory inv) {
       inv.clearContent();
       for(int i = 0; i < tagList.size() && i < inv.getContainerSize(); ++i) {
-         CompoundTag nbtStack = tagList.getCompound(i);
+         CompoundTag nbtStack = tagList.getCompoundOrEmpty(i);
          int slotId;
-         if (nbtStack.contains("Slot", 3)) { slotId = nbtStack.getInt("Slot"); }
-         else if (nbtStack.contains("Slot", 1)) { slotId = nbtStack.getByte("Slot") & 0xFF; }
+         if (nbtStack.contains("Slot")) { slotId = nbtStack.getIntOr("Slot", 0); }
+         else if (nbtStack.contains("Slot")) { slotId = nbtStack.getByteOr("Slot", (byte) 0) & 0xFF; }
          else { continue; }
          if (slotId >= 0 && slotId < inv.getContainerSize()) { inv.setItem(slotId, ItemStack.of(nbtStack)); }
       }
@@ -34,10 +34,10 @@ public class NBTTags {
       HashMap<Integer, IItemStack> map = new HashMap<>();
       NpcAPI api = NpcAPI.Instance();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag nbtStack = tagList.getCompound(i);
+         CompoundTag nbtStack = tagList.getCompoundOrEmpty(i);
          int slotId;
-         if (nbtStack.contains("Slot", 3)) { slotId = nbtStack.getInt("Slot"); }
-         else if (nbtStack.contains("Slot", 1)) { slotId = nbtStack.getByte("Slot") & 0xFF; }
+         if (nbtStack.contains("Slot")) { slotId = nbtStack.getIntOr("Slot", 0); }
+         else if (nbtStack.contains("Slot")) { slotId = nbtStack.getByteOr("Slot", (byte) 0) & 0xFF; }
          else { continue; }
          IItemStack iStack = api != null ? api.getIItemStack(ItemStack.of(nbtStack)) : ItemStackWrapper.AIR;
          map.put(slotId, iStack);
@@ -48,31 +48,31 @@ public class NBTTags {
    public static NonNullList<Ingredient> getIngredientList(ListTag tagList) {
       NonNullList<Ingredient> list = NonNullList.create();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
          Ingredient ingredients;
          Tag tag = compound.get("Ingredients");
          if (tag instanceof ListTag ingredientsNBT && ingredientsNBT.getElementType() == (byte) 10) {
             List<ItemStack> ings = new ArrayList<>();
-            for (int j = 0; j < ingredientsNBT.size(); j++) { ings.add(ItemStack.of(ingredientsNBT.getCompound(j))); }
+            for (int j = 0; j < ingredientsNBT.size(); j++) { ings.add(ItemStack.of(ingredientsNBT.getCompoundOrEmpty(j))); }
             ingredients = Ingredient.of(ings.toArray(new ItemStack[0]));
          }
          else { ingredients = Ingredient.of(ItemStack.of(compound)); }
-         list.add(compound.getByte("Slot") & 0xFF, ingredients);
+         list.add(compound.getByteOr("Slot", (byte) 0) & 0xFF, ingredients);
       }
       return list;
    }
 
    public static ArrayList<int[]> getIntegerArraySet(ListTag tagList) {
       ArrayList<int[]> set = new ArrayList<>();
-      for(int i = 0; i < tagList.size(); ++i) { set.add(tagList.getCompound(i).getIntArray("Array")); }
+      for(int i = 0; i < tagList.size(); ++i) { set.add(tagList.getCompoundOrEmpty(i).getIntArray("Array").orElse(new int[0])); }
       return set;
    }
 
    public static HashMap<Integer, Boolean> getBooleanList(ListTag tagList) {
       HashMap<Integer, Boolean> list = new HashMap<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         list.put(compound.getInt("Slot"), compound.getBoolean("Boolean"));
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         list.put(compound.getIntOr("Slot", 0), compound.getBooleanOr("Boolean", false));
       }
       return list;
    }
@@ -80,8 +80,8 @@ public class NBTTags {
    public static HashMap<Integer, Integer> getIntegerIntegerMap(ListTag tagList) {
       HashMap<Integer, Integer> list = new HashMap<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         list.put(compound.getInt("Slot"), compound.getInt("Integer"));
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         list.put(compound.getIntOr("Slot", 0), compound.getIntOr("Integer", 0));
       }
       return list;
    }
@@ -89,29 +89,29 @@ public class NBTTags {
    public static HashMap<Integer, Long> getIntegerLongMap(ListTag tagList) {
       HashMap<Integer, Long> list = new HashMap<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         list.put(compound.getInt("Slot"), compound.getLong("Long"));
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         list.put(compound.getIntOr("Slot", 0), compound.getLongOr("Long", 0L));
       }
       return list;
    }
 
    public static HashSet<Integer> getIntegerSet(ListTag tagList) {
       HashSet<Integer> list = new HashSet<>();
-      for(int i = 0; i < tagList.size(); ++i) { list.add(tagList.getCompound(i).getInt("Integer")); }
+      for(int i = 0; i < tagList.size(); ++i) { list.add(tagList.getCompoundOrEmpty(i).getIntOr("Integer", 0)); }
       return list;
    }
 
    public static List<Integer> getIntegerList(ListTag tagList) {
       List<Integer> list = new ArrayList<>();
-      for(int i = 0; i < tagList.size(); ++i) { list.add(tagList.getCompound(i).getInt("Integer")); }
+      for(int i = 0; i < tagList.size(); ++i) { list.add(tagList.getCompoundOrEmpty(i).getIntOr("Integer", 0)); }
       return list;
    }
 
    public static HashMap<Integer, String> getIntegerStringMap(ListTag tagList) {
       HashMap<Integer, String> list = new HashMap<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         list.put(compound.getInt("Slot"), compound.getString("Value"));
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         list.put(compound.getIntOr("Slot", 0), compound.getStringOr("Value", ""));
       }
       return list;
    }
@@ -119,23 +119,23 @@ public class NBTTags {
    public static HashMap<String, Integer> getStringIntegerMap(ListTag tagList) {
       HashMap<String, Integer> list = new HashMap<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         list.put(compound.getString("Slot"), compound.getInt("Value"));
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         list.put(compound.getStringOr("Slot", ""), compound.getIntOr("Value", 0));
       }
       return list;
    }
 
    public static List<String> getStringList(ListTag tagList) {
       List<String> list = new ArrayList<>();
-      for(int i = 0; i < tagList.size(); ++i) { list.add(tagList.getCompound(i).getString("Line")); }
+      for(int i = 0; i < tagList.size(); ++i) { list.add(tagList.getCompoundOrEmpty(i).getStringOr("Line", "")); }
       return list;
    }
 
    public static List<Identifier> getResourceLocationList(ListTag tagList) {
       List<Identifier> list = new ArrayList<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         Identifier line = Identifier.tryParse(compound.getString("Line"));
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         Identifier line = Identifier.tryParse(compound.getStringOr("Line", ""));
          list.add(line);
       }
       return list;
@@ -295,7 +295,7 @@ public class NBTTags {
       for (String name : merge.getAllKeys()) {
          Tag tag = merge.get(name);
          if (tag != null) {
-            if ( tag.getId() == 10) { tag = nbtMerge(compound.getCompound(name), (CompoundTag) tag); }
+            if ( tag.getId() == 10) { tag = nbtMerge(compound.getCompoundOrEmpty(name), (CompoundTag) tag); }
             compound.put(name, tag);
          }
       }
@@ -305,7 +305,7 @@ public class NBTTags {
    public static List<ScriptContainer> getScript(ListTag list, IScriptHandler handler) {
       List<ScriptContainer> scripts = new ArrayList<>();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag compound = list.getCompound(i);
+         CompoundTag compound = list.getCompoundOrEmpty(i);
          ScriptContainer script = new ScriptContainer(handler);
          script.load(compound);
          scripts.add(script);
@@ -326,16 +326,16 @@ public class NBTTags {
    public static TreeMap<Long, String> getLongStringMap(ListTag tagList) {
       TreeMap<Long, String> map = new TreeMap<>();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag compound = tagList.getCompound(i);
-         long time = compound.getLong("Long");
-         if (compound.contains("String", 8)) {
-            if (!compound.getString("String").isEmpty()) { map.put(time, compound.getString("String")); }
+         CompoundTag compound = tagList.getCompoundOrEmpty(i);
+         long time = compound.getLongOr("Long", 0L);
+         if (compound.contains("String")) {
+            if (!compound.getStringOr("String", "").isEmpty()) { map.put(time, compound.getStringOr("String", "")); }
          } // OLD
          else {
             Tag tag = compound.get("String");
             if (tag instanceof ListTag list && list.getElementType() == 8) {
                StringBuilder totalStr = new StringBuilder();
-               for (int j = 0; j < list.size(); j++) { totalStr.append(list.getString(j)); }
+               for (int j = 0; j < list.size(); j++) { totalStr.append(list.getStringOr(j, "")); }
                if (!totalStr.isEmpty()) { map.put(time, totalStr.toString()); }
             }
          } // NEW

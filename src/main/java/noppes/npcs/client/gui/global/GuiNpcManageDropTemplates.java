@@ -314,9 +314,9 @@ public class GuiNpcManageDropTemplates extends GuiNPCInterface2
 
     @Override
     public void setGuiData(CompoundTag compound) {
-        if (compound.contains("DropsTemplate", 10)) {
+        if (compound.contains("DropsTemplate")) {
             // Reload template from server
-            String name = compound.getString("TemplateName");
+            String name = compound.getStringOr("TemplateName", "");
             if (DropController.getInstance().templates.containsKey(name)) {
                 temp = DropController.getInstance().templates.get(name);
                 updateGroups();

@@ -57,7 +57,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         }
         catch (Exception e) { LogWriter.error(e); }
         BlockPos pos = new BlockPos(x, y, z);
-        if (stack.getTag() != null && stack.getTag().contains("RegionID", 3)) { id = stack.getTag().getInt("RegionID"); }
+        if (stack.getTag() != null && stack.getTag().contains("RegionID")) { id = stack.getTag().getIntOr("RegionID", 0); }
         // Shift + LMB = New Region
         if (data.overlay.isPressedShift()) {
             Zone3D reg = BorderController.getInstance().createNew(player.level().dimension().location().toString(), pos);
@@ -72,7 +72,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         Zone3D reg = BorderController.getInstance().getRegion(id);
         if (reg == null || result.getType() == HitResult.Type.MISS) { return; }
         Point p = reg.points.get(reg.getIdNearestPoint(player.blockPosition()));
-        if (p == null || !reg.contains(p.x, p.y)) { return; }
+        if (p == null || !reg.contains(p.x)) { return; }
         boolean remove = reg.removePoint(p.x, p.y);
         player.sendSystemMessage(Component.translatable("message.boundary.del.vertex." + remove, "" + p.x, "" + p.y, reg.toString()));
         if (remove) {
@@ -91,7 +91,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         BlockHitResult result = player.level().clip(new ClipContext(vec3d, vec3d2, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 
         int id = -1;
-        if (stack.getTag() != null && stack.getTag().contains("RegionID", 3)) { id = stack.getTag().getInt("RegionID"); }
+        if (stack.getTag() != null && stack.getTag().contains("RegionID")) { id = stack.getTag().getIntOr("RegionID", 0); }
         Zone3D reg = BorderController.getInstance().getRegion(id);
         int x = result.getBlockPos().getX();
         int y = result.getBlockPos().getY();
@@ -123,7 +123,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         }
         // RMB = add point
         boolean add = false;
-        if (reg.contains(pos.getX(), pos.getZ())) { // Offset Y min/max
+        if (reg.contains(pos.getX())) { // Offset Y min/max
             int min = Math.abs(reg.y[0] - pos.getY());
             int max = Math.abs(reg.y[1] - pos.getY());
             if (min <= max) {
@@ -152,8 +152,8 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
     public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
         list.add(Component.translatable("info.item.boundary", Component.translatable("tile.npcborder.name").getString()));
         Zone3D reg = null;
-        if (stack.getTag() != null && stack.getTag().contains("RegionID", 3)) {
-            reg = BorderController.getInstance().getRegion(stack.getTag().getInt("RegionID"));
+        if (stack.getTag() != null && stack.getTag().contains("RegionID")) {
+            reg = BorderController.getInstance().getRegion(stack.getTag().getIntOr("RegionID", 0));
         }
         if (reg == null) {
             list.add(Component.translatable("info.item.boundary.2"));

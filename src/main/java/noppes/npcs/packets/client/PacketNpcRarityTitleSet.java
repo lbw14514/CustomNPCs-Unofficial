@@ -33,9 +33,9 @@ public class PacketNpcRarityTitleSet extends PacketBasic {
         CustomNpcs.debugData.start("Packets");
         Entity entity = player.level().getEntity(npcId);
         if (entity instanceof EntityNPCInterface cnpc) {
-            cnpc.stats.setLevel(compound.getInt("NPCLevel"));
-            cnpc.stats.setRarity(compound.getInt("NPCRarity"));
-            cnpc.stats.setRarityTitle(compound.getString("RarityTitle"));
+            cnpc.stats.setLevel(compound.getIntOr("NPCLevel", 0));
+            cnpc.stats.setRarity(compound.getIntOr("NPCRarity", 0));
+            cnpc.stats.setRarityTitle(compound.getStringOr("RarityTitle", ""));
         }
         CustomNpcs.debugData.end("Packets");
     }

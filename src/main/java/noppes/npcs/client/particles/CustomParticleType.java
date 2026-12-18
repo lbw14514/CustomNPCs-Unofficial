@@ -54,13 +54,13 @@ public class CustomParticleType extends ParticleType<CustomParticleType> impleme
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName").toLowerCase(); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", "").toLowerCase(); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
-    public int getElementType() { return nbtData.contains("OBJModel", 8) && !nbtData.getString("OBJModel").isEmpty() ? 1 : 0; }
+    public int getElementType() { return nbtData.contains("OBJModel") && !nbtData.getStringOr("OBJModel", "").isEmpty() ? 1 : 0; }
 
     @Override
     public boolean showInCreative() { return false; }

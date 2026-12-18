@@ -358,27 +358,27 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    }
 
    public void loadFrom(CompoundTag compound) {
-      if (compound.contains("ID", 8)) { id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, NoppesUtilServer.validPath(compound.getString("ID"))); }
-      else { id = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("Id"))); }
-      group = compound.getString("Group");
-      width = compound.getInt("Width");
-      height = compound.getInt("Height");
-      ingredients = NBTTags.getIngredientList(compound.getList("Materials", 10));
+      if (compound.contains("ID")) { id = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, NoppesUtilServer.validPath(compound.getStringOr("ID", ""))); }
+      else { id = Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("Id", ""))); }
+      group = compound.getStringOr("Group", "");
+      width = compound.getIntOr("Width", 0);
+      height = compound.getIntOr("Height", 0);
+      ingredients = NBTTags.getIngredientList(compound.getListOrEmpty("Materials"));
       if (ingredients.isEmpty()) {
          ingredients = NonNullList.create();
          ingredients.add(Ingredient.of(new ItemStack(Blocks.COBBLESTONE)));
       }
-      result = compound.contains("Item", 10) ? ItemStack.of(compound.getCompound("Item")) : ItemStack.EMPTY;
+      result = compound.contains("Item") ? ItemStack.of(compound.getCompoundOrEmpty("Item")) : ItemStack.EMPTY;
       if (result.isEmpty()) { result = new ItemStack(Blocks.COBBLESTONE); }
-      availability.load(compound.getCompound("Availability"));
+      availability.load(compound.getCompoundOrEmpty("Availability"));
 
-      ignoreDamage = compound.getBoolean("IgnoreDamage");
-      ignoreNBT = compound.getBoolean("IgnoreNBT");
-      isGlobal = compound.getBoolean("Global");
-      isKnown = compound.getBoolean("IsKnown");
-      isShaped = compound.getBoolean("IsShaped");
-      showInRecipeBook = compound.getBoolean("ShowInRecipeBook");
-      name = compound.getString("Name");
+      ignoreDamage = compound.getBooleanOr("IgnoreDamage", false);
+      ignoreNBT = compound.getBooleanOr("IgnoreNBT", false);
+      isGlobal = compound.getBooleanOr("Global", false);
+      isKnown = compound.getBooleanOr("IsKnown", false);
+      isShaped = compound.getBooleanOr("IsShaped", false);
+      showInRecipeBook = compound.getBooleanOr("ShowInRecipeBook", false);
+      name = compound.getStringOr("Name", "");
    }
 
    private boolean checkMatch(CraftingContainer inventoryCrafting, int x, int y, boolean isRevers) {

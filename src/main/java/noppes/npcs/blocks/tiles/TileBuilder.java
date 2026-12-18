@@ -51,23 +51,23 @@ public class TileBuilder extends BlockEntity {
    public void load(@Nonnull CompoundTag compound) {
       super.load(compound);
       positions.clear();
-      positions.addAll(NBTTags.getIntegerList(compound.getList("Positions", 10)));
+      positions.addAll(NBTTags.getIntegerList(compound.getListOrEmpty("Positions")));
       positionsSecond.clear();
-      positionsSecond.addAll(NBTTags.getIntegerList(compound.getList("PositionsSecond", 10)));
+      positionsSecond.addAll(NBTTags.getIntegerList(compound.getListOrEmpty("PositionsSecond")));
       loadPartNBT(compound);
    }
 
    public void loadPartNBT(CompoundTag compound) {
       if (compound.contains("SchematicName")) {
-         schematic = SchematicController.Instance.load(compound.getString("SchematicName"));
+         schematic = SchematicController.Instance.load(compound.getStringOr("SchematicName", ""));
       }
-      rotation = compound.getInt("Rotation");
-      yOffset = compound.getInt("YOffset");
-      enabled = compound.getBoolean("Enabled");
-      started = compound.getBoolean("Started");
-      finished = compound.getBoolean("Finished");
-      show = compound.getBoolean("IsShow");
-      availability.load(compound.getCompound("Availability"));
+      rotation = compound.getIntOr("Rotation", 0);
+      yOffset = compound.getIntOr("YOffset", 0);
+      enabled = compound.getBooleanOr("Enabled", false);
+      started = compound.getBooleanOr("Started", false);
+      finished = compound.getBooleanOr("Finished", false);
+      show = compound.getBooleanOr("IsShow", false);
+      availability.load(compound.getCompoundOrEmpty("Availability"));
       if (show && schematic != null) { ClientEventHandler.addShowThis(this); }
    }
 

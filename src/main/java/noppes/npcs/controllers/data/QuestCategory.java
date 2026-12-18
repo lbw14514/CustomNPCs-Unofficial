@@ -17,11 +17,11 @@ public class QuestCategory implements IQuestCategory {
    public String title = "";
 
    public void load(CompoundTag compound) {
-      id = compound.getInt("Slot");
-      title = compound.getString("Title");
-      ListTag questsList = compound.getList("Dialogs", 10);
+      id = compound.getIntOr("Slot", 0);
+      title = compound.getStringOr("Title", "");
+      ListTag questsList = compound.getListOrEmpty("Dialogs");
       for (int ii = 0; ii < questsList.size(); ++ii) {
-         CompoundTag nbtQuest = questsList.getCompound(ii);
+         CompoundTag nbtQuest = questsList.getCompoundOrEmpty(ii);
          Quest quest = new Quest(this);
          quest.load(nbtQuest);
          quests.put(quest.id, quest);

@@ -25,15 +25,15 @@ public class HealerSettings implements IHealerEffect {
     }
 
     public HealerSettings(CompoundTag nbtSet) {
-        onHimself = nbtSet.getBoolean("OnHimself");
-        possibleOnMobs = nbtSet.getBoolean("PossibleOnMobs");
-        isMassive = nbtSet.getBoolean("IsMassive");
-        type = nbtSet.getByte("Type");
-        id = nbtSet.getInt("PotionID");
-        range = nbtSet.getInt("Distance");
-        speed = nbtSet.getInt("Speed");
-        time = nbtSet.getInt("Time");
-        amplifier = nbtSet.getInt("Amplifier");
+        onHimself = nbtSet.getBooleanOr("OnHimself", false);
+        possibleOnMobs = nbtSet.getBooleanOr("PossibleOnMobs", false);
+        isMassive = nbtSet.getBooleanOr("IsMassive", false);
+        type = nbtSet.getByteOr("Type", (byte) 0);
+        id = nbtSet.getIntOr("PotionID", 0);
+        range = nbtSet.getIntOr("Distance", 0);
+        speed = nbtSet.getIntOr("Speed", 0);
+        time = nbtSet.getIntOr("Time", 0);
+        amplifier = nbtSet.getIntOr("Amplifier", 0);
     }
 
     public CompoundTag save() {

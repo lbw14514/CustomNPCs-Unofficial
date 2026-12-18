@@ -43,13 +43,13 @@ public class SPacketDealSave extends PacketServerBasic {
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
         MarcetController mData = MarcetController.getInstance();
-        if (data.contains("DealID", 3)) {
+        if (data.contains("DealID")) {
             mData.loadDeal(data);
             for (Marcet marcet : new ArrayList<>(mData.markets.values())) {
                 boolean nasInMarcet = false;
                 for (MarcetSection section : new ArrayList<>(marcet.sections.values())) {
                     for (Deal deal : new ArrayList<>(section.deals)) {
-                        if (deal.getId() == data.getInt("DealID")) {
+                        if (deal.getId() == data.getIntOr("DealID", 0)) {
                             nasInMarcet = true;
                             deal.load(data);
                         }

@@ -10,13 +10,13 @@ public class AvailabilityStoredData {
     public EnumAvailabilityStoredData type;
 
     public AvailabilityStoredData(CompoundTag nbt) {
-        key = nbt.getString("Key");
-        value = nbt.getString("Value");
-        if (nbt.contains("Has", 1)) {
-            if (nbt.getBoolean("Has")) { type = EnumAvailabilityStoredData.ONLY; }
+        key = nbt.getStringOr("Key", "");
+        value = nbt.getStringOr("Value", "");
+        if (nbt.contains("Has")) {
+            if (nbt.getBooleanOr("Has", false)) { type = EnumAvailabilityStoredData.ONLY; }
             else { type = EnumAvailabilityStoredData.EXCEPT; }
         } else {
-            int t = nbt.getInt("Type");
+            int t = nbt.getIntOr("Type", 0);
             if (t < 0) { t *= -1; }
             type = EnumAvailabilityStoredData.values()[t % EnumAvailabilityStoredData.values().length];
         }

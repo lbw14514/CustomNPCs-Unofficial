@@ -40,7 +40,7 @@ public class GlobalDataController {
 
    private void loadData(File file) throws Exception {
       CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
-      this.itemGiverId = compound.getInt("itemGiverId");
+      this.itemGiverId = compound.getIntOr("itemGiverId", 0);
    }
 
    public void saveData() {

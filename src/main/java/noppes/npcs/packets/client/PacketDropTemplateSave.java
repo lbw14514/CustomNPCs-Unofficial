@@ -28,9 +28,9 @@ public class PacketDropTemplateSave extends PacketBasic {
     @OnlyIn(Dist.CLIENT)
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        if (data.contains("Name", 8)) {
-            DropsTemplate template = new DropsTemplate(data.getCompound("Groups"));
-            DropController.getInstance().templates.put(data.getString("Name"), template);
+        if (data.contains("Name")) {
+            DropsTemplate template = new DropsTemplate(data.getCompoundOrEmpty("Groups"));
+            DropController.getInstance().templates.put(data.getStringOr("Name", ""), template);
         }
         CustomNpcs.debugData.end("Packets");
     }

@@ -163,14 +163,14 @@ public class DropController {
 
     public void load(CompoundTag nbtFile) {
         templates.clear();
-        if (nbtFile.contains("Templates", 9)) {
-            for (int i = 0; i < nbtFile.getList("Templates", 10).size(); i++) {
-                CompoundTag nbtTemplate = nbtFile.getList("Templates", 10).getCompound(i);
-                if (!nbtTemplate.contains("Name", 8)) {
+        if (nbtFile.contains("Templates")) {
+            for (int i = 0; i < nbtFile.getListOrEmpty("Templates").size(); i++) {
+                CompoundTag nbtTemplate = nbtFile.getListOrEmpty("Templates").getCompoundOrEmpty(i);
+                if (!nbtTemplate.contains("Name")) {
                     continue;
                 }
-                templates.put(nbtTemplate.getString("Name"),
-                        new DropsTemplate(nbtTemplate.getCompound("Groups")));
+                templates.put(nbtTemplate.getStringOr("Name", ""),
+                        new DropsTemplate(nbtTemplate.getCompoundOrEmpty("Groups")));
             }
         }
         if (templates.isEmpty()) {

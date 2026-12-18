@@ -38,7 +38,7 @@ public class OverlayRenderItemWrapper extends OverlayComponentWrapper implements
    @Override
    public void fromNbt(INbt iNbt) {
       super.fromNbt(iNbt);
-      item = ItemStack.of(iNbt.getCompound("item").getMCNBT());
+      item = ItemStack.of(iNbt.getCompoundOrEmpty("item").getMCNBT());
    }
 
 }

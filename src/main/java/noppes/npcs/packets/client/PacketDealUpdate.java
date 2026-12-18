@@ -38,7 +38,7 @@ public class PacketDealUpdate extends PacketBasic {
         CustomNpcs.debugData.start("Packets");
         Marcet marcet = MarcetController.getInstance().getMarcet(marcetID);
         if (marcet != null) {
-            Deal deal = marcet.getDeal(dealData.getInt("DealID"));
+            Deal deal = marcet.getDeal(dealData.getIntOr("DealID", 0));
             if (deal != null) { deal.loadData(dealData); }
         }
         if (Minecraft.getInstance().screen instanceof IGuiData gui) { gui.setGuiData(new CompoundTag()); }

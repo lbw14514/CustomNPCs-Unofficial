@@ -30,7 +30,7 @@ public class EntityCustomNpc extends EntityNPCFlying {
    @Override
    public void readAdditionalSaveData(@Nonnull CompoundTag compound) {
       if (compound.contains("NpcModelData")) {
-         modelData.load(compound.getCompound("NpcModelData"));
+         modelData.load(compound.getCompoundOrEmpty("NpcModelData"));
       }
       super.readAdditionalSaveData(compound);
    }

@@ -43,22 +43,22 @@ public class SPacketSetBuildData extends PacketServerBasic {
         CustomNpcs.debugData.start("Packets");
         ItemStack stack = player.getInventory().getSelected();
         if (stack.getItem() instanceof ISpecBuilder &&
-                compound.contains("ID", 3) &&
-                compound.contains("BuilderType", 3)) {
-            int id = compound.getInt("ID");
+                compound.contains("ID") &&
+                compound.contains("BuilderType")) {
+            int id = compound.getIntOr("ID", 0);
             BuilderData builder = SyncController.dataBuilder.get(id);
             if (id < 0 || builder == null) {
                 if (id < 0 && builder != null) { SyncController.dataBuilder.remove(id); }
                 id = 0;
                 while (SyncController.dataBuilder.containsKey(id)) { id ++; }
-                builder = new BuilderData(id, compound.getInt("BuilderType"));
+                builder = new BuilderData(id, compound.getIntOr("BuilderType", 0));
                 compound.putInt("ID", id);
             }
             builder.read(compound);
             SyncController.dataBuilder.put(id, builder);
             CompoundTag nbtStack = builder.getNbt();
-            if (compound.getInt("BuilderType") != ((ISpecBuilder) stack.getItem()).getType()) {
-                stack = switch (compound.getInt("BuilderType")) {
+            if (compound.getIntOr("BuilderType", 0) != ((ISpecBuilder) stack.getItem()).getType()) {
+                stack = switch (compound.getIntOr("BuilderType", 0)) {
                     case 1 -> new ItemStack(CustomItems.npcbuilder);
                     case 2 -> new ItemStack(CustomItems.npcreplacer);
                     case 3 -> new ItemStack(CustomItems.npcplacer);

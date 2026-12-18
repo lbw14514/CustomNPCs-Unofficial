@@ -45,14 +45,14 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
          ItemStack stackCloner = player.getMainHandItem();
          if (data.overlay.isPressedShift()) {
             CompoundTag nbt = stackCloner.getTag();
-            if (nbt != null && nbt.contains("Settings", 10)) {
-               CompoundTag nbtData = nbt.getCompound("Settings");
-               if (nbtData.getBoolean("isServerClone")) {
+            if (nbt != null && nbt.contains("Settings")) {
+               CompoundTag nbtData = nbt.getCompoundOrEmpty("Settings");
+               if (nbtData.getBooleanOr("isServerClone", false)) {
                   Packets.sendServer(new SPacketToolMobSpawner(true, false, context.getClickedPos().above(),
-                          nbtData.getString("Name"), nbtData.getInt("Tab"), new CompoundTag()));
+                          nbtData.getStringOr("Name", ""), nbtData.getIntOr("Tab", 0), new CompoundTag()));
                } else {
                   Packets.sendServer(new SPacketToolMobSpawner(false, false,
-                       context.getClickedPos().above(), "", -1, nbtData.getCompound("EntityNBT")));
+                       context.getClickedPos().above(), "", -1, nbtData.getCompoundOrEmpty("EntityNBT")));
                }
                summon = true;
             }
@@ -81,11 +81,11 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
       list.add(Component.translatable("info.item.cloner"));
       CompoundTag nbt = stack.getTag();
-      if (nbt == null || !nbt.contains("Settings", 10)) {
+      if (nbt == null || !nbt.contains("Settings")) {
          list.add(Component.translatable("info.item.cloner.empty.0"));
          list.add(Component.translatable("info.item.cloner.empty.1"));
       } else {
-         list.add(Component.translatable("info.item.cloner.set.0", nbt.getCompound("Settings").getString("Name")));
+         list.add(Component.translatable("info.item.cloner.set.0", nbt.getCompoundOrEmpty("Settings").getStringOr("Name", "")));
          list.add(Component.translatable("info.item.cloner.set.1"));
       }
    }
@@ -94,8 +94,8 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
    @Override
    public boolean isFoil(@Nonnull ItemStack stack) {
       CompoundTag nbt = stack.getTag();
-      return super.isFoil(stack) || (nbt != null && nbt.contains("Settings", 10) &&
-              !nbt.getCompound("Settings").getString("Name").isEmpty());
+      return super.isFoil(stack) || (nbt != null && nbt.contains("Settings") &&
+              !nbt.getCompoundOrEmpty("Settings").getStringOr("Name", "").isEmpty());
    }
 
 }

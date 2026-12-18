@@ -108,7 +108,7 @@ public class LinkedNpcController {
                npc.animation.load(compound);
                npc.ais.setMovingPath(points);
                if (compound.contains("ModelData")) {
-                  ((EntityCustomNpc)npc).modelData.load(compound.getCompound("ModelData"));
+                  ((EntityCustomNpc)npc).modelData.load(compound.getCompoundOrEmpty("ModelData"));
                }
                npc.updateClient = true;
             }
@@ -176,8 +176,8 @@ public class LinkedNpcController {
       public CompoundTag data = new CompoundTag();
 
       public void setNBT(CompoundTag compound) {
-         name = compound.getString("LinkedName");
-         data = compound.getCompound("NPCData");
+         name = compound.getStringOr("LinkedName", "");
+         data = compound.getCompoundOrEmpty("NPCData");
       }
 
       public CompoundTag getNBT() {

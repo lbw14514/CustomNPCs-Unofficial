@@ -41,9 +41,9 @@ public class BlockEntityWithoutLevelRendererMixin {
         CompoundTag compound = BlockItem.getBlockEntityData(stack);
         if (stack.is(Items.SHIELD) && compound != null) {
             Identifier resource = null;
-            if (compound.contains("FlagResource", 8)) { resource = Identifier.parse(NoppesUtilServer.validLocation(compound.getString("FlagResource"))); }
-            else if (compound.contains("FactionID", 3)) {
-                Faction faction = FactionController.instance.getFaction(compound.getInt("FactionID"));
+            if (compound.contains("FlagResource")) { resource = Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("FlagResource", ""))); }
+            else if (compound.contains("FactionID")) {
+                Faction faction = FactionController.instance.getFaction(compound.getIntOr("FactionID", 0));
                 if (faction != null) { resource = faction.flag; }
             }
             if (resource != null) {

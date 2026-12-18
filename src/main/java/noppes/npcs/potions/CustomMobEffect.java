@@ -34,26 +34,26 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
 
     @SuppressWarnings("unused")
     public CustomMobEffect(@Nonnull MobEffectCategory category, @Nonnull Identifier location, @Nonnull CompoundTag nbtPotion) {
-        super(category, nbtPotion.getInt("LiquidColor"));
+        super(category, nbtPotion.getIntOr("LiquidColor", 0));
         nbtData = nbtPotion;
 
-        if (nbtPotion.contains("CureItem", 10)) { cureItem = ItemStack.of(nbtPotion.getCompound("CureItem")); }
+        if (nbtPotion.contains("CureItem")) { cureItem = ItemStack.of(nbtPotion.getCompoundOrEmpty("CureItem")); }
         else { cureItem = ItemStack.EMPTY; }
 
-        if (nbtPotion.contains("Modifiers", 9)) {
-            for (int i = 0; i < nbtPotion.getList("Modifiers", 10).size(); i++) {
-                CompoundTag potionModifier = nbtPotion.getList("Modifiers", 10).getCompound(i);
+        if (nbtPotion.contains("Modifiers")) {
+            for (int i = 0; i < nbtPotion.getListOrEmpty("Modifiers").size(); i++) {
+                CompoundTag potionModifier = nbtPotion.getListOrEmpty("Modifiers").getCompoundOrEmpty(i);
                 try {
-                    double d = potionModifier.getDouble("AttributeDefValue");
-                    double m = potionModifier.getDouble("AttributeMinValue");
-                    double n = potionModifier.getDouble("AttributeMaxValue");
+                    double d = potionModifier.getDoubleOr("AttributeDefValue", 0.0d);
+                    double m = potionModifier.getDoubleOr("AttributeMinValue", 0.0d);
+                    double n = potionModifier.getDoubleOr("AttributeMaxValue", 0.0d);
                     UUID uuid;
-                    try { uuid = UUID.fromString(potionModifier.getString("UUID")); }
+                    try { uuid = UUID.fromString(potionModifier.getStringOr("UUID", "")); }
                     catch (Exception e) { uuid = UUID.randomUUID(); }
-                    addAttributeModifier(new RangedAttribute(potionModifier.getString("AttributeName"),
+                    addAttributeModifier(new RangedAttribute(potionModifier.getStringOr("AttributeName", ""),
                                     ValueUtil.correctDouble(d, m, n), ValueUtil.min(m, n), ValueUtil.max(m, n)),
-                            uuid.toString(), potionModifier.getDouble("Amount"),
-                            switch (potionModifier.getInt("Operation")) {
+                            uuid.toString(), potionModifier.getDoubleOr("Amount", 0.0d),
+                            switch (potionModifier.getIntOr("Operation", 0)) {
                                 case 1 -> AttributeModifier.Operation.MULTIPLY_BASE;
                                 case 2 -> AttributeModifier.Operation.MULTIPLY_TOTAL;
                                 default -> AttributeModifier.Operation.ADDITION;
@@ -77,7 +77,7 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
 
     @Override
     public boolean isDurationEffectTick(int duration, int amplifier) {
-        int step = nbtData.contains("Duration", 3) ? nbtData.getInt("Duration") : 10;
+        int step = nbtData.contains("Duration") ? nbtData.getIntOr("Duration", 0) : 10;
         boolean isReady = duration % step == 0;
         if (isReady || duration % 10 == 0) {
             CustomPotionEvent.IsReadyEvent event = new CustomPotionEvent.IsReadyEvent(this, isReady, duration, amplifier);
@@ -99,18 +99,18 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 7;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

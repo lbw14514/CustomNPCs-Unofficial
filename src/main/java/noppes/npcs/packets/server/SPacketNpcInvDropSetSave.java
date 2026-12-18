@@ -44,8 +44,8 @@ public class SPacketNpcInvDropSetSave extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        int slot = compound.getInt("Slot");
-        ItemStack stack = ItemStack.of(compound.getCompound("Item"));
+        int slot = compound.getIntOr("Slot", 0);
+        ItemStack stack = ItemStack.of(compound.getCompoundOrEmpty("Item"));
         if (stack.isEmpty()) { npc.inventory.removeDrop(slot); } // remove
         else if (slot == -1) {
             DropSet drop = (DropSet) npc.inventory.addDropItem(stack, 1.0d);

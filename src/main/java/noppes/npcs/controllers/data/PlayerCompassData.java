@@ -70,37 +70,37 @@ public class PlayerCompassData implements ICompassData, IPlayerData {
 
     @Override
     public void load(CompoundTag compound) {
-        if (compound == null || !compound.contains(dataName, 10)) { return; }
-        CompoundTag compassNbt = compound.getCompound(dataName);
-        name = compassNbt.getString("Name");
-        title = compassNbt.getString("Title");
-        npc = compassNbt.getString("NPCName");
-        int[] p = compassNbt.getIntArray("BlockPos");
+        if (compound == null || !compound.contains(dataName)) { return; }
+        CompoundTag compassNbt = compound.getCompoundOrEmpty(dataName);
+        name = compassNbt.getStringOr("Name", "");
+        title = compassNbt.getStringOr("Title", "");
+        npc = compassNbt.getStringOr("NPCName", "");
+        int[] p = compassNbt.getIntArray("BlockPos").orElse(new int[0]);
         if (p.length >= 3) { pos = new BlockPos(p[0], p[1], p[2]); }
-        if (compassNbt.contains("DimensionID", 3)) { // in 1.12.2
-            switch (compassNbt.getInt("DimensionID")) {
+        if (compassNbt.contains("DimensionID")) { // in 1.12.2
+            switch (compassNbt.getIntOr("DimensionID", 0)) {
                 case -1: setDimensionID(Level.NETHER.location().toString()); break;
                 case 1: setDimensionID(Level.END.location().toString()); break;
                 default: setDimensionID(Level.OVERWORLD.location().toString()); break;
             }
         }
-        else { setDimensionID(compassNbt.getString("DimensionID")); }
-        setRange(compassNbt.getInt("Range"));
-        setTaskType(compassNbt.getInt("Type"));
-        isCustomPoint = compassNbt.getBoolean("IsCustomPoint");
-        questLogIsFast = compassNbt.getBoolean("QuestLogIsFast");
-        isFlat = compassNbt.getBoolean("IsFlat");
-        if (compassNbt.contains("IsShowDial", 1)) { showDial = compassNbt.getBoolean("IsShowDial"); }
-        if (compassNbt.contains("ShowOfPlayer", 1)) { showOfPlayer = compassNbt.getBoolean("ShowOfPlayer"); }
-        scale = compassNbt.getFloat("Scale");
-        rot = compassNbt.getFloat("Rotation");
-        incline = compassNbt.getFloat("Incline");
-        ListTag list = compassNbt.getList("ScreenPos", 5);
+        else { setDimensionID(compassNbt.getStringOr("DimensionID", "")); }
+        setRange(compassNbt.getIntOr("Range", 0));
+        setTaskType(compassNbt.getIntOr("Type", 0));
+        isCustomPoint = compassNbt.getBooleanOr("IsCustomPoint", false);
+        questLogIsFast = compassNbt.getBooleanOr("QuestLogIsFast", false);
+        isFlat = compassNbt.getBooleanOr("IsFlat", false);
+        if (compassNbt.contains("IsShowDial")) { showDial = compassNbt.getBooleanOr("IsShowDial", false); }
+        if (compassNbt.contains("ShowOfPlayer")) { showOfPlayer = compassNbt.getBooleanOr("ShowOfPlayer", false); }
+        scale = compassNbt.getFloatOr("Scale", 0.0f);
+        rot = compassNbt.getFloatOr("Rotation", 0.0f);
+        incline = compassNbt.getFloatOr("Incline", 0.0f);
+        ListTag list = compassNbt.getListOrEmpty("ScreenPos");
         if (list.size() >= 2) {
-            screenPos[0] = list.getFloat(0);
-            screenPos[1] = list.getFloat(1);
+            screenPos[0] = list.getFloatOr(0, 0.0f);
+            screenPos[1] = list.getFloatOr(1, 0.0f);
         }
-        byte[] s = compassNbt.getByteArray("Showed");
+        byte[] s = compassNbt.getByteArray("Showed").orElse(new byte[0]);
         if (s.length >= 2) {
             showQuestName = s[0] == (byte) 1;
             showTaskProgress = s[1] == (byte) 1;

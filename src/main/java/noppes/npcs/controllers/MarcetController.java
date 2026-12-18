@@ -178,18 +178,18 @@ public class MarcetController implements IMarcetHandler {
     public void load(CompoundTag nbtFile) throws IOException {
         markets.clear();
         deals.clear();
-        int v = nbtFile.getInt("Version");
+        int v = nbtFile.getIntOr("Version", 0);
         if (v == 0) {
             Map<Integer, Map<Integer, List<Deal>>> marketDeals = new HashMap<>();
-            if (nbtFile.contains("Deals", 9)) {
-                for (int i = 0; i < nbtFile.getList("Deals", 10).size(); ++i) {
-                    CompoundTag nbtDeal = nbtFile.getList("Deals", 10).getCompound(i);
+            if (nbtFile.contains("Deals")) {
+                for (int i = 0; i < nbtFile.getListOrEmpty("Deals").size(); ++i) {
+                    CompoundTag nbtDeal = nbtFile.getListOrEmpty("Deals").getCompoundOrEmpty(i);
                     Deal deal = loadDeal(nbtDeal);
                     if (deal != null) {
                         deals.put(deal.getId(), deal);
-                        int mId = nbtDeal.getInt("MarcetID");
+                        int mId = nbtDeal.getIntOr("MarcetID", 0);
                         if (!marketDeals.containsKey(mId)) { marketDeals.put(mId, new TreeMap<>()); }
-                        int tab = nbtDeal.getInt("SectionID");
+                        int tab = nbtDeal.getIntOr("SectionID", 0);
                         if (!marketDeals.get(mId).containsKey(tab)) { marketDeals.get(mId).put(tab, new ArrayList<>()); }
                         Deal d = deal.copy();
                         d.updateNew();
@@ -197,9 +197,9 @@ public class MarcetController implements IMarcetHandler {
                     }
                 }
             }
-            if (nbtFile.contains("Marcets", 9)) {
-                for (int i = 0; i < nbtFile.getList("Marcets", 10).size(); ++i) {
-                    Marcet marcet = loadMarcet(nbtFile.getList("Marcets", 10).getCompound(i));
+            if (nbtFile.contains("Marcets")) {
+                for (int i = 0; i < nbtFile.getListOrEmpty("Marcets").size(); ++i) {
+                    Marcet marcet = loadMarcet(nbtFile.getListOrEmpty("Marcets").getCompoundOrEmpty(i));
                     if (marcet != null) {
                         markets.put(marcet.getId(), marcet);
                         Map<Integer, List<Deal>> sections = marketDeals.get(marcet.getId());
@@ -214,15 +214,15 @@ public class MarcetController implements IMarcetHandler {
             }
         }
         else if (v == 1) {
-            if (nbtFile.contains("Deals", 9)) {
-                for (int i = 0; i < nbtFile.getList("Deals", 10).size(); ++i) {
-                    Deal deal = loadDeal(nbtFile.getList("Deals", 10).getCompound(i));
+            if (nbtFile.contains("Deals")) {
+                for (int i = 0; i < nbtFile.getListOrEmpty("Deals").size(); ++i) {
+                    Deal deal = loadDeal(nbtFile.getListOrEmpty("Deals").getCompoundOrEmpty(i));
                     if (deal != null) { deals.put(deal.getId(), deal); }
                 }
             }
-            if (nbtFile.contains("Marcets", 9)) {
-                for (int i = 0; i < nbtFile.getList("Marcets", 10).size(); ++i) {
-                    Marcet marcet = loadMarcet(nbtFile.getList("Marcets", 10).getCompound(i));
+            if (nbtFile.contains("Marcets")) {
+                for (int i = 0; i < nbtFile.getListOrEmpty("Marcets").size(); ++i) {
+                    Marcet marcet = loadMarcet(nbtFile.getListOrEmpty("Marcets").getCompoundOrEmpty(i));
                     if (marcet != null) { markets.put(marcet.getId(), marcet); }
                 }
             }
@@ -230,8 +230,8 @@ public class MarcetController implements IMarcetHandler {
     }
 
     public Deal loadDeal(CompoundTag nbtDeal) {
-        if (nbtDeal == null || !nbtDeal.contains("DealID", 3) || nbtDeal.getInt("DealID") < 0) { return null; }
-        int id = nbtDeal.getInt("DealID");
+        if (nbtDeal == null || !nbtDeal.contains("DealID") || nbtDeal.getIntOr("DealID", 0) < 0) { return null; }
+        int id = nbtDeal.getIntOr("DealID", 0);
         if (deals.containsKey(id)) {
             deals.get(id).load(nbtDeal);
             for (Marcet market : markets.values()) {
@@ -319,8 +319,8 @@ public class MarcetController implements IMarcetHandler {
     }
 
     public Marcet loadMarcet(CompoundTag nbtMarcet) {
-        if (nbtMarcet == null || !nbtMarcet.contains("MarcetID", 3) || nbtMarcet.getInt("MarcetID") < 0) { return null; }
-        int id = nbtMarcet.getInt("MarcetID");
+        if (nbtMarcet == null || !nbtMarcet.contains("MarcetID") || nbtMarcet.getIntOr("MarcetID", 0) < 0) { return null; }
+        int id = nbtMarcet.getIntOr("MarcetID", 0);
         Marcet marcet;
         if (markets.containsKey(id)) { marcet = markets.get(id); }
         else { marcet = new Marcet(id); }
@@ -330,7 +330,7 @@ public class MarcetController implements IMarcetHandler {
     }
 
     public int loadOld(CompoundTag compound) {
-        String marketName = compound.getString("TraderMarket");
+        String marketName = compound.getStringOr("TraderMarket", "");
         if (!marketName.isEmpty()) {
             for (Marcet m : markets.values()) {
                 if (m.name.equalsIgnoreCase(marketName)) { return m.getId(); }
@@ -338,12 +338,12 @@ public class MarcetController implements IMarcetHandler {
         }
         Marcet marcet = addMarcet();
         if (!marketName.isEmpty()) { marcet.setName(marketName); }
-        boolean ignoreDamage = compound.getBoolean("TraderIgnoreDamage");
-        boolean ignoreNBT = compound.getBoolean("TraderIgnoreNBT");
+        boolean ignoreDamage = compound.getBooleanOr("TraderIgnoreDamage", false);
+        boolean ignoreNBT = compound.getBooleanOr("TraderIgnoreNBT", false);
         NpcMiscInventory inventoryCurrency = new NpcMiscInventory(36);
         NpcMiscInventory inventorySold = new NpcMiscInventory(18);
-        inventoryCurrency.load(compound.getCompound("TraderCurrency"));
-        inventorySold.load(compound.getCompound("TraderSold"));
+        inventoryCurrency.load(compound.getCompoundOrEmpty("TraderCurrency"));
+        inventorySold.load(compound.getCompoundOrEmpty("TraderSold"));
         for (int i = 0; i < 18; i++) {
             if (inventorySold.getItem(i).isEmpty()) { continue; }
             ItemStack st0 = inventoryCurrency.getItem(i);

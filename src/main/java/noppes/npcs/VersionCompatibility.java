@@ -27,14 +27,14 @@ public class VersionCompatibility {
             CompatabilityFix(compound, npc.inventory.save(new CompoundTag()));
          }
          if (npc.npcVersion < 5) {
-            String texture = compound.getString("Texture");
+            String texture = compound.getStringOr("Texture", "");
             texture = texture.replace("/mob/" + CustomNpcs.MODID + "/", CustomNpcs.MODID + ":textures/entity/");
             texture = texture.replace("/mob/", CustomNpcs.MODID + ":textures/entity/");
             compound.putString("Texture", texture);
          }
          int i;
          if (npc.npcVersion < 6 && compound.get("NpcInteractLines") instanceof ListTag) {
-            List<String> interactLines = NBTTags.getStringList(compound.getList("NpcInteractLines", 10));
+            List<String> interactLines = NBTTags.getStringList(compound.getListOrEmpty("NpcInteractLines"));
             Lines lines = new Lines();
             for(i = 0; i < interactLines.size(); ++i) {
                Line line = new Line();
@@ -42,7 +42,7 @@ public class VersionCompatibility {
                lines.lines.put(i, line);
             }
             compound.put("NpcInteractLines", lines.save());
-            List<String> worldLines = NBTTags.getStringList(compound.getList("NpcLines", 10));
+            List<String> worldLines = NBTTags.getStringList(compound.getListOrEmpty("NpcLines"));
             lines = new Lines();
 
             for(i = 0; i < worldLines.size(); ++i) {
@@ -51,7 +51,7 @@ public class VersionCompatibility {
                lines.lines.put(i, line);
             }
             compound.put("NpcLines", lines.save());
-            List<String> attackLines = NBTTags.getStringList(compound.getList("NpcAttackLines", 10));
+            List<String> attackLines = NBTTags.getStringList(compound.getListOrEmpty("NpcAttackLines"));
             lines = new Lines();
 
             for(i = 0; i < attackLines.size(); ++i) {
@@ -60,7 +60,7 @@ public class VersionCompatibility {
                lines.lines.put(i, line);
             }
             compound.put("NpcAttackLines", lines.save());
-            List<String> killedLines = NBTTags.getStringList(compound.getList("NpcKilledLines", 10));
+            List<String> killedLines = NBTTags.getStringList(compound.getListOrEmpty("NpcKilledLines"));
             lines = new Lines();
 
             for(i = 0; i < killedLines.size(); ++i) {
@@ -73,7 +73,7 @@ public class VersionCompatibility {
 
          ListTag list;
          if (npc.npcVersion == 12) {
-            list = compound.getList("StartPos", 3);
+            list = compound.getListOrEmpty("StartPos");
             if (list.size() == 3) {
                int x = ((IntTag)list.remove(1)).getAsInt();
                int y = ((IntTag)list.remove(0)).getAsInt();
@@ -83,25 +83,25 @@ public class VersionCompatibility {
          }
 
          if (npc.npcVersion == 13) {
-            boolean bo = compound.getBoolean("HealthRegen");
+            boolean bo = compound.getBooleanOr("HealthRegen", false);
             compound.putInt("HealthRegen", bo ? 1 : 0);
-            CompoundTag comp = compound.getCompound("TransformStats");
-            bo = comp.getBoolean("HealthRegen");
+            CompoundTag comp = compound.getCompoundOrEmpty("TransformStats");
+            bo = comp.getBooleanOr("HealthRegen", false);
             comp.putInt("HealthRegen", bo ? 1 : 0);
             compound.put("TransformStats", comp);
          }
 
          if (npc.npcVersion == 15) {
-            list = compound.getList("ScriptsContainers", 10);
+            list = compound.getListOrEmpty("ScriptsContainers");
             if (!list.isEmpty()) {
                ScriptContainer script = new ScriptContainer(npc.script);
 
                for(i = 0; i < list.size(); ++i) {
-                  CompoundTag scriptOld = list.getCompound(i);
-                  EnumScriptType type = EnumScriptType.values()[scriptOld.getInt("Type")];
+                  CompoundTag scriptOld = list.getCompoundOrEmpty(i);
+                  EnumScriptType type = EnumScriptType.values()[scriptOld.getIntOr("Type", 0)];
                   String var10001 = script.script;
-                  script.script = var10001 + "\nfunction " + type.function + "(event) {\n" + scriptOld.getString("Script") + "\n}";
-                  for (String s : NBTTags.getStringList(compound.getList("ScriptList", 10))) {
+                  script.script = var10001 + "\nfunction " + type.function + "(event) {\n" + scriptOld.getStringOr("Script", "") + "\n}";
+                  for (String s : NBTTags.getStringList(compound.getListOrEmpty("ScriptList"))) {
                      if (!script.scripts.contains(s)) {
                         script.scripts.add(s);
                      }
@@ -109,11 +109,11 @@ public class VersionCompatibility {
                }
             }
 
-            if (compound.getBoolean("CanDespawn")) {
+            if (compound.getBooleanOr("CanDespawn", false)) {
                compound.putInt("SpawnCycle", 4);
             }
 
-            if (compound.getInt("RangeAndMelee") <= 0) {
+            if (compound.getIntOr("RangeAndMelee", 0) <= 0) {
                compound.putInt("DistanceToMelee", 0);
             }
          }
@@ -124,23 +124,23 @@ public class VersionCompatibility {
          }
 
          if (npc.npcVersion == 17) {
-            if (compound.getString("NpcHurtSound").equals("minecraft:game.player.hurt")) {
+            if (compound.getStringOr("NpcHurtSound", "").equals("minecraft:game.player.hurt")) {
                compound.putString("NpcHurtSound", "minecraft:entity.player.hurt");
             }
 
-            if (compound.getString("NpcDeathSound").equals("minecraft:game.player.hurt")) {
+            if (compound.getStringOr("NpcDeathSound", "").equals("minecraft:game.player.hurt")) {
                compound.putString("NpcDeathSound", "minecraft:entity.player.hurt");
             }
 
-            if (compound.getString("FiringSound").equals("random.bow")) {
+            if (compound.getStringOr("FiringSound", "").equals("random.bow")) {
                compound.putString("FiringSound", "minecraft:entity.arrow.shoot");
             }
 
-            if (compound.getString("HitSound").equals("random.bowhit")) {
+            if (compound.getStringOr("HitSound", "").equals("random.bowhit")) {
                compound.putString("HitSound", "minecraft:entity.arrow.hit");
             }
 
-            if (compound.getString("GroundSound").equals("random.break")) {
+            if (compound.getStringOr("GroundSound", "").equals("random.break")) {
                compound.putString("GroundSound", "minecraft:block.stone.break");
             }
          }
@@ -163,7 +163,7 @@ public class VersionCompatibility {
          if (!compound.contains(name) && nbt != null) {
             compound.put(name, nbt);
          } else if (nbt instanceof CompoundTag && compound.get(name) instanceof CompoundTag) {
-            CompatabilityFix(compound.getCompound(name), (CompoundTag) nbt);
+            CompatabilityFix(compound.getCompoundOrEmpty(name), (CompoundTag) nbt);
          }
       }
    }

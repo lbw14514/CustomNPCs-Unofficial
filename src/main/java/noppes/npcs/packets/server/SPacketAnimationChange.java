@@ -58,8 +58,8 @@ public class SPacketAnimationChange extends PacketServerBasic {
                 break;
             } // clear
             case 1: {
-                aData.removeAnimation(data.getInt("ID"));
-                aData.sendAnimationToAll(data.getInt("ID"));
+                aData.removeAnimation(data.getIntOr("ID", 0));
+                aData.sendAnimationToAll(data.getIntOr("ID", 0));
                 break;
             } // delete
             case 2: {
@@ -68,7 +68,7 @@ public class SPacketAnimationChange extends PacketServerBasic {
             } // save all
             case 3: {
                 aData.loadAnimation(data);
-                aData.sendAnimationToAll(data.getInt("ID"));
+                aData.sendAnimationToAll(data.getIntOr("ID", 0));
                 break;
             } // load
         }

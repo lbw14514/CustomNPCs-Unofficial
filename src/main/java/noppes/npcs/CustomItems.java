@@ -133,29 +133,29 @@ public class CustomItems {
          // Custom Items
          File itemsFile = new File(CustomNpcs.Dir, "custom_items.js");
          CompoundTag nbtItems = getItemsNbt(itemsFile);
-         boolean resave = nbtItems.getBoolean("resave");
+         boolean resave = nbtItems.getBooleanOr("resave", false);
          nbtItems.remove("resave");
 
-         for (int i = 0; i < nbtItems.getList("Items", 10).size(); i++) {
-            CompoundTag nbtItem = nbtItems.getList("Items", 10).getCompound(i);
-            if (!nbtItem.contains("RegistryName", 8) || !nbtItem.contains("ItemType", 1)
-                    || nbtItem.getString("RegistryName").isEmpty() || nbtItem.getByte("ItemType") < (byte) 0
-                    || nbtItem.getByte("ItemType") > (byte) 8) {
-               LogWriter.error("Attempt to load item pos: " + i + "; name: \"" + nbtItem.getString("RegistryName") + "\" - failed");
+         for (int i = 0; i < nbtItems.getListOrEmpty("Items").size(); i++) {
+            CompoundTag nbtItem = nbtItems.getListOrEmpty("Items").getCompoundOrEmpty(i);
+            if (!nbtItem.contains("RegistryName") || !nbtItem.contains("ItemType")
+                    || nbtItem.getStringOr("RegistryName", "").isEmpty() || nbtItem.getByteOr("ItemType", (byte) 0) < (byte) 0
+                    || nbtItem.getByteOr("ItemType", (byte) 0) > (byte) 8) {
+               LogWriter.error("Attempt to load item pos: " + i + "; name: \"" + nbtItem.getStringOr("RegistryName", "") + "\" - failed");
                continue;
             }
-            String preName = nbtItem.getString("RegistryName");
+            String preName = nbtItem.getStringOr("RegistryName", "");
             String name = NoppesUtilServer.validPath(preName);
             if (!preName.equals(name)) {
                nbtItem.putString("RegistryName", name);
                resave = true;
             }
-            if (nbtItem.contains("CollectionBlocks", 9)) {
-               ListTag list = nbtItem.getList("CollectionBlocks", 10);
+            if (nbtItem.contains("CollectionBlocks")) {
+               ListTag list = nbtItem.getListOrEmpty("CollectionBlocks");
                for (int j = 0; j < list.size(); j++) {
-                  CompoundTag nbt = list.getCompound(j);
-                  if (nbt.contains("Name", 8)) {
-                     String n = nbt.getString("Name");
+                  CompoundTag nbt = list.getCompoundOrEmpty(j);
+                  if (nbt.contains("Name")) {
+                     String n = nbt.getStringOr("Name", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
                         nbt.putString("Name", v);
@@ -164,12 +164,12 @@ public class CustomItems {
                   }
                }
             }
-            if (nbtItem.contains("CollectionBlockTags", 9)) {
-               ListTag list = nbtItem.getList("CollectionBlockTags", 10);
+            if (nbtItem.contains("CollectionBlockTags")) {
+               ListTag list = nbtItem.getListOrEmpty("CollectionBlockTags");
                for (int j = 0; j < list.size(); j++) {
-                  CompoundTag nbt = list.getCompound(j);
-                  if (nbt.contains("Name", 8)) {
-                     String n = nbt.getString("Name");
+                  CompoundTag nbt = list.getCompoundOrEmpty(j);
+                  if (nbt.contains("Name")) {
+                     String n = nbt.getStringOr("Name", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
                         nbt.putString("Name", v);
@@ -180,22 +180,22 @@ public class CustomItems {
             }
             String location = CustomNpcs.MODID + ":custom_" + name;
             registryNbt = nbtItem;
-            switch (nbtItem.getByte("ItemType")) {
+            switch (nbtItem.getByteOr("ItemType", (byte) 0)) {
                case (byte) 1: {
                   registryItem(location, new CustomWeapon(getTier(nbtItem), getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event);
+                          nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Weapon
                case (byte) 2: {
                   Tier tier = getTier(nbtItem);
                   Properties property = getProperty(nbtItem);
-                  Item item = switch (nbtItem.getString("ToolClass").toLowerCase()) {
+                  Item item = switch (nbtItem.getStringOr("ToolClass", "").toLowerCase()) {
                      case "axe" -> new CustomAxe(tier, property, nbtItem);
                      case "hoe" -> new CustomHoe(tier, property, nbtItem);
                      case "shovel" -> new CustomShovel(tier, property, nbtItem);
                      default -> new CustomPickaxe(tier, property, nbtItem);
                   };
-                  registryItem(location, item, names, nbtItem.getBoolean("CreateDefaultFiles"), event);
+                  registryItem(location, item, names, nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Tool
                case (byte) 3: {
@@ -217,42 +217,42 @@ public class CustomItems {
                } // Armor
                case (byte) 4: {
                   registryItem(location, new CustomShield(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event);
+                          nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Shield
                case (byte) 5: {
                   registryItem(location, new CustomBow(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event);
+                          nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Bow
                case (byte) 6: {
-                  if (!nbtItem.contains("FoodData", 10)) {
+                  if (!nbtItem.contains("FoodData")) {
                      nbtItem.put("FoodData", new CompoundTag());
                      resave = true;
                   }
                   registryItem(location, new CustomFood(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event);
+                          nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Food
                case (byte) 7: continue; // Potion
                case (byte) 8: {
                   registryItem(location, new CustomFishingRod(getProperty(nbtItem), nbtItem), names,
-                          nbtItem.getBoolean("CreateDefaultFiles"), event);
+                          nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Fishing Rod
                default: {
-                  if (nbtItem.getByte("ItemType") == 0) {
-                     if (nbtItem.contains("FoodData", 10)) {
+                  if (nbtItem.getByteOr("ItemType", (byte) 0) == 0) {
+                     if (nbtItem.contains("FoodData")) {
                         nbtItem.remove("FoodData");
                         resave = true;
                      }
                      registryItem(location, new CustomItem(getProperty(nbtItem), nbtItem), names,
-                             nbtItem.getBoolean("CreateDefaultFiles"), event);
+                             nbtItem.getBooleanOr("CreateDefaultFiles", false), event);
                   }
                   break;
                } // 0: Simple
             }
-            if (nbtItem.getBoolean("CreateDefaultFiles")) {
+            if (nbtItem.getBooleanOr("CreateDefaultFiles", false)) {
                nbtItem.remove("CreateDefaultFiles");
                resave = true;
             }
@@ -296,16 +296,16 @@ public class CustomItems {
       catch (Exception e) { LogWriter.error("Try Load " + file.getName() + ": ", e); }
 
       List<String> names = new ArrayList<>();
-      ListTag listInFile = nbtInFile.getList("Items", 10);
-      ListTag listItems = compound.getList("Items", 10);
+      ListTag listInFile = nbtInFile.getListOrEmpty("Items");
+      ListTag listItems = compound.getListOrEmpty("Items");
       ListTag exampleItems = listItems.copy();
       boolean resave = false;
       for (int i = 0; i < listInFile.size(); i++) {
-         CompoundTag nbtItem = listInFile.getCompound(i);
-         String name = nbtItem.getString("RegistryName");
+         CompoundTag nbtItem = listInFile.getCompoundOrEmpty(i);
+         String name = nbtItem.getStringOr("RegistryName", "");
          boolean isExample = false;
          for (int j = 0; j < exampleItems.size(); j++) {
-            if (name.equals(exampleItems.getCompound(j).getString("RegistryName"))) {
+            if (name.equals(exampleItems.getCompoundOrEmpty(j).getStringOr("RegistryName", ""))) {
                isExample = true;
                break;
             }
@@ -329,55 +329,55 @@ public class CustomItems {
    @SuppressWarnings("deprecation")
    private static Properties getProperty(CompoundTag nbtItem) {
       Properties properties = new Properties();
-      CompoundTag nbtProperties = nbtItem.getCompound("Properties");
-      if (nbtProperties.contains("MaxStackDamage", 3)) { properties.defaultDurability(nbtProperties.getInt("MaxStackDamage")); }
-      else { properties.stacksTo(nbtProperties.contains("MaxStackSize", 3) ? nbtProperties.getInt("MaxStackSize") : 64); }
-      if (nbtProperties.contains("Rarity", 8)) {
-         properties.rarity(switch (nbtProperties.getString("Rarity").toLowerCase()) {
+      CompoundTag nbtProperties = nbtItem.getCompoundOrEmpty("Properties");
+      if (nbtProperties.contains("MaxStackDamage")) { properties.defaultDurability(nbtProperties.getIntOr("MaxStackDamage", 0)); }
+      else { properties.stacksTo(nbtProperties.contains("MaxStackSize") ? nbtProperties.getIntOr("MaxStackSize", 0) : 64); }
+      if (nbtProperties.contains("Rarity")) {
+         properties.rarity(switch (nbtProperties.getStringOr("Rarity", "").toLowerCase()) {
             case "uncommon" -> Rarity.UNCOMMON;
             case "rare" -> Rarity.RARE;
             case "epic" -> Rarity.EPIC;
             default -> Rarity.COMMON;
          });
       }
-      if (nbtProperties.contains("FireResistant", 1) && nbtProperties.getBoolean("FireResistant")) { properties.fireResistant(); }
-      if (nbtProperties.contains("CanRepair", 1) && !nbtProperties.getBoolean("CanRepair")) { properties.setNoRepair(); }
-      if (nbtProperties.contains("RepairItem", 8)) {
-         Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(nbtProperties.getString("RepairItem")));
+      if (nbtProperties.contains("FireResistant") && nbtProperties.getBooleanOr("FireResistant", false)) { properties.fireResistant(); }
+      if (nbtProperties.contains("CanRepair") && !nbtProperties.getBooleanOr("CanRepair", false)) { properties.setNoRepair(); }
+      if (nbtProperties.contains("RepairItem")) {
+         Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(nbtProperties.getStringOr("RepairItem", "")));
          if (item != null) { properties.craftRemainder(item); }
       }
 
-      if (nbtProperties.contains("requiredFeatures", 9)) {
-         ListTag list = nbtProperties.getList("requiredFeatures", 10);
+      if (nbtProperties.contains("requiredFeatures")) {
+         ListTag list = nbtProperties.getListOrEmpty("requiredFeatures");
          List<FeatureFlag> featureFlags = new ArrayList<>();
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag nbt = list.getCompound(i);
-            if (nbt.contains("UniverseId", 8) && nbt.contains("Name", 8)) {
-               FeatureFlagRegistry.Builder b = new FeatureFlagRegistry.Builder(nbt.getString("UniverseId"));
-               featureFlags.add(b.create(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, nbt.getString("Name"))));
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            if (nbt.contains("UniverseId") && nbt.contains("Name")) {
+               FeatureFlagRegistry.Builder b = new FeatureFlagRegistry.Builder(nbt.getStringOr("UniverseId", ""));
+               featureFlags.add(b.create(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, nbt.getStringOr("Name", ""))));
             }
          }
          if (!featureFlags.isEmpty()) { properties.requiredFeatures(featureFlags.toArray(new FeatureFlag[0])); }
       }
 
-      if (nbtProperties.contains("FoodData", 10)) {
-         CompoundTag food = nbtProperties.getCompound("FoodData");
+      if (nbtProperties.contains("FoodData")) {
+         CompoundTag food = nbtProperties.getCompoundOrEmpty("FoodData");
          FoodProperties.Builder builder = new FoodProperties.Builder();
-         builder.nutrition(food.contains("Nutrition", 3) ? food.getInt("Nutrition") : 3);
-         builder.saturationMod(food.contains("Saturation", 5) ? food.getFloat("Saturation") : 0.3f);
-         if (food.contains("IsMeat", 1) && food.getBoolean("IsMeat")) { builder.meat(); }
-         if (food.contains("AlwaysEdible", 1) && food.getBoolean("AlwaysEdible")) { builder.alwaysEat(); }
-         if (food.contains("IsFastFood", 1) && food.getBoolean("IsFastFood")) { builder.fast(); }
-         if (food.contains("Effects", 9)) {
-            ListTag list = food.getList("Effects", 10);
+         builder.nutrition(food.contains("Nutrition") ? food.getIntOr("Nutrition", 0) : 3);
+         builder.saturationMod(food.contains("Saturation") ? food.getFloatOr("Saturation", 0.0f) : 0.3f);
+         if (food.contains("IsMeat") && food.getBooleanOr("IsMeat", false)) { builder.meat(); }
+         if (food.contains("AlwaysEdible") && food.getBooleanOr("AlwaysEdible", false)) { builder.alwaysEat(); }
+         if (food.contains("IsFastFood") && food.getBooleanOr("IsFastFood", false)) { builder.fast(); }
+         if (food.contains("Effects")) {
+            ListTag list = food.getListOrEmpty("Effects");
             for (int i = 0; i < list.size(); i++) {
-               CompoundTag nbt = list.getCompound(i);
+               CompoundTag nbt = list.getCompoundOrEmpty(i);
                MobEffect effect = null;
-               if (nbt.contains("Name", 8)) {
-                  effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(nbt.getString("Name")));
+               if (nbt.contains("Name")) {
+                  effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(nbt.getStringOr("Name", "")));
                }
-               if (effect == null && nbt.contains("Id", 3)) {
-                  effect = switch (nbt.getInt("Id")) {
+               if (effect == null && nbt.contains("Id")) {
+                  effect = switch (nbt.getIntOr("Id", 0)) {
                      case 1 -> MobEffects.MOVEMENT_SPEED;
                      case 2 -> MobEffects.MOVEMENT_SLOWDOWN;
                      case 3 -> MobEffects.DIG_SPEED;
@@ -417,12 +417,12 @@ public class CustomItems {
                if (effect != null) {
                   MobEffect finalEffect = effect;
                   builder.effect(() -> new MobEffectInstance(finalEffect,
-                          nbt.contains("DurationTicks", 3) ? ValueUtil.correctInt(nbt.getInt("DurationTicks"), 0, Integer.MAX_VALUE) : 100,
-                          nbt.contains("Amplifier", 3) ? ValueUtil.correctInt(nbt.getInt("Amplifier"), 0, Integer.MAX_VALUE) : 0,
-                          nbt.contains("Ambient", 1) && nbt.getBoolean("Ambient"),
-                          !nbt.contains("ShowParticles", 1) || nbt.getBoolean("ShowParticles"),
-                          !nbt.contains("ShowIcon", 1) || nbt.getBoolean("ShowIcon")),
-                          ValueUtil.correctFloat(nbt.getFloat("Probability"), 0.0f, 1.0f));
+                          nbt.contains("DurationTicks") ? ValueUtil.correctInt(nbt.getIntOr("DurationTicks", 0), 0, Integer.MAX_VALUE) : 100,
+                          nbt.contains("Amplifier") ? ValueUtil.correctInt(nbt.getIntOr("Amplifier", 0), 0, Integer.MAX_VALUE) : 0,
+                          nbt.contains("Ambient") && nbt.getBooleanOr("Ambient", false),
+                          !nbt.contains("ShowParticles") || nbt.getBooleanOr("ShowParticles", false),
+                          !nbt.contains("ShowIcon") || nbt.getBooleanOr("ShowIcon", false)),
+                          ValueUtil.correctFloat(nbt.getFloatOr("Probability", 0.0f), 0.0f, 1.0f));
                }
             }
          }
@@ -432,15 +432,15 @@ public class CustomItems {
    }
 
    private static Tier getTier(CompoundTag nbtItem) {
-      CompoundTag tier = nbtItem.getCompound("Tier");
-      int uses = tier.contains("MaxStackDamage", 3) ? tier.getInt("MaxStackDamage") : 250;
-      int level = tier.contains("HarvestLevel", 3) ? tier.getInt("HarvestLevel") : 0;
-      int enchantability = tier.contains("Enchantability", 3) ? tier.getInt("Enchantability") : 15;
-      float speed = tier.contains("Efficiency", 5) ? tier.getFloat("Efficiency") : 2.0f;
-      float damage = tier.contains("EntityDamage", 5) ? tier.getFloat("EntityDamage") : 0.0f;
+      CompoundTag tier = nbtItem.getCompoundOrEmpty("Tier");
+      int uses = tier.contains("MaxStackDamage") ? tier.getIntOr("MaxStackDamage", 0) : 250;
+      int level = tier.contains("HarvestLevel") ? tier.getIntOr("HarvestLevel", 0) : 0;
+      int enchantability = tier.contains("Enchantability") ? tier.getIntOr("Enchantability", 0) : 15;
+      float speed = tier.contains("Efficiency") ? tier.getFloatOr("Efficiency", 0.0f) : 2.0f;
+      float damage = tier.contains("EntityDamage") ? tier.getFloatOr("EntityDamage", 0.0f) : 0.0f;
       Ingredient ingredient;
-      if (tier.contains("RepairItem", 10)) { ingredient = Ingredient.of(ItemStack.of(tier.getCompound("RepairItem"))); }
-      else if (tier.contains("RepairItemTag", 8)) { ingredient = Ingredient.of(TagKey.create(Registries.ITEM, Identifier.parse(tier.getString("RepairItemTag")))); }
+      if (tier.contains("RepairItem")) { ingredient = Ingredient.of(ItemStack.of(tier.getCompoundOrEmpty("RepairItem"))); }
+      else if (tier.contains("RepairItemTag")) { ingredient = Ingredient.of(TagKey.create(Registries.ITEM, Identifier.parse(tier.getStringOr("RepairItemTag", "")))); }
       else { ingredient = Ingredient.of(ItemTags.PLANKS); }
 
       return new Tier() {

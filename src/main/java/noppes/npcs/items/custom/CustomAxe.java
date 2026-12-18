@@ -28,28 +28,28 @@ public class CustomAxe extends AxeItem implements ICustomElement {
     protected final Map<TagKey<Block>, Float> collectionBlockTags = new HashMap<>();
 
     public CustomAxe(@Nonnull Tier tier, @Nonnull Properties properties, @Nonnull CompoundTag nbtItem) {
-        super(tier, 0, nbtItem.contains("SpeedAttack", 6) ? (float) nbtItem.getDouble("SpeedAttack") : -2.8f, properties);
+        super(tier, 0, nbtItem.contains("SpeedAttack") ? (float) nbtItem.getDoubleOr("SpeedAttack", 0.0d) : -2.8f, properties);
         nbtData = nbtItem;
 
-        if (nbtItem.contains("CollectionBlocks", 9)) {
-            ListTag list = nbtItem.getList("CollectionBlocks", 10);
+        if (nbtItem.contains("CollectionBlocks")) {
+            ListTag list = nbtItem.getListOrEmpty("CollectionBlocks");
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbt = list.getCompound(i);
-                if (nbt.contains("Name", 8)) {
-                    Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getString("Name")));
-                    if (block != null && nbt.contains("Speed", 5)) {
-                        collectionBlocks.put(block, nbt.getFloat("Speed"));
+                CompoundTag nbt = list.getCompoundOrEmpty(i);
+                if (nbt.contains("Name")) {
+                    Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbt.getStringOr("Name", "")));
+                    if (block != null && nbt.contains("Speed")) {
+                        collectionBlocks.put(block, nbt.getFloatOr("Speed", 0.0f));
                     }
                 }
             }
         }
-        if (nbtItem.contains("CollectionBlockTags", 9)) {
-            ListTag list = nbtItem.getList("CollectionBlockTags", 10);
+        if (nbtItem.contains("CollectionBlockTags")) {
+            ListTag list = nbtItem.getListOrEmpty("CollectionBlockTags");
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbt = list.getCompound(i);
-                if (nbt.contains("Name", 8) && nbt.contains("Speed", 5)) {
-                    collectionBlockTags.put(TagKey.create(Registries.BLOCK, Identifier.parse(nbt.getString("Name"))),
-                            nbt.getFloat("Speed"));
+                CompoundTag nbt = list.getCompoundOrEmpty(i);
+                if (nbt.contains("Name") && nbt.contains("Speed")) {
+                    collectionBlockTags.put(TagKey.create(Registries.BLOCK, Identifier.parse(nbt.getStringOr("Name", ""))),
+                            nbt.getFloatOr("Speed", 0.0f));
                 }
             }
         }
@@ -84,18 +84,18 @@ public class CustomAxe extends AxeItem implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 2;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

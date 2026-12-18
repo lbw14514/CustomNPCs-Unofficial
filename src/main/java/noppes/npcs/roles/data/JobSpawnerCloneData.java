@@ -36,7 +36,7 @@ public class JobSpawnerCloneData implements IJobSpawner.IJobSpawnerData {
             if (compound != null) {
                 ServerCloneController.Instance.cleanTags(compound);
                 Optional<Entity> entityO = EntityType.create(compound, parent.level());
-                title = entityO.map(Entity::getName).orElse(Component.literal(compound.getString("id")));
+                title = entityO.map(Entity::getName).orElse(Component.literal(compound.getStringOr("id", "")));
             }
             else { title = Component.literal("NotFound"); }
         }
@@ -72,8 +72,8 @@ public class JobSpawnerCloneData implements IJobSpawner.IJobSpawnerData {
     }
 
     public void load(@Nonnull CompoundTag nbt) {
-        tab = nbt.getInt("tab");
-        name = nbt.getString("name");
+        tab = nbt.getIntOr("tab", 0);
+        name = nbt.getStringOr("name", "");
     }
 
     public @Nonnull CompoundTag save() {

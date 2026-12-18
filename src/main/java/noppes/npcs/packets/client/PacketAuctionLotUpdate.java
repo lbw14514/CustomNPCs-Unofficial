@@ -47,8 +47,8 @@ public class PacketAuctionLotUpdate extends PacketBasic {
         if (auction != null) {
             GuiNpcAuction gui = null;
             if (Minecraft.getInstance().screen instanceof GuiNpcAuction) { gui = (GuiNpcAuction) Minecraft.getInstance().screen; }
-            if (!compound.contains("CreationDate", 4)) { return; }
-            long lotId = compound.getLong("CreationDate");
+            if (!compound.contains("CreationDate")) { return; }
+            long lotId = compound.getLongOr("CreationDate", 0L);
             AuctionLot existingLot = (AuctionLot) auction.getLot(lotId);
             if (existingLot == null) {
                 // New lot - create and add

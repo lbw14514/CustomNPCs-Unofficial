@@ -40,22 +40,22 @@ public class EmotionConfig
 
     public void read(CompoundTag nbtEmotion) {
         frames.clear();
-        for (int i = 0; i < nbtEmotion.getList("FrameConfigs", 10).size(); i++) {
+        for (int i = 0; i < nbtEmotion.getListOrEmpty("FrameConfigs").size(); i++) {
             EmotionFrame ef = new EmotionFrame(i);
-            ef.readFromNBT(nbtEmotion.getList("FrameConfigs", 10).getCompound(i));
+            ef.readFromNBT(nbtEmotion.getListOrEmpty("FrameConfigs").getCompoundOrEmpty(i));
             ef.id = i;
             frames.put(i, ef);
         }
         if (frames.isEmpty()) { frames.put(0, new EmotionFrame(0)); }
-        id = nbtEmotion.getInt("ID");
-        name = nbtEmotion.getString("Name");
-        repeatLast = nbtEmotion.getInt("EmotionRepeat");
-        canBlink = nbtEmotion.getBoolean("CanBlink");
-        if (nbtEmotion.contains("ScaleMoveX", 5)) {
-            scaleMoveX = Math.max(0.05f, Math.min(1.25f, nbtEmotion.getFloat("ScaleMoveX")));
+        id = nbtEmotion.getIntOr("ID", 0);
+        name = nbtEmotion.getStringOr("Name", "");
+        repeatLast = nbtEmotion.getIntOr("EmotionRepeat", 0);
+        canBlink = nbtEmotion.getBooleanOr("CanBlink", false);
+        if (nbtEmotion.contains("ScaleMoveX")) {
+            scaleMoveX = Math.max(0.05f, Math.min(1.25f, nbtEmotion.getFloatOr("ScaleMoveX", 0.0f)));
         }
-        if (nbtEmotion.contains("ScaleMoveY", 5)) {
-            scaleMoveY = Math.max(0.05f, Math.min(1.25f, nbtEmotion.getFloat("ScaleMoveY")));
+        if (nbtEmotion.contains("ScaleMoveY")) {
+            scaleMoveY = Math.max(0.05f, Math.min(1.25f, nbtEmotion.getFloatOr("ScaleMoveY", 0.0f)));
         }
     }
 

@@ -38,18 +38,18 @@ public class Bank {
       public CeilSettings(CompoundTag nbtCeil) { load(nbtCeil); }
 
       public void load(CompoundTag nbtCeil) {
-         if (nbtCeil.contains("CeilCurrency", 10)) { openStack = ItemStack.of(nbtCeil.getCompound("CeilCurrency")); }
+         if (nbtCeil.contains("CeilCurrency")) { openStack = ItemStack.of(nbtCeil.getCompoundOrEmpty("CeilCurrency")); }
          else { openStack = ItemStack.EMPTY; }
-         if (nbtCeil.contains("CeilUpgrade", 10)) { upgradeStack = ItemStack.of(nbtCeil.getCompound("CeilUpgrade")); }
+         if (nbtCeil.contains("CeilUpgrade")) { upgradeStack = ItemStack.of(nbtCeil.getCompoundOrEmpty("CeilUpgrade")); }
          else { upgradeStack = ItemStack.EMPTY; }
-         startCells = nbtCeil.getInt("StartCeil");
-         maxCells = nbtCeil.getInt("MaxCeil");
-         ceil = nbtCeil.getInt("CeilId");
-         upgradeMoney = nbtCeil.getInt("CeilUpgradeMoney");
-         upgradeDonat = nbtCeil.getInt("CeilUpgradeDonat");
-         openMoney = nbtCeil.getInt("CeilCurrencyMoney");
-         openDonat = nbtCeil.getInt("CeilCurrencyDonat");
-         isFree = nbtCeil.getBoolean("Free");
+         startCells = nbtCeil.getIntOr("StartCeil", 0);
+         maxCells = nbtCeil.getIntOr("MaxCeil", 0);
+         ceil = nbtCeil.getIntOr("CeilId", 0);
+         upgradeMoney = nbtCeil.getIntOr("CeilUpgradeMoney", 0);
+         upgradeDonat = nbtCeil.getIntOr("CeilUpgradeDonat", 0);
+         openMoney = nbtCeil.getIntOr("CeilCurrencyMoney", 0);
+         openDonat = nbtCeil.getIntOr("CeilCurrencyDonat", 0);
+         isFree = nbtCeil.getBooleanOr("Free", false);
       }
 
       public void set(CeilSettings settings) {
@@ -153,20 +153,20 @@ public class Bank {
    }
 
    public void load(CompoundTag nbtBank) {
-      id = nbtBank.getInt("BankID");
-      name = nbtBank.getString("Username");
+      id = nbtBank.getIntOr("BankID", 0);
+      name = nbtBank.getStringOr("Username", "");
       ceilSettings.clear();
       access.clear();
       String pldOwner = owner;
-      if (nbtBank.contains("StartSlots", 3)) {
+      if (nbtBank.contains("StartSlots")) {
          isPublic = false;
          isWhiteList = false;
          isChanging = true;
-         int maxCells = nbtBank.getInt("MaxSlots");
+         int maxCells = nbtBank.getIntOr("MaxSlots", 0);
          NpcMiscInventory oldCInv = new NpcMiscInventory(maxCells);
          NpcMiscInventory oldUInv = new NpcMiscInventory(maxCells);
-         oldCInv.load(nbtBank.getCompound("BankCurrency"));
-         oldUInv.load(nbtBank.getCompound("BankUpgrade"));
+         oldCInv.load(nbtBank.getCompoundOrEmpty("BankCurrency"));
+         oldUInv.load(nbtBank.getCompoundOrEmpty("BankUpgrade"));
          for (int ceil = 0; ceil < oldCInv.getContainerSize(); ceil++) {
             CeilSettings cs = new CeilSettings();
             cs.ceil = ceil;
@@ -179,15 +179,15 @@ public class Bank {
          }
       }
       else {
-         ListTag list = nbtBank.getList("BankCells", 10);
-         if (list.isEmpty() && nbtBank.contains("BankCeils", 9)) { list = nbtBank.getList("BankCeils", 10); } // old type
-         for (int ceil = 0; ceil < list.size(); ceil++) { ceilSettings.put(ceil, new CeilSettings(list.getCompound(ceil))); }
-         isPublic = nbtBank.getBoolean("IsPublic");
-         isWhiteList = nbtBank.getBoolean("IsWhiteList");
-         if (nbtBank.contains("IsChanging", 1)) { isChanging = nbtBank.getBoolean("IsChanging"); }
-         owner = nbtBank.getString("Owner");
-         list = nbtBank.getList("BankNamesPlayersAccess", 8);
-         for (int i = 0; i < list.size(); i++) { access.add(list.getString(i)); }
+         ListTag list = nbtBank.getListOrEmpty("BankCells");
+         if (list.isEmpty() && nbtBank.contains("BankCeils")) { list = nbtBank.getListOrEmpty("BankCeils"); } // old type
+         for (int ceil = 0; ceil < list.size(); ceil++) { ceilSettings.put(ceil, new CeilSettings(list.getCompoundOrEmpty(ceil))); }
+         isPublic = nbtBank.getBooleanOr("IsPublic", false);
+         isWhiteList = nbtBank.getBooleanOr("IsWhiteList", false);
+         if (nbtBank.contains("IsChanging")) { isChanging = nbtBank.getBooleanOr("IsChanging", false); }
+         owner = nbtBank.getStringOr("Owner", "");
+         list = nbtBank.getListOrEmpty("BankNamesPlayersAccess");
+         for (int i = 0; i < list.size(); i++) { access.add(list.getStringOr(i, "")); }
       }
       PlayerDataController pData = PlayerDataController.instance;
       if (pData != null) {

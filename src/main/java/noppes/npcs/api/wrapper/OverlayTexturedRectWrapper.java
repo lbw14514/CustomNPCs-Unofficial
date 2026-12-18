@@ -157,13 +157,13 @@ public class OverlayTexturedRectWrapper extends OverlayComponentWrapper implemen
    @Override
    public void fromNbt(INbt iNbt) {
       super.fromNbt(iNbt);
-      texture = iNbt.getString("texture");
+      texture = iNbt.getStringOr("texture", "");
       width = iNbt.getInteger("width");
       height = iNbt.getInteger("height");
       color = 0xFFFFFFFF;
       float[] uv = new float[] { 0.0F, 0.0F, 1.0F, 1.0F };
       if (iNbt.has("u", Tag.TAG_LIST) && iNbt.mcGetTag("u") instanceof ListTag list && list.getElementType() == Tag.TAG_FLOAT) {
-         for (int i = 0; i < 4; i++) { uv[i] = i < list.size() ? list.getFloat(i) : (i < 2 ? 0.0F : 1.0f); }
+         for (int i = 0; i < 4; i++) { uv[i] = i < list.size() ? list.getFloatOr(i, 0.0f) : (i < 2 ? 0.0F : 1.0f); }
       } // OLD uv
       else if (iNbt.has("u", Tag.TAG_ANY_NUMERIC)) { setColor(iNbt.getInteger("u")); } // OLD color
       setUV(uv[0], uv[1], uv[2], uv[3]);

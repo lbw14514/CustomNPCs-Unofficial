@@ -443,10 +443,10 @@ public class ScriptPlayerEventHandler {
       if (event.getPlacedBlock().getBlock() instanceof BannerBlock && player.getMainHandItem().getItem() instanceof BannerItem) {
          CompoundTag nbt = new CompoundTag();
          player.getMainHandItem().save(nbt);
-         if (nbt.contains("BlockEntityTag", 10) && nbt.getCompound("BlockEntityTag").contains("FactionID", 3)) {
+         if (nbt.contains("BlockEntityTag") && nbt.getCompoundOrEmpty("BlockEntityTag").contains("FactionID")) {
             BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
             if (blockEntity instanceof BannerBlockEntity tile) {
-               ((ITileEntityBanner) tile).npcs$setFactionId(nbt.getCompound("BlockEntityTag").getInt("FactionID"));
+               ((ITileEntityBanner) tile).npcs$setFactionId(nbt.getCompoundOrEmpty("BlockEntityTag").getIntOr("FactionID", 0));
             }
          }
       }

@@ -154,36 +154,36 @@ public class RecipeController implements IRecipeHandler {
       CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
       globalRecipes.clear();
       anvilRecipes.clear();
-      int version = compound.getInt("Version");
+      int version = compound.getIntOr("Version", 0);
       if (version < 3) {
-         ListTag list = compound.getList("Data", 10);
+         ListTag list = compound.getListOrEmpty("Data");
          for(int i = 0; i < list.size(); ++i) {
-            RecipeCarpentry recipe = RecipeCarpentry.create(list.getCompound(i));
+            RecipeCarpentry recipe = RecipeCarpentry.create(list.getCompoundOrEmpty(i));
             Map<String, List<RecipeCarpentry>> map = recipe.isGlobal ? globalRecipes : anvilRecipes;
             if (!map.containsKey("main")) { map.put("main", new ArrayList<>()); }
             map.get("main").add(recipe);
          }
       }
       else if (version == 3) {
-         ListTag list = compound.getList("Data", 10);
+         ListTag list = compound.getListOrEmpty("Data");
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag nbtG = list.getCompound(i);
-            if (!nbtG.contains("GroupName", 8)) { continue; }
-            Map<String, List<RecipeCarpentry>> map = nbtG.getBoolean("isGlobal") ? globalRecipes : anvilRecipes;
-            if (!map.containsKey(nbtG.getString("GroupName"))) { map.put(nbtG.getString("GroupName"), new ArrayList<>()); }
-            for (int j = 0; j < nbtG.getList("Recipes", 10).size(); j++) {
-               map.get(nbtG.getString("GroupName"))
-                       .add(RecipeCarpentry.create(nbtG.getList("Recipes", 10).getCompound(j)));
+            CompoundTag nbtG = list.getCompoundOrEmpty(i);
+            if (!nbtG.contains("GroupName")) { continue; }
+            Map<String, List<RecipeCarpentry>> map = nbtG.getBooleanOr("isGlobal", false) ? globalRecipes : anvilRecipes;
+            if (!map.containsKey(nbtG.getStringOr("GroupName", ""))) { map.put(nbtG.getStringOr("GroupName", ""), new ArrayList<>()); }
+            for (int j = 0; j < nbtG.getListOrEmpty("Recipes").size(); j++) {
+               map.get(nbtG.getStringOr("GroupName", ""))
+                       .add(RecipeCarpentry.create(nbtG.getListOrEmpty("Recipes").getCompoundOrEmpty(j)));
             }
          }
       }
       else {
          for (int i = 0; i < 2; i++) {
-            CompoundTag groups = compound.getCompound(i == 0 ? "GlobalRecipes" : "AnvilRecipes");
+            CompoundTag groups = compound.getCompoundOrEmpty(i == 0 ? "GlobalRecipes" : "AnvilRecipes");
             for(String group : groups.getAllKeys()) {
-               ListTag list = groups.getList(group, 10);
+               ListTag list = groups.getListOrEmpty(group);
                for(int j = 0; j < list.size(); ++j) {
-                  RecipeCarpentry recipe = RecipeCarpentry.create(list.getCompound(j));
+                  RecipeCarpentry recipe = RecipeCarpentry.create(list.getCompoundOrEmpty(j));
                   Map<String, List<RecipeCarpentry>> map = i == 0 ? globalRecipes : anvilRecipes;
                   if (!map.containsKey(group)) { map.put(group, new ArrayList<>()); }
                   map.get(group).add(recipe);

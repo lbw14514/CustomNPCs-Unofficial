@@ -29,7 +29,7 @@ public class YDEDialog extends YDENode {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = EnumYDEType.DIALOG;
-        dialogId = compound.getInt("DialogID");
+        dialogId = compound.getIntOr("DialogID", 0);
         dialog = DialogController.instance.get(dialogId);
     }
 

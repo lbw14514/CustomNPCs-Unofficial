@@ -129,14 +129,14 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("NPCData", 10)) {
-         Optional<Entity> entity = EntityType.create(compound.getCompound("NPCData"), player.level());
+      if (compound.contains("NPCData")) {
+         Optional<Entity> entity = EntityType.create(compound.getCompoundOrEmpty("NPCData"), player.level());
          select = entity.isPresent() && entity.get() instanceof LivingEntity living ? living : null;
          return;
       }
-      ListTag nbtList = compound.getList("List", 8);
+      ListTag nbtList = compound.getListOrEmpty("List");
       List<String> list = new ArrayList<>();
-      for (int i = 0; i < nbtList.size(); ++i) { list.add(nbtList.getString(i)); }
+      for (int i = 0; i < nbtList.size(); ++i) { list.add(nbtList.getStringOr(i, "")); }
       scroll.setList(list);
       if (spawnData != null) {
          scroll.setSelected(Util.instance.deleteColor(spawnData.getTitle().getString()));

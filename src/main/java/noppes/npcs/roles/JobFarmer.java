@@ -60,11 +60,11 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.FARMER;
-      chestMode = compound.getInt("JobChestMode");
-      holding = ItemStack.of(compound.getCompound("JobHolding"));
+      chestMode = compound.getIntOr("JobChestMode", 0);
+      holding = ItemStack.of(compound.getCompoundOrEmpty("JobHolding"));
       blockTicks = 1100;
       // New from Unofficial (BetaZavr)
-      if (compound.contains("Range", 3)) { setRange(compound.getInt("Range")); }
+      if (compound.contains("Range")) { setRange(compound.getIntOr("Range", 0)); }
    }
 
    @Override

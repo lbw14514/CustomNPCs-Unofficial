@@ -85,9 +85,9 @@ public class CustomGuiAssetsSelectorWrapper extends CustomGuiComponentWrapper im
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      setSelected(nbt.getString("selected"));
-      setFileType(nbt.getString("filetype"));
-      setRoot(nbt.getString("root"));
+      setSelected(nbt.getStringOr("selected", ""));
+      setFileType(nbt.getStringOr("filetype", ""));
+      setRoot(nbt.getStringOr("root", ""));
       return this;
    }
 

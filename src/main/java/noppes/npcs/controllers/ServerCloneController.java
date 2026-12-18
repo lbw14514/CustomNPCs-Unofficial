@@ -72,13 +72,13 @@ public class ServerCloneController implements ICloneHandler {
    private Map<Integer, Map<String, CompoundTag>> loadOldClones(File file) throws Exception {
       Map<Integer, Map<String, CompoundTag>> clones = new HashMap<>();
       CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
-      ListTag list = compound.getList("Data", 10);
+      ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
-         CompoundTag nbt = list.getCompound(i);
+         CompoundTag nbt = list.getCompoundOrEmpty(i);
          if (!nbt.contains("ClonedTab")) { nbt.putInt("ClonedTab", 1); }
-         Map<String, CompoundTag> tab = clones.computeIfAbsent(nbt.getInt("ClonedTab"), k -> new HashMap<>());
-         String name = nbt.getString("ClonedName");
-         for (int number = 1; tab.containsKey(name); name = String.format("%s%s", nbt.getString("ClonedName"), number)) { ++number; }
+         Map<String, CompoundTag> tab = clones.computeIfAbsent(nbt.getIntOr("ClonedTab", 0), k -> new HashMap<>());
+         String name = nbt.getStringOr("ClonedName", "");
+         for (int number = 1; tab.containsKey(name); name = String.format("%s%s", nbt.getStringOr("ClonedName", ""), number)) { ++number; }
          nbt.remove("ClonedName");
          nbt.remove("ClonedTab");
          nbt.remove("ClonedDate");
@@ -162,24 +162,24 @@ public class ServerCloneController implements ICloneHandler {
       if (!compound.contains("ModRev")) { compound.putInt("ModRev", 1); }
       CompoundTag adv;
       if (compound.contains("TransformRole")) {
-         adv = compound.getCompound("TransformRole");
+         adv = compound.getCompoundOrEmpty("TransformRole");
          adv.putInt("TransporterId", -1);
          compound.put("TransformRole", adv);
       }
       if (compound.contains("TransformJob")) {
-         adv = compound.getCompound("TransformJob");
+         adv = compound.getCompoundOrEmpty("TransformJob");
          adv.putInt("ItemGiverId", 0);
          compound.put("TransformJob", adv);
       }
       if (compound.contains("TransformAI")) {
-         adv = compound.getCompound("TransformAI");
+         adv = compound.getCompoundOrEmpty("TransformAI");
          adv.remove("StartPosNew");
          adv.remove("StartPos");
          adv.remove("MovingPathNew");
          compound.put("TransformAI", adv);
       }
       if (compound.contains("id")) {
-         String id = compound.getString("id");
+         String id = compound.getStringOr("id", "");
          if (!CustomNpcs.FixUpdateFromPre_1_12) {
             id = id.replace(CustomNpcs.MODID + ".", CustomNpcs.MODID + ":");
          }

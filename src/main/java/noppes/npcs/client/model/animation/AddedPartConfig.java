@@ -50,15 +50,15 @@ public class AddedPartConfig {
     }
 
     public void load(CompoundTag compound) {
-        parentPart = compound.getInt("ParentPart");
-        location = Identifier.parse(compound.getString("Location"));
-        if (compound.contains("OBJUpLocation", 8)) { objUp = Identifier.parse(compound.getString("OBJUpLocation")); }
-        if (compound.contains("OBJDownLocation", 8)) { objUp = Identifier.parse(compound.getString("OBJDownLocation")); }
+        parentPart = compound.getIntOr("ParentPart", 0);
+        location = Identifier.parse(compound.getStringOr("Location", ""));
+        if (compound.contains("OBJUpLocation")) { objUp = Identifier.parse(compound.getStringOr("OBJUpLocation", "")); }
+        if (compound.contains("OBJDownLocation")) { objUp = Identifier.parse(compound.getStringOr("OBJDownLocation", "")); }
         for (int i = 0; i < 5; i++) {
-            try { size[i] = ValueUtil.correctFloat(compound.getList("BaseSize", 5).getFloat(i), -1.0f, 1.0f); } catch (Exception e) { LogWriter.error(e); }
+            try { size[i] = ValueUtil.correctFloat(compound.getListOrEmpty("BaseSize").getFloatOr(i, 0.0f), -1.0f, 1.0f); } catch (Exception e) { LogWriter.error(e); }
             if (i > 2) { continue; }
-            try { pos[i] = ValueUtil.correctFloat(compound.getList("BasePosition", 5).getFloat(i), -1.0f, 1.0f); } catch (Exception e) { LogWriter.error(e); }
-            try { rot[i] = ValueUtil.correctFloat(compound.getList("BaseRotation", 5).getFloat(i), -5.0f, 5.0f); } catch (Exception e) { LogWriter.error(e); }
+            try { pos[i] = ValueUtil.correctFloat(compound.getListOrEmpty("BasePosition").getFloatOr(i, 0.0f), -1.0f, 1.0f); } catch (Exception e) { LogWriter.error(e); }
+            try { rot[i] = ValueUtil.correctFloat(compound.getListOrEmpty("BaseRotation").getFloatOr(i, 0.0f), -5.0f, 5.0f); } catch (Exception e) { LogWriter.error(e); }
         }
     }
 

@@ -81,11 +81,11 @@ public class OverlayWrapper implements IOverlay {
       id = iNbt.getInteger("id");
       linkSide = iNbt.getInteger("linkSide");
       components.clear();
-      ListTag list = iNbt.getMCNBT().getList("components", 10);
+      ListTag list = iNbt.getMCNBT().getListOrEmpty("components");
 
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag compound = list.getCompound(i);
-         int type = compound.getInt("type");
+         CompoundTag compound = list.getCompoundOrEmpty(i);
+         int type = compound.getIntOr("type", 0);
          IOverlayComponent component;
          switch(type) {
          case 0:

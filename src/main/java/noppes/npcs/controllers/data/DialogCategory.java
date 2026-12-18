@@ -17,14 +17,14 @@ public class DialogCategory implements IDialogCategory {
    public String title = "";
 
    public void load(CompoundTag compound) {
-      id = compound.getInt("Slot");
-      title = compound.getString("Title");
-      ListTag dialogsList = compound.getList("Dialogs", 10);
+      id = compound.getIntOr("Slot", 0);
+      title = compound.getStringOr("Title", "");
+      ListTag dialogsList = compound.getListOrEmpty("Dialogs");
       for(int i = 0; i < dialogsList.size(); ++i) {
          Dialog dialog = new Dialog(this);
-         CompoundTag comp = dialogsList.getCompound(i);
+         CompoundTag comp = dialogsList.getCompoundOrEmpty(i);
          dialog.load(comp);
-         dialog.id = comp.getInt("DialogId");
+         dialog.id = comp.getIntOr("DialogId", 0);
          dialogs.put(dialog.id, dialog);
       }
    }

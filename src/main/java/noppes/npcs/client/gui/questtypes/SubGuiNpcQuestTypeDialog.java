@@ -242,14 +242,14 @@ public class SubGuiNpcQuestTypeDialog
    @Override
    public void setGuiData(CompoundTag compound) {
       data = "";
-      if (compound.contains("Title", 8)) {
-         int id = compound.getInt("DialogID");
+      if (compound.contains("Title")) {
+         int id = compound.getIntOr("DialogID", 0);
          for (QuestObjective taskObj : NoppesUtilServer.getEditingQuest(player).questInterface.tasks) {
             if (taskObj == task || taskObj.getEnumType() != EnumQuestTask.DIALOG) { continue; }
             if (taskObj.getTargetID() == id) { return; }
          }
          task.setTargetID(id);
-         data = compound.getString("Title");
+         data = compound.getStringOr("Title", "");
       }
       init();
    }

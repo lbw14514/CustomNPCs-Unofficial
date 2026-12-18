@@ -101,7 +101,7 @@ public class WrapperRecipe {
                     nbt.put("Ingredients", ings);
                 }
             }
-            if (nbt.contains("Slot", 1)) { list.add(nbt); }
+            if (nbt.contains("Slot")) { list.add(nbt); }
         }
         compound.put("Materials", list);
         compound.put("Availability", availability.save(new CompoundTag()));

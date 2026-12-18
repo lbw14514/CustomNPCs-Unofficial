@@ -65,7 +65,7 @@ public class BorderController implements IBorderHandler {
 
     public int getRegionID(String dimensionID, Entity entity) {
         for (Zone3D reg : regions.values()) {
-            if (reg.dimension.toString().equals(dimensionID) && reg.contains(entity.getX(), entity.getY(), entity.getZ(), entity.getBbHeight())) {
+            if (reg.dimension.toString().equals(dimensionID) && reg.contains(entity.getX())) {
                 return reg.getId();
             }
         }
@@ -74,7 +74,7 @@ public class BorderController implements IBorderHandler {
 
     public int getRegionID(String dimensionID, BlockPos pos) {
         for (Zone3D reg : regions.values()) {
-            if (reg.dimension.toString().equals(dimensionID) && reg.contains(pos.getX(), pos.getY(), pos.getZ(), 1.0d)) {
+            if (reg.dimension.toString().equals(dimensionID) && reg.contains(pos.getX())) {
                 return reg.getId();
             }
         }
@@ -119,8 +119,8 @@ public class BorderController implements IBorderHandler {
     }
 
     public Zone3D loadRegion(CompoundTag nbtRegion) {
-        if (nbtRegion != null && nbtRegion.contains("ID", 3) && nbtRegion.getInt("ID") >= 0) {
-            int id = nbtRegion.getInt("ID");
+        if (nbtRegion != null && nbtRegion.contains("ID") && nbtRegion.getIntOr("ID", 0) >= 0) {
+            int id = nbtRegion.getIntOr("ID", 0);
             if (regions.containsKey(id)) {
                 regions.get(id).load(nbtRegion);
                 regions.get(id);
@@ -163,9 +163,9 @@ public class BorderController implements IBorderHandler {
 
     public void loadRegions(CompoundTag compound) {
         regions.clear();
-        if (compound.contains("Data", 9)) {
-            for (int i = 0; i < compound.getList("Data", 10).size(); ++i) {
-                loadRegion(compound.getList("Data", 10).getCompound(i));
+        if (compound.contains("Data")) {
+            for (int i = 0; i < compound.getListOrEmpty("Data").size(); ++i) {
+                loadRegion(compound.getListOrEmpty("Data").getCompoundOrEmpty(i));
             }
         }
     }

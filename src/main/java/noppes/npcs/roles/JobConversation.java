@@ -37,24 +37,24 @@ public class JobConversation extends JobInterface {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.CONVERSATION;
-      availability.load(compound.getCompound("ConversationAvailability"));
-      quest = compound.getInt("ConversationQuest");
-      generalDelay = compound.getInt("ConversationDelay");
-      range = compound.getInt("ConversationRange");
-      if (compound.contains("ConversationMode", 3)) {
-         mode = compound.getInt("ConversationMode") != 0;
+      availability.load(compound.getCompoundOrEmpty("ConversationAvailability"));
+      quest = compound.getIntOr("ConversationQuest", 0);
+      generalDelay = compound.getIntOr("ConversationDelay", 0);
+      range = compound.getIntOr("ConversationRange", 0);
+      if (compound.contains("ConversationMode")) {
+         mode = compound.getIntOr("ConversationMode", 0) != 0;
       } // OLD
-      else { mode = compound.getBoolean("ConversationMode"); }
+      else { mode = compound.getBooleanOr("ConversationMode", false); }
 
-      ListTag tagList = compound.getList("ConversationLines", 10);
+      ListTag tagList = compound.getListOrEmpty("ConversationLines");
       names.clear();
       lines.clear();
       for(int i = 0; i < tagList.size(); ++i) {
-         CompoundTag nbt = tagList.getCompound(i);
+         CompoundTag nbt = tagList.getCompoundOrEmpty(i);
          JobConversation.ConversationLine line = new ConversationLine();
          line.readAdditionalSaveData(nbt);
          if (!line.npc.isEmpty() && !names.contains(line.npc.toLowerCase())) { names.add(line.npc.toLowerCase()); }
-         lines.put(nbt.getInt("Slot"), line);
+         lines.put(nbt.getIntOr("Slot", 0), line);
       }
       ticks = generalDelay;
    }
@@ -210,10 +210,10 @@ public class JobConversation extends JobInterface {
       }
 
       public void readAdditionalSaveData(CompoundTag compound) {
-         text = compound.getString("Line");
-         npc = compound.getString("Npc");
-         sound = compound.getString("Sound");
-         delay = compound.getInt("Delay");
+         text = compound.getStringOr("Line", "");
+         npc = compound.getStringOr("Npc", "");
+         sound = compound.getStringOr("Sound", "");
+         delay = compound.getIntOr("Delay", 0);
       }
 
       public boolean isEmpty() {return npc.isEmpty() || text.isEmpty(); }

@@ -90,11 +90,11 @@ public class MpmPartData {
    }
 
    public void setNbt(CompoundTag compound) {
-      partId = Identifier.tryParse(compound.getString("Id"));
-      usePlayerSkin = compound.getBoolean("UsePlayerSkin");
-      setUrl(compound.getString("Url"));
-      setTexture(compound.getString("Texture"));
-      color = new NopVector3f(compound.getFloat("ColorR"), compound.getFloat("ColorG"), compound.getFloat("ColorB"));
+      partId = Identifier.tryParse(compound.getStringOr("Id", ""));
+      usePlayerSkin = compound.getBooleanOr("UsePlayerSkin", false);
+      setUrl(compound.getStringOr("Url", ""));
+      setTexture(compound.getStringOr("Texture", ""));
+      color = new NopVector3f(compound.getFloatOr("ColorR", 0.0f), compound.getFloatOr("ColorG", 0.0f), compound.getFloatOr("ColorB", 0.0f));
    }
 
 }

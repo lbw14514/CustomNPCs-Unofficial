@@ -104,10 +104,10 @@ public class CustomGuiScrollWrapper extends CustomGuiComponentWrapper implements
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag compound) {
       super.fromNBT(compound);
-      setSelection(compound.getIntArray("selection"));
-      setList(compound.getList("list", 8).stream().map(Tag::getAsString).toArray(String[]::new));
-      setMultiSelect(compound.getBoolean("multiSelect"));
-      setHasSearch(compound.getBoolean("hasSearch"));
+      setSelection(compound.getIntArray("selection").orElse(new int[0]));
+      setList(compound.getListOrEmpty("list").stream().map(Tag::getAsString).toArray(String[]::new));
+      setMultiSelect(compound.getBooleanOr("multiSelect", false));
+      setHasSearch(compound.getBooleanOr("hasSearch", false));
       return this;
    }
 

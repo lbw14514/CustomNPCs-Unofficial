@@ -48,36 +48,36 @@ public class DataRanged implements INPCRanged {
    }
 
    public void load(CompoundTag compound) {
-      this.pDamage = compound.getInt("pDamage");
-      this.pSpeed = compound.getInt("pSpeed");
-      this.burstCount = compound.getInt("BurstCount");
-      this.pImpact = compound.getInt("pImpact");
-      this.pSize = compound.getInt("pSize");
-      this.pArea = compound.getInt("pArea");
-      this.pTrail = compound.getInt("pTrail");
-      this.fireRate = compound.getInt("FireRate");
-      this.minDelay = ValueUtil.correctInt(compound.getInt("minDelay"), 1, 9999);
-      this.maxDelay = ValueUtil.correctInt(compound.getInt("maxDelay"), 1, 9999);
-      this.shotCount = ValueUtil.correctInt(compound.getInt("ShotCount"), 1, 10);
-      this.accuracy = compound.getInt("Accuracy");
-      this.pRender3D = compound.getBoolean("pRender3D");
-      this.pSpin = compound.getBoolean("pSpin");
-      this.pStick = compound.getBoolean("pStick");
-      this.pPhysics = compound.getBoolean("pPhysics");
-      this.pXlr8 = compound.getBoolean("pXlr8");
-      this.pGlows = compound.getBoolean("pGlows");
-      this.aimWhileShooting = compound.getBoolean("AimWhileShooting");
-      this.pEffect = compound.getInt("pEffect");
-      this.pDur = compound.getInt("pDur");
-      this.pEffAmp = compound.getInt("pEffAmp");
-      this.fireSound = compound.getString("FiringSound");
-      this.hitSound = compound.getString("HitSound");
-      this.groundSound = compound.getString("GroundSound");
-      this.canFireIndirect = compound.getInt("FireIndirect");
-      this.meleeDistance = compound.getInt("DistanceToMelee");
+      this.pDamage = compound.getIntOr("pDamage", 0);
+      this.pSpeed = compound.getIntOr("pSpeed", 0);
+      this.burstCount = compound.getIntOr("BurstCount", 0);
+      this.pImpact = compound.getIntOr("pImpact", 0);
+      this.pSize = compound.getIntOr("pSize", 0);
+      this.pArea = compound.getIntOr("pArea", 0);
+      this.pTrail = compound.getIntOr("pTrail", 0);
+      this.fireRate = compound.getIntOr("FireRate", 0);
+      this.minDelay = ValueUtil.correctInt(compound.getIntOr("minDelay", 0), 1, 9999);
+      this.maxDelay = ValueUtil.correctInt(compound.getIntOr("maxDelay", 0), 1, 9999);
+      this.shotCount = ValueUtil.correctInt(compound.getIntOr("ShotCount", 0), 1, 10);
+      this.accuracy = compound.getIntOr("Accuracy", 0);
+      this.pRender3D = compound.getBooleanOr("pRender3D", false);
+      this.pSpin = compound.getBooleanOr("pSpin", false);
+      this.pStick = compound.getBooleanOr("pStick", false);
+      this.pPhysics = compound.getBooleanOr("pPhysics", false);
+      this.pXlr8 = compound.getBooleanOr("pXlr8", false);
+      this.pGlows = compound.getBooleanOr("pGlows", false);
+      this.aimWhileShooting = compound.getBooleanOr("AimWhileShooting", false);
+      this.pEffect = compound.getIntOr("pEffect", 0);
+      this.pDur = compound.getIntOr("pDur", 0);
+      this.pEffAmp = compound.getIntOr("pEffAmp", 0);
+      this.fireSound = compound.getStringOr("FiringSound", "");
+      this.hitSound = compound.getStringOr("HitSound", "");
+      this.groundSound = compound.getStringOr("GroundSound", "");
+      this.canFireIndirect = compound.getIntOr("FireIndirect", 0);
+      this.meleeDistance = compound.getIntOr("DistanceToMelee", 0);
       // New from Unofficial (BetaZavr)
-      if (compound.contains("MaxFiringRange", 3)) { rangedRange = compound.getInt("MaxFiringRange"); }
-      else { rangedRange = compound.getFloat("MaxFiringRange"); }
+      if (compound.contains("MaxFiringRange")) { rangedRange = compound.getIntOr("MaxFiringRange", 0); }
+      else { rangedRange = compound.getFloatOr("MaxFiringRange", 0.0f); }
    }
 
    public CompoundTag save(CompoundTag compound) {

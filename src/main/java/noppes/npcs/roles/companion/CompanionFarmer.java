@@ -15,7 +15,7 @@ public class CompanionFarmer extends CompanionJobInterface {
    }
 
    @Override
-   public void setNBT(CompoundTag compound) { isStanding = compound.getBoolean("CompanionFarmerStanding"); }
+   public void setNBT(CompoundTag compound) { isStanding = compound.getBooleanOr("CompanionFarmerStanding", false); }
 
    @Override
    public EnumCompanionJobs getType() { return EnumCompanionJobs.FARMER; }

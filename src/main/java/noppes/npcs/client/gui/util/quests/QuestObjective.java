@@ -125,12 +125,12 @@ public class QuestObjective implements IQuestObjective {
     public int getCompassColor() { return colorCompass; }
 
     public HashMap<ItemStack, Integer> getCrafted(QuestData data) {
-        if (!data.extraData.contains("Crafts", 9)) { data.extraData.put("Crafts", new ListTag()); }
+        if (!data.extraData.contains("Crafts")) { data.extraData.put("Crafts", new ListTag()); }
         HashMap<ItemStack, Integer> map = new HashMap<>();
-        for (int i = 0; i < data.extraData.getList("Crafts", 10).size(); ++i) {
-            CompoundTag compound = data.extraData.getList("Crafts", 10).getCompound(i);
-            if (compound.getInt("ObjectPos") != objectPos) { continue; }
-            map.put(ItemStack.of(compound.getCompound("Item")), compound.getInt("Value"));
+        for (int i = 0; i < data.extraData.getListOrEmpty("Crafts").size(); ++i) {
+            CompoundTag compound = data.extraData.getListOrEmpty("Crafts").getCompoundOrEmpty(i);
+            if (compound.getIntOr("ObjectPos", 0) != objectPos) { continue; }
+            map.put(ItemStack.of(compound.getCompoundOrEmpty("Item")), compound.getIntOr("Value", 0));
         }
         return map;
     }
@@ -143,12 +143,12 @@ public class QuestObjective implements IQuestObjective {
     public ItemStack getItemStack() { return item; }
 
     public HashMap<String, Integer> getKilled(QuestData data) {
-        if (!data.extraData.contains("Targets", 9)) { data.extraData.put("Targets", new ListTag()); }
+        if (!data.extraData.contains("Targets")) { data.extraData.put("Targets", new ListTag()); }
         HashMap<String, Integer> map = new HashMap<>();
-        for(int i = 0; i < data.extraData.getList("Targets", 10).size(); ++i) {
-            CompoundTag compound = data.extraData.getList("Targets", 10).getCompound(i);
-            if (compound.getInt("ObjectPos") != objectPos) { continue; }
-            map.put(compound.getString("Slot"), compound.getInt("Value"));
+        for(int i = 0; i < data.extraData.getListOrEmpty("Targets").size(); ++i) {
+            CompoundTag compound = data.extraData.getListOrEmpty("Targets").getCompoundOrEmpty(i);
+            if (compound.getIntOr("ObjectPos", 0) != objectPos) { continue; }
+            map.put(compound.getStringOr("Slot", ""), compound.getIntOr("Value", 0));
         }
         return map;
     }
@@ -207,9 +207,9 @@ public class QuestObjective implements IQuestObjective {
         if (type == EnumQuestTask.DIALOG) { return data.dialogData.has(id) ? 1 : 0; }
         QuestData questData = data.questData.activeQuests.get(parentID);
         if (type == EnumQuestTask.LOCATION) {
-            for (Tag dataNBT : questData.extraData.getList("Locations", 10)) {
-                if (name.equalsIgnoreCase(((CompoundTag) dataNBT).getString("Location"))) {
-                    return ((CompoundTag) dataNBT).getBoolean("Found") ? 1 : 0;
+            for (Tag dataNBT : questData.extraData.getListOrEmpty("Locations")) {
+                if (name.equalsIgnoreCase(((CompoundTag) dataNBT).getStringOr("Location", ""))) {
+                    return ((CompoundTag) dataNBT).getBooleanOr("Found", false) ? 1 : 0;
                 }
             }
             return 0;
@@ -330,36 +330,36 @@ public class QuestObjective implements IQuestObjective {
     public boolean isSetPointOnMiniMap() { return setPointOnMiniMap; }
 
     public void load(CompoundTag nbtTask) {
-        type = EnumQuestTask.values()[nbtTask.getInt("Type")];
-        setPointOnMiniMap = nbtTask.getBoolean("SetPointOnMiniMap");
-        objectPos = nbtTask.getInt("ObjectPos");
-        if (nbtTask.contains("CompassData", 10)) {
-            CompoundTag nbtCompass = nbtTask.getCompound("CompassData");
-            int[] bp = nbtCompass.getIntArray("Pos");
+        type = EnumQuestTask.values()[nbtTask.getIntOr("Type", 0)];
+        setPointOnMiniMap = nbtTask.getBooleanOr("SetPointOnMiniMap", false);
+        objectPos = nbtTask.getIntOr("ObjectPos", 0);
+        if (nbtTask.contains("CompassData")) {
+            CompoundTag nbtCompass = nbtTask.getCompoundOrEmpty("CompassData");
+            int[] bp = nbtCompass.getIntArray("Pos").orElse(new int[0]);
             pos = new BlockPos(bp[0], bp[1], bp[2]);
-            String dimLoc = nbtCompass.getString("Dimension");
+            String dimLoc = nbtCompass.getStringOr("Dimension", "");
             if (!dimLoc.contains(":")) { dimLoc = "minecraft:any"; }
             dimension = Identifier.parse(dimLoc);
-            if (nbtCompass.contains("RegionID", 3)) { regionID = nbtCompass.getInt("RegionID"); }
-            if (nbtCompass.contains("Color", 3)) { colorCompass = nbtCompass.getInt("Color"); }
-            rangeCompass = nbtCompass.getInt("Range");
-            compassEntityName = nbtCompass.getString("EntityName");
+            if (nbtCompass.contains("RegionID")) { regionID = nbtCompass.getIntOr("RegionID", 0); }
+            if (nbtCompass.contains("Color")) { colorCompass = nbtCompass.getIntOr("Color", 0); }
+            rangeCompass = nbtCompass.getIntOr("Range", 0);
+            compassEntityName = nbtCompass.getStringOr("EntityName", "");
         }
-        if (nbtTask.contains("Progress", 3)) { setMaxProgress(nbtTask.getInt("Progress")); }
-        if (nbtTask.contains("TargetID", 3)) { setTargetID(nbtTask.getInt("TargetID")); }
-        if (nbtTask.contains("TargetName", 8)) {
-            entityClass = nbtTask.getString("EntityClass");
-            setTargetName(nbtTask.getString("TargetName"));
-            partName = nbtTask.getBoolean("TargetPart");
-            andTitle = nbtTask.getBoolean("TargetTitle");
-            notShowLogEntity = nbtTask.getBoolean("NotShowLogEntity");
+        if (nbtTask.contains("Progress")) { setMaxProgress(nbtTask.getIntOr("Progress", 0)); }
+        if (nbtTask.contains("TargetID")) { setTargetID(nbtTask.getIntOr("TargetID", 0)); }
+        if (nbtTask.contains("TargetName")) {
+            entityClass = nbtTask.getStringOr("EntityClass", "");
+            setTargetName(nbtTask.getStringOr("TargetName", ""));
+            partName = nbtTask.getBooleanOr("TargetPart", false);
+            andTitle = nbtTask.getBooleanOr("TargetTitle", false);
+            notShowLogEntity = nbtTask.getBooleanOr("NotShowLogEntity", false);
         }
-        if (nbtTask.contains("Range", 3)) { setAreaRange(nbtTask.getInt("Range")); }
-        if (nbtTask.contains("Item", 10)) {
-            setItem(ItemStack.of(nbtTask.getCompound("Item")));
-            leaveItem = nbtTask.getBoolean("LeaveItem");
-            ignoreDamage = nbtTask.getBoolean("IgnoreDamage");
-            ignoreNBT = nbtTask.getBoolean("IgnoreNBT");
+        if (nbtTask.contains("Range")) { setAreaRange(nbtTask.getIntOr("Range", 0)); }
+        if (nbtTask.contains("Item")) {
+            setItem(ItemStack.of(nbtTask.getCompoundOrEmpty("Item")));
+            leaveItem = nbtTask.getBooleanOr("LeaveItem", false);
+            ignoreDamage = nbtTask.getBooleanOr("IgnoreDamage", false);
+            ignoreNBT = nbtTask.getBooleanOr("IgnoreNBT", false);
         }
     }
 
@@ -408,13 +408,13 @@ public class QuestObjective implements IQuestObjective {
     }
 
     public void setCrafted(QuestData data, HashMap<ItemStack, Integer> crafted) {
-        ListTag nbtList = data.extraData.getList("Crafts", 10);
+        ListTag nbtList = data.extraData.getListOrEmpty("Crafts");
         if (crafted != null) {
             Set<ItemStack> sets = new HashSet<>();
             for(int i = 0; i < nbtList.size(); ++i) {
-                CompoundTag compound = nbtList.getCompound(i);
-                ItemStack item = ItemStack.of(compound.getCompound("Item"));
-                if (compound.getInt("ObjectPos") == objectPos) {
+                CompoundTag compound = nbtList.getCompoundOrEmpty(i);
+                ItemStack item = ItemStack.of(compound.getCompoundOrEmpty("Item"));
+                if (compound.getIntOr("ObjectPos", 0) == objectPos) {
                     for (ItemStack craft : crafted.keySet()) {
                         if (NoppesUtilPlayer.compareItems(item, craft, ignoreDamage, ignoreNBT)) {
                             compound.putInt("Value", crafted.get(craft));
@@ -450,13 +450,13 @@ public class QuestObjective implements IQuestObjective {
     public void setItemLeave(boolean bo) { leaveItem = bo; }
 
     public void setKilled(QuestData data, HashMap<String, Integer> killed) {
-        ListTag nbtList = data.extraData.getList("Targets", 10);
+        ListTag nbtList = data.extraData.getListOrEmpty("Targets");
         if (killed != null) {
             Set<String> sets = new HashSet<>();
             for(int i = 0; i < nbtList.size(); ++i) {
-                CompoundTag compound = nbtList.getCompound(i);
-                String slot = compound.getString("Slot");
-                if (compound.getInt("ObjectPos") == objectPos && killed.containsKey(slot)) {
+                CompoundTag compound = nbtList.getCompoundOrEmpty(i);
+                String slot = compound.getStringOr("Slot", "");
+                if (compound.getIntOr("ObjectPos", 0) == objectPos && killed.containsKey(slot)) {
                     compound.putInt("Value", killed.get(slot));
                     sets.add(slot);
                 }
@@ -526,7 +526,7 @@ public class QuestObjective implements IQuestObjective {
         }
         else if (type == EnumQuestTask.LOCATION) {
             if (progress < 0 || progress > 1) { throw new CustomNPCsException("Progress has to be 0 or 1"); }
-            if (!questData.extraData.contains("Locations", 9)) {
+            if (!questData.extraData.contains("Locations")) {
                 ListTag list = new ListTag();
                 CompoundTag dataNBT = new CompoundTag();
                 dataNBT.putString("Location", name);
@@ -537,9 +537,9 @@ public class QuestObjective implements IQuestObjective {
             }
             else {
                 boolean found = false;
-                for (Tag dataNBT : questData.extraData.getList("Locations", 10)) {
-                    if (name.equalsIgnoreCase(((CompoundTag) dataNBT).getString("Location"))) {
-                        boolean completed = ((CompoundTag) dataNBT).getBoolean("Found");
+                for (Tag dataNBT : questData.extraData.getListOrEmpty("Locations")) {
+                    if (name.equalsIgnoreCase(((CompoundTag) dataNBT).getStringOr("Location", ""))) {
+                        boolean completed = ((CompoundTag) dataNBT).getBooleanOr("Found", false);
                         if ((completed && progress == 1) || (!completed && progress == 0)) { return; }
                         ((CompoundTag) dataNBT).putBoolean("Found", progress == 1);
                         found = true;
@@ -551,7 +551,7 @@ public class QuestObjective implements IQuestObjective {
                     dataNBT.putString("Location", name);
                     dataNBT.putBoolean("Found", progress == 1);
                     dataNBT.putInt("ObjectPos", objectPos);
-                    questData.extraData.getList("Locations", 10).add(dataNBT);
+                    questData.extraData.getListOrEmpty("Locations").add(dataNBT);
                 }
             }
             // Message

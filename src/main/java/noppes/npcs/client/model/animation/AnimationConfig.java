@@ -133,12 +133,12 @@ public class AnimationConfig implements IAnimation {
     public void load(CompoundTag compound) {
         frames.clear();
 
-        id = compound.getInt("ID");
-        name = compound.getString("Name");
+        id = compound.getIntOr("ID", 0);
+        name = compound.getStringOr("Name", "");
         boolean hasDelayAttack = false;
-        for (int i = 0; i < compound.getList("FrameConfigs", 10).size(); i++) {
+        for (int i = 0; i < compound.getListOrEmpty("FrameConfigs").size(); i++) {
             AnimationFrameConfig afc = new AnimationFrameConfig();
-            afc.load(compound.getList("FrameConfigs", 10).getCompound(i));
+            afc.load(compound.getListOrEmpty("FrameConfigs").getCompoundOrEmpty(i));
             afc.id = i;
             if (!hasDelayAttack && afc.isNowDamage()) { hasDelayAttack = true; }
             frames.put(i, afc);
@@ -147,26 +147,26 @@ public class AnimationConfig implements IAnimation {
         if (!hasDelayAttack) { frames.get(0).isNowDamage = true; }
 
         addParts.clear();
-        for (int i = 0, id = 8; i < compound.getList("AddedParts", 10).size(); i++, id++) {
+        for (int i = 0, id = 8; i < compound.getListOrEmpty("AddedParts").size(); i++, id++) {
             AddedPartConfig addPart = new AddedPartConfig();
-            addPart.load(compound.getList("AddedParts", 10).getCompound(i));
+            addPart.load(compound.getListOrEmpty("AddedParts").getCompoundOrEmpty(i));
             addPart.id = id;
             if (!addParts.containsKey(addPart.parentPart)) { addParts.put(addPart.parentPart, new ArrayList<>()); }
             addParts.get(addPart.parentPart).add(addPart);
         }
 
-        if (compound.contains("Chance", 5)) { setChance(compound.getFloat("Chance")); }
-        if (compound.contains("Immutable", 1)) { immutable = compound.getBoolean("Immutable"); }
-        if (compound.contains("Type", 3)) { type = AnimationKind.get(compound.getInt("Type")); }
-        if (compound.contains("RepeatLast", 3)) { setRepeatLast(compound.getInt("RepeatLast")); }
+        if (compound.contains("Chance")) { setChance(compound.getFloatOr("Chance", 0.0f)); }
+        if (compound.contains("Immutable")) { immutable = compound.getBooleanOr("Immutable", false); }
+        if (compound.contains("Type")) { type = AnimationKind.get(compound.getIntOr("Type", 0)); }
+        if (compound.contains("RepeatLast")) { setRepeatLast(compound.getIntOr("RepeatLast", 0)); }
 
-        if (compound.contains("DamageHitbox", 9) && compound.getList("DamageHitbox", 6).size() == 6) { // OLD
+        if (compound.contains("DamageHitbox") && compound.getListOrEmpty("DamageHitbox").size() == 6) { // OLD
             AnimationDamageHitbox aDHB = new AnimationDamageHitbox(0);
 
-            ListTag listO = compound.getList("OffsetHitbox", 5);
-            for (int j = 0; j < 3 && j < listO.size(); j++) { aDHB.offset[j] = listO.getFloat(j); }
-            ListTag listS = compound.getList("ScaleHitbox", 5);
-            for (int j = 0; j < 3 && j < listS.size(); j++) { aDHB.scale[j] = listS.getFloat(j); }
+            ListTag listO = compound.getListOrEmpty("OffsetHitbox");
+            for (int j = 0; j < 3 && j < listO.size(); j++) { aDHB.offset[j] = listO.getFloatOr(j, 0.0f); }
+            ListTag listS = compound.getListOrEmpty("ScaleHitbox");
+            for (int j = 0; j < 3 && j < listS.size(); j++) { aDHB.scale[j] = listS.getFloatOr(j, 0.0f); }
             int tTicks = 0;
             for (AnimationFrameConfig aFC : frames.values()) {
                 tTicks += aFC.speed;

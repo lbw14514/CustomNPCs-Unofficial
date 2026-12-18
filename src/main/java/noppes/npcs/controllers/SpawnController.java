@@ -58,10 +58,10 @@ public class SpawnController {
    public void loadData(DataInputStream stream) throws IOException {
       data.clear();
       CompoundTag compound = NbtIo.read(stream);
-      ListTag nbtList = compound.getList("NPCSpawnData", 10);
+      ListTag nbtList = compound.getListOrEmpty("NPCSpawnData");
       for(int i = 0; i < nbtList.size(); ++i) {
          SpawnData spawn = new SpawnData();
-         spawn.load(nbtList.getCompound(i));
+         spawn.load(nbtList.getCompoundOrEmpty(i));
          data.add(spawn);
       }
       fillBiomeData();

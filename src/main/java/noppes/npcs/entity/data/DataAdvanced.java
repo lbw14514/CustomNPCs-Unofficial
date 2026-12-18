@@ -89,43 +89,43 @@ public class DataAdvanced implements INPCAdvanced {
    }
 
    public void load(CompoundTag compound) {
-      interactLines.load(compound.getCompound("NpcInteractLines"));
-      worldLines.load(compound.getCompound("NpcLines"));
-      attackLines.load(compound.getCompound("NpcAttackLines"));
-      killedLines.load(compound.getCompound("NpcKilledLines"));
-      killLines.load(compound.getCompound("NpcKillLines"));
-      npcInteractLines.load(compound.getCompound("NpcInteractNPCLines"));
-      orderedLines = compound.getBoolean("OrderedLines");
-      idleSound = compound.getString("NpcIdleSound");
-      angrySound = compound.getString("NpcAngrySound");
-      hurtSound = compound.getString("NpcHurtSound");
-      deathSound = compound.getString("NpcDeathSound");
-      stepSound = compound.getString("NpcStepSound");
-      npc.setFaction(compound.getInt("FactionID"));
+      interactLines.load(compound.getCompoundOrEmpty("NpcInteractLines"));
+      worldLines.load(compound.getCompoundOrEmpty("NpcLines"));
+      attackLines.load(compound.getCompoundOrEmpty("NpcAttackLines"));
+      killedLines.load(compound.getCompoundOrEmpty("NpcKilledLines"));
+      killLines.load(compound.getCompoundOrEmpty("NpcKillLines"));
+      npcInteractLines.load(compound.getCompoundOrEmpty("NpcInteractNPCLines"));
+      orderedLines = compound.getBooleanOr("OrderedLines", false);
+      idleSound = compound.getStringOr("NpcIdleSound", "");
+      angrySound = compound.getStringOr("NpcAngrySound", "");
+      hurtSound = compound.getStringOr("NpcHurtSound", "");
+      deathSound = compound.getStringOr("NpcDeathSound", "");
+      stepSound = compound.getStringOr("NpcStepSound", "");
+      npc.setFaction(compound.getIntOr("FactionID", 0));
       npc.faction = npc.getFaction();
-      attackOtherFactions = compound.getBoolean("AttackOtherFactions");
-      defendFaction = compound.getBoolean("DefendFaction");
-      disablePitch = compound.getBoolean("DisablePitch");
-      setRole(compound.getInt("Role"));
-      setJob(compound.getInt("NpcJob"));
-      factions.load(compound.getCompound("FactionPoints"));
-      scenes.load(compound.getCompound("NpcScenes"));
-      if (compound.contains("NPCDialogOptions", 11)) {
-         npc.dialogs = compound.getIntArray("NPCDialogOptions");
+      attackOtherFactions = compound.getBooleanOr("AttackOtherFactions", false);
+      defendFaction = compound.getBooleanOr("DefendFaction", false);
+      disablePitch = compound.getBooleanOr("DisablePitch", false);
+      setRole(compound.getIntOr("Role", 0));
+      setJob(compound.getIntOr("NpcJob", 0));
+      factions.load(compound.getCompoundOrEmpty("FactionPoints"));
+      scenes.load(compound.getCompoundOrEmpty("NpcScenes"));
+      if (compound.contains("NPCDialogOptions")) {
+         npc.dialogs = compound.getIntArray("NPCDialogOptions").orElse(new int[0]);
       }
-      else if (compound.contains("NPCDialogOptions", 9)) {
-         ListTag list = compound.getList("NPCDialogOptions", 10);
+      else if (compound.contains("NPCDialogOptions")) {
+         ListTag list = compound.getListOrEmpty("NPCDialogOptions");
          npc.dialogs = new int[list.size()];
          for (int i = 0; i < list.size(); ++i) {
-            npc.dialogs[i] = list.getCompound(i).getCompound("NPCDialog").getInt("Dialog");
+            npc.dialogs[i] = list.getCompoundOrEmpty(i).getCompoundOrEmpty("NPCDialog").getIntOr("Dialog", 0);
          }
       }
       // New from Unofficial (BetaZavr)
-      if (compound.contains("AnimationType", 3)) { setAnimationType(compound.getInt("AnimationType")); }
-      if (!compound.contains("ThroughWalls", 1)) { throughWalls = true; }
-      else { throughWalls = compound.getBoolean("ThroughWalls"); }
-      attackFactions = NBTTags.getIntegerSet(compound.getList("AttackFactions", 10));
-      friendFactions = NBTTags.getIntegerSet(compound.getList("FrendFactions", 10));
+      if (compound.contains("AnimationType")) { setAnimationType(compound.getIntOr("AnimationType", 0)); }
+      if (!compound.contains("ThroughWalls")) { throughWalls = true; }
+      else { throughWalls = compound.getBooleanOr("ThroughWalls", false); }
+      attackFactions = NBTTags.getIntegerSet(compound.getListOrEmpty("AttackFactions"));
+      friendFactions = NBTTags.getIntegerSet(compound.getListOrEmpty("FrendFactions"));
    }
 
    private Lines getLines(int type) {

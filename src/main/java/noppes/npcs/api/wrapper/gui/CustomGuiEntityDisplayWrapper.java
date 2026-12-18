@@ -99,13 +99,13 @@ public class CustomGuiEntityDisplayWrapper
    @Override
    public CustomGuiEntityDisplayWrapper fromNBT(CompoundTag compound) {
       super.fromNBT(compound);
-      entityData = new NBTWrapper(compound.getCompound("entity"));
-      entityId = compound.getInt("entityId");
-      setRotation(compound.getInt("rotation"));
-      setScale(compound.getFloat("scale"));
-      setFollowingCursor(compound.getBoolean("followCursor"));
-      setBackground(compound.getBoolean("background"));
-      showRiders(compound.getBoolean("showRiders"));
+      entityData = new NBTWrapper(compound.getCompoundOrEmpty("entity"));
+      entityId = compound.getIntOr("entityId", 0);
+      setRotation(compound.getIntOr("rotation", 0));
+      setScale(compound.getFloatOr("scale", 0.0f));
+      setFollowingCursor(compound.getBooleanOr("followCursor", false));
+      setBackground(compound.getBooleanOr("background", false));
+      showRiders(compound.getBooleanOr("showRiders", false));
       return this;
    }
 

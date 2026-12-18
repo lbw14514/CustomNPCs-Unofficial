@@ -44,7 +44,7 @@ public class TileWaypoint extends TileNpcEntity {
    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) { handleUpdateTag(Objects.requireNonNull(pkt.getTag())); }
 
    @Override
-   public void handleUpdateTag(CompoundTag compound) { range = compound.getInt("range"); }
+   public void handleUpdateTag(CompoundTag compound) { range = compound.getIntOr("range", 0); }
 
    @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
@@ -117,8 +117,8 @@ public class TileWaypoint extends TileNpcEntity {
    @Override
    public void load(@Nonnull CompoundTag compound) {
       super.load(compound);
-      name = compound.getString("LocationName");
-      range = Math.max(2, compound.getInt("LocationRange"));
+      name = compound.getStringOr("LocationName", "");
+      range = Math.max(2, compound.getIntOr("LocationRange", 0));
    }
 
    @Override

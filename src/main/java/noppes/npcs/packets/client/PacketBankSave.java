@@ -27,7 +27,7 @@ public class PacketBankSave extends PacketBasic {
     @OnlyIn(Dist.CLIENT)
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        int id = data.getInt("BankID");
+        int id = data.getIntOr("BankID", 0);
         if (id >= 0) {
             Bank bank = BankController.getInstance().getBank(id);
             if (bank == null) { bank = BankController.getInstance().addNewBank(); }

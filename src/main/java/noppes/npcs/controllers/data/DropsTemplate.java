@@ -54,17 +54,17 @@ public class DropsTemplate {
     }
 
     public void load(CompoundTag nbtTemplate) {
-        if (nbtTemplate.contains("DropType", 3)) { allDropsFromGroup = nbtTemplate.getInt("DropType") == 3; }
-        else if (nbtTemplate.contains("DropType", 1)) { allDropsFromGroup = nbtTemplate.getBoolean("DropType"); }
+        if (nbtTemplate.contains("DropType")) { allDropsFromGroup = nbtTemplate.getIntOr("DropType", 0) == 3; }
+        else if (nbtTemplate.contains("DropType")) { allDropsFromGroup = nbtTemplate.getBooleanOr("DropType", false); }
         groups.clear();
         Set<String> keys = nbtTemplate.getAllKeys();
         for (String id : keys) {
             if (!id.isEmpty()) {
-                if (nbtTemplate.getList(id, 10).isEmpty()) { groups.put(id, new TreeMap<>()); }
+                if (nbtTemplate.getListOrEmpty(id).isEmpty()) { groups.put(id, new TreeMap<>()); }
                 else {
-                    for (int j = 0; j < nbtTemplate.getList(id, 10).size(); j++) {
+                    for (int j = 0; j < nbtTemplate.getListOrEmpty(id).size(); j++) {
                         DropSet ds = new DropSet(null);
-                        ds.load(nbtTemplate.getList(id, 10).getCompound(j));
+                        ds.load(nbtTemplate.getListOrEmpty(id).getCompoundOrEmpty(j));
                         ds.pos = j;
                         if (!groups.containsKey(id)) { groups.put(id, new TreeMap<>()); }
                         groups.get(id).put(ds.pos, ds);

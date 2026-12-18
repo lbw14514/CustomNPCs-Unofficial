@@ -150,15 +150,15 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("NPCData", 10)) {
-         Optional<Entity> entityO = EntityType.create(compound.getCompound("NPCData"), player.level());
+      if (compound.contains("NPCData")) {
+         Optional<Entity> entityO = EntityType.create(compound.getCompoundOrEmpty("NPCData"), player.level());
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity entity) { selectNpc = entity; }
          else { selectNpc = null; }
          return;
       }
-      ListTag nbtList = compound.getList("List", 8);
+      ListTag nbtList = compound.getListOrEmpty("List");
       list.clear();
-      for(int i = 0; i < nbtList.size(); ++i) { list.add(nbtList.getString(i)); }
+      for(int i = 0; i < nbtList.size(); ++i) { list.add(nbtList.getStringOr(i, "")); }
       scroll.setList(list);
    }
 

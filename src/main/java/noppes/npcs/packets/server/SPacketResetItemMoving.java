@@ -59,19 +59,19 @@ public class SPacketResetItemMoving extends PacketServerBasic {
 
     protected boolean getIsNotFoundNpc(ItemStack stack) {
         CompoundTag compound = stack.getTag();
-        if (compound != null && compound.contains("NPCID", 3)) {
+        if (compound != null && compound.contains("NPCID")) {
             EntityNPCInterface npcIn = null;
             ServerLevel level;
             MinecraftServer server = player.getServer() != null ? player.getServer() : CustomNpcs.Server;
-            if (compound.contains("NPCDIM", 8) && server != null) {
-                level = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("NPCDIM"))));
+            if (compound.contains("NPCDIM") && server != null) {
+                level = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("NPCDIM", ""))));
             }
             else { level = (ServerLevel) player.level(); }
             if (level != null) {
-                if (level.getEntity(compound.getInt("NPCID")) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
+                if (level.getEntity(compound.getIntOr("NPCID", 0)) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
                 else if (Util.instance.getEntityByUUID(compound.getUUID("NPCUUID"), level, true) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
             }
-            else if (player.level().getEntity(compound.getInt("NPCID")) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
+            else if (player.level().getEntity(compound.getIntOr("NPCID", 0)) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
             if (npcIn == null) {
                 compound.remove("NPCID");
                 compound.remove("NPCUUID");
@@ -79,7 +79,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
                 if (compound.isEmpty()) { stack.setTag(null); }
                 return true;
             }
-            if (npcIn.getId() != compound.getInt("NPCID") ||
+            if (npcIn.getId() != compound.getIntOr("NPCID", 0) ||
                     level == null ||
                     !npcIn.level().dimension().equals(level.dimension()) ||
                     !npcIn.getUUID().equals(compound.getUUID("NPCUUID"))) {

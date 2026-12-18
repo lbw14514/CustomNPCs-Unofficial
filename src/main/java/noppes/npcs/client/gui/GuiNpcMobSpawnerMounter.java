@@ -97,9 +97,9 @@ public class GuiNpcMobSpawnerMounter extends GuiNPCInterface implements IGuiData
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      ListTag nbtList = compound.getList("List", 8);
+      ListTag nbtList = compound.getListOrEmpty("List");
       list.clear();
-      for(int i = 0; i < nbtList.size(); ++i) { list.add(nbtList.getString(i)); }
+      for(int i = 0; i < nbtList.size(); ++i) { list.add(nbtList.getStringOr(i, "")); }
       scroll.setList(list);
    }
 

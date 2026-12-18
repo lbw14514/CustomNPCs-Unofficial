@@ -20,13 +20,13 @@ public class PlayerDialogData implements IPlayerData {
    @Override
    public void load(CompoundTag compound) {
       dialogsRead.clear();
-      if (compound != null && compound.contains(dataName, 9)) {
-         ListTag dialogs = compound.getList(dataName, 10);
+      if (compound != null && compound.contains(dataName)) {
+         ListTag dialogs = compound.getListOrEmpty(dataName);
          for (int i = 0; i < dialogs.size(); ++i) {
-            CompoundTag nbtDialog = dialogs.getCompound(i);
+            CompoundTag nbtDialog = dialogs.getCompoundOrEmpty(i);
             Set<Integer> set = new TreeSet<>();
-            for (int id : nbtDialog.getIntArray("OptionRead")) { set.add(id); }
-            dialogsRead.put(nbtDialog.getInt("Dialog"), set);
+            for (int id : nbtDialog.getIntArray("OptionRead").orElse(new int[0])) { set.add(id); }
+            dialogsRead.put(nbtDialog.getIntOr("Dialog", 0), set);
          }
       }
    }

@@ -90,22 +90,22 @@ public class ScriptContainer {
    public ScriptContainer(IScriptHandler handlerIn) { handler = handlerIn; }
 
    public void load(CompoundTag compound) {
-      console = NBTTags.getLongStringMap(compound.getList("Console", 10));
-      scripts = NBTTags.getStringList(compound.getList("ScriptList", 10));
+      console = NBTTags.getLongStringMap(compound.getListOrEmpty("Console"));
+      scripts = NBTTags.getStringList(compound.getListOrEmpty("ScriptList"));
       lastCreated = 0L;
 
       // New from Unofficial (BetaZavr)
-      if (compound.contains("Script", 9)) {
-         ListTag list = compound.getList("Script", 8);
+      if (compound.contains("Script")) {
+         ListTag list = compound.getListOrEmpty("Script");
          StringBuilder sb = new StringBuilder();
-         for (int i = 0; i < list.size(); i++) { sb.append(list.getString(i)); }
+         for (int i = 0; i < list.size(); i++) { sb.append(list.getStringOr(i, "")); }
          script = sb.toString();
       }
-      else { script = compound.getString("Script"); }
+      else { script = compound.getStringOr("Script", ""); }
       if (console.isEmpty()) { ScriptController.Instance.tryRemoveErrored(this); }
       else { ScriptController.Instance.tryAddErrored(this); }
       fullscript = null;
-      canEncryptCode = compound.getBoolean("HasNoEncryptScriptCode");
+      canEncryptCode = compound.getBooleanOr("HasNoEncryptScriptCode", false);
       if (handler.isClient() && executor != null) { executor.setErrored(false); }
    }
 
@@ -241,9 +241,9 @@ public class ScriptContainer {
          // Custom Functions
          //LogWriter.debug("Fill custom functions to data");
          language = language.toLowerCase();
-         ListTag functions = constants.getCompound("Functions").getList(language, 8);
+         ListTag functions = constants.getCompoundOrEmpty("Functions").getListOrEmpty(language);
          for (int i = 0; i < functions.size(); i++) {
-            String body = functions.getString(i);
+            String body = functions.getStringOr(i, "");
             try {
                if (!body.contains(" ") || !body.contains("(")) { continue; }
                String key = body.substring(body.indexOf(" ") + 1, body.indexOf("("));
@@ -255,28 +255,28 @@ public class ScriptContainer {
                catch (Throwable e) {
                   LogWriter.error("Not add function key: \"" + body + "\"; body: \"" + body + "\" to data");
                   // save error
-                  if (!constants.getCompound("Functions").contains("EvalIsError", 10)) {
-                     constants.getCompound("Functions").put("EvalIsError", new CompoundTag());
+                  if (!constants.getCompoundOrEmpty("Functions").contains("EvalIsError")) {
+                     constants.getCompoundOrEmpty("Functions").put("EvalIsError", new CompoundTag());
                   }
-                  if (!constants.getCompound("Functions").getCompound("EvalIsError").contains(side, 10)) {
-                     constants.getCompound("Functions").getCompound("EvalIsError").put(side, new CompoundTag());
+                  if (!constants.getCompoundOrEmpty("Functions").getCompoundOrEmpty("EvalIsError").contains(side)) {
+                     constants.getCompoundOrEmpty("Functions").getCompoundOrEmpty("EvalIsError").put(side, new CompoundTag());
                   }
-                  ListTag errors = constants.getCompound("Functions").getCompound("EvalIsError").getCompound(side).getList(language, 8);
+                  ListTag errors = constants.getCompoundOrEmpty("Functions").getCompoundOrEmpty("EvalIsError").getCompoundOrEmpty(side).getListOrEmpty(language);
                   boolean has = false;
                   for (int j = 0; j < errors.size(); j++) {
-                     if (errors.getString(i).equals(body)) { has = true; break; }
+                     if (errors.getStringOr(i, "").equals(body)) { has = true; break; }
                   }
                   if (!has) {
                      errors.add(StringTag.valueOf(e.getCause().getClass().getSimpleName() + ": " + body));
-                     constants.getCompound("Functions").getCompound("EvalIsError").getCompound(side).put(language, errors);
+                     constants.getCompoundOrEmpty("Functions").getCompoundOrEmpty("EvalIsError").getCompoundOrEmpty(side).put(language, errors);
                      needResave = true;
                   }
                }
             }
-            catch (Throwable e) { constants.getList("Functions", 10).getCompound(i).putBoolean("EvalIsError", true); }
+            catch (Throwable e) { constants.getListOrEmpty("Functions").getCompoundOrEmpty(i).putBoolean("EvalIsError", true); }
          }
          // Custom Constants
-         CompoundTag cons = constants.getCompound("Constants").getCompound(language);
+         CompoundTag cons = constants.getCompoundOrEmpty("Constants").getCompoundOrEmpty(language);
          LogWriter.debug("Fill custom constants to data");
          for (String key : cons.getAllKeys()) {
             Object value = getNBTValue(Objects.requireNonNull(cons.get(key)));
@@ -296,15 +296,15 @@ public class ScriptContainer {
             if (!err.isEmpty()) {
                LogWriter.error("Not add constant key: \"" + key + "\"; value: \"" + value + "\" to data");
                // save error
-               if (!constants.getCompound("Constants").contains("EvalIsError", 10)) {
-                  constants.getCompound("Constants").put("EvalIsError", new CompoundTag());
+               if (!constants.getCompoundOrEmpty("Constants").contains("EvalIsError")) {
+                  constants.getCompoundOrEmpty("Constants").put("EvalIsError", new CompoundTag());
                }
-               if (!constants.getCompound("Constants").getCompound("EvalIsError").contains(side, 10)) {
-                  constants.getCompound("Constants").getCompound("EvalIsError").put(side, new CompoundTag());
+               if (!constants.getCompoundOrEmpty("Constants").getCompoundOrEmpty("EvalIsError").contains(side)) {
+                  constants.getCompoundOrEmpty("Constants").getCompoundOrEmpty("EvalIsError").put(side, new CompoundTag());
                }
-               CompoundTag errors = constants.getCompound("Constants").getCompound("EvalIsError").getCompound(side).getCompound(language);
+               CompoundTag errors = constants.getCompoundOrEmpty("Constants").getCompoundOrEmpty("EvalIsError").getCompoundOrEmpty(side).getCompoundOrEmpty(language);
                errors.putString(key, err);
-               constants.getCompound("Constants").getCompound("EvalIsError").getCompound(side).put(language, errors);
+               constants.getCompoundOrEmpty("Constants").getCompoundOrEmpty("EvalIsError").getCompoundOrEmpty(side).put(language, errors);
                needResave = true;
             }
          }

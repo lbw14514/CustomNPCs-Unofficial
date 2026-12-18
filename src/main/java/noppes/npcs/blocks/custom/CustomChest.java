@@ -60,18 +60,18 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
     public CustomChest(@Nonnull Properties properties, @Nonnull CompoundTag nbtBlock) {
         super(properties);
         nbtData = nbtBlock;
-        isChest = nbtBlock.contains("IsChest", 1) && nbtBlock.getBoolean("IsChest");
+        isChest = nbtBlock.contains("IsChest") && nbtBlock.getBooleanOr("IsChest", false);
 
         if (nbtBlock.get("AABB") instanceof ListTag tagList && tagList.getElementType() == (byte) 6 && tagList.size() > 5) {
-            SHAPE = Shapes.create(new AABB(tagList.getDouble(0), tagList.getDouble(1), tagList.getDouble(2),
-                    tagList.getDouble(3), tagList.getDouble(4), tagList.getDouble(5)));
+            SHAPE = Shapes.create(new AABB(tagList.getDoubleOr(0, 0.0d), tagList.getDoubleOr(1, 0.0d), tagList.getDoubleOr(2, 0.0d),
+                    tagList.getDoubleOr(3, 0.0d), tagList.getDoubleOr(4, 0.0d), tagList.getDoubleOr(5, 0.0d)));
         }
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, Boolean.FALSE));
     }
 
     @Override
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity) {
-        return nbtData.contains("IsLadder", 1) ? nbtData.getBoolean("IsLadder") : super.isLadder(state, level, pos, entity);
+        return nbtData.contains("IsLadder") ? nbtData.getBooleanOr("IsLadder", false) : super.isLadder(state, level, pos, entity);
     }
 
     @Override
@@ -113,7 +113,7 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof CustomTileEntityChest tile) {
             if (item.hasTag() && item.getTag() != null && item.getTag().contains("BlockEntityTag")) {
-                tile.load(item.getTag().getCompound("BlockEntityTag"));
+                tile.load(item.getTag().getCompoundOrEmpty("BlockEntityTag"));
             }
         }
     }
@@ -221,20 +221,20 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("BlockType", 1)) { return nbtData.getByte("BlockType"); }
+        if (nbtData.contains("BlockType")) { return nbtData.getByteOr("BlockType", (byte) 0); }
         return 2;
     }
 
     @Override
     public boolean showInCreative() {
-        return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative");
+        return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false);
     }
 
 }

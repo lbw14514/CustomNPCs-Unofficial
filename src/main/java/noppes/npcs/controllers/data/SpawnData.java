@@ -28,18 +28,18 @@ public class SpawnData implements WeightedEntry {
    public int maxNearPlayer = 10;
 
    public void load(CompoundTag compound) {
-      biomes = NBTTags.getResourceLocationList(compound.getList("SpawnBiomes", 10));
-      setWeight(compound.getInt("SpawnWeight"));
-      name = compound.getString("SpawnName");
-      liquid = compound.getBoolean("SpawnLiquid");
-      type = compound.getInt("SpawnType");
-      id = compound.getInt("SpawnId");
+      biomes = NBTTags.getResourceLocationList(compound.getListOrEmpty("SpawnBiomes"));
+      setWeight(compound.getIntOr("SpawnWeight", 0));
+      name = compound.getStringOr("SpawnName", "");
+      liquid = compound.getBooleanOr("SpawnLiquid", false);
+      type = compound.getIntOr("SpawnType", 0);
+      id = compound.getIntOr("SpawnId", 0);
       // New from Unofficial (BetaZavr)
-      compoundEntity = compound.getCompound("SpawnCompound1");
-      if (compound.contains("PlayerCanSeeSummon", 1)) { canSeeSummon = compound.getBoolean("PlayerCanSeeSummon"); }
-      if (compound.contains("MaxInGroup", 3)) { group = compound.getInt("MaxInGroup"); }
-      if (compound.contains("GroupInRange", 3)) { range = compound.getInt("GroupInRange"); }
-      if (compound.contains("MaximumNearPlayer", 3)) { maxNearPlayer = compound.getInt("MaximumNearPlayer"); }
+      compoundEntity = compound.getCompoundOrEmpty("SpawnCompound1");
+      if (compound.contains("PlayerCanSeeSummon")) { canSeeSummon = compound.getBooleanOr("PlayerCanSeeSummon", false); }
+      if (compound.contains("MaxInGroup")) { group = compound.getIntOr("MaxInGroup", 0); }
+      if (compound.contains("GroupInRange")) { range = compound.getIntOr("GroupInRange", 0); }
+      if (compound.contains("MaximumNearPlayer")) { maxNearPlayer = compound.getIntOr("MaximumNearPlayer", 0); }
    }
 
    public CompoundTag save(CompoundTag compound) {

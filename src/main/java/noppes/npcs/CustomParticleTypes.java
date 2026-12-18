@@ -25,29 +25,29 @@ public class CustomParticleTypes {
     static {
         File prtcsFile = new File(CustomNpcs.Dir, "custom_particles.js");
         CompoundTag nbtParticles = getParticleNbt(prtcsFile);
-        boolean resave = nbtParticles.getBoolean("resave");
+        boolean resave = nbtParticles.getBooleanOr("resave", false);
         nbtParticles.remove("resave");
 
-        for (int i = 0; i < nbtParticles.getList("Particles", 10).size(); i++) {
-            CompoundTag nbtParticle = nbtParticles.getList("Particles", 10).getCompound(i);
-            if (!nbtParticle.contains("RegistryName", 8)) {
+        for (int i = 0; i < nbtParticles.getListOrEmpty("Particles").size(); i++) {
+            CompoundTag nbtParticle = nbtParticles.getListOrEmpty("Particles").getCompoundOrEmpty(i);
+            if (!nbtParticle.contains("RegistryName")) {
                 LogWriter.error("Attempt to load particle pos: " + i + " - failed");
                 continue;
             }
-            String preName = nbtParticle.getString("RegistryName");
+            String preName = nbtParticle.getStringOr("RegistryName", "");
             String name = NoppesUtilServer.validPath(preName);
             if (!preName.equals(name)) {
                 nbtParticle.putString("RegistryName", name);
                 resave = true;
             }
             if (!CUSTOMS.containsKey(name)) {
-                CustomParticleType particleType = new CustomParticleType(nbtParticle.getBoolean("OverrideLimiter"), nbtParticle);
+                CustomParticleType particleType = new CustomParticleType(nbtParticle.getBooleanOr("OverrideLimiter", false), nbtParticle);
                 CUSTOM_PARTICLES.register(name, () -> particleType);
                 CUSTOMS.put(name, particleType);
 
                 if (name.equalsIgnoreCase("PARTICLE_EXAMPLE") ||
                         name.equalsIgnoreCase("PARTICLE_OBJ_EXAMPLE") ||
-                        nbtParticle.getBoolean("CreateAllFiles")) {
+                        nbtParticle.getBooleanOr("CreateAllFiles", false)) {
                     CustomNpcs.proxy.createAllFiles(particleType);
                     nbtParticle.remove("CreateAllFiles");
                     resave = true;
@@ -67,16 +67,16 @@ public class CustomParticleTypes {
         catch (Exception e) { LogWriter.error("Try Load " + file.getName() + ": ", e); }
 
         List<String> names = new ArrayList<>();
-        ListTag listInFile = nbtInFile.getList("Particles", 10);
-        ListTag listParticles = compound.getList("Particles", 10);
+        ListTag listInFile = nbtInFile.getListOrEmpty("Particles");
+        ListTag listParticles = compound.getListOrEmpty("Particles");
         ListTag exampleParticles = listParticles.copy();
         boolean resave = false;
         for (int i = 0; i < listInFile.size(); i++) {
-            CompoundTag nbtItem = listInFile.getCompound(i);
-            String name = nbtItem.getString("RegistryName");
+            CompoundTag nbtItem = listInFile.getCompoundOrEmpty(i);
+            String name = nbtItem.getStringOr("RegistryName", "");
             boolean isExample = false;
             for (int j = 0; j < exampleParticles.size(); j++) {
-                if (name.equals(exampleParticles.getCompound(j).getString("RegistryName"))) {
+                if (name.equals(exampleParticles.getCompoundOrEmpty(j).getStringOr("RegistryName", ""))) {
                     isExample = true;
                     break;
                 }

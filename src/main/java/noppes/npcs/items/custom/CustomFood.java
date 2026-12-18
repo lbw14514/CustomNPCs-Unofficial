@@ -21,7 +21,7 @@ public class CustomFood extends Item implements ICustomElement {
         super(properties);
         nbtData = nbtItem;
 
-        if (nbtItem.contains("UseDuration", 3)) { itemUseDuration = ValueUtil.correctInt(nbtItem.getInt("UseDuration"), 16, 1200); }
+        if (nbtItem.contains("UseDuration")) { itemUseDuration = ValueUtil.correctInt(nbtItem.getIntOr("UseDuration", 0), 16, 1200); }
         else { itemUseDuration = 32; }
 
     }
@@ -33,18 +33,18 @@ public class CustomFood extends Item implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 6;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

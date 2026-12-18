@@ -171,18 +171,18 @@ public class CustomGuiWrapper
    }
 
    public ICustomGui of(CompoundTag tag) {
-      id = tag.getInt("id");
-      width = tag.getIntArray("size")[0];
-      height = tag.getIntArray("size")[1];
-      pauseGame = tag.getBoolean("pause");
-      closesOnEsc = tag.getBoolean("closesOnEsc");
-      background.fromNBT(tag.getCompound("backgroundRect"));
-      setComponentNbt(tag.getCompound("components"));
-      scrollingPanel.setComponentNbt(tag.getCompound("scrolling_components"));
+      id = tag.getIntOr("id", 0);
+      width = tag.getIntArray("size").orElse(new int[0])[0];
+      height = tag.getIntArray("size").orElse(new int[0])[1];
+      pauseGame = tag.getBooleanOr("pause", false);
+      closesOnEsc = tag.getBooleanOr("closesOnEsc", false);
+      background.fromNBT(tag.getCompoundOrEmpty("backgroundRect"));
+      setComponentNbt(tag.getCompoundOrEmpty("components"));
+      scrollingPanel.setComponentNbt(tag.getCompoundOrEmpty("scrolling_components"));
       if (tag.contains("subgui")) {
          if (subgui == null) {
             subgui = new CustomGuiWrapper(player);
-            subgui.of(tag.getCompound("subgui"));
+            subgui.of(tag.getCompoundOrEmpty("subgui"));
          }
       } else {
          subgui = null;

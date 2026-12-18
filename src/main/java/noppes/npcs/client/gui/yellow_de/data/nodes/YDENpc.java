@@ -26,7 +26,7 @@ public class YDENpc extends YDENode {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = EnumYDEType.NPC;
-        npcData = new Dialog.StartedNpcData(compound.getCompound("StartedNpcData"));
+        npcData = new Dialog.StartedNpcData(compound.getCompoundOrEmpty("StartedNpcData"));
     }
 
     @Override

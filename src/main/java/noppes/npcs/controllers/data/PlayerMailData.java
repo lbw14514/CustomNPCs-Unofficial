@@ -16,11 +16,11 @@ public class PlayerMailData implements IPlayerData {
 
    @Override
    public void load(CompoundTag compound) {
-      ListTag list = compound.getList(dataName, 10);
+      ListTag list = compound.getListOrEmpty(dataName);
       playerMails.clear();
       for (int i = 0; i < list.size(); ++i) {
          PlayerMail mail = new PlayerMail();
-         mail.load(list.getCompound(i));
+         mail.load(list.getCompoundOrEmpty(i));
          playerMails.add(mail);
       }
    }

@@ -25,7 +25,7 @@ public class DialogOption implements IDialogOption {
       }
 
       public OptionDialogID(CompoundTag compound) {
-         dialogId = compound.getInt("DialogId");
+         dialogId = compound.getIntOr("DialogId", 0);
          availability = new Availability();
          availability.load(compound);
       }
@@ -73,20 +73,20 @@ public class DialogOption implements IDialogOption {
 
    public void load(CompoundTag compound) {
       if (compound != null) {
-         title = compound.getString("Title");
-         optionColor = compound.getInt("DialogColor");
-         command = compound.getString("DialogCommand");
+         title = compound.getStringOr("Title", "");
+         optionColor = compound.getIntOr("DialogColor", 0);
+         command = compound.getStringOr("DialogCommand", "");
          if (optionColor == 0) { optionColor = 0xE0E0E0; }
 
          // New from Unofficial (BetaZavr)
-         optionType = OptionType.get(compound.getInt("OptionType"));
-         iconId = compound.getInt("IconId");
+         optionType = OptionType.get(compound.getIntOr("OptionType", 0));
+         iconId = compound.getIntOr("IconId", 0);
          dialogs.clear();
-         if (compound.contains("Dialog", 3)) { // OLD
-            dialogs.add(new OptionDialogID(compound.getInt("Dialog")));
-         } else if (compound.contains("Dialogs", 9)) {
-            for (int i = 0; i < compound.getList("Dialogs", 10).size(); i++) {
-               dialogs.add(new OptionDialogID(compound.getList("Dialogs", 10).getCompound(i)));
+         if (compound.contains("Dialog")) { // OLD
+            dialogs.add(new OptionDialogID(compound.getIntOr("Dialog", 0)));
+         } else if (compound.contains("Dialogs")) {
+            for (int i = 0; i < compound.getListOrEmpty("Dialogs").size(); i++) {
+               dialogs.add(new OptionDialogID(compound.getListOrEmpty("Dialogs").getCompoundOrEmpty(i)));
             }
          }
       }

@@ -40,7 +40,7 @@ public class PacketNpcRole extends PacketBasic {
       if (level != null) {
          Entity entity = level.getEntity(id);
          if (entity instanceof EntityNPCInterface npc) {
-            npc.advanced.setRole(data.getInt("Type"));
+            npc.advanced.setRole(data.getIntOr("Type", 0));
             npc.role.load(data);
             NoppesUtilServer.setEditingNpc(player, npc);
          }

@@ -257,17 +257,17 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
      */
     private void renderParticleInSlot(GuiGraphics graphics, CustomParticleType particle, int x, int y) {
         PoseStack matrixStack = graphics.pose();
-        String name = NoppesUtilServer.validPath(particle.nbtData.contains("Texture", 8) ?
-                particle.nbtData.getString("Texture") :
-                particle.nbtData.getString("RegistryName"));
+        String name = NoppesUtilServer.validPath(particle.nbtData.contains("Texture") ?
+                particle.nbtData.getStringOr("Texture", "") :
+                particle.nbtData.getStringOr("RegistryName", ""));
         Identifier texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + name + ".png");
-        if (particle.nbtData.contains("OBJModel", 8)) {
-            Identifier obj = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/particle/" + particle.nbtData.getString("OBJModel") + ".obj");
+        if (particle.nbtData.contains("OBJModel")) {
+            Identifier obj = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "models/particle/" + particle.nbtData.getStringOr("OBJModel", "") + ".obj");
             if (objParticle == null || !objParticle.modelLocation.equals(obj)) {
                 objParticle = ModelBuffer.getParameterizedModel(obj, null, null, false, 0);
             }
             if (objParticle != null) {
-                float particleScale = particle.nbtData.getFloat("Scale") * 26.0f;
+                float particleScale = particle.nbtData.getFloatOr("Scale", 0.0f) * 26.0f;
                 matrixStack.pushPose();
                 matrixStack.translate(x + 13.0f, y + 13.0f, 50.0f);
                 matrixStack.mulPose(Axis.XP.rotationDegrees(30.0f));

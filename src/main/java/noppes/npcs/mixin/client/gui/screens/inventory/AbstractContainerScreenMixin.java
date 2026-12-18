@@ -61,13 +61,13 @@ public class AbstractContainerScreenMixin {
                     };
                 }
             }
-            if (slotIn.getItem().getTag() != null && slotIn.getItem().getTag().contains("RarityShow", 10)) {
-                CompoundTag nbt = slotIn.getItem().getTag().getCompound("RarityShow");
-                if (nbt.contains("color", 3) || nbt.contains("color", 4) ||
-                        nbt.contains("color", 8)) {
+            if (slotIn.getItem().getTag() != null && slotIn.getItem().getTag().contains("RarityShow")) {
+                CompoundTag nbt = slotIn.getItem().getTag().getCompoundOrEmpty("RarityShow");
+                if (nbt.contains("color") || nbt.contains("color") ||
+                        nbt.contains("color")) {
                     int c;
-                    if (nbt.contains("color", 4)) {
-                        c = (int) nbt.getLong("color");
+                    if (nbt.contains("color")) {
+                        c = (int) nbt.getLongOr("color", 0L);
                         color = new float[] {
                                 (float)(c >> 16 & 255) / 255.0F,
                                 (float)(c >> 8 & 255) / 255.0F,
@@ -77,10 +77,10 @@ public class AbstractContainerScreenMixin {
                     }
                     else {
                         c = -1;
-                        if (nbt.contains("color", 3)) { c = nbt.getInt("color"); }
-                        else if (nbt.contains("color", 4)) { c = (int) nbt.getLong("color"); }
+                        if (nbt.contains("color")) { c = nbt.getIntOr("color", 0); }
+                        else if (nbt.contains("color")) { c = (int) nbt.getLongOr("color", 0L); }
                         else {
-                            try { c = Integer.getInteger(nbt.getString("color")); } catch (Exception ignored) { }
+                            try { c = Integer.getInteger(nbt.getStringOr("color", "")); } catch (Exception ignored) { }
                         }
                         color = new float[] {
                                 (float)(c >> 16 & 255) / 255.0F,
@@ -90,8 +90,8 @@ public class AbstractContainerScreenMixin {
                         };
                     }
                 }
-                else if (nbt.contains("rarity", 8)) {
-                    String name = nbt.getString("rarity");
+                else if (nbt.contains("rarity")) {
+                    String name = nbt.getStringOr("rarity", "");
                     for (Rarity r : Rarity.values()) {
                         if (r != Rarity.COMMON && r.name().equalsIgnoreCase(name)) {
                             TextColor textColor = r.getStyleModifier().apply(Style.EMPTY).getColor();
@@ -108,7 +108,7 @@ public class AbstractContainerScreenMixin {
                         }
                     }
                 }
-                if (nbt.contains("type", 3)) { type = nbt.getInt("type") % NPCS$RARITY_LOCATIONS.length; }
+                if (nbt.contains("type")) { type = nbt.getIntOr("type", 0) % NPCS$RARITY_LOCATIONS.length; }
             }
             if (color != null) {
                 PoseStack matrixStack = graphics.pose();

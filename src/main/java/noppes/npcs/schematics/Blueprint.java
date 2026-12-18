@@ -72,10 +72,10 @@ public class Blueprint implements ISchematic {
       if (getTileEntities() != null) {
          CompoundTag[] var10 = getTileEntities();
          for (CompoundTag tag : var10) {
-            BlockEntity te = level.getBlockEntity(pos.offset(tag.getShort("x"), tag.getShort("y"), tag.getShort("z")));
-            tag.putInt("x", pos.getX() + tag.getShort("x"));
-            tag.putInt("y", pos.getY() + tag.getShort("y"));
-            tag.putInt("z", pos.getZ() + tag.getShort("z"));
+            BlockEntity te = level.getBlockEntity(pos.offset(tag.getShortOr("x", (short) 0), tag.getShortOr("y", (short) 0), tag.getShortOr("z", (short) 0)));
+            tag.putInt("x", pos.getX() + tag.getShortOr("x", (short) 0));
+            tag.putInt("y", pos.getY() + tag.getShortOr("y", (short) 0));
+            tag.putInt("z", pos.getZ() + tag.getShortOr("z", (short) 0));
             if (te != null) { te.deserializeNBT(tag); }
          }
       }

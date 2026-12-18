@@ -165,7 +165,7 @@ public class NoppesUtilServer {
 
             public void sendSystemMessage(@Nonnull Component component) { output.append(component); }
 
-            public boolean shouldInformAdmins() { return level.getGameRules().getBoolean(GameRules.RULE_COMMANDBLOCKOUTPUT); }
+            public boolean shouldInformAdmins() { return level.getGameRules().getBooleanOr(GameRules.RULE_COMMANDBLOCKOUTPUT, false); }
 
          };
       }
@@ -176,7 +176,7 @@ public class NoppesUtilServer {
 
             public boolean acceptsSuccess() { return true; }
 
-            public boolean shouldInformAdmins() { return level.getGameRules().getBoolean(GameRules.RULE_COMMANDBLOCKOUTPUT); }
+            public boolean shouldInformAdmins() { return level.getGameRules().getBooleanOr(GameRules.RULE_COMMANDBLOCKOUTPUT, false); }
 
             public boolean acceptsFailure() { return true; }
 
@@ -486,7 +486,7 @@ public class NoppesUtilServer {
           // Models
          File itemModel = new File(modelsDir, fileName + ".json");
          Map<File, String> modelDatas = new HashMap<>();
-         if (customitem.getCustomNbt().getBoolean("IsOBJModel")) {
+         if (customitem.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
             File objFile = new File(modelsObjDir, name + ".obj");
             File mtlFile = new File(modelsObjDir, name + ".mtl");
             if (!itemModel.exists() || !objFile.exists() || !mtlFile.exists()) {
@@ -622,7 +622,7 @@ public class NoppesUtilServer {
          File itemFile = new File(itemModelsDir, fileName + ".json"); // item model
          Map<File, String> stateDatas = new HashMap<>();
          Map<File, String> modelDatas = new HashMap<>();
-         if (customblock.getCustomNbt().getBoolean("IsOBJModel")) {
+         if (customblock.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
             File objFile = new File(blockObjModelsDir, fileName + ".obj");
             File mtlFile = new File(blockObjModelsDir, fileName + ".mtl");
             if (!blockstate.exists() || !itemFile.exists() || !blockModel.exists() || !objFile.exists() || !mtlFile.exists()) {
@@ -647,7 +647,7 @@ public class NoppesUtilServer {
                      modelDatas.put(bucketFile, fileData.replace("{part}", "bucket"));
                      modelDatas.put(bottleFile, fileData.replace("{part}", "bottle"));
                   }
-                  if (customblock.getCustomNbt().getBoolean("AddCauldron")) {
+                  if (customblock.getCustomNbt().getBooleanOr("AddCauldron", false)) {
                      File cauldronStateFile = new File(blockStatesDir, fileName + "_cauldron.json");
                      File fullFile = new File(blockModelsDir, fileName + "_cauldron_full.json");
                      File level1File = new File(blockModelsDir, fileName + "_cauldron_level1.json");
@@ -735,19 +735,19 @@ public class NoppesUtilServer {
                default: {
                   if (!blockstate.exists() || !blockModel.exists() || !itemFile.exists()) {
                      if (customblock instanceof CustomBlock block && block.hasProperty()) {
-                        CompoundTag data = customblock.getCustomNbt().getMCNBT().getCompound("Property");
+                        CompoundTag data = customblock.getCustomNbt().getMCNBT().getCompoundOrEmpty("Property");
                         String state = getDataFile("jpr.dat", fileName, name);
                         StringBuilder variants = new StringBuilder();
                         if (block.BO != null) {
-                           variants.append("    \"").append(data.getString("Name")).append("=true\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("_true\" },").append((char) 10);
-                           variants.append("    \"").append(data.getString("Name")).append("=false\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("_false\" }");
+                           variants.append("    \"").append(data.getStringOr("Name", "")).append("=true\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("_true\" },").append((char) 10);
+                           variants.append("    \"").append(data.getStringOr("Name", "")).append("=false\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("_false\" }");
                            stateDatas.put(blockstate, state.replace("{type}", "Boolean").replace("{variants}", variants.toString()));
                            modelDatas.put(blockModel, getDataFile("bm.dat", fileName, name));
                         } // boolean
                         else if (block.INT != null) {
-                           for (int i = data.getInt("Min"); i <= data.getInt("Max"); i++) {
-                              variants.append("    \"").append(data.getString("Name")).append("=").append(i).append("\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("_").append(i).append("\" }");
-                              if (i < data.getInt("Max") - 1) { variants.append(",").append((char) 10); }
+                           for (int i = data.getIntOr("Min", 0); i <= data.getIntOr("Max", 0); i++) {
+                              variants.append("    \"").append(data.getStringOr("Name", "")).append("=").append(i).append("\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("_").append(i).append("\" }");
+                              if (i < data.getIntOr("Max", 0) - 1) { variants.append(",").append((char) 10); }
                            }
                            stateDatas.put(blockstate, state.replace("{type}", "Integer").replace("{variants}", variants.toString()));
                            modelDatas.put(blockModel, getDataFile("bm.dat", fileName, name));
@@ -756,7 +756,7 @@ public class NoppesUtilServer {
                            int i = 0;
                            for (Direction ef : Direction.values()) {
                               if (ef == Direction.DOWN || ef == Direction.UP) { continue; }
-                              variants.append("    \"").append(data.getString("Name")).append("=").append(ef.getName()).append("\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("\"");
+                              variants.append("    \"").append(data.getStringOr("Name", "")).append("=").append(ef.getName()).append("\": { \"model\": \"").append(CustomNpcs.MODID).append(":block/").append(fileName).append("\"");
                               if (ef == Direction.SOUTH) { variants.append(", \"y\": 180"); }
                               else if (ef == Direction.WEST) { variants.append(", \"y\": 270"); }
                               else if (ef == Direction.EAST) { variants.append(", \"y\": 90"); }

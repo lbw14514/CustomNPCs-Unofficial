@@ -37,17 +37,17 @@ public class ContainerNPCDropSetup extends AbstractContainerMenu {
     public ContainerNPCDropSetup(int containerId, Inventory playerInventory, CompoundTag compound) {
         super(CustomContainer.container_dropsetup, containerId);
         DropSet inv = null;
-        dataType = compound.getInt("InventoryType");
+        dataType = compound.getIntOr("InventoryType", 0);
         if (dataType == 0) {
             EntityNPCInterface npc = NoppesUtilServer.getEditingNpc(playerInventory.player);
             if (npc == null && compound.contains("EntityId")) {
-                Entity e = playerInventory.player.level().getEntity(compound.getInt("EntityId"));
+                Entity e = playerInventory.player.level().getEntity(compound.getIntOr("EntityId", 0));
                 if (e instanceof EntityNPCInterface npcIn) { npc = npcIn; }
             }
             if (npc != null) {
-                dropType = compound.getInt("DropType");
-                groupId = compound.getString("GroupId");
-                int pos = compound.getInt("Pos");
+                dropType = compound.getIntOr("DropType", 0);
+                groupId = compound.getStringOr("GroupId", "");
+                int pos = compound.getIntOr("Pos", 0);
                 if (dropType == 1) {
                     DropsTemplate template = DropController.getInstance().templates.get(npc.inventory.saveDropsName);
                     if (template != null && template.groups.containsKey(groupId) && template.groups.get(groupId).containsKey(pos)) {
@@ -60,11 +60,11 @@ public class ContainerNPCDropSetup extends AbstractContainerMenu {
             }
         }
         else if (dataType == 1) {
-            marcetID = compound.getInt("Marcet");
-            dealID = compound.getInt("Deal");
+            marcetID = compound.getIntOr("Marcet", 0);
+            dealID = compound.getIntOr("Deal", 0);
             Deal deal = MarcetController.getInstance().deals.get(dealID);
             if (deal != null) {
-                int pos = compound.getInt("DropSet");
+                int pos = compound.getIntOr("DropSet", 0);
                 ICustomDrop[] drops = deal.getCaseItems();
                 if (pos >= 0 && pos < drops.length) { inv = (DropSet) drops[pos]; }
                 if (inv == null) {
@@ -74,10 +74,10 @@ public class ContainerNPCDropSetup extends AbstractContainerMenu {
             }
         } // Marcet deal
         else if (dataType == 2) {
-            questID = compound.getInt("QuestID");
+            questID = compound.getIntOr("QuestID", 0);
             Quest quest = QuestController.instance.get(questID);
             if (quest != null) {
-                int pos = compound.getInt("DropSet");
+                int pos = compound.getIntOr("DropSet", 0);
                 if (pos >= 0 && quest.rewardItems.containsKey(pos)) { inv = quest.rewardItems.get(pos); }
                 if (inv == null) {
                     inv = new DropSet(quest);
@@ -86,9 +86,9 @@ public class ContainerNPCDropSetup extends AbstractContainerMenu {
             }
         } // quest
         else if (dataType == 3) {
-            groupId = compound.getString("GroupId");
-            templateId = compound.getString("TemplateId");
-            int pos = compound.getInt("Pos");
+            groupId = compound.getStringOr("GroupId", "");
+            templateId = compound.getStringOr("TemplateId", "");
+            int pos = compound.getIntOr("Pos", 0);
             DropsTemplate template = DropController.getInstance().templates.get(templateId);
             if (template != null && template.groups.containsKey(groupId) && template.groups.get(groupId).containsKey(pos)) {
                 inv = template.groups.get(groupId).get(pos);

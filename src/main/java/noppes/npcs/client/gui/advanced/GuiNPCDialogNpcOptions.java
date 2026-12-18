@@ -49,9 +49,9 @@ public class GuiNPCDialogNpcOptions
          CompoundTag nbt = data.get(slot);
          Component key = Component.empty()
                  .append(Component.literal((slot + 1) + "; "))
-                 .append(Component.literal("ID:" + nbt.getInt("Id") + " - ").withStyle(ChatFormatting.GRAY))
-                 .append(Component.literal(nbt.getString("Category") + "/").withStyle(ChatFormatting.DARK_GRAY))
-                 .append(Component.literal(nbt.getString("Title")).withStyle(ChatFormatting.RESET));
+                 .append(Component.literal("ID:" + nbt.getIntOr("Id", 0) + " - ").withStyle(ChatFormatting.GRAY))
+                 .append(Component.literal(nbt.getStringOr("Category", "") + "/").withStyle(ChatFormatting.DARK_GRAY))
+                 .append(Component.literal(nbt.getStringOr("Title", "")).withStyle(ChatFormatting.RESET));
          dialogs.add(key);
       }
       if (scroll == null) { scroll = addScroll(0).setSize(210, 196); }
@@ -128,7 +128,7 @@ public class GuiNPCDialogNpcOptions
          } // del
          case 3: {
             if (data.containsKey(selectedSlot)) {
-               setSubGui(new SubGuiDialogSelection(data.get(selectedSlot).getInt("Id")));
+               setSubGui(new SubGuiDialogSelection(data.get(selectedSlot).getIntOr("Id", 0)));
             }
             break;
          } // change
@@ -156,8 +156,8 @@ public class GuiNPCDialogNpcOptions
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("Slot", 3)) {
-         data.put(compound.getInt("Slot"), compound);
+      if (compound.contains("Slot")) {
+         data.put(compound.getIntOr("Slot", 0), compound);
       }
       init();
    }
@@ -171,7 +171,7 @@ public class GuiNPCDialogNpcOptions
    @Override
    public void scrollDoubleClicked(GuiCustomScrollNop scroll) {
       if (!data.containsKey(selectedSlot)) { return; }
-      setSubGui(new SubGuiDialogSelection(data.get(selectedSlot).getInt("Id")));
+      setSubGui(new SubGuiDialogSelection(data.get(selectedSlot).getIntOr("Id", 0)));
    }
 
    @Override
@@ -179,7 +179,7 @@ public class GuiNPCDialogNpcOptions
       if (selectedSlot < 0) { selectedSlot = data.size(); }
       for (int slot : data.keySet()) {
          if (selectedSlot == slot) { continue; }
-         if (data.get(slot).getInt("Id") == id) {
+         if (data.get(slot).getIntOr("Id", 0) == id) {
             error = 60;
             player.sendSystemMessage(Component.empty()
                     .append(CustomNpcs.prefix)

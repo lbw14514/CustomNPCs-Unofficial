@@ -245,16 +245,16 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
 
    @Override
    public void setGuiData(CompoundTag nbt) {
-      if (nbt.contains("Item") && nbt.getBoolean("Item")) { stack = ItemStack.of(nbt.getCompound("Data")); }
+      if (nbt.contains("Item") && nbt.getBooleanOr("Item", false)) { stack = ItemStack.of(nbt.getCompoundOrEmpty("Data")); }
       else if (nbt.contains("EntityId")) {
-         entityId = nbt.getInt("EntityId");
+         entityId = nbt.getIntOr("EntityId", 0);
          entity = player.level().getEntity(entityId);
       } else {
          tile = player.level().getBlockEntity(pos);
          state = player.level().getBlockState(pos);
          blockStack = new ItemStack(Item.BY_BLOCK.get(state.getBlock()));
       }
-      originalCompound = nbt.getCompound("Data");
+      originalCompound = nbt.getCompoundOrEmpty("Data");
       compound = originalCompound.copy();
       init();
    }

@@ -26,18 +26,18 @@ public class DataMelee implements INPCMelee {
    }
 
    public void load(CompoundTag compound) {
-      attackSpeed = compound.getInt("AttackSpeed");
-      setStrength(compound.getInt("AttackStrenght"));
-      knockback = compound.getInt("KnockBack");
-      potionType = compound.getInt("PotionEffect");
-      potionDuration = compound.getInt("PotionDuration");
-      potionAmp = compound.getInt("PotionAmp");
+      attackSpeed = compound.getIntOr("AttackSpeed", 0);
+      setStrength(compound.getIntOr("AttackStrenght", 0));
+      knockback = compound.getIntOr("KnockBack", 0);
+      potionType = compound.getIntOr("PotionEffect", 0);
+      potionDuration = compound.getIntOr("PotionDuration", 0);
+      potionAmp = compound.getIntOr("PotionAmp", 0);
 
       // New from Unofficial (BetaZavr)
-      if (compound.contains("AttackRange", 3)) { attackRange = compound.getInt("AttackRange"); }
-      else { attackRange = compound.getDouble("AttackRange"); }
-      if (version != compound.getInt("version")) {
-         int v = compound.getInt("version");
+      if (compound.contains("AttackRange")) { attackRange = compound.getIntOr("AttackRange", 0); }
+      else { attackRange = compound.getDoubleOr("AttackRange", 0.0d); }
+      if (version != compound.getIntOr("version", 0)) {
+         int v = compound.getIntOr("version", 0);
          if (v < 1) { knockback++; }
       }
    }

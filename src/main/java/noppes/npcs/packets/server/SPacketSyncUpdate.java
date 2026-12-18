@@ -50,7 +50,7 @@ public class SPacketSyncUpdate extends PacketServerBasic {
         CustomNpcs.debugData.start("Packets");
         switch (type) {
             case 0: {
-                CustomNpcs.TypeShowQuestCompass = data.getInt("value");
+                CustomNpcs.TypeShowQuestCompass = data.getIntOr("value", 0);
                 Packets.sendAll(new PacketSyncUpdate(CustomNpcs.TypeShowQuestCompass, 16, new CompoundTag()));
                 break;
             } // TypeShowQuestCompass

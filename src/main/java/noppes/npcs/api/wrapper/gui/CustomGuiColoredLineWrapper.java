@@ -68,9 +68,9 @@ public class CustomGuiColoredLineWrapper extends CustomGuiComponentWrapper imple
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag compound) {
       super.fromNBT(compound);
-      setColor(compound.getInt("color"));
-      setThickness(compound.getFloat("thickness"));
-      setEnd(compound.getInt("xEnd"), compound.getInt("yEnd"));
+      setColor(compound.getIntOr("color", 0));
+      setThickness(compound.getFloatOr("thickness", 0.0f));
+      setEnd(compound.getIntOr("xEnd", 0), compound.getIntOr("yEnd", 0));
       return this;
    }
 

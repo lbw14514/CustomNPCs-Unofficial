@@ -33,10 +33,10 @@ public class ModelPartData {
       if (!compound.contains("Type")) {
          type = -1;
       } else {
-         type = compound.getByte("Type");
-         color = compound.getInt("Color");
-         playerTexture = compound.getBoolean("PlayerTexture");
-         pattern = compound.getByte("Pattern");
+         type = compound.getByteOr("Type", (byte) 0);
+         color = compound.getIntOr("Color", 0);
+         playerTexture = compound.getBooleanOr("PlayerTexture", false);
+         pattern = compound.getByteOr("Pattern", (byte) 0);
          location = null;
       }
    }

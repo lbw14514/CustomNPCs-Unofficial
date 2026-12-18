@@ -30,9 +30,9 @@ public class Resistances {
             if (file.exists()) {
                 DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(new FileInputStream(file))));
                 CompoundTag compound = NbtIo.read(stream);
-                if (compound.contains("names", 9)) {
-                    for (int i = 0; i < compound.getList("names", 8).size(); ++i) {
-                        String name = compound.getList("Data", 10).getString(i);
+                if (compound.contains("names")) {
+                    for (int i = 0; i < compound.getListOrEmpty("names").size(); ++i) {
+                        String name = compound.getListOrEmpty("Data").getStringOr(i, "");
                         if (!name.isEmpty()) { allDamageNames.add(name); }
                     }
                 }
@@ -99,18 +99,18 @@ public class Resistances {
     public void load(ListTag list) {
         data.clear();
         for (int i = 0; i < list.size(); i++) {
-            CompoundTag nbt = list.getCompound(i);
-            String key = nbt.getString("K");
-            data.put(key, nbt.getFloat("V"));
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            String key = nbt.getStringOr("K", "");
+            data.put(key, nbt.getFloatOr("V", 0.0f));
             if (!allDamageNames.contains(key)) { allDamageNames.add(key); }
         }
     }
 
     public void oldLoad(CompoundTag compound) {
-        data.put("arrow", compound.getFloat("Arrow"));
-        data.put("mob", compound.getFloat("Melee"));
-        data.put("knockback", compound.getFloat("Knockback"));
-        data.put("explosion", compound.getFloat("Explosion"));
+        data.put("arrow", compound.getFloatOr("Arrow", 0.0f));
+        data.put("mob", compound.getFloatOr("Melee", 0.0f));
+        data.put("knockback", compound.getFloatOr("Knockback", 0.0f));
+        data.put("explosion", compound.getFloatOr("Explosion", 0.0f));
     }
 
     public ListTag save() {

@@ -26,7 +26,7 @@ public class JobChunkLoader extends JobInterface {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.CHUNK_LOADER;
-      playerLastSeen = compound.getLong("ChunkPlayerLastSeen");
+      playerLastSeen = compound.getLongOr("ChunkPlayerLastSeen", 0L);
    }
 
    @Override

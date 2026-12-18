@@ -59,15 +59,15 @@ public class SPacketScriptEncrypt extends PacketServerBasic {
                 boolean error = false;
                 File dir = CustomNpcs.getLevelSaveDirectory("scripts");
                 if (dir != null) {
-                    File file = new File(dir, compound.getString("Path"));
+                    File file = new File(dir, compound.getStringOr("Path", ""));
                     // data
                     String handlerType = "";
                     if (handler != null) {
                         handlerType = handler.getClass().getSimpleName();
-                        ScriptContainer container = handler.getScripts().get(compound.getInt("Tab"));
+                        ScriptContainer container = handler.getScripts().get(compound.getIntOr("Tab", 0));
                         error = container == null;
                         if (!error) {
-                            boolean onlyTab = compound.getBoolean("OnlyTab");
+                            boolean onlyTab = compound.getBooleanOr("OnlyTab", false);
                             String code = "";
                             if (onlyTab) { code = container.script; } else {
                                 try {
@@ -77,7 +77,7 @@ public class SPacketScriptEncrypt extends PacketServerBasic {
                                 }
                                 catch (Exception e) { error = true; }
                             }
-                            if (!error) { error = !ScriptEncryption.encryptScript(file, compound.getString("Name"), code, onlyTab, container, handler); }
+                            if (!error) { error = !ScriptEncryption.encryptScript(file, compound.getStringOr("Name", ""), code, onlyTab, container, handler); }
                         }
                     }
                     player.sendSystemMessage(Component.empty()

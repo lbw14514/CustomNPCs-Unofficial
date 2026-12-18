@@ -106,24 +106,24 @@ public class MiniMapData implements IMiniMapData {
     }
 
     public void load(CompoundTag compound) {
-        isEnable = compound.getBoolean("IsEnable");
-        questId = compound.getInt("QuestID");
-        taskId = compound.getInt("TaskID");
-        color = compound.getInt("Color");
-        id = compound.getInt("ID");
-        type = compound.getString("Type");
-        name = Util.instance.deleteColor(compound.getString("Name"));
-        icon = compound.getString("Icon");
-        pos = Objects.requireNonNull(NpcAPI.Instance()).getIPos(BlockPos.of(compound.getLong("Pos")));
+        isEnable = compound.getBooleanOr("IsEnable", false);
+        questId = compound.getIntOr("QuestID", 0);
+        taskId = compound.getIntOr("TaskID", 0);
+        color = compound.getIntOr("Color", 0);
+        id = compound.getIntOr("ID", 0);
+        type = compound.getStringOr("Type", "");
+        name = Util.instance.deleteColor(compound.getStringOr("Name", ""));
+        icon = compound.getStringOr("Icon", "");
+        pos = Objects.requireNonNull(NpcAPI.Instance()).getIPos(BlockPos.of(compound.getLongOr("Pos", 0L)));
         gsonData.clear();
-        ListTag gsonList = compound.getList("GsonData", 10);
+        ListTag gsonList = compound.getListOrEmpty("GsonData");
         for (int i = 0; i < gsonList.size(); i++){
-            CompoundTag gsonNBT = compound.getList("GsonData", 10).getCompound(i);
-            gsonData.put(gsonNBT.getString("K"), gsonNBT.getString("V"));
+            CompoundTag gsonNBT = compound.getListOrEmpty("GsonData").getCompoundOrEmpty(i);
+            gsonData.put(gsonNBT.getStringOr("K", ""), gsonNBT.getStringOr("V", ""));
         }
-        ListTag dimsList = compound.getList("DimensionID", 8);
+        ListTag dimsList = compound.getListOrEmpty("DimensionID");
         for (int i = 0; i < dimsList.size(); i++){
-            dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimsList.getString(i))));
+            dimIDs.add(ResourceKey.create(Registries.DIMENSION, Identifier.parse(dimsList.getStringOr(i, ""))));
         }
         update = false;
     }

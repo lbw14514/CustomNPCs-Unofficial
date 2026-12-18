@@ -32,14 +32,14 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
     public CustomFishingRod(@Nonnull Item.Properties properties, @Nonnull CompoundTag nbtItem) {
         super(properties);
         nbtData = nbtItem;
-        if (nbtItem.contains("Enchantability", 3) && nbtItem.getInt("Enchantability") > 0) { enchantability = nbtItem.getInt("Enchantability"); }
+        if (nbtItem.contains("Enchantability") && nbtItem.getIntOr("Enchantability", 0) > 0) { enchantability = nbtItem.getIntOr("Enchantability", 0); }
         else { enchantability = 1; }
-        if (nbtItem.contains("RepairItem", 10)) { repairItemStack = ItemStack.of(nbtItem.getCompound("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
 
-        fishingLineColor = nbtData.contains("FishingLineColor", 3) ? nbtData.getInt("FishingLineColor") : 0;
-        fishingLineTexture = nbtData.contains("FishingHookTexture", 8) ?
-                Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + nbtData.getString("FishingHookTexture") + ".png") : null;
+        fishingLineColor = nbtData.contains("FishingLineColor") ? nbtData.getIntOr("FishingLineColor", 0) : 0;
+        fishingLineTexture = nbtData.contains("FishingHookTexture") ?
+                Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + nbtData.getStringOr("FishingHookTexture", "") + ".png") : null;
     }
 
     @Override
@@ -56,8 +56,8 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
         else {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
             if (!level.isClientSide) {
-                int speedBonus = EnchantmentHelper.getFishingSpeedBonus(itemstack) + nbtData.getInt("AddSpeedBonus");
-                int luckBonus = EnchantmentHelper.getFishingLuckBonus(itemstack) + nbtData.getInt("AddLuckBonus");
+                int speedBonus = EnchantmentHelper.getFishingSpeedBonus(itemstack) + nbtData.getIntOr("AddSpeedBonus", 0);
+                int luckBonus = EnchantmentHelper.getFishingLuckBonus(itemstack) + nbtData.getIntOr("AddLuckBonus", 0);
                 level.addFreshEntity(new FishingHook(player, level, luckBonus, speedBonus));
             }
             player.awardStat(Stats.ITEM_USED.get(this));
@@ -78,19 +78,19 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 8;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
     public int getFishingLineColor() { return fishingLineColor; }
 

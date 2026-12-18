@@ -387,10 +387,10 @@ public class Util implements IMethods {
         if (tag == null) { return null; }
         if (tag instanceof CompoundTag compound) {
             if (compound.isEmpty()) { return null; }
-            if (compound.getBoolean("IsBindings")) {
+            if (compound.getBooleanOr("IsBindings", false)) {
                 ScriptEngine engine = ScriptController.Instance.getEngineByName("ECMAScript");
                 if (engine == null) { return null; }
-                boolean isArray = compound.getBoolean("IsArray");
+                boolean isArray = compound.getBooleanOr("IsArray", false);
                 try {
                     StringBuilder str = new StringBuilder("JSON.parse('" + (isArray ? "[" : "{"));
                     Set<String> sets = ((CompoundTag) tag).getAllKeys();
@@ -414,7 +414,7 @@ public class Util implements IMethods {
                     return null;
                 } catch (Exception e) { LogWriter.error(e); }
             }
-            else if (compound.getBoolean("IsList")) {
+            else if (compound.getBooleanOr("IsList", false)) {
                 Map<Integer, Object> map = new TreeMap<>();
                 for (String k : compound.getAllKeys()) {
                     try { map.put(Integer.parseInt(k.replace("K", "")), readObjectFromNbt(Objects.requireNonNull(compound.get(k)))); }
@@ -422,17 +422,17 @@ public class Util implements IMethods {
                 }
                 return new ArrayList<>(map.values());
             }
-            else if (compound.contains("IsMap", 3)) {
-                Map<Object, Object> map = switch (compound.getInt("IsMap")) {
+            else if (compound.contains("IsMap")) {
+                Map<Object, Object> map = switch (compound.getIntOr("IsMap", 0)) {
                     case 1 -> new TreeMap<>();
                     case 2 -> new LinkedHashMap<>();
                     case 3 -> new LinkedTreeMap<>();
                     default -> new HashMap<>();
                 };
-                CompoundTag content = compound.getCompound("Content");
+                CompoundTag content = compound.getCompoundOrEmpty("Content");
                 Map<Integer, CompoundTag> keys = new TreeMap<>();
                 for (String key : content.getAllKeys()) {
-                    try	{ keys.put( Integer.parseInt(key.replace("Slot_", "")), content.getCompound(key)); } catch (Exception ignored) { }
+                    try	{ keys.put( Integer.parseInt(key.replace("Slot_", "")), content.getCompoundOrEmpty(key)); } catch (Exception ignored) { }
                 }
                 for (CompoundTag nbt : keys.values()) {
                     Object k = readObjectFromNbt(nbt.get("K"));
@@ -441,19 +441,19 @@ public class Util implements IMethods {
                 }
                 return map;
             }
-            else if (compound.contains("IsNBT", 1)) {
+            else if (compound.contains("IsNBT")) {
                 Tag nbt = compound.get("V");
-                if (!compound.getBoolean("IsNBT") && nbt instanceof CompoundTag) { return new NBTWrapper((CompoundTag) nbt); }
+                if (!compound.getBooleanOr("IsNBT", false) && nbt instanceof CompoundTag) { return new NBTWrapper((CompoundTag) nbt); }
                 return nbt;
             }
-            else if (compound.getBoolean("IsJSON")) {
+            else if (compound.getBooleanOr("IsJSON", false)) {
                 try {
-                    Class<?> clss = Class.forName(compound.getString("Class"));
-                    return gson.fromJson(compound.getString("Content"), clss);
+                    Class<?> clss = Class.forName(compound.getStringOr("Class", ""));
+                    return gson.fromJson(compound.getStringOr("Content", ""), clss);
                 } catch (Exception ignored) { }
             }
-            else if (compound.getBoolean("IsColor")) { return new Color(compound.getInt("V")); }
-            else if (compound.getBoolean("IsBoolean")) { return compound.getBoolean("V"); }
+            else if (compound.getBooleanOr("IsColor", false)) { return new Color(compound.getIntOr("V", 0)); }
+            else if (compound.getBooleanOr("IsBoolean", false)) { return compound.getBooleanOr("V", false); }
         }
         else if (tag instanceof EndTag) { return null; }
         else if (tag instanceof ByteTag) { return ((ByteTag) tag).getAsByte(); }

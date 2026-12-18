@@ -76,10 +76,10 @@ public class EnchantSet implements IEnchantSet {
 
     public void load(CompoundTag nbtES) {
         int[] newLv = new int[2];
-        for (int i = 0; i < 2; i++) { newLv[i] = nbtES.getList("Levels", 3).getInt(i); }
+        for (int i = 0; i < 2; i++) { newLv[i] = nbtES.getListOrEmpty("Levels").getIntOr(i, 0); }
         lvls = newLv;
-        ench = Enchantment.byId(nbtES.getInt("ID"));
-        chance = nbtES.getDouble("Chance");
+        ench = Enchantment.byId(nbtES.getIntOr("ID", 0));
+        chance = nbtES.getDoubleOr("Chance", 0.0d);
     }
 
     @Override

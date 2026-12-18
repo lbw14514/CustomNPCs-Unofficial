@@ -156,7 +156,7 @@ public class SubGuiNpcQuestReward extends GuiBasic
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound != null && compound.contains("Rewards", 9)) {
+      if (compound != null && compound.contains("Rewards")) {
          quest.loadPartial(compound);
          init();
       }

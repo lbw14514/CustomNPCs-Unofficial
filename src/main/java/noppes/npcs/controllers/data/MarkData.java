@@ -83,7 +83,7 @@ public class MarkData implements ICapabilityProvider {
       MarkData data = entity.getCapability(MARKDATA_CAPABILITY, null).orElse(new MarkData());
       if (data.entity == null) {
          data.entity = entity;
-         data.setNBT(entity.getPersistentData().getCompound(NBT_KEY));
+         data.setNBT(entity.getPersistentData().getCompoundOrEmpty(NBT_KEY));
       }
       return data;
    }
@@ -97,15 +97,15 @@ public class MarkData implements ICapabilityProvider {
 
    public void setNBT(CompoundTag compound) {
       List<Mark> marksIn = new ArrayList<>();
-      ListTag list = compound.getList("marks", 10);
+      ListTag list = compound.getListOrEmpty("marks");
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag c = list.getCompound(i);
+         CompoundTag c = list.getCompoundOrEmpty(i);
          MarkData.Mark m = new MarkData.Mark();
-         m.setType(c.getInt("type"));
-         m.color = c.getInt("color");
-         m.availability.load(c.getCompound("availability"));
-         m.rotate = c.getBoolean("rotate");
-         m.is3d = c.getBoolean("is3d");
+         m.setType(c.getIntOr("type", 0));
+         m.color = c.getIntOr("color", 0);
+         m.availability.load(c.getCompoundOrEmpty("availability"));
+         m.rotate = c.getBooleanOr("rotate", false);
+         m.is3d = c.getBooleanOr("is3d", false);
          marksIn.add(m);
       }
       marks = marksIn;

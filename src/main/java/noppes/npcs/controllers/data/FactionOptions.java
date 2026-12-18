@@ -16,17 +16,17 @@ public class FactionOptions {
 
    public void load(CompoundTag compound) {
       factionOptions.clear();
-      if (!compound.contains("FactionOptions", 9)) { // OLD version
-         if (compound.getInt("OptionFactions1") > 0) {
-            factionOptions.add(new FactionOption(compound.getInt("OptionFactions1"), compound.getInt("OptionFaction1Points"), compound.getBoolean("DecreaseFaction1Points")));
+      if (!compound.contains("FactionOptions")) { // OLD version
+         if (compound.getIntOr("OptionFactions1", 0) > 0) {
+            factionOptions.add(new FactionOption(compound.getIntOr("OptionFactions1", 0), compound.getIntOr("OptionFaction1Points", 0), compound.getBooleanOr("DecreaseFaction1Points", false)));
          }
-         if (compound.getInt("OptionFactions2") > 0) {
-            factionOptions.add(new FactionOption(compound.getInt("OptionFactions2"), compound.getInt("OptionFaction2Points"), compound.getBoolean("DecreaseFaction2Points")));
+         if (compound.getIntOr("OptionFactions2", 0) > 0) {
+            factionOptions.add(new FactionOption(compound.getIntOr("OptionFactions2", 0), compound.getIntOr("OptionFaction2Points", 0), compound.getBooleanOr("DecreaseFaction2Points", false)));
          }
       }
       else {
-         for (int i = 0; i < compound.getList("FactionOptions", 10).size(); i++) {
-            factionOptions.add(new FactionOption(compound.getList("FactionOptions", 10).getCompound(i)));
+         for (int i = 0; i < compound.getListOrEmpty("FactionOptions").size(); i++) {
+            factionOptions.add(new FactionOption(compound.getListOrEmpty("FactionOptions").getCompoundOrEmpty(i)));
          }
       }
    }

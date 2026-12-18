@@ -136,11 +136,11 @@ public class CustomGuiButtonWrapper extends CustomGuiComponentWrapper implements
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      setSize(nbt.getIntArray("size")[0], nbt.getIntArray("size")[1]);
-      setTextureHoverOffset(nbt.getInt("textureHoverOffset"));
-      setLabel(nbt.getString("label"));
-      texture.fromNBT(nbt.getCompound("texture"));
-      ItemStack it = ItemStack.of(nbt.getCompound("item"));
+      setSize(nbt.getIntArray("size").orElse(new int[0])[0], nbt.getIntArray("size").orElse(new int[0])[1]);
+      setTextureHoverOffset(nbt.getIntOr("textureHoverOffset", 0));
+      setLabel(nbt.getStringOr("label", ""));
+      texture.fromNBT(nbt.getCompoundOrEmpty("texture"));
+      ItemStack it = ItemStack.of(nbt.getCompoundOrEmpty("item"));
       item = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(it);
       return this;
    }

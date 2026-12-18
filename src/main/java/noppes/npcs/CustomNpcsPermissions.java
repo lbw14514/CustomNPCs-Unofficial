@@ -143,11 +143,11 @@ public class CustomNpcsPermissions {
                CompoundTag compound = NBTJsonUtil.LoadFile(file);
                for (String nodeName :  compound.getAllKeys()) {
                   boolean found = false;
-                  ListTag list = compound.getList(nodeName, 8);
+                  ListTag list = compound.getListOrEmpty(nodeName);
                   for (PermissionNode<Boolean> node : nodes) {
                      if (node.getNodeName().equals(nodeName)) {
                         permissions.get(node).clear();
-                        for (int i = 0; i < list.size(); i++) { permissions.get(node).add(list.getString(i)); }
+                        for (int i = 0; i < list.size(); i++) { permissions.get(node).add(list.getStringOr(i, "")); }
                         found = true;
                         break;
                      }
@@ -157,7 +157,7 @@ public class CustomNpcsPermissions {
                      PermissionNode<Boolean> node = new PermissionNode<>(nodeName.substring(0, j), nodeName.substring(j + 1),
                              PermissionTypes.BOOLEAN, (player, id, context) -> inData(nodeName, player));
                      permissions.put(node, new ArrayList<>());
-                     for (int i = 0; i < list.size(); i++) { permissions.get(node).add(list.getString(i)); }
+                     for (int i = 0; i < list.size(); i++) { permissions.get(node).add(list.getStringOr(i, "")); }
                   }
                }
             }
@@ -280,9 +280,9 @@ public class CustomNpcsPermissions {
       for (String nodeName : compound.getAllKeys()) {
          for (PermissionNode<Boolean> node : nodes) {
             if (node.getNodeName().equals(nodeName)) {
-               ListTag list = compound.getList(nodeName, 8);
+               ListTag list = compound.getListOrEmpty(nodeName);
                permissions.get(node).clear();
-               for (int i = 0; i < list.size(); i++) { permissions.get(node).add(list.getString(i)); }
+               for (int i = 0; i < list.size(); i++) { permissions.get(node).add(list.getStringOr(i, "")); }
                break;
             }
          }

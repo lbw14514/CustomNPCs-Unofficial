@@ -31,10 +31,10 @@ public class PresetController {
       CompoundTag compound = this.loadPreset();
       HashMap<String, Preset> presets = new HashMap<>();
       if (compound != null) {
-         ListTag list = compound.getList("Presets", 10);
+         ListTag list = compound.getListOrEmpty("Presets");
 
          for(int i = 0; i < list.size(); ++i) {
-            CompoundTag comp = list.getCompound(i);
+            CompoundTag comp = list.getCompoundOrEmpty(i);
             Preset preset = new Preset();
             preset.load(comp);
             presets.put(preset.name.toLowerCase(), preset);

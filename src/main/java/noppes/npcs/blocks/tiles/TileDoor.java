@@ -35,7 +35,7 @@ public class TileDoor extends TileNpcEntity {
    }
 
    public void setDoorNBT(CompoundTag compound) {
-      this.blockModel = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(compound.getString("ScriptDoorBlockModel")));
+      this.blockModel = BuiltInRegistries.BLOCK.getValue(Identifier.tryParse(compound.getStringOr("ScriptDoorBlockModel", "")));
       if (this.blockModel == null || !(this.blockModel instanceof DoorBlock)) { blockModel = CustomBlocks.scripted_door; }
    }
 

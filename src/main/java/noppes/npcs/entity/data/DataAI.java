@@ -75,55 +75,55 @@ public class DataAI implements INPCAi {
    public DataAI(EntityNPCInterface npcIn) { npc = npcIn; }
 
    public void load(CompoundTag compound) {
-      canSwim = compound.getBoolean("CanSwim");
-      reactsToFire = compound.getBoolean("ReactsToFire");
-      setAvoidsWater(compound.getBoolean("AvoidsWater"));
-      avoidsSun = compound.getBoolean("AvoidsSun");
-      returnToStart = compound.getBoolean("ReturnToStart");
-      onAttack = compound.getInt("OnAttack");
-      doorInteract = compound.getInt("DoorInteract");
-      findShelter = compound.getInt("FindShelter");
-      canLeap = compound.getBoolean("CanLeap");
-      canSprint = compound.getBoolean("CanSprint");
-      movingPause = compound.getBoolean("MovingPause");
-      npcInteracting = compound.getBoolean("npcInteracting");
-      stopAndInteract = compound.getBoolean("stopAndInteract");
-      movementType = compound.getInt("MovementType");
-      animationType = compound.getInt("MoveState");
-      standingType = compound.getInt("StandingState");
-      movingType = compound.getInt("MovingState");
-      orientation = compound.getInt("Orientation");
-      bodyOffsetY = compound.getFloat("PositionOffsetY");
-      bodyOffsetZ = compound.getFloat("PositionOffsetZ");
-      bodyOffsetX = compound.getFloat("PositionOffsetX");
-      walkingRange = compound.getInt("WalkingRange");
-      setWalkingSpeed(compound.getInt("MoveSpeed"));
-      setMovingPath(NBTTags.getIntegerArraySet(compound.getList("MovingPathNew", 10)));
-      movingPos = compound.getInt("MovingPos");
-      movingPattern = compound.getInt("MovingPatern");
-      attackInvisible = compound.getBoolean("AttackInvisible");
+      canSwim = compound.getBooleanOr("CanSwim", false);
+      reactsToFire = compound.getBooleanOr("ReactsToFire", false);
+      setAvoidsWater(compound.getBooleanOr("AvoidsWater", false));
+      avoidsSun = compound.getBooleanOr("AvoidsSun", false);
+      returnToStart = compound.getBooleanOr("ReturnToStart", false);
+      onAttack = compound.getIntOr("OnAttack", 0);
+      doorInteract = compound.getIntOr("DoorInteract", 0);
+      findShelter = compound.getIntOr("FindShelter", 0);
+      canLeap = compound.getBooleanOr("CanLeap", false);
+      canSprint = compound.getBooleanOr("CanSprint", false);
+      movingPause = compound.getBooleanOr("MovingPause", false);
+      npcInteracting = compound.getBooleanOr("npcInteracting", false);
+      stopAndInteract = compound.getBooleanOr("stopAndInteract", false);
+      movementType = compound.getIntOr("MovementType", 0);
+      animationType = compound.getIntOr("MoveState", 0);
+      standingType = compound.getIntOr("StandingState", 0);
+      movingType = compound.getIntOr("MovingState", 0);
+      orientation = compound.getIntOr("Orientation", 0);
+      bodyOffsetY = compound.getFloatOr("PositionOffsetY", 0.0f);
+      bodyOffsetZ = compound.getFloatOr("PositionOffsetZ", 0.0f);
+      bodyOffsetX = compound.getFloatOr("PositionOffsetX", 0.0f);
+      walkingRange = compound.getIntOr("WalkingRange", 0);
+      setWalkingSpeed(compound.getIntOr("MoveSpeed", 0));
+      setMovingPath(NBTTags.getIntegerArraySet(compound.getListOrEmpty("MovingPathNew")));
+      movingPos = compound.getIntOr("MovingPos", 0);
+      movingPattern = compound.getIntOr("MovingPatern", 0);
+      attackInvisible = compound.getBooleanOr("AttackInvisible", false);
       if (compound.contains("StartPosNew")) {
-         int[] startPos = compound.getIntArray("StartPosNew");
+         int[] startPos = compound.getIntArray("StartPosNew").orElse(new int[0]);
          setStartPos(new BlockPos(startPos[0], startPos[1], startPos[2]));
       }
-      mountControl = compound.getBoolean("MountControl");
+      mountControl = compound.getBooleanOr("MountControl", false);
 
       // in 1.12.2
-      if (compound.contains("TacticalRadius", 3)) { tacticalRadius = compound.getInt("TacticalRadius"); }
-      setTacticalType(compound.getInt("TacticalVariant"));
+      if (compound.contains("TacticalRadius")) { tacticalRadius = compound.getIntOr("TacticalRadius", 0); }
+      setTacticalType(compound.getIntOr("TacticalVariant", 0));
 
       // New fields from Unofficial (BetaZavr)
-      if (compound.contains("CanBeCollide", 1)) { canBeCollide = compound.getBoolean("CanBeCollide"); }
-      if (compound.contains("StepHeight", 5)) { stepheight = compound.getFloat("StepHeight"); }
+      if (compound.contains("CanBeCollide")) { canBeCollide = compound.getBooleanOr("CanBeCollide", false); }
+      if (compound.contains("StepHeight")) { stepheight = compound.getFloatOr("StepHeight", 0.0f); }
       npc.setMaxUpStep(stepheight);
-      if (compound.contains("ActiveRange", 3)) { activeRange = compound.getInt("ActiveRange"); }
-      if (compound.contains("MaxHurtResistantTime", 3)) { maxHurtResistantTime = compound.getInt("MaxHurtResistantTime"); }
+      if (compound.contains("ActiveRange")) { activeRange = compound.getIntOr("ActiveRange", 0); }
+      if (compound.contains("MaxHurtResistantTime")) { maxHurtResistantTime = compound.getIntOr("MaxHurtResistantTime", 0); }
       npc.hurtDuration = maxHurtResistantTime;
-      aiDisabled = compound.getBoolean("AIDisabled");
-      if (compound.contains("DirectLOS", 1)) {
-         directLOS = compound.getBoolean("DirectLOS") ? EnumSeeTarget.NORMAL : EnumSeeTarget.NONE;
+      aiDisabled = compound.getBooleanOr("AIDisabled", false);
+      if (compound.contains("DirectLOS")) {
+         directLOS = compound.getBooleanOr("DirectLOS", false) ? EnumSeeTarget.NORMAL : EnumSeeTarget.NONE;
       } // OLD
-      else { directLOS = EnumSeeTarget.values()[ValueUtil.onlyPositiveInt(compound.getInt("DirectLOS"), EnumSeeTarget.values().length - 1)]; }
+      else { directLOS = EnumSeeTarget.values()[ValueUtil.onlyPositiveInt(compound.getIntOr("DirectLOS", 0), EnumSeeTarget.values().length - 1)]; }
    }
 
    public CompoundTag save(CompoundTag compound) {

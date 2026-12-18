@@ -218,7 +218,7 @@ public class GuiNpcAI extends GuiNPCInterface2 implements ITextfieldListener, IG
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("MovementType", 3)) {
+      if (compound.contains("MovementType")) {
          ai.load(compound);
          init();
       }

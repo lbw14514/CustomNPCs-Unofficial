@@ -29,51 +29,51 @@ public class CustomFluidTypes {
     protected static final Map<String, CustomFluidType> fluidTypes = new HashMap<>();
 
     public static FluidType.Properties getFluidTypeProperty(CompoundTag nbtBlock) {
-        CompoundTag nbtType = nbtBlock.getCompound("FluidType");
+        CompoundTag nbtType = nbtBlock.getCompoundOrEmpty("FluidType");
         FluidType.Properties property = FluidType.Properties.create()
-                .lightLevel(nbtType.contains("lightLevel", 3) ? ValueUtil.correctInt(nbtType.getInt("lightLevel"), 0, 15) : 0)
-                .density(nbtType.contains("density", 3) ? nbtType.getInt("density") : 15)
-                .density(nbtType.contains("viscosity", 3) ? ValueUtil.correctInt(nbtType.getInt("viscosity"), 0, Integer.MAX_VALUE) : 5);
+                .lightLevel(nbtType.contains("lightLevel") ? ValueUtil.correctInt(nbtType.getIntOr("lightLevel", 0), 0, 15) : 0)
+                .density(nbtType.contains("density") ? nbtType.getIntOr("density", 0) : 15)
+                .density(nbtType.contains("viscosity") ? ValueUtil.correctInt(nbtType.getIntOr("viscosity", 0), 0, Integer.MAX_VALUE) : 5);
 
-        if (nbtType.contains("canPushEntity", 1)) { property.canPushEntity(nbtType.getBoolean("canPushEntity")); }
-        if (nbtType.contains("canSwim", 1)) { property.canSwim(nbtType.getBoolean("canSwim")); }
-        if (nbtType.contains("canDrown", 1)) { property.canDrown(nbtType.getBoolean("canDrown")); }
-        if (nbtType.contains("canExtinguish", 1)) { property.canExtinguish(nbtType.getBoolean("canExtinguish")); }
-        if (nbtType.contains("canConvertToSource", 1)) { property.canConvertToSource(nbtType.getBoolean("canConvertToSource")); }
-        if (nbtType.contains("supportsBoating", 1)) { property.canConvertToSource(nbtType.getBoolean("supportsBoating")); }
-        if (nbtType.contains("canHydrate", 1)) { property.canConvertToSource(nbtType.getBoolean("canHydrate")); }
+        if (nbtType.contains("canPushEntity")) { property.canPushEntity(nbtType.getBooleanOr("canPushEntity", false)); }
+        if (nbtType.contains("canSwim")) { property.canSwim(nbtType.getBooleanOr("canSwim", false)); }
+        if (nbtType.contains("canDrown")) { property.canDrown(nbtType.getBooleanOr("canDrown", false)); }
+        if (nbtType.contains("canExtinguish")) { property.canExtinguish(nbtType.getBooleanOr("canExtinguish", false)); }
+        if (nbtType.contains("canConvertToSource")) { property.canConvertToSource(nbtType.getBooleanOr("canConvertToSource", false)); }
+        if (nbtType.contains("supportsBoating")) { property.canConvertToSource(nbtType.getBooleanOr("supportsBoating", false)); }
+        if (nbtType.contains("canHydrate")) { property.canConvertToSource(nbtType.getBooleanOr("canHydrate", false)); }
 
-        if (nbtType.contains("temperature", 3)) { property.temperature(nbtType.getInt("temperature")); }
+        if (nbtType.contains("temperature")) { property.temperature(nbtType.getIntOr("temperature", 0)); }
 
-        if (nbtType.contains("fallDistanceModifier", 5)) { property.fallDistanceModifier(nbtType.getFloat("fallDistanceModifier")); }
+        if (nbtType.contains("fallDistanceModifier")) { property.fallDistanceModifier(nbtType.getFloatOr("fallDistanceModifier", 0.0f)); }
 
-        if (nbtType.contains("motionScale", 6)) { property.motionScale(nbtType.getDouble("motionScale")); }
+        if (nbtType.contains("motionScale")) { property.motionScale(nbtType.getDoubleOr("motionScale", 0.0d)); }
 
-        if (nbtType.contains("descriptionId", 8)) { property.descriptionId(nbtType.getString("descriptionId")); }
-        if (nbtType.contains("pathType", 8)) {
-            property.pathType(getBlockPathType(nbtType.getString("pathType"), PathType.WATER));
+        if (nbtType.contains("descriptionId")) { property.descriptionId(nbtType.getStringOr("descriptionId", "")); }
+        if (nbtType.contains("pathType")) {
+            property.pathType(getBlockPathType(nbtType.getStringOr("pathType", ""), PathType.WATER));
         }
-        if (nbtType.contains("adjacentPathType", 8)) {
-            property.adjacentPathType(getBlockPathType(nbtType.getString("adjacentPathType"), PathType.WATER_BORDER));
+        if (nbtType.contains("adjacentPathType")) {
+            property.adjacentPathType(getBlockPathType(nbtType.getStringOr("adjacentPathType", ""), PathType.WATER_BORDER));
         }
-        if (nbtType.contains("drinkSound", 8)) {
+        if (nbtType.contains("drinkSound")) {
             property.sound(SoundAction.get("drink"), Objects.requireNonNullElse(BuiltInRegistries.SOUND_EVENT
-                    .getValue(Identifier.parse(nbtType.getString("drinkSound"))), SoundEvents.GENERIC_DRINK));
+                    .getValue(Identifier.parse(nbtType.getStringOr("drinkSound", ""))), SoundEvents.GENERIC_DRINK));
         }
         else { property.sound(SoundAction.get("drink"), SoundEvents.GENERIC_DRINK); }
-        if (nbtType.contains("bucket_fill", 8)) {
-            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getString("bucket_fill")));
+        if (nbtType.contains("bucket_fill")) {
+            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getStringOr("bucket_fill", "")));
             if (se != null) { property.sound(SoundActions.BUCKET_FILL, se); }
         }
-        if (nbtType.contains("bucket_empty", 8)) {
-            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getString("bucket_empty")));
+        if (nbtType.contains("bucket_empty")) {
+            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getStringOr("bucket_empty", "")));
             if (se != null) { property.sound(SoundActions.BUCKET_EMPTY, se); }
         }
-        if (nbtType.contains("fluid_vaporize", 8)) {
-            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getString("fluid_vaporize")));
+        if (nbtType.contains("fluid_vaporize")) {
+            @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getStringOr("fluid_vaporize", "")));
             if (se != null) { property.sound(SoundActions.FLUID_VAPORIZE, se); }
         }
-        if (nbtType.contains("rarity", 8)) { property.rarity(CustomBlocks.getRrarity(nbtType.getString("rarity"))); }
+        if (nbtType.contains("rarity")) { property.rarity(CustomBlocks.getRrarity(nbtType.getStringOr("rarity", ""))); }
         return property;
     }
 
@@ -111,66 +111,66 @@ public class CustomFluidTypes {
     public static void registerFluidTypes(RegisterEvent event) {
         File blocksFile = new File(CustomNpcs.Dir, "custom_blocks.js");
         CompoundTag nbtBlocks = CustomBlocks.getBlocksNbt(blocksFile);
-        boolean resave = nbtBlocks.getBoolean("resave");
+        boolean resave = nbtBlocks.getBooleanOr("resave", false);
         nbtBlocks.remove("resave");
 
-        for (int i = 0; i < nbtBlocks.getList("Blocks", 10).size(); i++) {
-            CompoundTag nbtBlock = nbtBlocks.getList("Blocks", 10).getCompound(i);
-            if (!nbtBlock.contains("RegistryName", 8) || !nbtBlock.contains("BlockType", 1)
-                    || nbtBlock.getString("RegistryName").isEmpty() || nbtBlock.getByte("BlockType") < (byte) 0
-                    || nbtBlock.getByte("BlockType") > (byte) 6) {
-                LogWriter.error("Attempt to load block pos: " + i + "; name: \"" + nbtBlock.getString("RegistryName") + "\" - failed");
+        for (int i = 0; i < nbtBlocks.getListOrEmpty("Blocks").size(); i++) {
+            CompoundTag nbtBlock = nbtBlocks.getListOrEmpty("Blocks").getCompoundOrEmpty(i);
+            if (!nbtBlock.contains("RegistryName") || !nbtBlock.contains("BlockType")
+                    || nbtBlock.getStringOr("RegistryName", "").isEmpty() || nbtBlock.getByteOr("BlockType", (byte) 0) < (byte) 0
+                    || nbtBlock.getByteOr("BlockType", (byte) 0) > (byte) 6) {
+                LogWriter.error("Attempt to load block pos: " + i + "; name: \"" + nbtBlock.getStringOr("RegistryName", "") + "\" - failed");
                 continue;
             }
-            if (nbtBlock.getByte("BlockType") == (byte) 1) {
-                String preName = "custom_fluid_" + nbtBlock.getString("RegistryName");
+            if (nbtBlock.getByteOr("BlockType", (byte) 0) == (byte) 1) {
+                String preName = "custom_fluid_" + nbtBlock.getStringOr("RegistryName", "");
                 String name = NoppesUtilServer.validPath(preName);
                 if (!preName.equals(name)) {
                     nbtBlock.putString("RegistryName", name);
                     resave = true;
                 }
-                if (!nbtBlock.contains("Properties", 10)) {
+                if (!nbtBlock.contains("Properties")) {
                     nbtBlock.put("Properties", new CompoundTag());
                     resave = true;
                 }
-                if (nbtBlock.contains("IsOBJModel", 1)) {
+                if (nbtBlock.contains("IsOBJModel")) {
                     nbtBlock.remove("IsOBJModel");
                     resave = true;
                 }
-                CompoundTag propertyNbt = nbtBlock.getCompound("Properties");
-                if (!propertyNbt.contains("liquid", 1) || !propertyNbt.getBoolean("liquid")) {
+                CompoundTag propertyNbt = nbtBlock.getCompoundOrEmpty("Properties");
+                if (!propertyNbt.contains("liquid") || !propertyNbt.getBooleanOr("liquid", false)) {
                     propertyNbt.putBoolean("liquid", true);
                     resave = true;
                 }
-                if (!propertyNbt.contains("replaceable", 1) || !propertyNbt.getBoolean("replaceable")) {
+                if (!propertyNbt.contains("replaceable") || !propertyNbt.getBooleanOr("replaceable", false)) {
                     propertyNbt.putBoolean("replaceable", true);
                     resave = true;
                 }
-                if (!propertyNbt.contains("noCollission", 1) || !propertyNbt.getBoolean("noCollission")) {
+                if (!propertyNbt.contains("noCollission") || !propertyNbt.getBooleanOr("noCollission", false)) {
                     propertyNbt.putBoolean("noCollission", true);
                     resave = true;
                 }
-                if (!propertyNbt.contains("noLootTable", 1) || !propertyNbt.getBoolean("noLootTable")) {
+                if (!propertyNbt.contains("noLootTable") || !propertyNbt.getBooleanOr("noLootTable", false)) {
                     propertyNbt.putBoolean("noLootTable", true);
                     resave = true;
                 }
-                if (!propertyNbt.contains("sound", 8)) {
+                if (!propertyNbt.contains("sound")) {
                     propertyNbt.putString("sound", "empty");
                     resave = true;
                 }
-                if (!propertyNbt.contains("pushReaction", 8)) {
+                if (!propertyNbt.contains("pushReaction")) {
                     propertyNbt.putString("pushReaction", "DESTROY");
                     resave = true;
                 }
                 Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name);
                 if (!fluidTypes.containsKey(location.getPath())) { // register fluid type
-                    CompoundTag nbtType = nbtBlock.getCompound("FluidType");
-                    Color c = new Color(nbtType.contains("fogColor", 3) ? nbtType.getInt("fogColor") : 0xFF822BD9, true);
+                    CompoundTag nbtType = nbtBlock.getCompoundOrEmpty("FluidType");
+                    Color c = new Color(nbtType.contains("fogColor") ? nbtType.getIntOr("fogColor", 0) : 0xFF822BD9, true);
                     String textureName = name.substring("custom_fluid_".length());
                     CustomFluidType fluidType = new CustomFluidType(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + textureName + "_still"),
                             Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + textureName + "_flow"),
                             Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + textureName),
-                            nbtType.contains("tintColor", 3) ? nbtType.getInt("tintColor") : 0xFF822BD9,
+                            nbtType.contains("tintColor") ? nbtType.getIntOr("tintColor", 0) : 0xFF822BD9,
                             new Vector3f((float) c.getRed() / 255.0F, (float) c.getGreen() / 255.0F, (float) c.getBlue() / 255.0F),
                             getFluidTypeProperty(nbtBlock), nbtBlock);
                     LogWriter.debug("Load Custom FluidType: " + location);
@@ -178,7 +178,7 @@ public class CustomFluidTypes {
                     fluidTypes.put(location.getPath(), fluidType);
                 }
             } // Liquid
-            if (nbtBlock.getBoolean("CreateDefaultFiles")) {
+            if (nbtBlock.getBooleanOr("CreateDefaultFiles", false)) {
                 nbtBlock.remove("CreateDefaultFiles");
                 resave = true;
             }

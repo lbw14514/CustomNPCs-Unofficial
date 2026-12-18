@@ -106,12 +106,12 @@ public class GuiNpcManageMail extends GuiNPCInterface2
 
     @Override
     public void setGuiData(CompoundTag compound) {
-        int[] vs = compound.getIntArray("LettersBeReceived");
+        int[] vs = compound.getIntArray("LettersBeReceived").orElse(new int[0]);
         System.arraycopy(vs, 0, CustomNpcs.MailTimeWhenLettersWillBeReceived, 0, vs.length);
-        vs = compound.getIntArray("CostSendingLetter");
+        vs = compound.getIntArray("CostSendingLetter").orElse(new int[0]);
         System.arraycopy(vs, 0, CustomNpcs.MailCostSendingLetter, 0, vs.length);
-        CustomNpcs.MailTimeWhenLettersWillBeDeleted = compound.getInt("LettersBeDeleted");
-        CustomNpcs.MailSendToYourself = compound.getBoolean("SendToYourself");
+        CustomNpcs.MailTimeWhenLettersWillBeDeleted = compound.getIntOr("LettersBeDeleted", 0);
+        CustomNpcs.MailSendToYourself = compound.getBooleanOr("SendToYourself", false);
         init();
     }
 

@@ -52,8 +52,8 @@ public class ItemBuilder extends Item implements INPCToolItem, ISpecBuilder {
         } else {
             list.add(Component.translatable("info.item.builder.main.2"));
             CompoundTag tags = stack.getTag();
-            if (tags != null && tags.contains("ID", 3) && tags.contains("BuilderType", 3)) {
-                Packets.sendServerDelayed(new SPacketGetBuildData(stack.getTag().getInt("ID"), stack.getTag().getInt("BuilderType")), stack, 2000);
+            if (tags != null && tags.contains("ID") && tags.contains("BuilderType")) {
+                Packets.sendServerDelayed(new SPacketGetBuildData(stack.getTag().getIntOr("ID", 0), stack.getTag().getIntOr("BuilderType", 0)), stack, 2000);
             }
         }
     }
@@ -128,8 +128,8 @@ public class ItemBuilder extends Item implements INPCToolItem, ISpecBuilder {
     public int getType() { return 1; }
 
     public static BuilderData getBuilder(ItemStack stack, Player player) {
-        if (stack.getItem() instanceof ISpecBuilder && stack.hasTag() && stack.getTag() != null && stack.getTag().contains("ID", 3)) {
-            int id = stack.getTag().getInt("ID");
+        if (stack.getItem() instanceof ISpecBuilder && stack.hasTag() && stack.getTag() != null && stack.getTag().contains("ID")) {
+            int id = stack.getTag().getIntOr("ID", 0);
             BuilderData builder = SyncController.dataBuilder.get(id);
             if (builder == null) {
                 builder = new BuilderData(id, ((ISpecBuilder) stack.getItem()).getType());
@@ -145,8 +145,8 @@ public class ItemBuilder extends Item implements INPCToolItem, ISpecBuilder {
     }
 
     public static boolean isBuilder(ItemStack stack, BuilderData bd) {
-        if (stack.getItem() instanceof ISpecBuilder && stack.hasTag() && stack.getTag() != null && stack.getTag().contains("ID", 3)) {
-            BuilderData baseBD = SyncController.dataBuilder.get(stack.getTag().getInt("ID"));
+        if (stack.getItem() instanceof ISpecBuilder && stack.hasTag() && stack.getTag() != null && stack.getTag().contains("ID")) {
+            BuilderData baseBD = SyncController.dataBuilder.get(stack.getTag().getIntOr("ID", 0));
             return baseBD != null && baseBD.getID() == bd.getID() && baseBD.getType() == bd.getType();
         }
         return false;

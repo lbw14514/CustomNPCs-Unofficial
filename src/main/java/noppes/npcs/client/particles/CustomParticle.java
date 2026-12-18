@@ -48,9 +48,9 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
         super(level, x, y, z, 0.0D, 0.0D, 0.0D);
         nbtData = nbtParticle;
 
-        String name = NoppesUtilServer.validPath(nbtParticle.contains("Texture", 8) ?
-                nbtParticle.getString("Texture") :
-                nbtParticle.getString("RegistryName"));
+        String name = NoppesUtilServer.validPath(nbtParticle.contains("Texture") ?
+                nbtParticle.getStringOr("Texture", "") :
+                nbtParticle.getStringOr("RegistryName", ""));
         texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + name + ".png");
 
         friction = 0.7F;
@@ -240,7 +240,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
 
     @Override
     public void setTexture(String textureIn) {
-        if (textureIn == null) { texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + nbtData.getString("Texture") + ".png"); }
+        if (textureIn == null) { texture = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/particle/" + nbtData.getStringOr("Texture", "") + ".png"); }
         else { texture = Identifier.parse(textureIn); }
     }
 
@@ -249,13 +249,13 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
 
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName").toLowerCase(); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", "").toLowerCase(); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
-    public int getElementType() { return nbtData.contains("OBJModel", 8) && !nbtData.getString("OBJModel").isEmpty() ? 1 : 0; }
+    public int getElementType() { return nbtData.contains("OBJModel") && !nbtData.getStringOr("OBJModel", "").isEmpty() ? 1 : 0; }
 
     @Override
     public boolean showInCreative() { return false; }

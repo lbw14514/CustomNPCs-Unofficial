@@ -129,55 +129,55 @@ public class DataDisplay implements INPCDisplay {
    }
 
    public void load(CompoundTag compound) {
-      setName(compound.getString("Name"));
-      setMarkovGeneratorId(compound.getInt("MarkovGeneratorId"));
-      setMarkovGender(compound.getInt("MarkovGender"));
-      title = compound.getString("Title");
+      setName(compound.getStringOr("Name", ""));
+      setMarkovGeneratorId(compound.getIntOr("MarkovGeneratorId", 0));
+      setMarkovGender(compound.getIntOr("MarkovGender", 0));
+      title = compound.getStringOr("Title", "");
       int prevSkinType = skinType;
       String prevTexture = texture;
       String prevUrl = url;
       String prevPlayer = getSkinPlayer();
-      url = compound.getString("SkinUrl");
-      skinType = compound.getByte("UsingSkinUrl");
-      texture = compound.getString("Texture");
-      cloakTexture = compound.getString("CloakTexture");
-      glowTexture = compound.getString("GlowTexture");
-      if (compound.contains("OverlayGlowing")) { overlayGlowing = compound.getBoolean("OverlayGlowing"); }
+      url = compound.getStringOr("SkinUrl", "");
+      skinType = compound.getByteOr("UsingSkinUrl", (byte) 0);
+      texture = compound.getStringOr("Texture", "");
+      cloakTexture = compound.getStringOr("CloakTexture", "");
+      glowTexture = compound.getStringOr("GlowTexture", "");
+      if (compound.contains("OverlayGlowing")) { overlayGlowing = compound.getBooleanOr("OverlayGlowing", false); }
       playerProfile = null;
       if (skinType == 1) {
-         if (compound.contains("SkinUsername", 10)) {
-            playerProfile = NbtUtils.readGameProfile(compound.getCompound("SkinUsername"));
-         } else if (compound.contains("SkinUsername", 8) && !StringUtil.isNullOrEmpty(compound.getString("SkinUsername"))) {
-            playerProfile = new GameProfile(null, compound.getString("SkinUsername"));
+         if (compound.contains("SkinUsername")) {
+            playerProfile = NbtUtils.readGameProfile(compound.getCompoundOrEmpty("SkinUsername"));
+         } else if (compound.contains("SkinUsername") && !StringUtil.isNullOrEmpty(compound.getStringOr("SkinUsername", ""))) {
+            playerProfile = new GameProfile(null, compound.getStringOr("SkinUsername", ""));
          }
          loadProfile();
       }
-      showName = compound.getInt("ShowName");
+      showName = compound.getIntOr("ShowName", 0);
       if (compound.contains("SkinColor")) {
-         skinColor = compound.getInt("SkinColor");
+         skinColor = compound.getIntOr("SkinColor", 0);
       }
-      visible = compound.getInt("NpcVisible");
-      availability.load(compound.getCompound("VisibleAvailability"));
+      visible = compound.getIntOr("NpcVisible", 0);
+      availability.load(compound.getCompoundOrEmpty("VisibleAvailability"));
       VisibilityController.instance.trackNpc(npc);
-      disableLivingAnimation = compound.getBoolean("NoLivingAnimation");
-      hitboxState = compound.getByte("IsStatue");
-      setBossbar(compound.getByte("BossBar"));
-      setBossColor(compound.getInt("BossColor"));
+      disableLivingAnimation = compound.getBooleanOr("NoLivingAnimation", false);
+      hitboxState = compound.getByteOr("IsStatue", (byte) 0);
+      setBossbar(compound.getByteOr("BossBar", (byte) 0));
+      setBossColor(compound.getIntOr("BossColor", 0));
       if (prevSkinType != skinType || !texture.equals(prevTexture) || !url.equals(prevUrl) || !getSkinPlayer().equals(prevPlayer)) { npc.textureLocation = null; }
       npc.textureGlowLocation = null;
       npc.textureCloakLocation = null;
       npc.refreshDimensions();
 
       // New from Unofficial (GoodBird)
-      if (compound.contains("Size", Tag.TAG_ANY_NUMERIC)) {
-         modelSize = ValueUtil.onlyPositiveFloat(compound.getFloat("Size"), Float.MAX_VALUE);
+      if (compound.contains("Size")) {
+         modelSize = ValueUtil.onlyPositiveFloat(compound.getFloatOr("Size", 0.0f), Float.MAX_VALUE);
       }
-      if (compound.contains("Size", Tag.TAG_INT_ARRAY)) { lineColors = compound.getIntArray("LineColors"); }
+      if (compound.contains("Size")) { lineColors = compound.getIntArray("LineColors").orElse(new int[0]); }
 
       // New from Unofficial (BetaZavr)
-      if (compound.contains("ShadowSize", 5)) { shadowSize = ValueUtil.correctFloat(compound.getFloat("ShadowSize"), 0, 1.5f); } else { shadowSize = 1.0f; }
-      if (compound.contains("HitBoxWidth", 5)) { width = ValueUtil.correctFloat(compound.getFloat("HitBoxWidth"), 0.0f, 5.0f); }
-      if (compound.contains("HitBoxHeight", 5)) { height = ValueUtil.correctFloat(compound.getFloat("HitBoxHeight"), 0.0f, 10.0f); }
+      if (compound.contains("ShadowSize")) { shadowSize = ValueUtil.correctFloat(compound.getFloatOr("ShadowSize", 0.0f), 0, 1.5f); } else { shadowSize = 1.0f; }
+      if (compound.contains("HitBoxWidth")) { width = ValueUtil.correctFloat(compound.getFloatOr("HitBoxWidth", 0.0f), 0.0f, 5.0f); }
+      if (compound.contains("HitBoxHeight")) { height = ValueUtil.correctFloat(compound.getFloatOr("HitBoxHeight", 0.0f), 0.0f, 10.0f); }
       if (hitboxState != (byte) 1 && (width != 0.0f || height != 0.0f)) {
          boolean fixed = ((IEntityMixin) npc).getDimensions().fixed;
          ((IEntityMixin) npc).setDimensions(new EntityDimensions(width, height, fixed));

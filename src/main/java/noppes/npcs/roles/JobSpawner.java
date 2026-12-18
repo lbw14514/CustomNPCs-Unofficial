@@ -61,67 +61,67 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.SPAWNER;
-      id = compound.getString("SpawnerId");
+      id = compound.getStringOr("SpawnerId", "");
       NPCSpawnerSetting alive = data.get(false);
       NPCSpawnerSetting dead = data.get(true);
       alive.clear();
       dead.clear();
       distance = 60;
-      if (compound.contains("SpawnerDoesntDie", 1)) {
+      if (compound.contains("SpawnerDoesntDie")) {
          cooldownSet = 3000L;
          exact = false;
          resetUpdate = true;
          List<IJobSpawner.IJobSpawnerData> sDs = new ArrayList<>();
          for (int i = 1; i < 7; i++) {
-            if (!compound.contains("SpawnerNBT" + i, 10)) { continue; }
+            if (!compound.contains("SpawnerNBT" + i)) { continue; }
             JobSpawnerNbtData sd = new JobSpawnerNbtData(npc);
-            sd.load(compound.getCompound("SpawnerNBT" + i));
+            sd.load(compound.getCompoundOrEmpty("SpawnerNBT" + i));
             sDs.add(sd);
          }
          int i = 0;
-         if (compound.getBoolean("SpawnerDoesntDie")) {
-            dead.spawnType = compound.getInt("SpawnerType");
-            dead.offset[0] = compound.getInt("SpawnerXOffset");
-            dead.offset[1] = compound.getInt("SpawnerYOffset");
-            dead.offset[2] = compound.getInt("SpawnerZOffset");
-            dead.despawnOnTargetLost = compound.getBoolean("DespawnOnTargetLost");
+         if (compound.getBooleanOr("SpawnerDoesntDie", false)) {
+            dead.spawnType = compound.getIntOr("SpawnerType", 0);
+            dead.offset[0] = compound.getIntOr("SpawnerXOffset", 0);
+            dead.offset[1] = compound.getIntOr("SpawnerYOffset", 0);
+            dead.offset[2] = compound.getIntOr("SpawnerZOffset", 0);
+            dead.despawnOnTargetLost = compound.getBooleanOr("DespawnOnTargetLost", false);
             for (IJobSpawner.IJobSpawnerData sd : sDs) { dead.dataEntitys.put(i++, sd); }
          } // dead
          else {
-            alive.spawnType = compound.getInt("SpawnerType");
-            alive.offset[0] = compound.getInt("SpawnerXOffset");
-            alive.offset[1] = compound.getInt("SpawnerYOffset");
-            alive.offset[2] = compound.getInt("SpawnerZOffset");
-            alive.despawnOnTargetLost = compound.getBoolean("DespawnOnTargetLost");
+            alive.spawnType = compound.getIntOr("SpawnerType", 0);
+            alive.offset[0] = compound.getIntOr("SpawnerXOffset", 0);
+            alive.offset[1] = compound.getIntOr("SpawnerYOffset", 0);
+            alive.offset[2] = compound.getIntOr("SpawnerZOffset", 0);
+            alive.despawnOnTargetLost = compound.getBooleanOr("DespawnOnTargetLost", false);
             for (IJobSpawner.IJobSpawnerData sd : sDs) { alive.dataEntitys.put(i++, sd); }
          } // Alive
       } // very OLD
       else {
-         cooldownSet = compound.getLong("SpawnerCooldownSetting");
-         exact = compound.getBoolean("IsExactOffsetSpawn");
-         resetUpdate = compound.getBoolean("DespawnInReset");
-         if (compound.contains("SettingDistance", 3)) { distance = compound.getInt("SettingDistance"); }
-         if (compound.contains("SpawnerWhenAlive", 3)) {
-            alive.spawnType = compound.getInt("SpawnerWhenAlive");
-            dead.spawnType = compound.getInt("SpawnerWhenDead");
+         cooldownSet = compound.getLongOr("SpawnerCooldownSetting", 0L);
+         exact = compound.getBooleanOr("IsExactOffsetSpawn", false);
+         resetUpdate = compound.getBooleanOr("DespawnInReset", false);
+         if (compound.contains("SettingDistance")) { distance = compound.getIntOr("SettingDistance", 0); }
+         if (compound.contains("SpawnerWhenAlive")) {
+            alive.spawnType = compound.getIntOr("SpawnerWhenAlive", 0);
+            dead.spawnType = compound.getIntOr("SpawnerWhenDead", 0);
             for (int i = 0; i < 2; i++) {
-               int[] array = compound.getIntArray("OffsetWhen" + (i == 0 ? "Alive" : "Dead"));
+               int[] array = compound.getIntArray("OffsetWhen" + (i == 0 ? "Alive" : "Dead")).orElse(new int[0]);
                for (int k = 0; k < 3 && k < array.length; k++) {
                   (i == 0 ? alive : dead).offset[k] = array[k];
                }
-               ListTag nbt = compound.getList("DataEntitysWhen" + (i == 0 ? "Alive" : "Dead"), 10);
+               ListTag nbt = compound.getListOrEmpty("DataEntitysWhen" + (i == 0 ? "Alive" : "Dead"));
                for (int slot = 0; slot < nbt.size(); slot++) {
                   JobSpawnerNbtData sd = new JobSpawnerNbtData(npc);
-                  sd.load(nbt.getCompound(slot));
+                  sd.load(nbt.getCompoundOrEmpty(slot));
                   (i == 0 ? alive : dead).dataEntitys.put(slot, sd);
                }
             }
-            alive.despawnOnTargetLost = compound.getBoolean("DespawnOnTargetLostWhenAlive");
-            dead.despawnOnTargetLost = compound.getBoolean("DespawnOnTargetLostWhenDead");
+            alive.despawnOnTargetLost = compound.getBooleanOr("DespawnOnTargetLostWhenAlive", false);
+            dead.despawnOnTargetLost = compound.getBooleanOr("DespawnOnTargetLostWhenDead", false);
          } // OLD in 1.12.2
          else {
-            alive.load(compound.getCompound("SettingWhenAlive"));
-            dead.load(compound.getCompound("SettingWhenDead"));
+            alive.load(compound.getCompoundOrEmpty("SettingWhenAlive"));
+            dead.load(compound.getCompoundOrEmpty("SettingWhenDead"));
          }
       } // NEW
    }
@@ -149,7 +149,7 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
          NPCSpawnerSetting npcSS = data.get(i == 0);
          npcSS.number = 0;
          for (Entity entity : new ArrayList<>(npcSS.spawned)) {
-            int slot = entity.getPersistentData().getInt("NpcSpawnerSlot");
+            int slot = entity.getPersistentData().getIntOr("NpcSpawnerSlot", 0);
             if (slot > npcSS.number) { npcSS.number = slot; }
             conveyTarget(entity, getTarget());
          }
@@ -221,25 +221,25 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
    public void cleanCompound(CompoundTag compound) {
       for (int i = 0; i < 2; i++) {
          String key = "DataEntitysWhen" + (i == 0 ? "Alive" : "Dead");
-         ListTag list = compound.getList(key, 10);
+         ListTag list = compound.getListOrEmpty(key);
          for (int j = 0; j < list.size(); j++) {
-            CompoundTag sdNbt = list.getCompound(j).getCompound("EntityNBT");
+            CompoundTag sdNbt = list.getCompoundOrEmpty(j).getCompoundOrEmpty("EntityNBT");
             String name = "type.empty";
             sdNbt = sdNbt.copy();
-            if (sdNbt.contains("ClonedName", 8)) {
-               name = sdNbt.getString("ClonedName");
+            if (sdNbt.contains("ClonedName")) {
+               name = sdNbt.getStringOr("ClonedName", "");
             }
-            else if (sdNbt.contains("id", 8)) {
+            else if (sdNbt.contains("id")) {
                Optional<Entity> entity = EntityType.create(sdNbt, npc.level());
                if (entity.isPresent()) { name = entity.get().getName().getString(); }
             }
-            compound.getList(key, 10).getCompound(j).remove("EntityNBT");
-            compound.getList(key, 10).getCompound(j).putString("Name", name);
-            if (sdNbt.contains("ClonedName", 8)) {
-               compound.getList(key, 10).getCompound(j).putString("ClonedName", sdNbt.getString("ClonedName"));
+            compound.getListOrEmpty(key).getCompoundOrEmpty(j).remove("EntityNBT");
+            compound.getListOrEmpty(key).getCompoundOrEmpty(j).putString("Name", name);
+            if (sdNbt.contains("ClonedName")) {
+               compound.getListOrEmpty(key).getCompoundOrEmpty(j).putString("ClonedName", sdNbt.getStringOr("ClonedName", ""));
             }
-            if (sdNbt.contains("ClonedTab", 3)) {
-               compound.getList(key, 10).getCompound(j).putInt("ClonedTab", sdNbt.getInt("ClonedTab"));
+            if (sdNbt.contains("ClonedTab")) {
+               compound.getListOrEmpty(key).getCompoundOrEmpty(j).putInt("ClonedTab", sdNbt.getIntOr("ClonedTab", 0));
             }
          }
       }
@@ -258,8 +258,8 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
 
    private List<LivingEntity> getNearbySpawned(boolean isDead) {
       List<LivingEntity> list = npc.level().getEntitiesOfClass(LivingEntity.class, npc.getBoundingBox().inflate(distance, distance, distance),
-              entity -> !entity.isRemoved() && entity.getPersistentData().getString("NpcSpawnerId").equals(id)
-              && entity.getPersistentData().getBoolean("NpcSpawnerDead") == isDead);
+              entity -> !entity.isRemoved() && entity.getPersistentData().getStringOr("NpcSpawnerId", "").equals(id)
+              && entity.getPersistentData().getBooleanOr("NpcSpawnerDead", false) == isDead);
       return new ArrayList<>(list);
    }
 
@@ -316,12 +316,12 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
       for (int i = 0; i < 2; i++) {
          String keyOld = "DataEntitysWhen" + (i == 0 ? "Alive" : "Dead");
          String key = "SettingWhen" + (i == 0 ? "Alive" : "Dead");
-         ListTag list = compound.getList(keyOld, 10);
-         for (int j = 0; j < list.size(); j++) { list.getCompound(j).remove("EntityNBT"); }
-         list = compound.getCompound(key).getList("DataEntitys", 10);
+         ListTag list = compound.getListOrEmpty(keyOld);
+         for (int j = 0; j < list.size(); j++) { list.getCompoundOrEmpty(j).remove("EntityNBT"); }
+         list = compound.getCompoundOrEmpty(key).getListOrEmpty("DataEntitys");
          for (int j = 0; j < list.size(); j++) {
-            CompoundTag nbt = list.getCompound(j);
-            if (!nbt.contains("tag", 3) && !nbt.contains("name", 8)) { list.remove(nbt); }
+            CompoundTag nbt = list.getCompoundOrEmpty(j);
+            if (!nbt.contains("tag") && !nbt.contains("name")) { list.remove(nbt); }
          }
       }
    }
@@ -386,12 +386,12 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
       boolean isDead = npc.getHealth() <= 0;
       // EntityData
       CompoundTag eNbt = entity.getPersistentData();
-      if (eNbt.contains("NpcSpawnerEntityId", 3) && eNbt.contains("NpcSpawnerSlot", 3)
-              && eNbt.contains("NpcSpawnerId", 8)
-              && eNbt.contains("NpcSpawnerDead", 1)) {
-         if (resetUpdate && isDead != eNbt.getBoolean("NpcSpawnerDead")) { return true; }
-         sets = eNbt.getString("NpcSpawnerId").equals(id) && eNbt.getInt("NpcSpawnerEntityId") == npc.getId();
-         sp = data.get(eNbt.getBoolean("NpcSpawnerDead")).get(eNbt.getInt("NpcSpawnerSlot"));
+      if (eNbt.contains("NpcSpawnerEntityId") && eNbt.contains("NpcSpawnerSlot")
+              && eNbt.contains("NpcSpawnerId")
+              && eNbt.contains("NpcSpawnerDead")) {
+         if (resetUpdate && isDead != eNbt.getBooleanOr("NpcSpawnerDead", false)) { return true; }
+         sets = eNbt.getStringOr("NpcSpawnerId", "").equals(id) && eNbt.getIntOr("NpcSpawnerEntityId", 0) == npc.getId();
+         sp = data.get(eNbt.getBooleanOr("NpcSpawnerDead", false)).get(eNbt.getIntOr("NpcSpawnerSlot", 0));
       }
       if (!sets || sp == null) { return true; }
       // Destination or Dead

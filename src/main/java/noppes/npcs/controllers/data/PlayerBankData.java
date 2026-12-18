@@ -49,27 +49,27 @@ public class PlayerBankData implements IPlayerData  {
 
    @Override
    public void load(CompoundTag compound) {
-      if (compound == null || !compound.contains(dataName, 10)) { return; }
+      if (compound == null || !compound.contains(dataName)) { return; }
       // load old data
-      if (compound.contains(dataName, 9)) {
+      if (compound.contains(dataName)) {
          File dir = CustomNpcs.getLevelSaveDirectory("playerdata/" + main.uuid + "/banks");
-         ListTag list = compound.getList("BankData", 10);
+         ListTag list = compound.getListOrEmpty("BankData");
          for (int bankPos = 0; bankPos < list.size(); bankPos++) {
-            CompoundTag nbt = list.getCompound(bankPos);
-            Bank bank = BankController.getInstance().getBank(nbt.getInt("DataBankId"));
+            CompoundTag nbt = list.getCompoundOrEmpty(bankPos);
+            Bank bank = BankController.getInstance().getBank(nbt.getIntOr("DataBankId", 0));
             if (bank == null) { continue; }
             BankData bd = new BankData(bank, main.uuid);
-            int unlockedCeils = nbt.getInt("unlockedCeils");
-            HashMap<Integer, Boolean> upgradedSlots = NBTTags.getBooleanList(nbt.getList("UpdatedSlots", 10));
-            for (int ceil = 0; ceil < nbt.getList("BankInv", 10).size(); ceil++) {
-               CompoundTag nbtCeils = nbt.getList("BankInv", 10).getCompound(ceil);
-               int c = nbtCeils.getInt("Slot");
+            int unlockedCeils = nbt.getIntOr("unlockedCeils", 0);
+            HashMap<Integer, Boolean> upgradedSlots = NBTTags.getBooleanList(nbt.getListOrEmpty("UpdatedSlots"));
+            for (int ceil = 0; ceil < nbt.getListOrEmpty("BankInv").size(); ceil++) {
+               CompoundTag nbtCeils = nbt.getListOrEmpty("BankInv").getCompoundOrEmpty(ceil);
+               int c = nbtCeils.getIntOr("Slot", 0);
                if (c > unlockedCeils) { break; }
                if (bd.openNew(ceil)) {
                   NpcMiscInventory inv = bd.get(ceil);
                   if (inv != null) {
                      inv.setNewSize(upgradedSlots.get(c) ? 54 : 27);
-                     inv.load(nbtCeils.getCompound("BankItems"));
+                     inv.load(nbtCeils.getCompoundOrEmpty("BankItems"));
                   }
                }
             }

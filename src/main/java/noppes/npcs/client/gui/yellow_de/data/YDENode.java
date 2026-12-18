@@ -21,14 +21,14 @@ public abstract class YDENode {
     public YDENode(@Nonnull YDEData parentIn) { parent = parentIn; }
 
     public void load(CompoundTag compound) {
-        type = EnumYDEType.values()[ValueUtil.onlyPositiveInt(compound.getInt("type"), EnumYDEType.values().length)];
-        id = compound.getInt("id");
-        x = compound.getInt("x");
-        y = compound.getInt("y");
-        width = compound.getInt("width");
-        height = compound.getInt("height");
-        isLock = compound.getBoolean("isLock");
-        category = compound.getString("category");
+        type = EnumYDEType.values()[ValueUtil.onlyPositiveInt(compound.getIntOr("type", 0), EnumYDEType.values().length)];
+        id = compound.getIntOr("id", 0);
+        x = compound.getIntOr("x", 0);
+        y = compound.getIntOr("y", 0);
+        width = compound.getIntOr("width", 0);
+        height = compound.getIntOr("height", 0);
+        isLock = compound.getBooleanOr("isLock", false);
+        category = compound.getStringOr("category", "");
     }
 
     public CompoundTag save() {

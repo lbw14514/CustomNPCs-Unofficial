@@ -228,7 +228,7 @@ public class GuiNpcManageFactions
                CompoundTag nbt = stack.getTag();
                if (nbt == null) { stack.setTag(nbt = new CompoundTag()); }
                nbt.put("BlockEntityTag", new CompoundTag());
-               nbt.getCompound("BlockEntityTag").putInt("FactionID", faction.id);
+               nbt.getCompoundOrEmpty("BlockEntityTag").putInt("FactionID", faction.id);
                Packets.sendServer(new SPacketGiveStack(stack.save(new CompoundTag())));
             }
             break;
@@ -350,10 +350,10 @@ public class GuiNpcManageFactions
    @Override
    public void setGuiData(CompoundTag compound) {
       if (compound == null) { return; }
-      if (compound.contains("MinimumID", 3)) {
-         if (faction.id != compound.getInt("MinimumID")) {
+      if (compound.contains("MinimumID")) {
+         if (faction.id != compound.getIntOr("MinimumID", 0)) {
             Packets.sendServer(new SPacketFactionRemove(faction.id));
-            faction.id = compound.getInt("MinimumID");
+            faction.id = compound.getIntOr("MinimumID", 0);
             compound = new CompoundTag();
             faction.save(compound);
             Packets.sendServer(new SPacketFactionSave(compound));

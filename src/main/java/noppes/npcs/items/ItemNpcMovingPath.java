@@ -47,9 +47,9 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
 
    public static void register(@Nonnull EntityNPCInterface npc, @Nonnull ItemStack stack, @Nonnull Player player) {
       CompoundTag compound = stack.getOrCreateTag();
-      if (compound.getInt("NPCID") != npc.getId() ||
+      if (compound.getIntOr("NPCID", 0) != npc.getId() ||
               !compound.getUUID("NPCUUID").equals(npc.getUUID()) ||
-              !compound.getString("NPCDIM").equals(npc.level().dimension().location().toString())) {
+              !compound.getStringOr("NPCDIM", "").equals(npc.level().dimension().location().toString())) {
          compound.putInt("NPCID", npc.getId());
          compound.putUUID("NPCUUID", npc.getUUID());
          compound.putString("NPCDIM", npc.level().dimension().location().toString());
@@ -62,24 +62,24 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
 
    public static @Nullable EntityNPCInterface getNpc(@Nonnull ItemStack stack, @Nonnull Level levelIn) {
       CompoundTag compound = stack.getTag();
-      if (compound != null && compound.contains("NPCID", 3)) {
+      if (compound != null && compound.contains("NPCID")) {
          Level level = levelIn;
          Entity entity = null;
-         if (compound.contains("NPCDIM", 8)) {
-            ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("NPCDIM")));
+         if (compound.contains("NPCDIM")) {
+            ResourceKey<Level> levelKey = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("NPCDIM", "")));
             if (!level.dimension().equals(levelKey)) {
                MinecraftServer server = level.getServer() != null ? level.getServer() : CustomNpcs.Server;
                if (server != null) { level = server.getLevel(levelKey); }
                else { level = null; }
             }
             if (level != null) {
-               entity = level.getEntity(compound.getInt("NPCID"));
+               entity = level.getEntity(compound.getIntOr("NPCID", 0));
                if (!(entity instanceof EntityNPCInterface)) {
                   entity = Util.instance.getEntityByUUID(compound.getUUID("NPCUUID"), level, true);
                }
             }
          }
-         else { entity = level.getEntity(compound.getInt("NPCID")); }
+         else { entity = level.getEntity(compound.getIntOr("NPCID", 0)); }
          if (!(entity instanceof EntityNPCInterface) && levelIn.isClientSide()) {
             Packets.sendServerDelayed(new SPacketResetItemMoving(), stack, 5000);
          }

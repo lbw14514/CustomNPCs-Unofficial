@@ -74,11 +74,11 @@ public class ConfigLoader {
 
    public static void load(CompoundTag compound) {
       ForgeEventHandler.eventNames.clear();
-      for (int i = 0; i < compound.getList("ForgeEventNames", 10).size(); i++) {
-         CompoundTag nbt = compound.getList("ForgeEventNames", 10).getCompound(i);
-         String name = nbt.getString("Name");
+      for (int i = 0; i < compound.getListOrEmpty("ForgeEventNames").size(); i++) {
+         CompoundTag nbt = compound.getListOrEmpty("ForgeEventNames").getCompoundOrEmpty(i);
+         String name = nbt.getStringOr("Name", "");
          Class<?> cls = null;
-         try { cls = Class.forName(nbt.getString("Class")); }
+         try { cls = Class.forName(nbt.getStringOr("Class", "")); }
          catch (Exception e) { LogWriter.error(e); }
          ForgeEventHandler.eventNames.put(cls, name);
       }
@@ -96,20 +96,20 @@ public class ConfigLoader {
          if (tag == null) { continue; }
          int id = tag.getId();
          try {
-            if (id == 1) { field.set(null, compound.getBoolean(key)); }
+            if (id == 1) { field.set(null, compound.getBooleanOr(key, false)); }
             else if (id == 3) {
-               if (field.getType() == Color.class) { field.set(null, new Color(compound.getInt(key))); }
-               else { field.set(null, compound.getInt(key)); }
+               if (field.getType() == Color.class) { field.set(null, new Color(compound.getIntOr(key, 0))); }
+               else { field.set(null, compound.getIntOr(key, 0)); }
             }
-            else if (id == 8) { field.set(null, compound.getString(key)); }
+            else if (id == 8) { field.set(null, compound.getStringOr(key, "")); }
             else if (id == 11) {
                if (field.getType() == Color[].class) {
-                  int[] arr = compound.getIntArray(key);
+                  int[] arr = compound.getIntArray(key).orElse(new int[0]);
                   Color[] colors = new Color[arr.length];
                   for (int i = 0; i < arr.length; i++) { colors[i] = new Color(arr[i]); }
                   field.set(null, colors);
                }
-               else { field.set(null, compound.getIntArray(key)); }
+               else { field.set(null, compound.getIntArray(key).orElse(new int[0])); }
             }
          }
          catch (Exception e) { LogWriter.error(e); }

@@ -120,12 +120,12 @@ public class QuestController implements IQuestHandler {
 
    private void loadCategoriesOld(File file) throws Exception {
       CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
-      lastUsedCatID = compound.getInt("lastID");
-      lastUsedQuestID = compound.getInt("lastQuestID");
-      ListTag list = compound.getList("Data", 10);
+      lastUsedCatID = compound.getIntOr("lastID", 0);
+      lastUsedQuestID = compound.getIntOr("lastQuestID", 0);
+      ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
          QuestCategory category = new QuestCategory();
-         category.load(list.getCompound(i));
+         category.load(list.getCompoundOrEmpty(i));
          categories.put(category.id, category);
          lastUsedCatID = Math.max(lastUsedCatID, category.id);
          saveCategory(category);

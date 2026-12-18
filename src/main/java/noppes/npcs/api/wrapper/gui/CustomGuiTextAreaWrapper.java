@@ -25,7 +25,7 @@ public class CustomGuiTextAreaWrapper extends CustomGuiTextFieldWrapper implemen
 
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      this.setCodeTheme(nbt.getBoolean("codetheme"));
+      this.setCodeTheme(nbt.getBooleanOr("codetheme", false));
       return this;
    }
 

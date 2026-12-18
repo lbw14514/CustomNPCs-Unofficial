@@ -43,8 +43,8 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
         if (state.getBlock() instanceof CustomBlockPortal portal) {
             SKY_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
             PORTAL_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
-            if (portal.getCustomNbt().has("RenderData", 10) && portal.getCustomNbt().getCompound("RenderData").has("Transparency", 5)) {
-                alpha = ValueUtil.correctFloat(portal.getCustomNbt().getCompound("RenderData").getFloat("Transparency"), 0.15f, 1.0f);
+            if (portal.getCustomNbt().has("RenderData", 10) && portal.getCustomNbt().getCompoundOrEmpty("RenderData").has("Transparency", 5)) {
+                alpha = ValueUtil.correctFloat(portal.getCustomNbt().getCompoundOrEmpty("RenderData").getFloatOr("Transparency", 0.0f), 0.15f, 1.0f);
             }
         }
     }
@@ -94,8 +94,8 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
             BlockState state = level.getBlockState(worldPosition);
             if (state.getBlock() instanceof CustomBlockPortal portal &&
                     portal.getCustomNbt().has("RenderData", 10) &&
-                    portal.getCustomNbt().getCompound("RenderData").has("Transparency", 5)) {
-                setAlpha(portal.getCustomNbt().getCompound("RenderData").getFloat("Transparency"));
+                    portal.getCustomNbt().getCompoundOrEmpty("RenderData").has("Transparency", 5)) {
+                setAlpha(portal.getCustomNbt().getCompoundOrEmpty("RenderData").getFloatOr("Transparency", 0.0f));
             }
         }
         if (alpha == 0.0f) { setAlpha(0.75f); }
@@ -161,8 +161,8 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
     public void load(@Nonnull CompoundTag compound) {
         super.load(compound);
         readDisplay(compound);
-        posHomeTp = BlockPos.of(compound.getLong("HomePosition"));
-        posTp = BlockPos.of(compound.getLong("TpPosition"));
+        posHomeTp = BlockPos.of(compound.getLongOr("HomePosition", 0L));
+        posTp = BlockPos.of(compound.getLongOr("TpPosition", 0L));
     }
 
     @Override
@@ -174,13 +174,13 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
     }
 
     public void readDisplay(CompoundTag compound) {
-        dimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("DimensionID")));
-        homeDimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("HomeDimensionID")));
-        if (compound.contains("TexturePortal")) { PORTAL_TEXTURE = Identifier.parse(compound.getString("TexturePortal")); }
-        if (compound.contains("TextureSky")) { SKY_TEXTURE = Identifier.parse(compound.getString("TextureSky")); }
-        type = compound.getInt("Type");
-        setAlpha(compound.getFloat("Alpha"));
-        availability.load(compound.getCompound("Availability"));
+        dimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("DimensionID", "")));
+        homeDimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("HomeDimensionID", "")));
+        if (compound.contains("TexturePortal")) { PORTAL_TEXTURE = Identifier.parse(compound.getStringOr("TexturePortal", "")); }
+        if (compound.contains("TextureSky")) { SKY_TEXTURE = Identifier.parse(compound.getStringOr("TextureSky", "")); }
+        type = compound.getIntOr("Type", 0);
+        setAlpha(compound.getFloatOr("Alpha", 0.0f));
+        availability.load(compound.getCompoundOrEmpty("Availability"));
     }
 
     private CompoundTag writeDisplay(CompoundTag compound) {

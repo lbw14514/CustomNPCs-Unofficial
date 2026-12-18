@@ -88,23 +88,23 @@ public class JobPuppet extends JobInterface implements IJobPuppet {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.PUPPET;
-      head.load(compound.getCompound("PuppetHead"));
-      larm.load(compound.getCompound("PuppetLArm"));
-      rarm.load(compound.getCompound("PuppetRArm"));
-      body.load(compound.getCompound("PuppetBody"));
-      lleg.load(compound.getCompound("PuppetLLeg"));
-      rleg.load(compound.getCompound("PuppetRLeg"));
-      head2.load(compound.getCompound("PuppetHead2"));
-      larm2.load(compound.getCompound("PuppetLArm2"));
-      rarm2.load(compound.getCompound("PuppetRArm2"));
-      body2.load(compound.getCompound("PuppetBody2"));
-      lleg2.load(compound.getCompound("PuppetLLeg2"));
-      rleg2.load(compound.getCompound("PuppetRLeg2"));
-      whileStanding = compound.getBoolean("PuppetStanding");
-      whileAttacking = compound.getBoolean("PuppetAttacking");
-      whileMoving = compound.getBoolean("PuppetMoving");
-      setIsAnimated(compound.getBoolean("PuppetAnimate"));
-      setAnimationSpeed(compound.getInt("PuppetAnimationSpeed"));
+      head.load(compound.getCompoundOrEmpty("PuppetHead"));
+      larm.load(compound.getCompoundOrEmpty("PuppetLArm"));
+      rarm.load(compound.getCompoundOrEmpty("PuppetRArm"));
+      body.load(compound.getCompoundOrEmpty("PuppetBody"));
+      lleg.load(compound.getCompoundOrEmpty("PuppetLLeg"));
+      rleg.load(compound.getCompoundOrEmpty("PuppetRLeg"));
+      head2.load(compound.getCompoundOrEmpty("PuppetHead2"));
+      larm2.load(compound.getCompoundOrEmpty("PuppetLArm2"));
+      rarm2.load(compound.getCompoundOrEmpty("PuppetRArm2"));
+      body2.load(compound.getCompoundOrEmpty("PuppetBody2"));
+      lleg2.load(compound.getCompoundOrEmpty("PuppetLLeg2"));
+      rleg2.load(compound.getCompoundOrEmpty("PuppetRLeg2"));
+      whileStanding = compound.getBooleanOr("PuppetStanding", false);
+      whileAttacking = compound.getBooleanOr("PuppetAttacking", false);
+      whileMoving = compound.getBooleanOr("PuppetMoving", false);
+      setIsAnimated(compound.getBooleanOr("PuppetAnimate", false));
+      setAnimationSpeed(compound.getIntOr("PuppetAnimationSpeed", 0));
    }
 
    private float calcRotation(float r, float r2, float partialTicks) {
@@ -198,10 +198,10 @@ public class JobPuppet extends JobInterface implements IJobPuppet {
       }
 
       public void load(CompoundTag compound) {
-         rotationX = ValueUtil.correctFloat(compound.getFloat("RotationX"), -1.0F, 1.0F);
-         rotationY = ValueUtil.correctFloat(compound.getFloat("RotationY"), -1.0F, 1.0F);
-         rotationZ = ValueUtil.correctFloat(compound.getFloat("RotationZ"), -1.0F, 1.0F);
-         disabled = compound.getBoolean("Disabled");
+         rotationX = ValueUtil.correctFloat(compound.getFloatOr("RotationX", 0.0f), -1.0F, 1.0F);
+         rotationY = ValueUtil.correctFloat(compound.getFloatOr("RotationY", 0.0f), -1.0F, 1.0F);
+         rotationZ = ValueUtil.correctFloat(compound.getFloatOr("RotationZ", 0.0f), -1.0F, 1.0F);
+         disabled = compound.getBooleanOr("Disabled", false);
       }
 
       @Override

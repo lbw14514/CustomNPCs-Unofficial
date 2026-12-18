@@ -29,8 +29,8 @@ public class YDEOption extends YDENode {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = EnumYDEType.OPTION;
-        dialogId = compound.getInt("DialogId");
-        option.load(compound.getCompound("Option"));
+        dialogId = compound.getIntOr("DialogId", 0);
+        option.load(compound.getCompoundOrEmpty("Option"));
     }
 
     @Override

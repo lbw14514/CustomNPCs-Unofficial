@@ -48,8 +48,8 @@ public class PacketAuctionHouseSet extends PacketBasic {
                 auction = new AuctionHouse(auctionId);
             }
             auction.load(compound, true);
-            auction.clientAvailabilityLot = compound.getBoolean("AvailabilityLot");
-            auction.clientAvailabilityBuyout = compound.getBoolean("AvailabilityBuyout");
+            auction.clientAvailabilityLot = compound.getBooleanOr("AvailabilityLot", false);
+            auction.clientAvailabilityBuyout = compound.getBooleanOr("AvailabilityBuyout", false);
             AuctionController.getInstance().auctionHouses.put(auctionId, auction);
             if (Minecraft.getInstance().screen instanceof GuiNpcAuction gui) { gui.update(); }
         }

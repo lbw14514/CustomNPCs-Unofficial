@@ -69,11 +69,11 @@ public class DataTimers implements ITimers {
 
    public void load(CompoundTag compound) {
       timers.clear();
-      ListTag list = compound.getList("NpcsTimers", 10);
+      ListTag list = compound.getListOrEmpty("NpcsTimers");
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag c = list.getCompound(i);
-         DataTimers.Timer t = new DataTimers.Timer(c.getInt("ID"), c.getInt("TimerTicks"), c.getBoolean("Repeat"));
-         t.ticks = c.getInt("Ticks");
+         CompoundTag c = list.getCompoundOrEmpty(i);
+         DataTimers.Timer t = new DataTimers.Timer(c.getIntOr("ID", 0), c.getIntOr("TimerTicks", 0), c.getBooleanOr("Repeat", false));
+         t.ticks = c.getIntOr("Ticks", 0);
          timers.put(t.id, t);
       }
    }

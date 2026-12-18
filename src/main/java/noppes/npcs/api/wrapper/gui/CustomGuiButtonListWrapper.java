@@ -98,10 +98,10 @@ public class CustomGuiButtonListWrapper extends CustomGuiButtonWrapper implement
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      selected = nbt.getInt("selected");
-      values = nbt.getList("values", 8).stream().map(Tag::getAsString).toArray(String[]::new);
-      left.fromNBT(nbt.getCompound("left"));
-      right.fromNBT(nbt.getCompound("right"));
+      selected = nbt.getIntOr("selected", 0);
+      values = nbt.getListOrEmpty("values").stream().map(Tag::getAsString).toArray(String[]::new);
+      left.fromNBT(nbt.getCompoundOrEmpty("left"));
+      right.fromNBT(nbt.getCompoundOrEmpty("right"));
       return this;
    }
 

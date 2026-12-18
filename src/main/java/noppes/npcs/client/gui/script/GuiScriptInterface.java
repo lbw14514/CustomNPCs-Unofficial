@@ -378,23 +378,23 @@ public class GuiScriptInterface
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      ListTag languagesList = compound.getList("Languages", 10);
+      ListTag languagesList = compound.getListOrEmpty("Languages");
       Map<String, Map<String, Long>> newLanguages = new HashMap<>();
       for(int i = 0; i < languagesList.size(); ++i) {
-         CompoundTag comp = languagesList.getCompound(i);
+         CompoundTag comp = languagesList.getCompoundOrEmpty(i);
          Map<String, Long> scripts = new TreeMap<>();
-         ListTag list = comp.getList("Scripts", 8);
+         ListTag list = comp.getListOrEmpty("Scripts");
          long[] ld = new long[list.size()];
-         if (comp.contains("sizes", 12)) { ld = comp.getLongArray("sizes"); }
-         for (int j = 0; j < list.size(); ++j) { scripts.put(list.getString(j), ld[j]); }
-         newLanguages.put(comp.getString("Language"), scripts);
-         if (noppes.npcs.util.Util.instance.equalsDeleteColor(comp.getString("Language"), handler.getLanguage(), false)) {
-            ext = comp.getString("FileSfx");
+         if (comp.contains("sizes")) { ld = comp.getLongArray("sizes").orElse(new long[0]); }
+         for (int j = 0; j < list.size(); ++j) { scripts.put(list.getStringOr(j, ""), ld[j]); }
+         newLanguages.put(comp.getStringOr("Language", ""), scripts);
+         if (noppes.npcs.util.Util.instance.equalsDeleteColor(comp.getStringOr("Language", ""), handler.getLanguage(), false)) {
+            ext = comp.getStringOr("FileSfx", "");
          }
       }
       languages = newLanguages;
-      path = compound.getString("DirPath") + "/" + handler.getLanguage().toLowerCase();
-      methods = NBTTags.getStringList(compound.getList("Methods", 10));
+      path = compound.getStringOr("DirPath", "") + "/" + handler.getLanguage().toLowerCase();
+      methods = NBTTags.getStringList(compound.getListOrEmpty("Methods"));
       init();
    }
 
@@ -494,7 +494,7 @@ public class GuiScriptInterface
          save();
          CompoundTag nbt = new CompoundTag();
          nbt.putString("Name", gui.getTextField(0).getValue() + gui.ext);
-         String p = path.replaceAll("\\\\", "/") + "/" + nbt.getString("Name");
+         String p = path.replaceAll("\\\\", "/") + "/" + nbt.getStringOr("Name", "");
          if (p.contains("/scripts")) { p = p.substring(p.indexOf("/scripts") + 8); }
          nbt.putString("Path", p);
          nbt.putInt("Tab", activeTab - 1);
@@ -554,30 +554,30 @@ public class GuiScriptInterface
       // collect and clear scripts and consoles
       Map<Integer, List<String>> mapScripts = new TreeMap<>();
       Map<Integer, Map<Long, List<String>>> mapConsoles = new TreeMap<>();
-      ListTag scripts = compound.getList("Scripts", 10);
+      ListTag scripts = compound.getListOrEmpty("Scripts");
       for (int i = 0; i < scripts.size(); i++) {
-         CompoundTag scriptNbt = scripts.getCompound(i);
+         CompoundTag scriptNbt = scripts.getCompoundOrEmpty(i);
          // Script
-         if (scriptNbt.contains("Script", 8)) { mapScripts.put(i, noppes.npcs.util.Util.instance.getStringData(scriptNbt.getString("Script"))); }
+         if (scriptNbt.contains("Script")) { mapScripts.put(i, noppes.npcs.util.Util.instance.getStringData(scriptNbt.getStringOr("Script", ""))); }
          else {
             mapScripts.put(i, new ArrayList<>());
-            ListTag list = scriptNbt.getList("Script", 8);
-            for (int k = 0; k < list.size(); k++) { mapScripts.get(i).add(list.getString(k)); }
+            ListTag list = scriptNbt.getListOrEmpty("Script");
+            for (int k = 0; k < list.size(); k++) { mapScripts.get(i).add(list.getStringOr(k, "")); }
          }
          scriptNbt.put("Script", new ListTag());
          // Console
-         ListTag consoles = scriptNbt.getList("Console", 10);
+         ListTag consoles = scriptNbt.getListOrEmpty("Console");
          for (int j = 0; j < consoles.size(); j++) {
             if (!mapConsoles.containsKey(i)) { mapConsoles.put(i, new LinkedHashMap<>()); }
-            CompoundTag errorNbt = consoles.getCompound(j);
-            long time = errorNbt.getLong("Long");
-            if (errorNbt.contains("String", 8)) {
-               mapConsoles.get(i).put(time, noppes.npcs.util.Util.instance.getStringData(errorNbt.getString("String")));
+            CompoundTag errorNbt = consoles.getCompoundOrEmpty(j);
+            long time = errorNbt.getLongOr("Long", 0L);
+            if (errorNbt.contains("String")) {
+               mapConsoles.get(i).put(time, noppes.npcs.util.Util.instance.getStringData(errorNbt.getStringOr("String", "")));
             }
             else {
                mapConsoles.get(i).put(time, new ArrayList<>());
-               ListTag list = errorNbt.getList("String", 8);
-               for (int k = 0; k < list.size(); k++) { mapConsoles.get(i).get(time).add(list.getString(k)); }
+               ListTag list = errorNbt.getListOrEmpty("String");
+               for (int k = 0; k < list.size(); k++) { mapConsoles.get(i).get(time).add(list.getStringOr(k, "")); }
             }
             errorNbt.put("String", new ListTag());
          }

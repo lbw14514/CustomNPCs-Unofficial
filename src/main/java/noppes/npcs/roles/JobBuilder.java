@@ -45,14 +45,14 @@ public class JobBuilder extends JobInterface implements IJobBuilder {
       super.load(compound);
       type = JobType.BUILDER;
       if (compound.contains("BuildX")) {
-         possibleBuildPos = new BlockPos(compound.getInt("BuildX"), compound.getInt("BuildY"), compound.getInt("BuildZ"));
+         possibleBuildPos = new BlockPos(compound.getIntOr("BuildX", 0), compound.getIntOr("BuildY", 0), compound.getIntOr("BuildZ", 0));
       }
       if (npc != null) {
          if (possibleBuildPos != null && compound.contains("Placing")) {
             Stack<BlockData> placing = new Stack<>();
-            ListTag list = compound.getList("Placing", 10);
+            ListTag list = compound.getListOrEmpty("Placing");
             for(int i = 0; i < list.size(); ++i) {
-               placing.add(BlockData.getData(npc.level(), list.getCompound(i)));
+               placing.add(BlockData.getData(npc.level(), list.getCompoundOrEmpty(i)));
             }
             placingList = placing;
          }

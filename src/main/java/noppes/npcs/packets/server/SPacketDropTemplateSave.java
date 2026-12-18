@@ -46,7 +46,7 @@ public class SPacketDropTemplateSave extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        if (compound.contains("Name", 8) && compound.contains("Groups", 10)) {
+        if (compound.contains("Name") && compound.contains("Groups")) {
             DropController dData = DropController.getInstance();
             dData.templates.put(name, new DropsTemplate(compound));
             dData.save();

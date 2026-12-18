@@ -18,10 +18,10 @@ import javax.annotation.Nonnull;
 public class BlockData {
 
    public static @Nonnull BlockData getData(@Nonnull Level level, @Nonnull CompoundTag compound) {
-      BlockPos pos = new BlockPos(compound.getInt("BuildX"), compound.getInt("BuildY"), compound.getInt("BuildZ"));
-      BlockState state = NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), compound.getCompound("BlockState"));
+      BlockPos pos = new BlockPos(compound.getIntOr("BuildX", 0), compound.getIntOr("BuildY", 0), compound.getIntOr("BuildZ", 0));
+      BlockState state = NbtUtils.readBlockState(level.holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("BlockState"));
       CompoundTag tile = null;
-      if (compound.contains("Tile")) { tile = compound.getCompound("Tile"); }
+      if (compound.contains("Tile")) { tile = compound.getCompoundOrEmpty("Tile"); }
       return new BlockData(pos, state, tile);
    }
 

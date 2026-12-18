@@ -235,7 +235,7 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
             if (isIn) { break; }
         }
         if (isIn) { return true; }
-        isIn = poly.contains(dx, dz);
+        isIn = poly.contains(dx);
         return isIn;
     }
 
@@ -742,37 +742,37 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
     }
 
     public void load(CompoundTag nbtRegion) {
-        id = nbtRegion.getInt("ID");
-        name = nbtRegion.getString("Name");
-        dimension = Identifier.parse(nbtRegion.getString("DimensionID"));
-        color = nbtRegion.getInt("Color");
+        id = nbtRegion.getIntOr("ID", 0);
+        name = nbtRegion.getStringOr("Name", "");
+        dimension = Identifier.parse(nbtRegion.getStringOr("DimensionID", ""));
+        color = nbtRegion.getIntOr("Color", 0);
 
-        int[] sy = nbtRegion.getIntArray("AxisY");
+        int[] sy = nbtRegion.getIntArray("AxisY").orElse(new int[0]);
         if (sy.length > 0) { y[0] = ValueUtil.correctInt(sy[0], 0, 255); }
         if (sy.length > 1) { y[1] = ValueUtil.correctInt(sy[1], 0, 255); }
 
         points.clear();
-        for (int i = 0; i < nbtRegion.getList("Points", 11).size(); i++) {
-            int[] p = nbtRegion.getList("Points", 11).getIntArray(i);
+        for (int i = 0; i < nbtRegion.getListOrEmpty("Points").size(); i++) {
+            int[] p = nbtRegion.getListOrEmpty("Points").getIntArray(i).orElse(new int[0]);
             points.put(i, new Point(p[0], p[1]));
         }
-        availability.load(nbtRegion.getCompound("Availability"));
-        message = nbtRegion.getString("Message");
+        availability.load(nbtRegion.getCompoundOrEmpty("Availability"));
+        message = nbtRegion.getStringOr("Message", "");
 
-        questID = nbtRegion.getInt("QuestID");
-        questWhenEnter = nbtRegion.getBoolean("QuestWhenEnter");
+        questID = nbtRegion.getIntOr("QuestID", 0);
+        questWhenEnter = nbtRegion.getBooleanOr("QuestWhenEnter", false);
 
-        if (nbtRegion.contains("HomePos", 4)) {
-            BlockPos pos = BlockPos.of(nbtRegion.getLong("HomePos"));
+        if (nbtRegion.contains("HomePos")) {
+            BlockPos pos = BlockPos.of(nbtRegion.getLongOr("HomePos", 0L));
             setHomePos(pos.getX(), pos.getY(), pos.getZ());
-        } else if (nbtRegion.contains("HomePos", 11)) { // old
-            int[] pos = nbtRegion.getIntArray("HomePos");
+        } else if (nbtRegion.contains("HomePos")) { // old
+            int[] pos = nbtRegion.getIntArray("HomePos").orElse(new int[0]);
             setHomePos(pos[0], pos[1], pos[2]);
         }
-        keepOut = nbtRegion.getBoolean("IsKeepOut");
-        showInClient = nbtRegion.getBoolean("ShowInClient");
+        keepOut = nbtRegion.getBooleanOr("IsKeepOut", false);
+        showInClient = nbtRegion.getBooleanOr("ShowInClient", false);
 
-        addData = nbtRegion.getCompound("AddData");
+        addData = nbtRegion.getCompoundOrEmpty("AddData");
         fix();
         update = false;
         entitiesWithinRegion.clear();

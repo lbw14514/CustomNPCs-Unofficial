@@ -52,7 +52,7 @@ public class RoleTransporter extends RoleInterface implements IRoleTransporter {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = RoleType.TRANSPORTER;
-      transportId = compound.getInt("TransporterId");
+      transportId = compound.getIntOr("TransporterId", 0);
       TransportLocation loc = getLocation();
       if (loc != null) { name = loc.name; } else { name = ""; }
    }

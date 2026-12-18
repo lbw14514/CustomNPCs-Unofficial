@@ -495,32 +495,32 @@ public class BuilderData {
 
     public void read(CompoundTag nbtData) {
         schema = null;
-        if (nbtData.contains("BuilderType", 3)) { type = nbtData.getInt("BuilderType"); }
-        if (nbtData.contains("BuilderFasing", 3)) { facing = nbtData.getInt("BuilderFasing"); }
-        if (nbtData.contains("Region", 11)) { region = nbtData.getIntArray("Region"); }
-        if (nbtData.contains("ID", 8)) { id = nbtData.getInt("ID"); }
-        if (nbtData.contains("AddAir", 1)) { addAir = nbtData.getBoolean("AddAir"); }
-        if (nbtData.contains("ReplaceAir", 1)) { replaceAir = nbtData.getBoolean("ReplaceAir"); }
-        if (nbtData.contains("IsSolid", 1)) { isSolid = nbtData.getBoolean("IsSolid"); }
-        if (nbtData.contains("Schematic", 10)) {
-            CompoundTag sch = nbtData.getCompound("Schematic");
-            if (sch.contains("FileName", 8)) { schematicName = sch.getString("FileName"); }
-            if (sch.contains("SelectMap", 9)) {
+        if (nbtData.contains("BuilderType")) { type = nbtData.getIntOr("BuilderType", 0); }
+        if (nbtData.contains("BuilderFasing")) { facing = nbtData.getIntOr("BuilderFasing", 0); }
+        if (nbtData.contains("Region")) { region = nbtData.getIntArray("Region").orElse(new int[0]); }
+        if (nbtData.contains("ID")) { id = nbtData.getIntOr("ID", 0); }
+        if (nbtData.contains("AddAir")) { addAir = nbtData.getBooleanOr("AddAir", false); }
+        if (nbtData.contains("ReplaceAir")) { replaceAir = nbtData.getBooleanOr("ReplaceAir", false); }
+        if (nbtData.contains("IsSolid")) { isSolid = nbtData.getBooleanOr("IsSolid", false); }
+        if (nbtData.contains("Schematic")) {
+            CompoundTag sch = nbtData.getCompoundOrEmpty("Schematic");
+            if (sch.contains("FileName")) { schematicName = sch.getStringOr("FileName", ""); }
+            if (sch.contains("SelectMap")) {
                 schMap.clear();
-                for (int i = 0; i < sch.getList("SelectMap", 11).size(); i++) {
-                    int[] pos = sch.getList("SelectMap", 11).getIntArray(i);
+                for (int i = 0; i < sch.getListOrEmpty("SelectMap").size(); i++) {
+                    int[] pos = sch.getListOrEmpty("SelectMap").getIntArray(i).orElse(new int[0]);
                     schMap.put(i, new BlockPos(pos[0], pos[1], pos[2]));
                 }
             }
         }
-        if (nbtData.contains("Chances", 9)) {
+        if (nbtData.contains("Chances")) {
             chances.clear();
-            for (int i = 0; i < nbtData.getList("Chances", 10).size(); i++) {
-                CompoundTag c = nbtData.getList("Chances", 10).getCompound(i);
-                chances.put(c.getInt("Slot"), c.getInt("Value"));
+            for (int i = 0; i < nbtData.getListOrEmpty("Chances").size(); i++) {
+                CompoundTag c = nbtData.getListOrEmpty("Chances").getCompoundOrEmpty(i);
+                chances.put(c.getIntOr("Slot", 0), c.getIntOr("Value", 0));
             }
         }
-        if (nbtData.contains("Inventory", 10)) { inv.load(nbtData.getCompound("Inventory")); }
+        if (nbtData.contains("Inventory")) { inv.load(nbtData.getCompoundOrEmpty("Inventory")); }
     }
 
     public void redo() {

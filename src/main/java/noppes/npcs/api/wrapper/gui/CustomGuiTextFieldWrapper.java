@@ -137,12 +137,12 @@ public class CustomGuiTextFieldWrapper extends CustomGuiComponentWrapper impleme
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      setText(nbt.getString("default"));
-      setFocused(nbt.getBoolean("focused"));
-      setColor(nbt.getInt("color"));
-      setCharacterType(nbt.getInt("character_type"));
-      min = nbt.getInt("min");
-      max = nbt.getInt("max");
+      setText(nbt.getStringOr("default", ""));
+      setFocused(nbt.getBooleanOr("focused", false));
+      setColor(nbt.getIntOr("color", 0));
+      setCharacterType(nbt.getIntOr("character_type", 0));
+      min = nbt.getIntOr("min", 0);
+      max = nbt.getIntOr("max", 0);
       return this;
    }
 

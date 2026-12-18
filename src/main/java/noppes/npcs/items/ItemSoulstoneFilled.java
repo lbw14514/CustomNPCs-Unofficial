@@ -32,10 +32,10 @@ public class ItemSoulstoneFilled extends Item {
    @OnlyIn(Dist.CLIENT)
    public void appendHoverText(@Nonnull ItemStack stack, Level level, @Nonnull List<Component> list, @Nonnull TooltipFlag flag) {
       CompoundTag compound = stack.getTag();
-      if (compound != null && compound.contains("Entity", 10)) {
-         MutableComponent name = Component.translatable(compound.getString("Name"));
+      if (compound != null && compound.contains("Entity")) {
+         MutableComponent name = Component.translatable(compound.getStringOr("Name", ""));
          if (compound.contains("DisplayName")) {
-            String key = compound.getString("DisplayName");
+            String key = compound.getStringOr("DisplayName", "");
             MutableComponent displayName = Component.empty();
             try {
                MutableComponent preName = Component.Serializer.fromJson(key);
@@ -54,7 +54,7 @@ public class ItemSoulstoneFilled extends Item {
          list.add(name);
          if (stack.getTag().contains("ExtraText")) {
             MutableComponent text = Component.literal("");
-            String[] split = compound.getString("ExtraText").split(",");
+            String[] split = compound.getStringOr("ExtraText", "").split(",");
             for (String s : split) { text.append(Component.translatable(s)); }
             list.add(text);
          }
@@ -72,8 +72,8 @@ public class ItemSoulstoneFilled extends Item {
    }
 
    public static Entity Spawn(Player player, ItemStack stack, Level level, BlockPos pos) {
-      if (!level.isClientSide && stack.getTag() != null && stack.getTag().contains("Entity", 10)) {
-         CompoundTag compound = stack.getTag().getCompound("Entity");
+      if (!level.isClientSide && stack.getTag() != null && stack.getTag().contains("Entity")) {
+         CompoundTag compound = stack.getTag().getCompoundOrEmpty("Entity");
          Entity entity = EntityType.create(compound, level).orElse(null);
          if (entity != null) {
             entity.setPos(pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D);

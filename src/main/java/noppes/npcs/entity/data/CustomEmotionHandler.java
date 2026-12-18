@@ -245,7 +245,7 @@ public class CustomEmotionHandler {
     }
 
     public void load(CompoundTag compound) {
-        baseEmotionId = compound.getInt("BaseEmotionId");
+        baseEmotionId = compound.getIntOr("BaseEmotionId", 0);
         if (!AnimationController.getInstance().hasEmotion(baseEmotionId)) {
             baseEmotionId = -1;
         }

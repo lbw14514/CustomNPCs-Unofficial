@@ -20,11 +20,11 @@ public class CustomShield extends ShieldItem implements ICustomElement {
     public CustomShield(@Nonnull Item.Properties properties, @Nonnull CompoundTag nbtItem) {
         super(properties);
         nbtData = nbtItem;
-        if (nbtItem.contains("Enchantability", 3) && nbtItem.getInt("Enchantability") > 0) {
-            enchantability = nbtItem.getInt("Enchantability");
+        if (nbtItem.contains("Enchantability") && nbtItem.getIntOr("Enchantability", 0) > 0) {
+            enchantability = nbtItem.getIntOr("Enchantability", 0);
         }
         else { enchantability = 0; }
-        if (nbtItem.contains("RepairItem", 10)) { repairItemStack = ItemStack.of(nbtItem.getCompound("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
     }
 
@@ -41,18 +41,18 @@ public class CustomShield extends ShieldItem implements ICustomElement {
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("ItemType", 1)) { return nbtData.getByte("ItemType"); }
+        if (nbtData.contains("ItemType")) { return nbtData.getByteOr("ItemType", (byte) 0); }
         return 4;
     }
 
     @Override
-    public boolean showInCreative() { return !nbtData.contains("ShowInCreative", 1) || nbtData.getBoolean("ShowInCreative"); }
+    public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 }

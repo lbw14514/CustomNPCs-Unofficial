@@ -60,7 +60,7 @@ public class PacketOpenCase extends PacketBasic {
         for (int i = 0; i < size; i++) {
             CompoundTag nbt = buf.readNbt();
             if (nbt != null) {
-                int count = nbt.getInt("CnpcStackSize");
+                int count = nbt.getIntOr("CnpcStackSize", 0);
                 nbt.remove("CnpcStackSize");
                 mapIn.put(ItemStack.of(nbt), count);
             }

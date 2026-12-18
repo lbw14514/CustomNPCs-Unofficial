@@ -46,10 +46,10 @@ public class ModelData extends ModelDataShared {
             try {
                entity.readAdditionalSaveData(comp);
                if (PixelmonHelper.isPixelmon(entity)) {
-                  PixelmonHelper.initEntity(entity, extra.getString("Name"));
+                  PixelmonHelper.initEntity(entity, extra.getStringOr("Name", ""));
                }
                if (CobblemonHelper.isPokemon(entity)) {
-                  CobblemonHelper.setType(entity, Identifier.tryParse(extra.getString("CobblemonModel")));
+                  CobblemonHelper.setType(entity, Identifier.tryParse(extra.getStringOr("CobblemonModel", "")));
                }
             }
             catch (Exception var7) { LogWriter.except(var7); }
@@ -82,7 +82,7 @@ public class ModelData extends ModelDataShared {
    @Override
    public void load(CompoundTag compound) {
       super.load(compound);
-      simpleRender = compound.getBoolean("SimpleRender");
+      simpleRender = compound.getBooleanOr("SimpleRender", false);
    }
 
    public void setExtra(LivingEntity entity, String key, String value) {
@@ -95,7 +95,7 @@ public class ModelData extends ModelDataShared {
             method.invoke(entity, ((Enum<?>[])breed.getClass().getEnumConstants())[Integer.parseInt(value)]);
             CompoundTag comp = new CompoundTag();
             entity.readAdditionalSaveData(comp);
-            extra.putString("EntityData21", comp.getString("EntityData21"));
+            extra.putString("EntityData21", comp.getStringOr("EntityData21", ""));
          } catch (Exception var7) {
             LogWriter.error(var7);
          }

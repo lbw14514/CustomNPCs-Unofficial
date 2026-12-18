@@ -22,7 +22,7 @@ public class YDEArea extends YDENode {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = EnumYDEType.AREA;
-        name = compound.getString("name");
+        name = compound.getStringOr("name", "");
     }
 
     @Override

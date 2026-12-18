@@ -37,26 +37,26 @@ public class PlayerQuestData implements IPlayerData {
    public void load(CompoundTag mainCompound) {
       CompoundTag compound;
       if (mainCompound == null) { return; }
-      if (mainCompound.contains(dataName, 10)) { compound = mainCompound.getCompound(dataName); }
-      else if (mainCompound.contains("CompletedQuests", 9) || mainCompound.contains("ActiveQuests", 9)) { compound = mainCompound; }
+      if (mainCompound.contains(dataName)) { compound = mainCompound.getCompoundOrEmpty(dataName); }
+      else if (mainCompound.contains("CompletedQuests") || mainCompound.contains("ActiveQuests")) { compound = mainCompound; }
       else { return; }
-      ListTag list = compound.getList("ActiveQuests", 10);
+      ListTag list = compound.getListOrEmpty("ActiveQuests");
       activeQuests.clear();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag nbt = list.getCompound(i);
-         int id = nbt.getInt("Quest");
+         CompoundTag nbt = list.getCompoundOrEmpty(i);
+         int id = nbt.getIntOr("Quest", 0);
          Quest quest = QuestController.instance.quests.get(id);
          if (quest != null) {
             activeQuests.put(id, new QuestData(quest).load(nbt));
             activeQuests.get(id).reset(quest);
          }
       }
-      list = compound.getList("CompletedQuests", 10);
+      list = compound.getListOrEmpty("CompletedQuests");
       finishedQuests.clear();
       for(int i = 0; i < list.size(); ++i) {
-         CompoundTag nbt = list.getCompound(i);
-         int id = nbt.getInt("Quest");
-         if (!activeQuests.containsKey(id)) { finishedQuests.put(id, nbt.getLong("Date")); }
+         CompoundTag nbt = list.getCompoundOrEmpty(i);
+         int id = nbt.getIntOr("Quest", 0);
+         if (!activeQuests.containsKey(id)) { finishedQuests.put(id, nbt.getLongOr("Date", 0L)); }
       }
    }
 

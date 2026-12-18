@@ -20,7 +20,7 @@ public class TileNpcEntity extends BlockEntity {
 
    public void load(@Nonnull CompoundTag compound) {
       super.load(compound);
-      CompoundTag extraData = compound.getCompound("CustomNPCsData");
+      CompoundTag extraData = compound.getCompoundOrEmpty("CustomNPCsData");
       if (!extraData.isEmpty()) { storedData.setNbt(extraData); }
    }
 

@@ -185,9 +185,9 @@ public class SchematicWrapper {
       size = schematic.getWidth() * schematic.getHeight() * schematic.getLength();
       for(int i = 0; i < schematic.getBlockEntityDimensions(); ++i) {
          CompoundTag teTag = schematic.getBlockEntity(i);
-         int x = teTag.getInt("x");
-         int y = teTag.getInt("y");
-         int z = teTag.getInt("z");
+         int x = teTag.getIntOr("x", 0);
+         int y = teTag.getIntOr("y", 0);
+         int z = teTag.getIntOr("z", 0);
          if (!tileEntities.containsKey(y)) { tileEntities.put(y, new HashMap<>()); }
          tileEntities.get(y).put(new ChunkPos(x, z), teTag);
       }
@@ -238,7 +238,7 @@ public class SchematicWrapper {
                case 1: {
                   if (schema.hasEntitys()) {
                      ListTag list = schema.getEntitys();
-                     for (int i = 0; i < list.size(); i++) { spawn(list.getCompound(i)); }
+                     for (int i = 0; i < list.size(); i++) { spawn(list.getCompoundOrEmpty(i)); }
                   }
                   layer = 2;
                   SchematicController.time = time / ((long) schema.getHeight() * schema.getLength() * schema.getWidth());
@@ -336,8 +336,8 @@ public class SchematicWrapper {
          if (tile != null) {
             CompoundTag comp = getBlockEntity(x, y, z, pos);
             if (comp != null) {
-               if (rot != 0 && state.getBlock() instanceof SkullBlock && comp.contains("Rot", 1)) {
-                  byte d = comp.getByte("Rot");
+               if (rot != 0 && state.getBlock() instanceof SkullBlock && comp.contains("Rot")) {
+                  byte d = comp.getByteOr("Rot", (byte) 0);
                   for (int i = 0; i < rot; ++i) { d += (byte) 4; }
                   d %= (byte) 16;
                   comp.putByte("Rot", d);
@@ -372,7 +372,7 @@ public class SchematicWrapper {
 
    @SuppressWarnings("ConstantConditions")
    public void spawn(CompoundTag entityNbt) {
-      entityNbt.putString("id", NoppesUtilServer.validLocation(entityNbt.getString("id")));
+      entityNbt.putString("id", NoppesUtilServer.validLocation(entityNbt.getStringOr("id", "")));
       Entity entity = EntityType.create(entityNbt, level).orElse(null);
       if (entity != null) {
          UUID uuid = entity.getUUID();

@@ -45,10 +45,10 @@ public class PacketAuctionHouseAddLots extends PacketBasic {
         if (auction != null) {
             GuiNpcAuction gui = null;
             if (Minecraft.getInstance().screen instanceof GuiNpcAuction) { gui = (GuiNpcAuction) Minecraft.getInstance().screen; }
-            ListTag list = compound.getList("Lots", 10);
+            ListTag list = compound.getListOrEmpty("Lots");
             for (int i = 0; i < list.size(); i++) {
-                CompoundTag nbt = list.getCompound(i);
-                long lotId = nbt.getLong("CreationDate");
+                CompoundTag nbt = list.getCompoundOrEmpty(i);
+                long lotId = nbt.getLongOr("CreationDate", 0L);
                 AuctionLot existingLot = (AuctionLot) auction.getLot(lotId);
                 if (existingLot == null) {
                     // New lot - create and add

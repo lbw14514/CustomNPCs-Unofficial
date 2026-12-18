@@ -18,8 +18,8 @@ public class Preset {
    }
 
    public void load(CompoundTag compound) {
-      name = compound.getString("PresetName");
-      data.load(compound.getCompound("PresetData"));
+      name = compound.getStringOr("PresetName", "");
+      data.load(compound.getCompoundOrEmpty("PresetData"));
    }
 
    public static void FillDefault(HashMap<String, Preset> presets) {

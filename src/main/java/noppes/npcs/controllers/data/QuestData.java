@@ -22,23 +22,23 @@ public class QuestData {
       quest = questIn;
       int pos = 0;
       // delete the old
-      ListTag targets = extraData.getList("Targets", 10);
-      ListTag crafts = extraData.getList("Crafts", 10);
-      ListTag locations = extraData.getList("Locations", 10);
+      ListTag targets = extraData.getListOrEmpty("Targets");
+      ListTag crafts = extraData.getListOrEmpty("Crafts");
+      ListTag locations = extraData.getListOrEmpty("Locations");
       // delete tasks above the limit
       int size = questIn.questInterface.tasks.length;
       for (int i = targets.size() - 1; i >= 0; i--) {
-         if (targets.getCompound(i).getInt("ObjectPos") >= size) {
+         if (targets.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) >= size) {
             targets.remove(i);
          }
       }
       for (int i = crafts.size() - 1; i >= 0; i--) {
-         if (crafts.getCompound(i).getInt("ObjectPos") >= size) {
+         if (crafts.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) >= size) {
             crafts.remove(i);
          }
       }
       for (int i = locations.size() - 1; i >= 0; i--) {
-         if (locations.getCompound(i).getInt("ObjectPos") >= size) {
+         if (locations.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) >= size) {
             locations.remove(i);
          }
       }
@@ -50,9 +50,9 @@ public class QuestData {
             boolean found = false;
             // found in targets
             for (int i = 0; i < targets.size(); i++) {
-               CompoundTag nbt = targets.getCompound(i);
-               if (nbt.getInt("ObjectPos") == pos) {
-                  if (nbt.contains("Slot", 8)) {
+               CompoundTag nbt = targets.getCompoundOrEmpty(i);
+               if (nbt.getIntOr("ObjectPos", 0) == pos) {
+                  if (nbt.contains("Slot")) {
                      nbt.putString("Slot", task.getTargetName());
                      found = true;
                   }
@@ -61,13 +61,13 @@ public class QuestData {
                }
             }
             for (int i = 0; i < crafts.size(); i++) {
-               if (crafts.getCompound(i).getInt("ObjectPos") == pos) {
+               if (crafts.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) == pos) {
                   crafts.remove(i);
                   break;
                }
             }
             for (int i = 0; i < locations.size(); i++) {
-               if (locations.getCompound(i).getInt("ObjectPos") == pos) {
+               if (locations.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) == pos) {
                   locations.remove(i);
                   break;
                }
@@ -82,14 +82,14 @@ public class QuestData {
          }
          else if (task.getEnumType() == EnumQuestTask.CRAFT) {
             for (int i = 0; i < targets.size(); i++) {
-               if (targets.getCompound(i).getInt("ObjectPos") == pos) {
+               if (targets.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) == pos) {
                   targets.remove(i);
                   break;
                }
             }
             for (int i = 0; i < locations.size(); i++) {
-               CompoundTag nbt = locations.getCompound(i);
-               if (nbt.getInt("ObjectPos") == pos) {
+               CompoundTag nbt = locations.getCompoundOrEmpty(i);
+               if (nbt.getIntOr("ObjectPos", 0) == pos) {
                   locations.remove(i);
                   break;
                }
@@ -97,9 +97,9 @@ public class QuestData {
             if (!task.getItem().isEmpty()) {
                boolean found = false;
                for (int i = 0; i < crafts.size(); i++) {
-                  CompoundTag nbt = crafts.getCompound(i);
-                  if (nbt.getInt("ObjectPos") == pos) {
-                     if (nbt.contains("Slot", 8)) {
+                  CompoundTag nbt = crafts.getCompoundOrEmpty(i);
+                  if (nbt.getIntOr("ObjectPos", 0) == pos) {
+                     if (nbt.contains("Slot")) {
                         nbt.put("Item", task.getItemStack().save(new CompoundTag()));
                         found = true;
                      }
@@ -119,21 +119,21 @@ public class QuestData {
          else if (task.getEnumType() == EnumQuestTask.LOCATION) {
             boolean found = false;
             for (int i = 0; i < targets.size(); i++) {
-               if (targets.getCompound(i).getInt("ObjectPos") == pos) {
+               if (targets.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) == pos) {
                   targets.remove(i);
                   break;
                }
             }
             for (int i = 0; i < crafts.size(); i++) {
-               if (crafts.getCompound(i).getInt("ObjectPos") == pos) {
+               if (crafts.getCompoundOrEmpty(i).getIntOr("ObjectPos", 0) == pos) {
                   crafts.remove(i);
                   break;
                }
             }
             for (int i = 0; i < locations.size(); i++) {
-               CompoundTag nbt = locations.getCompound(i);
-               if (nbt.getInt("ObjectPos") == pos) {
-                  if (nbt.contains("Location", 8)) {
+               CompoundTag nbt = locations.getCompoundOrEmpty(i);
+               if (nbt.getIntOr("ObjectPos", 0) == pos) {
+                  if (nbt.contains("Location")) {
                      nbt.putString("Location", task.getTargetName());
                      found = true;
                   }
@@ -163,11 +163,11 @@ public class QuestData {
    }
 
    public QuestData load(CompoundTag compound) {
-      isCompleted = compound.getBoolean("QuestCompleted");
-      startIn = compound.getLong("StartIn");
+      isCompleted = compound.getBooleanOr("QuestCompleted", false);
+      startIn = compound.getLongOr("StartIn", 0L);
       for (String key : new ArrayList<>(extraData.getAllKeys())) { extraData.remove(key); }
-      for (String key : new ArrayList<>(compound.getCompound("ExtraData").getAllKeys())) {
-         Tag tag = compound.getCompound("ExtraData").get(key);
+      for (String key : new ArrayList<>(compound.getCompoundOrEmpty("ExtraData").getAllKeys())) {
+         Tag tag = compound.getCompoundOrEmpty("ExtraData").get(key);
          if (tag != null) { extraData.put(key, tag); }
       }
       return this;

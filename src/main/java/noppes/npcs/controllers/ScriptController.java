@@ -402,15 +402,15 @@ public class ScriptController {
       // collect and clear scripts and consoles
       Map<Integer, String> mapScripts = new TreeMap<>();
       Map<Integer, Map<Long, String>> mapConsoles = new TreeMap<>();
-      ListTag scripts = compound.getList("Scripts", 10);
+      ListTag scripts = compound.getListOrEmpty("Scripts");
       for (int i = 0; i < scripts.size(); i++) {
-         mapScripts.put(i, scripts.getCompound(i).getString("Script"));
-         scripts.getCompound(i).putString("Script", "");
-         ListTag consoles = scripts.getCompound(i).getList("Console", 10);
+         mapScripts.put(i, scripts.getCompoundOrEmpty(i).getStringOr("Script", ""));
+         scripts.getCompoundOrEmpty(i).putString("Script", "");
+         ListTag consoles = scripts.getCompoundOrEmpty(i).getListOrEmpty("Console");
          for (int j = 0; j < consoles.size(); j++) {
             if (!mapConsoles.containsKey(i)) { mapConsoles.put(i, new LinkedHashMap<>()); }
-            mapConsoles.get(i).put(consoles.getCompound(j).getLong("Long"), consoles.getCompound(j).getString("String"));
-            consoles.getCompound(j).putString("String", "");
+            mapConsoles.get(i).put(consoles.getCompoundOrEmpty(j).getLongOr("Long", 0L), consoles.getCompoundOrEmpty(j).getStringOr("String", ""));
+            consoles.getCompoundOrEmpty(j).putString("String", "");
          }
       }
       Packets.send(player, new PacketClientScripts(compound));
@@ -565,8 +565,8 @@ public class ScriptController {
             }
             // Check OLD data:
             CompoundTag nbtC = new CompoundTag();
-            CompoundTag cons = constants.getCompound("Constants");
-            isOLDValues = cons.contains("TextComponentTranslation", 8);
+            CompoundTag cons = constants.getCompoundOrEmpty("Constants");
+            isOLDValues = cons.contains("TextComponentTranslation");
             if (!isOLDValues) {
                Set<String> keys = new HashSet<>(cons.getAllKeys());
                for (String key : keys) {
@@ -588,7 +588,7 @@ public class ScriptController {
                   if (tag instanceof ListTag && ((ListTag) tag).getElementType() == 8) {
                      ListTag list = ((ListTag) tag).copy();
                      constants.put("Functions", new CompoundTag());
-                     constants.getCompound("Functions").put("ecmascript", list);
+                     constants.getCompoundOrEmpty("Functions").put("ecmascript", list);
                   } else {
                      constants.put("Functions", new CompoundTag());
                   }
@@ -596,15 +596,15 @@ public class ScriptController {
                }
                // Check contains all languages:
                for (String key : factories.keySet()) {
-                  tag = constants.getCompound("Constants").get(key);
+                  tag = constants.getCompoundOrEmpty("Constants").get(key);
                   if (!(tag instanceof CompoundTag)) {
                      needResave = true;
-                     constants.getCompound("Constants").put(key, new CompoundTag());
+                     constants.getCompoundOrEmpty("Constants").put(key, new CompoundTag());
                   }
-                  tag = constants.getCompound("Functions").get(key);
+                  tag = constants.getCompoundOrEmpty("Functions").get(key);
                   if (!(tag instanceof ListTag)) {
                      needResave = true;
-                     constants.getCompound("Functions").put(key, new ListTag());
+                     constants.getCompoundOrEmpty("Functions").put(key, new ListTag());
                   }
                }
                if (needResave) {
@@ -619,11 +619,11 @@ public class ScriptController {
          }
          if (isOLDValues) {
             for (String key : factories.keySet()) {
-               if (!constants.getCompound("Constants").contains(key, 10)) {
-                  constants.getCompound("Constants").put(key, new CompoundTag());
+               if (!constants.getCompoundOrEmpty("Constants").contains(key)) {
+                  constants.getCompoundOrEmpty("Constants").put(key, new CompoundTag());
                }
-               if (!constants.getCompound("Functions").contains(key, 10)) {
-                  constants.getCompound("Functions").put(key, new CompoundTag());
+               if (!constants.getCompoundOrEmpty("Functions").contains(key)) {
+                  constants.getCompoundOrEmpty("Functions").put(key, new CompoundTag());
                }
             }
             CompoundTag nbtC = getNbtDefaultConstants();
@@ -634,8 +634,8 @@ public class ScriptController {
             list.add(StringTag.valueOf("var HashMap = Java.type('java.util.HashMap'); var EMPTY_FUNCTION = new Function('a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'y', 'z', 'return;'); function getFunction(name) { var error; var key = 'custom_functions'; try { var fhm = api.getTempdata().get(key); if (fhm instanceof HashMap && fhm.containsKey(name)) { return fhm.get(name); } var dir = api.getLevelDir().toPath().resolve('scripts').resolve('functions'); var file = dir.resolve('example.json'); if (!file.toFile().exists()) { api.getMethods().saveFile(file.toFile(), 'args=agr0, agr1\\nbody=agr0 += 4.2;\\nreturn agr0 * agr1;'); } file = dir.resolve(name+'.json'); if (dir.toFile().exists()) { if (file.toFile().exists()) { var context = api.getMethods().loadFile(file.toFile()); if (context.contains('args=') && context.contains('body=')) { var i = context.indexOf('args='); var args = context.substring(i + 5, context.indexOf('\\n', i)).replace('\t', '').replace(' ', '').split(','); i = context.indexOf('body='); var body = context.substring(i + 5); var func = new Function(args, body); if (!(fhm instanceof HashMap)) { fhm = new HashMap(); } fhm.put(name, func); api.getTempdata().put(key, fhm); return func; } } } } catch (e) { error = e; } if (error) { log(error); } else { log('Error: Custom function \"' + name + '\" - not found'); } return EMPTY_FUNCTION; }"));
             constants.put("Constants", new CompoundTag());
             constants.put("Functions", new CompoundTag());
-            constants.getCompound("Constants").put("ecmascript", nbtC);
-            constants.getCompound("Functions").put("ecmascript", list);
+            constants.getCompoundOrEmpty("Constants").put("ecmascript", nbtC);
+            constants.getCompoundOrEmpty("Functions").put("ecmascript", list);
             try {
                Util.instance.saveFile(file, NBTJsonUtil.Convert(constants));
                isLoad = false;
@@ -776,8 +776,8 @@ public class ScriptController {
          try {
             CompoundTag compound = NbtIo.read(file);
             if (compound != null) {
-               for (int i = 0; i < compound.getList("Agreements", 8).size(); i++) {
-                  agreements.add(compound.getList("Agreements", 8).getString(i));
+               for (int i = 0; i < compound.getListOrEmpty("Agreements").size(); i++) {
+                  agreements.add(compound.getListOrEmpty("Agreements").getStringOr(i, ""));
                }
             }
             else { err = true; }

@@ -93,11 +93,11 @@ public class AttributeSet implements IAttributeSet {
 
     public void load(CompoundTag nbtAS) {
         double[] newVs = new double[2];
-        for (int i = 0; i < 2; i++) { newVs[i] = nbtAS.getList("Values", 6).getDouble(i); }
+        for (int i = 0; i < 2; i++) { newVs[i] = nbtAS.getListOrEmpty("Values").getDoubleOr(i, 0.0d); }
         values = newVs;
-        setAttribute(nbtAS.getString("Name"));
-        chance = nbtAS.getDouble("Chance");
-        slot = nbtAS.getInt("Slot");
+        setAttribute(nbtAS.getStringOr("Name", ""));
+        chance = nbtAS.getDoubleOr("Chance", 0.0d);
+        slot = nbtAS.getIntOr("Slot", 0);
     }
 
     @Override

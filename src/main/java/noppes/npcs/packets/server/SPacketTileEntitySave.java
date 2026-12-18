@@ -43,7 +43,7 @@ public class SPacketTileEntitySave extends PacketServerBasic {
    }
 
    public static BlockEntity saveTileEntity(ServerPlayer player, CompoundTag compound) {
-      BlockPos pos = new BlockPos(compound.getInt("x"), compound.getInt("y"), compound.getInt("z"));
+      BlockPos pos = new BlockPos(compound.getIntOr("x", 0), compound.getIntOr("y", 0), compound.getIntOr("z", 0));
       BlockEntity tile = player.level().getBlockEntity(pos);
       if (tile != null) {
          tile.load(compound);

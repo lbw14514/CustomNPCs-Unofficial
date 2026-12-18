@@ -204,30 +204,30 @@ public class AuctionHouse implements IAuction {
     }
 
     public void load(CompoundTag compound, boolean loadLots) {
-        setName(compound.getString("Name"));
-        setDelays(compound.getLong("DelaysMin"), compound.getLong("DelaysMax"));
-        setCommission(compound.getDouble("CommissionMin"), compound.getDouble("CommissionMax"));
-        setCurrencyType(compound.getInt("CurrencyType"));
-        setBidRaise(compound.getDouble("BidRaise"));
-        setInitialBid(compound.getDouble("InitialBid"));
-        setMaxLotsInPlayer(compound.getInt("MaxLotsInPlayer"));
-        setTextureType(compound.getInt("TextureType"));
-        if (compound.contains("LotAvailability", 10)) { lotAvailability.load(compound.getCompound("LotAvailability")); }
-        if (compound.contains("BidBuyoutAvailability", 10)) { bidBuyoutAvailability.load(compound.getCompound("BidBuyoutAvailability")); }
+        setName(compound.getStringOr("Name", ""));
+        setDelays(compound.getLongOr("DelaysMin", 0L), compound.getLongOr("DelaysMax", 0L));
+        setCommission(compound.getDoubleOr("CommissionMin", 0.0d), compound.getDoubleOr("CommissionMax", 0.0d));
+        setCurrencyType(compound.getIntOr("CurrencyType", 0));
+        setBidRaise(compound.getDoubleOr("BidRaise", 0.0d));
+        setInitialBid(compound.getDoubleOr("InitialBid", 0.0d));
+        setMaxLotsInPlayer(compound.getIntOr("MaxLotsInPlayer", 0));
+        setTextureType(compound.getIntOr("TextureType", 0));
+        if (compound.contains("LotAvailability")) { lotAvailability.load(compound.getCompoundOrEmpty("LotAvailability")); }
+        if (compound.contains("BidBuyoutAvailability")) { bidBuyoutAvailability.load(compound.getCompoundOrEmpty("BidBuyoutAvailability")); }
         forbiddenItems.clear();
-        if (compound.contains("ForbiddenItems", 9)) {
-            ListTag list = compound.getList("ForbiddenItems", 10);
+        if (compound.contains("ForbiddenItems")) {
+            ListTag list = compound.getListOrEmpty("ForbiddenItems");
             for (int i = 0; i < list.size(); i++) {
-                forbiddenItems.add(new ForbiddenItem(list.getCompound(i)));
+                forbiddenItems.add(new ForbiddenItem(list.getCompoundOrEmpty(i)));
             }
         }
         if (loadLots) {
             lots.clear();
-            if (compound.contains("Lots", 9)) {
-                ListTag list = compound.getList("Lots", 10);
+            if (compound.contains("Lots")) {
+                ListTag list = compound.getListOrEmpty("Lots");
                 for (int i = 0; i < list.size(); i++) {
                     AuctionLot lot = new AuctionLot(0);
-                    lot.load(list.getCompound(i));
+                    lot.load(list.getCompoundOrEmpty(i));
                     lots.put(lot.getCreationDate(), lot);
                 }
             }
@@ -360,9 +360,9 @@ public class AuctionHouse implements IAuction {
 
         public void load(CompoundTag compound) {
             if (compound != null) {
-                setItem(ItemStack.of(compound.getCompound("Item")));
-                ignoreDamage = compound.getBoolean("IgnoreDamage");
-                ignoreNBT = compound.getBoolean("IgnoreNBT");
+                setItem(ItemStack.of(compound.getCompoundOrEmpty("Item")));
+                ignoreDamage = compound.getBooleanOr("IgnoreDamage", false);
+                ignoreNBT = compound.getBooleanOr("IgnoreNBT", false);
             }
         }
 

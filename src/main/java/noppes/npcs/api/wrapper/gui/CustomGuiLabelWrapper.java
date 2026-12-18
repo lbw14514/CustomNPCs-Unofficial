@@ -85,11 +85,11 @@ public class CustomGuiLabelWrapper extends CustomGuiComponentWrapper implements 
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag compound) {
       super.fromNBT(compound);
-      setText(compound.getString("label"));
-      setColor(compound.getInt("color"));
-      setScale(compound.getFloat("scale"));
-      setCentered(compound.getBoolean("centered"));
-      showShadow = compound.getBoolean("shadow");
+      setText(compound.getStringOr("label", ""));
+      setColor(compound.getIntOr("color", 0));
+      setScale(compound.getFloatOr("scale", 0.0f));
+      setCentered(compound.getBooleanOr("centered", false));
+      showShadow = compound.getBooleanOr("shadow", false);
       return this;
    }
 

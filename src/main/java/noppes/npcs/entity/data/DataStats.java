@@ -52,32 +52,32 @@ public class DataStats implements INPCStats {
    }
 
    public void load(CompoundTag compound) {
-      setMaxHealth(compound.getInt("MaxHealth"));
-      hideKilledBody = compound.getBoolean("HideBodyWhenKilled");
-      aggroRange = compound.getInt("AggroRange");
-      respawnTime = compound.getInt("RespawnTime");
-      spawnCycle = compound.getInt("SpawnCycle");
-      setCreatureType(compound.getInt("CreatureType"));
-      healthRegen = compound.getInt("HealthRegen");
-      combatRegen = compound.getInt("CombatRegen");
-      immuneToFire = compound.getBoolean("ImmuneToFire");
-      potionImmune = compound.getBoolean("PotionImmune");
-      canDrown = compound.getBoolean("CanDrown");
-      burnInSun = compound.getBoolean("BurnInSun");
-      noFallDamage = compound.getBoolean("NoFallDamage");
+      setMaxHealth(compound.getIntOr("MaxHealth", 0));
+      hideKilledBody = compound.getBooleanOr("HideBodyWhenKilled", false);
+      aggroRange = compound.getIntOr("AggroRange", 0);
+      respawnTime = compound.getIntOr("RespawnTime", 0);
+      spawnCycle = compound.getIntOr("SpawnCycle", 0);
+      setCreatureType(compound.getIntOr("CreatureType", 0));
+      healthRegen = compound.getIntOr("HealthRegen", 0);
+      combatRegen = compound.getIntOr("CombatRegen", 0);
+      immuneToFire = compound.getBooleanOr("ImmuneToFire", false);
+      potionImmune = compound.getBooleanOr("PotionImmune", false);
+      canDrown = compound.getBooleanOr("CanDrown", false);
+      burnInSun = compound.getBooleanOr("BurnInSun", false);
+      noFallDamage = compound.getBooleanOr("NoFallDamage", false);
       npc.setImmuneToFire(immuneToFire);
-      ignoreCobweb = compound.getBoolean("IgnoreCobweb");
+      ignoreCobweb = compound.getBooleanOr("IgnoreCobweb", false);
       melee.load(compound);
       ranged.load(compound);
 
       // New from Unofficial (BetaZavr)
-      if (compound.contains("ChanceBlockDamage", 5)) { setChanceBlockDamage(compound.getFloat("ChanceBlockDamage")); }
-      if (compound.contains("Resistances", 9)) { resistances.load(compound.getList("Resistances", 10)); }
-      else { resistances.oldLoad(compound.getCompound("Resistances")); }
-      level = compound.getInt("NPCLevel");
-      rarity = EnumCreatureRarity.values()[compound.getInt("NPCRarity")];
-      rarityTitle = compound.getString("RarityTitle");
-      if (compound.contains("CalmdownRange", 1)) { calmdown = compound.getBoolean("CalmdownRange"); }
+      if (compound.contains("ChanceBlockDamage")) { setChanceBlockDamage(compound.getFloatOr("ChanceBlockDamage", 0.0f)); }
+      if (compound.contains("Resistances")) { resistances.load(compound.getListOrEmpty("Resistances")); }
+      else { resistances.oldLoad(compound.getCompoundOrEmpty("Resistances")); }
+      level = compound.getIntOr("NPCLevel", 0);
+      rarity = EnumCreatureRarity.values()[compound.getIntOr("NPCRarity", 0)];
+      rarityTitle = compound.getStringOr("RarityTitle", "");
+      if (compound.contains("CalmdownRange")) { calmdown = compound.getBooleanOr("CalmdownRange", false); }
    }
 
    public CompoundTag save(CompoundTag compound) {

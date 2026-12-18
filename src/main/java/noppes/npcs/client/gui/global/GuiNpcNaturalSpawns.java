@@ -213,7 +213,7 @@ public class GuiNpcNaturalSpawns
          CompoundTag compound = selector.getCompound();
          if (compound != null) {
             spawn.setCompound(compound);
-            if (compound.contains("SpawnCycle", 3)) { compound.putInt("SpawnCycle", 4); }
+            if (compound.contains("SpawnCycle")) { compound.putInt("SpawnCycle", 4); }
          }
          init();
       }

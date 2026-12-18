@@ -47,13 +47,13 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
         fluid = fluidIn;
         SoundEvent fillingSound;
         SoundEvent emptySound;
-        if (nbtData.contains("SoundBucketFill", 8)) {
-            SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundBucketFill")));
+        if (nbtData.contains("SoundBucketFill")) {
+            SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getStringOr("SoundBucketFill", "")));
             fillingSound = Objects.requireNonNullElse(event, SoundEvents.BUCKET_FILL_LAVA);
         }
         else { fillingSound = SoundEvents.BUCKET_FILL_LAVA; }
-        if (nbtData.contains("SoundBucketEmpty", 8)) {
-            SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getString("SoundBucketEmpty")));
+        if (nbtData.contains("SoundBucketEmpty")) {
+            SoundEvent event = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtData.getStringOr("SoundBucketEmpty", "")));
             emptySound = Objects.requireNonNullElse(event, SoundEvents.BUCKET_EMPTY_LAVA);
         }
         else { emptySound = SoundEvents.BUCKET_EMPTY_LAVA; }
@@ -182,14 +182,14 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
     }
 
     @Override
-    public String getCustomName() { return nbtData.getString("RegistryName"); }
+    public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override
     public INbt getCustomNbt() { return new NBTWrapper(nbtData); }
 
     @Override
     public int getElementType() {
-        if (nbtData.contains("BlockType", 1)) { return nbtData.getByte("BlockType"); }
+        if (nbtData.contains("BlockType")) { return nbtData.getByteOr("BlockType", (byte) 0); }
         return 1;
     }
 

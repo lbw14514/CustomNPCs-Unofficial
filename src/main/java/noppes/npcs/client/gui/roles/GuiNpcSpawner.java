@@ -378,13 +378,13 @@ public class GuiNpcSpawner extends GuiNPCInterface2
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("NPCData", 10)) {
-         Optional<Entity> entityO = EntityType.create(compound.getCompound("NPCData"), player.level());
+      if (compound.contains("NPCData")) {
+         Optional<Entity> entityO = EntityType.create(compound.getCompoundOrEmpty("NPCData"), player.level());
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity entity) { select = entity; }
          return;
       } // Entity set
       // job data
-      if (compound.contains("SpawnerCooldownSetting", CompoundTag.TAG_LONG)) { job.load(compound); }
+      if (compound.contains("SpawnerCooldownSetting")) { job.load(compound); }
       // Setts
       for (int j = 0; j < 2; j++) {
          boolean type = j == 0;
@@ -406,13 +406,13 @@ public class GuiNpcSpawner extends GuiNPCInterface2
          (type ? deadScroll : aliveScroll).setUnsortedList(list);
       }
       // Data
-      if (compound.contains("SetDead", 1)) {
-         isDead = compound.getBoolean("SetDead");
+      if (compound.contains("SetDead")) {
+         isDead = compound.getBooleanOr("SetDead", false);
          slot = -1;
          (isDead ? deadScroll : aliveScroll).setSelected(slot);
       }
-      if (compound.contains("SetPos", 3)) {
-         slot = compound.getInt("SetPos");
+      if (compound.contains("SetPos")) {
+         slot = compound.getIntOr("SetPos", 0);
          (isDead ? deadScroll : aliveScroll).setSelected(slot);
       }
       init();

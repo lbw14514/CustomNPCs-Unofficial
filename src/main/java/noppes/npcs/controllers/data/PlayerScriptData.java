@@ -34,7 +34,7 @@ public class PlayerScriptData extends BaseScriptData {
    public void load(CompoundTag compound) {
       super.load(compound);
       console.clear();
-      console.putAll(NBTTags.getLongStringMap(compound.getList("ScriptConsole", 10)));
+      console.putAll(NBTTags.getLongStringMap(compound.getListOrEmpty("ScriptConsole")));
    }
 
    @Override

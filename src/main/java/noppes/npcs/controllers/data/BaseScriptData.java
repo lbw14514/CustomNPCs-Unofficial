@@ -92,9 +92,9 @@ public abstract class BaseScriptData implements IScriptHandler {
 
     public void load(CompoundTag compound) {
         clear();
-        scripts.addAll(NBTTags.getScript(compound.getList("Scripts", 10), this));
-        scriptLanguage = compound.getString("ScriptLanguage");
-        enabled = compound.getBoolean("ScriptEnabled");
+        scripts.addAll(NBTTags.getScript(compound.getListOrEmpty("Scripts"), this));
+        scriptLanguage = compound.getStringOr("ScriptLanguage", "");
+        enabled = compound.getBooleanOr("ScriptEnabled", false);
     }
 
     public CompoundTag save(CompoundTag compound) {

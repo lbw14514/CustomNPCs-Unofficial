@@ -45,10 +45,10 @@ public class RoleDialog extends RoleInterface implements IRoleDialog {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = RoleType.DIALOG;
-      questId = compound.getInt("RoleQuestId");
-      dialog = compound.getString("RoleDialog");
-      options = NBTTags.getIntegerStringMap(compound.getList("RoleOptions", 10));
-      optionsTexts = NBTTags.getIntegerStringMap(compound.getList("RoleOptionTexts", 10));
+      questId = compound.getIntOr("RoleQuestId", 0);
+      dialog = compound.getStringOr("RoleDialog", "");
+      options = NBTTags.getIntegerStringMap(compound.getListOrEmpty("RoleOptions"));
+      optionsTexts = NBTTags.getIntegerStringMap(compound.getListOrEmpty("RoleOptionTexts"));
    }
 
    @Override

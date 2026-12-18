@@ -106,13 +106,13 @@ implements ICapabilityProvider, ICustomPlayerData {
          name = player.getName().getString();
          uuid = player.getUUID().toString();
       } else {
-         name = data.getString("PlayerName");
-         uuid = data.getString("UUID");
+         name = data.getStringOr("PlayerName", "");
+         uuid = data.getStringOr("UUID", "");
       }
-      companionID = data.getInt("PlayerCompanionId");
+      companionID = data.getIntOr("PlayerCompanionId", 0);
       if (data.contains("PlayerCompanion") && !hasCompanion() && player != null) {
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, player.level());
-         npc.readAdditionalSaveData(data.getCompound("PlayerCompanion"));
+         npc.readAdditionalSaveData(data.getCompoundOrEmpty("PlayerCompanion"));
          npc.setPos(player.getX(), player.getY(), player.getZ());
          if (npc.role.getEnumType() != RoleType.COMPANION) {
             ((RoleCompanion)npc.role).setSitting(false);
@@ -121,7 +121,7 @@ implements ICapabilityProvider, ICustomPlayerData {
          }
       }
       if (player != null) {
-         ((IEntityIMixin) player).npcs$getStoredData().setNbt(data.getCompound("ScriptStoreddata"));
+         ((IEntityIMixin) player).npcs$getStoredData().setNbt(data.getCompoundOrEmpty("ScriptStoreddata"));
       }
    }
 

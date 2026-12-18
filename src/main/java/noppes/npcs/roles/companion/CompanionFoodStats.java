@@ -34,7 +34,7 @@ public class CompanionFoodStats {
          if (foodSaturationLevel > 0.0F) { foodSaturationLevel = Math.max(foodSaturationLevel - 1.0F, 0.0F); }
          else if (enumdifficulty != Difficulty.PEACEFUL) { foodLevel = Math.max(foodLevel - 1, 0); }
       }
-      if (npc.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION) && foodLevel >= 18 && npc.getHealth() > 0.0F && npc.getHealth() < npc.getMaxHealth()) {
+      if (npc.level().getGameRules().getBooleanOr(GameRules.RULE_NATURAL_REGENERATION, false) && foodLevel >= 18 && npc.getHealth() > 0.0F && npc.getHealth() < npc.getMaxHealth()) {
          ++foodTimer;
          if (foodTimer >= 80) {
             npc.heal(1.0F);
@@ -55,11 +55,11 @@ public class CompanionFoodStats {
    }
 
    public void load(CompoundTag compound) {
-      if (compound.contains("foodLevel", 99)) {
-         foodLevel = compound.getInt("foodLevel");
-         foodTimer = compound.getInt("foodTickTimer");
-         foodSaturationLevel = compound.getFloat("foodSaturationLevel");
-         foodExhaustionLevel = compound.getFloat("foodExhaustionLevel");
+      if (compound.contains("foodLevel")) {
+         foodLevel = compound.getIntOr("foodLevel", 0);
+         foodTimer = compound.getIntOr("foodTickTimer", 0);
+         foodSaturationLevel = compound.getFloatOr("foodSaturationLevel", 0.0f);
+         foodExhaustionLevel = compound.getFloatOr("foodExhaustionLevel", 0.0f);
       }
    }
 

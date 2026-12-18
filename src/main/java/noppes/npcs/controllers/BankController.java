@@ -65,9 +65,9 @@ public class BankController {
 
    public void loadBanks(CompoundTag compound) {
       List<Bank> banksIn = new ArrayList<>();
-      ListTag list = compound.getList("Data", 10);
+      ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
-         CompoundTag nbtBank = list.getCompound(i);
+         CompoundTag nbtBank = list.getCompoundOrEmpty(i);
          Bank bank = new Bank();
          bank.load(nbtBank);
          banksIn.add(bank);
@@ -77,8 +77,8 @@ public class BankController {
    }
 
    public void loadBank(CompoundTag nbtBank) {
-      int bankId = nbtBank.getInt("BankID");
-      if (nbtBank.contains("BankID", 3) && bankId >= 0) {
+      int bankId = nbtBank.getIntOr("BankID", 0);
+      if (nbtBank.contains("BankID") && bankId >= 0) {
          Bank bank = null;
          for (Bank b : banks) {
             if (b.id == bankId) {

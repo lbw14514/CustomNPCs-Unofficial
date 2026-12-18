@@ -13,10 +13,10 @@ import noppes.npcs.util.ValueUtil;
 public class MarcetSection {
 
     public static MarcetSection create(CompoundTag compound) {
-        MarcetSection ms = new MarcetSection(compound.getInt("ID"));
-        ms.name = compound.getString("Name");
-        ms.setIcon(compound.getInt("IconId"));
-        ListTag list = compound.getList("Deals", 10);
+        MarcetSection ms = new MarcetSection(compound.getIntOr("ID", 0));
+        ms.name = compound.getStringOr("Name", "");
+        ms.setIcon(compound.getIntOr("IconId", 0));
+        ListTag list = compound.getListOrEmpty("Deals");
         for (Tag nbt : list) {
             Deal deal = new Deal();
             deal.loadData((CompoundTag) nbt);

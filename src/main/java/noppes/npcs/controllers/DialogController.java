@@ -126,10 +126,10 @@ public class DialogController implements IDialogHandler {
 
    private void loadCategoriesOld(File file) throws Exception {
       CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
-      ListTag list = compound.getList("Data", 10);
+      ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
          DialogCategory category = new DialogCategory();
-         category.load(list.getCompound(i));
+         category.load(list.getCompoundOrEmpty(i));
          saveCategory(category);
          lastUsedCatID = Math.max(lastUsedCatID, category.id);
          Iterator<Entry<Integer, Dialog>> ita = category.dialogs.entrySet().iterator();

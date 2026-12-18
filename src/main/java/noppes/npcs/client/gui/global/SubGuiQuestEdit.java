@@ -470,9 +470,9 @@ public class SubGuiQuestEdit
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound != null && compound.contains("MinimumID", 3) && quest.id != compound.getInt("MinimumID")) {
+      if (compound != null && compound.contains("MinimumID") && quest.id != compound.getIntOr("MinimumID", 0)) {
          Packets.sendServer(new SPacketQuestRemove(quest.id));
-         quest.id = compound.getInt("MinimumID");
+         quest.id = compound.getIntOr("MinimumID", 0);
          save();
          init();
       }

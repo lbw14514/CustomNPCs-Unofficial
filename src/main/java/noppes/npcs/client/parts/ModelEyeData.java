@@ -85,16 +85,16 @@ public class ModelEyeData extends MpmPartData {
    @Override
    public void setNbt(CompoundTag compound) {
       super.setNbt(compound);
-      glint = compound.getBoolean("Glint");
-      useLidTexture = compound.getBoolean("UseLidTexture");
-      mirror = compound.getBoolean("Mirror");
-      disableBlink = compound.getBoolean("DisableBlink");
-      skinType = compound.getInt("SkinType");
-      eyeSize = compound.getInt("EyeSize");
-      lidColor = ColorUtil.colorToRgb(compound.getInt("SkinColor"));
-      browColor = ColorUtil.colorToRgb(compound.getInt("BrowColor"));
-      eyePos = new NopVector2i(compound.getInt("PositionX"), compound.getInt("PositionY"));
-      browThickness = new NopVector3f(1.0F, (float)compound.getInt("BrowThickness") / 10.0F, 1.0F);
+      glint = compound.getBooleanOr("Glint", false);
+      useLidTexture = compound.getBooleanOr("UseLidTexture", false);
+      mirror = compound.getBooleanOr("Mirror", false);
+      disableBlink = compound.getBooleanOr("DisableBlink", false);
+      skinType = compound.getIntOr("SkinType", 0);
+      eyeSize = compound.getIntOr("EyeSize", 0);
+      lidColor = ColorUtil.colorToRgb(compound.getIntOr("SkinColor", 0));
+      browColor = ColorUtil.colorToRgb(compound.getIntOr("BrowColor", 0));
+      eyePos = new NopVector2i(compound.getIntOr("PositionX", 0), compound.getIntOr("PositionY", 0));
+      browThickness = new NopVector3f(1.0F, (float)compound.getIntOr("BrowThickness", 0) / 10.0F, 1.0F);
    }
 
    public void update(LivingEntity npc) {

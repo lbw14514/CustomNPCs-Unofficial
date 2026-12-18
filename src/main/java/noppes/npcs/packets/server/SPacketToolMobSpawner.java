@@ -89,7 +89,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
       }
       else {
          compound = clone;
-         nbtData.putString("Name", compound.getString("Name"));
+         nbtData.putString("Name", compound.getStringOr("Name", ""));
          nbtData.putBoolean("isServerClone", false);
       }
       if (compound != null && !compound.isEmpty()) {
@@ -112,7 +112,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
             }
             else {
                if (nbt != null) {
-                  if (!nbtData.contains("Name", 8) || nbtData.getString("Name").isEmpty()) {
+                  if (!nbtData.contains("Name") || nbtData.getStringOr("Name", "").isEmpty()) {
                      nbtData.putString("Name", entity.getName().getString());
                   }
                   nbt.put("Settings", nbtData);
@@ -157,7 +157,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
 
    public static void createMobSpawner(BlockPos pos, CompoundTag comp, Player player) {
       ServerCloneController.Instance.cleanTags(comp);
-      if (comp.getString("id").equalsIgnoreCase("entityhorse")) {
+      if (comp.getStringOr("id", "").equalsIgnoreCase("entityhorse")) {
          player.sendSystemMessage(Component.translatable("message.error.create.mob.spawner"));
       }
       else {
@@ -165,7 +165,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
          SpawnerBlockEntity tile = (SpawnerBlockEntity)player.level().getBlockEntity(pos);
          if (tile != null) {
             BaseSpawner logic = tile.getSpawner();
-            if (!comp.contains("id", 8)) { comp.putString("id", "Pig"); }
+            if (!comp.contains("id")) { comp.putString("id", "Pig"); }
             comp.putIntArray("StartPosNew", new int[]{pos.getX(), pos.getY(), pos.getZ()});
             ((IBaseSpawnerMixin) logic).callSetNextSpawnData(player.level(), pos, new SpawnData(comp, Optional.empty()));
          }

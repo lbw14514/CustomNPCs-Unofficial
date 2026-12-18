@@ -64,11 +64,11 @@ public class DataScenes {
    }
 
    public void load(CompoundTag compound) {
-      ListTag list = compound.getList("Scenes", 10);
+      ListTag list = compound.getListOrEmpty("Scenes");
       scenes.clear();
       for(int i = 0; i < list.size(); ++i) {
          DataScenes.SceneContainer scene = new DataScenes.SceneContainer();
-         scene.load(list.getCompound(i));
+         scene.load(list.getCompoundOrEmpty(i));
          scenes.add(scene);
       }
    }
@@ -198,11 +198,11 @@ public class DataScenes {
       }
 
       public void load(CompoundTag compound) {
-         enabled = compound.getBoolean("Enabled");
-         name = compound.getString("Name");
-         lines = compound.getString("Lines");
-         btn = compound.getInt("Button");
-         ticks = compound.getInt("Ticks");
+         enabled = compound.getBooleanOr("Enabled", false);
+         name = compound.getStringOr("Name", "");
+         lines = compound.getStringOr("Lines", "");
+         btn = compound.getIntOr("Button", 0);
+         ticks = compound.getIntOr("Ticks", 0);
          events.clear();
          for (String line : lines.split("\r\n|\r|\n")) {
             SceneEvent event = SceneEvent.parse(line);

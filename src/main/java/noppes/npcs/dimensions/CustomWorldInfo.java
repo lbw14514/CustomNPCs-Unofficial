@@ -42,16 +42,16 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     }
 
     private static LevelSettings buildLevelSettings(CompoundTag nbt) {
-        GameType gameType = nbt.contains("GameType", 99) ? GameType.byId(nbt.getInt("GameType")) : GameType.SURVIVAL;
+        GameType gameType = nbt.contains("GameType") ? GameType.byId(nbt.getIntOr("GameType", 0)) : GameType.SURVIVAL;
         GameRules rules;
-        if (nbt.contains("GameRules", 10)) { rules = new GameRules(new Dynamic<>(NbtOps.INSTANCE, nbt.getCompound("GameRules"))); }
+        if (nbt.contains("GameRules")) { rules = new GameRules(new Dynamic<>(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("GameRules"))); }
         else { rules = new GameRules(); }
         return new LevelSettings(
-                nbt.contains("LevelName", 8) ? nbt.getString("LevelName") : "custom_dimension",
+                nbt.contains("LevelName") ? nbt.getStringOr("LevelName", "") : "custom_dimension",
                 gameType,
-                nbt.getBoolean("hardcore"),
-                nbt.contains("Difficulty", 99) ? Difficulty.byId(nbt.getByte("Difficulty")) : Difficulty.NORMAL,
-                nbt.contains("allowCommands", 99) ? nbt.getBoolean("allowCommands") : (gameType == GameType.CREATIVE),
+                nbt.getBooleanOr("hardcore", false),
+                nbt.contains("Difficulty") ? Difficulty.byId(nbt.getByteOr("Difficulty", (byte) 0)) : Difficulty.NORMAL,
+                nbt.contains("allowCommands") ? nbt.getBooleanOr("allowCommands", false) : (gameType == GameType.CREATIVE),
                 rules,
                 new WorldDataConfiguration(
                         new DataPackConfig(List.of(), List.of()),
@@ -61,14 +61,14 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     }
 
     private static WorldOptions buildWorldOptions(CompoundTag nbt) {
-        return new WorldOptions(nbt.getLong("RandomSeed"),
-                !nbt.contains("MapFeatures", 99) || nbt.getBoolean("MapFeatures"),
+        return new WorldOptions(nbt.getLongOr("RandomSeed", 0L),
+                !nbt.contains("MapFeatures") || nbt.getBooleanOr("MapFeatures", false),
                 false); // generateBonusChest
     }
 
     public void load(CompoundTag nbt) {
-        dimensionId = nbt.getString("DimensionId");
-        if (nbt.contains("playerDataVersion", Tag.TAG_ANY_NUMERIC)) { setMCPlayerDataVersion(nbt.getInt("playerDataVersion")); }
+        dimensionId = nbt.getStringOr("DimensionId", "");
+        if (nbt.contains("playerDataVersion")) { setMCPlayerDataVersion(nbt.getIntOr("playerDataVersion", 0)); }
         // LevelSettings
         LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
         nbt.putInt("GameType", settings.gameType().getId());
@@ -90,56 +90,56 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
         nbt.putInt("specialWorldProperty", getMCSpecialWorldProperty());
         // WorldBorder.Settings
 
-        if (nbt.contains("WorldBorderSettings", Tag.TAG_COMPOUND)) {
-            setMCWorldBorder(WorldBorder.Settings.read(new Dynamic<>(NbtOps.INSTANCE, nbt.getCompound("WorldBorderSettings")),
+        if (nbt.contains("WorldBorderSettings")) {
+            setMCWorldBorder(WorldBorder.Settings.read(new Dynamic<>(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("WorldBorderSettings")),
                     getMCWorldBorder()));
         }
         // EndDragonFightData
-        if (nbt.contains("WorldBorderSettings", Tag.TAG_COMPOUND)) {
+        if (nbt.contains("WorldBorderSettings")) {
             setMCEndDragonFightData(Util.getOrThrow(
-                    EndDragonFight.Data.CODEC.parse(NbtOps.INSTANCE, nbt.getCompound("DragonFight")),
+                    EndDragonFight.Data.CODEC.parse(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("DragonFight")),
                     IllegalStateException::new
             ));
         }
         // knownServerBrands
-        if (nbt.contains("ServerBrands", Tag.TAG_LIST) && ((ListTag) Objects.requireNonNull(nbt.get("ServerBrands"))).getElementType() == Tag.TAG_STRING) {
-            ListTag known = nbt.getList("ServerBrands", Tag.TAG_STRING);
+        if (nbt.contains("ServerBrands") && ((ListTag) Objects.requireNonNull(nbt.get("ServerBrands"))).getElementType() == Tag.TAG_STRING) {
+            ListTag known = nbt.getListOrEmpty("ServerBrands");
             String[] knownIn = new String[known.size()];
-            for (int i = 0; i < known.size(); i++) { knownIn[i] = known.getString(i); }
+            for (int i = 0; i < known.size(); i++) { knownIn[i] = known.getStringOr(i, ""); }
             setMCKnownServerBrands(knownIn);
         }
         // removedFeatureFlags
-        if (nbt.contains("removed_features", Tag.TAG_LIST) && ((ListTag) Objects.requireNonNull(nbt.get("removed_features"))).getElementType() == Tag.TAG_STRING) {
-            ListTag flags = nbt.getList("removed_features", Tag.TAG_STRING);
+        if (nbt.contains("removed_features") && ((ListTag) Objects.requireNonNull(nbt.get("removed_features"))).getElementType() == Tag.TAG_STRING) {
+            ListTag flags = nbt.getListOrEmpty("removed_features");
             String[] flagIn = new String[flags.size()];
-            for (int i = 0; i < flags.size(); i++) { flagIn[i] = flags.getString(i); }
+            for (int i = 0; i < flags.size(); i++) { flagIn[i] = flags.getStringOr(i, ""); }
             setMCRemovedFeatureFlags(flagIn);
         }
         // any
-        if (nbt.contains("SpawnX", Tag.TAG_ANY_NUMERIC)) { setXSpawn(nbt.getInt("SpawnX")); }
-        if (nbt.contains("SpawnY", Tag.TAG_ANY_NUMERIC)) { setYSpawn(nbt.getInt("SpawnY")); }
-        if (nbt.contains("SpawnZ", Tag.TAG_ANY_NUMERIC)) { setZSpawn(nbt.getInt("SpawnZ")); }
-        if (nbt.contains("spawnAngle", Tag.TAG_FLOAT)) { setSpawnAngle(nbt.getFloat("SpawnAngle")); }
-        if (nbt.contains("Time", Tag.TAG_ANY_NUMERIC)) { setGameTime(nbt.getLong("Time")); }
-        if (nbt.contains("DayTime", Tag.TAG_ANY_NUMERIC)) { setDayTime(nbt.getLong("DayTime")); }
-        if (nbt.contains("Player", Tag.TAG_COMPOUND)) {
-            ((IPrimaryLevelDataMixin) this).setLoadedPlayerTag(nbt.getCompound("Player"));
+        if (nbt.contains("SpawnX")) { setXSpawn(nbt.getIntOr("SpawnX", 0)); }
+        if (nbt.contains("SpawnY")) { setYSpawn(nbt.getIntOr("SpawnY", 0)); }
+        if (nbt.contains("SpawnZ")) { setZSpawn(nbt.getIntOr("SpawnZ", 0)); }
+        if (nbt.contains("spawnAngle")) { setSpawnAngle(nbt.getFloatOr("SpawnAngle", 0.0f)); }
+        if (nbt.contains("Time")) { setGameTime(nbt.getLongOr("Time", 0L)); }
+        if (nbt.contains("DayTime")) { setDayTime(nbt.getLongOr("DayTime", 0L)); }
+        if (nbt.contains("Player")) {
+            ((IPrimaryLevelDataMixin) this).setLoadedPlayerTag(nbt.getCompoundOrEmpty("Player"));
         }
-        if (nbt.contains("version", Tag.TAG_ANY_NUMERIC)) { setMCVersionId(nbt.getInt("version")); }
-        setMCClearWeatherTime(nbt.getInt("clearWeatherTime"));
-        setMCRaining(nbt.getBoolean("raining"));
-        setMCRainTime(nbt.getInt("rainTime"));
-        setMCThundering(nbt.getBoolean("thundering"));
-        setMCThunderTime(nbt.getInt("thunderTime"));
-        setMCInitialized(!nbt.contains("initialized", Tag.TAG_BYTE) || nbt.getBoolean("initialized"));
-        if (nbt.contains("difficultyLocked", Tag.TAG_BYTE)) { setMCDifficultyLocked(nbt.getBoolean("difficultyLocked")); }
-        if (nbt.contains("customBossEvents", Tag.TAG_COMPOUND)) {
-            setMCCustomBossEvents(new NBTWrapper(nbt.getCompound("customBossEvents")));
+        if (nbt.contains("version")) { setMCVersionId(nbt.getIntOr("version", 0)); }
+        setMCClearWeatherTime(nbt.getIntOr("clearWeatherTime", 0));
+        setMCRaining(nbt.getBooleanOr("raining", false));
+        setMCRainTime(nbt.getIntOr("rainTime", 0));
+        setMCThundering(nbt.getBooleanOr("thundering", false));
+        setMCThunderTime(nbt.getIntOr("thunderTime", 0));
+        setMCInitialized(!nbt.contains("initialized") || nbt.getBooleanOr("initialized", false));
+        if (nbt.contains("difficultyLocked")) { setMCDifficultyLocked(nbt.getBooleanOr("difficultyLocked", false)); }
+        if (nbt.contains("customBossEvents")) {
+            setMCCustomBossEvents(new NBTWrapper(nbt.getCompoundOrEmpty("customBossEvents")));
         }
-        if (nbt.contains("WanderingTraderSpawnDelay", Tag.TAG_ANY_NUMERIC)) { setMCWanderingTraderSpawnDelay(nbt.getInt("WanderingTraderSpawnDelay")); }
-        if (nbt.contains("WanderingTraderSpawnChance", Tag.TAG_ANY_NUMERIC)) { setMCWanderingTraderSpawnChance(nbt.getInt("WanderingTraderSpawnChance")); }
+        if (nbt.contains("WanderingTraderSpawnDelay")) { setMCWanderingTraderSpawnDelay(nbt.getIntOr("WanderingTraderSpawnDelay", 0)); }
+        if (nbt.contains("WanderingTraderSpawnChance")) { setMCWanderingTraderSpawnChance(nbt.getIntOr("WanderingTraderSpawnChance", 0)); }
         setMCWanderingTraderId(nbt.contains("WanderingTraderId") ? nbt.getUUID("WanderingTraderId") : null);
-        setMCWasModded(nbt.getBoolean("WasModded"));
+        setMCWasModded(nbt.getBooleanOr("WasModded", false));
         Tag scheduledTag = nbt.get("ScheduledEvents");
         if (scheduledTag != null) {
             ((IPrimaryLevelDataMixin) this).setScheduledEvents(
@@ -147,7 +147,7 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
                             new Dynamic<>(NbtOps.INSTANCE, scheduledTag).asStream())
             );
         }
-        setMCConfirmedExperimentalWarning(nbt.getBoolean("confirmedExperimentalSettings"));
+        setMCConfirmedExperimentalWarning(nbt.getBooleanOr("confirmedExperimentalSettings", false));
     }
 
     public CompoundTag save() {

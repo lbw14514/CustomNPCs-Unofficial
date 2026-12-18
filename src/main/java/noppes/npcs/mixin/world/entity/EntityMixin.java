@@ -24,7 +24,7 @@ public class EntityMixin implements IEntityIMixin {
 
     @Inject(method = "load", at = @At("RETURN"))
     public void npcs$load(CompoundTag compound, CallbackInfo ci) {
-        npcs$storeddata.setNbt(compound.getCompound("CustomStoredData"));
+        npcs$storeddata.setNbt(compound.getCompoundOrEmpty("CustomStoredData"));
     }
 
     @Unique

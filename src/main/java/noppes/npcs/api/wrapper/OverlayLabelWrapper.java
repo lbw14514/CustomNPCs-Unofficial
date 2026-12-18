@@ -55,8 +55,8 @@ public class OverlayLabelWrapper extends OverlayComponentWrapper implements IOve
       super.fromNbt(iNbt);
       color = 0xFFFFFF;
       if (iNbt.has("color", Tag.TAG_ANY_NUMERIC)) { color = iNbt.getInteger("color"); }
-      text = iNbt.getString("text");
-      isCenter = iNbt.getBoolean("centered");
+      text = iNbt.getStringOr("text", "");
+      isCenter = iNbt.getBooleanOr("centered", false);
    }
 
 }

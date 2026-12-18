@@ -164,14 +164,14 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
 
       @Override
       public void setNbt(INbt nbt) {
-         setText(nbt.getString("Text"));
+         setText(nbt.getStringOr("Text", ""));
          rotationX = nbt.getInteger("RotationX");
          rotationY = nbt.getInteger("RotationY");
          rotationZ = nbt.getInteger("RotationZ");
-         offsetX = nbt.getFloat("OffsetX");
-         offsetY = nbt.getFloat("OffsetY");
-         offsetZ = nbt.getFloat("OffsetZ");
-         scale = nbt.getFloat("Scale");
+         offsetX = nbt.getFloatOr("OffsetX", 0.0f);
+         offsetY = nbt.getFloatOr("OffsetY", 0.0f);
+         offsetZ = nbt.getFloatOr("OffsetZ", 0.0f);
+         scale = nbt.getFloatOr("Scale", 0.0f);
       }
 
    }
@@ -235,14 +235,14 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    }
 
    public void setNBT(CompoundTag compound) {
-      scripts = NBTTags.getScript(compound.getList("Scripts", 10), this);
-      scriptLanguage = compound.getString("ScriptLanguage");
-      enabled = compound.getBoolean("ScriptEnabled");
-      activePowering = powering = compound.getInt("BlockPowering");
-      prevPower = compound.getInt("BlockPrevPower");
+      scripts = NBTTags.getScript(compound.getListOrEmpty("Scripts"), this);
+      scriptLanguage = compound.getStringOr("ScriptLanguage", "");
+      enabled = compound.getBooleanOr("ScriptEnabled", false);
+      activePowering = powering = compound.getIntOr("BlockPowering", 0);
+      prevPower = compound.getIntOr("BlockPrevPower", 0);
       if (compound.contains("BlockHardness")) {
-         blockHardness = compound.getFloat("BlockHardness");
-         blockResistance = compound.getFloat("BlockResistance");
+         blockHardness = compound.getFloatOr("BlockHardness", 0.0f);
+         blockResistance = compound.getFloatOr("BlockResistance", 0.0f);
       }
    }
 
@@ -250,33 +250,33 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
       renderTileUpdate = null;
       renderTile = null;
       renderTileErrored = false;
-      lightValue = compound.getInt("LightValue");
-      isLadder = compound.getBoolean("IsLadder");
-      isPassable = compound.getBoolean("IsPassible");
+      lightValue = compound.getIntOr("LightValue", 0);
+      isLadder = compound.getBooleanOr("IsLadder", false);
+      isPassable = compound.getBooleanOr("IsPassible", false);
       textPlanes.clear();
       // old
       for (int i = 1; i < 7; i++) {
          String key = "Text" + i;
-         if (compound.contains(key, 10)) {
+         if (compound.contains(key)) {
             TextPlane textPlane = new TextPlane();
-            textPlane.setNbt(new NBTWrapper(compound.getCompound(key)));
+            textPlane.setNbt(new NBTWrapper(compound.getCompoundOrEmpty(key)));
             textPlanes.add(textPlane);
          }
       }
       // new
-      if (compound.contains("TextPlanes", 9)) {
-         ListTag list = compound.getList("TextPlanes", 10);
+      if (compound.contains("TextPlanes")) {
+         ListTag list = compound.getListOrEmpty("TextPlanes");
          for (int i = 0; i < list.size(); i++) {
             TextPlane textPlane = new TextPlane();
-            textPlane.setNbt(new NBTWrapper(list.getCompound(i)));
+            textPlane.setNbt(new NBTWrapper(list.getCompoundOrEmpty(i)));
             textPlanes.add(textPlane);
          }
       }
       // New from Unofficial (BetaZavr)
       layers.clear();
-      for (int i = 0; i < compound.getList("Layers", 10).size(); i++) {
+      for (int i = 0; i < compound.getListOrEmpty("Layers").size(); i++) {
          LayerBlockModel lbm = new LayerBlockModel(this);
-         lbm.setNbt(new NBTWrapper(compound.getList("Layers", 10).getCompound(i)));
+         lbm.setNbt(new NBTWrapper(compound.getListOrEmpty("Layers").getCompoundOrEmpty(i)));
          layers.add(lbm);
       }
       if (layers.isEmpty()) { layers.add(new LayerBlockModel(0, new ItemStack(CustomBlocks.scripted), this)); }

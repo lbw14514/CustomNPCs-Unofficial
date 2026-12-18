@@ -197,39 +197,39 @@ public class Deal implements IDeal, IDropSetData {
 
     public void loadData(CompoundTag compound) {
         load(compound);
-        amount = compound.getInt("Amount");
-        id = compound.getInt("DealID");
+        amount = compound.getIntOr("Amount", 0);
+        id = compound.getIntOr("DealID", 0);
     }
 
     public void load(CompoundTag compound) {
-        availability.load(compound.getCompound("Availability"));
-        ignoreDamage = compound.getBoolean("IgnoreDamage");
-        ignoreNBT = compound.getBoolean("IgnoreNBT");
-        inventoryCurrency.load(compound.getCompound("Currency"));
-        inventoryProduct.load(compound.getCompound("Product"));
-        type = compound.getInt("Type");
-        money = compound.getInt("Money");
-        donat = compound.getInt("Donat");
-        count = compound.getIntArray("Count");
-        chance = compound.getFloat("Chance");
-        id = compound.getInt("DealID");
-        setRarityColor(compound.getInt("RarityColor"));
+        availability.load(compound.getCompoundOrEmpty("Availability"));
+        ignoreDamage = compound.getBooleanOr("IgnoreDamage", false);
+        ignoreNBT = compound.getBooleanOr("IgnoreNBT", false);
+        inventoryCurrency.load(compound.getCompoundOrEmpty("Currency"));
+        inventoryProduct.load(compound.getCompoundOrEmpty("Product"));
+        type = compound.getIntOr("Type", 0);
+        money = compound.getIntOr("Money", 0);
+        donat = compound.getIntOr("Donat", 0);
+        count = compound.getIntArray("Count").orElse(new int[0]);
+        chance = compound.getFloatOr("Chance", 0.0f);
+        id = compound.getIntOr("DealID", 0);
+        setRarityColor(compound.getIntOr("RarityColor", 0));
 
-        isCase = compound.getBoolean("IsCase");
-        caseInShow = compound.getBoolean("CaseInShow");
-        caseCount = compound.getInt("CaseCount");
-        caseName = compound.getString("CaseName");
-        caseCommand = compound.getString("CaseCommand");
+        isCase = compound.getBooleanOr("IsCase", false);
+        caseInShow = compound.getBooleanOr("CaseInShow", false);
+        caseCount = compound.getIntOr("CaseCount", 0);
+        caseName = compound.getStringOr("CaseName", "");
+        caseCommand = compound.getStringOr("CaseCommand", "");
         caseObjModel = null;
-        if (compound.contains("CaseObjModel", 8)) { caseObjModel = Identifier.parse(compound.getString("CaseObjModel")); }
+        if (compound.contains("CaseObjModel")) { caseObjModel = Identifier.parse(compound.getStringOr("CaseObjModel", "")); }
         caseSound = null;
-        if (compound.contains("CaseSound", 8)) { caseSound = Identifier.parse(compound.getString("CaseSound")); }
-        if (compound.contains("CaseTexture", 8)) { caseTexture = Identifier.parse(compound.getString("CaseTexture")); }
+        if (compound.contains("CaseSound")) { caseSound = Identifier.parse(compound.getStringOr("CaseSound", "")); }
+        if (compound.contains("CaseTexture")) { caseTexture = Identifier.parse(compound.getStringOr("CaseTexture", "")); }
 
         caseItems.clear();
-        for (int i = 0; i < compound.getList("NpcInv", 10).size(); i++) {
+        for (int i = 0; i < compound.getListOrEmpty("NpcInv").size(); i++) {
             DropSet ds = new DropSet(this);
-            ds.load(compound.getList("NpcInv", 10).getCompound(i));
+            ds.load(compound.getListOrEmpty("NpcInv").getCompoundOrEmpty(i));
             ds.pos = i;
             caseItems.put(i, ds);
         }

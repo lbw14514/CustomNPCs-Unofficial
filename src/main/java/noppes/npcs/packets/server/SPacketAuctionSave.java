@@ -48,8 +48,8 @@ public class SPacketAuctionSave extends PacketServerBasic {
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
         AuctionController controller = AuctionController.getInstance();
-        if (compound != null && compound.contains("HouseID", 3)) {
-            int id = compound.getInt("HouseID");
+        if (compound != null && compound.contains("HouseID")) {
+            int id = compound.getIntOr("HouseID", 0);
             AuctionHouse auction = controller.getAuction(id);
             if (auction == null) { auction = controller.addAuction(); } // new
             if (auction != null) {

@@ -70,7 +70,7 @@ public class PacketMenuSave extends PacketBasic {
                 case MODEL: ((EntityCustomNpc) cnpc).modelData.load(data); break;
                 case TRANSFORM: cnpc.transform.loadOptions(data); break;
                 case MOVING_PATH: {
-                    cnpc.ais.setMovingPath(NBTTags.getIntegerArraySet(data.getList("MovingPathNew", 10)));
+                    cnpc.ais.setMovingPath(NBTTags.getIntegerArraySet(data.getListOrEmpty("MovingPathNew")));
                     ClientEventHandler.movingPath.clear();
                     break;
                 }

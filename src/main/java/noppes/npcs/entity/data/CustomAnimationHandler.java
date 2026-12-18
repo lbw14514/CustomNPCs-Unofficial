@@ -266,14 +266,14 @@ public class CustomAnimationHandler {
 
 
     public void load(CompoundTag compound) {
-        if (!compound.contains("AllAnimations", 9) && !compound.contains("MovementAnimations", 9)) { return; }
+        if (!compound.contains("AllAnimations") && !compound.contains("MovementAnimations")) { return; }
         stopAnimation();
         data.clear();
         movementAnimation.clear();
         AnimationController aData = AnimationController.getInstance();
-        for (int c = 0; c < compound.getList("AllAnimations", 10).size(); c++) {
-            CompoundTag nbtCategory = compound.getList("AllAnimations", 10).getCompound(c);
-            int t = nbtCategory.getInt("Category");
+        for (int c = 0; c < compound.getListOrEmpty("AllAnimations").size(); c++) {
+            CompoundTag nbtCategory = compound.getListOrEmpty("AllAnimations").getCompoundOrEmpty(c);
+            int t = nbtCategory.getIntOr("Category", 0);
             if (t < 0) { t *= -1; }
             AnimationKind type = AnimationKind.get(t % AnimationKind.values().length);
             if (type == null) {
@@ -283,17 +283,17 @@ public class CustomAnimationHandler {
             List<Integer> list = new ArrayList<>();
             int tagType = Objects.requireNonNull(nbtCategory.get("Animations")).getId();
             if (tagType == 11) { // OLD version
-                for (int id : nbtCategory.getIntArray("Animations")) {
+                for (int id : nbtCategory.getIntArray("Animations").orElse(new int[0])) {
                     if (!list.contains(id)) { list.add(id); }
                 }
             }
             else if (tagType == 9) { // NEW version
                 int listType = ((ListTag) Objects.requireNonNull(nbtCategory.get("Animations"))).getElementType();
                 if (listType == 10 && entity != null && !entity.level().isClientSide()) { // OLD in main CNPCs mod
-                    for (int i = 0; i < nbtCategory.getList("Animations", 10).size(); i++) {
-                        CompoundTag nbt = nbtCategory.getList("Animations", 10).getCompound(i);
-                        int id = nbt.getInt("ID");
-                        String name = entity.getName() + "_" + nbt.getString("Name");
+                    for (int i = 0; i < nbtCategory.getListOrEmpty("Animations").size(); i++) {
+                        CompoundTag nbt = nbtCategory.getListOrEmpty("Animations").getCompoundOrEmpty(i);
+                        int id = nbt.getIntOr("ID", 0);
+                        String name = entity.getName() + "_" + nbt.getStringOr("Name", "");
                         AnimationConfig anim = aData.getAnimation(id);
                         if (entity.level().getEntity(entity.getId()) != null && anim == null || !anim.getName().equals(name)) {
                             boolean found = false;
@@ -318,8 +318,8 @@ public class CustomAnimationHandler {
                     }
                 }
                 else if (listType == 3) { // NOW
-                    for (int i = 0; i < nbtCategory.getList("Animations", 3).size(); i++) {
-                        int id = nbtCategory.getList("Animations", 3).getInt(i);
+                    for (int i = 0; i < nbtCategory.getListOrEmpty("Animations").size(); i++) {
+                        int id = nbtCategory.getListOrEmpty("Animations").getIntOr(i, 0);
                         if (!list.contains(id)) { list.add(id); }
                     }
                 }
@@ -327,10 +327,10 @@ public class CustomAnimationHandler {
             Collections.sort(list);
             data.put(type, list);
         }
-        if (compound.contains("MovementAnimations", 9) && entity != null && entity.level().isClientSide()) {
-            for (int c = 0; c < compound.getList("MovementAnimations", 10).size(); c++) {
-                CompoundTag nbt = compound.getList("MovementAnimations", 10).getCompound(c);
-                movementAnimation.put(AnimationKind.get(nbt.getInt("Type")), nbt.getInt("ID"));
+        if (compound.contains("MovementAnimations") && entity != null && entity.level().isClientSide()) {
+            for (int c = 0; c < compound.getListOrEmpty("MovementAnimations").size(); c++) {
+                CompoundTag nbt = compound.getListOrEmpty("MovementAnimations").getCompoundOrEmpty(c);
+                movementAnimation.put(AnimationKind.get(nbt.getIntOr("Type", 0)), nbt.getIntOr("ID", 0));
             }
             AnimationKind base = getCurrentMovementAnimation();
             if (base != null) {

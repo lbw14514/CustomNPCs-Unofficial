@@ -49,8 +49,8 @@ public class ItemReplacer extends Item implements INPCToolItem, ISpecBuilder {
         } else {
             list.add(Component.translatable("info.item.builder.main.2"));
             CompoundTag tags = stack.getTag();
-            if (tags != null && tags.contains("ID", 3) && tags.contains("BuilderType", 3)) {
-                Packets.sendServerDelayed(new SPacketGetBuildData(stack.getTag().getInt("ID"), stack.getTag().getInt("BuilderType")), stack, 2000);
+            if (tags != null && tags.contains("ID") && tags.contains("BuilderType")) {
+                Packets.sendServerDelayed(new SPacketGetBuildData(stack.getTag().getIntOr("ID", 0), stack.getTag().getIntOr("BuilderType", 0)), stack, 2000);
             }
         }
     }

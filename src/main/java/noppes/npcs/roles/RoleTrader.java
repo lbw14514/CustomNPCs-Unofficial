@@ -44,8 +44,8 @@ public class RoleTrader extends RoleInterface implements IRoleTrader {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = RoleType.TRADER;
-      if (!compound.contains("MarketID", 3)) { marcetId = MarcetController.getInstance().loadOld(compound); }
-      else { marcetId = compound.getInt("MarketID"); }
+      if (!compound.contains("MarketID")) { marcetId = MarcetController.getInstance().loadOld(compound); }
+      else { marcetId = compound.getIntOr("MarketID", 0); }
    }
 
    @Override

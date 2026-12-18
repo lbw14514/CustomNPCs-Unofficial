@@ -156,54 +156,54 @@ public class CustomBlocks {
       if (event.getRegistryKey() == net.minecraft.core.registries.Registries.FLUID) {
          File blocksFile = new File(CustomNpcs.Dir, "custom_blocks.js");
          CompoundTag nbtBlocks = getBlocksNbt(blocksFile);
-         boolean resave = nbtBlocks.getBoolean("resave");
+         boolean resave = nbtBlocks.getBooleanOr("resave", false);
          nbtBlocks.remove("resave");
 
-         for (int i = 0; i < nbtBlocks.getList("Blocks", 10).size(); i++) {
-            CompoundTag nbtBlock = nbtBlocks.getList("Blocks", 10).getCompound(i);
-            if (!nbtBlock.contains("RegistryName", 8) || !nbtBlock.contains("BlockType", 1)
-                    || nbtBlock.getString("RegistryName").isEmpty() || nbtBlock.getByte("BlockType") < (byte) 0
-                    || nbtBlock.getByte("BlockType") > (byte) 6) {
-               LogWriter.error("Attempt to load block pos: " + i + "; name: \"" + nbtBlock.getString("RegistryName") + "\" - failed");
+         for (int i = 0; i < nbtBlocks.getListOrEmpty("Blocks").size(); i++) {
+            CompoundTag nbtBlock = nbtBlocks.getListOrEmpty("Blocks").getCompoundOrEmpty(i);
+            if (!nbtBlock.contains("RegistryName") || !nbtBlock.contains("BlockType")
+                    || nbtBlock.getStringOr("RegistryName", "").isEmpty() || nbtBlock.getByteOr("BlockType", (byte) 0) < (byte) 0
+                    || nbtBlock.getByteOr("BlockType", (byte) 0) > (byte) 6) {
+               LogWriter.error("Attempt to load block pos: " + i + "; name: \"" + nbtBlock.getStringOr("RegistryName", "") + "\" - failed");
                continue;
             }
-            if (nbtBlock.getByte("BlockType") == (byte) 1) {
-               String preName = "custom_fluid_" + nbtBlock.getString("RegistryName");
+            if (nbtBlock.getByteOr("BlockType", (byte) 0) == (byte) 1) {
+               String preName = "custom_fluid_" + nbtBlock.getStringOr("RegistryName", "");
                String name = NoppesUtilServer.validPath(preName);
                if (!preName.equals(name)) {
                   nbtBlock.putString("RegistryName", name);
                   resave = true;
                }
-               if (!nbtBlock.contains("Properties", 10)) {
+               if (!nbtBlock.contains("Properties")) {
                   nbtBlock.put("Properties", new CompoundTag());
                   resave = true;
                }
-               if (nbtBlock.contains("IsOBJModel", 1)) {
+               if (nbtBlock.contains("IsOBJModel")) {
                   nbtBlock.remove("IsOBJModel");
                   resave = true;
                }
-               CompoundTag propertyNbt = nbtBlock.getCompound("Properties");
-               if (!propertyNbt.contains("liquid", 1) || !propertyNbt.getBoolean("liquid")) {
+               CompoundTag propertyNbt = nbtBlock.getCompoundOrEmpty("Properties");
+               if (!propertyNbt.contains("liquid") || !propertyNbt.getBooleanOr("liquid", false)) {
                   propertyNbt.putBoolean("liquid", true);
                   resave = true;
                }
-               if (!propertyNbt.contains("replaceable", 1) || !propertyNbt.getBoolean("replaceable")) {
+               if (!propertyNbt.contains("replaceable") || !propertyNbt.getBooleanOr("replaceable", false)) {
                   propertyNbt.putBoolean("replaceable", true);
                   resave = true;
                }
-               if (!propertyNbt.contains("noCollission", 1) || !propertyNbt.getBoolean("noCollission")) {
+               if (!propertyNbt.contains("noCollission") || !propertyNbt.getBooleanOr("noCollission", false)) {
                   propertyNbt.putBoolean("noCollission", true);
                   resave = true;
                }
-               if (!propertyNbt.contains("noLootTable", 1) || !propertyNbt.getBoolean("noLootTable")) {
+               if (!propertyNbt.contains("noLootTable") || !propertyNbt.getBooleanOr("noLootTable", false)) {
                   propertyNbt.putBoolean("noLootTable", true);
                   resave = true;
                }
-               if (!propertyNbt.contains("sound", 8)) {
+               if (!propertyNbt.contains("sound")) {
                   propertyNbt.putString("sound", "empty");
                   resave = true;
                }
-               if (!propertyNbt.contains("pushReaction", 8)) {
+               if (!propertyNbt.contains("pushReaction")) {
                   propertyNbt.putString("pushReaction", "DESTROY");
                   resave = true;
                }
@@ -211,12 +211,12 @@ public class CustomBlocks {
                CustomFluidType fluidType = CustomFluidTypes.getFluidType(location);
                if (fluidType != null) { // register fluid
                   registryNbt = nbtBlock;
-                  CompoundTag nbtType = nbtBlock.getCompound("FluidType");
-                  CompoundTag nbtProperties = nbtBlock.getCompound("Properties");
-                  int tickRate = nbtType.contains("tickRate", 3) ? nbtType.getInt("tickRate") : 5;
-                  int slopeFindDistance = nbtType.contains("slopeFindDistance", 3) ? nbtType.getInt("slopeFindDistance") : 4;
-                  int levelDecreasePerBlock = nbtType.contains("levelDecreasePerBlock", 3) ? nbtType.getInt("levelDecreasePerBlock") : 1;
-                  float explosionResistance = Math.max(0.0F, nbtProperties.contains("explosionResistance", 5) ? nbtProperties.getFloat("explosionResistance") : 1.0f);
+                  CompoundTag nbtType = nbtBlock.getCompoundOrEmpty("FluidType");
+                  CompoundTag nbtProperties = nbtBlock.getCompoundOrEmpty("Properties");
+                  int tickRate = nbtType.contains("tickRate") ? nbtType.getIntOr("tickRate", 0) : 5;
+                  int slopeFindDistance = nbtType.contains("slopeFindDistance") ? nbtType.getIntOr("slopeFindDistance", 0) : 4;
+                  int levelDecreasePerBlock = nbtType.contains("levelDecreasePerBlock") ? nbtType.getIntOr("levelDecreasePerBlock", 0) : 1;
+                  float explosionResistance = Math.max(0.0F, nbtProperties.contains("explosionResistance") ? nbtProperties.getFloatOr("explosionResistance", 0.0f) : 1.0f);
                   CustomFluid source = new CustomFluid.Source(location, nbtBlock, fluidType,
                           slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
                   CustomFluid flowing = new CustomFluid.Flowing(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "flowing_" + location.getPath()), nbtBlock,
@@ -264,160 +264,160 @@ public class CustomBlocks {
          names.add(CustomNpcs.MODID + ":npccarpentybench");
          File blocksFile = new File(CustomNpcs.Dir, "custom_blocks.js");
          CompoundTag nbtBlocks = getBlocksNbt(blocksFile);
-         boolean resave = nbtBlocks.getBoolean("resave");
+         boolean resave = nbtBlocks.getBooleanOr("resave", false);
          nbtBlocks.remove("resave");
 
-         for (int i = 0; i < nbtBlocks.getList("Blocks", 10).size(); i++) {
-            CompoundTag nbtBlock = nbtBlocks.getList("Blocks", 10).getCompound(i);
-            if (!nbtBlock.contains("RegistryName", 8) || !nbtBlock.contains("BlockType", 1)
-                    || nbtBlock.getString("RegistryName").isEmpty() || nbtBlock.getByte("BlockType") < (byte) 0
-                    || nbtBlock.getByte("BlockType") > (byte) 6) {
-               LogWriter.error("Attempt to load block pos: " + i + "; name: \"" + nbtBlock.getString("RegistryName") + "\" - failed");
+         for (int i = 0; i < nbtBlocks.getListOrEmpty("Blocks").size(); i++) {
+            CompoundTag nbtBlock = nbtBlocks.getListOrEmpty("Blocks").getCompoundOrEmpty(i);
+            if (!nbtBlock.contains("RegistryName") || !nbtBlock.contains("BlockType")
+                    || nbtBlock.getStringOr("RegistryName", "").isEmpty() || nbtBlock.getByteOr("BlockType", (byte) 0) < (byte) 0
+                    || nbtBlock.getByteOr("BlockType", (byte) 0) > (byte) 6) {
+               LogWriter.error("Attempt to load block pos: " + i + "; name: \"" + nbtBlock.getStringOr("RegistryName", "") + "\" - failed");
                continue;
             }
-            String preName = nbtBlock.getString("RegistryName");
+            String preName = nbtBlock.getStringOr("RegistryName", "");
             String name = NoppesUtilServer.validPath(preName);
             if (!preName.equals(name)) {
                nbtBlock.putString("RegistryName", name);
                resave = true;
             }
             String location = CustomNpcs.MODID + ":custom_" + name;
-            if (!nbtBlock.contains("Properties", 10)) {
+            if (!nbtBlock.contains("Properties")) {
                nbtBlock.put("Properties", new CompoundTag());
                resave = true;
             }
-            if (nbtBlock.getByte("BlockType") != (byte) 1 &&
-                    nbtBlock.getCompound("Properties").contains("liquid", 1) &&
-                    nbtBlock.getCompound("Properties").getBoolean("liquid")) {
-               nbtBlock.getCompound("Properties").putBoolean("liquid", false);
+            if (nbtBlock.getByteOr("BlockType", (byte) 0) != (byte) 1 &&
+                    nbtBlock.getCompoundOrEmpty("Properties").contains("liquid") &&
+                    nbtBlock.getCompoundOrEmpty("Properties").getBooleanOr("liquid", false)) {
+               nbtBlock.getCompoundOrEmpty("Properties").putBoolean("liquid", false);
                resave = true;
             }
             registryNbt = nbtBlock;
             BlockBehaviour.Properties prop = getProperty(nbtBlock);
-            switch (nbtBlock.getByte("BlockType")) {
+            switch (nbtBlock.getByteOr("BlockType", (byte) 0)) {
                case (byte) 1: {
-                  if (name.equals("liquidexample") && !nbtBlock.contains("-Description", 8)) {
-                     nbtBlock.putString("-Description", ModData.getExampleLiquid().getString("-Description"));
+                  if (name.equals("liquidexample") && !nbtBlock.contains("-Description")) {
+                     nbtBlock.putString("-Description", ModData.getExampleLiquid().getStringOr("-Description", ""));
                      resave = true;
                   }
                   ICustomElement element = customfluid.get(CustomNpcs.MODID + ":custom_fluid_" + name);
                   if (element instanceof CustomFluid fluid && fluid.getBlock() != null) {
-                     registryBlock(location, fluid.getBlock(), names, nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                     registryBlock(location, fluid.getBlock(), names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                      registryBlock(location + "_cauldron",
                              new CustomCauldronBlock(BlockBehaviour.Properties.copy(Blocks.WATER_CAULDRON),
                                      CauldronInteraction.newInteractionMap(), fluid, nbtBlock),
-                             names, nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                             names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
 
                   }
                   break;
                } // Liquid
                case (byte) 2: {
-                  if (nbtBlock.contains("SoundOpen", 8)) {
-                     String n = nbtBlock.getString("SoundOpen");
+                  if (nbtBlock.contains("SoundOpen")) {
+                     String n = nbtBlock.getStringOr("SoundOpen", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
                         nbtBlock.putString("SoundOpen", v);
                         resave = true;
                      }
                   }
-                  if (nbtBlock.contains("SoundClose", 8)) {
-                     String n = nbtBlock.getString("SoundClose");
+                  if (nbtBlock.contains("SoundClose")) {
+                     String n = nbtBlock.getStringOr("SoundClose", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
                         nbtBlock.putString("SoundClose", v);
                         resave = true;
                      }
                   }
-                  if (nbtBlock.contains("-Description", 8)) {
+                  if (nbtBlock.contains("-Description")) {
                      if (name.equals("chestexample")) {
-                        nbtBlock.putString("-Description", ModData.getExampleChest().getString("-Description"));
+                        nbtBlock.putString("-Description", ModData.getExampleChest().getStringOr("-Description", ""));
                         nbtBlock.putBoolean("IsChest", true);
                      }
                      else {
-                        nbtBlock.putString("-Description", ModData.getExampleContainer().getString("-Description"));
+                        nbtBlock.putString("-Description", ModData.getExampleContainer().getStringOr("-Description", ""));
                         nbtBlock.remove("IsChest");
                      }
                      resave = true;
                   }
-                  registryBlock(location, new CustomChest(prop, nbtBlock), names, nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                  registryBlock(location, new CustomChest(prop, nbtBlock), names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Chest
                case (byte) 3: {
-                  if (name.equals("stairsexample") && !nbtBlock.contains("-Description", 8)) {
-                     nbtBlock.putString("-Description", ModData.getExampleStairs().getString("-Description"));
+                  if (name.equals("stairsexample") && !nbtBlock.contains("-Description")) {
+                     nbtBlock.putString("-Description", ModData.getExampleStairs().getStringOr("-Description", ""));
                      resave = true;
                   }
                   Block planks = null;
-                  if (nbtBlock.contains("Planks", 8)) {
-                     planks = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtBlock.getString("Planks")));
+                  if (nbtBlock.contains("Planks")) {
+                     planks = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtBlock.getStringOr("Planks", "")));
                   }
                   if (planks == null) { planks = Blocks.OAK_PLANKS; }
                   registryBlock(location, new CustomBlockStairs(planks.defaultBlockState(), prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                          nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Stairs
                case (byte) 4: {
-                  if (name.equals("slabexample") && !nbtBlock.contains("-Description", 8)) {
-                     nbtBlock.putString("-Description", ModData.getExampleSlab().getString("-Description"));
+                  if (name.equals("slabexample") && !nbtBlock.contains("-Description")) {
+                     nbtBlock.putString("-Description", ModData.getExampleSlab().getStringOr("-Description", ""));
                      resave = true;
                   }
                   registryBlock(location, new CustomBlockSlab(prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                          nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Slab
                case (byte) 5: {
-                  if (nbtBlock.contains("DimensionID", 8)) {
-                     String n = nbtBlock.getString("DimensionID");
+                  if (nbtBlock.contains("DimensionID")) {
+                     String n = nbtBlock.getStringOr("DimensionID", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
                         nbtBlock.putString("DimensionID", v);
                         resave = true;
                      }
                   }
-                  if (nbtBlock.contains("HomeDimensionID", 8)) {
-                     String n = nbtBlock.getString("HomeDimensionID");
+                  if (nbtBlock.contains("HomeDimensionID")) {
+                     String n = nbtBlock.getStringOr("HomeDimensionID", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
                         nbtBlock.putString("HomeDimensionID", v);
                         resave = true;
                      }
                   }
-                  if (nbtBlock.contains("RenderData", 10) && nbtBlock.getCompound("RenderData").contains("SpawnParticle")) {
-                     String n = nbtBlock.getCompound("RenderData").getString("SpawnParticle");
+                  if (nbtBlock.contains("RenderData") && nbtBlock.getCompoundOrEmpty("RenderData").contains("SpawnParticle")) {
+                     String n = nbtBlock.getCompoundOrEmpty("RenderData").getStringOr("SpawnParticle", "");
                      String v = NoppesUtilServer.validPath(n);
                      if (!n.equals(v)) {
-                        nbtBlock.getCompound("RenderData").putString("SpawnParticle", v);
+                        nbtBlock.getCompoundOrEmpty("RenderData").putString("SpawnParticle", v);
                         resave = true;
                      }
                   }
-                  if (name.equals("portalexample") && !nbtBlock.contains("-Description", 8)) {
-                     nbtBlock.putString("-Description", ModData.getExamplePortal().getString("-Description"));
+                  if (name.equals("portalexample") && !nbtBlock.contains("-Description")) {
+                     nbtBlock.putString("-Description", ModData.getExamplePortal().getStringOr("-Description", ""));
                      resave = true;
                   }
                   registryBlock(location, new CustomBlockPortal(prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                          nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Portal
                case (byte) 6: {
-                  if (name.equals("doorexample") && !nbtBlock.contains("-Description", 8)) {
-                     nbtBlock.putString("-Description", ModData.getExampleDoor().getString("-Description"));
+                  if (name.equals("doorexample") && !nbtBlock.contains("-Description")) {
+                     nbtBlock.putString("-Description", ModData.getExampleDoor().getStringOr("-Description", ""));
                      resave = true;
                   }
                   registryBlock(location, new CustomDoor(prop, getSetType(nbtBlock), nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                          nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Door
                default: {
-                  if (name.equals("blockexample") && nbtBlock.contains("-Description", 8)) {
-                     nbtBlock.putString("-Description", ModData.getExampleBlock().getString("-Description"));
+                  if (name.equals("blockexample") && nbtBlock.contains("-Description")) {
+                     nbtBlock.putString("-Description", ModData.getExampleBlock().getStringOr("-Description", ""));
                      resave = true;
                   }
                   registryBlock(location, new CustomBlock(prop, nbtBlock), names,
-                          nbtBlock.getBoolean("CreateDefaultFiles"), event);
+                          nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                   break;
                } // Simple
             }
-            if (nbtBlock.getBoolean("CreateDefaultFiles")) {
+            if (nbtBlock.getBooleanOr("CreateDefaultFiles", false)) {
                nbtBlock.remove("CreateDefaultFiles");
                resave = true;
             }
@@ -462,7 +462,7 @@ public class CustomBlocks {
 
    public static CompoundTag getBlocksNbt(File file) {
       CompoundTag compound = ModData.getExampleBlocks().copy();
-      ListTag listBlocks = compound.getList("Blocks", 10);
+      ListTag listBlocks = compound.getListOrEmpty("Blocks");
 
       CompoundTag nbtInFile = new CompoundTag();
       boolean resave = false;
@@ -470,14 +470,14 @@ public class CustomBlocks {
       catch (Exception e) { LogWriter.error("Try Load " + file.getName() + ": ", e); }
 
       List<String> names = new ArrayList<>();
-      ListTag listInFile = nbtInFile.getList("Blocks", 10);
+      ListTag listInFile = nbtInFile.getListOrEmpty("Blocks");
       ListTag exampleBlocks = listBlocks.copy();
       for (int i = 0; i < listInFile.size(); i++) {
-         CompoundTag nbtBlock = listInFile.getCompound(i);
-         String name = nbtBlock.getString("RegistryName");
+         CompoundTag nbtBlock = listInFile.getCompoundOrEmpty(i);
+         String name = nbtBlock.getStringOr("RegistryName", "");
          boolean isExample = false;
          for (int j = 0; j < exampleBlocks.size(); j++) {
-            if (name.equals(exampleBlocks.getCompound(j).getString("RegistryName"))) {
+            if (name.equals(exampleBlocks.getCompoundOrEmpty(j).getStringOr("RegistryName", ""))) {
                isExample = true;
                break;
             }
@@ -520,85 +520,85 @@ public class CustomBlocks {
    @SuppressWarnings("deprecation")
    public static BlockBehaviour.Properties getProperty(CompoundTag nbtBlock) {
       BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
-      CompoundTag nbtProperties = nbtBlock.getCompound("Properties");
+      CompoundTag nbtProperties = nbtBlock.getCompoundOrEmpty("Properties");
 
-      if (nbtProperties.contains("noCollission", 1) && nbtProperties.getBoolean("noCollission")) { properties.noCollission(); }
-      if (nbtProperties.contains("noOcclusion", 1) && nbtProperties.getBoolean("noOcclusion")) { properties.noOcclusion(); }
-      if (nbtProperties.contains("randomTicks", 1) && nbtProperties.getBoolean("randomTicks")) { properties.randomTicks(); }
-      if (nbtProperties.contains("dynamicShape", 1) && nbtProperties.getBoolean("dynamicShape")) { properties.dynamicShape(); }
-      if (nbtProperties.contains("ignitedByLava", 1) && nbtProperties.getBoolean("ignitedByLava")) { properties.ignitedByLava(); }
-      if (nbtProperties.contains("liquid", 1) && nbtProperties.getBoolean("liquid")) { properties.liquid(); }
-      if (nbtProperties.contains("forceSolidOn", 1) && nbtProperties.getBoolean("forceSolidOn")) { properties.forceSolidOn(); }
-      if (nbtProperties.contains("forceSolidOff", 1) && nbtProperties.getBoolean("forceSolidOff")) { properties.forceSolidOff(); }
-      if (nbtProperties.contains("isAir", 1) && nbtProperties.getBoolean("isAir")) { properties.air(); }
-      if (nbtProperties.contains("noParticlesOnBreak", 1) && nbtProperties.getBoolean("noParticlesOnBreak")) { properties.noParticlesOnBreak(); }
-      if (nbtProperties.contains("replaceable", 1) && nbtProperties.getBoolean("replaceable")) { properties.replaceable(); }
-      if (nbtProperties.contains("noLootTable", 1) && nbtProperties.getBoolean("noLootTable")) { properties.noLootTable(); }
-      if (nbtProperties.contains("requiresCorrectToolForDrops", 1) && nbtProperties.getBoolean("requiresCorrectToolForDrops")) { properties.requiresCorrectToolForDrops(); }
+      if (nbtProperties.contains("noCollission") && nbtProperties.getBooleanOr("noCollission", false)) { properties.noCollission(); }
+      if (nbtProperties.contains("noOcclusion") && nbtProperties.getBooleanOr("noOcclusion", false)) { properties.noOcclusion(); }
+      if (nbtProperties.contains("randomTicks") && nbtProperties.getBooleanOr("randomTicks", false)) { properties.randomTicks(); }
+      if (nbtProperties.contains("dynamicShape") && nbtProperties.getBooleanOr("dynamicShape", false)) { properties.dynamicShape(); }
+      if (nbtProperties.contains("ignitedByLava") && nbtProperties.getBooleanOr("ignitedByLava", false)) { properties.ignitedByLava(); }
+      if (nbtProperties.contains("liquid") && nbtProperties.getBooleanOr("liquid", false)) { properties.liquid(); }
+      if (nbtProperties.contains("forceSolidOn") && nbtProperties.getBooleanOr("forceSolidOn", false)) { properties.forceSolidOn(); }
+      if (nbtProperties.contains("forceSolidOff") && nbtProperties.getBooleanOr("forceSolidOff", false)) { properties.forceSolidOff(); }
+      if (nbtProperties.contains("isAir") && nbtProperties.getBooleanOr("isAir", false)) { properties.air(); }
+      if (nbtProperties.contains("noParticlesOnBreak") && nbtProperties.getBooleanOr("noParticlesOnBreak", false)) { properties.noParticlesOnBreak(); }
+      if (nbtProperties.contains("replaceable") && nbtProperties.getBooleanOr("replaceable", false)) { properties.replaceable(); }
+      if (nbtProperties.contains("noLootTable") && nbtProperties.getBooleanOr("noLootTable", false)) { properties.noLootTable(); }
+      if (nbtProperties.contains("requiresCorrectToolForDrops") && nbtProperties.getBooleanOr("requiresCorrectToolForDrops", false)) { properties.requiresCorrectToolForDrops(); }
 
-      if (nbtProperties.contains("lightLevel", 3)) { properties.lightLevel((state) -> nbtProperties.getInt("lightLevel")); }
+      if (nbtProperties.contains("lightLevel")) { properties.lightLevel((state) -> nbtProperties.getIntOr("lightLevel", 0)); }
 
-      if (nbtProperties.contains("friction", 5)) { properties.friction(ValueUtil.correctFloat(nbtProperties.getFloat("friction"), 0.0f, 1.0f)); }
-      if (nbtProperties.contains("speedFactor", 5)) { properties.speedFactor(ValueUtil.correctFloat(nbtProperties.getFloat("speedFactor"), 0.05f, 10.0f)); }
-      if (nbtProperties.contains("jumpFactor", 5)) { properties.jumpFactor(ValueUtil.correctFloat(nbtProperties.getFloat("jumpFactor"), 0.05f, 10.0f)); }
-      if (nbtProperties.contains("destroyTime", 5)) { properties.destroyTime(nbtProperties.getFloat("destroyTime")); }
-      if (nbtProperties.contains("explosionResistance", 5)) { properties.explosionResistance(nbtProperties.getFloat("explosionResistance")); }
+      if (nbtProperties.contains("friction")) { properties.friction(ValueUtil.correctFloat(nbtProperties.getFloatOr("friction", 0.0f), 0.0f, 1.0f)); }
+      if (nbtProperties.contains("speedFactor")) { properties.speedFactor(ValueUtil.correctFloat(nbtProperties.getFloatOr("speedFactor", 0.0f), 0.05f, 10.0f)); }
+      if (nbtProperties.contains("jumpFactor")) { properties.jumpFactor(ValueUtil.correctFloat(nbtProperties.getFloatOr("jumpFactor", 0.0f), 0.05f, 10.0f)); }
+      if (nbtProperties.contains("destroyTime")) { properties.destroyTime(nbtProperties.getFloatOr("destroyTime", 0.0f)); }
+      if (nbtProperties.contains("explosionResistance")) { properties.explosionResistance(nbtProperties.getFloatOr("explosionResistance", 0.0f)); }
 
-      if (nbtProperties.contains("mapColor", 8)) { properties.mapColor(getMapColor(nbtProperties.getString("mapColor").toLowerCase())); }
-      if (nbtProperties.contains("mapColor", 3)) {
+      if (nbtProperties.contains("mapColor")) { properties.mapColor(getMapColor(nbtProperties.getStringOr("mapColor", "").toLowerCase())); }
+      if (nbtProperties.contains("mapColor")) {
          try {
             Constructor<MapColor> constructor = MapColor.class.getDeclaredConstructor(int.class, int.class);
             constructor.trySetAccessible();
-            properties.mapColor(constructor.newInstance(62, nbtProperties.getInt("mapColor")));
+            properties.mapColor(constructor.newInstance(62, nbtProperties.getIntOr("mapColor", 0)));
          }
          catch (Exception e) { LogWriter.error(e); }
       }
 
-      if (nbtProperties.contains("sound", 8)) { properties.sound(getSound(nbtProperties.getString("sound").toLowerCase())); }
-      if (nbtProperties.contains("sound", 10)) {
-         CompoundTag nbt = nbtProperties.getCompound("sound");
-         SoundEvent breakSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("breakSound")));
+      if (nbtProperties.contains("sound")) { properties.sound(getSound(nbtProperties.getStringOr("sound", "").toLowerCase())); }
+      if (nbtProperties.contains("sound")) {
+         CompoundTag nbt = nbtProperties.getCompoundOrEmpty("sound");
+         SoundEvent breakSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getStringOr("breakSound", "")));
          if (breakSound == null) { breakSound = SoundEvents.EMPTY; }
-         SoundEvent stepSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("stepSound")));
+         SoundEvent stepSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getStringOr("stepSound", "")));
          if (stepSound == null) { stepSound = SoundEvents.EMPTY; }
-         SoundEvent placeSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("placeSound")));
+         SoundEvent placeSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getStringOr("placeSound", "")));
          if (placeSound == null) { placeSound = SoundEvents.EMPTY; }
-         SoundEvent hitSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("hitSound")));
+         SoundEvent hitSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getStringOr("hitSound", "")));
          if (hitSound == null) { hitSound = SoundEvents.EMPTY; }
-         SoundEvent fallSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getString("fallSound")));
+         SoundEvent fallSound = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbt.getStringOr("fallSound", "")));
          if (fallSound == null) { fallSound = SoundEvents.EMPTY; }
-         properties.sound(new SoundType(nbt.contains("volume", 5) ? ValueUtil.correctFloat(nbt.getFloat("volume"), 0.05f, 5.0f) : 1.0f,
-                 nbt.contains("pitch", 5) ? ValueUtil.correctFloat(nbt.getFloat("volume"), 0.05f, 5.0f) : 1.0f,
+         properties.sound(new SoundType(nbt.contains("volume") ? ValueUtil.correctFloat(nbt.getFloatOr("volume", 0.0f), 0.05f, 5.0f) : 1.0f,
+                 nbt.contains("pitch") ? ValueUtil.correctFloat(nbt.getFloatOr("volume", 0.0f), 0.05f, 5.0f) : 1.0f,
                  breakSound,
                  stepSound,
                  placeSound,
                  hitSound,
                  fallSound));
       }
-      if (nbtProperties.contains("pushReaction", 8)) { properties.pushReaction(getPushReaction(nbtProperties.getString("pushReaction").toLowerCase())); }
+      if (nbtProperties.contains("pushReaction")) { properties.pushReaction(getPushReaction(nbtProperties.getStringOr("pushReaction", "").toLowerCase())); }
 
-      if (nbtProperties.contains("isValidSpawn", 8)) {
-         switch (nbtProperties.getString("isValidSpawn").toLowerCase()) {
+      if (nbtProperties.contains("isValidSpawn")) {
+         switch (nbtProperties.getStringOr("isValidSpawn", "").toLowerCase()) {
             case "always" -> properties.isValidSpawn((state, level, pos, entityType) -> true);
             case "never" -> properties.isValidSpawn((state, level, pos, entityType) -> false);
             case "ocelotorparrot" -> properties.isValidSpawn((state, level, pos, entityType) -> entityType == EntityType.OCELOT || entityType == EntityType.PARROT);
             case "polarbear" -> properties.isValidSpawn((state, level, pos, entityType) -> entityType == EntityType.POLAR_BEAR);
             case "fireimmune" -> properties.isValidSpawn((state, level, pos, entityType) -> entityType.fireImmune());
             default -> properties.isValidSpawn((state, level, pos, entityType) -> {
-               String name = NoppesUtilServer.validPath(nbtProperties.getString("isValidSpawn"));
+               String name = NoppesUtilServer.validPath(nbtProperties.getStringOr("isValidSpawn", ""));
                EntityType<?> eType = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(name));
                return eType != null ? entityType == eType : state.isFaceSturdy(level, pos, Direction.UP) && state.getLightEmission(level, pos) < 14;
             });
          }
       }
-      if (nbtProperties.contains("isRedstoneConductor", 8)) {
-         switch (nbtProperties.getString("isRedstoneConductor").toLowerCase()) {
+      if (nbtProperties.contains("isRedstoneConductor")) {
+         switch (nbtProperties.getStringOr("isRedstoneConductor", "").toLowerCase()) {
             case "always" -> properties.isRedstoneConductor((state, level, pos) -> true);
             case "never" -> properties.isRedstoneConductor((state, level, pos) -> false);
          }
       }
-      if (nbtProperties.contains("isSuffocating", 8)) {
-         switch (nbtProperties.getString("isSuffocating").toLowerCase()) {
+      if (nbtProperties.contains("isSuffocating")) {
+         switch (nbtProperties.getStringOr("isSuffocating", "").toLowerCase()) {
             case "never" -> properties.isSuffocating((state, level, pos) -> false);
             case "pistonbase" -> properties.isSuffocating((state, level, pos) -> !state.getValue(PistonBaseBlock.EXTENDED));
             case "shulkerbox" -> properties.isSuffocating((state, level, pos) -> {
@@ -609,8 +609,8 @@ public class CustomBlocks {
             });
          }
       }
-      if (nbtProperties.contains("isViewBlocking", 8)) {
-         switch (nbtProperties.getString("isViewBlocking").toLowerCase()) {
+      if (nbtProperties.contains("isViewBlocking")) {
+         switch (nbtProperties.getStringOr("isViewBlocking", "").toLowerCase()) {
             case "always" -> properties.isViewBlocking((state, level, pos) -> true);
             case "never" -> properties.isViewBlocking((state, level, pos) -> false);
             case "snowlayers" -> properties.isViewBlocking((state, level, pos) -> state.getValue(SnowLayerBlock.LAYERS) >= 8);
@@ -623,24 +623,24 @@ public class CustomBlocks {
             });
          }
       }
-      if (nbtProperties.contains("hasPostProcess", 8) && nbtProperties.getString("hasPostProcess").equalsIgnoreCase("always")) {
+      if (nbtProperties.contains("hasPostProcess") && nbtProperties.getStringOr("hasPostProcess", "").equalsIgnoreCase("always")) {
          properties.hasPostProcess((state, level, pos) -> true);
       }
-      if (nbtProperties.contains("emissiveRendering", 8)) {
-         switch (nbtProperties.getString("emissiveRendering").toLowerCase()) {
+      if (nbtProperties.contains("emissiveRendering")) {
+         switch (nbtProperties.getStringOr("emissiveRendering", "").toLowerCase()) {
             case "always" -> properties.emissiveRendering((state, level, pos) -> true);
             case "sculksensorblock" -> properties.emissiveRendering((state, level, pos) -> SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE);
          }
       }
-      if (nbtProperties.contains("offsetType", 8)) {
-         switch (nbtProperties.getString("offsetType").toLowerCase()) {
+      if (nbtProperties.contains("offsetType")) {
+         switch (nbtProperties.getStringOr("offsetType", "").toLowerCase()) {
             case "xz" -> properties.offsetType(BlockBehaviour.OffsetType.XZ);
             case "xyz" -> properties.offsetType(BlockBehaviour.OffsetType.XYZ);
             default ->  properties.offsetType(BlockBehaviour.OffsetType.NONE);
          }
       }
-      if (nbtProperties.contains("instrument", 8)) {
-         switch (nbtProperties.getString("instrument").toLowerCase()) {
+      if (nbtProperties.contains("instrument")) {
+         switch (nbtProperties.getStringOr("instrument", "").toLowerCase()) {
             case "harp" -> properties.instrument(NoteBlockInstrument.HARP);
             case "basedrum" -> properties.instrument(NoteBlockInstrument.BASEDRUM);
             case "snare" -> properties.instrument(NoteBlockInstrument.SNARE);
@@ -666,24 +666,24 @@ public class CustomBlocks {
             case "custom_head" -> properties.instrument(NoteBlockInstrument.CUSTOM_HEAD);
          }
       }
-      if (nbtProperties.contains("lootFrom", 8)) {
+      if (nbtProperties.contains("lootFrom")) {
          properties.lootFrom(() -> {
-            @Nullable Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtProperties.getString("lootFrom")));
+            @Nullable Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtProperties.getStringOr("lootFrom", "")));
             return block != null ? block : Blocks.AIR;
          });
       }
-      if (nbtProperties.contains("lootTable", 8)) {
-         ((IBlockBehaviourPropertiesMixin) properties).setDrops(Identifier.parse(nbtProperties.getString("lootTable")));
+      if (nbtProperties.contains("lootTable")) {
+         ((IBlockBehaviourPropertiesMixin) properties).setDrops(Identifier.parse(nbtProperties.getStringOr("lootTable", "")));
       }
 
-      if (nbtProperties.contains("requiredFeatures", 9)) {
-         ListTag list = nbtProperties.getList("requiredFeatures", 10);
+      if (nbtProperties.contains("requiredFeatures")) {
+         ListTag list = nbtProperties.getListOrEmpty("requiredFeatures");
          List<FeatureFlag> featureFlags = new ArrayList<>();
          for (int i = 0; i < list.size(); i++) {
-            CompoundTag nbt = list.getCompound(i);
-            if (nbt.contains("UniverseId", 8) && nbt.contains("Name", 8)) {
-               FeatureFlagRegistry.Builder b = new FeatureFlagRegistry.Builder(nbt.getString("UniverseId"));
-               featureFlags.add(b.create(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, nbt.getString("Name"))));
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            if (nbt.contains("UniverseId") && nbt.contains("Name")) {
+               FeatureFlagRegistry.Builder b = new FeatureFlagRegistry.Builder(nbt.getStringOr("UniverseId", ""));
+               featureFlags.add(b.create(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, nbt.getStringOr("Name", ""))));
             }
          }
          if (!featureFlags.isEmpty()) { properties.requiredFeatures(featureFlags.toArray(new FeatureFlag[0])); }
@@ -693,32 +693,32 @@ public class CustomBlocks {
    }
 
    private static BlockSetType getSetType(CompoundTag nbtBlock) {
-      CompoundTag blockSetType = nbtBlock.getCompound("BlockSetType");
-      if (blockSetType.contains("Name", 8)) {
-         String name = blockSetType.getString("Name");
+      CompoundTag blockSetType = nbtBlock.getCompoundOrEmpty("BlockSetType");
+      if (blockSetType.contains("Name")) {
+         String name = blockSetType.getStringOr("Name", "");
          Optional<BlockSetType> bst = BlockSetType.values().filter(setType -> setType.name().equals(name)).findAny();
          if (bst.isPresent()) { return bst.get(); }
 
-         SoundType soundType = getSound(blockSetType.getString("SoundType"));
+         SoundType soundType = getSound(blockSetType.getStringOr("SoundType", ""));
          if (soundType == SoundType.EMPTY) { soundType = SoundType.WOOD; }
-         SoundEvent doorClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundDoorClose")));
+         SoundEvent doorClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundDoorClose", "")));
          if (doorClose == null) { doorClose = SoundEvents.WOODEN_DOOR_CLOSE; }
-         SoundEvent doorOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundDoorOpen")));
+         SoundEvent doorOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundDoorOpen", "")));
          if (doorOpen == null) { doorOpen = SoundEvents.WOODEN_DOOR_OPEN; }
-         SoundEvent trapDoorClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundTrapDoorClose")));
+         SoundEvent trapDoorClose = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundTrapDoorClose", "")));
          if (trapDoorClose == null) { trapDoorClose = SoundEvents.WOODEN_TRAPDOOR_CLOSE; }
-         SoundEvent trapDoorOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundTrapDoorOpen")));
+         SoundEvent trapDoorOpen = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundTrapDoorOpen", "")));
          if (trapDoorOpen == null) { trapDoorOpen = SoundEvents.WOODEN_TRAPDOOR_OPEN; }
-         SoundEvent plateClickOff = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundPlateClickOff")));
+         SoundEvent plateClickOff = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundPlateClickOff", "")));
          if (plateClickOff == null) { plateClickOff = SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF; }
-         SoundEvent plateClickOn = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundPlateClickOn")));
+         SoundEvent plateClickOn = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundPlateClickOn", "")));
          if (plateClickOn == null) { plateClickOn = SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON; }
-         SoundEvent buttonClickOff = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundButtonClickOff")));
+         SoundEvent buttonClickOff = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundButtonClickOff", "")));
          if (buttonClickOff == null) { buttonClickOff = SoundEvents.WOODEN_BUTTON_CLICK_OFF; }
-         SoundEvent buttonClickOn = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getString("SoundButtonClickOn")));
+         SoundEvent buttonClickOn = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(blockSetType.getStringOr("SoundButtonClickOn", "")));
          if (buttonClickOn == null) { buttonClickOn = SoundEvents.WOODEN_BUTTON_CLICK_ON; }
          return new BlockSetType(name,
-                 !blockSetType.contains("CanOpenByHand", 1) || blockSetType.getBoolean("CanOpenByHand"),
+                 !blockSetType.contains("CanOpenByHand") || blockSetType.getBooleanOr("CanOpenByHand", false),
                  soundType, doorClose, doorOpen, trapDoorClose, trapDoorOpen, plateClickOff, plateClickOn, buttonClickOff, buttonClickOn);
       }
       return BlockSetType.OAK;

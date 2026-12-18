@@ -54,24 +54,24 @@ public class PlayerMail implements IPlayerMail, Container {
    }
 
    public void load(CompoundTag compound) {
-      title = compound.getString("Subject");
-      sender = compound.getString("Sender");
-      message = compound.getCompound("Message");
-      beenRead = compound.getBoolean("BeenRead");
-      returned = compound.getBoolean("Returned");
-      timeWillCome = compound.getLong("TimeWillCome");
-      timeWhenReceived = compound.getLong("TimeWhenReceived");
-      if (compound.contains("MailQuest")) { questId = compound.getInt("MailQuest"); }
+      title = compound.getStringOr("Subject", "");
+      sender = compound.getStringOr("Sender", "");
+      message = compound.getCompoundOrEmpty("Message");
+      beenRead = compound.getBooleanOr("BeenRead", false);
+      returned = compound.getBooleanOr("Returned", false);
+      timeWillCome = compound.getLongOr("TimeWillCome", 0L);
+      timeWhenReceived = compound.getLongOr("TimeWhenReceived", 0L);
+      if (compound.contains("MailQuest")) { questId = compound.getIntOr("MailQuest", 0); }
       items.clear();
-      ListTag list = compound.getList("MailItems", 10);
+      ListTag list = compound.getListOrEmpty("MailItems");
       for (int i = 0; i < list.size(); ++i) {
-         CompoundTag nbt = list.getCompound(i);
-         int j = nbt.getByte("Slot") & 0xFF;
+         CompoundTag nbt = list.getCompoundOrEmpty(i);
+         int j = nbt.getByteOr("Slot", (byte) 0) & 0xFF;
          if (j < items.size()) { items.set(j, ItemStack.of(nbt)); }
       }
-      money = compound.getInt("Money");
-      donat = compound.getInt("Donat");
-      ransom = compound.getInt("Ransom");
+      money = compound.getIntOr("Money", 0);
+      donat = compound.getIntOr("Donat", 0);
+      ransom = compound.getIntOr("Ransom", 0);
    }
 
    public CompoundTag save() {
@@ -175,8 +175,8 @@ public class PlayerMail implements IPlayerMail, Container {
    @Override
    public List<String> getText() {
       List<String> list = new ArrayList<>();
-      ListTag pages = message.getList("pages", 8);
-      for(int i = 0; i < pages.size(); ++i) { list.add(pages.getString(i)); }
+      ListTag pages = message.getListOrEmpty("pages");
+      for(int i = 0; i < pages.size(); ++i) { list.add(pages.getStringOr(i, "")); }
       return list;
    }
 

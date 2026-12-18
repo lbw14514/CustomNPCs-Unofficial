@@ -24,16 +24,16 @@ public class CustomPotions {
             // Custom Items
             File itemsFile = new File(CustomNpcs.Dir, "custom_items.js");
             CompoundTag nbtItems = CustomItems.getItemsNbt(itemsFile);
-            boolean resave = nbtItems.getBoolean("resave");
+            boolean resave = nbtItems.getBooleanOr("resave", false);
             nbtItems.remove("resave");
 
-            for (int i = 0; i < nbtItems.getList("Potions", 10).size(); i++) {
-                CompoundTag nbtPotion = nbtItems.getList("Potions", 10).getCompound(i);
-                if (!nbtPotion.contains("RegistryName", 8) || nbtPotion.getString("RegistryName").isEmpty()) {
-                    LogWriter.error("Attempt to load potion pos: " + i + "; name: \"" + nbtPotion.getString("RegistryName") + "\" - failed");
+            for (int i = 0; i < nbtItems.getListOrEmpty("Potions").size(); i++) {
+                CompoundTag nbtPotion = nbtItems.getListOrEmpty("Potions").getCompoundOrEmpty(i);
+                if (!nbtPotion.contains("RegistryName") || nbtPotion.getStringOr("RegistryName", "").isEmpty()) {
+                    LogWriter.error("Attempt to load potion pos: " + i + "; name: \"" + nbtPotion.getStringOr("RegistryName", "") + "\" - failed");
                     continue;
                 }
-                String preName = nbtPotion.getString("RegistryName");
+                String preName = nbtPotion.getStringOr("RegistryName", "");
                 String name = NoppesUtilServer.validPath(preName);
                 if (!preName.equals(name)) {
                     nbtPotion.putString("RegistryName", name);
@@ -43,8 +43,8 @@ public class CustomPotions {
                 if (BuiltInRegistries.MOB_EFFECT.get(location) == null) {
                     PotionData data = new PotionData(location, nbtPotion);
                     CUSTOMS.put(location.getPath(), data);
-                    if (name.equals("potionexample") || nbtPotion.getBoolean("CreateAllFiles")) { CustomNpcs.proxy.createAllFiles(data); }
-                    if (nbtPotion.contains("CreateAllFiles", 1)) {
+                    if (name.equals("potionexample") || nbtPotion.getBooleanOr("CreateAllFiles", false)) { CustomNpcs.proxy.createAllFiles(data); }
+                    if (nbtPotion.contains("CreateAllFiles")) {
                         nbtPotion.remove("CreateAllFiles");
                         resave = true;
                     }

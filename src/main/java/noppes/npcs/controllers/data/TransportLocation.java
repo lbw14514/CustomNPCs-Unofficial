@@ -31,24 +31,24 @@ public class TransportLocation implements ITransportLocation {
 
    public void load(CompoundTag compound) {
       if (compound != null) {
-         id = compound.getInt("Id");
-         pos = new BlockPos((int)compound.getDouble("PosX"), (int)compound.getDouble("PosY"), (int)compound.getDouble("PosZ"));
-         type = compound.getInt("Type");
-         Identifier location = Identifier.tryParse(compound.getString("DimensionType"));
+         id = compound.getIntOr("Id", 0);
+         pos = new BlockPos((int)compound.getDoubleOr("PosX", 0.0d), (int)compound.getDoubleOr("PosY", 0.0d), (int)compound.getDoubleOr("PosZ", 0.0d));
+         type = compound.getIntOr("Type", 0);
+         Identifier location = Identifier.tryParse(compound.getStringOr("DimensionType", ""));
          if (location == null) { location = Identifier.fromNamespaceAndPath("minecraft", "overworld"); }
          dimension = ResourceKey.create(Registries.DIMENSION, location);
-         name = compound.getString("Name");
+         name = compound.getStringOr("Name", "");
 
          // New from Unofficial (BetaZavr)
          inventory.clearContent();
-         if (compound.contains("CostInv", 10)) {
-            inventory.load(compound.getCompound("CostInv"));
+         if (compound.contains("CostInv")) {
+            inventory.load(compound.getCompoundOrEmpty("CostInv"));
          }
          npc = null;
-         if (compound.contains("NpcUUID", 11)) { npc = compound.getUUID("NpcUUID"); }
-         money = compound.getLong("Cost");
-         yaw = compound.getFloat("PlayerYaw");
-         pitch = compound.getFloat("PlayerPitch");
+         if (compound.contains("NpcUUID")) { npc = compound.getUUID("NpcUUID"); }
+         money = compound.getLongOr("Cost", 0L);
+         yaw = compound.getFloatOr("PlayerYaw", 0.0f);
+         pitch = compound.getFloatOr("PlayerPitch", 0.0f);
       }
    }
 

@@ -225,10 +225,10 @@ public class GuiNpcStats extends GuiNPCInterface2 implements ITextfieldListener,
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      if (compound.contains("CreatureType", 3)) { stats.load(compound); }
-      else if (compound.contains("MarkovGeneratorId", 3)) { display.load(compound); }
-      else if (compound.contains("NpcInv", 9)) { inventory.load(compound); }
-      else if (compound.contains("MovementType", 3)) { ais.load(compound); }
+      if (compound.contains("CreatureType")) { stats.load(compound); }
+      else if (compound.contains("MarkovGeneratorId")) { display.load(compound); }
+      else if (compound.contains("NpcInv")) { inventory.load(compound); }
+      else if (compound.contains("MovementType")) { ais.load(compound); }
       init();
    }
 

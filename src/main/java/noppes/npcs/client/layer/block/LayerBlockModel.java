@@ -111,53 +111,53 @@ public class LayerBlockModel implements ILayerBlockModel {
     public void setNbt(INbt nbt) {
         CompoundTag nbtLayer = nbt.getMCNBT();
         // models
-        if (nbtLayer.contains("ItemModel", 10)) {
-            itemModel = (ItemStackWrapper) Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(ItemStack.of(nbtLayer.getCompound("ItemModel")));
+        if (nbtLayer.contains("ItemModel")) {
+            itemModel = (ItemStackWrapper) Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(ItemStack.of(nbtLayer.getCompoundOrEmpty("ItemModel")));
         }
-        if (nbtLayer.contains("BlockModel", 10)) {
-            blockModel = BlockWrapper.of(nbt.getMCNBT().getCompound("BlockModel"));
+        if (nbtLayer.contains("BlockModel")) {
+            blockModel = BlockWrapper.of(nbt.getMCNBT().getCompoundOrEmpty("BlockModel"));
         }
         // OBJ
-        if (nbtLayer.contains("OBJModel", 8)) { objModel = Identifier.parse(nbtLayer.getString("OBJModel")); }
+        if (nbtLayer.contains("OBJModel")) { objModel = Identifier.parse(nbtLayer.getStringOr("OBJModel", "")); }
         objVisibleMeshes.clear();
-        ListTag ovm = nbtLayer.getList("OBJVisibleMeshes", 8);
-        for (int i = 0; i < ovm.size(); i++) { objVisibleMeshes.add(ovm.getString(i)); }
+        ListTag ovm = nbtLayer.getListOrEmpty("OBJVisibleMeshes");
+        for (int i = 0; i < ovm.size(); i++) { objVisibleMeshes.add(ovm.getStringOr(i, "")); }
         objMaterialsReplase.clear();
-        ListTag omr = nbtLayer.getList("OBJVisibleMeshes", 10);
+        ListTag omr = nbtLayer.getListOrEmpty("OBJVisibleMeshes");
         for (int i = 0; i < omr.size(); i++) {
-            CompoundTag mcNbt = omr.getCompound(i);
-            objMaterialsReplase.put(mcNbt.getString("K"), Identifier.parse(NoppesUtilServer.validLocation(mcNbt.getString("V"))));
+            CompoundTag mcNbt = omr.getCompoundOrEmpty(i);
+            objMaterialsReplase.put(mcNbt.getStringOr("K", ""), Identifier.parse(NoppesUtilServer.validLocation(mcNbt.getStringOr("V", ""))));
         }
         // box
-        ListTag box = nbtLayer.getList("AABB", 6);
-        aabb = new AABB(!box.isEmpty() ? box.getDouble(0) : aabb.minX,
-                box.size() > 1 ? box.getDouble(1) : aabb.minY,
-                box.size() > 2 ? box.getDouble(2) : aabb.minZ,
-                box.size() > 3 ? box.getDouble(3) : aabb.maxX,
-                box.size() > 4 ? box.getDouble(4) : aabb.maxY,
-                box.size() > 5 ? box.getDouble(5) : aabb.maxZ);
+        ListTag box = nbtLayer.getListOrEmpty("AABB");
+        aabb = new AABB(!box.isEmpty() ? box.getDoubleOr(0, 0.0d) : aabb.minX,
+                box.size() > 1 ? box.getDoubleOr(1, 0.0d) : aabb.minY,
+                box.size() > 2 ? box.getDoubleOr(2, 0.0d) : aabb.minZ,
+                box.size() > 3 ? box.getDoubleOr(3, 0.0d) : aabb.maxX,
+                box.size() > 4 ? box.getDoubleOr(4, 0.0d) : aabb.maxY,
+                box.size() > 5 ? box.getDoubleOr(5, 0.0d) : aabb.maxZ);
         // rotate
-        if (nbtLayer.getList("RotateAxis", 5).size() == 3) {
-            for (int i = 0; i < nbtLayer.getList("RotateAxis", 5).size(); i++) {
-                rotateAxis[i] = nbtLayer.getList("RotateAxis", 5).getFloat(i);
+        if (nbtLayer.getListOrEmpty("RotateAxis").size() == 3) {
+            for (int i = 0; i < nbtLayer.getListOrEmpty("RotateAxis").size(); i++) {
+                rotateAxis[i] = nbtLayer.getListOrEmpty("RotateAxis").getFloatOr(i, 0.0f);
             }
         }
         // offset
-        if (nbtLayer.getList("OffsetAxis", 5).size() == 3) {
-            for (int i = 0; i < nbtLayer.getList("OffsetAxis", 5).size(); i++) {
-                offsetAxis[i] = nbtLayer.getList("OffsetAxis", 5).getFloat(i);
+        if (nbtLayer.getListOrEmpty("OffsetAxis").size() == 3) {
+            for (int i = 0; i < nbtLayer.getListOrEmpty("OffsetAxis").size(); i++) {
+                offsetAxis[i] = nbtLayer.getListOrEmpty("OffsetAxis").getFloatOr(i, 0.0f);
             }
         }
         // scale
-        if (nbtLayer.getList("ScaleAxis", 5).size() == 3) {
-            for (int i = 0; i < nbtLayer.getList("ScaleAxis", 5).size(); i++) {
-                scaleAxis[i] = nbtLayer.getList("ScaleAxis", 5).getFloat(i);
+        if (nbtLayer.getListOrEmpty("ScaleAxis").size() == 3) {
+            for (int i = 0; i < nbtLayer.getListOrEmpty("ScaleAxis").size(); i++) {
+                scaleAxis[i] = nbtLayer.getListOrEmpty("ScaleAxis").getFloatOr(i, 0.0f);
             }
         }
         // main
-        if (nbtLayer.getByteArray("isRotate").length == 3) { isRotate = nbtLayer.getByteArray("isRotate"); }
-        id = nbtLayer.contains("Pos", 3) ? nbtLayer.getInt("Pos") : nbtLayer.getInt("Id");
-        setRotateSpeed(nbtLayer.getInt("Speed"));
+        if (nbtLayer.getByteArray("isRotate").orElse(new byte[0]).length == 3) { isRotate = nbtLayer.getByteArray("isRotate").orElse(new byte[0]); }
+        id = nbtLayer.contains("Pos") ? nbtLayer.getIntOr("Pos", 0) : nbtLayer.getIntOr("Id", 0);
+        setRotateSpeed(nbtLayer.getIntOr("Speed", 0));
     }
 
     @Override

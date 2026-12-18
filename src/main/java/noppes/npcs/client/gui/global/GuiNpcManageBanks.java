@@ -325,7 +325,7 @@ public class GuiNpcManageBanks
    @Override
    public void setGuiData(CompoundTag compound) {
       bank.load(compound);
-      if (compound.contains("CurrentCeil", 3)) { ceil = compound.getInt("CurrentCeil"); }
+      if (compound.contains("CurrentCeil")) { ceil = compound.getIntOr("CurrentCeil", 0); }
       container.setBank(bank, ceil);
       selected = Component.empty()
               .append(Component.literal("ID:" + bank.id + " ").withStyle(ChatFormatting.GRAY))

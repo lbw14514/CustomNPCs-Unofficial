@@ -175,17 +175,17 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
 
     public static DimensionHandler load(CompoundTag compound) {
         DimensionHandler handler = new DimensionHandler();
-        ListTag list = compound.getList("dimensionInfo", 10);
+        ListTag list = compound.getListOrEmpty("dimensionInfo");
         for (int i = 0; i < list.size(); i++) {
-            CompoundTag nbt = list.getCompound(i);
-            Identifier location = Identifier.parse(nbt.getString("dimensionID"));
+            CompoundTag nbt = list.getCompoundOrEmpty(i);
+            Identifier location = Identifier.parse(nbt.getStringOr("dimensionID", ""));
             ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, location);
-            handler.dimensionInfo.put(key, new CustomWorldInfo(nbt.getCompound("worldInfo")));
+            handler.dimensionInfo.put(key, new CustomWorldInfo(nbt.getCompoundOrEmpty("worldInfo")));
         }
-        ListTag delList = compound.getList("toBeDeleted", 10);
+        ListTag delList = compound.getListOrEmpty("toBeDeleted");
         for (int i = 0; i < delList.size(); i++) {
-            CompoundTag nbt = delList.getCompound(i);
-            Identifier location = Identifier.parse(nbt.getString("dimensionID"));
+            CompoundTag nbt = delList.getCompoundOrEmpty(i);
+            Identifier location = Identifier.parse(nbt.getStringOr("dimensionID", ""));
             ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, location);
             handler.toBeDeleted.add(key);
         }

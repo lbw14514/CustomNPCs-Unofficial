@@ -9,8 +9,8 @@ public class AvailabilityMoneyData {
     public EnumAvailabilityScoreboard type;
 
     public AvailabilityMoneyData(CompoundTag nbt) {
-        value = nbt.getInt("Value");
-        int t = nbt.getInt("EqualsType");
+        value = nbt.getIntOr("Value", 0);
+        int t = nbt.getIntOr("EqualsType", 0);
         if (t < 0) { t *= -1; }
         type = EnumAvailabilityScoreboard.values()[t % EnumAvailabilityScoreboard.values().length];
     }

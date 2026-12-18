@@ -395,7 +395,7 @@ public class EntityProjectile extends ThrowableProjectile {
          if (inBlock != null) { inBlock.entityInside(level(), tilePos, this); }
       }
       if (explosiveRadius > 0) {
-         boolean terrainDamage = level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) && explosiveDamage;
+         boolean terrainDamage = level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false) && explosiveDamage;
          level().explode(getOwner() == null ? this : getOwner(), getX(), getY(), getZ(), (float)explosiveRadius, effect == 666, terrainDamage ? ExplosionInteraction.TNT : ExplosionInteraction.NONE);
          if (effect != 0) {
             AABB axisAlignedBB = getBoundingBox().inflate(explosiveRadius * 2.0D, explosiveRadius * 2.0D, explosiveRadius * 2.0D);
@@ -451,36 +451,36 @@ public class EntityProjectile extends ThrowableProjectile {
    }
 
    public void readAdditionalSaveData(CompoundTag compound) {
-      tilePos = new BlockPos(compound.getShort("xTile"), compound.getShort("yTile"), compound.getShort("zTile"));
-      if (compound.contains("inBlockState", 10)) {
-         inBlock = NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), compound.getCompound("inBlockState"));
+      tilePos = new BlockPos(compound.getShortOr("xTile", (short) 0), compound.getShortOr("yTile", (short) 0), compound.getShortOr("zTile", (short) 0));
+      if (compound.contains("inBlockState")) {
+         inBlock = NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("inBlockState"));
       }
-      throwableShake = compound.getByte("shake") & 255;
-      inGround = compound.getByte("inGround") == 1;
-      entityData.set(Arrow, compound.getBoolean("isArrow"));
-      throwerName = compound.getString("ownerName");
-      canBePickedUp = compound.getBoolean("canBePickedUp");
-      damage = compound.getFloat("damagev2");
-      punch = compound.getInt("punch");
-      explosiveRadius = compound.getInt("explosiveRadius");
-      duration = compound.getInt("effectDuration");
-      accelerate = compound.getBoolean("accelerate");
-      effect = compound.getInt("PotionEffect");
-      accuracy = compound.getInt("accuracy");
-      entityData.set(Particle, compound.getInt("trailenum"));
-      entityData.set(Size, compound.getInt("size"));
-      entityData.set(Glows, compound.getBoolean("glows"));
-      entityData.set(Velocity, compound.getInt("velocity"));
-      entityData.set(Gravity, compound.getBoolean("gravity"));
-      entityData.set(Is3d, compound.getBoolean("Render3D"));
-      entityData.set(Rotating, compound.getBoolean("Spins"));
-      entityData.set(Sticks, compound.getBoolean("Sticks"));
+      throwableShake = compound.getByteOr("shake", (byte) 0) & 255;
+      inGround = compound.getByteOr("inGround", (byte) 0) == 1;
+      entityData.set(Arrow, compound.getBooleanOr("isArrow", false));
+      throwerName = compound.getStringOr("ownerName", "");
+      canBePickedUp = compound.getBooleanOr("canBePickedUp", false);
+      damage = compound.getFloatOr("damagev2", 0.0f);
+      punch = compound.getIntOr("punch", 0);
+      explosiveRadius = compound.getIntOr("explosiveRadius", 0);
+      duration = compound.getIntOr("effectDuration", 0);
+      accelerate = compound.getBooleanOr("accelerate", false);
+      effect = compound.getIntOr("PotionEffect", 0);
+      accuracy = compound.getIntOr("accuracy", 0);
+      entityData.set(Particle, compound.getIntOr("trailenum", 0));
+      entityData.set(Size, compound.getIntOr("size", 0));
+      entityData.set(Glows, compound.getBooleanOr("glows", false));
+      entityData.set(Velocity, compound.getIntOr("velocity", 0));
+      entityData.set(Gravity, compound.getBooleanOr("gravity", false));
+      entityData.set(Is3d, compound.getBooleanOr("Render3D", false));
+      entityData.set(Rotating, compound.getBooleanOr("Spins", false));
+      entityData.set(Sticks, compound.getBooleanOr("Sticks", false));
       if (throwerName != null && throwerName.isEmpty()) { throwerName = null; }
       if (compound.contains("direction")) {
-         ListTag tagList = compound.getList("direction", 6);
-         setDeltaMovement(new Vec3(tagList.getDouble(0), tagList.getDouble(1), tagList.getDouble(2)));
+         ListTag tagList = compound.getListOrEmpty("direction");
+         setDeltaMovement(new Vec3(tagList.getDoubleOr(0, 0.0d), tagList.getDoubleOr(1, 0.0d), tagList.getDoubleOr(2, 0.0d)));
       }
-      CompoundTag var2 = compound.getCompound("Item");
+      CompoundTag var2 = compound.getCompoundOrEmpty("Item");
       ItemStack item = ItemStack.of(var2);
       if (item.isEmpty()) { discard(); }
       else { entityData.set(ItemStackThrown, item); }

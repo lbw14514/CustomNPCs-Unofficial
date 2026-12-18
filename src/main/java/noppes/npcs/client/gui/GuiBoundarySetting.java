@@ -389,7 +389,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
             region = null;
             point = null;
         }
-        if (region != null && point != null && !region.contains(point.x, point.y)) {
+        if (region != null && point != null && !region.contains(point.x)) {
             point = null;
             if (!region.points.isEmpty()) { point = region.points.get(0); }
         }

@@ -77,7 +77,7 @@ public class GuiNpcMobSpawnerAdd extends GuiNPCInterface implements IGuiData, IT
    @Override
    public void setGuiData(CompoundTag compound) {
       if (compound.contains("NameExists")) {
-         if (compound.getBoolean("NameExists")) {
+         if (compound.getBooleanOr("NameExists", false)) {
             setScreen(new ConfirmScreen(this::accept, Component.empty(), Component.translatable("clone.overwrite")));
          }
          else { accept(true); }

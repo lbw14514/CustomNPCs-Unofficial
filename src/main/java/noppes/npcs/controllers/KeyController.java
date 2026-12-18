@@ -91,8 +91,8 @@ public class KeyController implements IKeyBinding {
     }
 
     public void loadKey(CompoundTag nbtKey) {
-        if (nbtKey == null || !nbtKey.contains("ID", 3) || nbtKey.getInt("ID") < 0) { return; }
-        int id = nbtKey.getInt("ID");
+        if (nbtKey == null || !nbtKey.contains("ID") || nbtKey.getIntOr("ID", 0) < 0) { return; }
+        int id = nbtKey.getIntOr("ID", 0);
         KeyConfig ac;
         if (keybindings.containsKey(id)) {
             ((KeyConfig) keybindings.get(id)).load(nbtKey);
@@ -123,9 +123,9 @@ public class KeyController implements IKeyBinding {
     public void load(CompoundTag compound) {
         keybindings.clear();
         if (compound != null) {
-            if (compound.contains("Data", 9)) {
-                for (int i = 0; i < compound.getList("Data", 10).size(); ++i) {
-                    loadKey(compound.getList("Data", 10).getCompound(i));
+            if (compound.contains("Data")) {
+                for (int i = 0; i < compound.getListOrEmpty("Data").size(); ++i) {
+                    loadKey(compound.getListOrEmpty("Data").getCompoundOrEmpty(i));
                 }
             }
         }

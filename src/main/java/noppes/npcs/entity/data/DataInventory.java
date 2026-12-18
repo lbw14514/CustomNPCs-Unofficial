@@ -83,25 +83,25 @@ public class DataInventory extends SimpleContainer implements INPCInventory, IDr
    }
 
    public void load(CompoundTag compound) {
-      minExp = compound.getInt("MinExp");
-      maxExp = compound.getInt("MaxExp");
+      minExp = compound.getIntOr("MinExp", 0);
+      maxExp = compound.getIntOr("MaxExp", 0);
       drops.clear();
       armor.clear();
-      armor.putAll(NBTTags.getIItemStackMap(compound.getList("Armor", 10)));
+      armor.putAll(NBTTags.getIItemStackMap(compound.getListOrEmpty("Armor")));
       weapons.clear();
-      weapons.putAll(NBTTags.getIItemStackMap(compound.getList("Weapons", 10)));
+      weapons.putAll(NBTTags.getIItemStackMap(compound.getListOrEmpty("Weapons")));
 
       // New from Unofficial (BetaZavr)
-      if (compound.contains("LootMode", 3)) { lootMode = compound.getInt("LootMode") != 0; }
-      else { lootMode = compound.getBoolean("LootMode"); }
-      saveDropsName = compound.getString("SaveDropsName");
-      limitation = compound.getInt("Limitation");
-      dropType = compound.getInt("DropType");
+      if (compound.contains("LootMode")) { lootMode = compound.getIntOr("LootMode", 0) != 0; }
+      else { lootMode = compound.getBooleanOr("LootMode", false); }
+      saveDropsName = compound.getStringOr("SaveDropsName", "");
+      limitation = compound.getIntOr("Limitation", 0);
+      dropType = compound.getIntOr("DropType", 0);
       if (dropType < 0) { dropType *= -1; }
       if (dropType > 2) { dropType %= 3; }
-      if (compound.contains("DropChance", 9)) { // if old items
-         Map<Integer, IItemStack> d_old = NBTTags.getIItemStackMap(compound.getList("NpcInv", 10));
-         Map<Integer, Integer> dc_old = NBTTags.getIntegerIntegerMap(compound.getList("DropChance", 10));
+      if (compound.contains("DropChance")) { // if old items
+         Map<Integer, IItemStack> d_old = NBTTags.getIItemStackMap(compound.getListOrEmpty("NpcInv"));
+         Map<Integer, Integer> dc_old = NBTTags.getIntegerIntegerMap(compound.getListOrEmpty("DropChance"));
          int i = 0;
          for (int slot : d_old.keySet()) {
             if (dc_old.get(slot) <= 0) { continue; }
@@ -114,9 +114,9 @@ public class DataInventory extends SimpleContainer implements INPCInventory, IDr
             i++;
          }
       } else { // create data
-         for (int i = 0; i < compound.getList("NpcInv", 10).size(); i++) {
+         for (int i = 0; i < compound.getListOrEmpty("NpcInv").size(); i++) {
             DropSet ds = new DropSet(this);
-            ds.load(compound.getList("NpcInv", 10).getCompound(i));
+            ds.load(compound.getListOrEmpty("NpcInv").getCompoundOrEmpty(i));
             ds.pos = i;
             drops.put(ds.pos, ds);
          }

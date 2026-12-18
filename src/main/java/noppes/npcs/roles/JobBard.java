@@ -41,24 +41,24 @@ public class JobBard extends JobInterface implements IJobBard {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.BARD;
-      isStreamer = compound.getBoolean("BardStreamer");
-      isLooping = compound.getBoolean("BardLoops");
-      hasOffRange = compound.getBoolean("BardHasOff");
+      isStreamer = compound.getBooleanOr("BardStreamer", false);
+      isLooping = compound.getBooleanOr("BardLoops", false);
+      hasOffRange = compound.getBooleanOr("BardHasOff", false);
 
       // New from Unofficial (BetaZavr)
-      song = !compound.contains("BardSong", 8) ? null : Identifier.parse(NoppesUtilServer.validLocation(compound.getString("BardSong")));
-      if (compound.contains("BardRangeData", Tag.TAG_INT_ARRAY) && compound.contains("BardIsRange", Tag.TAG_BYTE)) {
-         isRange = compound.getBoolean("BardIsRange");
-         int[] data = compound.getIntArray("BardRangeData");
+      song = !compound.contains("BardSong") ? null : Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("BardSong", "")));
+      if (compound.contains("BardRangeData") && compound.contains("BardIsRange")) {
+         isRange = compound.getBooleanOr("BardIsRange", false);
+         int[] data = compound.getIntArray("BardRangeData").orElse(new int[0]);
          if (data.length > 1) { range = new int[] { data[0], data[1] }; }
          if (data.length > 4) { minPos = new int[] { data[2], data[3], data[4] }; }
          else { maxPos = new int[] { range[0], range[0], range[0] }; }
          if (data.length > 7) { maxPos = new int[] { data[5], data[6], data[7] }; }
          else {maxPos = new int[] { range[1], range[1], range[1] }; }
       }
-      else if (compound.contains("BardMinRange", 3) && compound.contains("BardMaxRange", 3)) {
+      else if (compound.contains("BardMinRange") && compound.contains("BardMaxRange")) {
          isRange = true;
-         range = new int[] { compound.getInt("BardMinRange"), compound.getInt("BardMaxRange") };
+         range = new int[] { compound.getIntOr("BardMinRange", 0), compound.getIntOr("BardMaxRange", 0) };
          minPos = new int[] { range[0], range[0], range[0] };
          maxPos = new int[] { range[1], range[1], range[1] };
       }

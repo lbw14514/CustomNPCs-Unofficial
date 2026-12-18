@@ -28,8 +28,8 @@ public class YDECategory extends YDENode {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = EnumYDEType.CATEGORY;
-        scale = ValueUtil.correctFloat(compound.getFloat("Scale"), 0.1f, 1.0f);
-        categoryId = compound.getInt("CategoryId");
+        scale = ValueUtil.correctFloat(compound.getFloatOr("Scale", 0.0f), 0.1f, 1.0f);
+        categoryId = compound.getIntOr("CategoryId", 0);
     }
 
     @Override

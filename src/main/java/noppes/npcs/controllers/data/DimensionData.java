@@ -25,10 +25,10 @@ public class DimensionData {
     }
 
     public DimensionData(CompoundTag compound) {
-        isLoad = compound.getBoolean("loaded");
-        spawnPos = BlockPos.of(compound.getLong("pos"));
-        spawnAngle = compound.getFloat("angle");
-        dimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getString("id")));
+        isLoad = compound.getBooleanOr("loaded", false);
+        spawnPos = BlockPos.of(compound.getLongOr("pos", 0L));
+        spawnAngle = compound.getFloatOr("angle", 0.0f);
+        dimensionId = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("id", "")));
     }
 
     public CompoundTag save() {

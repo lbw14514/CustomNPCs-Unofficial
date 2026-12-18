@@ -46,10 +46,10 @@ public class AnimationDamageHitbox {
 
     public AnimationDamageHitbox(CompoundTag compound, int i) {
         id = i;
-        ListTag listO = compound.getList("Offset", 5);
-        for (int j = 0; j < 3 && j < listO.size(); j++) { offset[j] = listO.getFloat(j); }
-        ListTag listS = compound.getList("Scale", 5);
-        for (int j = 0; j < 3 && j < listS.size(); j++) { scale[j] = listS.getFloat(j); }
+        ListTag listO = compound.getListOrEmpty("Offset");
+        for (int j = 0; j < 3 && j < listO.size(); j++) { offset[j] = listO.getFloatOr(j, 0.0f); }
+        ListTag listS = compound.getListOrEmpty("Scale");
+        for (int j = 0; j < 3 && j < listS.size(); j++) { scale[j] = listS.getFloatOr(j, 0.0f); }
     }
 
     public AABB getScaledDamageHitbox(LivingEntity entity) {

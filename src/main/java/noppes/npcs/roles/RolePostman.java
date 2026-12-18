@@ -49,7 +49,7 @@ public class RolePostman extends RoleInterface {
     public void load(CompoundTag compound) {
         super.load(compound);
         type = RoleType.MAILMAN;
-        inventory.load(compound.getCompound("PostInv"));
+        inventory.load(compound.getCompoundOrEmpty("PostInv"));
     }
 
     @Override

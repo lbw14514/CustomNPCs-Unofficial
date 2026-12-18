@@ -183,15 +183,15 @@ public class Marcet implements IMarcet, Predicate<EntityNPCInterface> {
     }
 
     public void load(CompoundTag compound) {
-        id = compound.getInt("MarcetID");
-        name = compound.getString("Name");
-        isLimited = compound.getBoolean("IsLimited");
-        showXP = compound.getBoolean("ShowXP");
-        money = compound.getLong("Money");
+        id = compound.getIntOr("MarcetID", 0);
+        name = compound.getStringOr("Name", "");
+        isLimited = compound.getBooleanOr("IsLimited", false);
+        showXP = compound.getBooleanOr("ShowXP", false);
+        money = compound.getLongOr("Money", 0L);
 
         markup.clear();
-        for (int i = 0; i < compound.getList("Markup", 10).size(); i++) {
-            MarkupData md = new MarkupData(compound.getList("Markup", 10).getCompound(i));
+        for (int i = 0; i < compound.getListOrEmpty("Markup").size(); i++) {
+            MarkupData md = new MarkupData(compound.getListOrEmpty("Markup").getCompoundOrEmpty(i));
             markup.put(md.level, md);
         }
         if (markup.isEmpty()) {
@@ -201,18 +201,18 @@ public class Marcet implements IMarcet, Predicate<EntityNPCInterface> {
         }
 
         inventory.clear();
-        for (int i = 0; i < compound.getList("Inventory", 10).size(); i++) {
-            CompoundTag nbt = compound.getList("Inventory", 10).getCompound(i);
-            inventory.put(ItemStack.of(nbt), nbt.getInt("TotalCount"));
+        for (int i = 0; i < compound.getListOrEmpty("Inventory").size(); i++) {
+            CompoundTag nbt = compound.getListOrEmpty("Inventory").getCompoundOrEmpty(i);
+            inventory.put(ItemStack.of(nbt), nbt.getIntOr("TotalCount", 0));
         }
 
         sections.clear();
         Map<Integer, MarcetSection> newSec = new TreeMap<>();
-        if (!compound.contains("Sections", 9) || compound.getList("Sections", 10).isEmpty()) {
+        if (!compound.contains("Sections") || compound.getListOrEmpty("Sections").isEmpty()) {
             newSec.put(0, new MarcetSection(0));
         } else {
-            for (int i = 0; i < compound.getList("Sections", 10).size(); i++) {
-                CompoundTag nbt = compound.getList("Sections", 10).getCompound(i);
+            for (int i = 0; i < compound.getListOrEmpty("Sections").size(); i++) {
+                CompoundTag nbt = compound.getListOrEmpty("Sections").getCompoundOrEmpty(i);
                 MarcetSection ms = MarcetSection.create(nbt);
                 newSec.put(ms.getId(), MarcetSection.create(nbt));
             }
@@ -227,12 +227,12 @@ public class Marcet implements IMarcet, Predicate<EntityNPCInterface> {
         }
         sections.putAll(newSec);
 
-        limitedType = compound.getInt("LimitedType");
-        updateTime = compound.getInt("UpdateTime");
-        lastTime = compound.getLong("LastTime");
-        nextTime = compound.getLong("NextTime");
-        if (compound.contains("NpcLines", 10)) {
-            lines.load(compound.getCompound("NpcLines"));
+        limitedType = compound.getIntOr("LimitedType", 0);
+        updateTime = compound.getIntOr("UpdateTime", 0);
+        lastTime = compound.getLongOr("LastTime", 0L);
+        nextTime = compound.getLongOr("NextTime", 0L);
+        if (compound.contains("NpcLines")) {
+            lines.load(compound.getCompoundOrEmpty("NpcLines"));
         }
     }
 

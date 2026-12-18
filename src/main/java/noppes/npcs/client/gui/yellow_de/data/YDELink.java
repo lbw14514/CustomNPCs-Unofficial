@@ -26,9 +26,9 @@ public class YDELink {
     }
 
     public void load(CompoundTag compound) {
-        type = EnumYDEType.values()[ValueUtil.onlyPositiveInt(compound.getInt("type"), EnumYDEType.values().length)];
-        back = compound.getInt("back");
-        next = compound.getInt("next");
+        type = EnumYDEType.values()[ValueUtil.onlyPositiveInt(compound.getIntOr("type", 0), EnumYDEType.values().length)];
+        back = compound.getIntOr("back", 0);
+        next = compound.getIntOr("next", 0);
     }
 
 }

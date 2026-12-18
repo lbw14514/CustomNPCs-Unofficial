@@ -61,8 +61,8 @@ public class PacketAchievement extends PacketBasic {
       MutableComponent showTitle = Component.empty().append(title);
       MutableComponent showMessage = Component.empty().append(message);
       // has quest
-      if (compound.contains("questID", 3) && compound.getInt("questID") >= 0) {
-         IQuest quest = QuestController.instance.get(compound.getInt("questID"));
+      if (compound.contains("questID") && compound.getIntOr("questID", 0) >= 0) {
+         IQuest quest = QuestController.instance.get(compound.getIntOr("questID", 0));
          if (quest == null) {
             CustomNpcs.debugData.end("Packets");
             return;
@@ -70,16 +70,16 @@ public class PacketAchievement extends PacketBasic {
          showTitle = Component.translatable("quest.name")
                  .append(Component.literal(": "))
                  .append(quest.getTitle());
-         int[] pr = compound.getIntArray("Progress");
-         if (compound.getString("Type").equalsIgnoreCase("craft")) {
-            ItemStack item = ItemStack.of(compound.getCompound("Item"));
+         int[] pr = compound.getIntArray("Progress").orElse(new int[0]);
+         if (compound.getStringOr("Type", "").equalsIgnoreCase("craft")) {
+            ItemStack item = ItemStack.of(compound.getCompoundOrEmpty("Item"));
             showMessage = (MutableComponent) item.getDisplayName();
          } else {
-            showMessage = Component.translatable(compound.getString("TargetName"));
+            showMessage = Component.translatable(compound.getStringOr("TargetName", ""));
          }
          if (pr[0] >= pr[1]) { // is complete
             showMessage.append(Component.literal(" -"));
-            showMessage.append(Component.translatable("quest.task." + compound.getString("Type") + ".0"));
+            showMessage.append(Component.translatable("quest.task." + compound.getStringOr("Type", "") + ".0"));
          } else {
             showMessage.append(Component.literal(" = " + pr[0] + "/" + pr[1]));
          }

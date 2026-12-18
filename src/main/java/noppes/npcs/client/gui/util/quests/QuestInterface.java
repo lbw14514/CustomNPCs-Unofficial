@@ -101,10 +101,10 @@ public class QuestInterface {
    }
 
    public boolean getFound(QuestData data, QuestObjective object) {
-      for (Tag dataNBT : data.extraData.getList("Locations", 10)) {
-         if (object.getTargetName().equalsIgnoreCase(((CompoundTag) dataNBT).getString("Location"))
-                  && ((CompoundTag) dataNBT).getBoolean("Found")
-                  && ((CompoundTag) dataNBT).getInt("ObjectPos") == object.getObjectPos()) {
+      for (Tag dataNBT : data.extraData.getListOrEmpty("Locations")) {
+         if (object.getTargetName().equalsIgnoreCase(((CompoundTag) dataNBT).getStringOr("Location", ""))
+                  && ((CompoundTag) dataNBT).getBooleanOr("Found", false)
+                  && ((CompoundTag) dataNBT).getIntOr("ObjectPos", 0) == object.getObjectPos()) {
             return true;
          }
       }
@@ -279,58 +279,58 @@ public class QuestInterface {
 
    public void load(CompoundTag compound, int idIn) {
       id = idIn;
-      if (compound.contains("QuestTasksColor", 3)) { color = compound.getInt("QuestTasksColor"); }
-      if (!compound.contains("Tasks", 9)) {
+      if (compound.contains("QuestTasksColor")) { color = compound.getIntOr("QuestTasksColor", 0); }
+      if (!compound.contains("Tasks")) {
          List<QuestObjective> oldTasks = new ArrayList<>();
          int i = 0;
-         if (compound.getInt("Type") == 0) {
-            items = new NpcMiscInventory(compound.getCompound("Items").getList("NpcMiscInv", 10).size());
-            items.load(compound.getCompound("Items"));
+         if (compound.getIntOr("Type", 0) == 0) {
+            items = new NpcMiscInventory(compound.getCompoundOrEmpty("Items").getListOrEmpty("NpcMiscInv").size());
+            items.load(compound.getCompoundOrEmpty("Items"));
             for (int j = 0; j < items.getContainerSize(); j++) {
                QuestObjective to = createObjective(id, i++, EnumQuestTask.ITEM);
                to.setItem(items.getItem(j));
-               to.setItemLeave(compound.getBoolean("LeaveItems"));
-               to.setItemIgnoreDamage(compound.getBoolean("IgnoreDamage"));
-               to.setItemIgnoreNBT(compound.getBoolean("IgnoreNBT"));
+               to.setItemLeave(compound.getBooleanOr("LeaveItems", false));
+               to.setItemIgnoreDamage(compound.getBooleanOr("IgnoreDamage", false));
+               to.setItemIgnoreNBT(compound.getBooleanOr("IgnoreNBT", false));
                oldTasks.add(to);
             }
          } // Item
-         else if (compound.getInt("Type") == 1) {
-            HashMap<Integer, Integer> dialogs = NBTTags.getIntegerIntegerMap(compound.getList("QuestDialogs", 10));
+         else if (compound.getIntOr("Type", 0) == 1) {
+            HashMap<Integer, Integer> dialogs = NBTTags.getIntegerIntegerMap(compound.getListOrEmpty("QuestDialogs"));
             for (int dId : dialogs.values()) {
                QuestObjective to = createObjective(id, i++, EnumQuestTask.DIALOG);
                to.setTargetID(dId); // DialogID
                oldTasks.add(to);
             }
          } // Dialogs
-         else if (compound.getInt("Type") == 2 || compound.getInt("Type") == 4) {
-            TreeMap<String, Integer> targets = new TreeMap<>(NBTTags.getStringIntegerMap(compound.getList("QuestDialogs", 10)));
+         else if (compound.getIntOr("Type", 0) == 2 || compound.getIntOr("Type", 0) == 4) {
+            TreeMap<String, Integer> targets = new TreeMap<>(NBTTags.getStringIntegerMap(compound.getListOrEmpty("QuestDialogs")));
             for (String name : targets.keySet()) {
-               QuestObjective to = createObjective(id, i++, EnumQuestTask.values()[compound.getInt("Type")]);
+               QuestObjective to = createObjective(id, i++, EnumQuestTask.values()[compound.getIntOr("Type", 0)]);
                to.setTargetName(name);
                to.setMaxProgress(targets.get(name));
                oldTasks.add(to);
             }
          } // Kill or Area Kill
-         else if (compound.getInt("Type") == 3) {
-            if (compound.contains("QuestLocation", 8)) {
+         else if (compound.getIntOr("Type", 0) == 3) {
+            if (compound.contains("QuestLocation")) {
                QuestObjective t0 = createObjective(id, i++, EnumQuestTask.LOCATION);
-               t0.setTargetName(compound.getString("QuestLocation"));
+               t0.setTargetName(compound.getStringOr("QuestLocation", ""));
                oldTasks.add(t0);
             }
-            if (compound.contains("QuestLocation2", 8)) {
+            if (compound.contains("QuestLocation2")) {
                QuestObjective t1 = createObjective(id, i++, EnumQuestTask.LOCATION);
-               t1.setTargetName(compound.getString("QuestLocation2"));
+               t1.setTargetName(compound.getStringOr("QuestLocation2", ""));
                oldTasks.add(t1);
             }
-            if (compound.contains("QuestLocation3", 8)) {
+            if (compound.contains("QuestLocation3")) {
                QuestObjective t2 = createObjective(id, i, EnumQuestTask.LOCATION);
-               t2.setTargetName(compound.getString("QuestLocation3"));
+               t2.setTargetName(compound.getStringOr("QuestLocation3", ""));
                oldTasks.add(t2);
             }
          } // Location
          else {
-            TreeMap<String, Integer> manuals = new TreeMap<>(NBTTags.getStringIntegerMap(compound.getList("QuestManual", 10)));
+            TreeMap<String, Integer> manuals = new TreeMap<>(NBTTags.getStringIntegerMap(compound.getListOrEmpty("QuestManual")));
             for (String name : manuals.keySet()) {
                QuestObjective to = createObjective(id, i++, EnumQuestTask.MANUAL);
                to.setTargetName(name);
@@ -341,11 +341,11 @@ public class QuestInterface {
          tasks = oldTasks.toArray(new QuestObjective[Math.min(oldTasks.size(), 9)]);
       } // Old versions
       else {
-         tasks = new QuestObjective[compound.getList("Tasks", 10).size()];
+         tasks = new QuestObjective[compound.getListOrEmpty("Tasks").size()];
          Map<Integer, ItemStack> stacks = new TreeMap<>();
-         for (int i = 0; i < compound.getList("Tasks", 10).size(); i++) {
+         for (int i = 0; i < compound.getListOrEmpty("Tasks").size(); i++) {
             QuestObjective to = createObjective(id, i, EnumQuestTask.ITEM);
-            to.load(compound.getList("Tasks", 10).getCompound(i));
+            to.load(compound.getListOrEmpty("Tasks").getCompoundOrEmpty(i));
             if ((to.getEnumType() == EnumQuestTask.ITEM || to.getEnumType() == EnumQuestTask.CRAFT) && !to.getItemStack().isEmpty()) { stacks.put(i, to.getItemStack()); }
             else { stacks.put(i, ItemStack.EMPTY); }
             tasks[i] = to;
@@ -388,18 +388,18 @@ public class QuestInterface {
             dataNBT.putString("Location", to.getTargetName());
             dataNBT.putBoolean("Found", true);
             dataNBT.putInt("ObjectPos", to.getObjectPos());
-            if (data.extraData.getList("Locations", 10).isEmpty()) {
+            if (data.extraData.getListOrEmpty("Locations").isEmpty()) {
                ListTag list = new ListTag();
                list.add(dataNBT);
                data.extraData.put("Locations", list);
                return true;
             }
             boolean found = false;
-            for (int i = 0; i < data.extraData.getList("Locations", 10).size(); i++) {
-               CompoundTag dataLoc = data.extraData.getList("Locations", 10).getCompound(i);
-               if (location.equalsIgnoreCase(dataLoc.getString("Location"))) {
-                  if (!dataLoc.getBoolean("Found")) {
-                     data.extraData.getList("Locations", 10).getCompound(i).putBoolean("Found", true);
+            for (int i = 0; i < data.extraData.getListOrEmpty("Locations").size(); i++) {
+               CompoundTag dataLoc = data.extraData.getListOrEmpty("Locations").getCompoundOrEmpty(i);
+               if (location.equalsIgnoreCase(dataLoc.getStringOr("Location", ""))) {
+                  if (!dataLoc.getBooleanOr("Found", false)) {
+                     data.extraData.getListOrEmpty("Locations").getCompoundOrEmpty(i).putBoolean("Found", true);
                   }
                   else { return false; }
                   found = true;
@@ -407,7 +407,7 @@ public class QuestInterface {
                }
             }
             if (!found) {
-               data.extraData.getList("Locations", 10).add(dataNBT);
+               data.extraData.getListOrEmpty("Locations").add(dataNBT);
                return true;
             }
          }

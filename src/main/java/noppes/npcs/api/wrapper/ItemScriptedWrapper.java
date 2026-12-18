@@ -94,11 +94,11 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
 
    public void setScriptNBT(CompoundTag compound) {
       if (compound.contains("Scripts")) {
-         scripts = NBTTags.getScript(compound.getList("Scripts", 10), this);
-         scriptLanguage = compound.getString("ScriptLanguage");
-         enabled = compound.getBoolean("ScriptEnabled");
+         scripts = NBTTags.getScript(compound.getListOrEmpty("Scripts"), this);
+         scriptLanguage = compound.getStringOr("ScriptLanguage", "");
+         enabled = compound.getBooleanOr("ScriptEnabled", false);
          if (compound.contains("ScriptTexture")) {
-            texture = Identifier.tryParse(compound.getString("ScriptTexture"));
+            texture = Identifier.tryParse(compound.getStringOr("ScriptTexture", ""));
          }
       }
    }
@@ -107,14 +107,14 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
    public void setMCNbt(CompoundTag compound) {
       super.setMCNbt(compound);
       setScriptNBT(compound);
-      durabilityShow = compound.getBoolean("DurabilityShow");
-      durabilityValue = compound.getFloat("DurabilityValue");
+      durabilityShow = compound.getBooleanOr("DurabilityShow", false);
+      durabilityValue = compound.getFloatOr("DurabilityValue", 0.0f);
       if (compound.contains("DurabilityColor")) {
-         durabilityColor = compound.getInt("DurabilityColor");
+         durabilityColor = compound.getIntOr("DurabilityColor", 0);
       }
 
-      itemColor = compound.getInt("ItemColor");
-      stackSize = compound.getInt("MaxStackSize");
+      itemColor = compound.getIntOr("ItemColor", 0);
+      stackSize = compound.getIntOr("MaxStackSize", 0);
    }
 
    @Override
@@ -325,7 +325,7 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
    public void loadScriptData() {
       CompoundTag c = item.getTag();
       if (c != null) {
-         setScriptNBT(c.getCompound("ScriptedData"));
+         setScriptNBT(c.getCompoundOrEmpty("ScriptedData"));
       }
    }
 

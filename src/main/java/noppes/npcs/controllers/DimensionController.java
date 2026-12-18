@@ -39,9 +39,9 @@ public class DimensionController {
     public static void load(CompoundTag compound) {
         if (compound == null) { return; }
         data.clear();
-        for (int i = 0; i < compound.getList("Data", 10).size(); i++) {
-            CompoundTag nbt = compound.getList("Data", 10).getCompound(i);
-            data.put(nbt.getString("id"), new DimensionData(nbt));
+        for (int i = 0; i < compound.getListOrEmpty("Data").size(); i++) {
+            CompoundTag nbt = compound.getListOrEmpty("Data").getCompoundOrEmpty(i);
+            data.put(nbt.getStringOr("id", ""), new DimensionData(nbt));
         }
         if (Minecraft.getInstance().screen instanceof IDimensionGetter gui) { gui.resetDimension(); }
     }

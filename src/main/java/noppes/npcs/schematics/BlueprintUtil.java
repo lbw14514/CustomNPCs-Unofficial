@@ -68,15 +68,15 @@ public class BlueprintUtil {
    }
 
    public static Blueprint readBlueprintFromNBT(CompoundTag tag) {
-      byte version = tag.getByte("version");
+      byte version = tag.getByteOr("version", (byte) 0);
       if (version != 1) {
          return null;
       } else {
-         short sizeX = tag.getShort("size_x");
-         short sizeY = tag.getShort("size_y");
-         short sizeZ = tag.getShort("size_z");
+         short sizeX = tag.getShortOr("size_x", (short) 0);
+         short sizeY = tag.getShortOr("size_y", (short) 0);
+         short sizeZ = tag.getShortOr("size_z", (short) 0);
          List<String> requiredMods = new ArrayList<>();
-         ListTag modsList = tag.getList("required_mods", 8);
+         ListTag modsList = tag.getListOrEmpty("required_mods");
          short modListSize = (short)modsList.size();
 
          for(int i = 0; i < modListSize; ++i) {
@@ -90,32 +90,32 @@ public class BlueprintUtil {
             }
          }
 
-         ListTag paletteTag = tag.getList("palette", 10);
+         ListTag paletteTag = tag.getListOrEmpty("palette");
          short paletteSize = (short)paletteTag.size();
          BlockState[] palette = new BlockState[paletteSize];
 
          for(short i = 0; i < palette.length; ++i) {
-            palette[i] = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), paletteTag.getCompound(i));
+            palette[i] = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), paletteTag.getCompoundOrEmpty(i));
          }
 
-         short[][][] blocks = convertSaveDataToBlocks(tag.getIntArray("blocks"), sizeX, sizeY, sizeZ);
-         ListTag teTag = tag.getList("tile_entities", 10);
+         short[][][] blocks = convertSaveDataToBlocks(tag.getIntArray("blocks").orElse(new int[0]), sizeX, sizeY, sizeZ);
+         ListTag teTag = tag.getListOrEmpty("tile_entities");
          CompoundTag[] tileEntities = new CompoundTag[teTag.size()];
 
          for(short i = 0; i < tileEntities.length; ++i) {
-            tileEntities[i] = teTag.getCompound(i);
+            tileEntities[i] = teTag.getCompoundOrEmpty(i);
          }
 
          Blueprint schem = new Blueprint(sizeX, sizeY, sizeZ, paletteSize, palette, blocks, tileEntities, requiredMods);
-         if (tag.contains("name", 8)) { schem.setName(tag.getString("name")); }
-         if (tag.contains("Name", 8)) { schem.setName(tag.getString("Name")); }
+         if (tag.contains("name")) { schem.setName(tag.getStringOr("name", "")); }
+         if (tag.contains("Name")) { schem.setName(tag.getStringOr("Name", "")); }
 
          if (tag.contains("architects")) {
-            ListTag architectsTag = tag.getList("architects", 8);
+            ListTag architectsTag = tag.getListOrEmpty("architects");
             String[] architects = new String[architectsTag.size()];
 
             for(int i = 0; i < architectsTag.size(); ++i) {
-               architects[i] = architectsTag.getString(i);
+               architects[i] = architectsTag.getStringOr(i, "");
             }
 
             schem.setArchitects(architects);

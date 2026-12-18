@@ -25,10 +25,10 @@ public class TileCopy extends BlockEntity {
 
    public void load(@NotNull CompoundTag compound) {
       super.load(compound);
-      this.length = compound.getShort("Length");
-      this.width = compound.getShort("Width");
-      this.height = compound.getShort("Height");
-      this.name = compound.getString("Name");
+      this.length = compound.getShortOr("Length", (short) 0);
+      this.width = compound.getShortOr("Width", (short) 0);
+      this.height = compound.getShortOr("Height", (short) 0);
+      this.name = compound.getStringOr("Name", "");
    }
 
    public void saveAdditional(CompoundTag compound) {
@@ -40,9 +40,9 @@ public class TileCopy extends BlockEntity {
    }
 
    public void handleUpdateTag(CompoundTag compound) {
-      this.length = compound.getShort("Length");
-      this.width = compound.getShort("Width");
-      this.height = compound.getShort("Height");
+      this.length = compound.getShortOr("Length", (short) 0);
+      this.width = compound.getShortOr("Width", (short) 0);
+      this.height = compound.getShortOr("Height", (short) 0);
    }
 
    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {

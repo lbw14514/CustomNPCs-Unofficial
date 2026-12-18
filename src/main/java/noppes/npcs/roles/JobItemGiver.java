@@ -59,16 +59,16 @@ public class JobItemGiver extends JobInterface implements IJobItemGiver {
    public void load(CompoundTag compound) {
       super.load(compound);
       type = JobType.ITEM_GIVER;
-      itemGiverId = compound.getInt("ItemGiverId");
-      cooldownType = compound.getInt("igCooldownType");
-      givingMethod = compound.getInt("igGivingMethod");
-      cooldown = compound.getInt("igCooldown");
-      lines = NBTTags.getStringList(compound.getList("igLines", 10));
-      inventory.load(compound.getCompound("igJobInventory"));
+      itemGiverId = compound.getIntOr("ItemGiverId", 0);
+      cooldownType = compound.getIntOr("igCooldownType", 0);
+      givingMethod = compound.getIntOr("igGivingMethod", 0);
+      cooldown = compound.getIntOr("igCooldown", 0);
+      lines = NBTTags.getStringList(compound.getListOrEmpty("igLines"));
+      inventory.load(compound.getCompoundOrEmpty("igJobInventory"));
       if (itemGiverId == 0 && GlobalDataController.instance != null) {
          itemGiverId = GlobalDataController.instance.incrementItemGiverId();
       }
-      availability.load(compound.getCompound("igAvailability"));
+      availability.load(compound.getCompoundOrEmpty("igAvailability"));
    }
 
    private boolean giveItems(Player player) {

@@ -21,7 +21,7 @@ public class ItemNpcBlock extends BlockItem {
 
    @Override
    public void initializeClient(@Nonnull Consumer<IClientItemExtensions> consumer) {
-      if (CustomBlocks.registryNbt != null && CustomBlocks.registryNbt.getByte("BlockType") == (byte) 5) {
+      if (CustomBlocks.registryNbt != null && CustomBlocks.registryNbt.getByteOr("BlockType", (byte) 0) == (byte) 5) {
          consumer.accept(CustomTileEntityItemStackRenderer.itemPortalRenderProperties);
       }
       else { consumer.accept(CustomTileEntityItemStackRenderer.itemRenderProperties); }

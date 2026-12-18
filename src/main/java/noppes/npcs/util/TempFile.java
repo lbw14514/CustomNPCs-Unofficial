@@ -184,13 +184,13 @@ public class TempFile {
     }
 
     public void setTitle(CompoundTag nbt) {
-        name = nbt.getString("name");
-        fileType = nbt.getInt("filetype");
-        saveType = nbt.getInt("savetype");
-        size = nbt.getLong("size");
+        name = nbt.getStringOr("name", "");
+        fileType = nbt.getIntOr("filetype", 0);
+        saveType = nbt.getIntOr("savetype", 0);
+        size = nbt.getLongOr("size", 0L);
         data.clear();
         lastLoad = 0L;
-        for (int i = 0; i < nbt.getInt("parts"); i++) { data.put(i, ""); }
+        for (int i = 0; i < nbt.getIntOr("parts", 0); i++) { data.put(i, ""); }
     }
 
 }
