@@ -35,7 +35,7 @@ public class SubGuiNpcBiomes extends GuiBasic implements ICustomScrollListener {
       if (availableBiomes == null) { availableBiomes = addScroll(0).setSize(140, 180); }
       if (spawningBiomes == null) { spawningBiomes = addScroll(1).setSize(140, 180); }
       List<Component> biomes = new ArrayList<>();
-      Registry<Biome> biomeRegistry = player.level().registryAccess().registryOrThrow(Registries.BIOME);
+      Registry<Biome> biomeRegistry = player.level().registryAccess().lookupOrThrow(Registries.BIOME);
       for (Biome base : biomeRegistry) {
          Identifier registryName = biomeRegistry.getKey(base);
          if (registryName != null && !data.biomes.contains(registryName)) { biomes.add(Component.translatable(registryName.toString())); }
@@ -82,7 +82,7 @@ public class SubGuiNpcBiomes extends GuiBasic implements ICustomScrollListener {
          }
          case 3: {
             data.biomes.clear();
-            Registry<Biome> biomeRegistry = player.level().registryAccess().registryOrThrow(Registries.BIOME);
+            Registry<Biome> biomeRegistry = player.level().registryAccess().lookupOrThrow(Registries.BIOME);
             for (Biome base : biomeRegistry) {
                if (base != null) {
                   data.biomes.add(biomeRegistry.getKey(base));

@@ -50,14 +50,14 @@ public class NPCSpawning {
    // Is called when the world has the ability to summon an entity
    public static void performLevelGenSpawning(ServerLevelAccessor level, Biome biome, int x, int z, RandomSource rand) {
       if (!(biome.getMobSettings().getCreatureProbability() >= 1.0F) && !(biome.getMobSettings().getCreatureProbability() < 0.0F) &&
-              SpawnController.instance.hasSpawnList(level.registryAccess().registryOrThrow(Registries.BIOME).getKey(biome))) {
+              SpawnController.instance.hasSpawnList(level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome))) {
          int tries = 0;
          while(rand.nextFloat() < biome.getMobSettings().getCreatureProbability()) {
             ++tries;
             if (tries > 20) {
                break;
             }
-            SpawnData data = SpawnController.instance.getRandomSpawnData(level.registryAccess().registryOrThrow(Registries.BIOME).getKey(biome));
+            SpawnData data = SpawnController.instance.getRandomSpawnData(level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome));
             int size = 16;
             int j1 = x + rand.nextInt(size);
             int k1 = z + rand.nextInt(size);
@@ -92,7 +92,7 @@ public class NPCSpawning {
             if (levelchunk == null) { break; }
             ChunkPos pos = levelchunk.getPos();
             Biome biome = level.getBiome(pos.getWorldPosition()).value();
-            if (SpawnController.instance.hasSpawnList(level.registryAccess().registryOrThrow(Registries.BIOME).getKey(biome))) {
+            if (SpawnController.instance.hasSpawnList(level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome))) {
                AABB bb = new AABB(pos.getMinBlockX(), 0.0D, pos.getMinBlockZ(), pos.getMaxBlockX(), (level.getMaxY() + 1), pos.getMaxBlockZ());
                List<Entity> entities = Lists.newArrayList();
                sectionManager.getEntities(EntityType.PLAYER, bb.inflate(4.0D), (e) -> {
@@ -122,7 +122,7 @@ public class NPCSpawning {
          int x = j1 + (level.getRandom().nextInt(b1) - level.getRandom().nextInt(b1));
          int z = l1 + (level.getRandom().nextInt(b1) - level.getRandom().nextInt(b1));
          BlockPos pos = new BlockPos(x, k1, z);
-         Identifier name = level.registryAccess().registryOrThrow(Registries.BIOME).getKey(level.getBiome(pos).value());
+         Identifier name = level.registryAccess().lookupOrThrow(Registries.BIOME).getKey(level.getBiome(pos).value());
          SpawnData data = SpawnController.instance.getRandomSpawnData(name);
          if (data != null && !data.getCompound().isEmpty() && canCreatureTypeSpawnAtLocation(data, level, pos)) {
             spawnData(data, level, pos);

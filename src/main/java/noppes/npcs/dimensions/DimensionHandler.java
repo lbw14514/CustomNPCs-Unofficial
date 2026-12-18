@@ -201,7 +201,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         try {
             /*
             RegistryAccess registryAccess = server.registryAccess();
-            Registry<DimensionType> dimTypeReg = registryAccess.registryOrThrow(Registries.DIMENSION_TYPE);
+            Registry<DimensionType> dimTypeReg = registryAccess.lookupOrThrow(Registries.DIMENSION_TYPE);
             Holder<DimensionType> dimType = dimTypeReg.getHolderOrThrow(
                     ResourceKey.create(Registries.DIMENSION_TYPE, Identifier.parse("overworld")));
 
@@ -246,17 +246,17 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         String type = info.getMCGeneratorType();
         if ("flat".equalsIgnoreCase(type)) {
             return new FlatLevelSource(FlatLevelGeneratorSettings.getDefault(
-                    registryAccess.registryOrThrow(Registries.BIOME),
-                    registryAccess.registryOrThrow(Registries.STRUCTURE_SET)));
+                    registryAccess.lookupOrThrow(Registries.BIOME),
+                    registryAccess.lookupOrThrow(Registries.STRUCTURE_SET)));
         }
         // Default to overworld-like noise generation
-        Registry<LevelStem> stemReg = registryAccess.registryOrThrow(Registries.LEVEL_STEM);
+        Registry<LevelStem> stemReg = registryAccess.lookupOrThrow(Registries.LEVEL_STEM);
         LevelStem overworldStem = stemReg.get(LevelStem.OVERWORLD);
         if (overworldStem != null) return overworldStem.generator();
 
         return new NoiseBasedChunkGenerator(
                 MultiNoiseBiomeSource.Preset.OVERWORLD.source(registryAccess.lookupOrThrow(Registries.BIOME)),
-                registryAccess.registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD)
+                registryAccess.lookupOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD)
         );
         /**/
         return null;

@@ -53,7 +53,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
 
     public static @Nonnull NpcEntityDamageSource create(String name, Entity source) {
         return new NpcEntityDamageSource(cashDamages.getOrDefault(name,
-                source.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(
+                source.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(
                         ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name)))), source);
     }
 
@@ -151,7 +151,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
     public void setType(String damageType) {
         if (damageType == null || damageType.isEmpty()) { damageType = "npc"; }
         ResourceKey<DamageType> resourceKey = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, damageType));
-        type = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(resourceKey);
+        type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(resourceKey);
     }
 
 }
