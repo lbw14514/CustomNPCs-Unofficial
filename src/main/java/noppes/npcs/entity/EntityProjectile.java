@@ -107,17 +107,19 @@ public class EntityProjectile extends ThrowableProjectile {
       super((EntityType<? extends ThrowableProjectile>) type, levelIn);
    }
 
-   protected void defineSynchedData() {
-      entityData.define(ItemStackThrown, ItemStack.EMPTY);
-      entityData.define(Velocity, 10);
-      entityData.define(Size, 10);
-      entityData.define(Particle, 0);
-      entityData.define(Gravity, false);
-      entityData.define(Glows, false);
-      entityData.define(Arrow, false);
-      entityData.define(Is3d, false);
-      entityData.define(Rotating, false);
-      entityData.define(Sticks, false);
+   @Override
+   protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+      super.defineSynchedData(builder);
+      builder.define(ItemStackThrown, ItemStack.EMPTY);
+      builder.define(Velocity, 10);
+      builder.define(Size, 10);
+      builder.define(Particle, 0);
+      builder.define(Gravity, false);
+      builder.define(Glows, false);
+      builder.define(Arrow, false);
+      builder.define(Is3d, false);
+      builder.define(Rotating, false);
+      builder.define(Sticks, false);
    }
 
    @OnlyIn(Dist.CLIENT)
@@ -134,7 +136,7 @@ public class EntityProjectile extends ThrowableProjectile {
       setThrownItem(item);
       entityData.set(Arrow, getItem() == Items.ARROW);
       if (limbSwingAmountEntityLiving != null) {
-         moveTo(limbSwingAmountEntityLiving.getX(), limbSwingAmountEntityLiving.getY() + (double)limbSwingAmountEntityLiving.getEyeHeight(), limbSwingAmountEntityLiving.getZ(), limbSwingAmountEntityLiving.getYRot(), limbSwingAmountEntityLiving.getXRot());
+         snapTo(limbSwingAmountEntityLiving.getX(), limbSwingAmountEntityLiving.getY() + (double)limbSwingAmountEntityLiving.getEyeHeight(), limbSwingAmountEntityLiving.getZ(), limbSwingAmountEntityLiving.getYRot(), limbSwingAmountEntityLiving.getXRot());
       }
       double posX = getX() - (double)(Mth.cos(getYRot() / 180.0F * 3.1415927F) * 0.1F);
       double posY = getY() - 0.10000000149011612D;
@@ -158,7 +160,7 @@ public class EntityProjectile extends ThrowableProjectile {
    }
 
    public @NotNull EntityDimensions getDimensions(@NotNull Pose pose) {
-      return new EntityDimensions((float)getSize() / 10.0F, (float)getSize() / 10.0F, false);
+      return EntityDimensions.scalable((float)getSize() / 10.0F, (float)getSize() / 10.0F);
    }
 
    public void shoot(double par1, double par3, double par5, float par7, float par8) {
@@ -179,7 +181,7 @@ public class EntityProjectile extends ThrowableProjectile {
    }
 
    public float getAngleForXYZ(double ignoredVarX, double varY, double ignoredVarZ, float horizontalDist, boolean arc) {
-      float g = getGravity();
+      float g = (float) getGravity();
       float var1 = getSpeed() * getSpeed();
       float var2 = g * horizontalDist;
       float var3 = (float)((double)(g * horizontalDist * horizontalDist) + 2.0D * varY * (double)var1);
@@ -281,7 +283,6 @@ public class EntityProjectile extends ThrowableProjectile {
          }
          setDeltaMovement(motion);
          setPos(nextPos.x, nextPos.y, nextPos.z);
-         checkInsideBlocks();
       }
    }
 
@@ -335,7 +336,10 @@ public class EntityProjectile extends ThrowableProjectile {
          Entity e = ((EntityHitResult)movingObjectPosition).getEntity();
          float d = damage;
          if (d == 0.0F) { d = 0.001F; }
-         if (e.hurt(damageSources().thrown(this, getOwner()), d)) {
+         float healthBefore = e instanceof LivingEntity beforeEntity ? beforeEntity.getHealth() : 0.0F;
+         e.hurt(damageSources().thrown(this, getOwner()), d);
+         boolean hurtSuccess = !(e instanceof LivingEntity afterEntity) || afterEntity.getHealth() < healthBefore || !afterEntity.isAlive();
+         if (hurtSuccess) {
             if (e instanceof LivingEntity entityLiving) {
                if (!level().isClientSide() && (isArrow() || sticksToWalls())) {
                   entityLiving.setArrowCount(entityLiving.getArrowCount() + 1);
@@ -357,7 +361,7 @@ public class EntityProjectile extends ThrowableProjectile {
                level().levelEvent(null, 2001, e.blockPosition(), Block.getId(((BlockItem)getItem()).getBlock().defaultBlockState()));
             } else if (!isArrow() && !sticksToWalls()) {
                for(int i = 0; i < 8; ++i) {
-                  level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItemDisplay()), getX(), getY(), getZ(), random.nextGaussian() * 0.15D, random.nextGaussian() * 0.2D, random.nextGaussian() * 0.15D);
+                  level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItemDisplay().getItem()), getX(), getY(), getZ(), random.nextGaussian() * 0.15D, random.nextGaussian() * 0.2D, random.nextGaussian() * 0.15D);
                }
             }
 
@@ -380,7 +384,7 @@ public class EntityProjectile extends ThrowableProjectile {
             level().levelEvent(null, 2001, blockPosition(), Block.getId(((BlockItem)getItem()).getBlock().defaultBlockState()));
          } else {
             for(int i = 0; i < 8; ++i) {
-               level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItemDisplay()), getX(), getY(), getZ(), random.nextGaussian() * 0.15D, random.nextGaussian() * 0.2D, random.nextGaussian() * 0.15D);
+               level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItemDisplay().getItem()), getX(), getY(), getZ(), random.nextGaussian() * 0.15D, random.nextGaussian() * 0.2D, random.nextGaussian() * 0.15D);
             }
          }
       }
@@ -394,10 +398,10 @@ public class EntityProjectile extends ThrowableProjectile {
          inGround = true;
          arrowShake = 7;
          if (!hasGravity()) { entityData.set(Gravity, true); }
-         if (inBlock != null) { inBlock.entityInside(level(), tilePos, this); }
+         // 26.1 entityInside 需要 InsideBlockEffectApplier 这里暂不触发方块内部效果 待按新实体运动流程补回
       }
       if (explosiveRadius > 0) {
-         boolean terrainDamage = level().getGameRules().getBooleanOr(GameRules.RULE_MOBGRIEFING, false) && explosiveDamage;
+         boolean terrainDamage = Boolean.TRUE.equals(level().getGameRules().get(GameRules.MOB_GRIEFING)) && explosiveDamage;
          level().explode(getOwner() == null ? this : getOwner(), getX(), getY(), getZ(), (float)explosiveRadius, effect == 666, terrainDamage ? ExplosionInteraction.TNT : ExplosionInteraction.NONE);
          if (effect != 0) {
             AABB axisAlignedBB = getBoundingBox().inflate(explosiveRadius * 2.0D, explosiveRadius * 2.0D, explosiveRadius * 2.0D);
@@ -428,7 +432,7 @@ public class EntityProjectile extends ThrowableProjectile {
       compound.putBoolean("inGround", inGround);
       compound.putBoolean("isArrow", isArrow());
       Vec3 m = getDeltaMovement();
-      compound.put("direction", newDoubleList(m.x, m.y, m.z));
+      net.minecraft.nbt.ListTag directionList = new net.minecraft.nbt.ListTag(); directionList.add(net.minecraft.nbt.DoubleTag.valueOf(m.x)); directionList.add(net.minecraft.nbt.DoubleTag.valueOf(m.y)); directionList.add(net.minecraft.nbt.DoubleTag.valueOf(m.z)); compound.put("direction", directionList);
       compound.putBoolean("canBePickedUp", canBePickedUp);
       if ((throwerName == null || throwerName.isEmpty()) && thrower != null && thrower instanceof Player) {
          throwerName = thrower.getUUID().toString();
