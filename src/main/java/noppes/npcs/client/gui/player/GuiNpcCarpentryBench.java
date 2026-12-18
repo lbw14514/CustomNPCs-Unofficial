@@ -71,11 +71,11 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
       extractBackground(graphics, mouseX, mouseY, partialTicks);
       if (recipeBookComponent.isVisible() && widthTooNarrow) {
          renderBg(graphics, partialTicks, mouseX, mouseY);
-         recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
+         recipeBookComponent.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
       else {
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
+         recipeBookComponent.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          recipeBookComponent.renderGhostRecipe(graphics, guiLeft, guiTop, false, partialTicks);
       }
       renderTooltip(graphics, mouseX, mouseY);

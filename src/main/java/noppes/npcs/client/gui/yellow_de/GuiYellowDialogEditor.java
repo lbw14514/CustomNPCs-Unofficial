@@ -472,9 +472,9 @@ public class GuiYellowDialogEditor extends GuiBasic
         hovered = null;
             matrixStack.pushPose();
             GuiLabel label = getLabel(0);
-            if (label != null) { label.render(graphics, mouseX, mouseY, partialTicks); }
+            if (label != null) { label.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
             GuiTextFieldNop textField = getTextField(0);
-            if (textField != null) { textField.render(graphics, mouseX, mouseY, partialTicks); }
+            if (textField != null) { textField.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
             matrixStack.translate(centerU, centerV, 0.0f);
             matrixStack.scale(catScale, catScale, catScale);
             for (IComponentGui component : new ArrayList<>(wrapper.components)) {
@@ -487,7 +487,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             matrixStack.pushPose();
             if (hasSubGui()) {
                 matrixStack.translate(0.0F, 0.0F, 60.0F);
-                wrapper.subgui.render(graphics, mouseX, mouseY, partialTicks);
+                wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
                 matrixStack.translate(0.0F, 0.0F, -60.0F);
             }
             else {

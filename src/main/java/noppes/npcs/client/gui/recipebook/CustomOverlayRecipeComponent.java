@@ -145,7 +145,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
                     MAX_ROW, 32, 32, 82, 208);
             LegacyRenderCompat.noop();
             // recipes
-            for(OverlayRecipeButton recipeButton : recipeButtons) { recipeButton.render(graphics, mouseX, mouseY, partialTicks); }
+            for(OverlayRecipeButton recipeButton : recipeButtons) { recipeButton.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
             matrixStack.popPose();
         }
     }

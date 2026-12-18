@@ -197,12 +197,12 @@ public class GuiQuestModern
         GuiButtonNop button = getButton(0);
         if (button != null) {
             button.setY(topToFactionBottom);
-            button.render(graphics, mouseX, mouseY, partialTicks);
+            button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         button = getButton(1);
         if (button != null) {
             button.setY(topToFactionBottom);
-            button.render(graphics, mouseX, mouseY, partialTicks);
+            button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
 
         Component reject = Component.translatable("questgui.reject");

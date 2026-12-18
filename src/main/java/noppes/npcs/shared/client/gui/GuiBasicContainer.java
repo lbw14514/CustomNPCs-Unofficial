@@ -442,7 +442,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          menu.slots.addAll(slots);
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);
-         wrapper.subgui.render(graphics, mouseX, mouseY, partialTicks);
+         wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          graphics.pose().popMatrix();
       }
       else { renderTooltip(graphics, mouseX, mouseY); }

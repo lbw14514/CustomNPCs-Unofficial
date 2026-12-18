@@ -108,7 +108,7 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
       }
       String s = role.currentExp + "\\" + role.getMaxExp();
       graphics.text(minecraft.font, s, guiLeft + imageWidth / 2 - minecraft.font.width(s) / 2, guiTop + 10, CustomNpcResourceListener.DefaultTextColor);
-      for (GuiTalent talent : talents.values()) { talent.render(graphics, mouseX, mouseY, partialTicks); }
+      for (GuiTalent talent : talents.values()) { talent.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
    }
 
    private void addTalent(int i, EnumCompanionTalent talent) {

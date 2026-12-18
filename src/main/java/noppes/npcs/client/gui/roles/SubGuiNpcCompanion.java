@@ -92,7 +92,7 @@ public class SubGuiNpcCompanion extends GuiNPCInterface2
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      for (GuiNpcCompanionTalents.GuiTalent talent : new ArrayList<>(talents)) { talent.render(graphics, mouseX, mouseY, partialTicks); }
+      for (GuiNpcCompanionTalents.GuiTalent talent : new ArrayList<>(talents)) { talent.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
    }
 
    @Override

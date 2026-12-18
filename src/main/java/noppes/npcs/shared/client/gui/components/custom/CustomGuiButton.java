@@ -85,7 +85,7 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
       if (component.getTexture().equals("textures/gui/widgets.png")) { i = !active ? 0 : (isHovered ? 2 : 1); }
       else { i = isHovered ? 1 : 0; }
       background.textureY = component.getTextureY() + i * component.getTextureHoverOffset();
-      background.render(graphics, mouseX - getX(), mouseY - getY(), partialTicks);
+      background.extractRenderState(graphics,  - getX(), mouseY - getY(), partialTicks);
       renderLabel(graphics);
       if (!component.getDisplayItem().isEmpty()) {
          GuiBasic.renderStackInGUI(graphics, component.getDisplayItem().getMCItemStack(),

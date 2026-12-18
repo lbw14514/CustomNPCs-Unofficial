@@ -173,9 +173,9 @@ public class CustomGuiAssetsSelector
    protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
-      label.render(graphics, mouseX, mouseY, partialTicks);
-      folders.render(graphics, mouseX, mouseY, partialTicks);
-      items.render(graphics, mouseX, mouseY, partialTicks);
+      label.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+      folders.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+      items.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    public boolean mouseScrolled(double mouseX, double mouseY, double mouseScrolled) {

@@ -59,7 +59,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       posestack.translate((float)comps.x, (float)comps.y, 10.0F);
       LegacyRenderCompat.noop();
       if (canScroll()) {
-         scrollbar.render(graphics, mouseX, mouseY, partialTicks);
+         scrollbar.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          if (isScrolling) {
             if (((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0) {
                scrollPercentage = ValueUtil.correctInt((mouseY - 7) * 100 / scrollMaxHeight, 0, 100);
@@ -73,7 +73,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
          }
 
          button.setY(1 + scrollPercentage * scrollMaxHeight / 100);
-         button.render(graphics, mouseX, mouseY, partialTicks);
+         button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          setScrollAmount(scrollPercentage * (maxSize - comps.height) / 100);
          matrixStack.translate(0.0F, (float)(-comps.scrollAmount), 0.0F);
          for (ICustomGuiComponent component : comps.getComponents()) {

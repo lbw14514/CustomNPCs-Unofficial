@@ -81,9 +81,9 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       posestack.translate((float) getGuiLeft(), (float) getGuiTop(), 0.0F);
       LegacyRenderCompat.noop();
       matrixStack.pushPose();
-      if (background != null) { background.render(graphics, mouseX, mouseY, partialTicks); }
-      components.render(graphics, mouseX - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
-      scrollingPanel.render(graphics, mouseX - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
+      if (background != null) { background.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
+      components.extractRenderState(graphics,  - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
+      scrollingPanel.extractRenderState(graphics,  - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
       if (!hoverText.isEmpty() && subgui == null) {
          GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX - getGuiLeft(), mouseY - getGuiTop());
       }
@@ -98,7 +98,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
          posestack.translate(0.0F, 0.0F, 40.0F);
          LegacyRenderCompat.noop();
          matrixStack.translate(0.0F, 0.0F, 40.0F);
-         subgui.render(graphics, mouseX, mouseY, partialTicks);
+         subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          matrixStack.popPose();
          posestack.popPose();
          LegacyRenderCompat.noop();

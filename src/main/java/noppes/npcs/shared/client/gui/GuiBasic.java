@@ -531,7 +531,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       try { super.extractRenderState(graphics, x, y, partialTicks); } catch (Exception ignored) { }
       if (wrapper.subgui != null) {
          matrixStack.translate(0.0F, 0.0F, 60.0F);
-         wrapper.subgui.render(graphics, mouseX, mouseY, partialTicks);
+         wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          matrixStack.translate(0.0F, 0.0F, -60.0F);
       }
       else if ((hoverIsGame || (CustomNpcs.ShowDescriptions && GuiBasic.showHoverText)) && !hoverText.isEmpty()) {

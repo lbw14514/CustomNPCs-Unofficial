@@ -718,7 +718,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         /*
         if (hasSubGui()) {
-            getSubGui().render(graphics, mouseX, mouseY, partialTicks);
+            getSubGui().extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
         }
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }

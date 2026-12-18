@@ -177,7 +177,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       if (hasSearch) {
          textField.setX(x + 1);
          textField.setY(y + 1);
-         textField.render(graphics, mouseX, mouseY, partialTicks);
+         textField.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
       y += textFieldHeight();
       mouseInList = isMouseOver(mouseX, mouseY);

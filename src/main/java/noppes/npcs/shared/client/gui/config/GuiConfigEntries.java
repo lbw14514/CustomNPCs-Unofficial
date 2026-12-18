@@ -365,15 +365,15 @@ public class GuiConfigEntries extends GuiBasic
         // gui elements
         for (GuiLabel label : wrapper.getComponents(GuiLabel.class)) {
             label.setIsVisible(label.getY() + label.getHeight() <= guiBottom && label.getY() >= guiTop)
-                    .render(graphics, mouseX, mouseY, partialTicks);
+                    .extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         for (GuiTextFieldNop tf : wrapper.getComponents(GuiTextFieldNop.class)) {
             tf.setIsVisible(tf.getY() + tf.getHeight() <= guiBottom && tf.getY() >= guiTop)
-                    .render(graphics, mouseX, mouseY, partialTicks);
+                    .extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         for (GuiButtonNop button : wrapper.getComponents(GuiButtonNop.class)) {
             button.setIsVisible(button.getY() + button.getHeight() <= guiBottom && button.getY() >= guiTop)
-                    .render(graphics, mouseX, mouseY, partialTicks);
+                    .extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         // draw scrolling
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -389,7 +389,7 @@ public class GuiConfigEntries extends GuiBasic
             hoverText.clear();
             PoseStack matrixStack = graphics.pose();
             matrixStack.translate(0.0F, 0.0F, 60.0F);
-            wrapper.subgui.render(graphics, mouseX, mouseY, partialTicks);
+            wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
             matrixStack.translate(0.0F, 0.0F, -60.0F);
         } else {
             mouseInList = isMouseHover(mouseX, mouseY, guiLeft, guiTop, width, height);

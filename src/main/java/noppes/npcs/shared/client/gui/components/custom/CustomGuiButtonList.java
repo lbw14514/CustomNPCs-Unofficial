@@ -68,9 +68,9 @@ public class CustomGuiButtonList extends CustomGuiButton {
       matrixStack.translate((float)getX(), (float)getY(), (float) id * 0.01F);
       isRight = mouseX >= getX() + width / 2;
       left.textureY = leftWrapper.getTextureY() + getYImage(isHovered && !isRight) * leftWrapper.getHeight();
-      left.render(graphics, mouseX - getX(), mouseY - getY(), partialTicks);
+      left.extractRenderState(graphics,  - getX(), mouseY - getY(), partialTicks);
       right.textureY = rightWrapper.getTextureY() + getYImage(isHovered && isRight) * rightWrapper.getHeight();
-      right.render(graphics, mouseX - getX(), mouseY - getY(), partialTicks);
+      right.extractRenderState(graphics,  - getX(), mouseY - getY(), partialTicks);
       renderLabel(graphics);
       matrixStack.popPose();
    }

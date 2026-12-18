@@ -143,7 +143,7 @@ public class YDEScrollNop extends GuiBasic
 
             if (tabHeight > 0) {
                 for (IComponentGui component : new ArrayList<>(wrapper.components)) {
-                    if (component instanceof GuiMenuTopButton button) { button.render(graphics, mouseX, mouseY, partialTicks); }
+                    if (component instanceof GuiMenuTopButton button) { button.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
                 }
             }
             float scale = 2.0f;

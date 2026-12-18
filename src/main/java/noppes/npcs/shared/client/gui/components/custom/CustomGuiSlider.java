@@ -71,7 +71,7 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       if (!visible) { return; }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (textfield != null) {
-         textfield.render(graphics, mouseX, mouseY, partialTicks);
+         textfield.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          if (!textfield.isFocused()) { closeTextfield(); }
       }
       if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {

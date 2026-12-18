@@ -162,7 +162,7 @@ public class GuiNpcAnimation extends GuiNPCInterface
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (hasSubGui()) {
-            getSubGui().render(graphics, mouseX, mouseY, partialTicks);
+            getSubGui().extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

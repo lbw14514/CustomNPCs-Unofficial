@@ -212,8 +212,8 @@ public class SubGuiSoundSelection extends ResourceSelection {
          } else {
             time.setMessage(Component.literal(Util.instance.ticksToElapsedTime((2500L - Math.min(2500L, Math.max(0L, System.currentTimeMillis() - wait))) / 50, false, false, false)).withStyle(ChatFormatting.GRAY));
          }
-         name.render(graphics, mouseX, mouseY, partialTicks);
-         time.render(graphics, mouseX, mouseY, partialTicks);
+         name.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+         time.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
    }
 
