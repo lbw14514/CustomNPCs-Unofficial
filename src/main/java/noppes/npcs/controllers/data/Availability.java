@@ -215,9 +215,9 @@ public class Availability implements ICompatibilty, IAvailability {
 
    public boolean scoreboardAvailable(Player player, String objective, EnumAvailabilityScoreboard type, int value) {
       if (!objective.isEmpty()) {
-         Objective sbObjective = player.getScoreboard().getObjective(objective);
-         if (sbObjective == null || !player.getScoreboard().hasPlayerScore(player.getName().getString(), sbObjective)) { return false; }
-         int i = player.getScoreboard().getOrCreatePlayerScore(player.getName().getString(), sbObjective).getScore();
+         Objective sbObjective = player.level().getScoreboard().getObjective(objective);
+         if (sbObjective == null || !player.level().getScoreboard().hasPlayerScore(player.getName().getString(), sbObjective)) { return false; }
+         int i = player.level().getScoreboard().getOrCreatePlayerScore(player.getName().getString(), sbObjective).getScore();
          if (type == EnumAvailabilityScoreboard.EQUAL) { return i == value; }
          if (type == EnumAvailabilityScoreboard.BIGGER) { return i > value; }
          return i < value;

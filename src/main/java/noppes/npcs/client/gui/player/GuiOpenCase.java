@@ -217,11 +217,11 @@ public class GuiOpenCase extends GuiBasic {
         noppes.npcs.util.LegacyRenderCompat.noop();
         matrixStack.scale(caseScale, -caseScale);
         if (rotTop != 0.0f) {
-            ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(CHEST_BODY, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             noppes.npcs.util.LegacyRenderCompat.noop();
-            ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(CHEST_TOP, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
-        else { ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+        else { ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
         matrixStack.popMatrix();
         if (startTicks == 0 && step == 6) { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }

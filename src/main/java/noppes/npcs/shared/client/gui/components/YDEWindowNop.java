@@ -263,7 +263,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         float g = (color >> 8) / 255.0f;
         float b = (color & 0xFF) / 255.0f;
         float right = w - 6;
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
         consumer.addVertex(matrix, 6.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
         consumer.addVertex(matrix, 0.0f, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
@@ -273,7 +273,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         consumer.addVertex(matrix, 0.0f, 19.0f, 0.0f).setColor(r, g, b, 0.25f);
         consumer.addVertex(matrix, right, 19.0f, 0.0f).setColor(r, g, b, 0.25f);
         consumer.addVertex(matrix, right, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
-        graphics.bufferSource().endBatch();
+        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
         matrixStack.popPose();
         // title
         if (title != null && !title.getString().isEmpty()) { UtilYDE.FONT.draw(graphics, title, 3, 2, YDEController.textColor); }

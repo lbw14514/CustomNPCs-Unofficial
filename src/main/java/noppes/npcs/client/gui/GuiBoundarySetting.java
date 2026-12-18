@@ -239,7 +239,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
 
         Matrix4f matrix4f = graphics.pose().last().pose();
         Matrix3f matrix3f = graphics.pose().last().setNormal();
-        VertexConsumer vertices = graphics.bufferSource().getBuffer(RenderTypes.lines());
+        VertexConsumer vertices = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 
         vertices.addVertex(matrix4f, left, top, 0.0f)

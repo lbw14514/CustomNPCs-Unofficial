@@ -199,7 +199,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);
          String count = stack_0.getCount() == 1 ? "1" : String.valueOf(stack_0.getCount());
-         this.font.drawInBatch(count, (float)(x + 14) + 19.0F - 2.0F - (float)this.font.width(count), (float)y + 6.0F + 3.0F, 16777215, true, graphics.pose().last().pose(), graphics.bufferSource(), Font.DisplayMode.NORMAL, 0, 15728880, false);
+         this.font.drawInBatch(count, (float)(x + 14) + 19.0F - 2.0F - (float)this.font.width(count), (float)y + 6.0F + 3.0F, 16777215, true, graphics.pose().last().pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), Font.DisplayMode.NORMAL, 0, 15728880, false);
          graphics.pose().popMatrix();
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);

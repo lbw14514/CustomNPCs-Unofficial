@@ -752,7 +752,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
             if (rd.rotateZ != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
             matrixStack.scale(rd.scaleX, -rd.scaleY);
             if (rd.modelOBJ == null) { rd.modelOBJ = ModelBuffer.getParameterizedModel(rd.resource, rd.visibleMeshes, rd.materialTextures, true, 0); }
-            ModelBuffer.render(rd.modelOBJ, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(rd.modelOBJ, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
          }
          else {
             boolean hasStack = stacks != null && !stacks.isEmpty() && i < stacks.size();

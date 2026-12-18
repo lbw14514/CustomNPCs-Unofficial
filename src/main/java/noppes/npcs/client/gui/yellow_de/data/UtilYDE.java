@@ -43,7 +43,7 @@ public class UtilYDE {
         int nx = Math.abs(p0[0] - p1[0]) > Math.abs(p0[1] - p1[1]) ? 1 : 0;
         int ny = nx == 1 ? 0 : 1;
         int alpha = hovered ? 192 : 148;
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.lines());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         Matrix4f matrix = graphics.pose().last().pose();
         if (p0[0] == p1[0] || p0[1] == p1[1]) {
             consumer.addVertex(matrix, p0[0], p0[1], zDepth)
@@ -148,13 +148,13 @@ public class UtilYDE {
     public static void fill(GuiGraphicsExtractor graphics,
                             float x0, float y0, float x1, float y1,
                             float r, float g, float b, float a) {
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
         consumer.addVertex(matrix, x0, y0, 0.0f).setColor(r, g, b, a);
         consumer.addVertex(matrix, x0, y1, 0.0f).setColor(r, g, b, a);
         consumer.addVertex(matrix, x1, y1, 0.0f).setColor(r, g, b, a);
         consumer.addVertex(matrix, x1, y0, 0.0f).setColor(r, g, b, a);
-        graphics.bufferSource().endBatch();
+        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
     }
 
 }

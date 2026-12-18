@@ -183,7 +183,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                     noppes.npcs.util.LegacyRenderCompat.noop();
                     noppes.npcs.util.LegacyRenderCompat.noop();
                     matrixStack.scale(16.0f, -16.0f);
-                    ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     if (i >= 1980) { start = true; }
                 }
                 else {
@@ -196,19 +196,19 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                         noppes.npcs.util.LegacyRenderCompat.noop();
                         noppes.npcs.util.LegacyRenderCompat.noop();
                         matrixStack.scale(16.0f, -16.0f);
-                        ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     }
                     else {
                         noppes.npcs.util.LegacyRenderCompat.noop();
                         noppes.npcs.util.LegacyRenderCompat.noop();
                         matrixStack.scale(16.0f, -16.0f);
-                        ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        ModelBuffer.render(CHEST_BODY, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                         if (i < 1500) { rot = 0.016667f * i; }
                         else if (i < 1900) { rot = 25.0f; }
                         else { rot = -0.25f * i + 500.0f; }
                         matrixStack.pushMatrix();
                         noppes.npcs.util.LegacyRenderCompat.noop();
-                        ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        ModelBuffer.render(CHEST_TOP, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                         matrixStack.popMatrix();
                     }
                 }
@@ -217,7 +217,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                 noppes.npcs.util.LegacyRenderCompat.noop();
                 noppes.npcs.util.LegacyRenderCompat.noop();
                 matrixStack.scale(16.0f, -16.0f);
-                ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             matrixStack.popMatrix();
             graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 143, color);

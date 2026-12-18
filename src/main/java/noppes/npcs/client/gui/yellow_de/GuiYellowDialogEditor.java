@@ -329,7 +329,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             u1 += step;
             j++;
         }
-        graphics.bufferSource().endBatch();
+        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
         renderSelectedBorder(graphics);
         matrixStack.popPose();
 
@@ -1308,7 +1308,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         int step = 5;
         int u = (int) ((System.currentTimeMillis() % (step * 100L)) / (step * 10L)) - step;
 
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
         Matrix4f matrix = graphics.pose().last().pose();
         while (u < w) {
             s = x + ValueUtil.correctInt(u, 0, w);
@@ -1352,7 +1352,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             consumer.addVertex(matrix, x + 0.5f, s, 0.0f).setColor(r, g, b, 1.0f);
             u -= 2 * step;
         }
-        graphics.bufferSource().endBatch();
+        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
     }
 
     public void movedSelectNodes(int addX, int addY) {

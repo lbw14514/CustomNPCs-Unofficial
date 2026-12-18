@@ -491,7 +491,7 @@ public class ClientProxy extends CommonProxy {
       }
 
       public int draw(@Nonnull GuiGraphicsExtractor graphics, Object obj, float x, float y, int color) {
-         return draw(graphics.pose(), graphics.bufferSource(), obj, x, y, color);
+         return draw(graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), obj, x, y, color);
       }
 
       public String getName() {

@@ -2406,7 +2406,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
      * @param type 0:X; 1:Y; 2:Z
      */
     private void drawLine(GuiGraphicsExtractor graphics, float x, float y, float z, double dist, int type, float red, float green, float blue) {
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
 
         Vec3 begin = new Vec3(x, y, z);
         Vec3 end = switch (type) {
@@ -2428,7 +2428,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     }
 
     private void drawSizeLine(GuiGraphicsExtractor graphics, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
 
         Matrix4f matrix =  graphics.pose().last().pose();
         consumer.addVertex(matrix, x0, 0.f, z0)
@@ -2442,7 +2442,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     }
 
     private void drawCircle(GuiGraphicsExtractor graphics, double radius, float red, float green, float blue) {
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
         Matrix4f matrix =  graphics.pose().last().pose();
         for (int i = 0; i <= 32; ++i) {
             double angle = (double) i / 32.0d * Math.PI * 2;
@@ -2460,7 +2460,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     }
 
     private void drawArrow(GuiGraphicsExtractor graphics, float radius, float red, float green, float blue) {
-        VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
         Matrix4f matrix =  graphics.pose().last().pose();
 
         consumer.addVertex(matrix, 0.0f, 0.0f, 0.0f)
@@ -2550,7 +2550,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                         } else if (blockType == 5) {
                             matrixStack.translate(0.0f, 0.9375f, 0.0f);
                         }
-                        ClientEventHandler.renderBlock(minecraft.level, state, pos, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
+                        ClientEventHandler.renderBlock(minecraft.level, state, pos, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
                         matrixStack.popPose();
                     }
                 }
@@ -2606,7 +2606,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         }
         if (showHitBox) {
             AABB col= npc.getBoundingBox();
-            LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
+            LevelRenderer.renderLineBox(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
                     col, 1.0f, 1.0f, 1.0f, 1.0f);
         }
 
@@ -2629,7 +2629,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                     b = 0.875f;
                 }
                 aabb = aabb.move(-showNPC.getX(), -showNPC.getY(), -showNPC.getZ());
-                LevelRenderer.renderLineBox(matrixStack, graphics.bufferSource().getBuffer(RenderTypes.lines()),
+                LevelRenderer.renderLineBox(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
                         aabb, r, g, b, 1.0f);
 
                 Vec3 center = aabb.getCenter();

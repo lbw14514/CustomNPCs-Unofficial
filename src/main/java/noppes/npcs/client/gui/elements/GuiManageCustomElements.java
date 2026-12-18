@@ -249,7 +249,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
             matrixStack.translate(0.0f, -0.5f, -0.4f);
         }
         ClientEventHandler.renderBlock(minecraft.level, state, player.blockPosition(), matrixStack,
-                graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
+                noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
         matrixStack.popPose();
     }
 
@@ -277,7 +277,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
                 long time = 5000L;
                 matrixStack.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % time) * 360.0f / time));
                 matrixStack.scale(-particleScale, -particleScale, -particleScale);
-                ModelBuffer.render(objParticle, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                ModelBuffer.render(objParticle, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                 matrixStack.popPose();
                 texture = null;
             }

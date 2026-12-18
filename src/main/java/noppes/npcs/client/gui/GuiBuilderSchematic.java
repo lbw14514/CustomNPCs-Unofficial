@@ -140,7 +140,7 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
                 matrixStack.mulPose(Axis.YP.rotationDegrees(f0));
                 matrixStack.translate(-w / 2.0f, -h / 2.0f, -l / 2.0f);
 
-                ClientEventHandler.renderSchem(matrixStack, graphics.bufferSource(), partialTicks, schem, 0, 0, 0, 0);
+                ClientEventHandler.renderSchem(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), partialTicks, schem, 0, 0, 0, 0);
                 matrixStack.popPose();
 
                 graphics.disableScissor();

@@ -418,7 +418,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          if (selectDealData.deal.isCase()) {
             matrixStack.translate(-16.0f, -8.0f);
             matrixStack.scale(32.0f, -32.0f);
-            ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
          }
          else {
             if (!selectDealData.deal.getProduct().isEmpty()) {
@@ -426,7 +426,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                noppes.npcs.util.LegacyRenderCompat.noop();
                matrixStack.scale(32.0f, 32.0f);
                BakedModel bakedmodel = minecraft.getItemRenderer().getModel(stack, minecraft.level, player, 0);
-               minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, matrixStack, graphics.bufferSource(), 15728880, OverlayTexture.NO_OVERLAY, bakedmodel);
+               minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), 15728880, OverlayTexture.NO_OVERLAY, bakedmodel);
             }
          }
          matrixStack.popMatrix();
@@ -924,7 +924,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                   noppes.npcs.util.LegacyRenderCompat.noop();
                   noppes.npcs.util.LegacyRenderCompat.noop();
                   matrixStack.scale(16.0f, -16.0f);
-                  ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                  ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                   if (i >= 1980) { start = true; }
                }
                else {
@@ -937,19 +937,19 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                      noppes.npcs.util.LegacyRenderCompat.noop();
                      noppes.npcs.util.LegacyRenderCompat.noop();
                      matrixStack.scale(16.0f, -16.0f);
-                     ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                     ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                   }
                   else {
                      noppes.npcs.util.LegacyRenderCompat.noop();
                      noppes.npcs.util.LegacyRenderCompat.noop();
                      matrixStack.scale(16.0f, -16.0f);
-                     ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                     ModelBuffer.render(CHEST_BODY, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                      if (i < 1500) { rot = 0.016667f * i; }
                      else if (i < 1900) { rot = 25.0f; }
                      else { rot = -0.25f * i + 500.0f; }
                      matrixStack.pushMatrix();
                      noppes.npcs.util.LegacyRenderCompat.noop();
-                     ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                     ModelBuffer.render(CHEST_TOP, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                      matrixStack.popMatrix();
                   }
                }
@@ -958,7 +958,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                noppes.npcs.util.LegacyRenderCompat.noop();
                noppes.npcs.util.LegacyRenderCompat.noop();
                matrixStack.scale(16.0f, -16.0f);
-               ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+               ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             matrixStack.popMatrix();
          }

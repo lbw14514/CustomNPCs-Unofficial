@@ -470,7 +470,7 @@ public class ClientEventHandler {
         entity.yBodyRot = 0.0f;
         entity.yBodyRotO = 0.0f;
         EntityRenderDispatcher renderDispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-        renderDispatcher.render(entity, 0.0, 0.0, 0.0, 0.0f, 1.0f, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT);
+        renderDispatcher.render(entity, 0.0, 0.0, 0.0, 0.0f, 1.0f, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT);
         entity.setYRot(f2);
         entity.setXRot(f3);
         entity.yHeadRot = f4;
@@ -2733,7 +2733,7 @@ public class ClientEventHandler {
                             matrixStack.pushPose();
                             if (COMPASS_BODY == null) { COMPASS_BODY = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                     Collections.singletonList("body"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                            ModelBuffer.render(COMPASS_BODY, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            ModelBuffer.render(COMPASS_BODY, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                             matrixStack.popPose();
                             // Dial
                             if (compassData.isShowDial()) {
@@ -2741,7 +2741,7 @@ public class ClientEventHandler {
                                 matrixStack.mulPose(Axis.YP.rotationDegrees(mc.player.getYRot()));
                                 if (COMPASS_DIAL == null) { COMPASS_DIAL = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                         Collections.singletonList("dial"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                ModelBuffer.render(COMPASS_DIAL, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                ModelBuffer.render(COMPASS_DIAL, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                 matrixStack.popPose();
                             }
                             if (point != null) {
@@ -2752,7 +2752,7 @@ public class ClientEventHandler {
                                     matrixStack.mulPose(Axis.YP.rotationDegrees(yaw - (float) angles.getYaw()));
                                     if (COMPASS_ARROW_0 == null) { COMPASS_ARROW_0 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("arrow_0"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                    ModelBuffer.render(COMPASS_ARROW_0, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    ModelBuffer.render(COMPASS_ARROW_0, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     matrixStack.popPose();
                                     // Arrow_1 upper
                                     double yP;
@@ -2774,24 +2774,24 @@ public class ClientEventHandler {
                                     }
                                     if (COMPASS_ARROW_1 == null) { COMPASS_ARROW_1 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("arrow_1"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                    ModelBuffer.render(COMPASS_ARROW_1, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    ModelBuffer.render(COMPASS_ARROW_1, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     matrixStack.popPose();
                                     // Arrow_2
                                     matrixStack.pushPose();
                                     if (yP > 0.25d) {
                                         if (COMPASS_ARROW_21 == null) { COMPASS_ARROW_21 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                                 Collections.singletonList("arrow_21"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                        ModelBuffer.render(COMPASS_ARROW_21, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                        ModelBuffer.render(COMPASS_ARROW_21, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     }
                                     else if (yP < -0.25d) {
                                         if (COMPASS_ARROW_22 == null) { COMPASS_ARROW_22 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                                 Collections.singletonList("arrow_22"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                        ModelBuffer.render(COMPASS_ARROW_22, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                        ModelBuffer.render(COMPASS_ARROW_22, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     }
                                     else {
                                         if (COMPASS_ARROW_20 == null) { COMPASS_ARROW_20 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                                 Collections.singletonList("arrow_20"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                        ModelBuffer.render(COMPASS_ARROW_20, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                        ModelBuffer.render(COMPASS_ARROW_20, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     }
                                     matrixStack.popPose();
                                 } // direction
@@ -2803,7 +2803,7 @@ public class ClientEventHandler {
                                     matrixStack.scale(f0, f0, f0);
                                     if (COMPASS_ARROW_3 == null) { COMPASS_ARROW_3 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("arrow_3"), GuiBasic.TEXTURES_COMPASS,  false, 0); }
-                                    ModelBuffer.render(COMPASS_ARROW_3, matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    ModelBuffer.render(COMPASS_ARROW_3, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                     matrixStack.popPose();
                                 } // found
                             }
@@ -2816,7 +2816,7 @@ public class ClientEventHandler {
                                     COMPASS_FASE.put(taskType, ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
                                             Collections.singletonList("fase"), m,  false, 0));
                                 }
-                                ModelBuffer.render(COMPASS_FASE.get(taskType), matrixStack, graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                ModelBuffer.render(COMPASS_FASE.get(taskType), matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                                 matrixStack.popPose();
                             }
                         }

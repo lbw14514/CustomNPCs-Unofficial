@@ -42,7 +42,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       Lighting.setupForEntityInInventory();
       EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
       entityrenderdispatcher.setRenderShadow(false);
-      LegacyRenderCompat.noop(() -> entityrenderdispatcher.render(entity, x, y, z, yaw, pitch, graphics.pose(), graphics.bufferSource(), 15728880));
+      LegacyRenderCompat.noop(() -> entityrenderdispatcher.render(entity, x, y, z, yaw, pitch, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), 15728880));
       graphics.flush();
       entityrenderdispatcher.setRenderShadow(true);
    }
@@ -163,12 +163,12 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
                double offset = 0.0D;
                for(Entity cur = e; cur.getVehicle() != null; offset += cur.getPassengersRidingOffset()) { cur = cur.getVehicle(); }
                entityrenderdispatcher.render(entity, 0.0D, offset, 0.0D,
-                       0.0F, 1.0F, matrixStack, graphics.bufferSource(), 0xF000F0);
+                       0.0F, 1.0F, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), 0xF000F0);
             });
          }
          else {
             entityrenderdispatcher.render(entity, 0.0D, 0.0D, 0.0D,
-                    0.0F, 1.0F, matrixStack, graphics.bufferSource(), 0xF000F0);
+                    0.0F, 1.0F, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), 0xF000F0);
          }
       });
 
