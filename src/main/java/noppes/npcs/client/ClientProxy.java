@@ -1,5 +1,8 @@
 package noppes.npcs.client;
 
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+
 import java.awt.*;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -27,7 +30,6 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
@@ -52,12 +54,9 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ConfigScreenHandler;
 import net.neoforged.neoforge.client.settings.KeyMappingLookup;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 import net.neoforged.neoforge.common.NeoForge;
-import net.minecraftforge.common.util.LogicalSidedProvider;
-import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import noppes.npcs.*;
@@ -124,6 +123,7 @@ import noppes.npcs.util.ValueUtil;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+@net.neoforged.fml.common.EventBusSubscriber(modid = CustomNPCs.MODID, value = Dist.CLIENT)
 public class ClientProxy extends CommonProxy {
 
    private static final PlayerData playerData = new PlayerData();
@@ -135,8 +135,8 @@ public class ClientProxy extends CommonProxy {
    public static FontContainer Font;
    public static FontContainer LogFont;
    public static ModelData data;
-   public static PlayerModel<LivingEntity> playerModel;
-   public static HumanoidArmorLayer<EntityCustomNpc, HumanoidModel<EntityCustomNpc>, HumanoidModel<EntityCustomNpc>> armorLayer;
+   public static PlayerModel playerModel;
+   @SuppressWarnings("rawtypes") public static HumanoidArmorLayer armorLayer;
 
    // New from Unofficial (BetaZavr)
    public static final Map<String, TempFile> loadFiles = new TreeMap<>();
@@ -162,14 +162,7 @@ public class ClientProxy extends CommonProxy {
    }
 
    public void enqueueWork(Runnable runnable) {
-      BlockableEventLoop<?> executor = LogicalSidedProvider.WORKQUEUE.get(LogicalSide.CLIENT);
-      if (!executor.isSameThread()) {
-         executor.submitAsync(runnable);
-      }
-      else {
-         runnable.run();
-         CompletableFuture.completedFuture(null);
-      }
+      Minecraft.getInstance().execute(runnable);
    }
 
    @Override
@@ -182,45 +175,6 @@ public class ClientProxy extends CommonProxy {
          CustomNpcResourceListener listener = new CustomNpcResourceListener();
          ((ReloadableResourceManager)Minecraft.getInstance().getResourceManager()).registerReloadListener(listener);
          listener.onResourceManagerReload(Minecraft.getInstance().getResourceManager());
-         MenuScreens.register(CustomContainer.container_carpentrybench, GuiNpcCarpentryBench::new);
-         MenuScreens.register(CustomContainer.container_mail, GuiMailmanWrite::new);
-         MenuScreens.register(CustomContainer.container_managebanks, GuiNpcManageBanks::new);
-         MenuScreens.register(CustomContainer.container_managerecipes, GuiNpcManageRecipes::new);
-         MenuScreens.register(CustomContainer.container_merchantadd, GuiMerchantAdd::new);
-         MenuScreens.register(CustomContainer.container_bank, GuiNPCBankChest::new);
-         MenuScreens.register(CustomContainer.container_companion, GuiNpcCompanionInv::new);
-         MenuScreens.register(CustomContainer.container_follower, GuiNpcFollower::new);
-         MenuScreens.register(CustomContainer.container_followerhire, GuiNpcFollowerHire::new);
-         MenuScreens.register(CustomContainer.container_followersetup, GuiNpcFollowerSetup::new);
-         MenuScreens.register(CustomContainer.container_inv, GuiNpcInv::new);
-         MenuScreens.register(CustomContainer.container_itemgiver, GuiNpcItemGiver::new);
-         MenuScreens.register(CustomContainer.container_trader, GuiNPCTrader::new);
-         MenuScreens.register(CustomContainer.container_tradersetup, SubGuiNPCManageDeal::new);
-         MenuScreens.register(CustomContainer.container_customgui, (ContainerCustomGui container, Inventory inv, Component comp) -> {
-            GuiCustom gui = new GuiCustom(container, inv, comp);
-            gui.setGuiData(container.data);
-            return gui;
-         });
-         new MusicController();
-         NeoForge.EVENT_BUS.register(new ClientTickHandler());
-         new PresetController(CustomNpcs.Dir);
-         if (CustomNpcs.EnableUpdateChecker) {
-            VersionChecker checker = new VersionChecker();
-            checker.start();
-         }
-         PixelmonHelper.loadClient();
-
-         // New from Unofficial (BetaZavr)
-         MenuScreens.register(CustomContainer.container_questtypeitem, SubGuiNpcQuestTypeItem::new);
-         MenuScreens.register(CustomContainer.container_managetransport, GuiNpcManageTransporters::new);
-         MenuScreens.register(CustomContainer.container_availability_item, SubGuiNpcAvailabilityItemStacks::new);
-         MenuScreens.register(CustomContainer.container_builder, GuiBuilderTools::new);
-         MenuScreens.register(CustomContainer.container_custom_chest, GuiCustomContainer::new);
-         MenuScreens.register(CustomContainer.container_dropsetup, SubGuiDropEdit::new);
-         MenuScreens.register(CustomContainer.container_npc_dead, GuiNPCDeadInventory::new);
-         MenuScreens.register(CustomContainer.container_auction_create_lot, SubGuiNpcAuctionCreateLot::new);
-         MenuScreens.register(CustomContainer.container_auction_forbidden_item, SubGuiNpcAuctionForbiddenItem::new);
-         MenuScreens.register(CustomContainer.container_entity_inventory, GuiEntityInventory::new);
 
          Optional<? extends ModContainer> cont = ModList.get().getModContainerById(CustomNpcs.MODID);
          cont.ifPresent(modContainer -> modContainer.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, CustomNpcsGuiFactory.FACTORY));
@@ -680,5 +634,47 @@ public class ClientProxy extends CommonProxy {
    }
 
    public boolean hasConnection() { return Minecraft.getInstance().getConnection() != null; }
+
+   @SubscribeEvent
+   public void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+      event.register(CustomContainer.container_carpentrybench, GuiNpcCarpentryBench::new);
+      event.register(CustomContainer.container_mail, GuiMailmanWrite::new);
+      event.register(CustomContainer.container_managebanks, GuiNpcManageBanks::new);
+      event.register(CustomContainer.container_managerecipes, GuiNpcManageRecipes::new);
+      event.register(CustomContainer.container_merchantadd, GuiMerchantAdd::new);
+      event.register(CustomContainer.container_bank, GuiNPCBankChest::new);
+      event.register(CustomContainer.container_companion, GuiNpcCompanionInv::new);
+      event.register(CustomContainer.container_follower, GuiNpcFollower::new);
+      event.register(CustomContainer.container_followerhire, GuiNpcFollowerHire::new);
+      event.register(CustomContainer.container_followersetup, GuiNpcFollowerSetup::new);
+      event.register(CustomContainer.container_inv, GuiNpcInv::new);
+      event.register(CustomContainer.container_itemgiver, GuiNpcItemGiver::new);
+      event.register(CustomContainer.container_trader, GuiNPCTrader::new);
+      event.register(CustomContainer.container_tradersetup, SubGuiNPCManageDeal::new);
+      event.register(CustomContainer.container_customgui, (ContainerCustomGui container, Inventory inv, Component comp) -> {
+            GuiCustom gui = new GuiCustom(container, inv, comp);
+            gui.setGuiData(container.data);
+            return gui;
+         });
+         new MusicController();
+         NeoForge.EVENT_BUS.register(new ClientTickHandler());
+         new PresetController(CustomNpcs.Dir);
+         if (CustomNpcs.EnableUpdateChecker) {
+            VersionChecker checker = new VersionChecker();
+            checker.start();
+         }
+         PixelmonHelper.loadClient();
 
+         // New from Unofficial (BetaZavr)
+      event.register(CustomContainer.container_questtypeitem, SubGuiNpcQuestTypeItem::new);
+      event.register(CustomContainer.container_managetransport, GuiNpcManageTransporters::new);
+      event.register(CustomContainer.container_availability_item, SubGuiNpcAvailabilityItemStacks::new);
+      event.register(CustomContainer.container_builder, GuiBuilderTools::new);
+      event.register(CustomContainer.container_custom_chest, GuiCustomContainer::new);
+      event.register(CustomContainer.container_dropsetup, SubGuiDropEdit::new);
+      event.register(CustomContainer.container_npc_dead, GuiNPCDeadInventory::new);
+      event.register(CustomContainer.container_auction_create_lot, SubGuiNpcAuctionCreateLot::new);
+      event.register(CustomContainer.container_auction_forbidden_item, SubGuiNpcAuctionForbiddenItem::new);
+      event.register(CustomContainer.container_entity_inventory, GuiEntityInventory::new);
+   }
 }
