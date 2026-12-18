@@ -2,57 +2,52 @@ package noppes.npcs.items.custom;
 
 import noppes.npcs.util.StackNbt;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
 import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.api.distmarker.Dist;
 import noppes.npcs.CustomNpcs;
-import noppes.npcs.NoppesUtilPlayer;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.constants.EnumParts;
-import noppes.npcs.mixin.world.item.IArmorItemMixin;
-import noppes.npcs.mixin.world.item.IItemMixin;
 import noppes.npcs.util.Util;
 import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
 import java.util.*;
 
-public class CustomArmor extends ArmorItem implements ICustomElement {
+public class CustomArmor extends Item implements ICustomElement {
 
-    public static @Nonnull ArmorMaterials getMaterialArmor(@Nonnull String materialName) {
+    public static @Nonnull ArmorMaterial getMaterialArmor(@Nonnull String materialName) {
         return switch (materialName.toLowerCase()) {
             case "diamond" -> ArmorMaterials.DIAMOND;
-            case "chain" -> ArmorMaterials.CHAIN;
+            case "chain" -> ArmorMaterials.CHAINMAIL;
             case "iron" -> ArmorMaterials.IRON;
             case "gold" -> ArmorMaterials.GOLD;
-            case "turtle" -> ArmorMaterials.TURTLE;
+            case "turtle" -> ArmorMaterials.TURTLE_SCUTE;
             case "netherite" -> ArmorMaterials.NETHERITE;
             default -> ArmorMaterials.LEATHER;
         };
     }
 
-    public static @Nonnull Type getSlotEquipment(@Nonnull String slotName) {
+    public static @Nonnull ArmorType getSlotEquipment(@Nonnull String slotName) {
         return switch (slotName.toLowerCase()) {
-            case "head" -> Type.HELMET;
-            case "chest" -> Type.CHESTPLATE;
-            case "legs" -> Type.LEGGINGS;
-            default -> Type.BOOTS;
+            case "head" -> ArmorType.HELMET;
+            case "chest" -> ArmorType.CHESTPLATE;
+            case "legs" -> ArmorType.LEGGINGS;
+            default -> ArmorType.BOOTS;
         };
     }
 
 
-    protected final Multimap<Attribute, AttributeModifier> defaultModifiers;
+    protected final ArmorType type;
     protected final Map<EnumParts, List<String>> parts = new HashMap<>();
     protected final Map<ItemDisplayContext, ItemTransform> cameraData = new HashMap<>();
     protected final @Nonnull CompoundTag nbtData;
@@ -61,20 +56,15 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
 
     public Identifier objModel = null;
 
-    public CustomArmor(@Nonnull ArmorMaterial armorMaterial, @Nonnull Type itemType, @Nonnull Item.Properties properties,
+    public CustomArmor(@Nonnull ArmorMaterial armorMaterial, @Nonnull ArmorType itemType, @Nonnull Item.Properties properties,
                        int maxStDam, int damReAmt, int enchantabilityIn, float knockback, float tough, @Nonnull CompoundTag nbtItem) {
-        super(armorMaterial, itemType, properties);
+        super(properties.humanoidArmor(buildMaterial(armorMaterial, itemType, maxStDam, damReAmt, enchantabilityIn, knockback, tough), itemType));
         nbtData = nbtItem;
-
-        if (maxStDam > 1) { ((IItemMixin) this).setMaxDamage(maxStDam); }
-        if (damReAmt > 0) { ((IArmorItemMixin) this).setDefense(damReAmt); }
-        if (tough > 0.0f) { ((IArmorItemMixin) this).setToughness(tough); }
+        type = itemType;
         if (enchantabilityIn > 0) { enchantability = enchantabilityIn; }
-        else { enchantability = armorMaterial.getEnchantmentValue(); }
+        else { enchantability = armorMaterial.enchantmentValue(); }
         if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
-        else { repairItemStack = null; }
-        if (knockback > 0) { ((IArmorItemMixin) this).setKnockbackResistance(knockback); }
-        if (nbtData.contains("OBJData")) {
+        else { repairItemStack = null; }        if (nbtData.contains("OBJData")) {
             CompoundTag data = nbtData.getCompoundOrEmpty("OBJData");
             ListTag tagList = data.getListOrEmpty("Head Mesh Names");
             List<String> listHead = new ArrayList<>();
@@ -132,16 +122,19 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
             if (Util.instance.getSide() == Dist.CLIENT) { createCameraData(); }
         }
 
-        // vanilla
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-        UUID uuid = IArmorItemMixin.getArmorModifiers().get(itemType);
-        builder.put(Attributes.ARMOR, new AttributeModifier(uuid, "Armor modifier", ((IArmorItemMixin) this).defense(), AttributeModifier.Operation.ADDITION));
-        builder.put(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(uuid, "Armor toughness", ((IArmorItemMixin) this).toughness(), AttributeModifier.Operation.ADDITION));
-        if (knockbackResistance > 0) {
-            builder.put(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(uuid, "Armor knockback resistance", knockbackResistance, AttributeModifier.Operation.ADDITION));
-        }
-        defaultModifiers = builder.build();
     }
+
+    private static ArmorMaterial buildMaterial(@Nonnull ArmorMaterial base, @Nonnull ArmorType type, int maxStDam, int damReAmt, int enchantabilityIn, float knockback, float tough) {
+        EnumMap<ArmorType, Integer> defense = new EnumMap<>(ArmorType.class);
+        defense.put(type, damReAmt > 0 ? damReAmt : base.defense().getOrDefault(type, 0));
+        int durability = maxStDam > 1 ? maxStDam : base.durability();
+        int enchantment = enchantabilityIn > 0 ? enchantabilityIn : base.enchantmentValue();
+        return new ArmorMaterial(durability, defense, enchantment, base.equipSound(),
+              tough > 0.0F ? tough : base.toughness(), knockback > 0.0F ? knockback : base.knockbackResistance(),
+              base.repairIngredient(), base.assetId());
+    }
+
+    public ArmorType getType() { return type; }
 
     public List<String> getMeshNames(EnumParts slot) {
         if (parts.containsKey(slot)) { return parts.get(slot); }
@@ -720,22 +713,6 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
     }
 
     public ItemTransform getOptional(ItemDisplayContext transformType) { return cameraData.get(transformType); }
-
-    @Override
-    public int getEnchantmentValue() { return enchantability; }
-
-    @Override
-    public @Nonnull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(@Nonnull EquipmentSlot slot) {
-        return slot == type.getSlot() ? defaultModifiers : ImmutableMultimap.of();
-    }
-
-    @Override
-    public boolean isValidRepairItem(@Nonnull ItemStack armorStack, @Nonnull ItemStack repairStack) {
-        if (repairItemStack != null) {
-            return NoppesUtilPlayer.compareItems(repairItemStack, repairStack, false, false);
-        }
-        return super.isValidRepairItem(armorStack, repairStack);
-    }
 
     @Override
     public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
