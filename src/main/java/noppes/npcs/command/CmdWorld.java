@@ -29,7 +29,7 @@ public class CmdWorld {
 
     public static LiteralArgumentBuilder<CommandSourceStack> register() {
         return Commands.literal("world")
-                .requires((source) -> source.hasPermission(2))
+                .requires((source) -> source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("tp") // TeleportCommand
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .then(Commands.argument("dimension", DimensionArgument.dimension()).suggests(getLevelSuggests())

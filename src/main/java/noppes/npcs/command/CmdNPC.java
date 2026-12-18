@@ -30,7 +30,7 @@ public class CmdNPC {
 
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
        return Commands.literal("npc")
-               .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+               .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                .then(Commands.argument("npc", StringArgumentType.string())
                        .then(Commands.literal("home")
                                .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes((context) -> {

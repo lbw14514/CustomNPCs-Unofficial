@@ -21,7 +21,7 @@ public class CmdFaction {
 
     public static LiteralArgumentBuilder<CommandSourceStack> register() {
         return Commands.literal("faction")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.argument("players", EntityArgument.players())
                         .then(Commands.argument("faction", IntegerArgumentType.integer(0))
                                 .suggests(getFactionSuggests())

@@ -125,7 +125,7 @@ public class CmdHeapAnalyzer {
     /* ===================== PUBLIC API ===================== */
     public static LiteralArgumentBuilder<CommandSourceStack> register() {
         LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("dump")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2));
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
         // start
         command.then(Commands.literal("start").executes((context) -> {
             startTracking(context.getSource(), 30);

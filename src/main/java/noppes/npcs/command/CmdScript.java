@@ -33,7 +33,7 @@ public class CmdScript {
         NpcAPI api = NpcAPI.Instance();
         LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("script");
         command.then(Commands.literal("reload")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     ScriptController.Instance.loadCategories();
                     // Players
@@ -62,7 +62,7 @@ public class CmdScript {
                     return 1;
                 }));
         command.then(Commands.literal("trigger")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.argument("id", IntegerArgumentType.integer(0))
                         .executes((context) -> {
                             if (api != null) {
@@ -90,7 +90,7 @@ public class CmdScript {
                         })
                 )
         );
-        command.then(Commands.literal("apilist").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+        command.then(Commands.literal("apilist").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     MutableComponent message = Component.empty();
                     List<String> g = new ArrayList<>();
@@ -122,7 +122,7 @@ public class CmdScript {
                         .executes((context) -> 2)
                 ));
         command.then(Commands.literal("clientlist")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     MutableComponent message = Component.empty();
                     List<String> g = new ArrayList<>(ForgeEventHandler.clientEventNames.values());
@@ -154,7 +154,7 @@ public class CmdScript {
                         .suggests(getEventSuggests(0))
                         .executes((context) -> 1)
                 ));
-        command.then(Commands.literal("forgelist").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+        command.then(Commands.literal("forgelist").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     MutableComponent message = Component.empty();
                     List<String> g = new ArrayList<>(ForgeEventHandler.eventNames.values());
@@ -186,7 +186,7 @@ public class CmdScript {
                         .suggests(getEventSuggests(1))
                         .executes((context) -> 1)
                 ));
-        command.then(Commands.literal("logs").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+        command.then(Commands.literal("logs").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     List<Component> list = new ArrayList<>();
                     for (ScriptContainer container : ScriptController.Instance.getErrored()) {
@@ -202,7 +202,7 @@ public class CmdScript {
                     context.getSource().sendSuccess(() -> Component.translatable("command.script.logs.end"), false);
                     return 1;
                 }));
-        command.then(Commands.literal("run").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+        command.then(Commands.literal("run").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     IWorld world = Objects.requireNonNull(NpcAPI.Instance()).getIWorld(context.getSource().getLevel());
                     Vec3 bpos = context.getSource().getPosition();
@@ -212,7 +212,7 @@ public class CmdScript {
                     EventHooks.onWorldScriptEvent(event);
                     return 1;
                 }));
-        command.then(Commands.literal("list").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+        command.then(Commands.literal("list").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("blocks")
                         .executes((context) -> {
                             Component message = ScriptController.Instance.getElements(0);

@@ -26,7 +26,7 @@ public class CmdSchematics {
 
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
        return ((((Commands.literal("schema")
-               .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2)))
+               .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                .then(Commands.literal("build")
                        .then(Commands.argument("name", StringArgumentType.word()).suggests(SCHEMAS)
                                .then(Commands.argument("pos", BlockPosArgument.blockPos())

@@ -31,7 +31,7 @@ public class CmdQuest {
         LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("quest");
         command.then(Commands.literal("start")
                 .then(Commands.argument("players", EntityArgument.players())
-                        .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                        .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                         .then(Commands.argument("quest", IntegerArgumentType.integer(0))
                                 .suggests(getQuestSuggests())
                                 .executes((context) -> {
@@ -51,7 +51,7 @@ public class CmdQuest {
                                     return 1;
                                 }))));
         command.then(Commands.literal("finish")
-                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                         .then(Commands.argument("quest", IntegerArgumentType.integer(0))
                                 .suggests(getQuestSuggests())
                                 .executes((context) -> {
@@ -67,7 +67,7 @@ public class CmdQuest {
                                     return 1;
                                 }))));
         command.then(Commands.literal("stop")
-                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                         .then(Commands.argument("quest", IntegerArgumentType.integer(0))
                                 .suggests(getQuestSuggests())
                                 .executes((context) -> {
@@ -84,7 +84,7 @@ public class CmdQuest {
                                     return 1;
                                 }))));
         command.then(Commands.literal("remove")
-                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                         .then(Commands.argument("quest", IntegerArgumentType.integer(0))
                                 .suggests(getQuestSuggests())
                                 .executes((context) -> {
@@ -101,7 +101,7 @@ public class CmdQuest {
                                     return 1;
                                 }))));
         command.then(Commands.literal("objective")
-                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .then(Commands.argument("players", EntityArgument.players()).requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                         .then(Commands.argument("quest", IntegerArgumentType.integer(0))
                                 .suggests(getQuestSuggests())
                                 .executes((context) -> {
@@ -156,7 +156,7 @@ public class CmdQuest {
                                                     }
                                                     return 1;
                                                 }))))));
-        command.requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2)).then(Commands.literal("reload").executes((context) -> {
+        command.requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).then(Commands.literal("reload").executes((context) -> {
             (new QuestController()).load();
             for (QuestCategory category : QuestController.instance.categories.values()) {
                 Packets.sendAll(new PacketSync(3, category.save(new CompoundTag()), false));

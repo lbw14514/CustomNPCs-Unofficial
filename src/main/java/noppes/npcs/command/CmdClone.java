@@ -28,7 +28,7 @@ public class CmdClone {
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
       LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("clone");
       command.then(Commands.literal("list")
-              .requires((source) -> source.hasPermission(2))
+              .requires((source) -> source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(Commands.argument("tab", IntegerArgumentType.integer(0))
                       .suggests(getTabSuggests())
                       .executes((context) -> {
@@ -42,7 +42,7 @@ public class CmdClone {
                       })
               )
       );
-      command.then(Commands.literal("add").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+      command.then(Commands.literal("add").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(Commands.argument("npc", StringArgumentType.string())
                       .then(Commands.argument("tab", IntegerArgumentType.integer(0))
                               .suggests(getTabSuggests())
@@ -56,7 +56,7 @@ public class CmdClone {
                                           return 1;
                                       })
                               ))));
-      command.then(Commands.literal("remove").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+      command.then(Commands.literal("remove").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(Commands.argument("npc", StringArgumentType.string())
                       .then(Commands.argument("tab", IntegerArgumentType.integer(0))
                               .suggests(getTabSuggests())
@@ -74,7 +74,7 @@ public class CmdClone {
                                   return 1;
                               })
                       )));
-      command.then(Commands.literal("spawn").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2)).then(Commands.argument("npc", StringArgumentType.string())
+      command.then(Commands.literal("spawn").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).then(Commands.argument("npc", StringArgumentType.string())
               .then(Commands.argument("tab", IntegerArgumentType.integer(0))
                       .suggests(getTabSuggests())
                       .executes((context) -> {
@@ -92,7 +92,7 @@ public class CmdClone {
                                           return 1;
                                       })
                               )))));
-      command.then(Commands.literal("grid").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+      command.then(Commands.literal("grid").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(Commands.argument("npc", StringArgumentType.string())
                       .then(Commands.argument("tab", IntegerArgumentType.integer(0))
                               .suggests(getTabSuggests())

@@ -16,7 +16,7 @@ import noppes.npcs.entity.data.DataScenes;
 public class CmdScene {
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
        return (((Commands.literal("scene")
-               .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2)))
+               .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                .then(Commands.literal("time").executes((context) -> {
                    context.getSource().sendSuccess(() -> Component.literal("Active scenes:"), false);
                    for (Entry<String, DataScenes.SceneState> entry : DataScenes.StartedScenes.entrySet()) {

@@ -71,7 +71,7 @@ public class CmdSlay {
 
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
        return Commands.literal("slay")
-               .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+               .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                .then(Commands.argument("type", StringArgumentType.word())
                        .then(Commands.argument("range", IntegerArgumentType.integer(1))
                                .executes((context) -> {

@@ -16,7 +16,7 @@ public class CmdPermissions {
 
     public static ArgumentBuilder<CommandSourceStack,?> register() {
         return Commands.literal("permissions")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .executes((context) -> {
                     if (!CustomNpcsPermissions.hasPermission(context.getSource().getPlayer(), CustomNpcsPermissions.GLOBAL_PERMISSION)) { throw NO_PERMISSION.create(); }
                     if (context.getSource().getPlayer() != null) {

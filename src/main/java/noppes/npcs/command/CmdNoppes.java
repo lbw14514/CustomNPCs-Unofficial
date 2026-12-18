@@ -37,7 +37,7 @@ public class CmdNoppes {
    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
       // Commands
       dispatcher.register(Commands.literal("noppes")
-              .requires((commandSourceStack) -> commandSourceStack.hasPermission(2))
+              .requires((commandSourceStack) -> commandSourceStack.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(CmdClone.register())
               .then(CmdConfig.register())
               .then(CmdDialog.register())

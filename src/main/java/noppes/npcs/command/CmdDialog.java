@@ -26,7 +26,7 @@ public class CmdDialog {
 
    public static LiteralArgumentBuilder<CommandSourceStack> register() {
       LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("dialog");
-      command.then(Commands.literal("reload").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))).executes((context) -> {
+      command.then(Commands.literal("reload").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))).executes((context) -> {
          (new DialogController()).load();
           for (DialogCategory category : DialogController.instance.categories.values()) {
               Packets.sendAll(new PacketSync(5, category.save(new CompoundTag()), false));
@@ -34,7 +34,7 @@ public class CmdDialog {
           Packets.sendAll(new PacketSync(5, new CompoundTag(), true));
          return 1;
       });
-      command.then(Commands.literal("read").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2)))
+      command.then(Commands.literal("read").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
               .then(Commands.argument("players", EntityArgument.players()).then(Commands.argument("dialog", IntegerArgumentType.integer(0)).executes((context) -> {
                  Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "players");
                  if (!players.isEmpty()) {
@@ -52,7 +52,7 @@ public class CmdDialog {
                  }
                  return 1;
               })));
-      command.then(Commands.literal("unread").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+      command.then(Commands.literal("unread").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(Commands.argument("players", EntityArgument.players())
                       .then(Commands.argument("dialog", IntegerArgumentType.integer(0)).executes((context) -> {
                          Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "players");
@@ -71,7 +71,7 @@ public class CmdDialog {
                          }
                          return 1;
                       }))));
-      command.then(Commands.literal("show").requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+      command.then(Commands.literal("show").requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
               .then(Commands.argument("players", EntityArgument.players())
                       .then(Commands.argument("dialog", IntegerArgumentType.integer(0))
                               .then(Commands.argument("name", StringArgumentType.string()).executes((context) -> {

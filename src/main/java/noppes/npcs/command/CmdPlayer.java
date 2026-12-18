@@ -55,7 +55,7 @@ public class CmdPlayer {
 
     public static ArgumentBuilder<CommandSourceStack,?> registerOpenMarcet() {
         return Commands.literal("openmarcet")
-                .requires((source) -> source.hasPermission(2))
+                .requires((source) -> source.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.argument("marcetID", IntegerArgumentType.integer())
                                 .suggests((context, builder) -> {
@@ -76,7 +76,7 @@ public class CmdPlayer {
 
     private static ArgumentBuilder<CommandSourceStack,?> registerClears() {
         return Commands.literal("clear")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("skins").executes((context) -> {
                     skinsClear(null, context.getSource(), 0);
                     return 1;
@@ -93,7 +93,7 @@ public class CmdPlayer {
 
     private static ArgumentBuilder<CommandSourceStack,?> registerSkins() {
         return Commands.literal("skin")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("get").executes((context) -> {
                     skinsGet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 0);
                     return 1;
@@ -186,7 +186,7 @@ public class CmdPlayer {
 
     private static ArgumentBuilder<CommandSourceStack,?> registerCapes() {
         return Commands.literal("cape")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("get").executes((context) -> {
                     skinsGet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 1);
                     return 1;
@@ -212,7 +212,7 @@ public class CmdPlayer {
 
     private static ArgumentBuilder<CommandSourceStack,?> registerElytras() {
         return Commands.literal("elytra")
-                .requires((source) -> source.hasPermission(CustomNpcs.NoppesCommandOpOnly ? 4 : 2))
+                .requires((source) -> source.permissions().hasPermission(CustomNpcs.NoppesCommandOpOnly ? net.minecraft.server.permissions.Permissions.COMMANDS_OWNER : net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("get").executes((context) -> {
                     skinsGet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 2);
                     return 1;
