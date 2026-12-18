@@ -40,6 +40,11 @@ public final class NbtCompat {
       return output.buildResult();
    }
 
+   public static CompoundTag saveBlockEntity(BlockEntity tile) {
+      if (tile == null || tile.getLevel() == null) { return new CompoundTag(); }
+      return saveBlockEntity(tile, tile.getLevel().registryAccess());
+   }
+
    public static CompoundTag saveBlockEntity(BlockEntity tile, HolderLookup.Provider registries) {
       TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
       tile.saveWithFullMetadata(output);

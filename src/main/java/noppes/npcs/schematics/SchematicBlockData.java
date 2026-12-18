@@ -33,7 +33,7 @@ public class SchematicBlockData {
         nbtTile = null;
         if (stateIn.getBlock() instanceof EntityBlock && level != null) {
             BlockEntity tile = level.getBlockEntity(posIn);
-            if (tile != null) { nbtTile = tile.saveWithFullMetadata(); }
+            if (tile != null) { nbtTile = noppes.npcs.util.NbtCompat.saveBlockEntity(tile); }
         }
     }
 

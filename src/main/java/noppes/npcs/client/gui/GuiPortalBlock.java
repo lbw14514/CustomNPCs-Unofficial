@@ -155,7 +155,7 @@ public class GuiPortalBlock extends GuiNPCInterface
                 tile.homeDimensionId = dimension;
                 tile.posHomeTp = position;
             }
-            Packets.sendServer(new SPacketTileEntitySave(tile.saveWithFullMetadata()));
+            Packets.sendServer(new SPacketTileEntitySave(noppes.npcs.util.NbtCompat.saveBlockEntity(tile)));
         }
     }
 

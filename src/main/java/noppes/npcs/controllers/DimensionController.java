@@ -30,7 +30,7 @@ public class DimensionController {
         if (dir != null) {
             File file = new File(dir, "dimensions.dat");
             if (file.exists()) {
-                try { load(NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } catch (Exception e) { LogWriter.error(e); }
+                try { load(NbtIo.readCompressed(file.toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } catch (Exception e) { LogWriter.error(e); }
             }
             isLoad = true;
         }
@@ -56,7 +56,7 @@ public class DimensionController {
             list.add(nbt);
         }
         compound.put("Data", list);
-        try { NbtIo.writeCompressed(compound, file); } catch (Exception e) { LogWriter.error(e); }
+        try { NbtIo.writeCompressed(compound, file.toPath()); } catch (Exception e) { LogWriter.error(e); }
     }
 
     public static List<String> getLineKeys() {

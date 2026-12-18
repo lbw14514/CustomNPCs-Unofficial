@@ -157,7 +157,7 @@ public class BorderController implements IBorderHandler {
     private void loadRegions(File file) throws IOException {
         DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(new FileInputStream(file))));
         try { loadRegions(NbtIo.read(stream)); }
-        catch (Exception e) { loadRegions(NbtIo.readCompressed(stream, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
+        catch (Exception e) { loadRegions(NbtIo.readCompressed(stream,  net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
         stream.close();
     }
 
@@ -187,7 +187,7 @@ public class BorderController implements IBorderHandler {
             File file = new File(saveDir, "borders.dat_new");
             File file1 = new File(saveDir, "borders.dat_old");
             File file2 = new File(saveDir, "borders.dat");
-            NbtIo.writeCompressed(getNBT(), new FileOutputStream(file));
+            NbtIo.writeCompressed(getNBT(),  new FileOutputStream(file));
             if (file1.exists() && !file1.delete()) { LogWriter.debug("Error delete \"" + file1.getName() + "\" file"); }
             if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }
             if (!file.renameTo(file2) || (file.exists() && !file.delete())) { LogWriter.debug("Error delete or rename \"" + file.getName() + "\" file"); }

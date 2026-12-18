@@ -55,7 +55,7 @@ public class Resistances {
             ListTag list = new ListTag();
             for (String name : allDamageNames) { list.add(StringTag.valueOf(name)); }
             compound.put("names", list);
-            NbtIo.writeCompressed(compound, new FileOutputStream(file));
+            NbtIo.writeCompressed(compound,  new FileOutputStream(file));
         }
         catch (Exception e) { LogWriter.error(e); }
         CustomNpcs.debugData.end("Mod");

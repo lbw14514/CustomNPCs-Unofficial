@@ -79,7 +79,7 @@ public class ItemBuilder extends Item implements INPCToolItem, ISpecBuilder {
         ItemStack st = new ItemStack(state.getBlock(), 1);
         if (builder.inv.getCountEmpty() == 0 || st.isEmpty()) { return; }
         BlockEntity tile = player.level().getBlockEntity(pos);
-        if (tile != null) { st.setTag(tile.saveWithFullMetadata()); }
+        if (tile != null) { st.setTag(noppes.npcs.util.NbtCompat.saveBlockEntity(tile)); }
         String name = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(st.getItem())) +
                 (st.getDamageValue() != 0 ? " [" + st.getDamageValue() + "]" : "");
         int emp = 0;

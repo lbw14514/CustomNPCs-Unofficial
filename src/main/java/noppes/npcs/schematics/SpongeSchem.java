@@ -325,7 +325,7 @@ public class SpongeSchem implements ISchematic {
          if (state.getBlock() instanceof EntityBlock) {
             BlockEntity tile = level.getBlockEntity(pos.offset(x, y, z));
             CompoundTag compound = new CompoundTag();
-            if (tile != null) { compound = tile.saveWithFullMetadata(); }
+            if (tile != null) { compound = noppes.npcs.util.NbtCompat.saveBlockEntity(tile); }
             compound.putInt("x", x);
             compound.putInt("y", y);
             compound.putInt("z", z);
@@ -397,7 +397,7 @@ public class SpongeSchem implements ISchematic {
             if (state.getBlock() instanceof EntityBlock) {
                BlockEntity tile = level.getBlockEntity(pos.offset(x, y, z));
                CompoundTag compound = new CompoundTag();
-               if (tile != null) { compound = tile.saveWithFullMetadata(); }
+               if (tile != null) { compound = noppes.npcs.util.NbtCompat.saveBlockEntity(tile); }
                compound.putInt("x", x);
                compound.putInt("y", y);
                compound.putInt("z", z);

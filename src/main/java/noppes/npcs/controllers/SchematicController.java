@@ -192,7 +192,7 @@ public class SchematicController {
          catch (FileNotFoundException var7) { return null; }
       }
       try {
-         CompoundTag compound = NbtIo.readCompressed(stream, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+         CompoundTag compound = NbtIo.readCompressed(stream,  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
          stream.close();
          if (name.toLowerCase().endsWith(".schem")) {
             SpongeSchem bp = new SpongeSchem(name);
@@ -235,7 +235,7 @@ public class SchematicController {
          CommonUtil.NotifyOPs(Component.literal("Schematic " + name + " successfully created").withStyle(ChatFormatting.GRAY), false);
          try {
             if (schema != null) {
-               NbtIo.writeCompressed(schema.getNBT(), Files.newOutputStream(file.toPath()));
+               NbtIo.writeCompressed(schema.getNBT(),  Files.newOutputStream(file.toPath()));
             }
          } catch (Exception e) { LogWriter.error(e); }
       }

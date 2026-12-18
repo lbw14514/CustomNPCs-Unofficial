@@ -78,7 +78,7 @@ public class GuiBorderBlock extends GuiNPCInterface
 
    @Override
    public void save() {
-      if (tile != null) { Packets.sendServer(new SPacketTileEntitySave(tile.saveWithFullMetadata())); }
+      if (tile != null) { Packets.sendServer(new SPacketTileEntitySave(noppes.npcs.util.NbtCompat.saveBlockEntity(tile))); }
    }
 
    public void setGuiData(CompoundTag compound) {

@@ -58,7 +58,7 @@ public class PlayerSkinController {
         CustomNpcs.debugData.start("Mod");
         try {
             File saveDir = CustomNpcs.getLevelSaveDirectory();
-            CompoundTag compound = NbtIo.readCompressed(new File(saveDir, filename + ".dat"), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+            CompoundTag compound = NbtIo.readCompressed(new File(saveDir, filename + ".dat").toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
             loadPlayerSkins(compound);
         } catch (Exception e) { save(); }
         CustomNpcs.debugData.end("Mod");
@@ -170,7 +170,7 @@ public class PlayerSkinController {
             File file = new File(saveDir, filename + ".dat_new");
             File file1 = new File(saveDir, filename + ".dat_old");
             File file2 = new File(saveDir, filename + ".dat");
-            NbtIo.writeCompressed(getNBT(), new FileOutputStream(file));
+            NbtIo.writeCompressed(getNBT(),  new FileOutputStream(file));
             if (file1.exists() && !file1.delete()) { LogWriter.debug("Error delete \"" + file1.getName() + "\" file"); }
             if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }
             if (!file.renameTo(file2) || (file.exists() && !file.delete())) { LogWriter.debug("Error delete or rename \"" + file.getName() + "\" file"); }

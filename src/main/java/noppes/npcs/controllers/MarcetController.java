@@ -171,7 +171,7 @@ public class MarcetController implements IMarcetHandler {
     private void load(File file) throws IOException {
         DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(new FileInputStream(file))));
         try { load(NbtIo.read(stream)); }
-        catch (Exception e) { load(NbtIo.readCompressed(stream, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
+        catch (Exception e) { load(NbtIo.readCompressed(stream,  net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
         stream.close();
     }
 
@@ -398,7 +398,7 @@ public class MarcetController implements IMarcetHandler {
             File file = new File(saveDir, "marcet.dat_new");
             File file2 = new File(saveDir, "marcet.dat_old");
             File file3 = new File(saveDir, "marcet.dat");
-            NbtIo.writeCompressed(getNBT(), new FileOutputStream(file));
+            NbtIo.writeCompressed(getNBT(),  new FileOutputStream(file));
             if (file2.exists()) { file2.delete(); }
             file3.renameTo(file2);
             if (file3.exists()) { file3.delete(); }

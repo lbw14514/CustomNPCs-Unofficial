@@ -94,7 +94,7 @@ public class Schematic implements ISchematic {
          if (schema.blockStates[i].getBlock() instanceof EntityBlock) {
             BlockEntity tile = levelIn.getBlockEntity(pos);
             CompoundTag compound = new CompoundTag();
-            if (tile != null) { compound = tile.saveWithFullMetadata(); }
+            if (tile != null) { compound = noppes.npcs.util.NbtCompat.saveBlockEntity(tile); }
             compound.putInt("x", x);
             compound.putInt("y", y);
             compound.putInt("z", z);
@@ -342,7 +342,7 @@ public class Schematic implements ISchematic {
          File dir = SchematicController.getDir();
          if (dir != null && !name.isEmpty()) {
             File file = new File(dir, name);
-            NbtIo.writeCompressed(getNBT(), Files.newOutputStream(file.toPath()));
+            NbtIo.writeCompressed(getNBT(),  Files.newOutputStream(file.toPath()));
             player.sendSystemMessage(Component.literal("Save Schematic file: \"" + file + "\"").withStyle(ChatFormatting.GRAY));
             SchematicController sData = SchematicController.Instance;
             if (sData.map.containsKey(name)) { sData.map.put(name, new SchematicWrapper(this)); }

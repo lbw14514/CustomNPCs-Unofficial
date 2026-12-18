@@ -118,7 +118,7 @@ public class KeyController implements IKeyBinding {
         CustomNpcs.debugData.end(null);
     }
 
-    private void load(File file) throws IOException { load(NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
+    private void load(File file) throws IOException { load(NbtIo.readCompressed(file.toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
 
     public void load(CompoundTag compound) {
         keybindings.clear();
@@ -136,7 +136,7 @@ public class KeyController implements IKeyBinding {
 
     public void save() {
         CustomNpcs.debugData.start(null);
-        try { NbtIo.writeCompressed(getNBT(), new File(CustomNpcs.Dir, "keys.dat")); }
+        try { NbtIo.writeCompressed(getNBT(), new File(CustomNpcs.Dir, "keys.dat").toPath()); }
         catch (Exception e) { LogWriter.error(e); }
         CustomNpcs.debugData.end(null);
     }

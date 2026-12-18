@@ -154,7 +154,7 @@ public class AnimationController implements IAnimationHandler {
         if (CustomNpcs.Dir != null) {
             File oldFile = new File(CustomNpcs.Dir, "animations.dat");
             if (oldFile.exists()) {
-                try { loadOldAnimations(NbtIo.readCompressed(oldFile, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } catch (Exception e) { LogWriter.error(e); }
+                try { loadOldAnimations(NbtIo.readCompressed(oldFile.toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } catch (Exception e) { LogWriter.error(e); }
                 Util.instance.removeFile(oldFile);
             }
             animDir = new File (CustomNpcs.Dir,  "animations");
@@ -210,7 +210,7 @@ public class AnimationController implements IAnimationHandler {
         List<CompoundTag> afterAnimations = new ArrayList<>();
         for (File f : Objects.requireNonNull(file.listFiles())) {
             try {
-                CompoundTag nbt = NbtIo.readCompressed(f, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                CompoundTag nbt = NbtIo.readCompressed(f.toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                 int id = -1;
                 try { id = Integer.parseInt(f.getName().toLowerCase().replace(".dat", "")); } catch (Exception e) { LogWriter.error(e); }
                 if (id == -1 || animations.containsKey(id) || id < baseMaxAnimID) { afterAnimations.add(nbt); }
@@ -231,7 +231,7 @@ public class AnimationController implements IAnimationHandler {
         for (File f : Objects.requireNonNull(file.listFiles())) {
             try {
                 try {
-                    CompoundTag nbt = NbtIo.readCompressed(f, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                    CompoundTag nbt = NbtIo.readCompressed(f.toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                     int id = -1;
                     try { id = Integer.parseInt(f.getName().toLowerCase().replace(".dat", "")); } catch (Exception e) { LogWriter.error(e); }
                     if (id != -1 && animations.containsKey(id)) { nbt.putInt("ID", getUnusedAnimId()); }
@@ -247,7 +247,7 @@ public class AnimationController implements IAnimationHandler {
         InputStream inputStream = Util.instance.getModInputStream("a_def.dat");
         if (inputStream == null) { return; }
         CompoundTag compound = new CompoundTag();
-        try { compound = NbtIo.readCompressed(inputStream, net.minecraft.nbt.NbtAccounter.unlimitedHeap()); } catch (Exception e) { LogWriter.error(e); }
+        try { compound = NbtIo.readCompressed(inputStream,  net.minecraft.nbt.NbtAccounter.unlimitedHeap()); } catch (Exception e) { LogWriter.error(e); }
         ListTag listA = compound.getListOrEmpty("Animations");
         if (!listA.isEmpty()) {
             for (int i = 0; i < listA.size(); ++i) {
@@ -348,7 +348,7 @@ public class AnimationController implements IAnimationHandler {
             if (animDir.exists() || animDir.mkdirs()) {
                 for (int id : animations.keySet()) {
                     if (animations.get(id).immutable) { continue; }
-                    try { NbtIo.writeCompressed(animations.get(id).save(), new File(animDir, id + ".dat")); } catch (Exception e) { LogWriter.error(e); }
+                    try { NbtIo.writeCompressed(animations.get(id).save(), new File(animDir, id + ".dat").toPath()); } catch (Exception e) { LogWriter.error(e); }
                 }
             }
             File emtnDir = CustomNpcs.getLevelSaveDirectory("emotions");
@@ -358,7 +358,7 @@ public class AnimationController implements IAnimationHandler {
             }
             if (emtnDir.exists() || emtnDir.mkdirs()) {
                 for (int id : emotions.keySet()) {
-                    try { NbtIo.writeCompressed(emotions.get(id).save(), new File(emtnDir, id + ".dat")); } catch (Exception e) { LogWriter.error(e); }
+                    try { NbtIo.writeCompressed(emotions.get(id).save(), new File(emtnDir, id + ".dat").toPath()); } catch (Exception e) { LogWriter.error(e); }
                 }
             }
         }

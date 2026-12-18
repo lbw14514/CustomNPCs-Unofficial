@@ -150,7 +150,7 @@ public class RecipeController implements IRecipeHandler {
    }
 
    private void loadCategories(File file) throws Exception {
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       globalRecipes.clear();
       anvilRecipes.clear();
       int version = compound.getIntOr("Version", 0);
@@ -211,7 +211,7 @@ public class RecipeController implements IRecipeHandler {
          File file = new File(saveDir, "recipes.dat_new");
          File file1 = new File(saveDir, "recipes.dat_old");
          File file2 = new File(saveDir, "recipes.dat");
-         NbtIo.writeCompressed(compound, new FileOutputStream(file));
+         NbtIo.writeCompressed(compound,  new FileOutputStream(file));
          //if (CustomNpcs.VerboseDebug) { NBTJsonUtil.SaveFile(new File(saveDir, "recipes.json"), compound); }
          if (file1.exists() && !file1.delete()) { LogWriter.debug("Error delete \"" + file1.getName() + "\" file"); }
          if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }

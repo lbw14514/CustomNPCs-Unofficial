@@ -52,7 +52,7 @@ public class GuiNpcWaypoint extends GuiNPCInterface implements IGuiData, ITextfi
    }
 
    @Override
-   public void save() { Packets.sendServer(new SPacketTileEntitySave(tile.saveWithFullMetadata())); }
+   public void save() { Packets.sendServer(new SPacketTileEntitySave(noppes.npcs.util.NbtCompat.saveBlockEntity(tile))); }
 
    @Override
    public void setGuiData(CompoundTag compound) {

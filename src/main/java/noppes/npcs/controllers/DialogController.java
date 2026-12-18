@@ -125,7 +125,7 @@ public class DialogController implements IDialogHandler {
    }
 
    private void loadCategoriesOld(File file) throws Exception {
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
          DialogCategory category = new DialogCategory();
@@ -369,7 +369,7 @@ public class DialogController implements IDialogHandler {
          File file = new File(saveDir, "dialog_gui_settings.dat_new");
          File file1 = new File(saveDir, "dialog_gui_settings.dat_old");
          File file2 = new File(saveDir, "dialog_gui_settings.dat");
-         NbtIo.writeCompressed(guiSettings.save(), new FileOutputStream(file));
+         NbtIo.writeCompressed(guiSettings.save(),  new FileOutputStream(file));
          if (file1.exists() && !file1.delete()) { LogWriter.debug("Error delete \"" + file1.getName() + "\" file"); }
          if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }
          if (!file.renameTo(file2) || (file.exists() && !file.delete())) { LogWriter.debug("Error delete or rename \"" + file.getName() + "\" file"); }

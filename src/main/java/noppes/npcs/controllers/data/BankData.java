@@ -82,7 +82,7 @@ public class BankData {
       else { file = CustomNpcs.getLevelSaveDirectory("playerdata/" + uuid + "/banks/" + bank.id + ".dat"); }
       try {
          if (file != null && (!file.exists() || file.delete())) {
-            NbtIo.writeCompressed(getNBT(), Files.newOutputStream(file.toPath()));
+            NbtIo.writeCompressed(getNBT(),  Files.newOutputStream(file.toPath()));
             LogWriter.debug("Save bank data ID: "+bank.isPublic+"/"+bank.id+" to file: "+file);
          }
       }

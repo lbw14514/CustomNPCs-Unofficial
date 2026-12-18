@@ -82,7 +82,7 @@ public class PlayerDataController {
                      if (!bankFile.exists() && !bankFile.createNewFile()) {
                         LogWriter.error("Not create player bank data ");
                      }
-                     NbtIo.writeCompressed(nbtBD, Files.newOutputStream(bankFile.toPath()));
+                     NbtIo.writeCompressed(nbtBD,  Files.newOutputStream(bankFile.toPath()));
                   }
                }
                // main

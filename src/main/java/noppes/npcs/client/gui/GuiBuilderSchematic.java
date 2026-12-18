@@ -61,7 +61,7 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
                 if (f.isFile() && (f.getName().endsWith(".schematic") || f.getName().endsWith(".schem"))) {
                     try {
                         InputStream stream = Files.newInputStream(f.toPath());
-                        CompoundTag compound = NbtIo.readCompressed(stream, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                        CompoundTag compound = NbtIo.readCompressed(stream,  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                         stream.close();
                         SchematicWrapper schema;
                         if (f.getName().toLowerCase().endsWith(".schem")) {

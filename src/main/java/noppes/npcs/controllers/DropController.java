@@ -124,7 +124,7 @@ public class DropController {
             try {
                 File file = new File(CustomNpcs.Dir, "drops.dat");
                 if (file.exists()) {
-                    CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                    CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                     load(nbtFile);
                 }
             } catch (Exception ignored) { }
@@ -133,7 +133,7 @@ public class DropController {
                 File file = new File(saveDir, "drops.dat");
                 if (file.exists()) {
                     try {
-                        CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                        CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                         load(nbtFile);
                     } catch (IOException e) { LogWriter.error(e); }
                 }
@@ -148,7 +148,7 @@ public class DropController {
                     File file = new File(saveDir, "drops.dat_old");
                     if (file.exists()) {
                         try {
-                            CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                            CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                             load(nbtFile);
                         } catch (IOException err) { LogWriter.error(err); }
                     }
@@ -202,7 +202,7 @@ public class DropController {
             File file = new File(saveDir, "drops.dat_new");
             File file1 = new File(saveDir, "drops.dat_old");
             File file2 = new File(saveDir, "drops.dat");
-            NbtIo.writeCompressed(getNBT(), new FileOutputStream(file));
+            NbtIo.writeCompressed(getNBT(),  new FileOutputStream(file));
             if (file1.exists() && !file1.delete()) { LogWriter.debug("Error delete \"" + file1.getName() + "\" file"); }
             if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }
             if (!file.renameTo(file2) || (file.exists() && !file.delete())) { LogWriter.debug("Error delete or rename \"" + file.getName() + "\" file"); }

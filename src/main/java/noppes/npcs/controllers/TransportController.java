@@ -56,13 +56,13 @@ public class TransportController {
          try {
             File file = new File(saveDir, "transport.dat");
             if (file.exists()) {
-               load(NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
+               load(NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
             }
          } catch (IOException var5) {
             try {
                File file = new File(saveDir, "transport.dat_old");
                if (file.exists()) {
-                  load(NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
+                  load(NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
                }
             } catch (IOException ignored) {
             }
@@ -108,7 +108,7 @@ public class TransportController {
          File file = new File(saveDir, "transport.dat_new");
          File file1 = new File(saveDir, "transport.dat_old");
          File file2 = new File(saveDir, "transport.dat");
-         NbtIo.writeCompressed(getNBT(), new FileOutputStream(file));
+         NbtIo.writeCompressed(getNBT(),  new FileOutputStream(file));
          if (file1.exists() && !file1.delete()) { LogWriter.debug("Error delete \"" + file1.getName() + "\" file"); }
          if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }
          if (!file.renameTo(file2) || (file.exists() && !file.delete())) { LogWriter.debug("Error delete or rename \"" + file.getName() + "\" file"); }

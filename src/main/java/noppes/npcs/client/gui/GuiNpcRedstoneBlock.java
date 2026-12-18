@@ -102,7 +102,7 @@ public class GuiNpcRedstoneBlock extends GuiNPCInterface implements IGuiData, IT
    @Override
    public void save() {
       if (tile != null) {
-         CompoundTag compound = tile.saveWithFullMetadata();
+         CompoundTag compound = noppes.npcs.util.NbtCompat.saveBlockEntity(tile);
          compound.remove("BlockActivated");
          Packets.sendServer(new SPacketTileEntitySave(compound));
       }

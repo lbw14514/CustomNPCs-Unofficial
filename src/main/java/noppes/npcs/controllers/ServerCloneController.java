@@ -71,7 +71,7 @@ public class ServerCloneController implements ICloneHandler {
 
    private Map<Integer, Map<String, CompoundTag>> loadOldClones(File file) throws Exception {
       Map<Integer, Map<String, CompoundTag>> clones = new HashMap<>();
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
          CompoundTag nbt = list.getCompoundOrEmpty(i);

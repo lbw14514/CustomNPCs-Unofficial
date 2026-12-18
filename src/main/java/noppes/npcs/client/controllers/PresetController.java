@@ -49,13 +49,13 @@ public class PresetController {
       File file;
       try {
          file = new File(this.dir, filename);
-         return !file.exists() ? null : NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+         return !file.exists() ? null : NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       } catch (Exception var4) {
          LogWriter.except(var4);
 
          try {
             file = new File(this.dir, filename + "_old");
-            return !file.exists() ? null : NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+            return !file.exists() ? null : NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
          } catch (Exception var3) {
             LogWriter.except(var3);
             return null;
@@ -78,7 +78,7 @@ public class PresetController {
          File file = new File(this.dir, filename + "_new");
          File file1 = new File(this.dir, filename + "_old");
          File file2 = new File(this.dir, filename);
-         NbtIo.writeCompressed(compound, new FileOutputStream(file));
+         NbtIo.writeCompressed(compound,  new FileOutputStream(file));
          if (file1.exists()) {
             file1.delete();
          }

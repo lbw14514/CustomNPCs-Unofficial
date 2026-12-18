@@ -347,7 +347,7 @@ public class AuctionController implements IAuctionHandler {
             for (File file : list) {
                 if (file.getName().endsWith(".dat")) {
                     try {
-                        CompoundTag compound = NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                        CompoundTag compound = NbtIo.readCompressed(file.toPath(),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                         if (file.getName().equals("statistics.dat")) {
                             ListTag nbtList = compound.getListOrEmpty("Statistics");
                             for (int i = 0; i < nbtList.size(); i++) {
@@ -389,7 +389,7 @@ public class AuctionController implements IAuctionHandler {
                 stat.putDouble("Cost", entry.getValue()[1]);
             }
             nbt.put("Statistics", list);
-            NbtIo.writeCompressed(nbt, new File(saveDir, "statistics.dat"));
+            NbtIo.writeCompressed(nbt, new File(saveDir, "statistics.dat").toPath());
         } catch (Exception e) {
             LogWriter.error("Error saving auction statistics", e);
         }
@@ -400,7 +400,7 @@ public class AuctionController implements IAuctionHandler {
         try {
             File saveDir = CustomNpcs.getLevelSaveDirectory("auctions");
             AuctionHouse auction = auctionHouses.get(auctionId);
-            NbtIo.writeCompressed(auction.save(), new File(saveDir, auction.getId() + ".dat"));
+            NbtIo.writeCompressed(auction.save(), new File(saveDir, auction.getId() + ".dat").toPath());
         } catch (Exception e) {
             LogWriter.error("Error saving auction house ID: " + auctionId, e);
         }

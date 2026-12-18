@@ -33,7 +33,7 @@ public class ItemNbtBook extends Item implements INPCToolItem {
       Packets.send(player, new PacketGuiOpen(EnumGuiType.NbtBook, pos));
       CompoundTag data = new CompoundTag();
       BlockEntity tile = player.level().getBlockEntity(pos);
-      if (tile != null) { data = tile.saveWithFullMetadata(); }
+      if (tile != null) { data = noppes.npcs.util.NbtCompat.saveBlockEntity(tile); }
       CompoundTag compound = new CompoundTag();
       compound.put("Data", data);
       Packets.send(player, new PacketGuiData(compound));

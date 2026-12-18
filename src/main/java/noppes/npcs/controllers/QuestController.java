@@ -119,7 +119,7 @@ public class QuestController implements IQuestHandler {
    }
 
    private void loadCategoriesOld(File file) throws Exception {
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file),  net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       lastUsedCatID = compound.getIntOr("lastID", 0);
       lastUsedQuestID = compound.getIntOr("lastQuestID", 0);
       ListTag list = compound.getListOrEmpty("Data");
