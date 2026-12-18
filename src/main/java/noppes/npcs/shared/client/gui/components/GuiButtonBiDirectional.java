@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -28,7 +28,7 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
       if (offsetHoverX != 0 || offsetHoverY != 0) {
          mouseX -= offsetHoverX;
@@ -51,8 +51,8 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       matrixStack.popPose();
 
       int color = 0xFF000000;
-      graphics.hLine(getX() + 11, getX() + width - 12, getY(), color);
-      graphics.hLine(getX() + 11, getX() + width - 12, getY() + getHeight() - 1, color);
+      graphics.horizontalLine(getX() + 11, getX() + width - 12, getY(), color);
+      graphics.horizontalLine(getX() + 11, getX() + width - 12, getY() + getHeight() - 1, color);
       Component mes = getMessage();
       if (isHovered) {
          MutableComponent tempMes = MutableComponent.create(mes.getContents()).withStyle(ChatFormatting.UNDERLINE);

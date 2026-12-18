@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
@@ -185,7 +185,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    }
 
    @Override
-   public void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+   public void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       RenderSystem.enableBlend();
       PoseStack matrixStack = graphics.pose();
@@ -291,7 +291,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          String lv = "enchantment.level." + (md.level + 1);
          if (!Component.translatable(lv).getString().equals(lv)) { lv = Component.translatable(lv).getString(); }
          else { lv = "" + (md.level + 1); }
-         graphics.drawString(font, lv, imageWidth - 6 - (float) font.width(lv), imageHeight - 131, CustomNpcs.MainColor.getRGB(), true);
+         graphics.text(font, lv, imageWidth - 6 - (float) font.width(lv), imageHeight - 131, CustomNpcs.MainColor.getRGB(), true);
          if (isMouseHover(mouseX, mouseY, imageWidth - 100, imageHeight - 142, 100, 24)) {
             setHoverText(Component.translatable("market.hover.you.level", "" + (md.level + 1),
                     "" + Math.min(md.xp, mm.xp), "" + mm.xp,
@@ -366,10 +366,10 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (marcet == null) { onClose(); return; }
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       PoseStack matrixStack = graphics.pose();
       if (!hovers.isEmpty()) {
          int i = 0;
@@ -379,7 +379,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          graphics.enableScissor(x, 77, x + 128, 72 + hoverHeightMax);
          for (Component hover : hovers) {
             y = 77 + hoverY + i * (minecraft.font.lineHeight + 1);
-            if (y >= 77 - minecraft.font.lineHeight && y < 71 + hoverHeightMax) { graphics.drawString(minecraft.font, hover, x, y, CustomNpcs.MainColor.getRGB()); }
+            if (y >= 77 - minecraft.font.lineHeight && y < 71 + hoverHeightMax) { graphics.text(minecraft.font, hover, x, y, CustomNpcs.MainColor.getRGB()); }
             if (y >= 71 + hoverHeightMax) { break; }
             i++;
          }
@@ -889,7 +889,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          RenderSystem.enableBlend();
          GuiNPCTrader parent = (GuiNPCTrader) listener;
@@ -1017,7 +1017,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             // draw prise info
             if (mt != 0) {
                x -= mw;
-               graphics.drawString(mc.font, mt == 1 ? money : donat, x, y, CustomNpcs.MainColor.getRGB() | 0xFF000000);
+               graphics.text(mc.font, mt == 1 ? money : donat, x, y, CustomNpcs.MainColor.getRGB() | 0xFF000000);
                matrixStack.pushPose();
                matrixStack.translate(x + mw - 2, y - 4, 0.0f);
                matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
@@ -1131,7 +1131,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          int state = 0;
@@ -1173,7 +1173,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          hoverL = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + 20 && mouseY < getY() + height;
@@ -1217,7 +1217,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!enabled || !visible) { return; }
          setTextColor(getTextColor());
          int x = getX() - 3;

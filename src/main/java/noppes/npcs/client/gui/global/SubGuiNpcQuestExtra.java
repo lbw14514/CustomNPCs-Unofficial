@@ -4,7 +4,7 @@ import java.awt.*;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -68,7 +68,7 @@ public class SubGuiNpcQuestExtra extends GuiNPCInterface implements ITextfieldLi
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         super.renderBackground(graphics);
         int u = guiLeft + 182;
         int v = guiTop + 97;

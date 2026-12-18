@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.RenderStateShard.DepthTestStateShard;
@@ -55,7 +55,7 @@ public class CustomGuiColoredLine extends GuiLabel implements IComponentCustomGu
       hoverText.clear();
    }
 
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!enabled || !visible) { return; }
       int color = component.getColor();
       int r = color >> 24 & 255;

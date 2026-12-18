@@ -3,7 +3,7 @@ package noppes.npcs.shared.client.gui.components;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -55,7 +55,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         // borders
         int color = CustomNpcs.LableColor.getRGB();
         PoseStack matrixStack = graphics.pose();
@@ -63,34 +63,34 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
         matrixStack.pushPose();
         int s0 = x + 1;
         int s1 = x + width - 2;
-        graphics.hLine(s0, s1, y, color); // up scroll
-        graphics.hLine(s0, s1, y + lineHeight, color); // up tile
-        graphics.hLine(s0, s1, y + height - 17, color); // down buttons
-        graphics.hLine(s0, s1, y + height, color); // down scroll
+        graphics.horizontalLine(s0, s1, y, color); // up scroll
+        graphics.horizontalLine(s0, s1, y + lineHeight, color); // up tile
+        graphics.horizontalLine(s0, s1, y + height - 17, color); // down buttons
+        graphics.horizontalLine(s0, s1, y + height, color); // down scroll
         s0 = y - 1;
         s1 = y + height + 1;
-        graphics.vLine(x, s0, s1, color); // left scroll
-        graphics.vLine(x + width - 1, s0, s1, color); // left scroll
+        graphics.verticalLine(x, s0, s1, color); // left scroll
+        graphics.verticalLine(x + width - 1, s0, s1, color); // left scroll
         if (listener instanceof IGuiInterface) {
             GuiLabel label = ((IGuiInterface) listener).getLabel(500);
             if (label != null && label.isVisible()) {
                 GuiButtonNop button = ((IGuiInterface) listener).getButton(305);
                 if (button != null) {
-                    graphics.vLine(button.getX() - 2, button.getY() - 4, button.getY() + 13, color);
+                    graphics.verticalLine(button.getX() - 2, button.getY() - 4, button.getY() + 13, color);
                 }
             }
         }
-        graphics.vLine(leftBid - 1, s0, s1, color); // bid
-        graphics.vLine(leftBuyout - 1, s0, s1, color); // buyout
-        graphics.vLine(leftOwner - 1, s0, s1, color); // owner
-        graphics.vLine(leftTime - 1, s0, s1, color); // time
+        graphics.verticalLine(leftBid - 1, s0, s1, color); // bid
+        graphics.verticalLine(leftBuyout - 1, s0, s1, color); // buyout
+        graphics.verticalLine(leftOwner - 1, s0, s1, color); // owner
+        graphics.verticalLine(leftTime - 1, s0, s1, color); // time
         matrixStack.popPose();
         // main
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override
-    protected void drawItems(GuiGraphics graphics) {
+    protected void drawItems(GuiGraphicsExtractor graphics) {
         List<AuctionLine> listIn = data.get(currentPage);
         if (listIn == null) { return; }
         PoseStack matrixStack = graphics.pose();
@@ -124,16 +124,16 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
                     r = (int) ((float) (r - left) * scaleX) + 1;
                     int h = (int) (lineHeight * 2.0f * scaleY) + 2;
                     graphics.fill(0, 3, r, h, (c & 0xFFFFFF) | 0x60000000);
-                    graphics.vLine(0, 3, h, c);
-                    graphics.vLine(r, 3, h, c);
-                    graphics.hLine(0, r, 3, c);
-                    graphics.hLine(0, r, h, c);
+                    graphics.verticalLine(0, 3, h, c);
+                    graphics.verticalLine(r, 3, h, c);
+                    graphics.horizontalLine(0, r, 3, c);
+                    graphics.horizontalLine(0, r, h, c);
                 }
                 else {
-                    graphics.vLine(0, 0, lineHeight + 1, -1);
-                    graphics.vLine(r - left + 2, 0, lineHeight + 1, -1);
-                    graphics.hLine(1, r - left + 2, 1, -1);
-                    graphics.hLine(1, r - left + 2, lineHeight, -1);
+                    graphics.verticalLine(0, 0, lineHeight + 1, -1);
+                    graphics.verticalLine(r - left + 2, 0, lineHeight + 1, -1);
+                    graphics.horizontalLine(1, r - left + 2, 1, -1);
+                    graphics.horizontalLine(1, r - left + 2, lineHeight, -1);
                 }
                 matrixStack.popPose();
             }
@@ -148,7 +148,7 @@ public class GuiAuctionScrollNop extends GuiCustomScrollNop {
     }
 
     @Override
-    protected void drawStacks(@Nonnull GuiGraphics graphics) {
+    protected void drawStacks(@Nonnull GuiGraphicsExtractor graphics) {
         List<AuctionLine> listIn = data.get(currentPage);
         if (listIn == null) { return; }
         int displayIndex = 0;

@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -325,7 +325,7 @@ public class GuiNpcSpawner extends GuiNPCInterface2
 
    // New from Unofficial (BetaZavr)
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui()) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
@@ -343,13 +343,13 @@ public class GuiNpcSpawner extends GuiNPCInterface2
             drawNpc(graphics, select, 385, 92, 1.0f, rot, 0, cursor);
          }
          matrixStack.translate(0.0f, 0.0f, 1.0f);
-         graphics.vLine(guiLeft + 178, guiTop + 4, guiTop + imageHeight + 12, 0xFF404040);
-         graphics.vLine(guiLeft + 353, guiTop + 4, guiTop + imageHeight + 12, 0xFF404040);
+         graphics.verticalLine(guiLeft + 178, guiTop + 4, guiTop + imageHeight + 12, 0xFF404040);
+         graphics.verticalLine(guiLeft + 353, guiTop + 4, guiTop + imageHeight + 12, 0xFF404040);
          graphics.fill(guiLeft + 355, guiTop + 13, guiLeft + 416, guiTop + 99, 0xFF808080);
          graphics.fill(guiLeft + 356, guiTop + 14, guiLeft + 415, guiTop + 98, 0xFF000000);
          matrixStack.popPose();
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

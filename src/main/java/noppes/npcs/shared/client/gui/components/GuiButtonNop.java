@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -82,7 +82,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
 
    public boolean hasSound = true;
 
-   public static void renderString(@Nonnull GuiGraphics graphics, @Nonnull Component message,
+   public static void renderString(@Nonnull GuiGraphicsExtractor graphics, @Nonnull Component message,
                                    int left, int top, int right, int bottom, int color, boolean showShadow,
                                    EnumAlignText alignText, boolean isMoved, ClientProxy.FontContainer customFont) {
       Font font = Minecraft.getInstance().font;
@@ -105,7 +105,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
             leftIn -= (int) d3;
          }
          if (customFont != null) { customFont.draw(graphics, message, leftIn, yPos, color); }
-         else { graphics.drawString(font, message, leftIn, yPos, color, showShadow); }
+         else { graphics.text(font, message, leftIn, yPos, color, showShadow); }
          graphics.disableScissor();
       } // moved
       else {
@@ -116,7 +116,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          };
          // draw
          if (customFont != null) { customFont.draw(graphics, message, xPos, yPos, color); }
-         else { graphics.drawString(font, message, xPos, yPos, color, showShadow); }
+         else { graphics.text(font, message, xPos, yPos, color, showShadow); }
       } // in round
 
    }
@@ -167,10 +167,10 @@ public class GuiButtonNop extends Button implements IComponentGui {
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (visible) {
-         super.render(graphics, mouseX, mouseY, partialTicks);
+         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          if (isHovered && !hoverText.isEmpty()) {
             if (listener != null) { listener.setHoverText(hoverText); }
             else { GuiTooltipUtils.renderTooltip(graphics, Minecraft.getInstance().font, hoverText, Optional.empty(), mouseX, mouseY); }
@@ -186,7 +186,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
    }
 
    @Override
-   public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (offsetHoverX != 0 || offsetHoverY != 0) {
          mouseX -= offsetHoverX;
          mouseY -= offsetHoverY;
@@ -270,7 +270,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
                  color, showShadow, alignText, isMoved, customFont);
       } else {
          if (customFont != null) { customFont.draw(graphics, label, getX() + 2, getY(), color); }
-         else { graphics.drawString(mc.font, label, getX() + 2 - mc.font.width(label) / 2, getY(), color, showShadow); }
+         else { graphics.text(mc.font, label, getX() + 2 - mc.font.width(label) / 2, getY(), color, showShadow); }
       }
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       matrixStack.popPose();
@@ -288,8 +288,8 @@ public class GuiButtonNop extends Button implements IComponentGui {
          if (renderStack != null && !renderStack.isEmpty()) {
             matrixStack.pushPose();
             matrixStack.translate((float) getX() + (float) getWidth() / 2.0f - 8.0f, (float) getY() + (float) getHeight() / 2.0f - 8.0f, 30.0F);
-            graphics.renderFakeItem(renderStack, 0, 0);
-            graphics.renderItemDecorations(mc.font, renderStack, 0, 0, null);
+            graphics.fakeItem(renderStack, 0, 0);
+            graphics.itemDecorations(mc.font, renderStack, 0, 0, null);
             matrixStack.popPose();
          }
          if (wait == 0) {
@@ -395,7 +395,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
 
    @OnlyIn(Dist.CLIENT)
    public interface OnRender {
-      void onRender(GuiButtonNop button, GuiGraphics graphics, int mouseX, int mouseY, float partialTicks);
+      void onRender(GuiButtonNop button, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks);
    }
 
    @Override

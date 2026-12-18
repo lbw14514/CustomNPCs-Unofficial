@@ -1,7 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import noppes.npcs.api.gui.ICustomGuiComponent;
 import noppes.npcs.api.wrapper.gui.CustomGuiTextAreaWrapper;
 import noppes.npcs.api.wrapper.gui.CustomGuiTextFieldWrapper;
@@ -36,13 +36,13 @@ public class CustomGuiTextArea extends GuiTextArea implements IComponentCustomGu
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) { return; }
       if (height <= 0) { height = 10; }
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(0.0F, 0.0F, (float)id * 0.01F);
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       matrixStack.popPose();
       if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
          listener.setHoverText(component.getHoverTextList());

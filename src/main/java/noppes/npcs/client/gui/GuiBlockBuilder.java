@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import java.util.*;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -50,9 +50,9 @@ public class GuiBlockBuilder extends GuiNPCInterface
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (wrapper == null || minecraft.level == null) { return; }
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();

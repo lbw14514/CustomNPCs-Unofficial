@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastComponent;
 import net.minecraft.client.renderer.GameRenderer;
@@ -29,7 +29,7 @@ public class GuiAchievement implements Toast {
    }
 
    @Override
-   public @Nonnull Visibility render(@Nonnull GuiGraphics graphics, @Nonnull ToastComponent toastGui, long delta) {
+   public @Nonnull Visibility render(@Nonnull GuiGraphicsExtractor graphics, @Nonnull ToastComponent toastGui, long delta) {
       if (newDisplay) {
          firstDrawTime = delta;
          newDisplay = false;
@@ -44,8 +44,8 @@ public class GuiAchievement implements Toast {
          color1 = new Color(0xFF500050).getRGB();
          color2 = new Color(0xFF000000).getRGB();
       }
-      graphics.drawString(toastGui.getMinecraft().font, title, 18, 7, color1);
-      graphics.drawString(toastGui.getMinecraft().font, subtitle, 18, 18, color2);
+      graphics.text(toastGui.getMinecraft().font, title, 18, 7, color1);
+      graphics.text(toastGui.getMinecraft().font, subtitle, 18, 18, color2);
       return delta - firstDrawTime < 5000L ? Visibility.SHOW : Visibility.HIDE;
    }
 

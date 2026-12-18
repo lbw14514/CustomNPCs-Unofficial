@@ -4,7 +4,7 @@ import java.util.*;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -65,8 +65,8 @@ public class SubGuiNpcQuestTypeDialog
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       // Back
       if (!hasSubGui()) {
          PoseStack matrixStack = graphics.pose();

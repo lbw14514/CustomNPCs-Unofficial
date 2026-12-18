@@ -16,7 +16,7 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.RenderType;
@@ -110,7 +110,7 @@ public class GuiCreationNewParts
    }
 
    @SuppressWarnings("unused")
-   public void onRender(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       entity.visible = listener.subgui == null;
       render(graphics, mouseX, mouseY, partialTicks);
    }
@@ -150,13 +150,13 @@ public class GuiCreationNewParts
    public ICustomGuiComponent component() { return null; }
 
    @Override
-   protected void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) { }
+   protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) { }
 
    @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) { return false; }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) { }
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) { }
 
    public void save() { Packets.sendServer(new SPacketCustomGuiParts(data.save())); }
 
@@ -343,7 +343,7 @@ public class GuiCreationNewParts
       }
 
       @SuppressWarnings("deprecation")
-      public void renderModel(GuiGraphics graphics) {
+      public void renderModel(GuiGraphicsExtractor graphics) {
          int x1 = getX();
          int x2 = getX() + SIZE;
          int y1 = getY();
@@ -455,9 +455,9 @@ public class GuiCreationNewParts
          RenderSystem.applyModelViewMatrix();
       }
 
-      public void renderWidget(@Nonnull GuiGraphics graphics, int xMouse, int yMouse, float tick) { }
+      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int xMouse, int yMouse, float tick) { }
 
-      public void renderIcons(GuiGraphics graphics, int xMouse, int yMouse) {
+      public void renderIcons(GuiGraphicsExtractor graphics, int xMouse, int yMouse) {
          int colorX = -1;
          int guiY;
          int x1;
@@ -468,10 +468,10 @@ public class GuiCreationNewParts
             int x2 = getX() + SIZE;
             x1 = getY();
             x2x = getY() + SIZE - 1;
-            graphics.hLine(guiY, x2, x1, colorX);
-            graphics.hLine(guiY, x2, x2x, colorX);
-            graphics.hLine(guiY, x1, x2x, colorX);
-            graphics.hLine(x2, x1, x2x, colorX);
+            graphics.horizontalLine(guiY, x2, x1, colorX);
+            graphics.horizontalLine(guiY, x2, x2x, colorX);
+            graphics.horizontalLine(guiY, x1, x2x, colorX);
+            graphics.horizontalLine(x2, x1, x2x, colorX);
             guiY = getX() + SIZE - 16;
             x2 = getX() + SIZE;
             x1 = getY() + 1;
@@ -483,15 +483,15 @@ public class GuiCreationNewParts
             x1 = getY() + 2;
             x2x = getY() + 14;
             graphics.fill(guiY, x1, x2, x2x, -16777216);
-            graphics.hLine(guiY, x2, x1, color);
-            graphics.hLine(guiY, x2, x2x, color);
-            graphics.hLine(guiY, x1, x2x, color);
-            graphics.hLine(x2, x1, x2x, color);
+            graphics.horizontalLine(guiY, x2, x1, color);
+            graphics.horizontalLine(guiY, x2, x2x, color);
+            graphics.horizontalLine(guiY, x1, x2x, color);
+            graphics.horizontalLine(x2, x1, x2x, color);
             if (!part.isEnabled) {
-               graphics.drawString(minecraft.font, Component.literal("X").withStyle(ChatFormatting.BOLD), guiY + 4, x1 + 3, 16711680);
+               graphics.text(minecraft.font, Component.literal("X").withStyle(ChatFormatting.BOLD), guiY + 4, x1 + 3, 16711680);
             } else if (selected) {
                char c = (char) Integer.parseInt("2713", 16);
-               graphics.drawString(minecraft.font, Component.literal("" + c).withStyle(ChatFormatting.BOLD), guiY + 3, x1 + 2, 65280);
+               graphics.text(minecraft.font, Component.literal("" + c).withStyle(ChatFormatting.BOLD), guiY + 3, x1 + 2, 65280);
             }
          }
          guiY = getY() + 16;
@@ -521,7 +521,7 @@ public class GuiCreationNewParts
             hoverL = xMouse >= x1 && yMouse >= guiY && xMouse < x2x && yMouse < y2;
             graphics.blit(GuiCreationNewParts.buttonsResource, x1, guiY, 0, hoverL ? 76 : 60, 6, 8);
             String s = "" + all.indexOf(part);
-            graphics.drawString(minecraft.font, s, (int)((float)x1 + 9.5F - (float) minecraft.font.width(s) / 2.0F), (int)((float)guiY + 0.5F), 0);
+            graphics.text(minecraft.font, s, (int)((float)x1 + 9.5F - (float) minecraft.font.width(s) / 2.0F), (int)((float)guiY + 0.5F), 0);
             RenderSystem.setShaderTexture(0, GuiCreationNewParts.buttonsResource);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             x1 = getX() + SIZE - 5;
@@ -548,7 +548,7 @@ public class GuiCreationNewParts
             infoHovered = xMouse >= x1 && yMouse >= y1 && xMouse < x2x && yMouse < y2;
             MutableComponent text = Component.literal("i").withStyle(ChatFormatting.BOLD);
             if (infoHovered) { text = text.withStyle(ChatFormatting.UNDERLINE); }
-            graphics.drawString(minecraft.font, text, x1 + 3, y1 + 2, 0);
+            graphics.text(minecraft.font, text, x1 + 3, y1 + 2, 0);
          }
       }
 
@@ -587,12 +587,12 @@ public class GuiCreationNewParts
       }
 
       @Override
-      public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (listener.subgui == null) { renderModel(graphics); }
       }
 
       @SuppressWarnings("unused")
-      public void onRenderPost(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void onRenderPost(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (listener.subgui == null) {
             renderIcons(graphics, mouseX, mouseY);
             if (infoHovered) {
@@ -732,15 +732,15 @@ public class GuiCreationNewParts
       }
 
       @Override
-      public void renderBackground(@Nonnull GuiGraphics graphics) {
+      public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
          super.renderBackground(graphics);
       }
 
       @Override
       @SuppressWarnings("deprecation")
-      public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-         super.render(graphics, mouseX, mouseY, partialTicks);
+         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
          PoseStack posestack = RenderSystem.getModelViewStack();
          posestack.pushPose();

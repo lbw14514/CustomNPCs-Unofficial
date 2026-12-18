@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.global;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import noppes.npcs.api.handler.data.IForbiddenItem;
@@ -42,7 +42,7 @@ public class SubGuiNpcAuctionForbiddenItem extends GuiBasicContainer<ContainerAu
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         super.renderBackground(graphics);
     }
 

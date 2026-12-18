@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -709,7 +709,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         /*
         if (hasSubGui()) {
             getSubGui().render(graphics, mouseX, mouseY, partialTicks);
@@ -791,10 +791,10 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         int color = new Color(0xFFC6C6C6).getRGB();
         graphics.fillGradient(winU + 1, winV + 1, winU + winW - 1, winV + winH - 1, color, color);
         color = new Color(0xFF000000).getRGB();
-        graphics.hLine(winU + 1, winU + winW - 2, winV, color);
-        graphics.vLine(winU, winV, winV + winH - 1, color);
-        graphics.vLine(winU + winW - 1, winV, winV + winH - 1, color);
-        graphics.hLine(winU + 1, winU + winW - 2, winV + winH - 1, color);
+        graphics.horizontalLine(winU + 1, winU + winW - 2, winV, color);
+        graphics.verticalLine(winU, winV, winV + winH - 1, color);
+        graphics.verticalLine(winU + winW - 1, winV, winV + winH - 1, color);
+        graphics.horizontalLine(winU + 1, winU + winW - 2, winV + winH - 1, color);
         // work place
         color = GuiNpcAnimation.backColor == 0xFF000000 ?
                 new Color(0xFFF080F0).getRGB() :
@@ -826,7 +826,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (stack != null && !stack.isEmpty()) {
             matrixStack.pushPose();
             matrixStack.translate(1.0f, 1.0f, 0.0f);
-            graphics.renderItem(stack.getMCItemStack(), 0, 0);
+            graphics.item(stack.getMCItemStack(), 0, 0);
             matrixStack.popPose();
         }
         y += 20;
@@ -853,7 +853,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (stack != null && !stack.isEmpty()) {
             matrixStack.pushPose();
             matrixStack.translate(1.0f, 1.0f, 0.0f);
-            graphics.renderItem(stack.getMCItemStack(), 0, 0);
+            graphics.item(stack.getMCItemStack(), 0, 0);
             matrixStack.popPose();
         }
         matrixStack.popPose();
@@ -861,35 +861,35 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         y -= 80 + (hasExtend ? 14 : 0);
         color = new Color(0xFF000000).getRGB();
         for (int i = 0; i < 17; i++) { // name -> work
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 23;
         for (int i = 0; i < 17; i++) { // work -> frame
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 76 + (hasExtend ? 14 : 0);
         for (int i = 0; i < 17; i++) { // frame -> part
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 38;
         for (int i = 0; i < 17; i++) { // part -> chance
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 17;
         for (int i = 0; i < 17; i++) { // chance -> sound
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 26;
         for (int i = 0; i < 17; i++) { // sound -> emotion
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 26;
         for (int i = 0; i < 17; i++) { // emotion -> equipment
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         y += 25;
         for (int i = 0; i < 17; i++) { // equipment -> end
-            graphics.hLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
+            graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
         matrixStack.popPose();
 
@@ -933,11 +933,11 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             matrixStack.pushPose();
             matrixStack.translate(workU, workV, 0.0f);
             String ts = "x" + dispScale;
-            graphics.drawString(font, ts, workS - 11 - font.width(ts), 1, color, false);
+            graphics.text(font, ts, workS - 11 - font.width(ts), 1, color, false);
             ts = (int) dispRot[0] + "" + ((char) 176) + "/" + (int) dispRot[1] + ((char) 176) + "/" + (int) dispRot[2] + ((char) 176);
-            graphics.drawString(font, ts, workS - 11 - font.width(ts), workS - 10, color, false);
+            graphics.text(font, ts, workS - 11 - font.width(ts), workS - 10, color, false);
             ts = (int) dispPos[0] + "/" + (int) dispPos[1];
-            graphics.drawString(font, ts, 11, workS - 10, color, false);
+            graphics.text(font, ts, 11, workS - 10, color, false);
             matrixStack.popPose();
             matrixStack.popPose();
         }
@@ -950,7 +950,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         matrixStack.pushPose();
         matrixStack.translate(0.0f, 0.0f, 975.0f);
         /**/
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         /*
         matrixStack.popPose();
         getButton(7).setIsEnabled(!isMotion && ((isHitbox && hitbox != null) || (anim != null && part != null && part.id != 6 && part.id != 7)));
@@ -2395,7 +2395,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     }
 
     @SuppressWarnings("unused")
-    private void drawCRect(GuiGraphics graphics, int left, int top, int right, int bottom, int color) {
+    private void drawCRect(GuiGraphicsExtractor graphics, int left, int top, int right, int bottom, int color) {
         RenderSystem.enableBlend();
         graphics.fill(left, top, right, bottom, color);
     }
@@ -2403,7 +2403,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     /**
      * @param type 0:X; 1:Y; 2:Z
      */
-    private void drawLine(GuiGraphics graphics, float x, float y, float z, double dist, int type, float red, float green, float blue) {
+    private void drawLine(GuiGraphicsExtractor graphics, float x, float y, float z, double dist, int type, float red, float green, float blue) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
 
         Vec3 begin = new Vec3(x, y, z);
@@ -2425,7 +2425,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .endVertex();
     }
 
-    private void drawSizeLine(GuiGraphics graphics, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
+    private void drawSizeLine(GuiGraphicsExtractor graphics, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
 
         Matrix4f matrix =  graphics.pose().last().pose();
@@ -2439,7 +2439,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .endVertex();
     }
 
-    private void drawCircle(GuiGraphics graphics, double radius, float red, float green, float blue) {
+    private void drawCircle(GuiGraphicsExtractor graphics, double radius, float red, float green, float blue) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
         Matrix4f matrix =  graphics.pose().last().pose();
         for (int i = 0; i <= 32; ++i) {
@@ -2457,7 +2457,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                 .endVertex();
     }
 
-    private void drawArrow(GuiGraphics graphics, float radius, float red, float green, float blue) {
+    private void drawArrow(GuiGraphicsExtractor graphics, float radius, float red, float green, float blue) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.LINES);
         Matrix4f matrix =  graphics.pose().last().pose();
 
@@ -2508,7 +2508,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
     }
 
     @SuppressWarnings("unused")
-    private void drawWork(GuiGraphics graphics, float partialTicks) {
+    private void drawWork(GuiGraphicsExtractor graphics, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         // work place

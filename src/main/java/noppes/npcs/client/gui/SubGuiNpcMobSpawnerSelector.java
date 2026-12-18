@@ -8,7 +8,7 @@ import java.util.List;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
@@ -153,8 +153,8 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
 
    // New from Unofficial (BetaZavr)
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (select != null && minecraft.level != null) {
          int rot;

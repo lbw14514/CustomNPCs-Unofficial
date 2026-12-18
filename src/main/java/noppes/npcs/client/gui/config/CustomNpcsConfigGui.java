@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.config;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.CustomNpcs;
@@ -69,13 +69,13 @@ public class CustomNpcsConfigGui extends GuiBasic {
     }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         renderBackground(graphics);
-        graphics.drawCenteredString(font, titleLine, width / 2, 8, 0xFFFFFF);
-        if (titleLine2 != null) { graphics.drawCenteredString(font, titleLine2, width / 2, 20, 0xFFFFFF); }
+        graphics.centeredText(font, titleLine, width / 2, 8, 0xFFFFFF);
+        if (titleLine2 != null) { graphics.centeredText(font, titleLine2, width / 2, 20, 0xFFFFFF); }
 
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override

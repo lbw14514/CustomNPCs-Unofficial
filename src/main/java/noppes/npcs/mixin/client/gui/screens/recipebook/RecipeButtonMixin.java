@@ -2,7 +2,7 @@ package noppes.npcs.mixin.client.gui.screens.recipebook;
 
 import com.google.common.collect.Lists;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.recipebook.RecipeButton;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
@@ -44,7 +44,7 @@ public class RecipeButtonMixin {
 
     /** npc recipe */
     @Inject(at = {@At("HEAD")}, method = {"renderWidget"}, cancellable = true)
-    private void npcs$renderWidget(GuiGraphics graphics, int x, int y, float partialTicks, CallbackInfo ci) {
+    private void npcs$renderWidget(GuiGraphicsExtractor graphics, int x, int y, float partialTicks, CallbackInfo ci) {
         RecipeButton parent = (RecipeButton) (Object) this;
         if (parent.getCollection() == null) { return; }
         IRecipeButtonMixin mixin = (IRecipeButtonMixin) this;
@@ -85,7 +85,7 @@ public class RecipeButtonMixin {
             boolean isAnimated = animationTime > 0.0F;
             if (isAnimated) {
                 float f = 1.0F + 0.1F * (float)Math.sin(animationTime / 15.0F * (float)Math.PI);
-                graphics.pose().pushPose();
+                graphics.pose().pushMatrix();
                 graphics.pose().translate((float)(parent.getX() + 8), (float)(parent.getY() + 12), 0.0F);
                 graphics.pose().scale(f, f, 1.0F);
                 graphics.pose().translate((float)(-(parent.getX() + 8)), (float)(-(parent.getY() + 12)), 0.0F);
@@ -96,11 +96,11 @@ public class RecipeButtonMixin {
             ItemStack itemstack = listOrderedRecipes.get(currentIndex).getResultItem(collection.registryAccess());
             int k = 4;
             if (collection.hasSingleResultItem() && listOrderedRecipes.size() > 1) {
-                graphics.renderItem(itemstack, parent.getX() + k + 1, parent.getY() + k + 1, 0, 10);
+                graphics.item(itemstack, parent.getX() + k + 1, parent.getY() + k + 1, 0, 10);
                 --k;
             }
-            graphics.renderFakeItem(itemstack, parent.getX() + k, parent.getY() + k);
-            if (isAnimated) { graphics.pose().popPose(); }
+            graphics.fakeItem(itemstack, parent.getX() + k, parent.getY() + k);
+            if (isAnimated) { graphics.pose().popMatrix(); }
         }
 
     }

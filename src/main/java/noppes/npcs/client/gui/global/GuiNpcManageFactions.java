@@ -5,7 +5,7 @@ import java.util.Map.Entry;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -258,7 +258,7 @@ public class GuiNpcManageFactions
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(guiLeft + 380.0f, guiTop + 70.0f, 1.0f);
@@ -269,7 +269,7 @@ public class GuiNpcManageFactions
          graphics.blit(faction.flag, 0, 0, 4, 4, 40, 128);
       }
       matrixStack.popPose();
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (scroll.hasSelected() && faction.id > -1) {
          Component currentSelected = scroll.getNormalSelected();
          Integer currentId = data.get(currentSelected);

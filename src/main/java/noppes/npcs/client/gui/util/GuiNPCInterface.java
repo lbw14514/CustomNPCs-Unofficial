@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.util;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.ARGB;
@@ -31,12 +31,12 @@ public abstract class GuiNPCInterface extends GuiBasic {
       super.setSubGui(gui);
    }
 
-   public void drawNpc(GuiGraphics graphics, int x, int y) {
+   public void drawNpc(GuiGraphicsExtractor graphics, int x, int y) {
       if (npc == null) { return; }
       drawNpc(graphics, npc, x, y, 1.0F, 0, 0, 0);
    }
 
-   public static void fill(GuiGraphics graphics, float left, float top, float right, float bottom, int colorLeft, int colorRight) {
+   public static void fill(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int colorLeft, int colorRight) {
       VertexConsumer vertexconsumer = graphics.bufferSource().getBuffer(RenderType.gui());
       float leftA = (float) ARGB.alpha(colorLeft) / 255.0F;
       float leftR = (float) ARGB.red(colorLeft) / 255.0F;

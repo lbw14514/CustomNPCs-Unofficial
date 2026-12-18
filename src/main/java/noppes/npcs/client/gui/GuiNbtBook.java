@@ -5,7 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -194,7 +194,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui()) {
          PoseStack matrixStack = graphics.pose();
          if (stack != null || blockStack != null) {
@@ -226,7 +226,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
             matrixStack.popPose();
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

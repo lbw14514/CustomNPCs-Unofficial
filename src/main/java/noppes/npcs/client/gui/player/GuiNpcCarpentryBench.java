@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.player;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.network.chat.Component;
@@ -67,14 +67,14 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       renderBackground(graphics);
       if (recipeBookComponent.isVisible() && widthTooNarrow) {
          renderBg(graphics, partialTicks, mouseX, mouseY);
          recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
       }
       else {
-         super.render(graphics, mouseX, mouseY, partialTicks);
+         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          recipeBookComponent.render(graphics, mouseX, mouseY, partialTicks);
          recipeBookComponent.renderGhostRecipe(graphics, guiLeft, guiTop, false, partialTicks);
       }
@@ -115,10 +115,10 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
    public @Nonnull RecipeBookComponent getRecipeBookComponent() { return recipeBookComponent; }
 
    @Override
-   protected void renderLabels(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {
-      graphics.drawString(font, Component.translatable("block.customnpcs.npccarpentybench").append(":"),
+   protected void renderLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+      graphics.text(font, Component.translatable("block.customnpcs.npccarpentybench").append(":"),
               titleLabelX, titleLabelY - 2, CustomNpcResourceListener.DefaultTextColor, false);
-      graphics.drawString(font, Component.translatable("container.inventory").append(":"),
+      graphics.text(font, Component.translatable("container.inventory").append(":"),
               titleLabelX, titleLabelY + 82, CustomNpcResourceListener.DefaultTextColor, false);
    }
 

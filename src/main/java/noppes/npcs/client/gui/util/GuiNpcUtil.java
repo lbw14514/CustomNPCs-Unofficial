@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import noppes.npcs.shared.client.util.GuiNpcPngAnimation;
@@ -23,7 +23,7 @@ public class GuiNpcUtil {
     private static final Map<Identifier, GuiNpcPngAnimation> entitysMap = new HashMap<>(); // [texture, [frame ID, settings]]
     private static final List<Identifier> notAnimated = new ArrayList<>();
 
-    public static void drawTexturedModalRect(GuiGraphics graphics, Identifier textureLocation, int textureU, int textureV, int textureWidth, int textureHeight, float scaleSize) {
+    public static void drawTexturedModalRect(GuiGraphicsExtractor graphics, Identifier textureLocation, int textureU, int textureV, int textureWidth, int textureHeight, float scaleSize) {
         Minecraft.getInstance().getTextureManager().getTexture(textureLocation);
         int addV = 0;
         int drawHeight = textureHeight;

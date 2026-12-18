@@ -16,7 +16,7 @@ import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
@@ -536,7 +536,7 @@ public class ClientProxy extends CommonProxy {
          }
       }
 
-      public int draw(@Nonnull GuiGraphics graphics, Object obj, float x, float y, int color) {
+      public int draw(@Nonnull GuiGraphicsExtractor graphics, Object obj, float x, float y, int color) {
          return draw(graphics.pose(), graphics.bufferSource(), obj, x, y, color);
       }
 

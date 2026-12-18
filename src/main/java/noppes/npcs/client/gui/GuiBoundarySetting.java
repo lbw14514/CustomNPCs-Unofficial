@@ -3,7 +3,7 @@ package noppes.npcs.client.gui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
@@ -223,7 +223,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
         init();
     }
 
-    public static void drawLine(GuiGraphics graphics, float left, float top, float right, float bottom, int color, float wLine) {
+    public static void drawLine(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int color, float wLine) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.lineWidth(wLine);
@@ -250,7 +250,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
         RenderSystem.disableBlend();
     }
 
-    private void drawRegion(GuiGraphics graphics, int work, float mu, float mv, float su, float sv, float sy) {
+    private void drawRegion(GuiGraphicsExtractor graphics, int work, float mu, float mv, float su, float sv, float sy) {
         if (region == null) { return; }
         float u0;
         float u1;
@@ -274,8 +274,8 @@ public class GuiBoundarySetting extends GuiNPCInterface
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (hasSubGui()) { return; }
         int side = 160;
         int work = side - 12;

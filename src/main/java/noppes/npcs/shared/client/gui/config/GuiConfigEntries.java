@@ -5,7 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
@@ -347,7 +347,7 @@ public class GuiConfigEntries extends GuiBasic
     public GuiComponentType getElementType() { return GuiComponentType.EXTRA; }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
@@ -489,7 +489,7 @@ public class GuiConfigEntries extends GuiBasic
         lastY += step;
     }
 
-    private void drawScrollBar(GuiGraphics graphics, float color) {
+    private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
         RenderSystem.setShaderTexture(0, GuiCustomScrollNop.resource);
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
         PoseStack matrixStack = graphics.pose();

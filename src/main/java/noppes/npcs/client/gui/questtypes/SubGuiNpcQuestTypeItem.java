@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.questtypes;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -215,8 +215,8 @@ public class SubGuiNpcQuestTypeItem
    }
 
    @Override
-   protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int x, int y) {
-      graphics.drawCenteredString(font,
+   protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {
+      graphics.centeredText(font,
               Component.translatable("quest.title." + (task.getEnumType() == EnumQuestTask.ITEM ? "item" : "craft")),
               guiLeft + imageWidth / 2, guiTop - 12, 0xFFFFFFFF);
       if (background != null) {

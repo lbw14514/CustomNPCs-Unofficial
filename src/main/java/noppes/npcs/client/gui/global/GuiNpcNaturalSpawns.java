@@ -5,7 +5,7 @@ import java.util.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
@@ -220,8 +220,8 @@ public class GuiNpcNaturalSpawns
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (!hasSubGui()) {
          int r;
          int p = 0;

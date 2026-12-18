@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.drop;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -122,14 +122,14 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
     }
 
     @Override
-    protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         // Background
         graphics.blit(background, guiLeft, guiTop, 0, 0, 252, imageHeight);
         graphics.blit(resource, guiLeft + 252, guiTop, 256 - imageWidth + 252, 0, imageWidth - 252, imageHeight);
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (drop == null || (parent == null && (parentData == null || parentContainer == null))) {
             String message = "";
             if (drop == null) { message = "drop; "; }
@@ -146,7 +146,7 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
             reset--;
             if (reset == 0) { init(); }
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override

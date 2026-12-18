@@ -8,7 +8,7 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -31,10 +31,10 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (visible) {
-         super.render(graphics, mouseX, mouseY, partialTicks);
+         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          if (isHovered) {
             if (listener != null && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
             else { drawHoveringText(graphics, Collections.singletonList(getMessage()), mouseX, mouseY, Minecraft.getInstance().font); }
@@ -43,21 +43,21 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
    }
 
    @Override
-   public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + height;
          RenderSystem.setShader(GameRenderer::getPositionTexShader);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
          RenderSystem.setShaderTexture(0, resource);
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          graphics.blit(resource, getX(), getY() + (active ? 2 : 0), 0, active ? 32 : 0, 28, 28);
          GuiBasic.renderStackInGUI(graphics, item, getX() + 6, getY() + 10, 100.0f, 1.0f, null);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         graphics.pose().popPose();
+         graphics.pose().popMatrix();
       }
    }
 
-   protected void drawHoveringText(GuiGraphics graphics, List<Component> list, int x, int y, Font font) {
+   protected void drawHoveringText(GuiGraphicsExtractor graphics, List<Component> list, int x, int y, Font font) {
       if (!list.isEmpty()) {
          RenderSystem.disableDepthTest();
          int k = 0;
@@ -74,7 +74,7 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
          i1 = 8;
          if (list.size() > 1) { i1 += 2 + (list.size() - 1) * 10; }
 
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, 300.0F);
          int j1 = -267386864;
          graphics.fillGradient(x - 3, y - 4, x + k + 3, y - 3, j1, j1);
@@ -91,12 +91,12 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
 
          for(int i2 = 0; i2 < list.size(); ++i2) {
             Component s1 = list.get(i2);
-            graphics.drawString(font, s1, x, k2, -1);
+            graphics.text(font, s1, x, k2, -1);
             if (i2 == 0) { k2 += 2; }
             k2 += 10;
          }
 
-         graphics.pose().popPose();
+         graphics.pose().popMatrix();
          RenderSystem.enableDepthTest();
       }
    }

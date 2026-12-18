@@ -7,7 +7,7 @@ import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -148,7 +148,7 @@ public class GuiNpcRemoteEditor
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui()) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
@@ -169,7 +169,7 @@ public class GuiNpcRemoteEditor
             setHoverText("wand.hover.entity");
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    private void tryEditEntity() {

@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.advanced;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -176,7 +176,7 @@ public class GuiNPCMarks
 
    // New from Unofficial Betazavr
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(0.0f, 0.0f, 1.0f);
@@ -186,7 +186,7 @@ public class GuiNPCMarks
       matrixStack.pushPose();
       drawNpc(graphics, npcDisplay, 350, 150, 1.0f, 0, 0, 1);
       matrixStack.popPose();
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

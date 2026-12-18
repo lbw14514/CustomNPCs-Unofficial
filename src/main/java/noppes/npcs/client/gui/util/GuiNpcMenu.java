@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.util;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -253,7 +253,7 @@ public class GuiNpcMenu {
       return false;
    }
 
-   public void drawElements(GuiGraphics graphics, int x, int y, float partialTicks) {
+   public void drawElements(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
       for (GuiMenuTopButton button : topButtons) {
          button.render(graphics, x, y, partialTicks);
       }

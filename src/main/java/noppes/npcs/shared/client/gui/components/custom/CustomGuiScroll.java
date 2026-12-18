@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.api.gui.ICustomGuiComponent;
 import noppes.npcs.api.wrapper.gui.CustomGuiScrollWrapper;
@@ -63,13 +63,13 @@ public class CustomGuiScroll
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       mouseInList = false;
       if (!visible) { return; }
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(0.0F, 0.0F, (float) id * 0.01F);
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (mouseInList && component.hasHoverText() && !hoverText.isEmpty()) {
          if (parent instanceof GuiCustom gui) { gui.setHoverText(component.getHoverTextList()); }
          if (parent instanceof GuiCreationNewParts parts && parts.listener != null) { parts.listener.setHoverText(component.getHoverTextList()); }

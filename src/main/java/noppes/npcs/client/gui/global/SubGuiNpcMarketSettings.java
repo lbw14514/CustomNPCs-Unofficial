@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.global;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -91,13 +91,13 @@ public class SubGuiNpcMarketSettings extends GuiNPCInterface
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (hasSubGui()) { return; }
         if (getButton(4) != null) {
             int color = new Color(0x80000000).getRGB();
-            graphics.hLine(guiLeft + 4, guiLeft + imageWidth - 4, guiTop + 47, color);
-            graphics.hLine(guiLeft + 4, guiLeft + imageWidth - 4, guiTop + 133, color);
+            graphics.horizontalLine(guiLeft + 4, guiLeft + imageWidth - 4, guiTop + 47, color);
+            graphics.horizontalLine(guiLeft + 4, guiLeft + imageWidth - 4, guiTop + 133, color);
         }
         int u = 0;
         int v = 0;

@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.util;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.INpcMenuGui;
@@ -40,7 +40,7 @@ public abstract class GuiNPCInterface2 extends GuiNPCInterface implements INpcMe
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (drawDefaultBackground) { renderBackground(graphics); }
       if (this instanceof GuiNpcGlobalMainMenu && npc == null) {
          graphics.blit(background, guiLeft + 70, guiTop, 0, 0, 142, 220);
@@ -56,7 +56,7 @@ public abstract class GuiNPCInterface2 extends GuiNPCInterface implements INpcMe
       if (npc != null) { menuTabs.drawElements(graphics, x, y, partialTicks); }
       boolean bo = drawDefaultBackground;
       drawDefaultBackground = false;
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       drawDefaultBackground = bo;
    }
 

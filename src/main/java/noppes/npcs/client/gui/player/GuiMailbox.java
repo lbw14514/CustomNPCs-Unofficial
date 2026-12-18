@@ -4,7 +4,7 @@ import java.util.*;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -142,7 +142,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       PoseStack matrixStack = graphics.pose();
       // Animations
       matrixStack.pushPose();
@@ -284,7 +284,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
       }
       else { drawMailBox(graphics, guiLeft, guiTop); }
       matrixStack.popPose();
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (step != 3 || hasSubGui() || !CustomNpcs.ShowDescriptions) { return; }
       List<Component> hover = new ArrayList<>();
       if (scroll != null && scroll.getHover() >= 0) {
@@ -456,7 +456,7 @@ public class GuiMailbox extends GuiNPCInterface implements IGuiData, ICustomScro
       init();
    }
 
-   private void drawMailBox(GuiGraphics graphics, float u, float v) {
+   private void drawMailBox(GuiGraphicsExtractor graphics, float u, float v) {
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(u, v, 0.0f);

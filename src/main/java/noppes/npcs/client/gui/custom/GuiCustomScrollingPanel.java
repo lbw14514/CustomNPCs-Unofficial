@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.custom;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import noppes.npcs.api.gui.ICustomGuiComponent;
@@ -47,7 +47,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       else { setScrollAmount(scrollPercentage * (maxSize - compsIn.height) / 100); }
    }
 
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       PoseStack matrixStack = graphics.pose();
       mouseX -= comps.x;
       mouseY -= comps.y;
@@ -76,7 +76,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
          matrixStack.translate(0.0F, (float)(-comps.scrollAmount), 0.0F);
          for (ICustomGuiComponent component : comps.getComponents()) {
             if (comps.isVisible(component)) {
-               if (components.get(component.getId()) instanceof Renderable renderable) { renderable.render(graphics, mouseX, mouseY + comps.scrollAmount, partialTicks); }
+               if (components.get(component.getId()) instanceof Renderable renderable) { renderable.extractRenderState(graphics, mouseX, mouseY + comps.scrollAmount, partialTicks); }
             }
          }
          for (IItemSlot slot : slots) {
@@ -90,7 +90,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
             }
          }
       } else {
-         super.render(graphics, mouseX, mouseY, partialTicks);
+         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
       matrixStack.popPose();
       posestack.popPose();

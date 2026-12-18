@@ -12,7 +12,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
@@ -240,7 +240,7 @@ public class GuiDialogInteract
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       PoseStack matrixStack = graphics.pose();
       // background
@@ -272,21 +272,21 @@ public class GuiDialogInteract
             if (vType != 0) {
                int lX = guiLeft - 1;
                if (hType == 2) {
-                  graphics.vLine(lX, 0, dialogHeight - 2, guiSettings.linesColor);
-                  graphics.vLine(lX, dialogHeight - 2, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, 0, dialogHeight - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, dialogHeight - 2, height - 2, guiSettings.linesColor);
                   lX = guiLeft - 3;
                }
                else if (hType == 1) {
-                  graphics.vLine(lX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, 0, height - 2, guiSettings.linesColor);
                   lX = guiLeft - 3;
                }
-               if (vType == 2) { graphics.vLine(lX, 1, height - 2, guiSettings.linesColor); }
+               if (vType == 2) { graphics.verticalLine(lX, 1, height - 2, guiSettings.linesColor); }
             }
             if (hType == 2) {
-               graphics.hLine(guiLeft, width - 3, dialogHeight - 3, guiSettings.linesColor);
-               graphics.hLine(guiLeft, width - 3, dialogHeight - 1, guiSettings.linesColor);
+               graphics.horizontalLine(guiLeft, width - 3, dialogHeight - 3, guiSettings.linesColor);
+               graphics.horizontalLine(guiLeft, width - 3, dialogHeight - 1, guiSettings.linesColor);
             }
-            else if (hType == 1) { graphics.hLine(guiLeft, width - 3, dialogHeight - 2, guiSettings.linesColor); }
+            else if (hType == 1) { graphics.horizontalLine(guiLeft, width - 3, dialogHeight - 2, guiSettings.linesColor); }
             break;
          } // right
          case 1: {
@@ -305,34 +305,34 @@ public class GuiDialogInteract
                int rX = guiSettings.guiRight + 1;
                if (hType == 2) {
                   // left
-                  graphics.vLine(lX, 0, dialogHeight - 2, guiSettings.linesColor);
-                  graphics.vLine(lX, dialogHeight - 2, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, 0, dialogHeight - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, dialogHeight - 2, height - 2, guiSettings.linesColor);
                   // right
-                  graphics.vLine(rX, 0, dialogHeight - 2, guiSettings.linesColor);
-                  graphics.vLine(rX, dialogHeight - 2, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, 0, dialogHeight - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, dialogHeight - 2, height - 2, guiSettings.linesColor);
                   lX = guiLeft - 3;
                   rX += 2;
                }
                else if (hType == 1) {
                   // left
-                  graphics.vLine(lX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, 0, height - 2, guiSettings.linesColor);
                   // right
-                  graphics.vLine(rX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, 0, height - 2, guiSettings.linesColor);
                   lX = guiLeft - 3;
                   rX += 2;
                }
                if (vType == 2) {
                   // left
-                  graphics.vLine(lX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(lX, 0, height - 2, guiSettings.linesColor);
                   // right
-                  graphics.vLine(rX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, 0, height - 2, guiSettings.linesColor);
                }
             }
             if (hType == 2) {
-               graphics.hLine(guiLeft, guiSettings.guiRight, dialogHeight - 3, guiSettings.linesColor);
-               graphics.hLine(guiLeft, guiSettings.guiRight, dialogHeight - 1, guiSettings.linesColor);
+               graphics.horizontalLine(guiLeft, guiSettings.guiRight, dialogHeight - 3, guiSettings.linesColor);
+               graphics.horizontalLine(guiLeft, guiSettings.guiRight, dialogHeight - 1, guiSettings.linesColor);
             }
-            else if (hType == 1) { graphics.hLine(guiLeft, guiSettings.guiRight, dialogHeight - 2, guiSettings.linesColor); }
+            else if (hType == 1) { graphics.horizontalLine(guiLeft, guiSettings.guiRight, dialogHeight - 2, guiSettings.linesColor); }
             break;
          } // center
          case 2: {
@@ -346,23 +346,23 @@ public class GuiDialogInteract
             if (vType != 0) {
                int rX = guiSettings.guiRight + 1;
                if (hType == 2) {
-                  graphics.vLine(rX, 0, dialogHeight - 2, guiSettings.linesColor);
-                  graphics.vLine(rX, dialogHeight - 2, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, 0, dialogHeight - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, dialogHeight - 2, height - 2, guiSettings.linesColor);
                   rX += 2;
                }
                else if (hType == 1) {
-                  graphics.vLine(rX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, 0, height - 2, guiSettings.linesColor);
                   rX += 2;
                }
                if (vType == 2) {
-                  graphics.vLine(rX, 0, height - 2, guiSettings.linesColor);
+                  graphics.verticalLine(rX, 0, height - 2, guiSettings.linesColor);
                }
             }
             if (hType == 2) {
-               graphics.hLine(guiLeft, guiSettings.guiRight, dialogHeight - 3, guiSettings.linesColor);
-               graphics.hLine(guiLeft, guiSettings.guiRight, dialogHeight - 1, guiSettings.linesColor);
+               graphics.horizontalLine(guiLeft, guiSettings.guiRight, dialogHeight - 3, guiSettings.linesColor);
+               graphics.horizontalLine(guiLeft, guiSettings.guiRight, dialogHeight - 1, guiSettings.linesColor);
             }
-            else if (hType == 1) { graphics.hLine(guiLeft, guiSettings.guiRight, dialogHeight - 2, guiSettings.linesColor); }
+            else if (hType == 1) { graphics.horizontalLine(guiLeft, guiSettings.guiRight, dialogHeight - 2, guiSettings.linesColor); }
             break;
          } // left
       }
@@ -373,7 +373,7 @@ public class GuiDialogInteract
                  -15, dialog.showWheel ? 0 : 3);
       }
       RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
       // Dialog text lines
       RenderSystem.enableBlend();
@@ -478,7 +478,7 @@ public class GuiDialogInteract
             scrollD[5] = hd;
             scrollD[6] = (int) (((float) hd - (float) sHeight) / (float) (lineTotal - lineVisibleSize));
             graphics.fill((int)scrollD[0], (int)scrollD[1], (int)scrollD[2], (int)scrollD[3], guiSettings.sliderColor);
-            graphics.vLine(r, 0, dialogHeight - 4, guiSettings.linesColor);
+            graphics.verticalLine(r, 0, dialogHeight - 4, guiSettings.linesColor);
          }
          else { scrollD = null; }
          // Option Slider
@@ -500,7 +500,7 @@ public class GuiDialogInteract
             scrollO[5] = hd;
             scrollO[6] = (int) (((float) hd - (float) sHeight) / (float) (selectedTotal.size() - selectedVisibleSize));
             graphics.fill((int)scrollO[0], (int)scrollO[1], (int)scrollO[2], (int)scrollO[3], guiSettings.sliderColor);
-            graphics.vLine(r, dialogHeight, height - 1, guiSettings.linesColor);
+            graphics.verticalLine(r, dialogHeight, height - 1, guiSettings.linesColor);
          }
          else { scrollO = null; }
       }
@@ -695,7 +695,7 @@ public class GuiDialogInteract
       Packets.sendServer(new SPacketSyncUpdate(5, compound));
    }
 
-   protected void drawLinedOptions(GuiGraphics graphics) {
+   protected void drawLinedOptions(GuiGraphicsExtractor graphics) {
       int i = 0;
       int optPos = 0;
       int endW = guiSettings.guiRight - 1;
@@ -723,7 +723,7 @@ public class GuiDialogInteract
                ClientProxy.Font.draw(graphics, (tOpt.isEnable ? optPos == selected ? "->" : " *" : ChatFormatting.STRIKETHROUGH + "" + ChatFormatting.GRAY + "   "),
                        guiLeft + 1 + (icons.containsKey(option.iconId) ? 0 : 10) + addX, dialogHeight + i * fontHeight, guiSettings.pointerColor);
                // up option line
-               graphics.hLine(guiLeft + 2 + addX, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.scrollLineColor);
+               graphics.horizontalLine(guiLeft + 2 + addX, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.scrollLineColor);
                int iconId = option.iconId == 0 && !tOpt.isEnable ? 8 : option.iconId;
                if (icons.containsKey(iconId)) {
                   matrixStack.pushPose();
@@ -747,13 +747,13 @@ public class GuiDialogInteract
             j++;
             // down option line
             if (j == tOpt.lines.size()) {
-               graphics.hLine(guiLeft + 2 + addX, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.scrollLineColor);
+               graphics.horizontalLine(guiLeft + 2 + addX, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.scrollLineColor);
             }
             if (selected == optPos) {
                matrixStack.pushPose();
                matrixStack.translate(0.0f, 0.0f, 1.0f);
-               graphics.hLine(left, endW - 1 + addX, dialogHeight + (i - 1) * fontHeight, guiSettings.hoverLineColor);
-               graphics.hLine(left, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.hoverLineColor);
+               graphics.horizontalLine(left, endW - 1 + addX, dialogHeight + (i - 1) * fontHeight, guiSettings.hoverLineColor);
+               graphics.horizontalLine(left, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.hoverLineColor);
                matrixStack.popPose();
             } // select lines
          }
@@ -761,7 +761,7 @@ public class GuiDialogInteract
       }
    }
 
-   protected void drawString(@Nonnull GuiGraphics graphics, String text, int left, int color, int linePos) {
+   protected void drawString(@Nonnull GuiGraphicsExtractor graphics, String text, int left, int color, int linePos) {
       int height = (linePos - lineStart) * fontHeight;
       int line = guiTop + dialogHeight - fontHeight / 3;
       if (height > line) { return; }
@@ -771,7 +771,7 @@ public class GuiDialogInteract
       if (textures.containsKey(linePos)) { textures.get(linePos).left = guiLeft + 1 + left; }
    }
 
-   protected void drawWheel(GuiGraphics graphics) {
+   protected void drawWheel(GuiGraphicsExtractor graphics) {
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       RenderSystem.enableBlend();

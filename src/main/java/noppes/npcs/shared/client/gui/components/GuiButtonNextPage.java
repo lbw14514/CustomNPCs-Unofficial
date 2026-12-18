@@ -1,6 +1,6 @@
 package noppes.npcs.shared.client.gui.components;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
@@ -19,7 +19,7 @@ public class GuiButtonNextPage extends GuiButtonNop {
    }
 
    @Override
-   public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (offsetHoverX != 0 || offsetHoverY != 0) {
          mouseX -= offsetHoverX;
          mouseY -= offsetHoverY;

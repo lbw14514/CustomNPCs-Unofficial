@@ -13,7 +13,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -116,16 +116,16 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       font = minecraft.font;
    }
 
-   public static void renderStackInGUI(@Nonnull GuiGraphics graphics, ItemStack stack, double x, double y, double z, float scale, @Nullable String count) {
+   public static void renderStackInGUI(@Nonnull GuiGraphicsExtractor graphics, ItemStack stack, double x, double y, double z, float scale, @Nullable String count) {
       if (NoppesUtilServer.isItemStackNull(stack)) { return; }
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       RenderSystem.applyModelViewMatrix();
       matrixStack.translate(x, y, z);
       matrixStack.scale(scale, scale, scale);
-      graphics.renderItem(stack, 0, 0);
-      if (count == null) { graphics.renderItemDecorations(Minecraft.getInstance().font, stack, 0, 0); }
-      else if (!count.isEmpty()) { graphics.renderItemDecorations(Minecraft.getInstance().font, stack, 0, 0, count); }
+      graphics.item(stack, 0, 0);
+      if (count == null) { graphics.itemDecorations(Minecraft.getInstance().font, stack, 0, 0); }
+      else if (!count.isEmpty()) { graphics.itemDecorations(Minecraft.getInstance().font, stack, 0, 0, count); }
       matrixStack.popPose();
    }
 
@@ -469,7 +469,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    public void save() { }
 
    @Override
-   public void renderBackground(@Nonnull GuiGraphics graphics) {
+   public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
       if (drawDefaultBackground) { super.renderBackground(graphics); }
       if (background != null) {
          PoseStack matrixStack = graphics.pose();
@@ -513,7 +513,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       PoseStack matrixStack = graphics.pose();
       wrapper.graphics = graphics;
       wrapper.mouseX = mouseX;
@@ -527,9 +527,9 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
                  CustomNpcs.LableColor.getRGB(), false, EnumAlignText.LEFT, true, null);
       }
       for (IComponentGui component : new ArrayList<>(wrapper.components)) {
-         if (component instanceof Renderable renderable) { renderable.render(graphics, x, y, partialTicks); }
+         if (component instanceof Renderable renderable) { renderable.extractRenderState(graphics, x, y, partialTicks); }
       }
-      try { super.render(graphics, x, y, partialTicks); } catch (Exception ignored) { }
+      try { super.extractRenderState(graphics, x, y, partialTicks); } catch (Exception ignored) { }
       if (wrapper.subgui != null) {
          matrixStack.translate(0.0F, 0.0F, 60.0F);
          wrapper.subgui.render(graphics, mouseX, mouseY, partialTicks);
@@ -544,7 +544,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       }
    }
 
-   public static void renderTooltipInternal(GuiGraphics graphics, int mouseX, int mouseY, ClientProxy.FontContainer font, List<Component> collections, float scale) {
+   public static void renderTooltipInternal(GuiGraphicsExtractor graphics, int mouseX, int mouseY, ClientProxy.FontContainer font, List<Component> collections, float scale) {
       if (font != null && !collections.isEmpty()) {
          int toolWidth = 0;
          int toolHeight = (collections.size() == 1 ? -2 : 0);
@@ -570,10 +570,10 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
          int color = YDEController.backColor & 0xFFFFFF | 0xE0000000;
          graphics.fill(-1, -1, r + 3, b + 1, color);
          color = YDEController.windowLineColor & 0xFFFFFF | 0xE0000000;
-         graphics.hLine(1, r, 0, color);
-         graphics.hLine(1, r, b - 1, color);
-         graphics.vLine(0, 0, b - 1, color);
-         graphics.vLine(r + 1, 0, b - 1, color);
+         graphics.horizontalLine(1, r, 0, color);
+         graphics.horizontalLine(1, r, b - 1, color);
+         graphics.verticalLine(0, 0, b - 1, color);
+         graphics.verticalLine(r + 1, 0, b - 1, color);
          matrixStack.popPose();
 
          matrixStack.translate(0.0F, 0.0F, 400.0F);
@@ -623,7 +623,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    @Override
    public Screen getSubGui() { return wrapper.getSubGui(); }
 
-   public void drawNpc(GuiGraphics graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor) {
+   public void drawNpc(GuiGraphicsExtractor graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor) {
       wrapper.drawNpc(graphics, entity, x, y, zoomed, rotation, vertical, followCursor, guiLeft, guiTop);
    }
 
@@ -722,13 +722,13 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    }
 
    @Override
-   public void drawWait(GuiGraphics graphics) {
+   public void drawWait(GuiGraphicsExtractor graphics) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level == null) { return; }
       int x = minecraft.getWindow().getGuiScaledWidth() / 2;
       int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;
       PoseStack matrixStack = graphics.pose();
-      graphics.drawCenteredString(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
+      graphics.centeredText(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
       matrixStack.pushPose();
       RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);

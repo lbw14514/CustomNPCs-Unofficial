@@ -5,7 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -36,7 +36,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
    }
 
    @SuppressWarnings("deprecation")
-   public static void renderEntity(GuiGraphics graphics, Entity entity, double x, double y, double z, float yaw, float pitch) {
+   public static void renderEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, double z, float yaw, float pitch) {
       Lighting.setupForEntityInInventory();
       EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
       entityrenderdispatcher.setRenderShadow(false);
@@ -65,16 +65,16 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
    public void setEntity(Entity entityIn) { entity = entityIn; }
 
    @Override
-   public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!enabled || !visible) { return; }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
          listener.setHoverText(component.getHoverTextList());
       }
    }
 
    @Override
-   protected void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
       if (component.getBackground()) {
@@ -96,7 +96,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
    }
 
    @SuppressWarnings("deprecation")
-   public static void drawEntity(GuiGraphics graphics, Entity entity, double x, double y, float zoomed, int rotation, int vertical,
+   public static void drawEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, float zoomed, int rotation, int vertical,
                                  double xMouse, double yMouse, float guiLeft, float guiTop,
                                  int followCursor, boolean showRiders) {
       if (entity == null) { return; }

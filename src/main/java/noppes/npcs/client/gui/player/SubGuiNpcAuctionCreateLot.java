@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -184,7 +184,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
     }
 
     @Override
-    protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
         // slots
@@ -297,7 +297,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             // currency
             matrixStack.pushPose();
             matrixStack.translate(prise.getX() + prise.getWidth() + 12, prise.getY() + 1, 0);
-            graphics.drawString(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
+            graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
             matrixStack.pushPose();
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.translate( 4.5f, -1.5f, 0.0f);
@@ -311,7 +311,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         currency = commission + " " + currency;
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + 172.0f, guiTop + 132.0f, 0.0f);
-        graphics.drawString(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
+        graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
         matrixStack.pushPose();
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.translate(font.width(currency), -1.5f, 0.0f);

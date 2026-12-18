@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -111,9 +111,9 @@ public class GuiCustomComponents {
       slots = newSlots;
    }
 
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       for (IComponentGui component : components.values()) {
-         if (component instanceof Renderable renderable) { renderable.render(graphics, mouseX, mouseY, partialTicks); }
+         if (component instanceof Renderable renderable) { renderable.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
       }
       for (IItemSlot slot : slots) {
          if (slot.getGuiType() > 0) { renderSlot(graphics, slot); }
@@ -123,7 +123,7 @@ public class GuiCustomComponents {
       }
    }
 
-   public void renderSlot(GuiGraphics graphics, IItemSlot slot) {
+   public void renderSlot(GuiGraphicsExtractor graphics, IItemSlot slot) {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.setShaderTexture(0, resource);

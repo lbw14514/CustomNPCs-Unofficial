@@ -3,7 +3,7 @@ package noppes.npcs.client.gui;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
@@ -103,13 +103,13 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (builder != null) {
             int lineColor = new Color(0xFF808080).getRGB();
             // Borders
-            graphics.hLine(guiLeft + 118, guiLeft + 223, guiTop + 36, lineColor);
-            graphics.vLine(guiLeft + 117, guiTop + 3, guiTop + 212, lineColor);
+            graphics.horizontalLine(guiLeft + 118, guiLeft + 223, guiTop + 36, lineColor);
+            graphics.verticalLine(guiLeft + 117, guiTop + 3, guiTop + 212, lineColor);
             if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (files.containsKey(schematics.getSelected())) {
                 SchematicWrapper schem = files.get(schematics.getSelected());

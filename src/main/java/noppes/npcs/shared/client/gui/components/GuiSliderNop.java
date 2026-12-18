@@ -2,7 +2,7 @@ package noppes.npcs.shared.client.gui.components;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.GameRenderer;
@@ -75,9 +75,9 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isHovered && !hoverText.isEmpty() && listener != null) { listener.setHoverText(hoverText); }
       if (!isHovered && isDrag && ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() != 0) { isDrag = false; }
    }
@@ -104,7 +104,7 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    }
 
    @Override
-   protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderTexture(0, WIDGETS_LOCATION);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
@@ -162,7 +162,7 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       }
    }
 
-   public void renderBg(GuiGraphics graphics) {
+   public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
          RenderSystem.setShader(GameRenderer::getPositionTexShader);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);

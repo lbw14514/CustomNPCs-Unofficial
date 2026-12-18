@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,7 +44,7 @@ public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCom
    }
 
    @Override
-   protected void renderBg(@NotNull GuiGraphics graphics, float f, int xMouse, int yMouse) {
+   protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float f, int xMouse, int yMouse) {
       super.renderBackground(graphics);
       graphics.blit(resource, guiLeft, guiTop, 0, 0, imageWidth, imageHeight);
       int size;
@@ -68,8 +68,8 @@ public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCom
    }
 
    @Override
-   public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       super.drawNpc(graphics, 52, 70);
    }
 

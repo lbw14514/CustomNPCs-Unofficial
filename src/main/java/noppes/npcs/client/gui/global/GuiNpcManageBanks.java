@@ -5,7 +5,7 @@ import java.util.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -283,7 +283,7 @@ public class GuiNpcManageBanks
    }
 
    @Override
-   protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+   protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       if (isWait || hasSubGui()) { return; }
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
@@ -305,12 +305,12 @@ public class GuiNpcManageBanks
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isWait) {
          if (minecraft == null) { minecraft = Minecraft.getInstance(); }
          Component text = Component.translatable("gui.wait", ": " + Component.translatable("gui.wait.data").getString());
-         graphics.drawString(minecraft.font, text, guiLeft + (width - minecraft.font.width(text)) / 2, guiTop + 60, CustomNpcResourceListener.DefaultTextColor, false);
+         graphics.text(minecraft.font, text, guiLeft + (width - minecraft.font.width(text)) / 2, guiTop + 60, CustomNpcResourceListener.DefaultTextColor, false);
          return;
       }
       if (hasSubGui() || !CustomNpcs.ShowDescriptions || selected.getString().isEmpty()) { return; }

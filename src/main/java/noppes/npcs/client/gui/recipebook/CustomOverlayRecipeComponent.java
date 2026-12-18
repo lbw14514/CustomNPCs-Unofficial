@@ -4,7 +4,7 @@ import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent;
@@ -126,7 +126,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (isVisible) {
             time += partialTicks;
             // background
@@ -192,7 +192,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
         }
 
         @Override
-        public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+        public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
             // background
             boolean isNcpModRecipe = BUTTON_SIZE == 32;
             int u = isNcpModRecipe ? 0 : 152;
@@ -216,7 +216,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             }
             matrixStack.popPose();
             if (!isFurnaceMenu && isHovered) {
-                graphics.drawCenteredString(Minecraft.getInstance().font,
+                graphics.centeredText(Minecraft.getInstance().font,
                         Component.translatable("item.craft.type." +
                                 (recipe instanceof IShapedRecipe || recipe instanceof RecipeCarpentry npcRecipe && npcRecipe.isShaped())),
                         getX() + width / 2, getY() - 12, 0xFFFFFFFF);

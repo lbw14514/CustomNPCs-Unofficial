@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.yellow_de.data;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.ARGB;
 import noppes.npcs.api.util.IRayTraceRotate;
@@ -27,7 +27,7 @@ public class UtilYDE {
      * @param hovered - is hovered
      * @param turned - is turned
      */
-    public static void renderSpline(GuiGraphics graphics, float[] p0, float[] p1, boolean hovered, boolean turned, int color, float zDepth) {
+    public static void renderSpline(GuiGraphicsExtractor graphics, float[] p0, float[] p1, boolean hovered, boolean turned, int color, float zDepth) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
@@ -123,7 +123,7 @@ public class UtilYDE {
         return points;
     }
 
-    public static void renderDot(GuiGraphics graphics, float[] point, float scale, boolean hovered, int color) {
+    public static void renderDot(GuiGraphicsExtractor graphics, float[] point, float scale, boolean hovered, int color) {
         float rC = ARGB.red(color) / 255.0f;
         float gC = ARGB.green(color) / 255.0f;
         float bC = ARGB.blue(color) / 255.0f;
@@ -139,7 +139,7 @@ public class UtilYDE {
         matrixStack.popPose();
     }
 
-    public static void fill(GuiGraphics graphics,
+    public static void fill(GuiGraphicsExtractor graphics,
                             float x0, float y0, float x1, float y1,
                             float r, float g, float b, float a) {
         VertexConsumer consumer = graphics.bufferSource().getBuffer(RenderType.gui());

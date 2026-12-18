@@ -2,7 +2,7 @@ package noppes.npcs.client.overlay;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import noppes.npcs.api.constants.AlignmentType;
@@ -39,7 +39,7 @@ public class OverlayLabelComponent implements IOverlayRenderComponent {
       minecraft = Minecraft.getInstance();
    }
 
-   public void render(GuiGraphics graphics, int linkSide) {
+   public void render(GuiGraphicsExtractor graphics, int linkSide) {
       int widthWin = Minecraft.getInstance().getWindow().getGuiScaledWidth();
       int heightWin = Minecraft.getInstance().getWindow().getGuiScaledHeight();
       float xPos = x;
@@ -53,7 +53,7 @@ public class OverlayLabelComponent implements IOverlayRenderComponent {
       matrixStack.pushPose();
       matrixStack.translate(xPos, yPos, (float) id * 0.01F);
       matrixStack.scale(scale, scale, scale);
-      graphics.drawString(minecraft.font, text, 0, 0, color);
+      graphics.text(minecraft.font, text, 0, 0, color);
       matrixStack.popPose();
    }
 

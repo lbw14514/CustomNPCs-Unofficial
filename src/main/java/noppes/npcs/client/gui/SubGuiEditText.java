@@ -2,7 +2,7 @@ package noppes.npcs.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import noppes.npcs.controllers.PlayerDataController;
@@ -83,7 +83,7 @@ public class SubGuiEditText extends GuiBasic implements ITextfieldListener {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       synchronized (hovers) {
          for (int i : hovers.keySet()) {
             if (hovers.get(i) == null || hovers.get(i).isEmpty() || getTextField(i) == null) { continue; }
@@ -93,7 +93,7 @@ public class SubGuiEditText extends GuiBasic implements ITextfieldListener {
             }
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(guiLeft, guiTop, 0.0f);

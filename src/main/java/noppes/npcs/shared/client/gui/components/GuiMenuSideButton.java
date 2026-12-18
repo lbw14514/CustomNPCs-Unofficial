@@ -2,7 +2,7 @@ package noppes.npcs.shared.client.gui.components;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
@@ -27,7 +27,7 @@ public class GuiMenuSideButton extends GuiButtonNop {
    }
 
    @Override
-   public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);

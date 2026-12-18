@@ -126,7 +126,7 @@ public class GuiCreateDimension extends Screen {
     }
 
     @Override
-    public void render(@Nonnull net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
+    public void render(@Nonnull net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my, float pt) {
         this.renderBackground(g);
         g.drawCenteredString(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
         g.drawString(this.font, Component.translatable("dimensions.enter.name"), nameField.getX(), nameField.getY() - 12, 0xA0A0A0);

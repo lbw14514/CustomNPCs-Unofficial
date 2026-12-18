@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.mainmenu;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.client.NoppesUtil;
@@ -164,8 +164,8 @@ public class GuiNpcGlobalMainMenu extends GuiNPCInterface2 {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       GuiButtonNop buttonG = getButton(20); // game.edit
       if (buttonG != null && buttonG.isEnabled()) {
          // dialogs

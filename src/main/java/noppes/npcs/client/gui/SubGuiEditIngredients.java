@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.client.gui.util.GuiTooltipUtils;
 import noppes.npcs.shared.client.gui.GuiBasic;
@@ -31,8 +31,8 @@ public class SubGuiEditIngredients extends GuiBasic {
     public void buttonEvent(@Nonnull GuiButtonNop button) { if (button.id == 66) { onClose(); } }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         hover = -1;
         PoseStack matrixStack = graphics.pose();
 

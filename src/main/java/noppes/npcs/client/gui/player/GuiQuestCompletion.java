@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.player;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -61,17 +61,17 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       renderBackground(graphics);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
       graphics.blit(resource, guiLeft, guiTop, 0, 0, imageWidth, imageHeight);
-      graphics.hLine(guiLeft + 4, guiLeft + 170, guiTop + 13, CustomNpcResourceListener.DefaultTextColor | 0xFF000000);
+      graphics.horizontalLine(guiLeft + 4, guiLeft + 170, guiTop + 13, CustomNpcResourceListener.DefaultTextColor | 0xFF000000);
       drawQuestText(graphics);
       hover = -1;
       if (textBlockClient.lines.size() * font.lineHeight > maxLine) {
          String page = (currentPage + 1) + "/" + ((int) Math.ceil((double) textBlockClient.lines.size() / (double) maxLine));
-         graphics.drawString(font, page, guiLeft + 150 - font.width(page), guiTop + imageHeight - 20, CustomNpcResourceListener.DefaultTextColor);
+         graphics.text(font, page, guiLeft + 150 - font.width(page), guiTop + imageHeight - 20, CustomNpcResourceListener.DefaultTextColor);
          PoseStack matrixStack = graphics.pose();
          if (currentPage > 0) {
             matrixStack.pushPose();
@@ -90,7 +90,7 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
             matrixStack.popPose();
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    // New from Unofficial (BetaZavr)
@@ -104,9 +104,9 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
       return super.mouseClicked(mouseX, mouseY, mouseButton);
    }
 
-   private void drawQuestText(GuiGraphics graphics) {
+   private void drawQuestText(GuiGraphicsExtractor graphics) {
       for (int i = currentPage * maxLine, j = 0; j < maxLine && i < textBlockClient.lines.size(); ++i, ++j) {
-         graphics.drawString(font, textBlockClient.lines.get(i), guiLeft + 4, guiTop + 16 + j * font.lineHeight, CustomNpcResourceListener.DefaultTextColor, false);
+         graphics.text(font, textBlockClient.lines.get(i), guiLeft + 4, guiTop + 16 + j * font.lineHeight, CustomNpcResourceListener.DefaultTextColor, false);
       }
    }
 

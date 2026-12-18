@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -38,14 +38,14 @@ public class WrapperRenderSystem implements IRenderSystem {
     public void disableBlend() { RenderSystem.disableBlend(); }
 
     @Override
-    public PoseStack pushPose(GuiGraphics graphics) {
+    public PoseStack pushPose(GuiGraphicsExtractor graphics) {
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         return matrixStack;
     }
 
     @Override
-    public PoseStack popPose(GuiGraphics graphics) {
+    public PoseStack popPose(GuiGraphicsExtractor graphics) {
         PoseStack matrixStack = graphics.pose();
         matrixStack.popPose();
         return matrixStack;
@@ -55,13 +55,13 @@ public class WrapperRenderSystem implements IRenderSystem {
     public void color(float red, float green, float blue, float alpha) { RenderSystem.setShaderColor(red, green, blue, alpha); }
 
     @Override
-    public void translate(GuiGraphics graphics, float x, float y, float z) { graphics.pose().translate(x, y, z); }
+    public void translate(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().translate(x, y, z); }
 
     @Override
-    public void scale(GuiGraphics graphics, float x, float y, float z) { graphics.pose().scale(x, y, z); }
+    public void scale(GuiGraphicsExtractor graphics, float x, float y, float z) { graphics.pose().scale(x, y, z); }
 
     @Override
-    public void rotate(GuiGraphics graphics, float angle, float axisX, float axisY, float axisZ) {
+    public void rotate(GuiGraphicsExtractor graphics, float angle, float axisX, float axisY, float axisZ) {
         if (angle != 0.0f) {
             PoseStack matrixStack = graphics.pose();
             if (axisX != 0.0f) { matrixStack.mulPose(Axis.XP.rotationDegrees(axisX)); }
@@ -71,18 +71,18 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void drawString(GuiGraphics graphics, String text, float x, float y, int color, boolean dropShadow) {
+    public void drawString(GuiGraphicsExtractor graphics, String text, float x, float y, int color, boolean dropShadow) {
         if (text == null || !text.isEmpty()) { return; }
-        graphics.drawString(minecraft.font, text, x, y, color, dropShadow);
+        graphics.text(minecraft.font, text, x, y, color, dropShadow);
     }
 
     @Override
-    public void draw(GuiGraphics graphics, int left, int top, int width, int height, int color) {
+    public void draw(GuiGraphicsExtractor graphics, int left, int top, int width, int height, int color) {
         graphics.fill(left, top, left + width, top + height, color);
     }
 
     @Override
-    public void draw(GuiGraphics graphics, int left, int top, int width, int height, float red, float green, float blue, float alpha) {
+    public void draw(GuiGraphicsExtractor graphics, int left, int top, int width, int height, float red, float green, float blue, float alpha) {
         if (alpha <= 0.0f) { return; } else if (alpha > 1.0f) { alpha = 1.0f; }
         if (red < 0.0f) { red = 0.0f; } else if (red > 1.0f) { red = 1.0f; }
         if (green < 0.0f) { green = 0.0f; } else if (green > 1.0f) { green = 1.0f; }
@@ -92,7 +92,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void drawTexture(GuiGraphics graphics, String Identifier, float x, float y, int u, int v, float width, float height, boolean revers) {
+    public void drawTexture(GuiGraphicsExtractor graphics, String Identifier, float x, float y, int u, int v, float width, float height, boolean revers) {
         if (Identifier == null || Identifier.isEmpty()) { return; }
         Identifier location = Identifier.parse(Identifier);
 
@@ -125,7 +125,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void renderEntity(GuiGraphics graphics, Entity entity, int x, int y, float scale, int yaw, int pitch, int followCursor) {
+    public void renderEntity(GuiGraphicsExtractor graphics, Entity entity, int x, int y, float scale, int yaw, int pitch, int followCursor) {
         Entity e = null;
         if (entity instanceof Entity) { e = entity; }
         if (entity instanceof IEntity<?> iEntity) { e = iEntity.getMCEntity(); }
@@ -136,7 +136,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     }
 
     @Override
-    public void drawOBJ(GuiGraphics graphics, String Identifier, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay) {
+    public void drawOBJ(GuiGraphicsExtractor graphics, String Identifier, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay) {
         if (Identifier == null || !Identifier.isEmpty()) { return; }
         ModelBuffer.render(graphics.pose(), graphics.bufferSource(), Identifier.parse(Identifier), visibleMeshes, materialTextures,
                 ValueUtil.correctInt(lightMap, 0, LightTexture.FULL_BRIGHT),

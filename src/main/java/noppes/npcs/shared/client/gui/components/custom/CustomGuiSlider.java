@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -62,10 +62,10 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (textfield != null) {
          textfield.render(graphics, mouseX, mouseY, partialTicks);
          if (!textfield.isFocused()) { closeTextfield(); }
@@ -107,7 +107,7 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    }
 
    @Override
-   protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
       Minecraft minecraft = Minecraft.getInstance();
       Font font = minecraft.font;
@@ -121,7 +121,7 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       graphics.blit(WIDGETS_LOCATION, getX() + width / 2, getY(), 200 - width / 2, 46, width / 2, height);
       renderBg(graphics);
       int j = getFGColor();
-      graphics.drawCenteredString(font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, j | Mth.ceil(alpha * 255.0F) << 24);
+      graphics.centeredText(font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, j | Mth.ceil(alpha * 255.0F) << 24);
    }
 
    @Override
@@ -165,19 +165,19 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    }
 
    @Override
-   public void renderBg(GuiGraphics graphics) {
+   public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
          RenderSystem.setShader(GameRenderer::getPositionTexShader);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          RenderSystem.setShaderTexture(0, WIDGETS_LOCATION);
          int lvt_4_1_ = (isHovered ? 2 : 1) * 20;
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, id * 0.01F);
          graphics.blit(WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)), getY(), 0, 46 + lvt_4_1_, 4, height / 2);
          graphics.blit(WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)), getY() + height / 2, 0, 46 + lvt_4_1_ + 20 - height / 2, 4, height / 2);
          graphics.blit(WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)) + 4, getY(), 196, 46 + lvt_4_1_, 4, height / 2);
          graphics.blit(WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)) + 4, getY() + height / 2, 196, 46 + lvt_4_1_ + 20 - height / 2, 4, height / 2);
-         graphics.pose().popPose();
+         graphics.pose().popMatrix();
       }
    }
 

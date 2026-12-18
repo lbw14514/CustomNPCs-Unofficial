@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.animation;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
@@ -160,12 +160,12 @@ public class GuiNpcAnimation extends GuiNPCInterface
     public void save() { Packets.sendAll(new SPacketAnimationSave(animation.save(new CompoundTag()))); }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (hasSubGui()) {
             getSubGui().render(graphics, mouseX, mouseY, partialTicks);
             return;
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         AnimationConfig anim = getAnim();
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
@@ -196,32 +196,32 @@ public class GuiNpcAnimation extends GuiNPCInterface
                 c = 0xA0FFFF00;
                 hoverButton = i;
             }
-            graphics.hLine(0, 0, 0, color);
-            graphics.hLine(0, 1, 1, color);
-            graphics.hLine(0, 2, 2, color);
-            graphics.hLine(0, 3, 3, color);
-            graphics.hLine(0, 0, 4, color);
-            graphics.hLine(1, 14, 4, c);
-            graphics.hLine(0, 3, 5, color);
-            graphics.hLine(0, 2, 6, color);
-            graphics.hLine(0, 1, 7, color);
-            graphics.hLine(0, 0, 8, color);
+            graphics.horizontalLine(0, 0, 0, color);
+            graphics.horizontalLine(0, 1, 1, color);
+            graphics.horizontalLine(0, 2, 2, color);
+            graphics.horizontalLine(0, 3, 3, color);
+            graphics.horizontalLine(0, 0, 4, color);
+            graphics.horizontalLine(1, 14, 4, c);
+            graphics.horizontalLine(0, 3, 5, color);
+            graphics.horizontalLine(0, 2, 6, color);
+            graphics.horizontalLine(0, 1, 7, color);
+            graphics.horizontalLine(0, 0, 8, color);
         }
         matrixStack.translate(11.0f, -10.0f, 0.0f);
-        graphics.vLine(0, 0, 2, color);
-        graphics.vLine(1, -1, 2, color);
-        graphics.vLine(2, -2, 2, color);
-        graphics.vLine(3, -3, 2, color);
-        graphics.vLine(4, 0, 2, color);
+        graphics.verticalLine(0, 0, 2, color);
+        graphics.verticalLine(1, -1, 2, color);
+        graphics.verticalLine(2, -2, 2, color);
+        graphics.verticalLine(3, -3, 2, color);
+        graphics.verticalLine(4, 0, 2, color);
         if (hoverButton != -1) {
-            graphics.vLine(4, -75 + hoverButton * 22, 1, 0xA0FFFF00);
-            if (hoverButton != 0) { graphics.vLine(4, -75, -74 + hoverButton * 22, color); }
+            graphics.verticalLine(4, -75 + hoverButton * 22, 1, 0xA0FFFF00);
+            if (hoverButton != 0) { graphics.verticalLine(4, -75, -74 + hoverButton * 22, color); }
         }
-        else { graphics.vLine(4, -75, 1, color); }
-        graphics.vLine(5, -3, 2, color);
-        graphics.vLine(6, -2, 2, color);
-        graphics.vLine(7, -1, 2, color);
-        graphics.vLine(8, 0, 2, color);
+        else { graphics.verticalLine(4, -75, 1, color); }
+        graphics.verticalLine(5, -3, 2, color);
+        graphics.verticalLine(6, -2, 2, color);
+        graphics.verticalLine(7, -1, 2, color);
+        graphics.verticalLine(8, 0, 2, color);
         matrixStack.popPose();
     }
 

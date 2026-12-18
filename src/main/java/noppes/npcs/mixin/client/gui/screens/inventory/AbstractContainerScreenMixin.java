@@ -2,7 +2,7 @@ package noppes.npcs.mixin.client.gui.screens.inventory;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Style;
@@ -44,7 +44,7 @@ public class AbstractContainerScreenMixin {
      * @reason Shows the rarity of the item in the inventory slot
      */
     @Inject(method = "renderSlot", at = @At("HEAD"))
-    public void npcs$renderSlot(GuiGraphics graphics, Slot slotIn, CallbackInfo ci) {
+    public void npcs$renderSlot(GuiGraphicsExtractor graphics, Slot slotIn, CallbackInfo ci) {
         if (CustomNpcs.ShowRarityItem && slotIn.hasItem()) {
             int type = 0;
             float[] color = null; // [ red, green, blue, alpha ]

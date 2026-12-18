@@ -10,7 +10,7 @@ import java.util.List;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.LightTexture;
@@ -477,7 +477,7 @@ public class GuiLog
       return false;
    }
 
-   protected void drawBox(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {
+   protected void drawBox(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       hoverButton = -1;
       hoverQuestId = 0;
       PoseStack matrixStack = graphics.pose();
@@ -566,7 +566,7 @@ public class GuiLog
       else if (type == 2) { drawCompass(graphics); }
    }
 
-   protected void drawCompass(@Nonnull GuiGraphics graphics) {
+   protected void drawCompass(@Nonnull GuiGraphicsExtractor graphics) {
       if (step != -1 || !(CustomNpcs.TypeShowQuestCompass != 4 || player.isCreative())) { return; }
       PoseStack matrixStack = graphics.pose();
 
@@ -662,7 +662,7 @@ public class GuiLog
       matrixStack.popPose();
    }
 
-   protected void drawFaction(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {
+   protected void drawFaction(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       if (step != -1) { return; }
       if (playerFactions.isEmpty()) {
          draw(graphics, Util.instance.getOldFormattedText(Component.translatable("faction.nostanding")),
@@ -800,7 +800,7 @@ public class GuiLog
       matrixStack.popPose();
    }
 
-   protected void drawQuestLog(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {
+   protected void drawQuestLog(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       if (categories.isEmpty()) {
          draw(graphics, Component.translatable("quest.noquests").getString(), guiLLeft, guiLTop, questLogColor, (int) (-98.0f * scaleW));
          return;
@@ -1173,7 +1173,7 @@ public class GuiLog
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       RenderSystem.enableBlend();
       wrapper.graphics = graphics;
@@ -1637,13 +1637,13 @@ public class GuiLog
 
       if (tick < 0 && step == -1) {
          matrixStack.pushPose();
-         super.render(graphics, mouseX, mouseY, partialTicks);
+         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          matrixStack.popPose();
       }
       else { drawHoverText(null); }
    }
 
-   protected boolean hoverMob(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, Entity entity) {
+   protected boolean hoverMob(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, Entity entity) {
       if (entity == null) { return false; }
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       PoseStack matrixStack = graphics.pose();
@@ -1910,7 +1910,7 @@ public class GuiLog
       init();
    }
 
-   private void draw(GuiGraphics graphics, String line, int x, int y, int color, int type) {
+   private void draw(GuiGraphicsExtractor graphics, String line, int x, int y, int color, int type) {
       if (type < 0) {
          type *= -1;
          List<String> lines = createLines(line);

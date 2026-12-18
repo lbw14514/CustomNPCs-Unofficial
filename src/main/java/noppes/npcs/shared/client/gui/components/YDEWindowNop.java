@@ -3,7 +3,7 @@ package noppes.npcs.shared.client.gui.components;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
@@ -221,7 +221,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
@@ -234,10 +234,10 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         int color = isEnabled() && (isHovered || focused) ? YDEController.backHoverColor : YDEController.backColor;
         graphics.fill(0, 0, w, h, color);
         color = isEnabled() && (isHovered || isFocused()) ? YDEController.backColor : YDEController.windowLineColor;
-        graphics.hLine(1, w - 2, 1, color);
-        graphics.vLine(1, 1, h - 2, color);
-        graphics.vLine(w - 2, 1, h - 2, color);
-        graphics.hLine(1, w - 2, h - 2, color);
+        graphics.horizontalLine(1, w - 2, 1, color);
+        graphics.verticalLine(1, 1, h - 2, color);
+        graphics.verticalLine(w - 2, 1, h - 2, color);
+        graphics.horizontalLine(1, w - 2, h - 2, color);
         // dots
         if (node.type == EnumYDEType.DIALOG) {
             b0.layerColor = !isEnabled() ? EnumYDEType.DIALOG.disableColor : isHovered || focused ? EnumYDEType.DIALOG.hoverColor : EnumYDEType.DIALOG.color;
@@ -312,11 +312,11 @@ public class YDEWindowNop extends GuiCustomWindowNop {
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate(0.0f, 0.0f, (float) id / 10000.0f);
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         isHeadHovered = isHovered && isMouseHover(mouseX, mouseY, getX(), guiTop, imageWidth, 11);
         if (isHovered) { listener.hovered = this; }
         matrixStack.popPose();

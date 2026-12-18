@@ -11,7 +11,7 @@ import java.util.stream.IntStream;
 
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
@@ -167,7 +167,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (hasSearch) {
@@ -198,10 +198,10 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
             w *= 2;
             h *= 2;
          }
-         graphics.hLine(0, w, 0, border);
-         graphics.hLine(0, w, h, border);
-         graphics.vLine(0, 0, h, border);
-         graphics.vLine(w, 0, h, border);
+         graphics.horizontalLine(0, w, 0, border);
+         graphics.horizontalLine(0, w, h, border);
+         graphics.verticalLine(0, 0, h, border);
+         graphics.verticalLine(w, 0, h, border);
          matrixStack.popPose();
       }
       if ((colorBackS >> 24 & 255) > 0 || (colorBackE >> 24 & 255) > 0) {
@@ -273,7 +273,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       return mouseX >= posX - 1 && mouseX < width - 2 - xOffset && mouseY >= posY - 1 && mouseY < posY + 8;
    }
 
-   protected void drawItems(GuiGraphics graphics) {
+   protected void drawItems(GuiGraphicsExtractor graphics) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       int xOffset = listHeight < height - 2 ? 0 : 10;
@@ -314,16 +314,16 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
                r = (int) ((float) (r - left) * scaleX) + 1;
                int h = (int) (lineHeight * 2.0f * scaleY) + 2;
                graphics.fill(0, 3, r, h, (c & 0xFFFFFF) | 0x60000000);
-               graphics.vLine(0, 3, h, c);
-               graphics.vLine(r, 3, h, c);
-               graphics.hLine(0, r, 3, c);
-               graphics.hLine(0, r, h, c);
+               graphics.verticalLine(0, 3, h, c);
+               graphics.verticalLine(r, 3, h, c);
+               graphics.horizontalLine(0, r, 3, c);
+               graphics.horizontalLine(0, r, h, c);
             }
             else {
-               graphics.vLine(0, 0, lineHeight + 1, -1);
-               graphics.vLine(r - left + 2, 0, lineHeight + 1, -1);
-               graphics.hLine(1, r - left + 2, 1, -1);
-               graphics.hLine(1, r - left + 2, lineHeight, -1);
+               graphics.verticalLine(0, 0, lineHeight + 1, -1);
+               graphics.verticalLine(r - left + 2, 0, lineHeight + 1, -1);
+               graphics.horizontalLine(1, r - left + 2, 1, -1);
+               graphics.horizontalLine(1, r - left + 2, lineHeight, -1);
             }
             matrixStack.popPose();
             GuiButtonNop.renderString(graphics, displayString, left, top, right, top + 10,
@@ -489,7 +489,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       return isScrolling && mouseInList;
    }
 
-   private void drawScrollBar(GuiGraphics graphics, float gray) {
+   private void drawScrollBar(GuiGraphicsExtractor graphics, float gray) {
       RenderSystem.setShaderTexture(0, resource);
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
@@ -721,7 +721,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    @SuppressWarnings("all")
    public GuiCustomScrollNop setPrefixes(List<ResourceData> newPrefixes) { prefixes = newPrefixes; return this; }
 
-   protected void drawStacks(@Nonnull GuiGraphics graphics) {
+   protected void drawStacks(@Nonnull GuiGraphicsExtractor graphics) {
       if (stacks == null || minecraft == null) { return; }
       int displayIndex = 0;
       for (int i = 0; i < list.size() && i < stacks.size(); ++i) {
@@ -733,7 +733,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       }
    }
 
-   protected void drawPrefixes(@Nonnull GuiGraphics graphics) {
+   protected void drawPrefixes(@Nonnull GuiGraphicsExtractor graphics) {
       if (prefixes == null || minecraft == null) { return; }
       int size = Math.min(list.size(), prefixes.size());
       if (size == 0) { return; }

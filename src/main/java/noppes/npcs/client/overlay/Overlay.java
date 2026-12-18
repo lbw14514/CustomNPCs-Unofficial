@@ -3,7 +3,7 @@ package noppes.npcs.client.overlay;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.Queue;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import noppes.npcs.api.overlay.IOverlayLabel;
 import noppes.npcs.api.overlay.IOverlay;
@@ -27,10 +27,10 @@ public class Overlay {
       }
    }
 
-   public void render(GuiGraphics graphics) {
-      graphics.pose().pushPose();
+   public void render(GuiGraphicsExtractor graphics) {
+      graphics.pose().pushMatrix();
       for (IOverlayRenderComponent component : components) { component.render(graphics, linkSide); }
-      graphics.pose().popPose();
+      graphics.pose().popMatrix();
    }
 
    public CompoundTag getNBT() { return nbt; }

@@ -4,7 +4,7 @@ import java.util.*;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -204,7 +204,7 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
    }
 
    @Override
-   protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int x, int y) {
+   protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {
       super.renderBg(graphics, partialTicks, x, y);
       for (int i = 0; i < 4; i++) { displayNpc.inventory.setArmor(i, npc.inventory.getArmor(i)); }
       displayNpc.inventory.setRightHand(npc.inventory.getRightHand());

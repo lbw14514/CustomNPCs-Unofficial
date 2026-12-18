@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.roles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
@@ -65,7 +65,7 @@ public class SubGuiRoleAuctioneer extends GuiNPCInterface implements IGuiData, I
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (background != null) { // add right
             PoseStack matrixStack = graphics.pose();
             matrixStack.pushPose();
@@ -74,7 +74,7 @@ public class SubGuiRoleAuctioneer extends GuiNPCInterface implements IGuiData, I
             graphics.blit(background, imageWidth, 0, 252, 0, 4, imageHeight);
             matrixStack.popPose();
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override

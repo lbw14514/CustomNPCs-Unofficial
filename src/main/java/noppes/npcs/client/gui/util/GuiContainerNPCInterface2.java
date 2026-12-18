@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.util;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -53,7 +53,7 @@ public abstract class GuiContainerNPCInterface2<T extends AbstractContainerMenu>
    }
 
    @Override
-   protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int x, int y) {
+   protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {
       renderBackground(graphics);
       graphics.blit(background != null ? background : rightBackground, guiLeft, guiTop, 0, 0, 256, 256);
       graphics.blit(rightBackground, guiLeft + imageWidth - 200, guiTop, 56, 0, 200, 220);

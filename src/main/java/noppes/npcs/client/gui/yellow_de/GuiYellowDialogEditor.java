@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -279,7 +279,7 @@ public class GuiYellowDialogEditor extends GuiBasic
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         RenderSystem.enableBlend();
@@ -445,7 +445,7 @@ public class GuiYellowDialogEditor extends GuiBasic
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         float scale = 2.0f / guiScale;
         xMouse = mouseX / scale;
@@ -475,7 +475,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             matrixStack.scale(catScale, catScale, catScale);
             for (IComponentGui component : new ArrayList<>(wrapper.components)) {
                 if (component instanceof Renderable renderable && !notScaledComponents.contains(component)) {
-                    renderable.render(graphics, wrapper.mouseX, wrapper.mouseY, partialTicks);
+                    renderable.extractRenderState(graphics, wrapper.mouseX, wrapper.mouseY, partialTicks);
                 }
             }
             matrixStack.popPose();
@@ -506,9 +506,9 @@ public class GuiYellowDialogEditor extends GuiBasic
                     matrixStack.translate(0.0f, (tabHeight - arrowHeight / 2.0f) / 2.0f, 0.0f);
                     matrixStack.scale(0.5f, 0.5f, 0.5f);
                     c = hoverLeft ? YDEController.backColor : YDEController.backHoverColor;
-                    graphics.hLine(-1, 10, 1, c);
-                    graphics.vLine(10, 1, arrowHeight, c);
-                    graphics.hLine(-1, 10, arrowHeight, c);
+                    graphics.horizontalLine(-1, 10, 1, c);
+                    graphics.verticalLine(10, 1, arrowHeight, c);
+                    graphics.horizontalLine(-1, 10, arrowHeight, c);
                     matrixStack.popPose();
 
                     matrixStack.pushPose();
@@ -533,9 +533,9 @@ public class GuiYellowDialogEditor extends GuiBasic
                     matrixStack.translate(0.0f, (tabHeight - arrowHeight / 2.0f) / 2.0f, 0.0f);
                     matrixStack.scale(0.5f, 0.5f, 0.5f);
                     c = hoverRight ? YDEController.backColor : YDEController.backHoverColor;
-                    graphics.hLine(1, 12, 1, c);
-                    graphics.vLine(1, 1, arrowHeight, c);
-                    graphics.hLine(1, 12, arrowHeight, c);
+                    graphics.horizontalLine(1, 12, 1, c);
+                    graphics.verticalLine(1, 1, arrowHeight, c);
+                    graphics.horizontalLine(1, 12, arrowHeight, c);
                     matrixStack.popPose();
 
                     matrixStack.pushPose();
@@ -551,7 +551,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
                 if (component instanceof Renderable renderable) {
                     if (component == helper) { matrixStack.translate(0.0f, 0.0f, 1.0f); }
-                    renderable.render(graphics, (int) xMouse, (int) yMouse, partialTicks);
+                    renderable.extractRenderState(graphics, (int) xMouse, (int) yMouse, partialTicks);
                     if (component == helper) { matrixStack.translate(0.0f, 0.0f, -1.0f); }
                 }
             }
@@ -1267,7 +1267,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         setScreen(guiYesNo);
     }
 
-    private void renderSelectedBorder(@Nonnull GuiGraphics graphics) {
+    private void renderSelectedBorder(@Nonnull GuiGraphicsExtractor graphics) {
         if (category == null || lmbIsSelect) { return; }
         int x;
         int y;
@@ -1298,7 +1298,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         }
     }
 
-    private void renderBorder(@Nonnull GuiGraphics graphics, int x, int y, int w, int h, int color) {
+    private void renderBorder(@Nonnull GuiGraphicsExtractor graphics, int x, int y, int w, int h, int color) {
         if (category == null) { return; }
         float r = ARGB.red(color) / 255.0f;
         float g = ARGB.green(color) / 255.0f;

@@ -4,7 +4,7 @@ import java.util.*;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -286,9 +286,9 @@ public class SubGuiNpcQuestTypeKill
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
-      graphics.drawCenteredString(font,
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+      graphics.centeredText(font,
               Component.translatable("quest.title." + (task.getEnumType() == EnumQuestTask.KILL ? "kill" : "area")),
               guiLeft + imageWidth / 2, guiTop - 12, 0xFFFFFFFF);
       Entity entity = null;

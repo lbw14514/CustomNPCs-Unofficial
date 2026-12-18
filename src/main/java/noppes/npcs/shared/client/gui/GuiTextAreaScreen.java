@@ -1,6 +1,6 @@
 package noppes.npcs.shared.client.gui;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -80,7 +80,7 @@ public class GuiTextAreaScreen extends GuiBasic implements ITextChangeListener {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       GuiLabel label = getLabel(0);
       if (label != null) {
          String text = textarea.getText();
@@ -88,7 +88,7 @@ public class GuiTextAreaScreen extends GuiBasic implements ITextChangeListener {
          label.setIsVisible(!Util.instance.equalsDeleteColor(translatable, text, false));
          if (label.isVisible()) { label.setHoverTexts(translatable); }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

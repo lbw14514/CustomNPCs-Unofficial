@@ -7,7 +7,7 @@ import java.util.List;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -99,7 +99,7 @@ public class GuiQuestModern
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         graphics.fillGradient(0, 0, width, height, 0x66000000, 0x66000000);
         if (dialogNpc != null) {
             drawNpc(graphics, dialogNpc,
@@ -112,7 +112,7 @@ public class GuiQuestModern
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         renderBackground(graphics);
         int textBlockWidth = 700;
         String takeQuestString = Component.translatable("questgui.doyouaccept").getString();
@@ -127,7 +127,7 @@ public class GuiQuestModern
         drawLine(graphics, 23, height - textPartHeight + 23, width - 23);
 
         matrixStack.scale(1.5f, 1.5f, 1.0f);
-        graphics.drawString(font, npc.getDisplayName(), 31, (int)((double)(height - textPartHeight + 5) / 1.5), -1);
+        graphics.text(font, npc.getDisplayName(), 31, (int)((double)(height - textPartHeight + 5) / 1.5), -1);
         matrixStack.scale(0.6666667f, 0.6666667f, 1.0f);
         drawTextBlock(graphics, takeQuestString, (width - textBlockWidth) / 2, height - textPartHeight + 23 + 3 + gap, textBlockWidth, -1);
         matrixStack.scale(wScale, wScale, wScale);
@@ -159,15 +159,15 @@ public class GuiQuestModern
         int questBlockHeight = topToFactionBottom + 28;
         graphics.fillGradient(675, 40, 935, questBlockHeight, 0xBB000000, -0xBB000000);
         matrixStack.scale(1.5f, 1.5f, 1.0f);
-        graphics.drawString(font, Component.translatable(quest.getName()), 461, 33, -1);
+        graphics.text(font, Component.translatable(quest.getName()), 461, 33, -1);
         matrixStack.scale(0.6666667f, 0.6666667f, 1.0f);
         drawLine(graphics, 686, 66, 924);
 
         drawTextBlock(graphics, quest.logText, 715, 80, 180, 0xB8B8B8);
-        graphics.drawString(font, Component.translatable("questgui.objectives"), 690, topToTextBottom, -1);
+        graphics.text(font, Component.translatable("questgui.objectives"), 690, topToTextBottom, -1);
         drawLeftAllignedTextBlock(graphics, objectiveString.toString(), 705, topToTextBottom + 12, 180, 0xB8B8B8);
         if (rewardCount != 0) {
-            graphics.drawString(font, Component.translatable("questgui.rewards"), 690, topToObjectivesBottom, -1);
+            graphics.text(font, Component.translatable("questgui.rewards"), 690, topToObjectivesBottom, -1);
         }
         for (int i = 0; i < quest.rewardItems.size(); ++i) {
             ItemStack rewardStack = quest.rewardItems.get(i).item;
@@ -177,9 +177,9 @@ public class GuiQuestModern
         }
 
         if (quest.rewardExp != 0) {
-            graphics.drawString(font, Component.translatable("questgui.experience"), 690, topToRewardsBottom, 0xB8B8B8);
+            graphics.text(font, Component.translatable("questgui.experience"), 690, topToRewardsBottom, 0xB8B8B8);
             int expPosX = 690 + ClientProxy.Font.width(Component.translatable("questgui.experience") + " ");
-            graphics.drawString(font, "" + quest.rewardExp, expPosX, topToRewardsBottom, -1);
+            graphics.text(font, "" + quest.rewardExp, expPosX, topToRewardsBottom, -1);
             int expSymbolPosX = expPosX + ClientProxy.Font.width(quest.rewardExp + "  ");
             graphics.blit(GuiDialogModern.DECOMPOSED, expSymbolPosX, topToRewardsBottom, 26, 27, 8, 8);
         }
@@ -189,7 +189,7 @@ public class GuiQuestModern
             String fac1Name = Component.translatable(FactionController.instance.getFaction(factionId).getName()).getString();
             String fac1Color = quest.factionOptions.get(factionId).decreaseFactionPoints ? ChatFormatting.RED + "-" : ChatFormatting.AQUA + "a+";
             int fac1Point = quest.factionOptions.get(factionId).factionPoints;
-            graphics.drawString(font, fac1Name + "  " + fac1Color + fac1Point, 690, topToExpBottom + facIDIndex * 12, 0xFFB8B8B8);
+            graphics.text(font, fac1Name + "  " + fac1Color + fac1Point, 690, topToExpBottom + facIDIndex * 12, 0xFFB8B8B8);
             facIDIndex++;
         }
         GuiButtonNop button = getButton(0);
@@ -204,9 +204,9 @@ public class GuiQuestModern
         }
 
         Component reject = Component.translatable("questgui.reject");
-        graphics.drawString(font, reject, 759 - ClientProxy.Font.width(reject) / 2, topToFactionBottom + 6, -1);
+        graphics.text(font, reject, 759 - ClientProxy.Font.width(reject) / 2, topToFactionBottom + 6, -1);
         Component accept = Component.translatable("questgui.accept");
-        graphics.drawString(font, accept, 853 - ClientProxy.Font.width(accept) / 2, topToFactionBottom + 6, -1);
+        graphics.text(font, accept, 853 - ClientProxy.Font.width(accept) / 2, topToFactionBottom + 6, -1);
         matrixStack.popPose();
     }
 
@@ -224,7 +224,7 @@ public class GuiQuestModern
     @Override
     public void setClose(CompoundTag data) { grabMouse(false); }
 
-    public void drawLine(GuiGraphics graphics, int x, int y, int width) {
+    public void drawLine(GuiGraphicsExtractor graphics, int x, int y, int width) {
         if (npc.display.getLineColors() == null || npc.display.getLineColors().length != 3) {
             npc.display.setLineColors(0xFF8D3800, 0xFFFEA53B, 0xFFAE5301);
         }
@@ -233,7 +233,7 @@ public class GuiQuestModern
         graphics.fill(x, y + 2, width, y + 3, npc.display.getLineColors()[2]);
     }
 
-    public void drawTextBlock(GuiGraphics stack, String text, int x, int y, int width, int color) {
+    public void drawTextBlock(GuiGraphicsExtractor stack, String text, int x, int y, int width, int color) {
         TextBlockClient block = new TextBlockClient(null, text, width, -1, null, player, npc);
         int count = 0;
         for (Component line : block.lines) {
@@ -243,7 +243,7 @@ public class GuiQuestModern
         }
     }
 
-    public void drawLeftAllignedTextBlock(GuiGraphics stack, String text, int x, int y, int width, int color) {
+    public void drawLeftAllignedTextBlock(GuiGraphicsExtractor stack, String text, int x, int y, int width, int color) {
         TextBlockClient block = new TextBlockClient(null, text, width, -1, null, player, npc);
         int count = 0;
         for (Component line : block.lines) {

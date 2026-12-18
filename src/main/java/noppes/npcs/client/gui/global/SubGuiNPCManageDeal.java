@@ -8,7 +8,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -138,7 +138,7 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
     }
 
     @Override
-    protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         // Background
         graphics.blit(background, guiLeft, guiTop, 0, 0, 182, imageHeight);
         graphics.blit(resource, guiLeft + 182, guiTop, 256 - imageWidth + 182, 0, imageWidth - 182, imageHeight);
@@ -161,13 +161,13 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
             graphics.blit(GuiBasic.RESOURCE_SLOT, x - 1, y - 1, 0, 0, 18, 18);
         }
         int color = new Color(0x80000000).getRGB();
-        graphics.hLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 15, color);
-        graphics.hLine(guiLeft + 4, guiLeft + 170, guiTop + 132, color);
-        graphics.vLine(guiLeft + 170, guiTop + 3, guiTop + imageHeight - 4, color);
-        graphics.hLine(x0 + 1, guiLeft + 170, y0 + 1, color);
-        graphics.hLine(x0 + 1, x1, y2, color);
-        graphics.vLine(x0, y0, guiTop + imageHeight - 4, color);
-        graphics.vLine(x1, y0, y1, color);
+        graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 15, color);
+        graphics.horizontalLine(guiLeft + 4, guiLeft + 170, guiTop + 132, color);
+        graphics.verticalLine(guiLeft + 170, guiTop + 3, guiTop + imageHeight - 4, color);
+        graphics.horizontalLine(x0 + 1, guiLeft + 170, y0 + 1, color);
+        graphics.horizontalLine(x0 + 1, x1, y2, color);
+        graphics.verticalLine(x0, y0, guiTop + imageHeight - 4, color);
+        graphics.verticalLine(x1, y0, y1, color);
         // case
         if (deal.isCase() && objCase != null) {
             PoseStack matrixStack = graphics.pose();
@@ -216,10 +216,10 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                 ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             matrixStack.popPose();
-            graphics.hLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 143, color);
+            graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 143, color);
         }
         else {
-            graphics.hLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 160, color);
+            graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 160, color);
         }
     }
 

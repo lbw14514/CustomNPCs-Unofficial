@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.global;
 import java.util.*;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
@@ -399,10 +399,10 @@ public class GuiNpcManageDialogs extends GuiNPCInterface2 implements ICustomScro
 
    // New from Unofficial (BetaZavr)
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (!hasSubGui()) {
-         graphics.hLine(guiLeft + 348, guiLeft + 414, guiTop + 128, 0x80000000);
+         graphics.horizontalLine(guiLeft + 348, guiLeft + 414, guiTop + 128, 0x80000000);
       }
    }
 

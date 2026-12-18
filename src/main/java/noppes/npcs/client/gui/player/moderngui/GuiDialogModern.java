@@ -7,7 +7,7 @@ import java.util.List;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -74,7 +74,7 @@ public class GuiDialogModern
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         graphics.fillGradient(0, 0, width, height, 0x66000000, 0x66000000);
         if (!dialog.hideNPC && dialogNpc != null) {
             drawNpc(graphics, dialogNpc,
@@ -87,7 +87,7 @@ public class GuiDialogModern
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         renderBackground(graphics);
         int textBlockWidth = (int)(700.0 * wScale);
         int lineCount = getLineCount(dialog.text, textBlockWidth);
@@ -101,7 +101,7 @@ public class GuiDialogModern
         drawLine(graphics, 23, height - textPartHeight + 23, width - 23);
 
         matrixStack.scale(1.5f, 1.5f, 1.0f);
-        graphics.drawString(font, npc.getDisplayName(), 31, (int)((double)(height - textPartHeight + 5) / 1.5), -1);
+        graphics.text(font, npc.getDisplayName(), 31, (int)((double)(height - textPartHeight + 5) / 1.5), -1);
         matrixStack.scale(0.6666667f, 0.6666667f, 1.0f);
         drawTextBlock(graphics, dialog.text, (width - textBlockWidth) / 2, height - textPartHeight + 23 + 3 + gap, textBlockWidth);
         selected = -1;
@@ -121,14 +121,14 @@ public class GuiDialogModern
             graphics.blit(DECOMPOSED, 723, optionHeight, 0.0f, i == selected ? (float)optionBackHeight : 0.0f, 223, optionBackHeight, 256, (int)(256.0f * (float)optionBackHeight / 13.0f));
             RenderSystem.disableBlend();
             if (getQuestByOptionId(optionNum) != null) {
-                graphics.drawString(font, "!", 727, optionHeight + 3, 7792731);
+                graphics.text(font, "!", 727, optionHeight + 3, 7792731);
             } else {
-                graphics.drawString(font, ">", 727, optionHeight + 3, -1);
+                graphics.text(font, ">", 727, optionHeight + 3, -1);
             }
             int lineOffset = 0;
             for (String line : titleLines) {
                 if (line.isEmpty()) continue;
-                graphics.drawString(font, Component.translatable(line), 735, optionHeight + 3 + lineOffset, option.optionColor);
+                graphics.text(font, Component.translatable(line), 735, optionHeight + 3 + lineOffset, option.optionColor);
                 lineOffset += 12;
             }
             accumulatedHeight += 19 + lineOffset;
@@ -172,7 +172,7 @@ public class GuiDialogModern
         return null;
     }
 
-    public void drawLine(GuiGraphics graphics, int x, int y, int width) {
+    public void drawLine(GuiGraphicsExtractor graphics, int x, int y, int width) {
         if (npc.display.getLineColors() == null || npc.display.getLineColors().length != 3) {
             npc.display.setLineColors(0xFF8D3800, 0xFFFEA53B, 0xFFAE5301);
         }
@@ -196,12 +196,12 @@ public class GuiDialogModern
         else if (closeOnEsc) { onClose(); }
     }
 
-    public void drawTextBlock(GuiGraphics graphics, String text, int x, int y, int width) {
+    public void drawTextBlock(GuiGraphicsExtractor graphics, String text, int x, int y, int width) {
         TextBlockClient block = new TextBlockClient(null, text, width, -1, null, player, npc);
         int count = 0;
         for (Component line : block.lines) {
             int height = y + count * ClientProxy.Font.height(null);
-            graphics.drawCenteredString(font, line, x + width / 2, height, -1);
+            graphics.centeredText(font, line, x + width / 2, height, -1);
             ++count;
         }
     }

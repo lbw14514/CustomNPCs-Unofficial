@@ -1,9 +1,9 @@
 package noppes.npcs.client.overlay;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 interface IOverlayRenderComponent {
 
-   void render(GuiGraphics graphics, int linkSide);
+   void render(GuiGraphicsExtractor graphics, int linkSide);
 
 }

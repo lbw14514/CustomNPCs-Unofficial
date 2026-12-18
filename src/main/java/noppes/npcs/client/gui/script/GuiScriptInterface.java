@@ -5,7 +5,7 @@ import java.util.*;
 import java.util.List;
 
 import net.minecraft.util.Util;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -439,7 +439,7 @@ public class GuiScriptInterface
 
    // New from Unofficial (BetaZavr)
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (player.level().getGameTime() % 5 == 0) {
          if (activeTab > 0) {
             ScriptContainer container = handler.getScripts().get(activeTab - 1);
@@ -485,7 +485,7 @@ public class GuiScriptInterface
             } // clear
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

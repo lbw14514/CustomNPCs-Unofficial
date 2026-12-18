@@ -3,7 +3,7 @@ package noppes.npcs.shared.client.gui.components;
 import java.util.*;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -28,7 +28,7 @@ public class GuiWrapper {
    public int mouseY;
 
    // New fields from Unofficial (BetaZavr)
-   public GuiGraphics graphics;
+   public GuiGraphicsExtractor graphics;
 
    public GuiWrapper(IGuiInterface guiIn) { gui = guiIn; }
 
@@ -199,7 +199,7 @@ public class GuiWrapper {
       return false;
    }
 
-   public void drawNpc(GuiGraphics graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor, int guiLeft, int guiTop) {
+   public void drawNpc(GuiGraphicsExtractor graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor, int guiLeft, int guiTop) {
       CustomGuiEntityDisplay.drawEntity(graphics, entity, x, y, zoomed, rotation, vertical, mouseX, mouseY, (float) guiLeft, (float) guiTop, followCursor, true);
    }
 

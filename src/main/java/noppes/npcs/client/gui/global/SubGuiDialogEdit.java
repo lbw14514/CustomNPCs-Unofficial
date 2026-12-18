@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.global;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
@@ -248,14 +248,14 @@ public class SubGuiDialogEdit
 
    // New from Unofficial (BetaZavr)
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (getButton(17) != null) {
          getButton(17).setIsEnabled(getTextField(2) != null && !getTextField(2).getValue().isEmpty());
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (!hasSubGui()) {
-         graphics.vLine(guiLeft + 196, guiTop + 24, guiTop + 159, 0xFF808080);
-         graphics.hLine(guiLeft + 4, guiLeft + imageWidth - 5, guiTop + 159, 0xFF808080);
+         graphics.verticalLine(guiLeft + 196, guiTop + 24, guiTop + 159, 0xFF808080);
+         graphics.horizontalLine(guiLeft + 4, guiLeft + imageWidth - 5, guiTop + 159, 0xFF808080);
       }
    }
 

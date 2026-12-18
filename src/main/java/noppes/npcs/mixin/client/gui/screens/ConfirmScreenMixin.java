@@ -2,7 +2,7 @@ package noppes.npcs.mixin.client.gui.screens;
 
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.screens.ConfirmScreen;
@@ -32,7 +32,7 @@ public class ConfirmScreenMixin {
     @Unique private MultiLineLabel npcs$multilineTitle = MultiLineLabel.EMPTY;
 
     @Inject(at = {@At("TAIL")}, method = {"render"})
-    private void npcs$render(GuiGraphics graphics, int xMouse, int yMouse, float partialTicks, CallbackInfo ci) {
+    private void npcs$render(GuiGraphicsExtractor graphics, int xMouse, int yMouse, float partialTicks, CallbackInfo ci) {
         if (npcs$isScriptsAgree()) {
             npcs$multilineTitle.renderCentered(graphics, ((ConfirmScreen) (Object) this).width / 2, npcs$titleCustomTop());
         }

@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.model;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -77,7 +77,7 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         for (int id : guiParts.keySet()) {
             boolean bo = ((GuiCheckBoxNop) guiParts.get(id).getButton(0)).selected();
@@ -86,7 +86,7 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
                 guiParts.get(id).getButton(i).setIsVisible(bo);
             }
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (hasSubGui()) { return; }
         // background
         int w0 = w / 2;
@@ -140,7 +140,7 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
         graphics.disableScissor();
     }
 
-    private void drawScrollBar(GuiGraphics graphics, float color) {
+    private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
         RenderSystem.setShaderTexture(0, resource);
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0F);
         PoseStack matrixStack = graphics.pose();

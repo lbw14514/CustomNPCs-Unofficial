@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -366,7 +366,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    }
 
    @Override
-   protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+   protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       if (background != null) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
@@ -417,10 +417,10 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    public void save() { }
 
    @Override
-   protected void renderLabels(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {}
+   protected void renderLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       wrapper.graphics = graphics;
       wrapper.mouseX = mouseX;
       wrapper.mouseY = mouseY;
@@ -433,26 +433,26 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          y = 0;
       }
       renderBackground(graphics);
-      super.render(graphics, x, y, partialTicks);
+      super.extractRenderState(graphics, x, y, partialTicks);
       if (title != null && !title.getString().isEmpty()) {
          GuiButtonNop.renderString(graphics, title, guiLeft + 4, guiTop + 5, guiLeft + imageWidth - 8, guiTop + 15,
                  CustomNpcs.LableColor.getRGB(), false, EnumAlignText.LEFT, true, null);
       }
       for (IComponentGui component : new ArrayList<>(wrapper.components)) {
-         if (component instanceof Renderable renderable) { renderable.render(graphics, x, y, partialTicks); }
+         if (component instanceof Renderable renderable) { renderable.extractRenderState(graphics, x, y, partialTicks); }
       }
       if (hasSubGui()) {
          menu.slots.addAll(slots);
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, 100.0F);
          wrapper.subgui.render(graphics, mouseX, mouseY, partialTicks);
-         graphics.pose().popPose();
+         graphics.pose().popMatrix();
       }
       else { renderTooltip(graphics, mouseX, mouseY); }
    }
 
    @Override
-   public void renderTooltip(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {
+   public void renderTooltip(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem()) {
          ItemStack itemstack = hoveredSlot.getItem();
          GuiTooltipUtils.renderTooltip(graphics, font, getTooltipFromContainerItem(itemstack), itemstack.getTooltipImage(), itemstack, mouseX, mouseY);
@@ -466,7 +466,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    }
 
    @Override
-   public void renderBackground(@Nonnull GuiGraphics graphics) {
+   public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
       if (drawDefaultBackground) { super.renderBackground(graphics); }
       if (wrapper.subgui == null) { postDrawBackground(); }
    }
@@ -611,7 +611,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    }
 
    @Override
-   public void drawWait(GuiGraphics graphics) {
+   public void drawWait(GuiGraphicsExtractor graphics) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level != null) {
          int x = minecraft.getWindow().getGuiScaledWidth() / 2;
@@ -619,7 +619,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
          matrixStack.translate(0.0f, 0.0f, 150.0f);
-         graphics.drawCenteredString(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
+         graphics.centeredText(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
          int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
          graphics.blit(GuiBasic.INFO, x + GuiBasic.getPosX.apply(pos_0) - 1, y + GuiBasic.getPosY.apply(pos_0) - 1, 0, 12, 6, 6);
          int pos_1 = pos_0 - 1;
@@ -641,7 +641,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       return null;
    }
 
-   public void drawNpc(@Nonnull GuiGraphics graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor) {
+   public void drawNpc(@Nonnull GuiGraphicsExtractor graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor) {
       wrapper.drawNpc(graphics, entity, x, y, zoomed, rotation, vertical, followCursor, guiLeft, guiTop);
    }
 

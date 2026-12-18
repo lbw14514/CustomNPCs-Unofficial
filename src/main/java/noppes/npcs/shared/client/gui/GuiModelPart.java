@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.LightTexture;
@@ -143,14 +143,14 @@ public class GuiModelPart extends GuiBasic {
         parent.buttonEvent(button);
     }
 
-    public void render(float yOffset, int hoverID, GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void render(float yOffset, int hoverID, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         y = -yOffset + (float) Math.floor((float) id / 2.0f) * 70.0f + 7.0f;
         if (y < -67 || y > height - 5) { return; }
         isHovered = hoverID == id;
         customRender(graphics, mouseX, mouseY, partialTicks);
     }
 
-    public void customRender(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void customRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
         matrixStack.translate(xPos, y, 0.0f);
@@ -163,12 +163,12 @@ public class GuiModelPart extends GuiBasic {
         else if (parent.getSubGui() instanceof IPartSetting && disableButtons) { renderModel(graphics); }
         int x = 54;
         if (getButton(0) instanceof GuiCheckBoxNop checkBox && checkBox.selected()) {
-            graphics.vLine(x, 0, 40, 0x80000000);
-            graphics.hLine(x + 1, x + 12, 26, 0x80000000);
-            graphics.hLine(x + 1, x + 12, 39, 0x80000000);
+            graphics.verticalLine(x, 0, 40, 0x80000000);
+            graphics.horizontalLine(x + 1, x + 12, 26, 0x80000000);
+            graphics.horizontalLine(x + 1, x + 12, 39, 0x80000000);
         }
-        else if (!disableButtons) { graphics.vLine(x, 0, 14, 0x80000000); }
-        if (!disableButtons) { graphics.hLine(x + 1, x + 12, 13, 0x80000000); }
+        else if (!disableButtons) { graphics.verticalLine(x, 0, 14, 0x80000000); }
+        if (!disableButtons) { graphics.horizontalLine(x + 1, x + 12, 13, 0x80000000); }
         for (GuiButtonNop button : wrapper.getComponents(GuiButtonNop.class)) { button.offsetHover((int) xPos, (int) y); }
         if (isHovered && !parent.hasSubGui()) {
             List<Component> text = new ArrayList<>();
@@ -182,7 +182,7 @@ public class GuiModelPart extends GuiBasic {
             setHoverText(text);
         }
         matrixStack.popPose();
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         graphics.disableScissor();
         matrixStack.popPose();
     }
@@ -228,7 +228,7 @@ public class GuiModelPart extends GuiBasic {
         Packets.sendServer(new SPacketCustomGuiParts(modelData.save()));
     }
 
-    private void renderModel(GuiGraphics graphics) {
+    private void renderModel(GuiGraphicsExtractor graphics) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         int lt = LightTexture.FULL_BRIGHT;
         int ot = OverlayTexture.NO_OVERLAY;

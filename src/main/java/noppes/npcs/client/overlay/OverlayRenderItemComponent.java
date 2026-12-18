@@ -1,7 +1,7 @@
 package noppes.npcs.client.overlay;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.constants.AlignmentType;
 import noppes.npcs.api.overlay.IRenderItemOverlay;
@@ -29,7 +29,7 @@ public class OverlayRenderItemComponent implements IOverlayRenderComponent {
       minecraft = Minecraft.getInstance();
    }
 
-   public void render(GuiGraphics graphics, int linkSide) {
+   public void render(GuiGraphicsExtractor graphics, int linkSide) {
       int widthWin = Minecraft.getInstance().getWindow().getGuiScaledWidth();
       int heightWin = Minecraft.getInstance().getWindow().getGuiScaledHeight();
       float xPos = x;

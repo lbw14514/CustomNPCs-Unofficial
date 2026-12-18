@@ -3,7 +3,7 @@ package noppes.npcs.shared.client.gui.components;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.renderer.RenderType;
@@ -120,7 +120,7 @@ public class GuiCustomWindowNop extends GuiBasic
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         if (drawDefaultBackground) {
             PoseStack matrixStack = graphics.pose();
             matrixStack.pushPose();
@@ -133,10 +133,10 @@ public class GuiCustomWindowNop extends GuiBasic
                     matrixStack.scale(0.5f * bgScale, 0.5f * bgScale, 0.5f * bgScale);
                     graphics.fill(0, 0, right, bottom, YDEController.backColor);
                     int color = (isHovered ? YDEController.hoverLineColor : YDEController.componentLineColor) & 0xFFFFFF | 0xC0000000;
-                    graphics.hLine(1, right - 2, 1, color);
-                    graphics.vLine(1, 1, bottom - 2, color);
-                    graphics.vLine(right - 2, 1, bottom - 2, color);
-                    graphics.hLine(1, right - 2, bottom - 2, color);
+                    graphics.horizontalLine(1, right - 2, 1, color);
+                    graphics.verticalLine(1, 1, bottom - 2, color);
+                    graphics.verticalLine(right - 2, 1, bottom - 2, color);
+                    graphics.horizontalLine(1, right - 2, bottom - 2, color);
                     if (title != null && !title.getString().isEmpty()) {
                         matrixStack.translate(3.0f, 3.0f, 0.0f);
                         drawTopRect(graphics, right - 1);
@@ -196,7 +196,7 @@ public class GuiCustomWindowNop extends GuiBasic
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         width = imageWidth;
         height = imageHeight;
         isHovered = visible && isMouseHover(mouseX, mouseY, getX(), guiTop, imageWidth, imageHeight);
@@ -217,7 +217,7 @@ public class GuiCustomWindowNop extends GuiBasic
             int y = hasSubGui() ? 0 : mouseY;
             if (drawDefaultBackground) { renderBackground(graphics); }
             for (IComponentGui component : new ArrayList<>(wrapper.components)) {
-                if (component instanceof Renderable renderable) { renderable.render(graphics, x, y, partialTicks); }
+                if (component instanceof Renderable renderable) { renderable.extractRenderState(graphics, x, y, partialTicks); }
             }
             if (wrapper.subgui == null) {
                 if (point != null && customFont == null) {
@@ -465,7 +465,7 @@ public class GuiCustomWindowNop extends GuiBasic
 
     public boolean isHovered() { return visible && isHovered; }
 
-    public void drawTopRect(GuiGraphics graphics, int width) {
+    public void drawTopRect(GuiGraphicsExtractor graphics, int width) {
         float r = (colorLine >> 16) / 255.0f;
         float g = (colorLine >> 8) / 255.0f;
         float b = (colorLine & 0xFF) / 255.0f;

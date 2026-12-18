@@ -5,7 +5,7 @@ import java.util.*;
 import java.util.List;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
@@ -263,13 +263,13 @@ public class GuiNpcManageDropTemplates extends GuiNPCInterface2
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         super.renderBackground(graphics);
         if (scrollGroups != null) {
             RenderSystem.enableBlend();
             RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
             int color = new Color(0xFF606060).getRGB();
-            graphics.vLine(scrollGroups.getX() - 2, guiTop + 4, guiTop + imageHeight + 12, color);
+            graphics.verticalLine(scrollGroups.getX() - 2, guiTop + 4, guiTop + imageHeight + 12, color);
         }
     }
 

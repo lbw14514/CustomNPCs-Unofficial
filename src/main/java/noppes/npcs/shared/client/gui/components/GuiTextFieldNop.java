@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
@@ -213,9 +213,9 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (visible && isHovered && listener != null) {
          if (resourceLocationType != 0) {
             List<Component> hovers = new ArrayList<>(hoverText);
@@ -232,7 +232,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
    }
 
    @Override
-   public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
       if (isFocused() && activeTextfield != this) { setFocused(false); }
       setTextColor(getTextColor());
@@ -286,7 +286,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       if (!subStrByWidth.isEmpty()) {
          String s1 = flag ? subStrByWidth.substring(0, j) : subStrByWidth;
          if (customFont != null) { j1 = customFont.draw(graphics, s1, l, i1, color); }
-         else { j1 = graphics.drawString(font, formatter.apply(s1, displayPos), l, i1, color); }
+         else { j1 = graphics.text(font, formatter.apply(s1, displayPos), l, i1, color); }
       }
       boolean isMaxEndPos = cursorPos < getValue().length() || value.length() >= ((IEditBoxMixin) this).invokeGetMaxLength();
       int k1 = j1;
@@ -297,16 +297,16 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       }
       if (!subStrByWidth.isEmpty() && flag && j < subStrByWidth.length()) {
          if (customFont != null) { customFont.draw(graphics, subStrByWidth.substring(j), j1, i1, color); }
-         else { graphics.drawString(font, formatter.apply(subStrByWidth.substring(j), cursorPos), j1, i1, color); }
+         else { graphics.text(font, formatter.apply(subStrByWidth.substring(j), cursorPos), j1, i1, color); }
       }
       if (hint != null && subStrByWidth.isEmpty() && !isFocused()) {
          if (customFont != null) { customFont.draw(graphics, hint, j1, i1, color); }
-         else { graphics.drawString(font, hint, j1, i1, color); }
+         else { graphics.text(font, hint, j1, i1, color); }
       }
       if (!isMaxEndPos && suggestion != null) {
          int c = (new Color(0x808080).getRGB() & 0xFFFFFF)  | alpha;
          if (customFont != null) { customFont.draw(graphics, suggestion, k1 - 1, i1, c); }
-         else { graphics.drawString(font, suggestion, k1 - 1, i1, c); }
+         else { graphics.text(font, suggestion, k1 - 1, i1, c); }
       }
       if (showLine) {
          if (isMaxEndPos) {
@@ -314,7 +314,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
                     (new Color(0xD0D0D0).getRGB() & 0xFFFFFF)  | alpha);
          } else {
             if (customFont != null) { customFont.draw(graphics, "_", k1, i1, color); }
-            else { graphics.drawString(font, "_", k1, i1, color); }
+            else { graphics.text(font, "_", k1, i1, color); }
          }
       }
       if (k != j) {
@@ -325,7 +325,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       }
    }
 
-   protected void renderHighlight(GuiGraphics graphics, int left, int top, int right, int bottom) {
+   protected void renderHighlight(GuiGraphicsExtractor graphics, int left, int top, int right, int bottom) {
       if (left < right) {
          int i = left;
          left = right;

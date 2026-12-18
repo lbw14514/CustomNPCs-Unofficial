@@ -2,7 +2,7 @@ package noppes.npcs.shared.client.gui.components.custom;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.api.gui.ICustomGuiComponent;
 import noppes.npcs.api.wrapper.gui.CustomGuiButtonWrapper;
@@ -65,16 +65,16 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
    public int getId() { return id; }
 
    @Override
-   public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!active || !visible) { return; }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
          listener.setHoverText(component.getHoverTextList());
       }
    }
 
    @Override
-   public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
@@ -96,7 +96,7 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
       matrixStack.popPose();
    }
 
-   public void renderLabel(GuiGraphics graphics) {
+   public void renderLabel(GuiGraphicsExtractor graphics) {
       if (!component.getLabel().isEmpty()) {
          int j = 0xE0E0E0;
          if (colour != 0) { j = colour; }
@@ -104,7 +104,7 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
          else if (isHovered) { j = 0xFFFFA0; }
          Minecraft mc = Minecraft.getInstance();
          graphics.pose().translate(0.0F, 0.0F, (float)id);
-         graphics.drawCenteredString(mc.font, getMessage(), width / 2, (height - 8) / 2, j);
+         graphics.centeredText(mc.font, getMessage(), width / 2, (height - 8) / 2, j);
       }
    }
 

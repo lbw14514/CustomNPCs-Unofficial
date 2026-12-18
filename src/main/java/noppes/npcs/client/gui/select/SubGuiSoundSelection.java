@@ -4,7 +4,7 @@ import java.util.*;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.Sound;
@@ -178,8 +178,8 @@ public class SubGuiSoundSelection extends ResourceSelection {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       int left = guiLeft + 5;
       int right = guiLeft + imageWidth - 5;
       int top = guiTop + imageHeight - 37;
@@ -194,7 +194,7 @@ public class SubGuiSoundSelection extends ResourceSelection {
          graphics.fill(left, top, right, bottom, alpha << 24);
          if (error != null) {
             if (delay == 0L) { delay = System.currentTimeMillis() + 4000L; }
-            graphics.drawCenteredString(minecraft.font, error, (right-left)/2, top + 1, CustomNpcs.MainColor.getRGB());
+            graphics.centeredText(minecraft.font, error, (right-left)/2, top + 1, CustomNpcs.MainColor.getRGB());
             if (delay < System.currentTimeMillis()) { isPlay = false; }
             return;
          }

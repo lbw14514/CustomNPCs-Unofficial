@@ -1,6 +1,6 @@
 package noppes.npcs.mixin.mezz.jei.gui.events;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import noppes.npcs.client.gui.custom.GuiCustom;
@@ -20,7 +20,7 @@ public class MixinJEIEventHandler {
             remap = false,
             cancellable = true
     )
-    public void onScreenEvent(Screen screen, GuiGraphics guiGraphics, CallbackInfo ci) {
+    public void onScreenEvent(Screen screen, GuiGraphicsExtractor GuiGraphicsExtractor, CallbackInfo ci) {
         if (screen instanceof GuiCustom) { ci.cancel(); }
     }
 
@@ -30,7 +30,7 @@ public class MixinJEIEventHandler {
             remap = false,
             cancellable = true
     )
-    public void onScreenEvent(AbstractContainerScreen<?> screen, GuiGraphics guiGraphics, int mouseX, int mouseY, CallbackInfo ci) {
+    public void onScreenEvent(AbstractContainerScreen<?> screen, GuiGraphicsExtractor GuiGraphicsExtractor, int mouseX, int mouseY, CallbackInfo ci) {
         if (screen instanceof GuiCustom) { ci.cancel(); }
     }
 
@@ -40,7 +40,7 @@ public class MixinJEIEventHandler {
             remap = false,
             cancellable = true
     )
-    public void onScreenEvent(Screen screen, GuiGraphics guiGraphics, int mouseX, int mouseY, CallbackInfo ci) {
+    public void onScreenEvent(Screen screen, GuiGraphicsExtractor GuiGraphicsExtractor, int mouseX, int mouseY, CallbackInfo ci) {
         if (screen instanceof GuiCustom) { ci.cancel(); }
     }
 

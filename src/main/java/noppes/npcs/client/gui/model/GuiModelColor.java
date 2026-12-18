@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -64,8 +64,8 @@ public class GuiModelColor extends GuiCustom implements ITextfieldListener {
       this.colorY = this.topPos + 50;
    }
 
-   public void render(@NotNull GuiGraphics graphics, int par1, int limbSwingAmount, float par3) {
-      super.render(graphics, par1, limbSwingAmount, par3);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int par1, int limbSwingAmount, float par3) {
+      super.extractRenderState(graphics, par1, limbSwingAmount, par3);
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.setShaderTexture(0, colorPicker);

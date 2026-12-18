@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import noppes.npcs.client.gui.util.*;
@@ -97,7 +97,7 @@ public class SubGuiNpcAvailabilityStoredData
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (keyError > 0) {
             keyError--;
             if (getTextField(0) != null) {
@@ -114,7 +114,7 @@ public class SubGuiNpcAvailabilityStoredData
         if (getButton(3) != null && getTextField(0) != null) {
             getButton(3).setIsEnabled(!getTextField(0).getValue().isEmpty());
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override

@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -29,48 +29,48 @@ public class GuiTooltipUtils {
 
    protected static ItemStack tooltipStack;
 
-   public static void renderTooltip(GuiGraphics graphics, Font font, ItemStack stack, int mouseX, int mouseY) {
+   public static void renderTooltip(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int mouseX, int mouseY) {
       tooltipStack = stack;
       renderTooltip(graphics, font, Screen.getTooltipFromItem(Minecraft.getInstance(), stack), stack.getTooltipImage(), mouseX, mouseY);
       tooltipStack = ItemStack.EMPTY;
    }
 
-   public static void renderTooltip(GuiGraphics graphics, Font font, List<Component> textComponents, Optional<TooltipComponent> tooltipComponent, ItemStack stack, int mouseX, int mouseY) {
+   public static void renderTooltip(GuiGraphicsExtractor graphics, Font font, List<Component> textComponents, Optional<TooltipComponent> tooltipComponent, ItemStack stack, int mouseX, int mouseY) {
       tooltipStack = stack;
       renderTooltip(graphics, font, textComponents, tooltipComponent, mouseX, mouseY);
       tooltipStack = ItemStack.EMPTY;
    }
 
-   public static void renderTooltip(GuiGraphics graphics, Font font, List<Component> textComponents, Optional<TooltipComponent> tooltipComponent, int mouseX, int mouseY) {
+   public static void renderTooltip(GuiGraphicsExtractor graphics, Font font, List<Component> textComponents, Optional<TooltipComponent> tooltipComponent, int mouseX, int mouseY) {
       List<ClientTooltipComponent> list = ForgeHooksClient.gatherTooltipComponents(tooltipStack, textComponents, tooltipComponent, mouseX, graphics.guiWidth(), graphics.guiHeight(), font);
       renderTooltipInternal(graphics, font, list, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE);
    }
 
-   public static void renderTooltip(GuiGraphics graphics, Font font, Component textComponent, int mouseX, int mouseY) {
+   public static void renderTooltip(GuiGraphicsExtractor graphics, Font font, Component textComponent, int mouseX, int mouseY) {
       renderTooltip(graphics, font, List.of(textComponent.getVisualOrderText()), mouseX, mouseY);
    }
 
-   public static void renderComponentTooltip(GuiGraphics graphics, Font font, List<Component> textComponents, int mouseX, int mouseY) {
+   public static void renderComponentTooltip(GuiGraphicsExtractor graphics, Font font, List<Component> textComponents, int mouseX, int mouseY) {
       List<ClientTooltipComponent> components = ForgeHooksClient.gatherTooltipComponents(tooltipStack, textComponents, mouseX, graphics.guiWidth(), graphics.guiHeight(), font);
       renderTooltipInternal(graphics, font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE);
    }
 
-   public static void renderComponentTooltip(GuiGraphics graphics, Font font, List<? extends FormattedText> tooltips, int mouseX, int mouseY, ItemStack stack) {
+   public static void renderComponentTooltip(GuiGraphicsExtractor graphics, Font font, List<? extends FormattedText> tooltips, int mouseX, int mouseY, ItemStack stack) {
       tooltipStack = stack;
       List<ClientTooltipComponent> components = ForgeHooksClient.gatherTooltipComponents(stack, tooltips, mouseX, graphics.guiWidth(), graphics.guiHeight(), font);
       renderTooltipInternal(graphics, font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE);
       tooltipStack = ItemStack.EMPTY;
    }
 
-   public static void renderTooltip(GuiGraphics graphics, Font font, List<? extends FormattedCharSequence> textComponents, int mouseX, int mouseY) {
+   public static void renderTooltip(GuiGraphicsExtractor graphics, Font font, List<? extends FormattedCharSequence> textComponents, int mouseX, int mouseY) {
       renderTooltipInternal(graphics, font, textComponents.stream().map(ClientTooltipComponent::create).collect(Collectors.toList()), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE);
    }
 
-   public static void renderTooltip(GuiGraphics graphics, Font font, List<FormattedCharSequence> components, ClientTooltipPositioner positioner, int mouseX, int mouseY) {
+   public static void renderTooltip(GuiGraphicsExtractor graphics, Font font, List<FormattedCharSequence> components, ClientTooltipPositioner positioner, int mouseX, int mouseY) {
       renderTooltipInternal(graphics, font, components.stream().map(ClientTooltipComponent::create).collect(Collectors.toList()), mouseX, mouseY, positioner);
    }
 
-   private static void renderTooltipInternal(GuiGraphics graphics, Font font, List<ClientTooltipComponent> components, int mouseX, int mouseY, ClientTooltipPositioner positioner) {
+   private static void renderTooltipInternal(GuiGraphicsExtractor graphics, Font font, List<ClientTooltipComponent> components, int mouseX, int mouseY, ClientTooltipPositioner positioner) {
       if (!components.isEmpty()) {
          Pre preEvent = ForgeHooksClient.onRenderTooltipPre(tooltipStack, graphics, mouseX, mouseY, graphics.guiWidth(), graphics.guiHeight(), components, font, positioner);
          if (preEvent.isCanceled()) {
@@ -91,7 +91,7 @@ public class GuiTooltipUtils {
          Vector2ic vector2ic = positioner.positionTooltip(graphics.guiWidth(), graphics.guiHeight(), preEvent.getX(), preEvent.getY(), i, j);
          int l = vector2ic.x();
          int i1 = vector2ic.y();
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          int finalI = i;
          int finalJ = j;
          graphics.pose().translate(0.0F, 0.0F, 3600.0F);
@@ -108,7 +108,7 @@ public class GuiTooltipUtils {
          for(k2 = 0; k2 < components.size(); ++k2) {
             component2 = components.get(k2);
             if (component2 instanceof ClientTextTooltip) {
-               graphics.drawString(preEvent.getFont(), ((IClientTextTooltipMixin) component2).getText(), l, k1, 0xFFFFFF, false);
+               graphics.text(preEvent.getFont(), ((IClientTextTooltipMixin) component2).getText(), l, k1, 0xFFFFFF, false);
             } else {
                component2.renderText(preEvent.getFont(), l, k1, graphics.pose().last().pose(), graphics.bufferSource());
             }
@@ -124,7 +124,7 @@ public class GuiTooltipUtils {
             k1 += component2.getHeight() + (k2 == 0 ? 2 : 0);
          }
 
-         graphics.pose().popPose();
+         graphics.pose().popMatrix();
       }
 
    }

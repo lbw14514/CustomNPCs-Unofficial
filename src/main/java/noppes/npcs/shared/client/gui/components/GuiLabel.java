@@ -1,7 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -109,15 +109,15 @@ public class GuiLabel extends AbstractWidget implements GuiEventListener, ICompo
    public boolean isFocused() { return false; }
 
    @Override
-   public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!enabled || !visible) { return; }
       if (height <= 0) { setHeight(Minecraft.getInstance().font.lineHeight + 1); }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
    }
 
    @Override
-   protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (offsetHoverX != 0 || offsetHoverY != 0) {
          mouseX -= offsetHoverX;
          mouseY -= offsetHoverY;
@@ -138,17 +138,17 @@ public class GuiLabel extends AbstractWidget implements GuiEventListener, ICompo
    @Override
    protected void updateWidgetNarration(@Nonnull NarrationElementOutput narrationElementOutput) { }
 
-   protected void drawBox(GuiGraphics graphics) {
+   protected void drawBox(GuiGraphicsExtractor graphics) {
       if (!labelBgEnabled) { return; }
       int i = width + border * 2;
       int j = height + border * 2;
       int k = getX() - border;
       int l = getY() - border;
       graphics.fill(k, l, k + i, l + j, backColor);
-      graphics.hLine(k, k + i, l, ulColor);
-      graphics.hLine(k, k + i, l + j, brColor);
-      graphics.hLine(k, l, l + j, ulColor);
-      graphics.hLine(k + i, l, l + j, brColor);
+      graphics.horizontalLine(k, k + i, l, ulColor);
+      graphics.horizontalLine(k, k + i, l + j, brColor);
+      graphics.horizontalLine(k, l, l + j, ulColor);
+      graphics.horizontalLine(k + i, l, l + j, brColor);
       if (borderColor != 0) {
          graphics.fill(getX() - 2, getY() - 1, getX() + width + 2, getY() + height, borderColor);
       }

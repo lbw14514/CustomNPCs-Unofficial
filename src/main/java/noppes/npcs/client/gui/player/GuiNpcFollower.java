@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -130,7 +130,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
    }
 
    @Override
-   protected void renderLabels(@NotNull GuiGraphics graphics, int mouseX, int mouseY) {
+   protected void renderLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       if (healthL != null) {
          healthL.setMessage(Component.translatable("follower.health")
                  .append(": " + (int) Math.ceil(npc.getHealth() / npc.getMaxHealth() * 100) + "%"));
@@ -148,14 +148,14 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
          timeL.setSize(108, 10);
       }
       int y = 71 - index * 16;
-      graphics.drawString(font, Component.translatable("container.inventory"),
+      graphics.text(font, Component.translatable("container.inventory"),
               8, y + 70, CustomNpcResourceListener.DefaultTextColor, false);
-      graphics.drawString(font, Component.translatable("follower.bag"),
+      graphics.text(font, Component.translatable("follower.bag"),
               imageWidth - 3, y + 70, CustomNpcResourceListener.DefaultTextColor, false);
    }
 
    @Override
-   protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+   protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       // background
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
@@ -237,7 +237,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       GuiButtonNop button;
       for (int i = 0; i < 3; ++i) {
          button = getButton(i);
@@ -269,7 +269,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
                  Component.literal(" - ").append(Component.translatable("stats.rangedproperties")).append(": " + npc.stats.getRanged().getStrength()),
                  Component.translatable("stats.movespeed").append(": " + npc.ais.getWalkingSpeed()));
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

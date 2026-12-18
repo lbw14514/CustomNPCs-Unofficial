@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.elements;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleType;
@@ -166,8 +166,8 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         drawPreviewSlot(graphics, partialTicks);
     }
 
@@ -189,7 +189,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
     /**
      * Draws the slot background and the preview of the hovered/selected element inside it.
      */
-    private void drawPreviewSlot(GuiGraphics graphics, float partialTicks) {
+    private void drawPreviewSlot(GuiGraphicsExtractor graphics, float partialTicks) {
         int slotS = 28;
         int slotX = scrollElements.getX() + scrollElements.getWidth() - slotS + 2;
         int slotY = scrollElements.getY() - slotS - 2;
@@ -219,7 +219,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
                     long time = 5000L;
                     matrixStack.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % time) * 360.0f / time));
                     matrixStack.scale(16.0f, -16.0f, 16.0f);
-                    graphics.renderItem(stack, 0, 0, 0);
+                    graphics.item(stack, 0, 0, 0);
                     matrixStack.popPose();
                 }
             }
@@ -229,7 +229,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
     /**
      * Renders a block inside the preview field using the same matrix setup as SubGuiEditAnimation.
      */
-    private void renderBlockInSlot(GuiGraphics graphics, Block block, int centerX, int centerY, float partialTicks) {
+    private void renderBlockInSlot(GuiGraphicsExtractor graphics, Block block, int centerX, int centerY, float partialTicks) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         BlockState state = block.defaultBlockState();
@@ -255,7 +255,7 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
      * For textured particles: draws the texture scaled to fit.
      * For OBJ particles: renders the model rotated.
      */
-    private void renderParticleInSlot(GuiGraphics graphics, CustomParticleType particle, int x, int y) {
+    private void renderParticleInSlot(GuiGraphicsExtractor graphics, CustomParticleType particle, int x, int y) {
         PoseStack matrixStack = graphics.pose();
         String name = NoppesUtilServer.validPath(particle.nbtData.contains("Texture") ?
                 particle.nbtData.getStringOr("Texture", "") :

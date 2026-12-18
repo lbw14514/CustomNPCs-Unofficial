@@ -1,6 +1,6 @@
 package noppes.npcs.shared.client.gui.listeners;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -56,7 +56,7 @@ public interface IGuiInterface {
     // New fields from Unofficial (BetaZavr)
     void drawHoverText(String text, Object... args);
 
-    void drawWait(GuiGraphics graphics);
+    void drawWait(GuiGraphicsExtractor graphics);
 
     List<Component> getHoverText();
 

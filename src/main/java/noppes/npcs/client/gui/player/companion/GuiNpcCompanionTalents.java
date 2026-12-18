@@ -7,7 +7,7 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
@@ -78,9 +78,9 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       long time = (minecraft.level == null ? 0L : minecraft.level.getOverworldClockTime());
       if (selected != null && time - startPressedTime > 4L && lastPressedTime < time && time % 4L == 0L) {
          if (selected.mouseClicked(mouseX, mouseY, 0)) {
@@ -103,7 +103,7 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
          graphics.blit(GuiNpcCompanionStats.GUI_ICONS_LOCATION, guiLeft + 4, guiTop + 20, 10, 69, (int)(v * 162.0F), 5);
       }
       String s = role.currentExp + "\\" + role.getMaxExp();
-      graphics.drawString(minecraft.font, s, guiLeft + imageWidth / 2 - minecraft.font.width(s) / 2, guiTop + 10, CustomNpcResourceListener.DefaultTextColor);
+      graphics.text(minecraft.font, s, guiLeft + imageWidth / 2 - minecraft.font.width(s) / 2, guiTop + 10, CustomNpcResourceListener.DefaultTextColor);
       for (GuiTalent talent : talents.values()) { talent.render(graphics, mouseX, mouseY, partialTicks); }
    }
 
@@ -150,7 +150,7 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
       }
 
       @SuppressWarnings("all")
-      public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          Minecraft mc = Minecraft.getInstance();
          PoseStack matrixStack = graphics.pose();
          RenderSystem.setShader(GameRenderer::getPositionTexShader);
@@ -164,13 +164,13 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
          RenderSystem.enableBlend();
          boolean hover = x < mouseX && x + 24 > mouseX && y < mouseY && y + 24 > mouseY;
          graphics.blit(resource, x, y, 0, hover ? 24 : 0, 24, 24);
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, 100.0F);
-         graphics.renderItem(item, x + 4, y + 4);
-         graphics.renderItemDecorations(mc.font, item, x + 4, y + 4);
+         graphics.item(item, x + 4, y + 4);
+         graphics.itemDecorations(mc.font, item, x + 4, y + 4);
          matrixStack.translate(0.0F, 0.0F, 200.0F);
-         graphics.drawCenteredString(mc.font, "" + role.getTalentLevel(talent), x + 20, y + 16, new Color(0xFFFFFF).getRGB());
-         graphics.pose().popPose();
+         graphics.centeredText(mc.font, "" + role.getTalentLevel(talent), x + 20, y + 16, new Color(0xFFFFFF).getRGB());
+         graphics.pose().popMatrix();
          matrixStack.popPose();
       }
    }

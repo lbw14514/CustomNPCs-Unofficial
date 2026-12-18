@@ -5,7 +5,7 @@ import java.util.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -113,7 +113,7 @@ public class GuiTransportSelection extends GuiNPCInterface
    }
 
    @Override
-   public void renderBackground(@Nonnull GuiGraphics graphics) {
+   public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
       super.renderBackground(graphics);
       graphics.blit(resource, guiLeft, guiTop, 0, 0, 176, 222);
       barterItems = null;
@@ -131,10 +131,10 @@ public class GuiTransportSelection extends GuiNPCInterface
                x += 5;
                y += 4;
                if (!select.inventory.isEmpty()) {
-                  graphics.drawString(font, Component.translatable("market.barter"), x, y, CustomNpcs.LableColor.getRGB(), false);
+                  graphics.text(font, Component.translatable("market.barter"), x, y, CustomNpcs.LableColor.getRGB(), false);
                }
                if (select.money > 0L) {
-                  graphics.drawString(font, Util.instance.getTextReducedNumber(select.money, true, true, false)
+                  graphics.text(font, Util.instance.getTextReducedNumber(select.money, true, true, false)
                           + CustomNpcs.displayCurrencies, x, y + 32, CustomNpcs.LableColor.getRGB(), false);
                }
             }
@@ -168,7 +168,7 @@ public class GuiTransportSelection extends GuiNPCInterface
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       renderBackground(graphics);
       if (data.containsKey(scroll.getNormalSelected())) {
          TransportLocation select = TransportController.getInstance().getTransport(data.get(scroll.getNormalSelected()));
@@ -195,7 +195,7 @@ public class GuiTransportSelection extends GuiNPCInterface
             }
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

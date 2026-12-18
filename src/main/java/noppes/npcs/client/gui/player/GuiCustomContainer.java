@@ -3,7 +3,7 @@ package noppes.npcs.client.gui.player;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -57,14 +57,14 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         renderBackground(graphics);
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override
-    protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         int left = (width - imageWidth) / 2;
         int top = (height - imageHeight) / 2;
         int h = menu.height + 107;
@@ -136,7 +136,7 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
     }
 
     @Override
-    protected void renderLabels(@Nonnull GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void renderLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int color = 0xFFFFFFFF;
         if (guiColor != -1) {
             int r = guiColor >> 16 & 255;
@@ -150,8 +150,8 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
             int b = guiColorArr[0] & 255;
             if (r + g + b > 384) { color = 0xFF000000; }
         }
-        graphics.drawString(font, menu.customChest.getDisplayName(), 8, 5, color, false);
-        graphics.drawString(font, playerInventoryTitle, 8, imageHeight - 100, color, false);
+        graphics.text(font, menu.customChest.getDisplayName(), 8, 5, color, false);
+        graphics.text(font, playerInventoryTitle, 8, imageHeight - 100, color, false);
     }
 
     @Override

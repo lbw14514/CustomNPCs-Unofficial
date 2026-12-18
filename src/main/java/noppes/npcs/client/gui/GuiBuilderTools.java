@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
@@ -64,7 +64,7 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
     }
 
     @Override
-    protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
@@ -77,11 +77,11 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             graphics.fill(141, 93, 199, 129, new Color(0xFF606060).getRGB());
             graphics.blit(inventory, 140, 120, 0, 80, 16, 10); // eye
             // Borders
-            graphics.hLine(4, 170, 132, lineColor);
-            graphics.vLine(170, 131, 212, lineColor);
+            graphics.horizontalLine(4, 170, 132, lineColor);
+            graphics.verticalLine(170, 131, 212, lineColor);
             if (builder.getType() == 2) {
-                graphics.hLine(58, 112, 108, lineColor);
-                graphics.vLine(58, 108, 132, lineColor);
+                graphics.horizontalLine(58, 112, 108, lineColor);
+                graphics.verticalLine(58, 108, 132, lineColor);
             }
             matrixStack.translate(7.0f, 135.0f, 0.0f);
             graphics.blit(inventory, 0, 0, 0, 0, 162, 76); // player inventory
@@ -89,8 +89,8 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             // Slots
             for (int i = 1; i < 10; i++) { graphics.blit(GuiBasic.RESOURCE_SLOT, (i / 6) * 54, ((i < 6 ? 0 : -5) + i - 1) * 24, 0, 0, 18, 18); } // main
             if (builder.getType() == 2) { graphics.blit(GuiBasic.RESOURCE_SLOT, 54, 96, 0, 0, 18, 18); }
-            graphics.hLine(-3, 106, -2, lineColor);
-            graphics.vLine(106, -13, 117, lineColor);
+            graphics.horizontalLine(-3, 106, -2, lineColor);
+            graphics.verticalLine(106, -13, 117, lineColor);
             matrixStack.popPose();
 
             // Show Region

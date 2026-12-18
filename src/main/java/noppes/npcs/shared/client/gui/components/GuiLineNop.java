@@ -1,7 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
@@ -103,15 +103,15 @@ public class GuiLineNop extends AbstractWidget implements IComponentGui {
     public GuiComponentType getElementType() { return GuiComponentType.EXTRA; }
 
     @Override
-    public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (visible) {
-            super.render(graphics, mouseX, mouseY, partialTicks);
+            super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
             if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
         }
     }
 
     @Override
-    protected void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         isHovered = false;
         if (visible) {
             isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + (isVertical ? (int) thickness : width)

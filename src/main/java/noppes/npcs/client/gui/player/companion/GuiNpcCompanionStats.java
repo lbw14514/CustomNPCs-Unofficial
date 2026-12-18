@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.player.companion;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.nbt.CompoundTag;
@@ -98,15 +98,15 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (isEating && !role.isEating()) { Packets.sendServer(new SPacketNpcRoleGet()); }
       isEating = role.isEating();
       super.drawNpc(graphics, 34, 150);
       drawHealth(graphics, guiTop + 88);
    }
 
-   private void drawHealth(GuiGraphics graphics, int y) {
+   private void drawHealth(GuiGraphicsExtractor graphics, int y) {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.setShaderTexture(0, GUI_ICONS_LOCATION);

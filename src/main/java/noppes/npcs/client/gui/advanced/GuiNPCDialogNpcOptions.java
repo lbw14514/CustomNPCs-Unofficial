@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.CustomNpcs;
@@ -96,7 +96,7 @@ public class GuiNPCDialogNpcOptions
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (error > 0) {
          if (scroll != null) {
             scroll.colorBackS = 0xC0A00000;
@@ -108,7 +108,7 @@ public class GuiNPCDialogNpcOptions
             scroll.colorBackE = 0xC0101010;
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    @Override

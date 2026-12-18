@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -333,7 +333,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    }
 
    @Override
-   protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+   protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       int u = (width - imageWidth) / 2 - 8;
@@ -457,7 +457,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (startXMouse != 0 && startYMouse != 0) {
          GLFW.glfwSetCursorPos(minecraft.getWindow().getWindow(),
@@ -470,7 +470,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       // clear all items
       if (getButton(10) != null) { getButton(10).setIsEnabled(!menu.items.isEmpty()); }
       // background
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (hoveredSlot == null && hoverSlot != null) { hoveredSlot = hoverSlot; }
       // open or upgrade check
       GuiButtonNop button = getButton(0);
@@ -674,7 +674,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       }
    }
 
-   private void renderSlot(@NotNull GuiGraphics graphics, Slot slotIn, int xPos, int yPos) {
+   private void renderSlot(@NotNull GuiGraphicsExtractor graphics, Slot slotIn, int xPos, int yPos) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       Slot clickedSlot = ((IAbstractContainerScreenMixin) this).getClickedSlot();
       ItemStack draggingItem = ((IAbstractContainerScreenMixin) this).getDraggingItem();
@@ -706,7 +706,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
             recalculateQuickCraftRemaining();
          }
       }
-      graphics.pose().pushPose();
+      graphics.pose().pushMatrix();
       graphics.pose().translate(0.0F, 0.0F, 100.0F);
       if (itemstack.isEmpty() && slotIn.isActive()) {
          Pair<Identifier, Identifier> pair = slotIn.getNoItemIcon();
@@ -720,7 +720,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          if (hovering) { graphics.fill(xPos, yPos, xPos + 16, yPos + 16, 0x80FFFFFF); }
          GuiBasic.renderStackInGUI(graphics, itemstack, xPos, yPos, 0.0f, 1.0f, s);
       }
-      graphics.pose().popPose();
+      graphics.pose().popMatrix();
    }
 
    private void recalculateQuickCraftRemaining() {
@@ -777,7 +777,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       }
 
       @Override
-      public void renderWidget(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          Minecraft mc = Minecraft.getInstance();
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
@@ -808,7 +808,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          matrixStack.popPose();
       }
 
-      private void drawDoor(GuiGraphics graphics, boolean isOpen) {
+      private void drawDoor(GuiGraphicsExtractor graphics, boolean isOpen) {
          // inside
          float f0 = 0.0f;
          NpcMiscInventory inv = listener.menu.data.get(ceil);

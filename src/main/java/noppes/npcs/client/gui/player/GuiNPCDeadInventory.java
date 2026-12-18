@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,7 +43,7 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
     }
 
     @Override
-    public void renderBackground(@Nonnull GuiGraphics graphics) {
+    public void renderBackground(@Nonnull GuiGraphicsExtractor graphics) {
         super.renderBackground(graphics);
         if (npc.isAlive()) { onClose(); }
         else {
@@ -83,14 +83,14 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
             MutableComponent textComponent = Component.translatable("inv.loot.0", npc.getName());
             if (menu.pos > -1) { textComponent.append(Component.translatable("inv.loot.1", menu.playerParent)); }
             String customTitle = Util.instance.getOldFormattedText(textComponent);
-            graphics.drawString(font, customTitle, (width - font.width(customTitle)) / 2, guiTop + 24, CustomNpcResourceListener.DefaultTextColor);
+            graphics.text(font, customTitle, (width - font.width(customTitle)) / 2, guiTop + 24, CustomNpcResourceListener.DefaultTextColor);
         }
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (wait) { drawWait(graphics); }
-        else { super.render(graphics, mouseX, mouseY, partialTicks); }
+        else { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }
 
     @Override

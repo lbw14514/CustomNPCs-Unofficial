@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -67,7 +67,7 @@ public class GuiOpenCase extends GuiBasic {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (map.isEmpty()) {
             onClose();
             return;
@@ -225,7 +225,7 @@ public class GuiOpenCase extends GuiBasic {
         }
         else { ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
         matrixStack.popPose();
-        if (startTicks == 0 && step == 6) { super.render(graphics, mouseX, mouseY, partialTicks); }
+        if (startTicks == 0 && step == 6) { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }
 
     @Override
@@ -252,7 +252,7 @@ public class GuiOpenCase extends GuiBasic {
         minecraft.setScreen(parent);
     }
 
-    private void drawStacks(GuiGraphics graphics, float scale, float posX, float posY, int mouseX, int mouseY) {
+    private void drawStacks(GuiGraphicsExtractor graphics, float scale, float posX, float posY, int mouseX, int mouseY) {
         if (map.isEmpty()) { return; }
         if (minecraft == null) { minecraft = Minecraft.getInstance(); }
         PoseStack matrixStack = graphics.pose();
@@ -267,7 +267,7 @@ public class GuiOpenCase extends GuiBasic {
         ArrayList<Map.Entry<ItemStack, Integer>> list = new ArrayList<>(map.entrySet());
         if (map.size() == 1) {
             stack = list.get(0).getKey();
-            graphics.renderItem(stack, 0, 0);
+            graphics.item(stack, 0, 0);
             // hovers
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
                 hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
@@ -278,7 +278,7 @@ public class GuiOpenCase extends GuiBasic {
         else if (list.size() == 2) {
             stack = list.get(0).getKey();
             matrixStack.translate(-9.0f, 0.0f, 0.0f);
-            graphics.renderItem(stack, 0, 0);
+            graphics.item(stack, 0, 0);
             // hover 0
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 - 36, h, 64, 64)) {
                 hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
@@ -287,7 +287,7 @@ public class GuiOpenCase extends GuiBasic {
             }
             stack = list.get(1).getKey();
             matrixStack.translate(18.0f, 0.0f, 0.0f);
-            graphics.renderItem(stack, 0, 0);
+            graphics.item(stack, 0, 0);
             // hover 1
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + 36, h, 64, 64)) {
                 hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
@@ -298,7 +298,7 @@ public class GuiOpenCase extends GuiBasic {
         else if (list.size() == 3) {
             stack = list.get(0).getKey();
             matrixStack.translate(-18.0f, 0.0f, 0.0f);
-            graphics.renderItem(stack, 0, 0);
+            graphics.item(stack, 0, 0);
             // hover 0
             w0 -= 72;
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
@@ -309,7 +309,7 @@ public class GuiOpenCase extends GuiBasic {
             for (int i = 1; i < 3; i++) {
                 matrixStack.translate(18.0f, 0.0f, 0.0f);
                 stack = list.get((i + scrollX) % list.size()).getKey();
-                graphics.renderItem(stack, 0, 0);
+                graphics.item(stack, 0, 0);
                 // hover i
                 if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + i * 72, h, 64, 64)) {
                     hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
@@ -321,7 +321,7 @@ public class GuiOpenCase extends GuiBasic {
         else if (list.size() == 4) {
             stack = list.get(0).getKey();
             matrixStack.translate(-27.0f, 0.0f, 0.0f);
-            graphics.renderItem(stack, 0, 0);
+            graphics.item(stack, 0, 0);
             // hover 0
             w0 -= 108;
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
@@ -332,7 +332,7 @@ public class GuiOpenCase extends GuiBasic {
             for (int i = 1; i < 4; i++) {
                 matrixStack.translate(18.0f, 0.0f, 0.0f);
                 stack = list.get((i + scrollX) % list.size()).getKey();
-                graphics.renderItem(stack, 0, 0);
+                graphics.item(stack, 0, 0);
                 // hover i
                 if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + i * 72, h, 64, 64)) {
                     hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);
@@ -344,7 +344,7 @@ public class GuiOpenCase extends GuiBasic {
         else {
             stack = list.get(0).getKey();
             matrixStack.translate(-36.0f, 0.0f, 0.0f);
-            graphics.renderItem(stack, 0, 0);
+            graphics.item(stack, 0, 0);
             // hover 0
             w0 -= 144;
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0, h, 64, 64)) {
@@ -355,7 +355,7 @@ public class GuiOpenCase extends GuiBasic {
             for (int i = 1; i < 5; i++) {
                 matrixStack.translate(18.0f, 0.0f, 0.0f);
                 stack = list.get((i + scrollX) % list.size()).getKey();
-                graphics.renderItem(stack, 0, 0);
+                graphics.item(stack, 0, 0);
                 // hover i
                 if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + i * 72, h, 64, 64)) {
                     hovers = stack.getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL);

@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -369,7 +369,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.renderBackground(graphics);
       PoseStack matrixStack = graphics.pose();
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
@@ -380,7 +380,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       // Info
       if (!menu.canEdit && mail.ransom > 0) {
          graphics.blit(GuiMailbox.icons, guiLeft + 33, guiTop + 43, 0, 126, 120, 130);
-         graphics.drawCenteredString(font, Component.translatable("mailbox.hover.ransom.sell"),
+         graphics.centeredText(font, Component.translatable("mailbox.hover.ransom.sell"),
                  guiLeft + 87, guiTop + 100,
                  CustomNpcs.MainColor.getRGB() | 0xFF000000);
       }
@@ -1038,7 +1038,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
             }
          }
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       // Player Money
       RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
       if (menu.canSend) {
@@ -1051,7 +1051,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          graphics.blit(GuiBasic.MONEY, 0, 0, 0, 0, 256, 256);
          matrixStack.popPose();
          matrixStack.pushPose();
-         graphics.drawString(font, Util.instance.getTextReducedNumber(PlayerData.get(player).game.getMoney(), true, true, false)
+         graphics.text(font, Util.instance.getTextReducedNumber(PlayerData.get(player).game.getMoney(), true, true, false)
                  + CustomNpcs.displayCurrencies, x + 15, y + 8.0f / 2.0f, new Color(0x404040).getRGB(), false);
          matrixStack.popPose();
       }
@@ -1194,7 +1194,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
       return TextFieldHelper.getClipboardContents(minecraft);
    }
 
-   private void drawPlace(GuiGraphics graphics, float u, float v, int mouseX, int mouseY) {
+   private void drawPlace(GuiGraphicsExtractor graphics, float u, float v, int mouseX, int mouseY) {
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
       matrixStack.translate(u, v, 0.0f);
@@ -1483,12 +1483,12 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
             }
          }
          else {
-            if (!drawEnd.isEmpty()) { graphics.drawString(font, drawEnd, guiLeft + 159, guiTop + 127, 0, false); }
-            graphics.drawWordWrap(minecraft.font, Component.translatable(totalText),
+            if (!drawEnd.isEmpty()) { graphics.text(font, drawEnd, guiLeft + 159, guiTop + 127, 0, false); }
+            graphics.textWithWordWrap(minecraft.font, Component.translatable(totalText),
                     guiLeft + 15, guiTop + 30, 144, 0);
             if (!totalText.isEmpty() || menu.canEdit || currPage > 0) {
                int ls = minecraft.font.width(s);
-               graphics.drawString(font, s, guiLeft + 128 - ls, guiTop + 132,
+               graphics.text(font, s, guiLeft + 128 - ls, guiTop + 132,
                        CustomNpcs.LableColor.getRGB(), false);
             }
          }

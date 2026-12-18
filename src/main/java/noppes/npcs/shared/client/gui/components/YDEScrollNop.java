@@ -3,7 +3,7 @@ package noppes.npcs.shared.client.gui.components;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
@@ -95,7 +95,7 @@ public class YDEScrollNop extends GuiBasic
     public void textUpdate(IComponentGui component, String text) { listener.textUpdate(this, component, text); }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         isHovered = false;
         if (isVisible()) {
             if (minecraft == null) { minecraft = Minecraft.getInstance(); }
@@ -112,15 +112,15 @@ public class YDEScrollNop extends GuiBasic
             int color = (isHovered ? YDEController.backHoverColor : YDEController.backColor) & 0xFFFFFF | 0x40000000;
             graphics.fill(0, tabHeight * 2, w, h, color);
             color = (isHovered ? YDEController.hoverLineColor : YDEController.componentLineColor) & 0xFFFFFF | 0xA0000000;
-            graphics.hLine(0, w, 0, color);
-            graphics.hLine(0, w, h, color);
-            graphics.vLine(0, 0, h, color);
-            graphics.vLine(w, 0, h, color);
+            graphics.horizontalLine(0, w, 0, color);
+            graphics.horizontalLine(0, w, h, color);
+            graphics.verticalLine(0, 0, h, color);
+            graphics.verticalLine(w, 0, h, color);
             if (tabHeight > 0) {
                 w -= 4;
                 matrixStack.translate(2.5f, (tabHeight - 4) * 2.0f + 0.5f, 0.0f);
-                graphics.hLine(0, w, 0, color);
-                graphics.hLine(0, w, 4, color);
+                graphics.horizontalLine(0, w, 0, color);
+                graphics.horizontalLine(0, w, 4, color);
             }
             matrixStack.popPose();
 
@@ -181,7 +181,7 @@ public class YDEScrollNop extends GuiBasic
                     if (mouseX < minX && mX > x - mouseX - minX) { mX = -1; }
                     if (mouseX > maxX && (x + w) > mX) { mX = -1; }
                     if (mouseY > maxY && (y + h) > mY) { mY = -1; }
-                    renderable.render(graphics, mX, mY, partialTicks);
+                    renderable.extractRenderState(graphics, mX, mY, partialTicks);
                 }
             }
             matrixStack.popPose();
@@ -407,7 +407,7 @@ public class YDEScrollNop extends GuiBasic
         return xPos >= guiLeft && xPos <= guiLeft + width && yPos >= guiTop && yPos <= guiTop + height;
     }
 
-    private void drawHorizontalScrollBar(GuiGraphics graphics, float gray) {
+    private void drawHorizontalScrollBar(GuiGraphicsExtractor graphics, float gray) {
         RenderSystem.setShaderTexture(0, resource);
         PoseStack matrixStack = graphics.pose();
 
@@ -450,7 +450,7 @@ public class YDEScrollNop extends GuiBasic
         }
     }
 
-    private void drawVerticalScrollBar(GuiGraphics graphics, float gray) {
+    private void drawVerticalScrollBar(GuiGraphicsExtractor graphics, float gray) {
         RenderSystem.setShaderTexture(0, resource);
         PoseStack matrixStack = graphics.pose();
 

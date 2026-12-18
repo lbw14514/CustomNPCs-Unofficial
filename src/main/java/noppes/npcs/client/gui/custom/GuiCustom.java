@@ -9,7 +9,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -70,7 +70,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    }
 
    @Override
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       hoverText.clear();
       PoseStack matrixStack = graphics.pose();
       renderBackground(graphics);
@@ -87,7 +87,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       }
       posestack.popPose();
       RenderSystem.applyModelViewMatrix();
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (subgui == null) { renderTooltip(graphics, mouseX, mouseY); }
       matrixStack.popPose();
       if (subgui != null) {
@@ -104,7 +104,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    }
 
    @Override
-   protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int x, int y) {}
+   protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {}
 
     @Override
    public boolean charTyped(char typedChar, int keyCode) {

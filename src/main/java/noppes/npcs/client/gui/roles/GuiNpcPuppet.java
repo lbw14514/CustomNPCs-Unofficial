@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.roles;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -158,8 +158,8 @@ public class GuiNpcPuppet extends GuiNPCInterface
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       drawNpc(graphics, npc, 320, 200, 3.0F, 0, 0, 0);
    }
 

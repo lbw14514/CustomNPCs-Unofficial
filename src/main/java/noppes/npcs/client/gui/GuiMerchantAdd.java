@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -42,7 +42,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
    private final TradeOfferButton[] tradeOfferButtons = new TradeOfferButton[7];
    int scrollOff;
 
-   private GuiGraphics graphics;
+   private GuiGraphicsExtractor graphics;
    private int mouseX;
    private int mouseY;
 
@@ -87,13 +87,13 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
 
    // New fields from Unofficial (BetaZavr)
    @Override
-   public void drawWait(GuiGraphics graphics) {
+   public void drawWait(GuiGraphicsExtractor graphics) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       if (minecraft.level == null) { return; }
       int x = minecraft.getWindow().getGuiScaledWidth() / 2;
       int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;
       PoseStack matrixStack = graphics.pose();
-      graphics.drawCenteredString(minecraft.font, Component.translatable("gui.wait"), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
+      graphics.centeredText(minecraft.font, Component.translatable("gui.wait"), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
       matrixStack.pushPose();
       RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
@@ -108,24 +108,24 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
    }
 
    @Override
-   protected void renderLabels(@NotNull GuiGraphics graphics, int mouseX, int mouseY) {
+   protected void renderLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       /*int i = menu.getTraderLevel();
       if (i > 0 && i <= 5 && menu.showProgressBar()) {
          Component component = this.title.copy().append(LEVEL_SEPARATOR).append(Component.translatable("merchant.level." + i));
          int j = this.font.width(component);
          int k = 49 + this.imageWidth / 2 - j / 2;
-         graphics.drawString(this.font, component, k, 6, 4210752, false);
+         graphics.text(this.font, component, k, 6, 4210752, false);
       } else {*/
-      graphics.drawString(this.font, this.title, 49 + this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 4210752, false);
+      graphics.text(this.font, this.title, 49 + this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 4210752, false);
       //}
 
-      graphics.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 4210752, false);
+      graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 4210752, false);
       int l = this.font.width(TRADES_LABEL);
-      graphics.drawString(this.font, TRADES_LABEL, 5 - l / 2 + 48, 6, 4210752, false);
+      graphics.text(this.font, TRADES_LABEL, 5 - l / 2 + 48, 6, 4210752, false);
    }
 
    @Override
-   protected void renderBg(@NotNull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+   protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       int i = (this.width - this.imageWidth) / 2;
       int j = (this.height - this.imageHeight) / 2;
       graphics.blit(VILLAGER_LOCATION, i, j, 0, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 512, 256);
@@ -142,7 +142,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       }*/
    }
 
-   private void renderProgressBar(@NotNull GuiGraphics graphics, int x, int y, MerchantOffer merchantOffer) {
+   private void renderProgressBar(@NotNull GuiGraphicsExtractor graphics, int x, int y, MerchantOffer merchantOffer) {
       /*int i = menu.getTraderLevel();
       int j = menu.getTraderXp();
       if (i < 5) {
@@ -161,7 +161,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       }*/
    }
 
-   private void renderScroller(@NotNull GuiGraphics graphics, int p_283154_, int p_281664_, MerchantOffers p_282877_) {
+   private void renderScroller(@NotNull GuiGraphicsExtractor graphics, int p_283154_, int p_281664_, MerchantOffers p_282877_) {
       int i = p_282877_.size() + 1 - 7;
       if (i > 1) {
          int j = 139 - (27 + (i - 1) * 139 / i);
@@ -179,7 +179,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       Packets.sendServer(new SPacketMerchantSetSlot(shopItem));
    }
 
-   private void renderButtonArrows(@NotNull GuiGraphics graphics, MerchantOffer merchantOffer, int x, int y) {
+   private void renderButtonArrows(@NotNull GuiGraphicsExtractor graphics, MerchantOffer merchantOffer, int x, int y) {
       RenderSystem.enableBlend();
       if (merchantOffer.isOutOfStock()) {
          graphics.blit(VILLAGER_LOCATION, x + 5 + 35 + 20, y + 3, 0, 25.0F, 171.0F, 10, 9, 512, 256);
@@ -188,33 +188,33 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       }
    }
 
-   private void renderAndDecorateCostA(@NotNull GuiGraphics graphics, ItemStack stack_0, ItemStack stack_1, int x, int y) {
-      graphics.renderFakeItem(stack_0, x, y);
+   private void renderAndDecorateCostA(@NotNull GuiGraphicsExtractor graphics, ItemStack stack_0, ItemStack stack_1, int x, int y) {
+      graphics.fakeItem(stack_0, x, y);
       if (stack_1.getCount() == stack_0.getCount()) {
-         graphics.renderItemDecorations(this.font, stack_0, x, y);
+         graphics.itemDecorations(this.font, stack_0, x, y);
       } else {
-         graphics.renderItemDecorations(this.font, stack_1, x, y, stack_1.getCount() == 1 ? "1" : null);
-         graphics.pose().pushPose();
+         graphics.itemDecorations(this.font, stack_1, x, y, stack_1.getCount() == 1 ? "1" : null);
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, 200.0F);
          String count = stack_0.getCount() == 1 ? "1" : String.valueOf(stack_0.getCount());
          this.font.drawInBatch(count, (float)(x + 14) + 19.0F - 2.0F - (float)this.font.width(count), (float)y + 6.0F + 3.0F, 16777215, true, graphics.pose().last().pose(), graphics.bufferSource(), Font.DisplayMode.NORMAL, 0, 15728880, false);
-         graphics.pose().popPose();
-         graphics.pose().pushPose();
+         graphics.pose().popMatrix();
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, 300.0F);
          graphics.blit(VILLAGER_LOCATION, x + 7, y + 12, 0, 0.0F, 176.0F, 9, 2, 512, 256);
-         graphics.pose().popPose();
+         graphics.pose().popMatrix();
       }
    }
 
    private boolean canScroll(int p_99141_) { return p_99141_ > 7; }
 
    @Override
-   public void render(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (menu.trader == null) {
          onClose();
          return;
       }
-      super.render(graphics, mouseX, mouseY, partialTicks);
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       this.graphics = graphics;
       this.mouseX = mouseX;
       this.mouseY = mouseY;
@@ -239,18 +239,18 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
                   ItemStack itemstack1 = merchantoffer.getCostA();
                   ItemStack itemstack2 = merchantoffer.getCostB();
                   ItemStack itemstack3 = merchantoffer.getResult();
-                  graphics.pose().pushPose();
+                  graphics.pose().pushMatrix();
                   graphics.pose().translate(0.0F, 0.0F, 100.0F);
                   int j1 = k + 2;
                   renderAndDecorateCostA(graphics, itemstack1, itemstack, l, j1);
                   if (!itemstack2.isEmpty()) {
-                     graphics.renderFakeItem(itemstack2, i + 5 + 35, j1);
-                     graphics.renderItemDecorations(font, itemstack2, i + 5 + 35, j1);
+                     graphics.fakeItem(itemstack2, i + 5 + 35, j1);
+                     graphics.itemDecorations(font, itemstack2, i + 5 + 35, j1);
                   }
                   renderButtonArrows(graphics, merchantoffer, i, j1);
-                  graphics.renderFakeItem(itemstack3, i + 5 + 68, j1);
-                  graphics.renderItemDecorations(font, itemstack3, i + 5 + 68, j1);
-                  graphics.pose().popPose();
+                  graphics.fakeItem(itemstack3, i + 5 + 68, j1);
+                  graphics.itemDecorations(font, itemstack3, i + 5 + 68, j1);
+                  graphics.pose().popMatrix();
                   k += 20;
                   ++i1;
                }
@@ -356,7 +356,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
 
       public int getIndex() { return index; }
 
-      public void renderToolTip(@NotNull GuiGraphics graphics, int mouseX, int mouseY) {
+      public void renderToolTip(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
          if (isHovered && menu.getOffers().size() > index + scrollOff) {
             ItemStack itemstack1;
             if (mouseX < getX() + 20) {

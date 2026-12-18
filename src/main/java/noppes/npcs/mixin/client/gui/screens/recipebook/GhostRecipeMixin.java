@@ -1,7 +1,7 @@
 package noppes.npcs.mixin.client.gui.screens.recipebook;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.recipebook.GhostRecipe;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
@@ -22,13 +22,13 @@ public class GhostRecipeMixin {
     @Final @Shadow private List<GhostRecipe.GhostIngredient> ingredients;
 
     @Inject(at = {@At("TAIL")}, method = {"render"})
-    public void render(GuiGraphics graphics, Minecraft mc, int leftPos, int topPos, boolean hasRedMark, float partialTicks, CallbackInfo ci) {
+    public void render(GuiGraphicsExtractor graphics, Minecraft mc, int leftPos, int topPos, boolean hasRedMark, float partialTicks, CallbackInfo ci) {
         if (recipe instanceof RecipeCarpentry) {
             for(int i = 1; i < ingredients.size(); ++i) {
                 GhostRecipe.GhostIngredient ingredient = ingredients.get(i);
                 ItemStack itemstack = ingredient.getItem();
                 if (!itemstack.isEmpty()) {
-                    graphics.renderItemDecorations(mc.font, itemstack,
+                    graphics.itemDecorations(mc.font, itemstack,
                             ingredient.getX() + leftPos, ingredient.getY() + topPos,
                             String.valueOf(itemstack.getCount()));
                 }

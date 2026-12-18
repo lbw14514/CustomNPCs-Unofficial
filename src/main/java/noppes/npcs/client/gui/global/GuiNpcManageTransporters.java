@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.global;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -173,7 +173,7 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
     }
 
     @Override
-    protected void renderBg(@Nonnull GuiGraphics graphics, float partialTicks, int mouseX, int mouseY) {
+    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
         if (locations != null && locations.hasSelected()) {
             for (int slotId = 0; slotId < 10; ++slotId) {
@@ -184,16 +184,16 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
     }
 
     @Override
-    public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-        super.render(graphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (categories != null && categories.hasSelected()) {
-            graphics.hLine(guiLeft + 212, guiLeft + imageWidth - 3, guiTop + 178, 0x80000000);
-            graphics.vLine(guiLeft + 211, guiTop + 4, guiTop + imageHeight + 12, 0x80000000);
+            graphics.horizontalLine(guiLeft + 212, guiLeft + imageWidth - 3, guiTop + 178, 0x80000000);
+            graphics.verticalLine(guiLeft + 211, guiTop + 4, guiTop + imageHeight + 12, 0x80000000);
             if (locations.hasSelected()) {
-                graphics.vLine(guiLeft + 271, guiTop + 4, guiTop + 111, 0x80000000);
-                graphics.hLine(guiLeft + 212, guiLeft + 270, guiTop + 110, 0x80000000);
+                graphics.verticalLine(guiLeft + 271, guiTop + 4, guiTop + 111, 0x80000000);
+                graphics.horizontalLine(guiLeft + 212, guiLeft + 270, guiTop + 110, 0x80000000);
             }
-            graphics.vLine(guiLeft + 418, guiTop + 4, guiTop + imageHeight + 12, 0x80000000);
+            graphics.verticalLine(guiLeft + 418, guiTop + 4, guiTop + imageHeight + 12, 0x80000000);
         }
     }
     @Override

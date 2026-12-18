@@ -4,7 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.network.chat.Component;
@@ -187,7 +187,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (!hasSubGui()) {
             if (minecraft == null) { minecraft = Minecraft.getInstance(); }
             if (w < 0 || h < 0) {
@@ -236,24 +236,24 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             // lines
             color = new Color(0xF0404040).getRGB();
             matrixStack.pushPose();
-            graphics.vLine(guiLeft + 126, guiTop + 3,guiTop + imageHeight - 4, color);
-            graphics.vLine(workU - 2, guiTop + 3,guiTop + imageHeight - 4, color);
+            graphics.verticalLine(guiLeft + 126, guiTop + 3,guiTop + imageHeight - 4, color);
+            graphics.verticalLine(workU - 2, guiTop + 3,guiTop + imageHeight - 4, color);
             int y = guiTop + 73;
-            graphics.hLine(guiLeft + 4, guiLeft + 124, y, color);
+            graphics.horizontalLine(guiLeft + 4, guiLeft + 124, y, color);
             if (typeModel == 1) {
                 y += 24;
                 if (typePart == 1) { y += 14; }
                 y += 2;
-                graphics.hLine(guiLeft + 4, guiLeft + 124, y, color);
+                graphics.horizontalLine(guiLeft + 4, guiLeft + 124, y, color);
                 y += 24;
             }
             else { y += 26; }
-            graphics.hLine(guiLeft + 4, guiLeft + 124, y, color);
+            graphics.horizontalLine(guiLeft + 4, guiLeft + 124, y, color);
             y = guiTop + 14;
-            graphics.hLine(guiLeft + 128, workU - 4, y += typePart == 1 ? 67 : 39, color);
-            graphics.hLine(guiLeft + 128, workU - 4, y += 24, color);
-            graphics.hLine(guiLeft + 128, workU - 4, y += 52, color);
-            graphics.hLine(guiLeft + 128, workU - 4, y, color);
+            graphics.horizontalLine(guiLeft + 128, workU - 4, y += typePart == 1 ? 67 : 39, color);
+            graphics.horizontalLine(guiLeft + 128, workU - 4, y += 24, color);
+            graphics.horizontalLine(guiLeft + 128, workU - 4, y += 52, color);
+            graphics.horizontalLine(guiLeft + 128, workU - 4, y, color);
             matrixStack.popPose();
             // texture
             matrixStack.pushPose();
@@ -299,22 +299,22 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                         ms *= -1;
                     }
                     color = new Color(255, 0, 0, 255 - (int) (0.175d * (double) ms)).getRGB();
-                    graphics.hLine(u0, u4, v0, color);
-                    graphics.hLine(u0, u4, v1, color);
-                    graphics.hLine(u0, u4, v2, color);
-                    graphics.hLine(u0, u4, v0 + 1, color);
-                    graphics.hLine(u0, u4, v1 + 1, color);
-                    graphics.hLine(u0, u4, v2 + 1, color);
-                    graphics.vLine(u0, v0, v2, color);
-                    graphics.vLine(u1, v0, v2, color);
-                    graphics.vLine(u2, v0, v2, color);
-                    graphics.vLine(u3, v0, v2, color);
-                    graphics.vLine(u4, v0, v2, color);
-                    graphics.vLine(u0 + 1, v0, v2, color);
-                    graphics.vLine(u1 + 1, v0, v2, color);
-                    graphics.vLine(u2 + 1, v0, v2, color);
-                    graphics.vLine(u3 + 1, v0, v2, color);
-                    graphics.vLine(u4 + 1, v0, v2, color);
+                    graphics.horizontalLine(u0, u4, v0, color);
+                    graphics.horizontalLine(u0, u4, v1, color);
+                    graphics.horizontalLine(u0, u4, v2, color);
+                    graphics.horizontalLine(u0, u4, v0 + 1, color);
+                    graphics.horizontalLine(u0, u4, v1 + 1, color);
+                    graphics.horizontalLine(u0, u4, v2 + 1, color);
+                    graphics.verticalLine(u0, v0, v2, color);
+                    graphics.verticalLine(u1, v0, v2, color);
+                    graphics.verticalLine(u2, v0, v2, color);
+                    graphics.verticalLine(u3, v0, v2, color);
+                    graphics.verticalLine(u4, v0, v2, color);
+                    graphics.verticalLine(u0 + 1, v0, v2, color);
+                    graphics.verticalLine(u1 + 1, v0, v2, color);
+                    graphics.verticalLine(u2 + 1, v0, v2, color);
+                    graphics.verticalLine(u3 + 1, v0, v2, color);
+                    graphics.verticalLine(u4 + 1, v0, v2, color);
                 }
                 RenderSystem.disableBlend();
                 matrixStack.popPose();
@@ -333,14 +333,14 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                     new Color(0xFFFFFFFF).getRGB() :
                     new Color(0xFF000000).getRGB();
             String ts = "x" + dispScale;
-            graphics.drawString(font, ts, workS - 11 - font.width(ts), 1, color, false);
+            graphics.text(font, ts, workS - 11 - font.width(ts), 1, color, false);
             ts = (int) dispRot[0] + "" + ((char) 176) + "/" + (int) dispRot[1] + ((char) 176) + "/" + (int) dispRot[2] + ((char) 176);
-            graphics.drawString(font, ts, workS - 11 - font.width(ts), workS - 10, color, false);
+            graphics.text(font, ts, workS - 11 - font.width(ts), workS - 10, color, false);
             ts = (int) dispPos[0] + "/" + (int) dispPos[1];
-            graphics.drawString(font, ts, 11, workS - 10, color, false);
+            graphics.text(font, ts, 11, workS - 10, color, false);
             matrixStack.popPose();
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override
@@ -356,7 +356,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         return wrapper.mouseScrolled(mouseX, mouseY, scrolled) || super.mouseScrolled(mouseX, mouseY, scrolled);
     }
 
-    private void drawWork(GuiGraphics graphics) {
+    private void drawWork(GuiGraphicsExtractor graphics) {
         PoseStack matrixStack = graphics.pose();
         // work place
         matrixStack.pushPose();

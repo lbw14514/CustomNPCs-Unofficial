@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.global;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -102,9 +102,9 @@ public class GuiPermissionsEdit extends GuiBasic implements ICustomScrollListene
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (wait) { drawWait(graphics); }
-        else { super.render(graphics, mouseX, mouseY, partialTicks); }
+        else { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }
 
     @Override

@@ -1,7 +1,7 @@
 package noppes.npcs.client.gui.model;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
@@ -108,8 +108,8 @@ public abstract class GuiCreationScreenInterface extends GuiNPCInterface impleme
    }
 
    @Override
-   public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
-      super.render(graphics, mouseX, mouseY, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (!hasSubGui() || getSubGui() instanceof SubGuiColorSelector) {
          entity = playerdata.getEntity(npc);
          EntityUtil.Copy(npc, entity);

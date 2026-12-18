@@ -14,7 +14,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -428,7 +428,7 @@ public class ClientEventHandler {
                 1.0f, 0.0f, 0.0f, 1.0f);
     }
 
-    private static void renderEntityForBook(@Nonnull GuiGraphics graphics, @Nonnull LivingEntity entity) {
+    private static void renderEntityForBook(@Nonnull GuiGraphicsExtractor graphics, @Nonnull LivingEntity entity) {
         EntityNPCInterface npc = null;
         int visible = 0;
         int showName = 0;
@@ -2209,7 +2209,7 @@ public class ClientEventHandler {
         }
     }
 
-    private void renderBalance(GuiGraphics graphics, Font font, int mouseX, int mouseY, int x, int y) {
+    private void renderBalance(GuiGraphicsExtractor graphics, Font font, int mouseX, int mouseY, int x, int y) {
         if ((CustomNpcs.ShowMoney || CustomNpcs.ShowDonat) && graphics != null && font != null && x !=0 && y != 0) {
             if (mc == null) { mc = Minecraft.getInstance(); }
             PlayerData data = PlayerData.get(mc.player);
@@ -2237,12 +2237,12 @@ public class ClientEventHandler {
             String text;
             if (CustomNpcs.ShowMoney) {
                 text = Util.instance.getTextReducedNumber(money, true, true, false) + CustomNpcs.displayCurrencies;
-                graphics.drawString(font, text, 0, 0, CustomNpcs.LableColor.getRGB(), false);
+                graphics.text(font, text, 0, 0, CustomNpcs.LableColor.getRGB(), false);
                 if (CustomNpcs.ShowDonat) { matrixStack.translate(0.0f, 12.0f, 0.0f); }
             }
             if (CustomNpcs.ShowDonat) {
                 text = Util.instance.getTextReducedNumber(donat, true, true, false) + CustomNpcs.displayDonation;
-                graphics.drawString(font, text, 0, 0, CustomNpcs.LableColor.getRGB(), false);
+                graphics.text(font, text, 0, 0, CustomNpcs.LableColor.getRGB(), false);
             }
             matrixStack.popPose();
             // hover
@@ -2265,7 +2265,7 @@ public class ClientEventHandler {
     }
 
     /** HUD: Mail Overlay */
-    public static void renderMailOverlay(ForgeGui ignoredGui, GuiGraphics graphics, float ignoredPartialTick, int ignoredScreenWidth, int ignoredScreenHeight) {
+    public static void renderMailOverlay(ForgeGui ignoredGui, GuiGraphicsExtractor graphics, float ignoredPartialTick, int ignoredScreenWidth, int ignoredScreenHeight) {
         if ((hasNewMail || startMail > 0L) && CustomNpcs.MailWindow != -1) {
             PoseStack matrixStack = graphics.pose();
             CustomNpcs.MailWindow = 1;
@@ -2325,7 +2325,7 @@ public class ClientEventHandler {
     }
 
     /** HUD: Quest Compass Overlay */
-    public static void renderCompassOverlay(ForgeGui ignoredGui, GuiGraphics graphics, float ignoredPartialTick, int ignoredScreenWidth, int ignoredScreenHeight) {
+    public static void renderCompassOverlay(ForgeGui ignoredGui, GuiGraphicsExtractor graphics, float ignoredPartialTick, int ignoredScreenWidth, int ignoredScreenHeight) {
         mc = Minecraft.getInstance();
         if (mc.level != null && mc.player != null && (mc.screen == null || mc.screen instanceof ChatScreen || mc.screen instanceof GuiLog)) {
             PlayerData playerData = PlayerData.get(mc.player);
@@ -2823,7 +2823,7 @@ public class ClientEventHandler {
     }
 
     /** HUD: NBT Book Info Overlay */
-    public static void renderNbtBookOverlay(ForgeGui ignoredGui, GuiGraphics graphics, float ignoredPartialTick, int ignoredScreenWidth, int ignoredScreenHeight) {
+    public static void renderNbtBookOverlay(ForgeGui ignoredGui, GuiGraphicsExtractor graphics, float ignoredPartialTick, int ignoredScreenWidth, int ignoredScreenHeight) {
         mc = Minecraft.getInstance();
         if (mc.level != null && mc.player != null &&
                 (mc.screen == null || mc.screen instanceof ChatScreen || mc.screen instanceof GuiLog) &&
@@ -2931,7 +2931,7 @@ public class ClientEventHandler {
                         (playerData.overlay.getWindowSize().getWidth() - (double) mc.font.width(rayName)) / 2.0d,
                         playerData.overlay.getWindowSize().getHeight() - 45.0d - 3.0d * lH,
                         0.0d);
-                graphics.drawString(mc.font, rayName, 0, 0, 0xFFFFFF);
+                graphics.text(mc.font, rayName, 0, 0, 0xFFFFFF);
                 matrixStack.popPose();
 
                 matrixStack.pushPose();
@@ -2939,7 +2939,7 @@ public class ClientEventHandler {
                         (playerData.overlay.getWindowSize().getWidth() - (double) mc.font.width(rayTitle)) / 2.0d,
                         playerData.overlay.getWindowSize().getHeight() - 45.0d - 2.0d * lH,
                         0.0d);
-                graphics.drawString(mc.font, rayTitle, 0, 0, 0xFFFFFF);
+                graphics.text(mc.font, rayTitle, 0, 0, 0xFFFFFF);
                 matrixStack.popPose();
 
                 matrixStack.pushPose();
@@ -2947,7 +2947,7 @@ public class ClientEventHandler {
                         (playerData.overlay.getWindowSize().getWidth() - (double) mc.font.width(rayPos)) / 2.0d,
                         playerData.overlay.getWindowSize().getHeight() - 45.0d - lH,
                         0.0d);
-                graphics.drawString(mc.font, rayPos, 0, 0, 0xFFFFFF);
+                graphics.text(mc.font, rayPos, 0, 0, 0xFFFFFF);
                 matrixStack.popPose();
 
             }
@@ -2969,7 +2969,7 @@ public class ClientEventHandler {
                         (playerData.overlay.getWindowSize().getWidth() - (double) mc.font.width(rayName)) / 2.0d,
                         playerData.overlay.getWindowSize().getHeight() - 45.0d - 3.0d * lH,
                         0.0d);
-                graphics.drawString(mc.font, rayName, 0, 0, 0xFFFFFF);
+                graphics.text(mc.font, rayName, 0, 0, 0xFFFFFF);
                 matrixStack.popPose();
 
                 matrixStack.pushPose();
@@ -2977,7 +2977,7 @@ public class ClientEventHandler {
                         (playerData.overlay.getWindowSize().getWidth() - (double) mc.font.width(rayTitle)) / 2.0d,
                         playerData.overlay.getWindowSize().getHeight() - 45.0d - 2.0d * lH,
                         0.0d);
-                graphics.drawString(mc.font, rayTitle, 0, 0, 0xFFFFFF);
+                graphics.text(mc.font, rayTitle, 0, 0, 0xFFFFFF);
                 matrixStack.popPose();
             }
         }

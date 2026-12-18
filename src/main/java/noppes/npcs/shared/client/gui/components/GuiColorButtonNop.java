@@ -1,6 +1,6 @@
 package noppes.npcs.shared.client.gui.components;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import org.jetbrains.annotations.NotNull;
@@ -17,7 +17,7 @@ public class GuiColorButtonNop extends GuiButtonNop {
     }
 
     @Override
-    public void renderWidget(@NotNull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (!visible) { return; }
         int x = getX();
         int y = getY();

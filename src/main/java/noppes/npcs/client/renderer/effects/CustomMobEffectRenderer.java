@@ -3,7 +3,7 @@ package noppes.npcs.client.renderer.effects;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
@@ -44,7 +44,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
     }
 
     @Override
-    public boolean renderInventoryIcon(MobEffectInstance effect, EffectRenderingInventoryScreen<?> screen, GuiGraphics graphics, int x, int y, int blitOffset) {
+    public boolean renderInventoryIcon(MobEffectInstance effect, EffectRenderingInventoryScreen<?> screen, GuiGraphicsExtractor graphics, int x, int y, int blitOffset) {
         if (!isLoad) { load(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();
@@ -56,7 +56,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
     }
 
     @Override
-    public boolean renderGuiIcon(MobEffectInstance effect, Gui gui, GuiGraphics graphics, int x, int y, float z, float alpha) {
+    public boolean renderGuiIcon(MobEffectInstance effect, Gui gui, GuiGraphicsExtractor graphics, int x, int y, float z, float alpha) {
         if (!isLoad) { load(); }
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();

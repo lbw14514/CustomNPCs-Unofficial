@@ -2,7 +2,7 @@ package noppes.npcs.client.gui.player.tabs;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -48,7 +48,7 @@ public abstract class AbstractTab extends AbstractButton {
       return this;
    }
 
-   public void render(@Nonnull GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
       active = false;
       if (visible) {
@@ -64,11 +64,11 @@ public abstract class AbstractTab extends AbstractButton {
          int xOffset = active ? 0 : 28;
          RenderSystem.setShaderTexture(0, texture);
          graphics.blit(texture, x, getY(), xOffset, yTexPos, 28, ySize);
-         graphics.pose().pushPose();
+         graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F, 30.0F);
-         graphics.renderItem(renderStack, x + 6, getY() + 8);
-         graphics.renderItemDecorations(minecraft.font, renderStack, x + 6, getY() + 8, null);
-         graphics.pose().popPose();
+         graphics.item(renderStack, x + 6, getY() + 8);
+         graphics.itemDecorations(minecraft.font, renderStack, x + 6, getY() + 8, null);
+         graphics.pose().popMatrix();
          Component message = getMessage();
          if (isHovered && !message.getString().isEmpty()) {
             drawHoveringText(graphics, message, mouseX, mouseY);
@@ -85,13 +85,13 @@ public abstract class AbstractTab extends AbstractButton {
    @Override
    public void onPress() { }
 
-   protected void drawHoveringText(@Nonnull GuiGraphics graphics, @Nonnull Component message, int x, int y) {
+   protected void drawHoveringText(@Nonnull GuiGraphicsExtractor graphics, @Nonnull Component message, int x, int y) {
       y -= 12;
       RenderSystem.disableDepthTest();
       int k = minecraft.font.width(message);
       int i1 = 8;
 
-      graphics.pose().pushPose();
+      graphics.pose().pushMatrix();
       graphics.pose().translate(0.0F, 0.0F, 300.0F);
       int color = new Color(0xF0100010).getRGB();
       graphics.fillGradient(x - 3, y - 4, x + k + 3, y - 3, color, color);
@@ -106,8 +106,8 @@ public abstract class AbstractTab extends AbstractButton {
       graphics.fillGradient(x - 3, y - 3, x + k + 3, y - 3 + 1, color, color);
       graphics.fillGradient(x - 3, y + i1 + 2, x + k + 3, y + i1 + 3, nextColor, nextColor);
 
-      graphics.drawString(minecraft.font, message, x, y, -1);
-      graphics.pose().popPose();
+      graphics.text(minecraft.font, message, x, y, -1);
+      graphics.pose().popMatrix();
       RenderSystem.enableDepthTest();
    }
 

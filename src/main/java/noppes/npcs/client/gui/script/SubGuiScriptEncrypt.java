@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.script;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.shared.client.gui.components.GuiButtonNop;
@@ -45,13 +45,13 @@ public class SubGuiScriptEncrypt extends GuiNPCInterface {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         graphics.pose().translate(0.0f, 0.0f, 1.0f);
         renderBackground(graphics);
         if (getButton(1) != null && getTextField(0) != null) {
             getButton(1).setIsEnabled(!getTextField(0).getValue().isEmpty());
         }
-        super.render(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
 
     @Override
