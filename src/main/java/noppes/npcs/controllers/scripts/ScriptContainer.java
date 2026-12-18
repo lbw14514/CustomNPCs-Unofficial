@@ -278,7 +278,7 @@ public class ScriptContainer {
          // Custom Constants
          CompoundTag cons = constants.getCompoundOrEmpty("Constants").getCompoundOrEmpty(language);
          LogWriter.debug("Fill custom constants to data");
-         for (String key : cons.getAllKeys()) {
+         for (String key : cons.keySet()) {
             Object value = getNBTValue(Objects.requireNonNull(cons.get(key)));
             String err = "";
             if (value == null) { err = "NullPointerException"; }
@@ -401,7 +401,7 @@ public class ScriptContainer {
             break;
          case 10: // Compound
             Map<String, Object> comp = new TreeMap<>();
-            for (String key : ((CompoundTag) tag).getAllKeys()) {
+            for (String key : ((CompoundTag) tag).keySet()) {
                Object v = getNBTValue(Objects.requireNonNull(((CompoundTag) tag).get(key)));
                if (v != null) {
                   comp.put(key, v);

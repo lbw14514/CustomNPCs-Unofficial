@@ -209,7 +209,7 @@ public class NBTJsonUtil {
          CompoundTag compound = (CompoundTag) base;
          line = null;
 
-         List<String> keys = new ArrayList<>(compound.getAllKeys());
+         List<String> keys = new ArrayList<>(compound.keySet());
          Collections.sort(keys);
          for (String key : keys) {
             line = ReadTag(key, compound.get(key), list);
@@ -283,7 +283,7 @@ public class NBTJsonUtil {
 
    public static JsonObject ConvertToJson(CompoundTag compound) {
       JsonObject jsonObject = new JsonObject();
-      for (String key : compound.getAllKeys()) {
+      for (String key : compound.keySet()) {
          Tag value = compound.get(key);
          Object convertedValue = convertTag(value);
          if (convertedValue instanceof JsonObject jsObject) { jsonObject.add(key, jsObject); }

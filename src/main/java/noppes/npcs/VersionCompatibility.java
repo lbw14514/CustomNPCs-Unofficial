@@ -157,7 +157,7 @@ public class VersionCompatibility {
    }
 
    private static void CompatabilityFix(CompoundTag compound, CompoundTag check) {
-      Collection<String> tags = check.getAllKeys();
+      Collection<String> tags = check.keySet();
       for (String name : tags) {
          Tag nbt = check.get(name);
          if (!compound.contains(name) && nbt != null) {

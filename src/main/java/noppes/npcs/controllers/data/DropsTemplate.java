@@ -57,7 +57,7 @@ public class DropsTemplate {
         if (nbtTemplate.contains("DropType")) { allDropsFromGroup = nbtTemplate.getIntOr("DropType", 0) == 3; }
         else if (nbtTemplate.contains("DropType")) { allDropsFromGroup = nbtTemplate.getBooleanOr("DropType", false); }
         groups.clear();
-        Set<String> keys = nbtTemplate.getAllKeys();
+        Set<String> keys = nbtTemplate.keySet();
         for (String id : keys) {
             if (!id.isEmpty()) {
                 if (nbtTemplate.getListOrEmpty(id).isEmpty()) { groups.put(id, new TreeMap<>()); }

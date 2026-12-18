@@ -308,7 +308,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public String[] getKeys() {
-      return compound.getAllKeys().toArray(new String[0]);
+      return compound.keySet().toArray(new String[0]);
    }
 
    @Override
@@ -334,7 +334,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public void clear() {
-      for (String name : compound.getAllKeys()) { compound.remove(name); }
+      for (String name : compound.keySet()) { compound.remove(name); }
    }
 
    @Override

@@ -56,7 +56,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
    public Map<String, GuiType> getData(LivingEntity entity) {
       Map<String, GuiType> data = new HashMap<>();
       CompoundTag compound = getExtras(entity);
-      Set<String> keys = compound.getAllKeys();
+      Set<String> keys = compound.keySet();
       Iterator<String> var5 = keys.iterator();
       while(true) {
          String name;
@@ -127,7 +127,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
       (new EntityFakeLiving(entity.level())).addAdditionalSaveData(fake);
       CompoundTag compound = new CompoundTag();
       try { entity.addAdditionalSaveData(compound); } catch (Throwable ignored) {}
-      Set<String> keys = fake.getAllKeys();
+      Set<String> keys = fake.keySet();
       for (String name : keys) { compound.remove(name); }
       return compound;
    }

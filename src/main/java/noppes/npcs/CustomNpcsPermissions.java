@@ -141,7 +141,7 @@ public class CustomNpcsPermissions {
          if (file.exists()) {
             try {
                CompoundTag compound = NBTJsonUtil.LoadFile(file);
-               for (String nodeName :  compound.getAllKeys()) {
+               for (String nodeName :  compound.keySet()) {
                   boolean found = false;
                   ListTag list = compound.getListOrEmpty(nodeName);
                   for (PermissionNode<Boolean> node : nodes) {
@@ -277,7 +277,7 @@ public class CustomNpcsPermissions {
    @OnlyIn(Dist.CLIENT)
    public static void set(CompoundTag compound) {
       ArrayList<PermissionNode<Boolean>> nodes = new ArrayList<>(permissions.keySet());
-      for (String nodeName : compound.getAllKeys()) {
+      for (String nodeName : compound.keySet()) {
          for (PermissionNode<Boolean> node : nodes) {
             if (node.getNodeName().equals(nodeName)) {
                ListTag list = compound.getListOrEmpty(nodeName);

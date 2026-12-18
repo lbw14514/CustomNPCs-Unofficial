@@ -2,7 +2,7 @@ package noppes.npcs.api.wrapper;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.trading.MerchantOffers;
 import noppes.npcs.api.entity.IVillager;
 

@@ -50,7 +50,7 @@ public class PlayerMail implements IPlayerMail, Container {
       donat = 0;
       ransom = 0;
       timeWhenReceived = System.currentTimeMillis();
-      for (String key : message.getAllKeys()) { message.remove(key); }
+      for (String key : message.keySet()) { message.remove(key); }
    }
 
    public void load(CompoundTag compound) {

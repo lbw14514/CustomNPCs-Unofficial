@@ -165,8 +165,8 @@ public class QuestData {
    public QuestData load(CompoundTag compound) {
       isCompleted = compound.getBooleanOr("QuestCompleted", false);
       startIn = compound.getLongOr("StartIn", 0L);
-      for (String key : new ArrayList<>(extraData.getAllKeys())) { extraData.remove(key); }
-      for (String key : new ArrayList<>(compound.getCompoundOrEmpty("ExtraData").getAllKeys())) {
+      for (String key : new ArrayList<>(extraData.keySet())) { extraData.remove(key); }
+      for (String key : new ArrayList<>(compound.getCompoundOrEmpty("ExtraData").keySet())) {
          Tag tag = compound.getCompoundOrEmpty("ExtraData").get(key);
          if (tag != null) { extraData.put(key, tag); }
       }

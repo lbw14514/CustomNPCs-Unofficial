@@ -2,7 +2,7 @@ package noppes.npcs.client.model.animation;
 
 import java.util.HashMap;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.client.parts.ModelData;

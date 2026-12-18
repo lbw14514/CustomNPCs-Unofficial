@@ -1,7 +1,7 @@
 package noppes.npcs.client.util;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraft.client.RecipeBookCategories;
+import net.minecraft.world.item.crafting.RecipeBookCategories;
 
 import java.util.List;
 

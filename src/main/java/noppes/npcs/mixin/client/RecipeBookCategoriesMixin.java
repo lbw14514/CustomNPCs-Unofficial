@@ -1,7 +1,7 @@
 package noppes.npcs.mixin.client;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraft.client.RecipeBookCategories;
+import net.minecraft.world.item.crafting.RecipeBookCategories;
 import noppes.npcs.client.util.ClientRecipeRegister;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

@@ -568,7 +568,7 @@ public class ScriptController {
             CompoundTag cons = constants.getCompoundOrEmpty("Constants");
             isOLDValues = cons.contains("TextComponentTranslation");
             if (!isOLDValues) {
-               Set<String> keys = new HashSet<>(cons.getAllKeys());
+               Set<String> keys = new HashSet<>(cons.keySet());
                for (String key : keys) {
                   if (!cons.contains(key)) { continue; }
                   tag = cons.get(key);

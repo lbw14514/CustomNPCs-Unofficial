@@ -144,12 +144,12 @@ public class DataTransform {
       if (hasAdvanced) { compoundAdv = advanced; }
       if (hasRole) { compoundRole = role; }
       if (hasJob) { compoundJob = job; }
-      Set<String> names = compoundRole.getAllKeys();
+      Set<String> names = compoundRole.keySet();
       for (String name : names) {
          Tag tag = compoundRole.get(name);
          if (tag != null) { compoundAdv.put(name, tag); }
       }
-      names = compoundJob.getAllKeys();
+      names = compoundJob.keySet();
       for (String name : names) {
          Tag tag = compoundJob.get(name);
          if (tag != null) { compoundAdv.put(name, tag); }

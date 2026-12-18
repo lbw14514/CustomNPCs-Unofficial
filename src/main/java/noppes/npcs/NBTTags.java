@@ -292,7 +292,7 @@ public class NBTTags {
 
    public static CompoundTag nbtMerge(CompoundTag data, CompoundTag merge) {
       CompoundTag compound = data.copy();
-      for (String name : merge.getAllKeys()) {
+      for (String name : merge.keySet()) {
          Tag tag = merge.get(name);
          if (tag != null) {
             if ( tag.getId() == 10) { tag = nbtMerge(compound.getCompoundOrEmpty(name), (CompoundTag) tag); }
@@ -364,8 +364,8 @@ public class NBTTags {
 
    // New from Unofficial (BetaZavr)
    public static boolean compareNBT(CompoundTag compound1, CompoundTag compound2) {
-      if (compound1.getAllKeys().size() != compound2.getAllKeys().size()) { return false; }
-      for (String key : compound1.getAllKeys()) {
+      if (compound1.keySet().size() != compound2.keySet().size()) { return false; }
+      for (String key : compound1.keySet()) {
          Tag tag1 = compound1.get(key);
          Tag tag2 = compound2.get(key);
          if (tag1 == null || tag2 == null || notCompareNBTBase(tag1, tag2)) { return false; }

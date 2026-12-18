@@ -82,7 +82,7 @@ public class ClientScriptData
             catch (Exception e) { LogWriter.error("Error Default loading: " + sData.getName(), e); }
             if (compound.contains("IsMap") && compound.contains("Content")) { storedData.setNbt(compound); }
             else {
-                for (String key : compound.getAllKeys()) {
+                for (String key : compound.keySet()) {
                     storedData.put(key, Util.instance.readObjectFromNbt(compound.get(key)));
                 }
             } // OLD
@@ -156,7 +156,7 @@ public class ClientScriptData
             CompoundTag constants = new CompoundTag();
             ListTag functions = new ListTag();
             if (!ScriptController.Instance.constants.isEmpty()) {
-                for (String key : ScriptController.Instance.constants.getCompoundOrEmpty("Constants").getAllKeys()) {
+                for (String key : ScriptController.Instance.constants.getCompoundOrEmpty("Constants").keySet()) {
                     Tag tag = ScriptController.Instance.constants.getCompoundOrEmpty("Constants").get(key);
                     if (tag != null) { constants.put(key, tag); }
                 }

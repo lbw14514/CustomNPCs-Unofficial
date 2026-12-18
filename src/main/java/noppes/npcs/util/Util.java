@@ -393,7 +393,7 @@ public class Util implements IMethods {
                 boolean isArray = compound.getBooleanOr("IsArray", false);
                 try {
                     StringBuilder str = new StringBuilder("JSON.parse('" + (isArray ? "[" : "{"));
-                    Set<String> sets = ((CompoundTag) tag).getAllKeys();
+                    Set<String> sets = ((CompoundTag) tag).keySet();
                     Map<String, Object> map = new TreeMap<>();
                     for (String k : sets) {
                         if (k.equals("IsArray") || k.equals("IsBindings")) { continue; }
@@ -416,7 +416,7 @@ public class Util implements IMethods {
             }
             else if (compound.getBooleanOr("IsList", false)) {
                 Map<Integer, Object> map = new TreeMap<>();
-                for (String k : compound.getAllKeys()) {
+                for (String k : compound.keySet()) {
                     try { map.put(Integer.parseInt(k.replace("K", "")), readObjectFromNbt(Objects.requireNonNull(compound.get(k)))); }
                     catch (Exception e) { map.put(map.size(), null); }
                 }
@@ -431,7 +431,7 @@ public class Util implements IMethods {
                 };
                 CompoundTag content = compound.getCompoundOrEmpty("Content");
                 Map<Integer, CompoundTag> keys = new TreeMap<>();
-                for (String key : content.getAllKeys()) {
+                for (String key : content.keySet()) {
                     try	{ keys.put( Integer.parseInt(key.replace("Slot_", "")), content.getCompoundOrEmpty(key)); } catch (Exception ignored) { }
                 }
                 for (CompoundTag nbt : keys.values()) {

@@ -210,7 +210,7 @@ public class SpongeSchem implements ISchematic {
       Iterator<?> var5;
       String blockState;
       int id;
-      for(var5 = comp.getAllKeys().iterator(); var5.hasNext(); map.put(blockState, id)) {
+      for(var5 = comp.keySet().iterator(); var5.hasNext(); map.put(blockState, id)) {
          blockState = (String)var5.next();
          id = comp.getIntOr(blockState, 0);
          if (dataVersion < latestDataVersion) {
@@ -274,7 +274,7 @@ public class SpongeSchem implements ISchematic {
       if (tagCompound.contains("Properties")) {
          sb.append('[');
          CompoundTag props = tagCompound.getCompoundOrEmpty("Properties");
-         sb.append(props.getAllKeys()
+         sb.append(props.keySet()
                  .stream().map((k) -> k + "=" + props.getStringOr(k, "")
                  .replace("\"", ""))
                  .collect(Collectors.joining(",")));

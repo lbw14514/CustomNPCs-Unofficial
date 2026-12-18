@@ -180,7 +180,7 @@ public class RecipeController implements IRecipeHandler {
       else {
          for (int i = 0; i < 2; i++) {
             CompoundTag groups = compound.getCompoundOrEmpty(i == 0 ? "GlobalRecipes" : "AnvilRecipes");
-            for(String group : groups.getAllKeys()) {
+            for(String group : groups.keySet()) {
                ListTag list = groups.getListOrEmpty(group);
                for(int j = 0; j < list.size(); ++j) {
                   RecipeCarpentry recipe = RecipeCarpentry.create(list.getCompoundOrEmpty(j));

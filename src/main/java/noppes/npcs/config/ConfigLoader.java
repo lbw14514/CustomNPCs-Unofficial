@@ -83,7 +83,7 @@ public class ConfigLoader {
          ForgeEventHandler.eventNames.put(cls, name);
       }
       compound.remove("ForgeEventNames");
-      for (String key : compound.getAllKeys()) {
+      for (String key : compound.keySet()) {
          Field field = null;
          for (Field f : configFields) {
             if (f.getName().equals(key)) {

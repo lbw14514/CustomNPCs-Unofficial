@@ -1,6 +1,6 @@
 package noppes.npcs.client.model;
 
-import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import noppes.npcs.entity.EntityNPCInterface;
 

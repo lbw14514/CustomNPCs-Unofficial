@@ -52,7 +52,7 @@ public class YDEController {
             catch (Exception e) { LogWriter.error(e); }
         }
         CompoundTag levelsTag = compound.getCompoundOrEmpty("levels");
-        for (String worldName : levelsTag.getAllKeys()) {
+        for (String worldName : levelsTag.keySet()) {
             if (worldName.contains("_") || worldName.contains(";")) {
                 YDEData data = new YDEData();
                 data.load(levelsTag.getCompoundOrEmpty(worldName));
