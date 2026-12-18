@@ -41,7 +41,6 @@ import noppes.npcs.constants.EnumParts;
 import noppes.npcs.controllers.data.PlayerData;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.world.item.IArmorMaterialsMixin;
 import noppes.npcs.roles.companion.CompanionFarmer;
 import noppes.npcs.roles.companion.CompanionFoodStats;
 import noppes.npcs.roles.companion.CompanionGuard;

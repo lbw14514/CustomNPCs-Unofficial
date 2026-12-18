@@ -11,13 +11,10 @@ import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.fluids.CustomFluid;
 
 import javax.annotation.Nonnull;
-import java.util.HashMap;
 import java.util.function.Supplier;
 
 // WaterFluid or LavaFluid
 public class CustomBlockLiquid extends LiquidBlock implements ICustomElement {
-
-    public static final HashMap<String, GameRules.Key<GameRules.BooleanValue>> gameRules = new HashMap<>();
     protected final @Nonnull CompoundTag nbtData;
     public final @Nonnull Identifier name;
 

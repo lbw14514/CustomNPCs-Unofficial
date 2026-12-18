@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.repository.PackRepository;
 import noppes.npcs.CustomNpcs;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +25,7 @@ public class PackRepositoryMixin {
    )
    private void reload(CallbackInfoReturnable<List<PackResources>> ci) {
       List<PackResources> l = new ArrayList<>(ci.getReturnValue());
-      l.add(new PathPackResources("cnpcs", CustomNpcs.Dir.toPath(), false));
+      l.add(new PathPackResources(new PackLocationInfo("cnpcs", Component.literal("cnpcs"), PackSource.BUILT_IN, java.util.Optional.empty()), CustomNpcs.Dir.toPath()));
       ci.setReturnValue(ImmutableList.copyOf(l));
    }
 
