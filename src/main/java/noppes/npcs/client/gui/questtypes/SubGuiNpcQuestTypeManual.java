@@ -65,12 +65,12 @@ public class SubGuiNpcQuestTypeManual
       if (!hasSubGui()) {
          int u = guiLeft + imageWidth - 1;
          int v = guiTop;
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, background);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, u, v, (float)(252), (float)(0), 4, imageHeight, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

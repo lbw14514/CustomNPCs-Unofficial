@@ -201,7 +201,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop();
 
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (render != null) { render.onRender(this, graphics, mouseX, mouseY, partialTicks); }
       else {
          int x = getX();
@@ -224,7 +224,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
             catch (Exception ignored) { }
          }
          else {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             if (bookTextureType != 0) {
                graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(3 + state * 23), (float)(194 + (bookTextureType - 1) * 13), width, height, 256, 256);
             }
@@ -240,8 +240,8 @@ public class GuiButtonNop extends Button implements IComponentGui {
                int th = txrH == 0 ? 20 : txrH;
                float scaleH = height / (float) th;
                float scaleW = isPrefabricated ? scaleH : width / (float) tw;
-               matrixStack.translate(x, y, 0.0f);
-               matrixStack.scale(scaleW, scaleH, 1.0f);
+               matrixStack.translate(x, y);
+               matrixStack.scale(scaleW, scaleH);
                if (isPrefabricated) {
                   tw = (int) (((float) width / 2.0f) / scaleH);
                   graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
@@ -250,12 +250,12 @@ public class GuiButtonNop extends Button implements IComponentGui {
                   graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
                }
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
       }
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       @Nonnull Component label = getMessage();
       boolean isMoved = active &&
               (label.getString().equals("<") || label.getString().equals("<<") || label.getString().equals("<<<") ||
@@ -264,8 +264,8 @@ public class GuiButtonNop extends Button implements IComponentGui {
          int w = mc.font.width(label);
          float wm = width - 4 + 2 * w;
          float ox = (float) (System.currentTimeMillis() % 2000L) / 2000.0f * wm;
-         if (label.getString().contains("<")) { matrixStack.translate(width + w - 2 - ox, 0.0f, 0.0f); }
-         else { matrixStack.translate(- w + 2 + ox, 0.0f, 0.0f); }
+         if (label.getString().contains("<")) { matrixStack.translate(width + w - 2 - ox, 0.0f); }
+         else { matrixStack.translate(- w + 2 + ox, 0.0f); }
       }
       if (!active) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 0.5F); }
       int color = getFGColor() | Mth.ceil(alpha * 255.0F) << 24;
@@ -277,7 +277,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          else { graphics.text(mc.font, label, getX() + 2 - mc.font.width(label) / 2, getY(), color, showShadow); }
       }
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
 
       if (renderStacks != null && renderStacks.length != 0 && (listener == null || !listener.hasSubGui())) {
          renderStack = renderStacks[0];
@@ -290,11 +290,11 @@ public class GuiButtonNop extends Button implements IComponentGui {
             }
          }
          if (renderStack != null && !renderStack.isEmpty()) {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             matrixStack.translate((float) getX() + (float) getWidth() / 2.0f - 8.0f, (float) getY() + (float) getHeight() / 2.0f - 8.0f, 30.0F);
             graphics.fakeItem(renderStack, 0, 0);
             graphics.itemDecorations(mc.font, renderStack, 0, 0, null);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
          if (wait == 0) {
             ticks++;

@@ -62,9 +62,9 @@ public class CustomGuiButtonList extends CustomGuiButton {
    @Override
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       super.renderWidget(graphics, mouseX, mouseY, partialTicks);
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       matrixStack.translate((float)getX(), (float)getY(), (float) id * 0.01F);
       isRight = mouseX >= getX() + width / 2;
       left.textureY = leftWrapper.getTextureY() + getYImage(isHovered && !isRight) * leftWrapper.getHeight();
@@ -72,7 +72,7 @@ public class CustomGuiButtonList extends CustomGuiButton {
       right.textureY = rightWrapper.getTextureY() + getYImage(isHovered && isRight) * rightWrapper.getHeight();
       right.extractRenderState(graphics,  - getX(), mouseY - getY(), partialTicks);
       renderLabel(graphics);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
 }

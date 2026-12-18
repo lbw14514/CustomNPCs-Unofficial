@@ -205,18 +205,18 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 resetCount();
             }
         }
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         Slot slot = menu.getSlot(0);
-        matrixStack.translate( guiLeft + slot.x - 2, guiTop + slot.y - 2, 0);
+        matrixStack.translate(guiLeft + slot.x - 2, guiTop + slot.y - 2);
         graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(0), (float)(0), 164, 78, 256, 256);
-        matrixStack.popPose();
-        matrixStack.pushPose();
+        matrixStack.popMatrix();
+        matrixStack.pushMatrix();
         // price slot
-        matrixStack.translate(slotPos[0], slotPos[1], 0);
+        matrixStack.translate(slotPos[0], slotPos[1]);
         graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(0), (float)(58), 18, 20, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 18, 0, (float)(162), (float)(58), 2, 20, 256, 256);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         // forbidden items:
         IForbiddenItem[] fis = menu.auction.getForbiddenItems();
         heldIsForbidden = false;
@@ -225,10 +225,10 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 if (s.hasItem()) {
                     for (IForbiddenItem fi : fis) {
                         if (NoppesUtilPlayer.compareItems(s.getItem(), fi.getItem().getMCItemStack(), fi.isIgnoreDamage(), fi.isIgnoreNBT())) {
-                            matrixStack.pushPose();
-                            matrixStack.translate( guiLeft + s.x - 1.0f, guiTop + s.y - 1.0f, 300.0f);
+                            matrixStack.pushMatrix();
+                            matrixStack.translate(guiLeft + s.x - 1.0f, guiTop + s.y - 1.0f);
                             graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(164), (float)(0), 18, 18, 256, 256);
-                            matrixStack.popPose();
+                            matrixStack.popMatrix();
                         }
                     }
                 }
@@ -238,15 +238,15 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 for (IForbiddenItem fi : fis) {
                     if (NoppesUtilPlayer.compareItems(heldStack, fi.getItem().getMCItemStack(), fi.isIgnoreDamage(), fi.isIgnoreNBT())) {
                         // held
-                        matrixStack.pushPose();
-                        matrixStack.translate(mouseX - 8.0f, mouseY - 8.0f, 400.0f);
+                        matrixStack.pushMatrix();
+                        matrixStack.translate(mouseX - 8.0f, mouseY - 8.0f);
                         graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(164), (float)(0), 18, 18, 256, 256);
-                        matrixStack.popPose();
+                        matrixStack.popMatrix();
                         // slot
-                        matrixStack.pushPose();
-                        matrixStack.translate(slotPos[0] + 1.0f, slotPos[1] + 1.0f, 300.0f);
+                        matrixStack.pushMatrix();
+                        matrixStack.translate(slotPos[0] + 1.0f, slotPos[1] + 1.0f);
                         graphics.blit(RenderPipelines.GUI_TEXTURED, slots, 0, 0, (float)(164), (float)(0), 18, 18, 256, 256);
-                        matrixStack.popPose();
+                        matrixStack.popMatrix();
                         heldIsForbidden = true;
                         break;
                     }
@@ -254,10 +254,10 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             }
         }
         if (isMouseHover(mouseX, mouseY, slotPos[0], slotPos[1], 16, 16)) {
-            matrixStack.pushPose();
-            matrixStack.translate(slotPos[0] + 2.0f, slotPos[1] + 2.0f, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(slotPos[0] + 2.0f, slotPos[1] + 2.0f);
             graphics.fill(0, 0, 16, 16, 0x80FFFFFF);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             if (heldIsForbidden) { setHoverText("auction.hover.err.item"); }
             else if (!menu.lot.getStack().isEmpty()) {
                 setHoverText(menu.lot.getStack().getTooltipLines(player, minecraft.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
@@ -298,31 +298,31 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                     .setHoverTexts(hover);
             prise.setHoverTexts(Component.translatable("auction.hover.buyout", 0, currency));
             // currency
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             matrixStack.translate(prise.getX() + prise.getWidth() + 12, prise.getY() + 1, 0);
             graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-            matrixStack.translate( 4.5f, -1.5f, 0.0f);
+            matrixStack.translate(4.5f, -1.5f);
             float scale = 12.0f / 256.0f;
-            matrixStack.scale(scale, scale, scale);
+            matrixStack.scale(scale, scale);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
-            matrixStack.popPose();
+            matrixStack.popMatrix();
+            matrixStack.popMatrix();
         }
         // commission
         currency = commission + " " + currency;
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft + 172.0f, guiTop + 132.0f, 0.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft + 172.0f, guiTop + 132.0f);
         graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.translate(font.width(currency), -1.5f, 0.0f);
         float scale = 12.0f / 256.0f;
-        matrixStack.scale(scale, scale, scale);
+        matrixStack.scale(scale, scale);
         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-        matrixStack.popPose();
-        matrixStack.popPose();
+        matrixStack.popMatrix();
+        matrixStack.popMatrix();
     }
 
     @Override

@@ -227,12 +227,12 @@ public class GuiNpcNaturalSpawns
          int p = 0;
          int x = 387;
          int y = 196;
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
-         matrixStack.translate(0.0f, 0.0f, 1.0f);
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
+         matrixStack.translate(0.0f, 0.0f);
          graphics.fill(guiLeft + x - 30, guiTop + y - 77, guiLeft + x + 31, guiTop + y + 9, 0xFF808080);
          graphics.fill(guiLeft + x - 29, guiTop + y - 76, guiLeft + x + 30, guiTop + y + 8, 0xFF000000);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
          if (displayNpc != null) {
             displayNpc.tickCount = player.tickCount;
             if (displayNpc instanceof LivingEntity) { r = (int) (3 * player.level().getGameTime() % 360); }
@@ -245,9 +245,9 @@ public class GuiNpcNaturalSpawns
                }
                if (displayNpc instanceof ItemFrame) { x += 16; }
             }
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             drawNpc(graphics, displayNpc, x, y, 1.0f, r, p, 0);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
       }
    }

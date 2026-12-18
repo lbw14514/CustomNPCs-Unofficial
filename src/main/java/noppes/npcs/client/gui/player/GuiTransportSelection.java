@@ -144,8 +144,8 @@ public class GuiTransportSelection extends GuiNPCInterface
             bxSize = 0;
             bySize = 0;
             if (!select.inventory.isEmpty()) {
-               PoseStack matrixStack = graphics.pose();
-               matrixStack.pushPose();
+               org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+               matrixStack.pushMatrix();
                barterItems = Util.instance.getInventoryItemCount(player, select.inventory);
                int slot = 0;
                canTransport = true;
@@ -162,7 +162,7 @@ public class GuiTransportSelection extends GuiNPCInterface
                float a = (float) slot / 3.0f;
                bxSize = (a >= 1.0f ? 3 : a >= 2.0f / 3.0f ? 2 : 1) * 18;
                bySize = (int) (Math.ceil(a) * 18.0d);
-               matrixStack.popPose();
+               matrixStack.popMatrix();
             }
             if (select.money > 0) { bySize += 14; }
          }

@@ -20,7 +20,6 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
-import net.minecraftforge.registries.ForgeRegistries;
 import nikedemos.markovnames.generators.MarkovGenerator;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.CustomNPCsException;

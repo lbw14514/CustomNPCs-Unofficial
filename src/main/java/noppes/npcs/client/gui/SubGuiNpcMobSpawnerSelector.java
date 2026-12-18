@@ -167,12 +167,12 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
          }
          drawNpc(graphics, select, 210, 80, 1.0f, rot, 0, cursor);
       }
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
-      matrixStack.translate(0.0f, 0.0f, 1.0f);
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
+      matrixStack.translate(0.0f, 0.0f);
       graphics.fill(guiLeft + 181, guiTop + 4, guiLeft + 242, guiTop + 90, new Color(0xFF808080).getRGB());
       graphics.fill(guiLeft + 182, guiTop + 5, guiLeft + 241, guiTop + 89, new Color(0xFF000000).getRGB());
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override

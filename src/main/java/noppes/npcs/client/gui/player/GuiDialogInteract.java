@@ -242,23 +242,23 @@ public class GuiDialogInteract
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // background
       int vType = guiSettings.getShowVerticalLines();
       int hType = guiSettings.getShowVerticalLines();
       int blurringLine = (int) (guiSettings.dialogWidth * guiSettings.getBlurringLine());
       if (guiSettings.backTexture != null) {
-         matrixStack.pushPose();
-         matrixStack.scale(width / 256.0f, height / 256.0f, 1.0f);
+         matrixStack.pushMatrix();
+         matrixStack.scale(width / 256.0f, height / 256.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.backTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       if (guiSettings.windowTexture != null) {
-         matrixStack.pushPose();
-         matrixStack.translate(guiSettings.guiLeft, 0.0f, 0.0f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(guiSettings.guiLeft, 0.0f);
          matrixStack.scale((float) guiSettings.dialogWidth / 256.0f, height / 256.0f, 1.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.windowTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       switch (guiSettings.getType()) {
          case 0: {
@@ -377,12 +377,12 @@ public class GuiDialogInteract
 
       // Dialog text lines
       LegacyRenderCompat.noop();
-      matrixStack.pushPose();
-      matrixStack.translate(0.0F, 0.5F, 100.065F);
+      matrixStack.pushMatrix();
+      matrixStack.translate(0.0F, 0.5F);
       int time = 1 + (int) ((System.currentTimeMillis() - startTime) / (1000L / CustomNpcs.DialogShowFitsSpeed));
       int l = 0;
       showOptions = true;
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       graphics.enableScissor(guiLeft, 0, width - 13, dialogHeight - 3);
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       for (TextBlockClient textBlock : new ArrayList<>(lines)) {
@@ -413,7 +413,7 @@ public class GuiDialogInteract
 
 
       // next any
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       if (!textures.isEmpty()) {
          for (int linePos : textures.keySet()) {
             DialogTexture dt = textures.get(linePos);
@@ -430,20 +430,20 @@ public class GuiDialogInteract
                   pH = 1;
                   s += 1;
                }
-               matrixStack.pushPose();
+               matrixStack.pushMatrix();
                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
                LegacyRenderCompat.noop();
-               matrixStack.translate(dt.left, pH, 0.0f);
+               matrixStack.translate(dt.left, pH);
                float sc = (Math.max(dt.uS, dt.vS)) / 256.0f;
-               matrixStack.scale(sc / 2.0f, sc / 2.0f, 1.0f);
+               matrixStack.scale(sc / 2.0f, sc / 2.0f);
                if (pH + (e * sc) / 2 > dialogHeight - 4) { e = (int) ((float) ((dialogHeight - 4 - pH) * 2) / sc); }
                graphics.blit(RenderPipelines.GUI_TEXTURED, dt.res, 0, v, (float)(0), (float)(s), 256, e, 256, 256);
-               matrixStack.popPose();
+               matrixStack.popMatrix();
             }
          }
       }
       graphics.disableScissor();
-      matrixStack.popPose();
+      matrixStack.popMatrix();
 
       if (!options.isEmpty()) {
          if (waitToAnswer > System.currentTimeMillis()) {
@@ -706,7 +706,7 @@ public class GuiDialogInteract
          if (guiSettings.getType() == 2) { addX = 13; }
          else { left -= 12; }
       }
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       for (int id : options.keySet()) {
          if (optPos < selectedStart) {
             optPos++;
@@ -723,15 +723,15 @@ public class GuiDialogInteract
                graphics.horizontalLine(guiLeft + 2 + addX, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.scrollLineColor);
                int iconId = option.iconId == 0 && !tOpt.isEnable ? 8 : option.iconId;
                if (icons.containsKey(iconId)) {
-                  matrixStack.pushPose();
-                  matrixStack.translate(guiLeft + 0.5f + addX, dialogHeight + i * fontHeight + 1.0f, 1.0f);
+                  matrixStack.pushMatrix();
+                  matrixStack.translate(guiLeft + 0.5f + addX, dialogHeight + i * fontHeight + 1.0f);
                   int color = !tOpt.isEnable ? 0x808080 : option.optionColor;
                   LegacyRenderCompat.noop((float) (color >> 16 & 255) / 255.0F, (float) (color >> 8 & 255) / 255.0F, (float) (color & 255) / 255.0F, 1.0F);
                   float s = 11.0f / 256.0f;
-                  matrixStack.scale(s, s, s);
+                  matrixStack.scale(s, s);
                   graphics.blit(RenderPipelines.GUI_TEXTURED, icons.get(iconId), 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
                   LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-                  matrixStack.popPose();
+                  matrixStack.popMatrix();
                }
             }
             // select
@@ -747,11 +747,11 @@ public class GuiDialogInteract
                graphics.horizontalLine(guiLeft + 2 + addX, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.scrollLineColor);
             }
             if (selected == optPos) {
-               matrixStack.pushPose();
-               matrixStack.translate(0.0f, 0.0f, 1.0f);
+               matrixStack.pushMatrix();
+               matrixStack.translate(0.0f, 0.0f);
                graphics.horizontalLine(left, endW - 1 + addX, dialogHeight + (i - 1) * fontHeight, guiSettings.hoverLineColor);
                graphics.horizontalLine(left, endW - 1 + addX, dialogHeight + i * fontHeight, guiSettings.hoverLineColor);
-               matrixStack.popPose();
+               matrixStack.popMatrix();
             } // select lines
          }
          optPos++;
@@ -769,11 +769,11 @@ public class GuiDialogInteract
    }
 
    protected void drawWheel(GuiGraphicsExtractor graphics) {
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop();
       int center = guiSettings.dialogWidth / 2;
-      matrixStack.translate(guiLeft + center, guiTop + dialogHeight + 14, 0.0f);
+      matrixStack.translate(guiLeft + center, guiTop + dialogHeight + 14);
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
 
       // background
@@ -906,7 +906,7 @@ public class GuiDialogInteract
          };
          ClientProxy.Font.draw(graphics, text.toString(), u, v, color);
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    protected int getFontHeight(String str) {

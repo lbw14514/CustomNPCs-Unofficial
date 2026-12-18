@@ -72,8 +72,8 @@ public class GuiOpenCase extends GuiBasic {
             return;
         }
         minecraft.options.hideGui = true;
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         float rotTop = 0.0f;
         float x = width * 0.5f - 10.0f;
         float y = height * 0.5f - 19.0f;
@@ -87,7 +87,7 @@ public class GuiOpenCase extends GuiBasic {
                         rotTop = 0.0f;
                         caseScale = 72.0f;
                         float sin = ValueUtil.correctFloat((float) Math.sin(90.0d * tick / (double) maxTick * Math.PI / 180.0d), 0.0f, 1.0f);
-                        matrixStack.translate(x + sin * width * 0.75f, y, 0.0f);
+                        matrixStack.translate(x + sin * width * 0.75f, y);
                         if (tick <= 0.0f) {
                             maxTick = 12;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -100,11 +100,11 @@ public class GuiOpenCase extends GuiBasic {
                         rotTop = 0.0f;
                         caseScale = 72.0f;
                         float cos = ValueUtil.correctFloat((float) Math.cos(90.0d * tick / (double) maxTick * Math.PI / 180.0d), 0.0f, 1.0f);
-                        matrixStack.translate(x, y, 0.0f);
-                        matrixStack.translate(8.0f, 18.0f, 36.0f);
+                        matrixStack.translate(x, y);
+                        matrixStack.translate(8.0f, 18.0f);
                         matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f));
                         matrixStack.mulPose(Axis.YP.rotationDegrees(cos * -360.0f));
-                        matrixStack.translate(-8.0f, 0.0f, -36.0f);
+                        matrixStack.translate(-8.0f, 0.0f);
                         if (tick <= 0.0f) {
                             maxTick = 10;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -115,7 +115,7 @@ public class GuiOpenCase extends GuiBasic {
                     case 2: {
                         rotTop = 0.0f;
                         caseScale = 72.0f;
-                        matrixStack.translate(x, y, 0.0f);
+                        matrixStack.translate(x, y);
                         if (tick <= 0.0f) {
                             maxTick = 5;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -128,7 +128,7 @@ public class GuiOpenCase extends GuiBasic {
                         float a = -135.0f / (float) maxTick;
                         float b = -a * (float) maxTick;
                         rotTop = a * tick + b;
-                        matrixStack.translate(x, y, 0.0f);
+                        matrixStack.translate(x, y);
                         if (tick <= 0.0f) {
                             maxTick = 6;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -147,7 +147,7 @@ public class GuiOpenCase extends GuiBasic {
                         a = 18.0f / (float) maxTick;
                         b = 72.0f - a * (float) maxTick;
                         caseScale = a * tick + b;
-                        matrixStack.translate(x, y, 0.0f);
+                        matrixStack.translate(x, y);
                         if (tick <= 0.0f) {
                             maxTick = 6;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -166,7 +166,7 @@ public class GuiOpenCase extends GuiBasic {
                         a = 18.0f / (float) maxTick;
                         b = 54.0f - a * (float) maxTick;
                         caseScale = a * tick + b;
-                        matrixStack.translate(x, y, 0.0f);
+                        matrixStack.translate(x, y);
                         if (tick <= 0.0f) {
                             maxTick = 5;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -177,7 +177,7 @@ public class GuiOpenCase extends GuiBasic {
                     case 6: {
                         rotTop = 135.0f;
                         drawStacks(graphics, 1.0f, 0.0f, 0.0f, mouseX, mouseY);
-                        matrixStack.translate(x, y, 0.0f);
+                        matrixStack.translate(x, y);
                         if (tick <= 0.0f) { startTicks = 0; }
                         break;
                     } // end
@@ -197,7 +197,7 @@ public class GuiOpenCase extends GuiBasic {
                         b = x - a * (float) maxTick;
                         c = (y - height + 19.0f)/ (float) maxTick;
                         d = y - c * (float) maxTick;
-                        matrixStack.translate(a * tick + b, c * tick + d, 0.0f);
+                        matrixStack.translate(a * tick + b, c * tick + d);
 
                         a = 24.0f / (float) maxTick;
                         b = 36.0f - a * (float) maxTick;
@@ -210,19 +210,19 @@ public class GuiOpenCase extends GuiBasic {
             else {
                 rotTop = 135.0f;
                 drawStacks(graphics, 1.0f, 0.0f, 0.0f, mouseX, mouseY);
-                matrixStack.translate(x, y, 0.0f);
+                matrixStack.translate(x, y);
             }
         }
         if (isRotX) { matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f)); }
         matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-        matrixStack.scale(caseScale, -caseScale, caseScale);
+        matrixStack.scale(caseScale, -caseScale);
         if (rotTop != 0.0f) {
             ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             matrixStack.mulPose(Axis.ZP.rotationDegrees(rotTop));
             ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
         else { ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         if (startTicks == 0 && step == 6) { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }
 
@@ -250,13 +250,13 @@ public class GuiOpenCase extends GuiBasic {
 
     private void drawStacks(GuiGraphicsExtractor graphics, float scale, float posX, float posY, int mouseX, int mouseY) {
         if (map.isEmpty()) { return; }
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         float s = 4.0f * scale;
         int h = (int) (height * 0.5f) - 32;
         int w0 = (int) (width * 0.5f) - 32;
-        matrixStack.translate(width * 0.5f - 8.0f * s + posX, height * 0.5f - 8.0f * s + posY, 150.0f);
-        matrixStack.scale(s, s, s);
+        matrixStack.translate(width * 0.5f - 8.0f * s + posX, height * 0.5f - 8.0f * s + posY);
+        matrixStack.scale(s, s);
         ItemStack stack;
         List<Component> hovers;
         ArrayList<Map.Entry<ItemStack, Integer>> list = new ArrayList<>(map.entrySet());
@@ -272,7 +272,7 @@ public class GuiOpenCase extends GuiBasic {
         }
         else if (list.size() == 2) {
             stack = list.get(0).getKey();
-            matrixStack.translate(-9.0f, 0.0f, 0.0f);
+            matrixStack.translate(-9.0f, 0.0f);
             graphics.item(stack, 0, 0);
             // hover 0
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 - 36, h, 64, 64)) {
@@ -281,7 +281,7 @@ public class GuiOpenCase extends GuiBasic {
                 hoverText.addAll(hovers);
             }
             stack = list.get(1).getKey();
-            matrixStack.translate(18.0f, 0.0f, 0.0f);
+            matrixStack.translate(18.0f, 0.0f);
             graphics.item(stack, 0, 0);
             // hover 1
             if (scale == 1.0f && isMouseHover(mouseX, mouseY, w0 + 36, h, 64, 64)) {
@@ -292,7 +292,7 @@ public class GuiOpenCase extends GuiBasic {
         }
         else if (list.size() == 3) {
             stack = list.get(0).getKey();
-            matrixStack.translate(-18.0f, 0.0f, 0.0f);
+            matrixStack.translate(-18.0f, 0.0f);
             graphics.item(stack, 0, 0);
             // hover 0
             w0 -= 72;
@@ -302,7 +302,7 @@ public class GuiOpenCase extends GuiBasic {
                 hoverText.addAll(hovers);
             }
             for (int i = 1; i < 3; i++) {
-                matrixStack.translate(18.0f, 0.0f, 0.0f);
+                matrixStack.translate(18.0f, 0.0f);
                 stack = list.get((i + scrollX) % list.size()).getKey();
                 graphics.item(stack, 0, 0);
                 // hover i
@@ -315,7 +315,7 @@ public class GuiOpenCase extends GuiBasic {
         }
         else if (list.size() == 4) {
             stack = list.get(0).getKey();
-            matrixStack.translate(-27.0f, 0.0f, 0.0f);
+            matrixStack.translate(-27.0f, 0.0f);
             graphics.item(stack, 0, 0);
             // hover 0
             w0 -= 108;
@@ -325,7 +325,7 @@ public class GuiOpenCase extends GuiBasic {
                 hoverText.addAll(hovers);
             }
             for (int i = 1; i < 4; i++) {
-                matrixStack.translate(18.0f, 0.0f, 0.0f);
+                matrixStack.translate(18.0f, 0.0f);
                 stack = list.get((i + scrollX) % list.size()).getKey();
                 graphics.item(stack, 0, 0);
                 // hover i
@@ -338,7 +338,7 @@ public class GuiOpenCase extends GuiBasic {
         }
         else {
             stack = list.get(0).getKey();
-            matrixStack.translate(-36.0f, 0.0f, 0.0f);
+            matrixStack.translate(-36.0f, 0.0f);
             graphics.item(stack, 0, 0);
             // hover 0
             w0 -= 144;
@@ -348,7 +348,7 @@ public class GuiOpenCase extends GuiBasic {
                 hoverText.addAll(hovers);
             }
             for (int i = 1; i < 5; i++) {
-                matrixStack.translate(18.0f, 0.0f, 0.0f);
+                matrixStack.translate(18.0f, 0.0f);
                 stack = list.get((i + scrollX) % list.size()).getKey();
                 graphics.item(stack, 0, 0);
                 // hover i
@@ -359,7 +359,7 @@ public class GuiOpenCase extends GuiBasic {
                 }
             }
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
 }

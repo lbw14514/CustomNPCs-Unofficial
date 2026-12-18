@@ -287,20 +287,20 @@ public class GuiNpcManageBanks
    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       if (isWait || hasSubGui()) { return; }
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       for (int slotId = 0; slotId < 2; ++slotId) {
          Slot slot = container.getSlot(slotId);
          int x = guiLeft + slot.x;
          int y = guiTop + slot.y;
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, x - 1, y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
-         matrixStack.pushPose();
-         matrixStack.translate(x + 2, y + 15, 0.0f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(x + 2, y + 15);
          float s = 16.0f / 250.f;
-         matrixStack.scale(s, s, s);
+         matrixStack.scale(s, s);
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-         matrixStack.translate(0.0f, 256.0f, 0.0f);
+         matrixStack.translate(0.0f, 256.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

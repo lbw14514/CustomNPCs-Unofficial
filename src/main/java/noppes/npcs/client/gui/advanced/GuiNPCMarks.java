@@ -175,15 +175,15 @@ public class GuiNPCMarks
    // New from Unofficial Betazavr
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
-      matrixStack.translate(0.0f, 0.0f, 1.0f);
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
+      matrixStack.translate(0.0f, 0.0f);
       graphics.fill(guiLeft + 319, guiTop + 30, guiLeft + 380, guiTop + 165, 0xFF808080);
       graphics.fill(guiLeft + 320, guiTop + 31, guiLeft + 379, guiTop + 164, 0xFF000000);
-      matrixStack.popPose();
-      matrixStack.pushPose();
+      matrixStack.popMatrix();
+      matrixStack.pushMatrix();
       drawNpc(graphics, npcDisplay, 350, 150, 1.0f, 0, 0, 1);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 

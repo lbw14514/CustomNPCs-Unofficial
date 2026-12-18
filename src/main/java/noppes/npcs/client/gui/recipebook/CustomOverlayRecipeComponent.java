@@ -134,10 +134,10 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
         if (isVisible) {
             time += partialTicks;
             // background
-            PoseStack matrixStack = graphics.pose();
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
             LegacyRenderCompat.noop();
-            matrixStack.pushPose();
-            matrixStack.translate(0.0F, 0.0F, 1000.0F);
+            matrixStack.pushMatrix();
+            matrixStack.translate(0.0F, 0.0F);
             int i = recipeButtons.size() <= 16 ? MAX_ROW : MAX_ROW_LARGE;
             int u = Math.min(recipeButtons.size(), i);
             int v = Mth.ceil((float) recipeButtons.size() / (float)i);
@@ -146,7 +146,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             LegacyRenderCompat.noop();
             // recipes
             for(OverlayRecipeButton recipeButton : recipeButtons) { recipeButton.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
     }
 
@@ -205,20 +205,20 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             if (isHoveredOrFocused()) { v += isNcpModRecipe ? 33 : 26; }
             graphics.blit(RenderPipelines.GUI_TEXTURED, isNcpModRecipe ? CUSTOM_RECIPE_BOOK_LOCATION : RECIPE_BOOK_LOCATION, getX(), getY(), (float)(u), (float)(v), width, height, 256, 256);
             // items
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
             matrixStack.translate(getX() + 2, getY() + 2, 150.0D);
             for(OverlayRecipeButton.Pos recipeButtonPos : ingredientPos) {
                 if (recipeButtonPos.ingredients.length > 0) {
-                    matrixStack.pushPose();
-                    matrixStack.translate(recipeButtonPos.x, recipeButtonPos.y, 0.0D);
-                    matrixStack.scale(ITEM_RENDER_SCALE, ITEM_RENDER_SCALE, 1.0F);
+                    matrixStack.pushMatrix();
+                    matrixStack.translate(recipeButtonPos.x, recipeButtonPos.y);
+                    matrixStack.scale(ITEM_RENDER_SCALE, ITEM_RENDER_SCALE);
                     GuiBasic.renderStackInGUI(graphics, recipeButtonPos.ingredients[Mth.floor(time / 30.0F) % recipeButtonPos.ingredients.length],
                             -8.0D, -8.0D, 0.0f, 1.0f, "");
-                    matrixStack.popPose();
+                    matrixStack.popMatrix();
                 }
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             if (!isFurnaceMenu && isHovered) {
                 graphics.centeredText(Minecraft.getInstance().font,
                         Component.translatable("item.craft.type." +

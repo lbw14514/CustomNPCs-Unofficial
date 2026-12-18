@@ -76,22 +76,22 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
       if (textBlockClient.lines.size() * font.lineHeight > maxLine) {
          String page = (currentPage + 1) + "/" + ((int) Math.ceil((double) textBlockClient.lines.size() / (double) maxLine));
          graphics.text(font, page, guiLeft + 150 - font.width(page), guiTop + imageHeight - 20, CustomNpcResourceListener.DefaultTextColor);
-         PoseStack matrixStack = graphics.pose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          if (currentPage > 0) {
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + 6, guiTop + imageHeight - 20, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft + 6, guiTop + imageHeight - 20);
             if (isMouseHover(mouseX, mouseY, guiLeft + 6, guiTop + imageHeight - 20, 18, 10)) { hover = 0; }
             LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bookGuiTextures, 0, 0, (float)(hover == 0 ? 26 : 3), (float)(207), 18, 10, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
          if ((currentPage + 1) * maxLine < textBlockClient.lines.size()) {
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + imageWidth - 24, guiTop + imageHeight - 20, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft + imageWidth - 24, guiTop + imageHeight - 20);
             if (isMouseHover(mouseX, mouseY, guiLeft + imageWidth - 24, guiTop + imageHeight - 20, 18, 10)) { hover = 1; }
             LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bookGuiTextures, 0, 0, (float)(hover == 1 ? 26 : 3), (float)(194), 18, 10, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

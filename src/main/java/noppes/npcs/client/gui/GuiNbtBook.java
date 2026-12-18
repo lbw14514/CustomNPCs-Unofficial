@@ -23,7 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.SPacketGiveStack;
@@ -198,19 +197,19 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui()) {
-         PoseStack matrixStack = graphics.pose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          if (stack != null || blockStack != null) {
             // background
-            matrixStack.pushPose();
-            matrixStack.translate(0.0f, 0.0f, 1.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(0.0f, 0.0f);
             graphics.fill(guiLeft + 3, guiTop + 3, guiLeft + 55, guiTop + 55, 0xFF808080);
             graphics.fill(guiLeft + 4, guiTop + 4, guiLeft + 54, guiTop + 54, 0xFF000000);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             // object
             renderStackInGUI(graphics, stack != null ? stack : blockStack, guiLeft + 5.0f, guiTop + 5.0f, 0.0f, 3.0f, null);
          }
          else if (entity != null) {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             int x = 30;
             int y = 80;
             float s = 1.0F;
@@ -220,12 +219,12 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
                s = 1.4f;
             }
             drawNpc(graphics, entity, x, y, s, 0, 0, entity instanceof LivingEntity ? 0 : 1);
-            matrixStack.translate(0.0f, 0.0f, 1.0f);
+            matrixStack.translate(0.0f, 0.0f);
             int color = 0xFF808080;
             if (BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()) == null) { color = 0xFFFF4040; }
             graphics.fill(guiLeft + 5, guiTop + 11, guiLeft + 55, guiTop + 97, color);
             graphics.fill(guiLeft + 6, guiTop + 12, guiLeft + 54, guiTop + 96, 0xFF000000);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

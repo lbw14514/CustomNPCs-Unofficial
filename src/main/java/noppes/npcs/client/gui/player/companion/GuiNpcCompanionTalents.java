@@ -153,13 +153,13 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
       @SuppressWarnings("all")
       public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          Minecraft mc = Minecraft.getInstance();
-         PoseStack matrixStack = graphics.pose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, resource);
          ItemStack item = talent.item;
          if (item.getItem() == null) { item = new ItemStack(Blocks.DIRT); }
 
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop();
          boolean hover = x < mouseX && x + 24 > mouseX && y < mouseY && y + 24 > mouseY;
@@ -168,10 +168,10 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
          graphics.pose().translate(0.0F, 0.0F);
          graphics.item(item, x + 4, y + 4);
          graphics.itemDecorations(mc.font, item, x + 4, y + 4);
-         matrixStack.translate(0.0F, 0.0F, 200.0F);
+         matrixStack.translate(0.0F, 0.0F);
          graphics.centeredText(mc.font, "" + role.getTalentLevel(talent), x + 20, y + 16, new Color(0xFFFFFF).getRGB());
          graphics.pose().popMatrix();
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

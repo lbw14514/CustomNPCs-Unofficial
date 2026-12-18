@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.blocks.custom.CustomChest;

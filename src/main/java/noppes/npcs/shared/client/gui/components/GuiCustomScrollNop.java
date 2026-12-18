@@ -187,15 +187,15 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       }
 
       // background
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (border != 0xFF000000) {
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          int w = width + 1;
          int h = height + 1;
          float step = customFont != null ? 0.5f : 1.0f;
-         matrixStack.translate(x - step, y - step, 0.0f);
+         matrixStack.translate(x - step, y - step);
          if (customFont != null) {
-            matrixStack.scale(0.5f, 0.5f, 0.5f);
+            matrixStack.scale(0.5f, 0.5f);
             w *= 2;
             h *= 2;
          }
@@ -203,7 +203,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          graphics.horizontalLine(0, w, h, border);
          graphics.verticalLine(0, 0, h, border);
          graphics.verticalLine(w, 0, h, border);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       if ((colorBackS >> 24 & 255) > 0 || (colorBackE >> 24 & 255) > 0) {
          graphics.fill(x, y, width + x, height + y, colorBackS);
@@ -218,10 +218,10 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       }
 
       // positions:
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       if (selectable) { hover = getMouseOver(mouseX, mouseY); }
       drawItems(graphics);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
 
       // scrolling pos
       if (scrollHeight < height - 2) {
@@ -278,7 +278,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       int xOffset = listHeight < height - 2 ? 0 : 10;
       int displayIndex = 0;
       int alpha = 255 << 24;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       for(int i = 0; i < list.size(); ++i) {
          if (!isSearched(list.get(i).getString())) { continue; }
          int left = x + 3;
@@ -305,11 +305,11 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          if (multipleSelection && selectedList.contains(i) ||
                  isSimpleSelect && hover == i ||
                  !multipleSelection && selected == i) {
-            matrixStack.pushPose();
-            matrixStack.translate(left - 2.0f, top - 3.0f, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(left - 2.0f, top - 3.0f);
             if (customFont != null) {
                int c = border != 0xFF000000 ? border : -1;
-               matrixStack.scale(0.5f, 0.5f, 0.5f);
+               matrixStack.scale(0.5f, 0.5f);
                r = (int) ((float) (r - left) * scaleX) + 1;
                int h = (int) (lineHeight * 2.0f * scaleY) + 2;
                graphics.fill(0, 3, r, h, (c & 0xFFFFFF) | 0x60000000);
@@ -324,7 +324,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
                graphics.horizontalLine(1, r - left + 2, 1, -1);
                graphics.horizontalLine(1, r - left + 2, lineHeight, -1);
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             GuiButtonNop.renderString(graphics, displayString, left, top, right, top + 10,
                     CustomNpcs.MainColor.getRGB() | alpha, true, EnumAlignText.LEFT, false, customFont);
          }
@@ -489,24 +489,24 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
 
    private void drawScrollBar(GuiGraphicsExtractor graphics, float gray) {
       LegacyRenderCompat.noop(0, resource);
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
-      matrixStack.translate(x + width - 10, y, 0.0f);
+      matrixStack.translate(x + width - 10, y);
       int h0 = height / 2;
       int h1 = height - h0;
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 10, h0, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(0), (float)(256 - h1), 10, h1, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
 
       h0 = (scrollHeight - 1) / 2;
       h1 = scrollHeight - h0;
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       matrixStack.translate(x + width - 9.0f, y + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
       LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    public boolean hasSelected() {
@@ -736,7 +736,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       int size = Math.min(list.size(), prefixes.size());
       if (size == 0) { return; }
       int displayIndex = 0;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       for (int i = 0; i < list.size() && i < prefixes.size(); ++i) {
          if (!isSearched(list.get(i).getString())) { continue; }
          ResourceData rd = prefixes.get(i);
@@ -744,13 +744,13 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          displayIndex++;
          if (rd == null || rd.resource == null || rd.width <= 0 || rd.height <= 0) { continue; }
          if (k < 4 || k + 12 >= height) { continue; }
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          if (rd.isOBJ()) {
-            matrixStack.translate(x + 5.0f + rd.tW, y + k + 3.0f + rd.tH, rd.tD);
+            matrixStack.translate(x + 5.0f + rd.tW, y + k + 3.0f + rd.tH);
             if (rd.rotateX != 0.0f) { matrixStack.mulPose(Axis.XP.rotationDegrees(rd.rotateX)); }
             if (rd.rotateY != 0.0f) { matrixStack.mulPose(Axis.YP.rotationDegrees(rd.rotateY)); }
             if (rd.rotateZ != 0.0f) { matrixStack.mulPose(Axis.ZP.rotationDegrees(rd.rotateZ)); }
-            matrixStack.scale(rd.scaleX, -rd.scaleY, rd.scaleZ);
+            matrixStack.scale(rd.scaleX, -rd.scaleY);
             if (rd.modelOBJ == null) { rd.modelOBJ = ModelBuffer.getParameterizedModel(rd.resource, rd.visibleMeshes, rd.materialTextures, true, 0); }
             ModelBuffer.render(rd.modelOBJ, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
          }
@@ -763,12 +763,12 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
             if (rd.scaleX != 0.0f || rd.scaleY != 0.0f) {
                scaleX *= rd.scaleX;
                scaleY *= rd.scaleY;
-               matrixStack.translate(12.0f * rd.scaleX, 6.0f * rd.scaleY, 0.0f);
+               matrixStack.translate(12.0f * rd.scaleX, 6.0f * rd.scaleY);
             }
-            matrixStack.scale(scaleX, scaleY, 1.0f);
+            matrixStack.scale(scaleX, scaleY);
             graphics.blit(RenderPipelines.GUI_TEXTURED, rd.resource, 0, 0, (float)(rd.u), (float)(rd.v), rd.width, rd.height, 256, 256);
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

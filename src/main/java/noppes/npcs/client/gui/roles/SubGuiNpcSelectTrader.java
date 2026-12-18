@@ -71,12 +71,12 @@ public class SubGuiNpcSelectTrader extends GuiNPCInterface implements IGuiData, 
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (background != null) { // add right
          graphics.setColor(1.0f, 1.0f, 1.0f, 1.0f);
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
-         matrixStack.translate(guiLeft, guiTop, 0.0f);
-         matrixStack.scale(bgScale, bgScale, bgScale);
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
+         matrixStack.translate(guiLeft, guiTop);
+         matrixStack.scale(bgScale, bgScale);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, imageWidth, 0, (float)(252), (float)(0), 4, imageHeight, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }

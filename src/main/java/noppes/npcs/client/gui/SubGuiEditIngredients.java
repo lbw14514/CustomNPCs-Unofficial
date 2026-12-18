@@ -36,14 +36,14 @@ public class SubGuiEditIngredients extends GuiBasic {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         hover = -1;
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft + 7.0f, guiTop + 16.0f, 0.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft + 7.0f, guiTop + 16.0f);
         for (int i = 0; i < 2; i++) {
             for (int j = 0; j < 9; j++) { graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, j * 18, i * 18, (float)(0), (float)(0), 18, 18, 256, 256); }
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
         for (int i = 0 ; i < stacks.length; i++) {
             if (stacks[i] == null || stacks[i].isEmpty()) { continue; }

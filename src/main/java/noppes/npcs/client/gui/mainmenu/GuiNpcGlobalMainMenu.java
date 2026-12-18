@@ -170,8 +170,8 @@ public class GuiNpcGlobalMainMenu extends GuiNPCInterface2 {
       if (buttonG != null && buttonG.isEnabled()) {
          // dialogs
          GuiButtonNop buttonD = getButton(4);
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          float[] p1 = new float[] { buttonG.getX(), buttonG.getY() + buttonG.getHeight() / 2.0f };
          if (buttonD != null) {
             boolean hovered = buttonG.isHoveredOrFocused() || buttonD.isHoveredOrFocused();
@@ -189,7 +189,7 @@ public class GuiNpcGlobalMainMenu extends GuiNPCInterface2 {
             UtilYDE.renderDot(graphics, p1, 0.5f, hovered, 0xAEB018);
             UtilYDE.renderSpline(graphics, p0, p1, hovered, false, 0xAEB018, 0.0f);
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

@@ -188,7 +188,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    public void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       LegacyRenderCompat.noop();
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       int w;
       int h = (250 - scrollHeight) / 2;
       String text;
@@ -211,12 +211,12 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, scrollWidth, imageHeight - h, (float)(214 - scrollWidth), (float)(256 - h), scrollWidth, h, 256, 256); // right
       // bar
       if (scrollMaxY > 0) {
-         matrixStack.pushPose();
-         matrixStack.translate(scrollWidth * 2 - 14, 4.0f, 0.0f);
-         matrixStack.scale(0.5f, 0.5f, 1.0f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(scrollWidth * 2 - 14, 4.0f);
+         matrixStack.scale(0.5f, 0.5f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, 0, (float)(236), (float)(0), 20, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, (imageHeight - 61) * 2, (float)(236), (float)(236), 20, 20, 256, 256);
-         matrixStack.scale(1.0f, 2.0f, 1.0f);
+         matrixStack.scale(1.0f, 2.0f);
          s = 10;
          h = (216 - scrollBHeight) / 2;
          for (int i = 0; i < scrollBMax; i++) {
@@ -226,7 +226,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          }
          h = 28;
          graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, s, (float)(236), (float)(236 - scrollHeight), 20, scrollHeight - h, 256, 256); // bar
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       // place of sale
       graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 4, imageHeight - 46, (float)(0), (float)(214), scrollWidth - 4, 42, 256, 256);
@@ -249,13 +249,13 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             graphics.blit(RenderPipelines.GUI_TEXTURED, HOVERS, x, invPosY - 24 - h, (float)(0), (float)(256 - h), 132, h, 256, 256);
             // bar
             if (hoverMaxY > 0) {
-               matrixStack.pushPose();
-               matrixStack.translate(x + 120.0f, y + 2, 0.0f);
-               matrixStack.scale(0.5f, 0.5f, 1.0f);
+               matrixStack.pushMatrix();
+               matrixStack.translate(x + 120.0f, y + 2);
+               matrixStack.scale(0.5f, 0.5f);
                graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, 0, (float)(236), (float)(0), 20, 20, 256, 256);
                graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, (hoverHeightMax - 14) * 2, (float)(236), (float)(236), 20, 20, 256, 256);
                if (hoverHeightMax > 24) {
-                  matrixStack.scale(1.0f, 2.0f, 1.0f);
+                  matrixStack.scale(1.0f, 2.0f);
                   s = 10;
                   h = (216 - hoverBHeight) / 2;
                   for (int i = 0; i < hoverBMax; i++) {
@@ -266,7 +266,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                   h = hoverHeightMax % 2 != 0 ? 9 : 10;
                   graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, s, (float)(236), (float)(236 - hoverHeight), 20, hoverHeight - h, 256, 256); // bar
                }
-               matrixStack.popPose();
+               matrixStack.popMatrix();
             }
          }
       }
@@ -325,22 +325,22 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       if (isMouseHover(mouseX, mouseY, imageWidth - w - 14, 0, w, 24)) {
          setHoverText(Component.translatable("market.hover.currency.1", marcet.money, CustomNpcs.displayCurrencies));
       }
-      matrixStack.pushPose();
-      matrixStack.translate(imageWidth - 15, 0, 1.0f);
-      matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
+      matrixStack.pushMatrix();
+      matrixStack.translate(imageWidth - 15, 0);
+      matrixStack.scale(0.0625f, 0.0625f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       // money
       int x = invPosX + 4;
       int y = invPosY + 9;
       text = Util.instance.getOldFormattedText(Component.translatable("questlog.rewardmoney", data.game.getTextMoney(), CustomNpcs.displayCurrencies));
       ClientProxy.Font.draw(graphics, text, x, y, CustomNpcs.MainColor.getRGB());
       w = ClientProxy.Font.width(text);
-      matrixStack.pushPose();
-      matrixStack.translate(x + w, y - 2.0f, 1.0f);
-      matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
+      matrixStack.pushMatrix();
+      matrixStack.translate(x + w, y - 2.0f);
+      matrixStack.scale(0.0625f, 0.0625f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       if (isMouseHover(mouseX, mouseY, x, y, w + 16, 16)) {
          setHoverText(Component.translatable("inventory.hover.currency").append(" " + data.game.getMoney()));
       } // hover money
@@ -349,32 +349,32 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       w = ClientProxy.Font.width(text);
       x = imageWidth - 18 - w;
       ClientProxy.Font.draw(graphics, text, x, y, CustomNpcs.MainColor.getRGB());
-      matrixStack.pushPose();
-      matrixStack.translate(x + w, y - 2.0f, 1.0f);
-      matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
+      matrixStack.pushMatrix();
+      matrixStack.translate(x + w, y - 2.0f);
+      matrixStack.scale(0.0625f, 0.0625f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       if (isMouseHover(mouseX, mouseY, x, y, w + 16, 16)) {
          setHoverText(Component.translatable("inventory.hover.donat").append(" " + data.game.getDonat()));
       } // hover donat
       // search icon
-      matrixStack.pushPose();
-      matrixStack.translate(5.0f, imageHeight - 25.0f, 0.0f);
-      matrixStack.scale(0.833333f, 0.833333f, 0.833333f);
+      matrixStack.pushMatrix();
+      matrixStack.translate(5.0f, imageHeight - 25.0f);
+      matrixStack.scale(0.833333f, 0.833333f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, 0, 0, (float)(0), (float)(216), 24, 24, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (marcet == null) { onClose(); return; }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (!hovers.isEmpty()) {
          int i = 0;
          int x = imageWidth - 152;
          int y;
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          graphics.enableScissor(x, 77, x + 128, 72 + hoverHeightMax);
          for (Component hover : hovers) {
             y = 77 + hoverY + i * (minecraft.font.lineHeight + 1);
@@ -383,30 +383,30 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             i++;
          }
          graphics.disableScissor();
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       LegacyRenderCompat.noop();
       if (scrollMaxY != 0) {
          float f0 = (float) -scrollY / (float) scrollMaxY * (float) (imageHeight - 81);
-         matrixStack.pushPose();
-         matrixStack.translate(scrollWidth * 2.0f - 14.5f, 4.0f + f0, 0.0f);
-         matrixStack.scale(0.5f, 0.5f, 0.5f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(scrollWidth * 2.0f - 14.5f, 4.0f + f0);
+         matrixStack.scale(0.5f, 0.5f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, 0, (float)(214), (float)(0), 22, 60, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       if (hoverMaxY != 0) {
          //isHovered = isMouseHover(mouseX, mouseY, imageWidth - 35, 76, 10, hoverHeightMax - 4);
          float f0 = (float) -hoverY / (float) hoverMaxY * (float) (hoverHeightMax - 20);
-         matrixStack.pushPose();
-         matrixStack.translate(imageWidth - 35.0f, 76.0f + f0, 0.0f);
-         matrixStack.scale(0.5f, 0.5f, 0.5f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(imageWidth - 35.0f, 76.0f + f0);
+         matrixStack.scale(0.5f, 0.5f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, 0, (float)(214), (float)(0), 22, 16, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, SCROLL, 0, 16, (float)(214), (float)(44), 22, 16, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       if (selectDealData != null && selectDealData.deal != null) {
-         matrixStack.pushPose();
-         matrixStack.translate(imageWidth - 89.0f, 49.0f, 50.0f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(imageWidth - 89.0f, 49.0f);
          if (rotateX == 0 && rotateZ == 0 && minecraft.level != null) {
             matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f));
             matrixStack.mulPose(Axis.YP.rotationDegrees((float) (System.currentTimeMillis() % 36000) / -20.0f));
@@ -416,20 +416,20 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             matrixStack.mulPose(Axis.ZP.rotationDegrees(rotateZ));
          }
          if (selectDealData.deal.isCase()) {
-            matrixStack.translate(-16.0f, -8.0f, 0.0f);
-            matrixStack.scale(32.0f, -32.0f, 32.0f);
+            matrixStack.translate(-16.0f, -8.0f);
+            matrixStack.scale(32.0f, -32.0f);
             ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
          }
          else {
             if (!selectDealData.deal.getProduct().isEmpty()) {
                ItemStack stack = selectDealData.deal.getProduct().getMCItemStack();
                matrixStack.mulPoseMatrix((new Matrix4f()).scaling(1.0F, -1.0F, 1.0F));
-               matrixStack.scale(32.0f, 32.0f, 32.0f);
+               matrixStack.scale(32.0f, 32.0f);
                BakedModel bakedmodel = minecraft.getItemRenderer().getModel(stack, minecraft.level, player, 0);
                minecraft.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, matrixStack, graphics.bufferSource(), 15728880, OverlayTexture.NO_OVERLAY, bakedmodel);
             }
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 
@@ -899,31 +899,31 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
          graphics.enableScissor(4, 15, parent.scrollWidth * 2, parent.imageHeight - 47);
 
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
-         matrixStack.translate(0, parent.scrollY, 0);
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
+         matrixStack.translate(0, parent.scrollY);
 
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          boolean isPrefabricated = txrW == 0;
          float scaleH = height / (float) txrH;
          float scaleW = isPrefabricated ? scaleH : width / (float) txrW;
-         matrixStack.scale(scaleW, scaleH, 1.0f);
-         matrixStack.translate(x / scaleW, y / scaleH, 0.0f);
+         matrixStack.scale(scaleW, scaleH);
+         matrixStack.translate(x / scaleW, y / scaleH);
          graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + getState(inTrade) * txrH), txrW, txrH, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
 
          // rarity color
          if (deal.getRarityColor() != 0) { graphics.fillGradient(x + 2, y + 2, x + width - 2, y + height - 2, 0x0, deal.getRarityColor() | 0x80000000); }
          // case obj model
          if (deal.isCase() && objCase != null) {
-            matrixStack.pushPose();
-            matrixStack.translate(x + 16.0f, y + 8.5f, 16.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(x + 16.0f, y + 8.5f);
             if ((System.currentTimeMillis() + rncd) % 10000 < 2000 || isHovered && isMouseHover(mouseX, mouseY, x + 1, y + parent.scrollY + 2, 32, 22)) {
                float i = (float) ((System.currentTimeMillis() + rncd) % 2000);
                if (!start) {
                   matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                   matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-                  matrixStack.scale(16.0f, -16.0f, 16.0f);
+                  matrixStack.scale(16.0f, -16.0f);
                   ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                   if (i >= 1980) { start = true; }
                }
@@ -936,31 +936,31 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                      else { rot = 0.033333f * i - 66.666666f; }
                      matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                      matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f + rot));
-                     matrixStack.scale(16.0f, -16.0f, 16.0f);
+                     matrixStack.scale(16.0f, -16.0f);
                      ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                   }
                   else {
                      matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                      matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-                     matrixStack.scale(16.0f, -16.0f, 16.0f);
+                     matrixStack.scale(16.0f, -16.0f);
                      ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                      if (i < 1500) { rot = 0.016667f * i; }
                      else if (i < 1900) { rot = 25.0f; }
                      else { rot = -0.25f * i + 500.0f; }
-                     matrixStack.pushPose();
+                     matrixStack.pushMatrix();
                      matrixStack.mulPose(Axis.ZP.rotationDegrees(rot));
                      ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-                     matrixStack.popPose();
+                     matrixStack.popMatrix();
                   }
                }
             }
             else {
                matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-               matrixStack.scale(16.0f, -16.0f, 16.0f);
+               matrixStack.scale(16.0f, -16.0f);
                ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
          }
          if (renderStack != null && !renderStack.isEmpty()) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, x + 6, y + 2, (float)(0), (float)(getState(true) * 24), 24, 24, 256, 256);
@@ -1012,11 +1012,11 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             if (mt != 0) {
                x -= mw;
                graphics.text(mc.font, mt == 1 ? money : donat, x, y, CustomNpcs.MainColor.getRGB() | 0xFF000000);
-               matrixStack.pushPose();
-               matrixStack.translate(x + mw - 2, y - 4, 0.0f);
-               matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
+               matrixStack.pushMatrix();
+               matrixStack.translate(x + mw - 2, y - 4);
+               matrixStack.scale(0.0625f, 0.0625f);
                graphics.blit(RenderPipelines.GUI_TEXTURED, mt == 1 ? GuiBasic.MONEY : GuiBasic.DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-               matrixStack.popPose();
+               matrixStack.popMatrix();
                if (isHovered && isMouseHover(mouseX, mouseY, x, y + parent.scrollY, mw + 14, 10)) {
                   hoverText.clear();
                   hoverText.addAll(hoverPrise);
@@ -1030,20 +1030,20 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                if (width - 34 < mw) { sc = (width - 34.0f) / (float) mw; }
                float s = 0.666666f * sc;
                // slots
-               matrixStack.pushPose();
+               matrixStack.pushMatrix();
                matrixStack.translate(getX() + width - 2 - mw * sc, getY() + height - 2.0f - 16.0f * sc, 0.0f);
-               matrixStack.scale(s, s, s);
+               matrixStack.scale(s, s);
                for (int i = 0; i < size; i++) {
                   graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, i * 24, 0, (float)(0), (float)(0), 24, 24, 256, 256);
                }
-               matrixStack.popPose();
+               matrixStack.popMatrix();
                s = 0.875f * sc;
                // stacks
-               matrixStack.pushPose();
+               matrixStack.pushMatrix();
                x = (int) (getX() + width - 1 - mw * sc);
                y = (int) (getY() + height - 1.0f - 16.0f * sc);
-               matrixStack.translate(x, y, 0.0f);
-               matrixStack.scale(s, s, s);
+               matrixStack.translate(x, y);
+               matrixStack.scale(s, s);
                int i = 0;
                List<Component> hovers;
                for (ItemStack stack : dm.buyItems.keySet()) {
@@ -1060,18 +1060,18 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                   }
                   i++;
                }
-               matrixStack.popPose();
+               matrixStack.popMatrix();
             }
          }
          // name
-         matrixStack.popPose();
+         matrixStack.popMatrix();
 
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          x = getX() + 36;
          y = getY() + 2 + parent.scrollY;
          renderString(graphics, getMessage(), x, y, x + width - 39 - mw, y + 10,
                  CustomNpcs.MainColor.getRGB() | 0xFF000000, showShadow, EnumAlignText.LEFT, false, customFont);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
 
          graphics.disableScissor();
       }
@@ -1172,7 +1172,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          hoverL = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + 20 && mouseY < getY() + height;
          hoverR = !hoverL && mouseX >= getX() + width - 19 && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-         PoseStack matrixStack = graphics.pose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
          boolean lmb = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
          int stateL = !active ? 40 : hoverL ? (display.length > 1 ? lmb ? 40 : 20 : 0) : 0;
@@ -1181,14 +1181,14 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          int wl = (width - 38) / 2;
          int wr = width - 39 - wl;
 
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          matrixStack.translate(getX(), getY(), 0.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 0, 0, (float)(0), (float)(txrY + stateL), 19, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, width - 20, 0, (float)(256 - 19), (float)(txrY + stateR), 19, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 19, 0, (float)(19), (float)(txrY + state), wl, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 19 + wl, 0, (float)(236 - wr), (float)(txrY + state), wr, 20, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
 
          Component mes = getMessage();
          if (isHovered) { mes = MutableComponent.create(mes.getContents()).withStyle(ChatFormatting.UNDERLINE); }

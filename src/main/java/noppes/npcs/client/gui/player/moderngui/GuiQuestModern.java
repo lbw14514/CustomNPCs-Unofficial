@@ -120,17 +120,17 @@ public class GuiQuestModern
         int gap = Math.max(16, Math.min((int)(2.6f * (float)lineCount), 32));
         int textPartHeight = 26 + lineCount * ClientProxy.Font.height(null) + 2 * gap;
 
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(0.0F, 0.5F, 2000.0F);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(0.0F, 0.5F);
         graphics.fillGradient(0, height - textPartHeight, width, height, 0x99000000, 0x99000000);
         drawLine(graphics, 23, height - textPartHeight + 23, width - 23);
 
-        matrixStack.scale(1.5f, 1.5f, 1.0f);
+        matrixStack.scale(1.5f, 1.5f);
         graphics.text(font, npc.getDisplayName(), 31, (int)((double)(height - textPartHeight + 5) / 1.5), -1);
-        matrixStack.scale(0.6666667f, 0.6666667f, 1.0f);
+        matrixStack.scale(0.6666667f, 0.6666667f);
         drawTextBlock(graphics, takeQuestString, (width - textBlockWidth) / 2, height - textPartHeight + 23 + 3 + gap, textBlockWidth, -1);
-        matrixStack.scale(wScale, wScale, wScale);
+        matrixStack.scale(wScale, wScale);
 
         StringBuilder objectiveString = new StringBuilder();
         for (IQuestObjective objective : quest.questInterface.getObjectives(player)) {
@@ -158,9 +158,9 @@ public class GuiQuestModern
         int topToFactionBottom = topToExpBottom + facIDs.size() * 15;
         int questBlockHeight = topToFactionBottom + 28;
         graphics.fillGradient(675, 40, 935, questBlockHeight, 0xBB000000, -0xBB000000);
-        matrixStack.scale(1.5f, 1.5f, 1.0f);
+        matrixStack.scale(1.5f, 1.5f);
         graphics.text(font, Component.translatable(quest.getName()), 461, 33, -1);
-        matrixStack.scale(0.6666667f, 0.6666667f, 1.0f);
+        matrixStack.scale(0.6666667f, 0.6666667f);
         drawLine(graphics, 686, 66, 924);
 
         drawTextBlock(graphics, quest.logText, 715, 80, 180, 0xB8B8B8);
@@ -207,7 +207,7 @@ public class GuiQuestModern
         graphics.text(font, reject, 759 - ClientProxy.Font.width(reject) / 2, topToFactionBottom + 6, -1);
         Component accept = Component.translatable("questgui.accept");
         graphics.text(font, accept, 853 - ClientProxy.Font.width(accept) / 2, topToFactionBottom + 6, -1);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override

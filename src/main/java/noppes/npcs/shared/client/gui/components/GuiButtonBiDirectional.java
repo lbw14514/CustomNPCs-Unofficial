@@ -41,17 +41,17 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
       hoverL = isHovered && mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width / 2 && mouseY < getY() + height;
       hoverR = isHovered && !hoverL;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop(0, resource);
       matrixStack.translate(getX(), getY(), 0.0f);
       float scale = (float) height / 20.0f;
-      matrixStack.scale(1.0f, scale, 1.0f);
+      matrixStack.scale(1.0f, scale);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(hoverL ? 40 : 20), 11, 20, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, width - 11, 0, (float)(11), (float)((!isHovered || hoverL) && !hoverR ? 20 : 40), 11, 20, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
 
       int color = 0xFF000000;
       graphics.horizontalLine(getX() + 11, getX() + width - 12, getY(), color);

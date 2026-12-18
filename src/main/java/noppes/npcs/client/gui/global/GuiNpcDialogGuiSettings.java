@@ -139,24 +139,24 @@ public class GuiNpcDialogGuiSettings
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         // window:
         int x = guiLeft + 199;
         int y = guiTop + 7;
-        matrixStack.translate(x, y, 1.0f);
-        matrixStack.scale(0.5f, 0.5f, 0.5f);
+        matrixStack.translate(x, y);
+        matrixStack.scale(0.5f, 0.5f);
         graphics.fillGradient(-1, -1, 428, 241, 0xFF404040, 0xFF404040);
         graphics.enableScissor(x, y, x + 213, y + 120);
         // background
         graphics.fillGradient(0, 0, 427, 240, 0xFFC6C6C6, 0xFFC6C6C6);
         if (screenID > -1 && screenID < 3) {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-            matrixStack.scale(1.66796875f, 0.9375f, 1.0f);
+            matrixStack.scale(1.66796875f, 0.9375f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resources[screenID], 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         // dialog gui:
         // background
@@ -164,17 +164,17 @@ public class GuiNpcDialogGuiSettings
         int hType = guiSettings.getShowVerticalLines();
         int blurringLine = (int) (guiSettings.dialogWidth * guiSettings.getBlurringLine());
         if (guiSettings.backTexture != null) {
-            matrixStack.pushPose();
-            matrixStack.scale(1.66796875f, 0.9375f, 1.0f);
+            matrixStack.pushMatrix();
+            matrixStack.scale(1.66796875f, 0.9375f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.backTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         if (guiSettings.windowTexture != null) {
-            matrixStack.pushPose();
-            matrixStack.translate(guiSettings.guiLeft, 0.0f, 0.0f);
-            matrixStack.scale(guiSettings.dialogWidth / 427.0f * 1.66796875f, 0.9375f, 1.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiSettings.guiLeft, 0.0f);
+            matrixStack.scale(guiSettings.dialogWidth / 427.0f * 1.66796875f, 0.9375f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.windowTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         switch (guiSettings.getType()) {
             case 0: {
@@ -293,29 +293,29 @@ public class GuiNpcDialogGuiSettings
         graphics.fill(guiSettings.guiRight - 11, dialogHeight + 1, guiSettings.guiRight - 1, dialogHeight + 35, guiSettings.sliderColor);
         // text
         x = 1 + guiSettings.guiLeft / 2;
-        matrixStack.pushPose();
-        matrixStack.scale(2.0f, 2.0f, 1.0f);
+        matrixStack.pushMatrix();
+        matrixStack.scale(2.0f, 2.0f);
         graphics.text(font, getTempLine("Noppes: Dialog text"), x, 1, 0xE0E0E0);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
-        matrixStack.pushPose();
-        matrixStack.scale(2.0f, 2.0f, 1.0f);
+        matrixStack.pushMatrix();
+        matrixStack.scale(2.0f, 2.0f);
         y = 2 + dialogHeight / 2;
         graphics.text(font, getTempLine("  -> 1 Option"), x, y, 0xE0E0E0);
         graphics.text(font, getTempLine("    * 2 Option"), x, y += 12, 0xE0E0E0);
         graphics.text(font, getTempLine("    * 2 Option"), x, y + 12, 0xE0E0E0);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
-        matrixStack.popPose(); // <- line 144
+        matrixStack.popMatrix(); // <- line 144
         // NPC
         if (!hasSubGui() && guiSettings.showNPC && dialogNpc != null) {
-            matrixStack.pushPose();
-            matrixStack.translate(0.0f, 0.0f, 200.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(0.0f, 0.0f);
             drawNpc(graphics, dialogNpc,
                     199 + ((guiSettings.guiLeft + guiSettings.npcPosX) / 2), 7 + ((guiSettings.npcPosY) / 2),
                     guiSettings.getNpcScale() / 2.0f, guiSettings.getType() == 2 || (guiSettings.getType() == 1 && !guiSettings.npcInLeft) ? 40 : -40,
                     -15, 3);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         graphics.disableScissor();
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);

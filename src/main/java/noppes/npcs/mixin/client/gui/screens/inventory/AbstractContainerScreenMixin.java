@@ -115,16 +115,16 @@ public class AbstractContainerScreenMixin {
                 if (nbt.contains("type")) { type = nbt.getIntOr("type", 0) % NPCS$RARITY_LOCATIONS.length; }
             }
             if (color != null) {
-                PoseStack matrixStack = graphics.pose();
-                matrixStack.pushPose();
+                org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+                matrixStack.pushMatrix();
                 LegacyRenderCompat.noop();
-                matrixStack.translate(slotIn.x, slotIn.y, 1.0F);
-                matrixStack.scale(0.0625f, 0.0625f, 0.0625f);
+                matrixStack.translate(slotIn.x, slotIn.y);
+                matrixStack.scale(0.0625f, 0.0625f);
                 LegacyRenderCompat.noop(color[0], color[1], color[2], color[3]);
                 GuiNpcUtil.drawTexturedModalRect(graphics, NPCS$RARITY_LOCATIONS[type], 0, 0, 256, 256, 256.0f);
                 LegacyRenderCompat.noop();
                 LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-                matrixStack.popPose();
+                matrixStack.popMatrix();
             }
         }
     }

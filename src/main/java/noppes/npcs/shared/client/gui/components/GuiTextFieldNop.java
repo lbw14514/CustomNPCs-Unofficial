@@ -254,11 +254,11 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       String suggestion = ((IEditBoxMixin) this).getSuggestion();
       String value = getValue();
       int color;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (customFont != null) {
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          matrixStack.translate(getX(), getY(), 0.0f);
-         matrixStack.scale(0.5f, 0.5f, 0.5f);
+         matrixStack.scale(0.5f, 0.5f);
          if (bordered) {
             color = (isFocused() ? (new Color(0xFFFFFF).getRGB() & 0xFFFFFF) :
                     (new Color(0xA0A0A0).getRGB() & 0xFFFFFF))  | alpha;
@@ -266,7 +266,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
             graphics.fill(1, 1, width * 2 - 1, height * 2 - 1,
                     (new Color(0x000000).getRGB() & 0xFFFFFF)  | alpha);
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       else if (bordered) {
          color = (isFocused() ? (new Color(0xFFFFFF).getRGB() & 0xFFFFFF) :

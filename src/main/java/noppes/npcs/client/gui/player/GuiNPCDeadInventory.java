@@ -49,7 +49,7 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         if (npc.isAlive()) { onClose(); }
         else {
-            PoseStack matrixPose = graphics.pose();
+            org.joml.Matrix3x2fStack matrixPose = graphics.pose();
             int size = menu.size - 1;
             matrixPose.pushPose();
             matrixPose.translate(guiLeft, guiTop + 20, 0.0f);

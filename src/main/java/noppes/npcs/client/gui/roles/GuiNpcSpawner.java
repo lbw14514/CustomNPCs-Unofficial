@@ -327,8 +327,8 @@ public class GuiNpcSpawner extends GuiNPCInterface2
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui()) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          if (select != null && minecraft.level != null) {
             int rot;
             int cursor;
@@ -341,12 +341,12 @@ public class GuiNpcSpawner extends GuiNPCInterface2
             }
             drawNpc(graphics, select, 385, 92, 1.0f, rot, 0, cursor);
          }
-         matrixStack.translate(0.0f, 0.0f, 1.0f);
+         matrixStack.translate(0.0f, 0.0f);
          graphics.verticalLine(guiLeft + 178, guiTop + 4, guiTop + imageHeight + 12, 0xFF404040);
          graphics.verticalLine(guiLeft + 353, guiTop + 4, guiTop + imageHeight + 12, 0xFF404040);
          graphics.fill(guiLeft + 355, guiTop + 13, guiLeft + 416, guiTop + 99, 0xFF808080);
          graphics.fill(guiLeft + 356, guiTop + 14, guiLeft + 415, guiTop + 98, 0xFF000000);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }

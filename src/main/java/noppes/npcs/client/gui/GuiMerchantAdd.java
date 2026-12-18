@@ -94,10 +94,10 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       if (minecraft.level == null) { return; }
       int x = minecraft.getWindow().getGuiScaledWidth() / 2;
       int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       graphics.centeredText(minecraft.font, Component.translatable("gui.wait"), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, x + GuiBasic.getPosX.apply(pos_0) - 1, y + GuiBasic.getPosY.apply(pos_0) - 1, (float)(0), (float)(12), 6, 6, 256, 256);
       int pos_1 = pos_0 - 1;
@@ -106,7 +106,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
       int pos_2 = pos_0 - 2;
       if (pos_2 < 0) { pos_2 += 8; }
       graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, x + GuiBasic.getPosX.apply(pos_2) + 1, y + GuiBasic.getPosY.apply(pos_2) + 1, (float)(11), (float)(12), 4, 4, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override

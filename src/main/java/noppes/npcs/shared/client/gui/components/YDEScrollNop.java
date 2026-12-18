@@ -104,12 +104,12 @@ public class YDEScrollNop extends GuiBasic
         if (isVisible()) {
             isHovered = isMouseOver(mouseX, mouseY);
             // background
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
             int w = width + 1;
             int h = height + 1;
-            matrixStack.translate(guiLeft - 0.5f, guiTop - 0.5f, 0.0f);
-            matrixStack.scale(0.5f, 0.5f, 0.5f);
+            matrixStack.translate(guiLeft - 0.5f, guiTop - 0.5f);
+            matrixStack.scale(0.5f, 0.5f);
             w *= 2;
             h *= 2;
             int color = (isHovered ? YDEController.backHoverColor : YDEController.backColor) & 0xFFFFFF | 0x40000000;
@@ -125,7 +125,7 @@ public class YDEScrollNop extends GuiBasic
                 graphics.horizontalLine(0, w, 0, color);
                 graphics.horizontalLine(0, w, 4, color);
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
 
             // draw scrolling
             double xPos = mouseX - guiLeft;
@@ -133,7 +133,7 @@ public class YDEScrollNop extends GuiBasic
             drawHorizontalScrollBar(graphics, isScrollingX ? 0.5f : xPos >= 1 && xPos < width - 11 && yPos >= height - 10 && yPos < height - 1 ? 0.75f : 1.0f);
             drawVerticalScrollBar(graphics, isScrollingY ? 0.5f : xPos >= width - 10 && xPos < width - 1 && yPos >= tabHeight && yPos < height + tabHeight - 10 ? 0.75f : 1.0f);
 
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             int minX = guiLeft;
             int minY = guiTop + tabHeight;
             int maxX = minX + width - 11;
@@ -150,12 +150,12 @@ public class YDEScrollNop extends GuiBasic
             graphics.enableScissor((int) (minX * scale), (int) (minY * scale), (int) (maxX * scale), (int) (maxY * scale));
 
             // positions:
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             wrapper.subgui = null;
             wrapper.graphics = graphics;
             wrapper.mouseX = mouseX;
             wrapper.mouseY = mouseY;
-            matrixStack.translate(-scrollX, tabHeight + 1 - scrollY, 0.0f);
+            matrixStack.translate(-scrollX, tabHeight + 1 - scrollY);
             int x, y;
             for (IComponentGui component : new ArrayList<>(wrapper.components)) {
                 if (!(component instanceof GuiMenuTopButton) &&
@@ -186,10 +186,10 @@ public class YDEScrollNop extends GuiBasic
                     renderable.extractRenderState(graphics, mX, mY, partialTicks);
                 }
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
 
             graphics.disableScissor();
-            matrixStack.popPose();
+            matrixStack.popMatrix();
 
             // scrolling pos
             if (maxScrollX != 0 && isScrollingX && ((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() != 0) { isScrollingX = false; }
@@ -411,12 +411,12 @@ public class YDEScrollNop extends GuiBasic
 
     private void drawHorizontalScrollBar(GuiGraphicsExtractor graphics, float gray) {
         LegacyRenderCompat.noop(0, resource);
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
-        matrixStack.translate(guiLeft + 1.0f, guiTop + height - 10.0f, 0.0f);
-        matrixStack.scale(0.5f, 0.5f, 0.5f);
+        matrixStack.translate(guiLeft + 1.0f, guiTop + height - 10.0f);
+        matrixStack.scale(0.5f, 0.5f);
 
         int barWidth = (width - 12) * 2;
         int maxCeil = (int) Math.ceil(barWidth / 256.0f);
@@ -430,7 +430,7 @@ public class YDEScrollNop extends GuiBasic
         if (maxScrollX > 0) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, barWidth + 2, 0, (float)(200), (float)(maxScrollY > 0 ? 80 : 100), 20, 20, 256, 256);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
         if (maxScrollX > 0) {
             int trackWidth = width - 14;
@@ -438,26 +438,26 @@ public class YDEScrollNop extends GuiBasic
             int thumbWidth = Math.max(20, (int) (trackWidth - maxScrollX));
             int thumbX = (int) (scrollRatio * (trackWidth - thumbWidth));
 
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + 2.0f + thumbX, guiTop + height - 9.0f, 0.0f);
-            matrixStack.scale(0.5f, 0.5f, 0.5f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft + 2.0f + thumbX, guiTop + height - 9.0f);
+            matrixStack.scale(0.5f, 0.5f);
             LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
 
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(240), thumbWidth, 16, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, thumbWidth, 0, (float)(220 - thumbWidth), (float)(240), thumbWidth, 16, 256, 256);
 
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
     }
 
     private void drawVerticalScrollBar(GuiGraphicsExtractor graphics, float gray) {
         LegacyRenderCompat.noop(0, resource);
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
-        matrixStack.translate(guiLeft + width - 10.0f, guiTop + tabHeight, 0.0f);
-        matrixStack.scale(0.5f, 0.5f, 0.5f);
+        matrixStack.translate(guiLeft + width - 10.0f, guiTop + tabHeight);
+        matrixStack.scale(0.5f, 0.5f);
 
         int barHeight = (height - tabHeight - 11) * 2;
         int maxRow = (int) Math.ceil(barHeight / 256.0f);
@@ -472,7 +472,7 @@ public class YDEScrollNop extends GuiBasic
         if (maxScrollX <= 0 && maxScrollY > 0) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, barHeight + 2, (float)(200), (float)(120), 20, 20, 256, 256);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
         if (maxScrollY > 0) {
             int trackHeight = height - tabHeight - 13;
@@ -481,15 +481,15 @@ public class YDEScrollNop extends GuiBasic
             int thumbHeight = Math.max(20, (int) (trackHeight - maxScrollY));
             int thumbY = (int) (scrollRatio * (trackHeight - thumbHeight));
 
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + width - 9.0f, guiTop + tabHeight + 1.0f + thumbY, 0.0f);
-            matrixStack.scale(0.5f, 0.5f, 0.5f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft + width - 9.0f, guiTop + tabHeight + 1.0f + thumbY);
+            matrixStack.scale(0.5f, 0.5f);
             LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
 
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(240), (float)(0), 16, thumbHeight, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, thumbHeight, (float)(240), (float)(256 - thumbHeight), 16, thumbHeight, 256, 256);
 
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
     }
 

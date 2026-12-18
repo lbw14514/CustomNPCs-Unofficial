@@ -78,8 +78,8 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       matrixStack.translate((float)getX(), (float)getY(), (float) id * 0.01F);
       int i;
       if (component.getTexture().equals("textures/gui/widgets.png")) { i = !active ? 0 : (isHovered ? 2 : 1); }
@@ -93,7 +93,7 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
                  (float) getY() + ((float)height - 16.0F) / 2.0F + 1.0F,
                  -180.0F, 1.0f, null);
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    public void renderLabel(GuiGraphicsExtractor graphics) {

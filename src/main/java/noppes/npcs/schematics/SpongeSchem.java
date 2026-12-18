@@ -25,7 +25,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.api.IPos;

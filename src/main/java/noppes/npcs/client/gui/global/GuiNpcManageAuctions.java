@@ -349,31 +349,31 @@ public class GuiNpcManageAuctions extends GuiNPCInterface2
             Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + type + ".png");
             Identifier st = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/inventory_" + type + ".png");
             // background
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
-            matrixStack.translate(scrollForbiddenItems.x, guiTop + imageHeight - 58, 0);
-            matrixStack.scale(0.5f, 0.5f, 0.5f);
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
+            matrixStack.translate(scrollForbiddenItems.x, guiTop + imageHeight - 58);
+            matrixStack.scale(0.5f, 0.5f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 0, 0, (float)(0), (float)(0), 143, 70, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 0, 70, (float)(0), (float)(186), 143, 70, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 143, 0, (float)(113), (float)(0), 143, 70, 256, 256);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bg, 143, 70, (float)(113), (float)(186), 143, 70, 256, 256);
             // inventory
-                matrixStack.pushPose();
-                matrixStack.translate(5.0f, 5.0f, 0);
-                matrixStack.scale(1.25f, 1.25f, 1.25f);
+                matrixStack.pushMatrix();
+                matrixStack.translate(5.0f, 5.0f);
+                matrixStack.scale(1.25f, 1.25f);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, st, 0, 0, (float)(0), (float)(0), 164, 78, 256, 256);
-                matrixStack.popPose();
+                matrixStack.popMatrix();
 
             // buttons
-                matrixStack.pushPose();
-                matrixStack.translate(110, 106, 0);
+                matrixStack.pushMatrix();
+                matrixStack.translate(110, 106);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 0, 0, (float)(0), (float)(112), 40, 28, 256, 256);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 40, 0, (float)(88), (float)(112), 40, 28, 256, 256);
-                matrixStack.translate(90, 0, 0);
+                matrixStack.translate(90, 0);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 0, 0, (float)(128), (float)(112), 40, 28, 256, 256);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, bt, 40, 0, (float)(216), (float)(112), 40, 28, 256, 256);
-                matrixStack.popPose();
-            matrixStack.popPose();
+                matrixStack.popMatrix();
+            matrixStack.popMatrix();
 
             if (isMouseHover(wrapper.mouseX, wrapper.mouseY, scrollForbiddenItems.x, guiTop + imageHeight - 58, 143, 70)) {
                 setHoverText("auction.manage.hover.gui.variant");

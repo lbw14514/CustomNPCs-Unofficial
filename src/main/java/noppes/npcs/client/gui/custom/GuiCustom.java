@@ -74,13 +74,13 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       hoverText.clear();
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       extractBackground(graphics, mouseX, mouseY, partialTicks);
       PoseStack posestack = RenderSystem.getModelViewStack();
       posestack.pushPose();
       posestack.translate((float) getGuiLeft(), (float) getGuiTop(), 0.0F);
       LegacyRenderCompat.noop();
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       if (background != null) { background.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
       components.extractRenderState(graphics,  - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
       scrollingPanel.extractRenderState(graphics,  - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
@@ -91,15 +91,15 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       LegacyRenderCompat.noop();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (subgui == null) { renderTooltip(graphics, mouseX, mouseY); }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       if (subgui != null) {
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          posestack.pushPose();
          posestack.translate(0.0F, 0.0F, 40.0F);
          LegacyRenderCompat.noop();
-         matrixStack.translate(0.0F, 0.0F, 40.0F);
+         matrixStack.translate(0.0F, 0.0F);
          subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
          posestack.popPose();
          LegacyRenderCompat.noop();
       }

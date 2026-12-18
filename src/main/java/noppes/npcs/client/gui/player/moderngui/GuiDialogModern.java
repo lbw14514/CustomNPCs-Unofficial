@@ -94,18 +94,18 @@ public class GuiDialogModern
         int gap = Math.max(16, Math.min((int)(2.6f * (float)lineCount), 32));
         int textPartHeight = 26 + lineCount * ClientProxy.Font.height(null) + 2 * gap;
 
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(0.0, 0.5, 2000.0D);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(0.0, 0.5);
         graphics.fillGradient(0, height - textPartHeight, width, height, 0x99000000, 0x99000000);
         drawLine(graphics, 23, height - textPartHeight + 23, width - 23);
 
-        matrixStack.scale(1.5f, 1.5f, 1.0f);
+        matrixStack.scale(1.5f, 1.5f);
         graphics.text(font, npc.getDisplayName(), 31, (int)((double)(height - textPartHeight + 5) / 1.5), -1);
-        matrixStack.scale(0.6666667f, 0.6666667f, 1.0f);
+        matrixStack.scale(0.6666667f, 0.6666667f);
         drawTextBlock(graphics, dialog.text, (width - textBlockWidth) / 2, height - textPartHeight + 23 + 3 + gap, textBlockWidth);
         selected = -1;
-        matrixStack.scale(wScale, wScale, wScale);
+        matrixStack.scale(wScale, wScale);
 
         int accumulatedHeight = 0;
         for (int i = 0; i < options.size(); ++i) {
@@ -133,7 +133,7 @@ public class GuiDialogModern
             }
             accumulatedHeight += 19 + lineOffset;
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override

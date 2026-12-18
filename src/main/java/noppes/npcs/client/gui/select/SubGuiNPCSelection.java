@@ -44,15 +44,15 @@ public class SubGuiNPCSelection
         if (!hasSubGui()) {
             int u = guiLeft + 182;
             int v = guiTop + 40;
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
             if (selectEntity != null) {
                 drawNpc(graphics, selectEntity, u - guiLeft + 30, v - guiTop + 70, 1.0f, (int) (3 * player.level().getGameTime() % 360), 0, 1);
             }
-            matrixStack.translate(0.0f, 0.0f, 1.0f);
+            matrixStack.translate(0.0f, 0.0f);
             graphics.fill(u - 1, v - 1, u + 60, v + 85, 0xFF808080);
             graphics.fill(u, v, u + 59, v + 84, 0xFF000000);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }

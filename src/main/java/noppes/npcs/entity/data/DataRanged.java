@@ -5,7 +5,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.api.entity.data.INPCRanged;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.shared.client.gui.util.NoppesStringUtils;

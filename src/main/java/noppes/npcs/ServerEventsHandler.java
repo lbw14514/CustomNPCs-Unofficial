@@ -31,7 +31,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent.StopTracking;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.api.wrapper.ItemStackWrapper;
 import noppes.npcs.api.wrapper.WrapperEntityData;
 import noppes.npcs.client.gui.util.quests.QuestObjective;

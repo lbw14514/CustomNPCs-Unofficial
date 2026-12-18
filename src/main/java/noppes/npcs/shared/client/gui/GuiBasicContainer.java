@@ -370,10 +370,10 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    @Override
    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       if (background != null) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          matrixStack.translate((float)guiLeft, (float)guiTop, 0.0F);
-         matrixStack.scale(bgScale, bgScale, bgScale);
+         matrixStack.scale(bgScale, bgScale);
          if (widthTexture != 0 && heightTexture != 0) {
             int maxRow = ValueUtil.correctInt((int) Math.ceil((float) imageHeight / (float) (heightTexture - 2 * borderTexture)), 2, 10);
             int maxCol = ValueUtil.correctInt((int) Math.ceil((float) imageWidth / (float) (widthTexture - 2 * borderTexture)), 2, 10);
@@ -400,7 +400,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          else {
             graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 
@@ -611,9 +611,9 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       if (minecraft.level != null) {
          int x = minecraft.getWindow().getGuiScaledWidth() / 2;
          int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
-         matrixStack.translate(0.0f, 0.0f, 150.0f);
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
+         matrixStack.translate(0.0f, 0.0f);
          graphics.centeredText(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
          int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, x + GuiBasic.getPosX.apply(pos_0) - 1, y + GuiBasic.getPosY.apply(pos_0) - 1, (float)(0), (float)(12), 6, 6, 256, 256);
@@ -623,7 +623,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          int pos_2 = pos_0 - 2;
          if (pos_2 < 0) { pos_2 += 8; }
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, x + GuiBasic.getPosX.apply(pos_2) + 1, y + GuiBasic.getPosY.apply(pos_2) + 1, (float)(11), (float)(12), 4, 4, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

@@ -64,15 +64,15 @@ public class CustomGuiScroll
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       mouseInList = false;
       if (!visible) { return; }
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       matrixStack.translate(0.0F, 0.0F, (float) id * 0.01F);
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (mouseInList && component.hasHoverText() && !hoverText.isEmpty()) {
          if (parent instanceof GuiCustom gui) { gui.setHoverText(component.getHoverTextList()); }
          if (parent instanceof GuiCreationNewParts parts && parts.listener != null) { parts.listener.setHoverText(component.getHoverTextList()); }
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override

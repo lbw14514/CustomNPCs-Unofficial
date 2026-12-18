@@ -60,11 +60,11 @@ public class CustomGuiTextField extends GuiTextFieldNop implements IComponentCus
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseX < getX() + width && mouseY >= getY() && mouseY < getY() + height;
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       matrixStack.translate(0.0F, 0.0F, (float) id * 0.01F);
       super.renderWidget(graphics, mouseX, mouseY, partialTicks);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override

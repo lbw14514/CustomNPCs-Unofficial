@@ -30,14 +30,14 @@ public class GuiEntityInventory extends GuiBasicContainer<ContainerEntityInvento
     @Override
     protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
         super.renderBg(graphics, partialTicks, mouseX, mouseY);
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         for (int slotId = 0; slotId < 6; ++slotId) {
             Slot slot = menu.getSlot(slotId);
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, guiLeft + slot.x - 1, guiTop + slot.y - 1, (float)(0), (float)(0), 18, 18, 256, 256);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override

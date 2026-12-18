@@ -224,15 +224,15 @@ public class SubGuiNpcQuestTypeItem
               Component.translatable("quest.title." + (task.getEnumType() == EnumQuestTask.ITEM ? "item" : "craft")),
               guiLeft + imageWidth / 2, guiTop - 12, 0xFFFFFFFF);
       if (background != null) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);
-         matrixStack.scale(bgScale, bgScale, bgScale);
+         matrixStack.scale(bgScale, bgScale);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth - 4, imageHeight, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, imageWidth - 4, 0, (float)(252), (float)(0), 4, imageHeight, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, slot.x - 1, slot.y - 1, (float)(7), (float)(112), 18, 18, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

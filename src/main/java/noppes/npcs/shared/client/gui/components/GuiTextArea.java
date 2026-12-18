@@ -95,12 +95,12 @@ public class GuiTextArea
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // background
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       matrixStack.translate(getX() - 1, getY() - 1, 0.0f);
       if (isYDE) {
-         matrixStack.scale(0.5f, 0.5f, 0.5f);
+         matrixStack.scale(0.5f, 0.5f);
          graphics.fill(0, 0, width * 2 + 2, height * 2 + 2, 0xFFA0A0A0);
          graphics.fill(1, 1, width * 2 + 1, height * 2 + 1, 0xFF000000);
       }
@@ -108,7 +108,7 @@ public class GuiTextArea
          graphics.fill(0, 0, width + 2, height + 2, 0xFFA0A0A0);
          graphics.fill(0, 0, width + 1, height + 1, 0xFF000000);
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       container.visibleLines = height / container.lineHeight;
       int startBracket;
       if (clicked) {

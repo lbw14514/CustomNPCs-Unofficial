@@ -98,17 +98,17 @@ public class SubGuiEditText extends GuiBasic implements ITextfieldListener {
          }
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
-      matrixStack.translate(guiLeft, guiTop, 0.0f);
-      matrixStack.scale(bgScale, bgScale, bgScale);
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
+      matrixStack.translate(guiLeft, guiTop);
+      matrixStack.scale(bgScale, bgScale);
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       if (imageWidth > 256) {
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 1, (float)(0), (float)(218), 250, imageHeight, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 250, imageHeight - 1, (float)(256 - (imageWidth - 250)), (float)(218), imageWidth - 250, imageHeight, 256, 256);
       }
       else { graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageWidth - 1, (float)(0), (float)(218), imageWidth, 4, 256, 256); }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override

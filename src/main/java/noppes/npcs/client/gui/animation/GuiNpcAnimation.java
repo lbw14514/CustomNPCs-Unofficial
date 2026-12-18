@@ -167,12 +167,12 @@ public class GuiNpcAnimation extends GuiNPCInterface
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         AnimationConfig anim = getAnim();
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft + 342.0f, guiTop + 9.0f, 0.0f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft + 342.0f, guiTop + 9.0f);
         graphics.fill(-1, -1, 56, 91, 0xFFF080F0);
         graphics.fill(0, 0, 55, 90, GuiNpcAnimation.backColor);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         if (anim != null && npcAnim != null) {
             npcAnim.animation.updateTime();
             npcAnim.chasingPosZ = npc.chasingPosZ;
@@ -185,12 +185,12 @@ public class GuiNpcAnimation extends GuiNPCInterface
             npcAnim.deathTime = 0;
             drawNpc(graphics, npcAnim, 369, 81, 1.0f, 0, 0, 1);
         }
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft + 315.0f, guiTop - 2.0f, 0.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft + 315.0f, guiTop - 2.0f);
         int color = 0xA0000000;
         int hoverButton = -1;
         for (int i = 0; i < 5; i++) {
-            matrixStack.translate(0.0f, 22.0f, 0.0f);
+            matrixStack.translate(0.0f, 22.0f);
             int c = color;
             if (getButton(i) != null && getButton(i).isHoveredOrFocused()) {
                 c = 0xA0FFFF00;
@@ -207,7 +207,7 @@ public class GuiNpcAnimation extends GuiNPCInterface
             graphics.horizontalLine(0, 1, 7, color);
             graphics.horizontalLine(0, 0, 8, color);
         }
-        matrixStack.translate(11.0f, -10.0f, 0.0f);
+        matrixStack.translate(11.0f, -10.0f);
         graphics.verticalLine(0, 0, 2, color);
         graphics.verticalLine(1, -1, 2, color);
         graphics.verticalLine(2, -2, 2, color);
@@ -222,7 +222,7 @@ public class GuiNpcAnimation extends GuiNPCInterface
         graphics.verticalLine(6, -2, 2, color);
         graphics.verticalLine(7, -1, 2, color);
         graphics.verticalLine(8, 0, 2, color);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override

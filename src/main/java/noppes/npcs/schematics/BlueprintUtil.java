@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.shared.common.CommonUtil;
 
 public class BlueprintUtil {

@@ -57,8 +57,8 @@ public class CustomGuiTimer extends GuiLabel implements IComponentCustomGui {
     protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         isHovered = false;
         if (!visible) { return; }
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         matrixStack.translate(0.0F, 0.0F, (float)id * 0.01F);
         matrixStack.scale(component.getScale(), component.getScale(), 0.0F);
         int x = (int) (getX() / component.getScale());
@@ -67,7 +67,7 @@ public class CustomGuiTimer extends GuiLabel implements IComponentCustomGui {
         int b = (int) ((getY() + height)  / component.getScale());
         isHovered = mouseX >= x && mouseY >= y && mouseX < r && mouseY < b;
         GuiButtonNop.renderString(graphics, getMessage(), x, y, r, b, textColor, showShadow, EnumAlignText.LEFT, false, null);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override

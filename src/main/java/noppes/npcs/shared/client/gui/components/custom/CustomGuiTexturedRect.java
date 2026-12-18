@@ -91,8 +91,8 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       int r = x + (int) (width / component.getScale());
       int b = y + (int) (height  / component.getScale());
       isHovered = mouseX >= x && mouseY >= y && mouseX < r && mouseY < b;
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       LegacyRenderCompat.noop(0, texture);
       Matrix4f m = matrixStack.last().pose();
@@ -124,7 +124,7 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
             }
          }
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    private void draw(Matrix4f m, float x, float y, float texX, float texY, float width, float height) {

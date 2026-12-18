@@ -263,16 +263,16 @@ public class GuiNpcManageFactions
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
-      matrixStack.translate(guiLeft + 380.0f, guiTop + 70.0f, 1.0f);
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
+      matrixStack.translate(guiLeft + 380.0f, guiTop + 70.0f);
       graphics.fillGradient(-1, -1, 21, 40, 0xFF404040, 0xFF404040);
       graphics.fillGradient(0, 0, 20, 39, 0xFFA0A0A0, 0xFFA0A0A0);
       if (faction.id > -1) {
-         matrixStack.scale(0.5f, 0.305f, 1.0f);
+         matrixStack.scale(0.5f, 0.305f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, faction.flag, 0, 0, (float)(4), (float)(4), 40, 128, 256, 256);
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (scroll.hasSelected() && faction.id > -1) {
          Component currentSelected = scroll.getNormalSelected();

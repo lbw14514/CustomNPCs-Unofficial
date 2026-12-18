@@ -174,15 +174,15 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
         graphics.verticalLine(x1, y0, y1, color);
         // case
         if (deal.isCase() && objCase != null) {
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + 30, guiTop + 21, 50.0f);
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft + 30, guiTop + 21);
             if ((System.currentTimeMillis()) % 10000 < 2000) {
                 float i = (float) ((System.currentTimeMillis()) % 2000);
                 if (!start) {
                     matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                     matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-                    matrixStack.scale(16.0f, -16.0f, 16.0f);
+                    matrixStack.scale(16.0f, -16.0f);
                     ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     if (i >= 1980) { start = true; }
                 }
@@ -195,31 +195,31 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                         else { rot = 0.033333f * i - 66.666666f; }
                         matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                         matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f + rot));
-                        matrixStack.scale(16.0f, -16.0f, 16.0f);
+                        matrixStack.scale(16.0f, -16.0f);
                         ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     }
                     else {
                         matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                         matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-                        matrixStack.scale(16.0f, -16.0f, 16.0f);
+                        matrixStack.scale(16.0f, -16.0f);
                         ModelBuffer.render(CHEST_BODY, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                         if (i < 1500) { rot = 0.016667f * i; }
                         else if (i < 1900) { rot = 25.0f; }
                         else { rot = -0.25f * i + 500.0f; }
-                        matrixStack.pushPose();
+                        matrixStack.pushMatrix();
                         matrixStack.mulPose(Axis.ZP.rotationDegrees(rot));
                         ModelBuffer.render(CHEST_TOP, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-                        matrixStack.popPose();
+                        matrixStack.popMatrix();
                     }
                 }
             }
             else {
                 matrixStack.mulPose(Axis.XP.rotationDegrees(-15.0f));
                 matrixStack.mulPose(Axis.YP.rotationDegrees(-75.0f));
-                matrixStack.scale(16.0f, -16.0f, 16.0f);
+                matrixStack.scale(16.0f, -16.0f);
                 ModelBuffer.render(CHEST_FULL, graphics.pose(), graphics.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 143, color);
         }
         else {

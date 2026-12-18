@@ -10,7 +10,6 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 
 public class CobblemonHelper {

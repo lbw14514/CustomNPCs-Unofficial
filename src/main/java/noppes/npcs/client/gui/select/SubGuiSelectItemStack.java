@@ -32,8 +32,8 @@ public class SubGuiSelectItemStack extends GuiBasic {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.translate(0.0f, 0.0f, -300.0f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.translate(0.0f, 0.0f);
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
         List<Component> list = null;
@@ -41,7 +41,7 @@ public class SubGuiSelectItemStack extends GuiBasic {
         int y = guiTop + 38;
         hoverPos = -2;
 
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, x, y, (float)(0), (float)(0), 18, 18, 256, 256);
         if (isMouseHover(mouseX, mouseY, x, y, 16, 16)) {
             hoverPos = -1;
@@ -69,7 +69,7 @@ public class SubGuiSelectItemStack extends GuiBasic {
             if (st.isEmpty()) { continue; }
             renderStackInGUI(graphics, st, x + 1.0f, y + 1.0f, 0.0f, 1.0f, null);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         if (list != null && !list.isEmpty()) {
             setHoverText(list);
             drawHoverText(null);

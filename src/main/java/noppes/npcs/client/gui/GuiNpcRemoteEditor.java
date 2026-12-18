@@ -150,11 +150,11 @@ public class GuiNpcRemoteEditor
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui()) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          int u = guiLeft + 191;
          int v = guiTop + 85;
-         matrixStack.translate(0.0f, 0.0f, 1.0f);
+         matrixStack.translate(0.0f, 0.0f);
          graphics.fill(u, v, u + 61, v + 86, new Color(0xFF808080).getRGB());
          graphics.fill(u + 1, v + 1, u + 60, v + 85, new Color(0xFF000000).getRGB());
          if (selectEntity != null) {
@@ -164,7 +164,7 @@ public class GuiNpcRemoteEditor
             if (selectEntity instanceof ItemEntity) { v -= 18; }
             drawNpc(graphics, selectEntity, u, v, 1.0f, yaw, 0, 1);
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
          if (GuiBasic.showHoverText && isMouseHover(mouseX, mouseY, guiLeft + 191, guiTop + 85, 61, 86)) {
             setHoverText("wand.hover.entity");
          }

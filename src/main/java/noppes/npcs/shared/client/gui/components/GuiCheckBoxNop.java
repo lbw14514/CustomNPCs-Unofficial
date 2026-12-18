@@ -50,13 +50,13 @@ public class GuiCheckBoxNop extends GuiButtonNop {
         LegacyRenderCompat.noop();
         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
         LegacyRenderCompat.noop();
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         matrixStack.translate((float) getX(), (float) getY(), 0.0f);
         float s = (float) height / 20.0f;
-        matrixStack.scale(s, s, 1.0f);
+        matrixStack.scale(s, s);
         graphics.blit(TEXTURE, 0, 0, isFocused() ? 20.0F : 0.0F, selected ? 20.0F : 0.0F, 20, 20, 64, 64);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         renderString(graphics, getMessage(), getX() + height + 1, getY(), getX() + width - 1, getY() + height,
                 getFGColor() | Mth.ceil(alpha * 255.0F) << 24, showShadow, alignText, false, customFont);

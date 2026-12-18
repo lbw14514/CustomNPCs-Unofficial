@@ -40,13 +40,13 @@ public class SubGuiDataSend extends GuiNPCInterface implements ITextfieldListene
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft, guiTop, 0.0f);
-        matrixStack.scale(bgScale, bgScale, bgScale);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft, guiTop);
+        matrixStack.scale(bgScale, bgScale);
         LegacyRenderCompat.noop(2.0F, 2.0F, 2.0F, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 1, (float)(0), (float)(218), imageWidth, 4, 256, 256);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override

@@ -130,13 +130,13 @@ public class GuiNpcFollowerSetup
       // icon
       GuiTextFieldNop textField = getTextField(6);
       if (textField != null) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          matrixStack.translate(textField.getX() + textField.getWidth() + 14, textField.getY(), 0.0f);
          float sc = 16.0f / 250.f;
-         matrixStack.scale(sc, sc, sc);
+         matrixStack.scale(sc, sc);
          graphics.blit(RenderPipelines.GUI_TEXTURED, role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

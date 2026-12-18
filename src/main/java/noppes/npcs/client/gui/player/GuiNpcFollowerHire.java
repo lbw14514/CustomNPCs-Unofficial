@@ -104,22 +104,22 @@ public class GuiNpcFollowerHire extends GuiContainerNPCInterface<ContainerNPCFol
             }
          }
       }
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (role.rates.containsKey(3) && role.rentalMoney > 0) {
          // icon
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          matrixStack.translate(moneyL.getX() + moneyL.getWidth() - 3.0f, moneyL.getY() - 2.0f, 0.0f);
          float sc = 16.0f / 250.f;
-         matrixStack.scale(sc, sc, sc);
+         matrixStack.scale(sc, sc);
          graphics.blit(RenderPipelines.GUI_TEXTURED, role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       // stats
-      matrixStack.pushPose();
-      matrixStack.translate(guiLeft + 8.0f, guiTop + 12.0f, 0.0f);
-      matrixStack.scale(0.5f, 0.5f, 0.5f);
+      matrixStack.pushMatrix();
+      matrixStack.translate(guiLeft + 8.0f, guiTop + 12.0f);
+      matrixStack.scale(0.5f, 0.5f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(98), (float)(48), 24, 24, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    @Override

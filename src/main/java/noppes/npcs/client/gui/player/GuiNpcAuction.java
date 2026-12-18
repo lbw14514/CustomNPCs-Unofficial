@@ -129,11 +129,11 @@ public class GuiNpcAuction extends GuiBasic {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);
 
-        matrixStack.scale(bgScale, bgScale, bgScale);
+        matrixStack.scale(bgScale, bgScale);
 
         int maxRow = ValueUtil.correctInt((int) Math.ceil((float) imageHeight / (float) (256 - 2 * borderTexture)), 2, 10);
         int maxCol = ValueUtil.correctInt((int) Math.ceil((float) imageWidth / (float) (256 - 2 * borderTexture)), 2, 10);
@@ -153,28 +153,28 @@ public class GuiNpcAuction extends GuiBasic {
             }
         }
 
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         GuiButtonNop b0 = getButton(50);
         GuiTextFieldNop tf = getTextField(20);
         if (b0 != null && tf != null) { b0.setIsEnabled(!tf.getValue().isEmpty()); }
         GuiLabel label = getLabel(1);
         float scale = 12.0f / 256.0f;
         if (label != null) {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             float w = font.width(label.getMessage()) + 1.0f;
             matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f, 0.0F);
-            matrixStack.scale(scale, scale, scale);
+            matrixStack.scale(scale, scale);
             graphics.blit(RenderPipelines.GUI_TEXTURED, MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         label = getLabel(2);
         if (label != null) {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             float w = font.width(label.getMessage()) + 1.0f;
             matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f, 0.0F);
-            matrixStack.scale(scale, scale, scale);
+            matrixStack.scale(scale, scale);
             graphics.blit(RenderPipelines.GUI_TEXTURED, DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
     }
 

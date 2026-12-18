@@ -19,7 +19,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.client.EntityUtil;
 import noppes.npcs.client.controllers.ClientCloneController;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
@@ -203,13 +202,13 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!hasSubGui() && player != null) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          if (selectNpc != null) { drawNpc(graphics, selectNpc, 210, 130, 1.0f, (int) (3 * player.level().getGameTime() % 360), 0, 0); }
-         matrixStack.translate(0.0f, 0.0f, 1.0f);
+         matrixStack.translate(0.0f, 0.0f);
          graphics.fill(guiLeft + 179, guiTop + 54, guiLeft + 242, guiTop + 142, new Color(0xFF808080).getRGB());
          graphics.fill(guiLeft + 180, guiTop + 55, guiLeft + 241, guiTop + 141, new Color(0xFF000000).getRGB());
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }

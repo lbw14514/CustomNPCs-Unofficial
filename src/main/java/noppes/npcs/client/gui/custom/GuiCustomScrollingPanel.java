@@ -50,10 +50,10 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
    }
 
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       mouseX -= comps.x;
       mouseY -= comps.y;
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       PoseStack posestack = RenderSystem.getModelViewStack();
       posestack.pushPose();
       posestack.translate((float)comps.x, (float)comps.y, 10.0F);
@@ -94,7 +94,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       } else {
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       posestack.popPose();
       LegacyRenderCompat.noop();
    }

@@ -56,15 +56,15 @@ public class OverlayTexturedRectComponent implements IOverlayRenderComponent {
          xPos += alignment.getOffsetX(widthWin / 2);
          yPos += alignment.getOffsetY(heightWin / 2);
       }
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       matrixStack.translate(xPos, yPos, (float) id * 0.01F);
-      matrixStack.scale(scale, scale, 1.0f);
+      matrixStack.scale(scale, scale);
       if (layerColor[3] != 0) { LegacyRenderCompat.noop(layerColor[0], layerColor[1], layerColor[2], layerColor[3]); }
       Identifier resLoc = Identifier.tryParse(texture);
       if (texture.isEmpty() || resLoc == null) { graphics.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010); } // no texture
       else { graphics.blit(resLoc, 0, 0, textureX, textureY, width, height, textureMaxX, textureMaxY); }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
 }

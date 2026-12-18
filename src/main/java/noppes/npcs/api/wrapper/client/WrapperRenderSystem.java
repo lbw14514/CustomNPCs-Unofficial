@@ -41,15 +41,15 @@ public class WrapperRenderSystem implements IRenderSystem {
 
     @Override
     public PoseStack pushPose(GuiGraphicsExtractor graphics) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
         return matrixStack;
     }
 
     @Override
     public PoseStack popPose(GuiGraphicsExtractor graphics) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.popPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.popMatrix();
         return matrixStack;
     }
 
@@ -65,7 +65,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     @Override
     public void rotate(GuiGraphicsExtractor graphics, float angle, float axisX, float axisY, float axisZ) {
         if (angle != 0.0f) {
-            PoseStack matrixStack = graphics.pose();
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
             if (axisX != 0.0f) { matrixStack.mulPose(Axis.XP.rotationDegrees(axisX)); }
             if (axisY != 0.0f) { matrixStack.mulPose(Axis.YP.rotationDegrees(axisY)); }
             if (axisZ != 0.0f) { matrixStack.mulPose(Axis.ZP.rotationDegrees(axisZ)); }

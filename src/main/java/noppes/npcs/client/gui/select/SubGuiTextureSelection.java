@@ -87,15 +87,15 @@ public class SubGuiTextureSelection extends ResourceSelection {
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // background
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       int x = guiLeft + 266;
       int y = guiTop + 6;
       int w = 80;
       if (type == 4) { // faction flag
-         matrixStack.translate(19.5f, 0.0f, 0.0f);
+         matrixStack.translate(19.5f, 0.0f);
          w = 41;
       }
       graphics.fill(x - 1, y - 1, x + w + 1, y + 81, dark ?
@@ -114,14 +114,14 @@ public class SubGuiTextureSelection extends ResourceSelection {
             }
          }
       }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
       // texture
       if (resource != null) {
          float scale = 80.0f / 256.0f;
-         matrixStack.pushPose();
+         matrixStack.pushMatrix();
          LegacyRenderCompat.noop();
-         matrixStack.translate(x, y, 0.0f);
-         matrixStack.scale(scale, scale, 1.0f);
+         matrixStack.translate(x, y);
+         matrixStack.scale(scale, scale);
          LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          try {
             int tX = 0;
@@ -130,8 +130,8 @@ public class SubGuiTextureSelection extends ResourceSelection {
             int tH = 256;
             int tS = 256;
             if (type == 4) { // faction flag
-               matrixStack.translate(62.0f, 0.0f, 0.0f);
-               matrixStack.scale(3.3f, 2.0f, 1.0f);
+               matrixStack.translate(62.0f, 0.0f);
+               matrixStack.scale(3.3f, 2.0f);
                tX = 4;
                tY = 4;
                tW = 40;
@@ -140,7 +140,7 @@ public class SubGuiTextureSelection extends ResourceSelection {
             GuiNpcUtil.drawTexturedModalRect(graphics, resource, tX, tY, tW, tH, tS);
          } catch (Exception e) { LogWriter.error("Error:", e); }
          LegacyRenderCompat.noop();
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
       if (npc != null && displayEntity != null && type >= 0 && type <= 2) {
          if (type == 0) {

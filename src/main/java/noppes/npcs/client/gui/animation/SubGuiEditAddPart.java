@@ -219,9 +219,9 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             else { mousePressId = -1; }
             hovered = isMouseHover(mouseX, mouseY, workU + 1, workV + 1, workS - 2, workS - 2);
             // work place
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
-            matrixStack.translate(0.0f, 0.0f, -300.0f);
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
+            matrixStack.translate(0.0f, 0.0f);
             int tilesWL = imageWidth / 2;
             int tilesWR = imageWidth - tilesWL;
             int tilesHL = imageHeight / 2;
@@ -234,10 +234,10 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                     new Color(0xFFF080F0).getRGB() :
                     new Color(0xFFF020F0).getRGB();
             graphics.fillGradient(workU, workV, workU + workS, workV + workS, color, color);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             // lines
             color = new Color(0xF0404040).getRGB();
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             graphics.verticalLine(guiLeft + 126, guiTop + 3,guiTop + imageHeight - 4, color);
             graphics.verticalLine(workU - 2, guiTop + 3,guiTop + imageHeight - 4, color);
             int y = guiTop + 73;
@@ -256,10 +256,10 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             graphics.horizontalLine(guiLeft + 128, workU - 4, y += 24, color);
             graphics.horizontalLine(guiLeft + 128, workU - 4, y += 52, color);
             graphics.horizontalLine(guiLeft + 128, workU - 4, y, color);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             // texture
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + 22.0f, guiTop + 140.0f, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft + 22.0f, guiTop + 140.0f);
             graphics.fill(-1, -1, 85, 85, SubGuiTextureSelection.dark ?
                     new Color(0xFFE0E0E0).getRGB() :
                     new Color(0xFF202020).getRGB());
@@ -278,9 +278,9 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             }
             if (addPart.location != null) {
                 float scale = 84.0f / 256.0f;
-                matrixStack.pushPose();
+                matrixStack.pushMatrix();
                 LegacyRenderCompat.noop();
-                matrixStack.scale(scale, scale, 1.0f);
+                matrixStack.scale(scale, scale);
                 try { GuiNpcUtil.drawTexturedModalRect(graphics, addPart.location, 0, 0, 256, 256, 256); }
                 catch (Exception ignored) { }
                 if (typeModel == 0) {
@@ -319,18 +319,18 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                     graphics.verticalLine(u4 + 1, v0, v2, color);
                 }
                 LegacyRenderCompat.noop();
-                matrixStack.popPose();
+                matrixStack.popMatrix();
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             // npc or part
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             graphics.enableScissor(workU + 1, workV + 1, workU + workS - 2, workV + workS - 2);
             drawWork(graphics);
             graphics.disableScissor();
-            matrixStack.popPose();
+            matrixStack.popMatrix();
             // display info
-            matrixStack.pushPose();
-            matrixStack.translate(workU, workV, 950.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate(workU, workV);
             color = GuiNpcAnimation.backColor == 0xFF000000 ?
                     new Color(0xFFFFFFFF).getRGB() :
                     new Color(0xFF000000).getRGB();
@@ -340,7 +340,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             graphics.text(font, ts, workS - 11 - font.width(ts), workS - 10, color, false);
             ts = (int) dispPos[0] + "/" + (int) dispPos[1];
             graphics.text(font, ts, 11, workS - 10, color, false);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
     }
@@ -359,45 +359,45 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     }
 
     private void drawWork(GuiGraphicsExtractor graphics) {
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         // work place
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, -300.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate(0.0f, 0.0f);
         graphics.fill(workU + 1, workV + 1, workU + workS - 1, workV + workS - 1, GuiNpcAnimation.backColor);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         // draw model
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         postRender(matrixStack);
         LegacyRenderCompat.noop();
         if (onlyPart) { // new part
             if (partRender != null) {
-                matrixStack.translate(-35.0f, -90.0f, 0.0f);
+                matrixStack.translate(-35.0f, -90.0f);
                 float s = 150.0f;
                 float size = Math.max(addPart.size[0], Math.max(addPart.size[1] + addPart.size[2] + addPart.size[3], addPart.size[4]));
                 s *= size / 12.0f;
-                matrixStack.scale(s, s, s);
+                matrixStack.scale(s, s);
                 //partRender.render(0.0625f);
             }
         }
         else { // npc
-            matrixStack.translate(0.5f, 12.0f, -0.5f);
+            matrixStack.translate(0.5f, 12.0f);
             ModelNpcAlt.editAnimDataSelect.displayNpc = npcPart;
             ModelNpcAlt.editAnimDataSelect.isNPC = true;
             ModelNpcAlt.editAnimDataSelect.part = part.id;
-            matrixStack.scale(40.0f, -40.0f, 40.0f);
+            matrixStack.scale(40.0f, -40.0f);
             CustomGuiEntityDisplay.renderEntity(graphics, npcPart, 0.0, 0.0, 0.0, 0.0f, npcPart.getYRot() != 0.0f ? 1.0f : 0.0f);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     private void postRender(PoseStack matrixStack) {
-        matrixStack.translate(workU + workS / 2.0f, workV + workS / 2.0f, 100.0f * dispScale); // center
-        matrixStack.translate(dispPos[0], dispPos[1], 0.0f);
+        matrixStack.translate(workU + workS / 2.0f, workV + workS / 2.0f); // center
+        matrixStack.translate(dispPos[0], dispPos[1]);
         matrixStack.mulPose(Axis.YP.rotationDegrees(dispRot[0]));
         matrixStack.mulPose(Axis.XP.rotationDegrees(dispRot[1]));
         matrixStack.mulPose(Axis.ZP.rotationDegrees(dispRot[2]));
-        matrixStack.scale(dispScale, dispScale, dispScale);
-        matrixStack.translate(0.0f, 25.0f, 0.0f);
+        matrixStack.scale(dispScale, dispScale);
+        matrixStack.translate(0.0f, 25.0f);
     }
 
     @Override

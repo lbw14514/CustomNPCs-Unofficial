@@ -387,10 +387,10 @@ public class GuiConfigEntries extends GuiBasic
 
         if (hasSubGui()) {
             hoverText.clear();
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.translate(0.0F, 0.0F, 60.0F);
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.translate(0.0F, 0.0F);
             wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-            matrixStack.translate(0.0F, 0.0F, -60.0F);
+            matrixStack.translate(0.0F, 0.0F);
         } else {
             mouseInList = isMouseHover(mouseX, mouseY, guiLeft, guiTop, width, height);
             if (mouseInList) {
@@ -497,23 +497,23 @@ public class GuiConfigEntries extends GuiBasic
     private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
         LegacyRenderCompat.noop(0, GuiCustomScrollNop.resource);
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft + width - 10, guiTop, 0.0f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft + width - 10, guiTop);
         int h0 = height / 2;
         int h1 = height - h0;
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(0), (float)(0), 10, h0, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(0), (float)(256 - h1), 10, h1, 256, 256);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
         h0 = (scrollHeight - 1) / 2;
         h1 = scrollHeight - h0;
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         matrixStack.translate(guiLeft + width - 9.0f, guiTop + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
         LegacyRenderCompat.noop(color, color, color, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
     }
 

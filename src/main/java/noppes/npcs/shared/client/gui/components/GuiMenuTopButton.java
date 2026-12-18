@@ -37,8 +37,8 @@ public class GuiMenuTopButton extends GuiButtonNop {
    @Override
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, texture != null ? texture : resource);
          int h = height - (isFocused() ? 0 : 2);
@@ -64,7 +64,7 @@ public class GuiMenuTopButton extends GuiButtonNop {
                graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() + getWidth() / 2, getY(), (float)(200 - getWidth() / 2), (float)(state * 20), getWidth() / 2, h, 256, 256);
             }
             else {
-               matrixStack.pushPose();
+               matrixStack.pushMatrix();
                if (isSimple) {
                   int w0 = width / 2;
                   int w1 = width - w0;
@@ -77,8 +77,8 @@ public class GuiMenuTopButton extends GuiButtonNop {
                   int th = txrH == 0 ? 20 : txrH;
                   float scaleH = (float) h / (float) th;
                   float scaleW = isPrefabricated ? scaleH : width / (float) tw;
-                  matrixStack.translate(x, y, 0.0f);
-                  matrixStack.scale(scaleW, scaleH, 1.0f);
+                  matrixStack.translate(x, y);
+                  matrixStack.scale(scaleW, scaleH);
                   if (isPrefabricated) {
                      tw = (int) (((float) width / 2.0f) / scaleH);
                      graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
@@ -87,12 +87,12 @@ public class GuiMenuTopButton extends GuiButtonNop {
                      graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
                   }
                }
-               matrixStack.popPose();
+               matrixStack.popMatrix();
             }
          }
          renderString(graphics, getMessage(), getX() + 2, getY(), getX() + getWidth() - 2, getY() + getHeight(),
                  getFGColor() | Mth.ceil(alpha * 255.0F) << 24, showShadow, alignText, false, customFont);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

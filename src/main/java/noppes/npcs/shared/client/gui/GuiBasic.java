@@ -122,15 +122,15 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    public static void renderStackInGUI(@Nonnull GuiGraphicsExtractor graphics, ItemStack stack, double x, double y, double z, float scale, @Nullable String count) {
       if (NoppesUtilServer.isItemStackNull(stack)) { return; }
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop();
-      matrixStack.translate(x, y, z);
-      matrixStack.scale(scale, scale, scale);
+      matrixStack.translate(x, y);
+      matrixStack.scale(scale, scale);
       graphics.item(stack, 0, 0);
       if (count == null) { graphics.itemDecorations(Minecraft.getInstance().font, stack, 0, 0); }
       else if (!count.isEmpty()) { graphics.itemDecorations(Minecraft.getInstance().font, stack, 0, 0, count); }
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
    public void setBackground(String texture) {
@@ -476,8 +476,8 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (drawDefaultBackground) { super.extractBackground(graphics, mouseX, mouseY, partialTicks); }
       if (background != null) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
          matrixStack.translate((float)guiLeft, (float) guiTop, 0.0F);
          LegacyRenderCompat.noop();
 
@@ -507,19 +507,19 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
             graphics.blit(RenderPipelines.GUI_TEXTURED, background, 250, 0, (float)(256 - (imageWidth - 250)), (float)(0), imageWidth - 250, imageHeight, 256, 256);
          }
          else { graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256); }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       wrapper.graphics = graphics;
       wrapper.mouseX = mouseX;
       wrapper.mouseY = mouseY;
       int x = hasSubGui() ? 0 : (int) (mouseX / bgScale);
       int y = hasSubGui() ? 0 : (int) (mouseY / bgScale);
-      matrixStack.scale(bgScale, bgScale, bgScale);
+      matrixStack.scale(bgScale, bgScale);
       extractBackground(graphics, mouseX, mouseY, partialTicks);
       if (title != null && !title.getString().isEmpty()) {
          GuiButtonNop.renderString(graphics, title, guiLeft + 4, guiTop + 5, guiLeft + imageWidth - 8, guiTop + 15,
@@ -530,9 +530,9 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       }
       try { super.extractRenderState(graphics, x, y, partialTicks); } catch (Exception ignored) { }
       if (wrapper.subgui != null) {
-         matrixStack.translate(0.0F, 0.0F, 60.0F);
+         matrixStack.translate(0.0F, 0.0F);
          wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         matrixStack.translate(0.0F, 0.0F, -60.0F);
+         matrixStack.translate(0.0F, 0.0F);
       }
       else if ((hoverIsGame || (CustomNpcs.ShowDescriptions && GuiBasic.showHoverText)) && !hoverText.isEmpty()) {
          if (!hoverIsGame) { hoverText.add(Component.translatable("hover.alt.h")); }
@@ -555,15 +555,15 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
                  (int) (toolWidth * scale), (int) (toolHeight * scale));
          int x = vector2ic.x();
          int y = vector2ic.y();
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
-         matrixStack.translate(x, y, 3600.0F);
-         matrixStack.scale(scale, scale, scale);
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
+         matrixStack.translate(x, y);
+         matrixStack.scale(scale, scale);
          toolHeight = collections.size() * font.getHeight() + 1;
 
-         matrixStack.pushPose();
-         matrixStack.translate(- 1, - 1, 0.0F);
-         matrixStack.scale(0.5f, 0.5f, 0.5f);
+         matrixStack.pushMatrix();
+         matrixStack.translate(- 1, - 1);
+         matrixStack.scale(0.5f, 0.5f);
          int r = (toolWidth + 1) * 2;
          int b = (toolHeight + 4) * 2;
          int color = YDEController.backColor & 0xFFFFFF | 0xE0000000;
@@ -573,9 +573,9 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
          graphics.horizontalLine(1, r, b - 1, color);
          graphics.verticalLine(0, 0, b - 1, color);
          graphics.verticalLine(r + 1, 0, b - 1, color);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
 
-         matrixStack.translate(0.0F, 0.0F, 400.0F);
+         matrixStack.translate(0.0F, 0.0F);
          int k1 = 0;
          int k2;
          Component c;
@@ -584,7 +584,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
             font.draw(graphics, c, 0, k1, 0xFFFFFF);
             k1 += font.getHeight() + (k2 == 0 ? 2 : 0);
          }
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
 
    }
@@ -724,10 +724,10 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       if (minecraft.level == null) { return; }
       int x = minecraft.getWindow().getGuiScaledWidth() / 2;
       int y = minecraft.getWindow().getGuiScaledHeight() / 2 - 30;
-      PoseStack matrixStack = graphics.pose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       graphics.centeredText(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
-      matrixStack.pushPose();
+      matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, x + getPosX.apply(pos_0) - 1, y + getPosY.apply(pos_0) - 1, (float)(0), (float)(12), 6, 6, 256, 256);
       int pos_1 = pos_0 - 1;
@@ -736,7 +736,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       int pos_2 = pos_0 - 2;
       if (pos_2 < 0) { pos_2 += 8; }
       graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, x + getPosX.apply(pos_2) + 1, y + getPosY.apply(pos_2) + 1, (float)(11), (float)(12), 4, 4, 256, 256);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
 }

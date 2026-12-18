@@ -73,13 +73,13 @@ public class SubGuiNpcQuestTypeDialog
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       // Back
       if (!hasSubGui()) {
-         PoseStack matrixStack = graphics.pose();
-         matrixStack.pushPose();
-         matrixStack.translate(guiLeft, guiTop + imageHeight, 0.0f);
-         matrixStack.scale(bgScale, bgScale, bgScale);
+         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+         matrixStack.pushMatrix();
+         matrixStack.translate(guiLeft, guiTop + imageHeight);
+         matrixStack.scale(bgScale, bgScale);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(213), imageWidth, 4, 256, 256);
-         matrixStack.popPose();
+         matrixStack.popMatrix();
       }
    }
 

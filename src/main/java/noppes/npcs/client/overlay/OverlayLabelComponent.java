@@ -49,12 +49,12 @@ public class OverlayLabelComponent implements IOverlayRenderComponent {
          xPos += alignment.getOffsetX(widthWin / 2);
          yPos += alignment.getOffsetY(heightWin / 2);
       }
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       matrixStack.translate(xPos, yPos, (float) id * 0.01F);
-      matrixStack.scale(scale, scale, scale);
+      matrixStack.scale(scale, scale);
       graphics.text(minecraft.font, text, 0, 0, color);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
 }

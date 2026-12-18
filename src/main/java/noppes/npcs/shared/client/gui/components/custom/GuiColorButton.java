@@ -24,11 +24,11 @@ public class GuiColorButton extends CustomGuiButton {
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-      PoseStack matrixStack = graphics.pose();
-      matrixStack.pushPose();
+      org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+      matrixStack.pushMatrix();
       matrixStack.translate((float)getX(), (float)getY(), (float) id * 0.01F);
       graphics.fill(0, 0, width, height, color | Mth.ceil(alpha * 255.0F) << 24);
-      matrixStack.popPose();
+      matrixStack.popMatrix();
    }
 
 }
