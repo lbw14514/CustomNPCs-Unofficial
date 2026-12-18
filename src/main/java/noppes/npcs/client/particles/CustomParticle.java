@@ -1,6 +1,8 @@
 package noppes.npcs.client.particles;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
@@ -22,7 +24,6 @@ import noppes.npcs.api.handler.data.ICustomParticle;
 import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.client.renderer.obj.ParameterizedModel;
 import noppes.npcs.controllers.ScriptController;
-import noppes.npcs.mixin.client.particles.IParticleMixin;
 import noppes.npcs.util.ValueUtil;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -32,7 +33,9 @@ import javax.annotation.Nullable;
 import java.util.Objects;
 
 //net.minecraft.client.particle.CritParticle
-public class CustomParticle extends TextureSheetParticle implements ICustomElement, ICustomParticle {
+public class CustomParticle extends SingleQuadParticle implements ICustomElement, ICustomParticle {
+
+    protected boolean collide = false;
 
     public final @Nonnull CompoundTag nbtData;
     public @Nonnull Identifier texture;
@@ -45,7 +48,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
     protected float oRollZ;
 
     public CustomParticle(ClientLevel level, double x, double y, double z, double dx, double dy, double dz, @Nonnull CompoundTag nbtParticle) {
-        super(level, x, y, z, 0.0D, 0.0D, 0.0D);
+        super(level, x, y, z, (TextureAtlasSprite) null);
         nbtData = nbtParticle;
 
         String name = NoppesUtilServer.validPath(nbtParticle.contains("Texture") ?
@@ -74,41 +77,26 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
     }
 
     @Override
-    public void render(@Nonnull VertexConsumer consumer, @Nonnull Camera camera, float partialTicks) {
-        CustomParticleEvent.RenderEvent event = new CustomParticleEvent.RenderEvent(this, consumer, camera, partialTicks);
-        EventHooks.onEvent(ScriptController.Instance.clientScripts, "customParticleRenderEvent", event);
-        consumer = event.consumer;
-        camera = event.camera;
-        partialTicks = event.partialTicks;
-        if (!event.isCanceled()) {
-            Vec3 cameraPos = camera.position();
-            float f = (float)(Mth.lerp(partialTicks, xo, x) - cameraPos.x());
-            float f1 = (float)(Mth.lerp(partialTicks, yo, y) - cameraPos.y());
-            float f2 = (float)(Mth.lerp(partialTicks, zo, z) - cameraPos.z());
-            Quaternionf quaternionf;
-            if (roll == 0.0F) { quaternionf = camera.rotation(); }
-            else {
-                quaternionf = new Quaternionf(camera.rotation());
-                quaternionf.rotateZ(Mth.lerp(partialTicks, oRoll, roll));
-            }
-            Vector3f[] avector3f = new Vector3f[] { new Vector3f(-1.0F, -1.0F, 0.0F),
-                    new Vector3f(-1.0F, 1.0F, 0.0F),
-                    new Vector3f(1.0F, 1.0F, 0.0F),
-                    new Vector3f(1.0F, -1.0F, 0.0F) };
-            for(int i = 0; i < 4; ++i) {
-                Vector3f vector3f = avector3f[i];
-                vector3f.rotate(quaternionf);
-                vector3f.mul(getQuadSize(partialTicks));
-                vector3f.add(f, f1, f2);
-            }
-            int lightColor = getLightColor(partialTicks);
-            consumer.addVertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).setUv(1.0f, 1.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
-            consumer.addVertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).setUv(1.0f, 0.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
-            consumer.addVertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).setUv(0.0f, 0.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
-            consumer.addVertex(avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).setUv(0.0f, 1.0f).setColor(rCol, gCol, bCol, alpha).setUv2(lightColor);
-        }
+    public void extract(@Nonnull QuadParticleRenderState particleTypeRenderState, @Nonnull Camera camera, float partialTicks) {
+        super.extract(particleTypeRenderState, camera, partialTicks);
     }
 
+    @Override
+    public float getU0() { return 0.0F; }
+
+    @Override
+    public float getU1() { return 1.0F; }
+
+    @Override
+    public float getV0() { return 0.0F; }
+
+    @Override
+    public float getV1() { return 1.0F; }
+
+    @Override
+    protected SingleQuadParticle.Layer getLayer() {
+        return new SingleQuadParticle.Layer(true, texture, RenderPipelines.TRANSLUCENT_PARTICLE);
+    }
     @Override
     public float getQuadSize(float partialTicks) {
         return 0.75f * Mth.clamp(((float) age + partialTicks) / (float) lifetime * 32.0f, 0.0f, 1.0f);
@@ -121,6 +109,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
         zo = z;
         oRollX = rollX;
         oRollZ = rollZ;
+        oRoll = roll;
         if (age++ >= lifetime) { remove(); }
         else {
             CustomParticleEvent event = new CustomParticleEvent.UpdateEvent(this);
@@ -146,80 +135,7 @@ public class CustomParticle extends TextureSheetParticle implements ICustomEleme
     }
 
     @Override
-    public @Nonnull ParticleRenderType getRenderType() { return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT; }
-
-    @Override
-    public boolean canCollide() { return ((IParticleMixin) this).getStoppedByCollision(); }
-
-    @Override
-    public int getAge() { return age; }
-
-    @Override
-    public int getColorMask() { return (int) (((int) (rCol * 255.0f) << 16) + ((int) (gCol * 255.0f) << 8) + bCol * 255.0f); }
-
-    @Override
-    public float getHeight() { return bbHeight; }
-
-    @Override
-    public String getObj() { return obj == null ? "" : obj.toString(); }
-
-    @Override
-    public double[] getPrevPoses() { return new double[] { xo, yo, zo }; }
-
-    @Override
-    public float getAlphaF() { return alpha; }
-
-    @Override
-    public float getRotationX() { return rollX; }
-
-    @Override
-    public float getRotationY() { return roll; }
-
-    @Override
-    public float getRotationZ() { return rollZ; }
-
-    @Override
-    public float getScale() { return quadSize; }
-
-    @Override
-    public String getTexture() { return texture.toString(); }
-
-    @Override
-    public int getTotalAge() { return lifetime; }
-
-    @Override
-    public float getWidth() { return bbWidth; }
-
-    @Override
-    public IWorld getWorld() { return Objects.requireNonNull(NpcAPI.Instance()).getIWorld(level); }
-
-    @Override
-    public boolean onGround() { return onGround; }
-
-    @Override
-    public double posX() { return x; }
-
-    @Override
-    public double posY() { return y; }
-
-    @Override
-    public double posZ() { return z; }
-
-    @Override
-    public void setAge(int ticks) { age = ValueUtil.correctInt(ticks, 0, Integer.MAX_VALUE); }
-
-    @Override
-    public void setCanCollide(boolean collide) { ((IParticleMixin) this).setStoppedByCollision(collide); }
-
-    @Override
-    public void setColorMask(int color) {
-        rCol = (float) (color >> 16 & 255) / 255.0F;
-        gCol = (float) (color >> 8 & 255) / 255.0F;
-        bCol = (float) (color & 255) / 255.0F;
-    }
-
-    @Override
-    public void setCustomSize(float width, float height) { setSize(width, height); }
+    public void setCustomSize(float width, float height) { bbWidth = width; bbHeight = height; }
 
     @Override
     public void setObj(String objPath) {
