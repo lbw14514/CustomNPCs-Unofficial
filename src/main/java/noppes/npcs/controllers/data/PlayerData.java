@@ -6,20 +6,13 @@ import java.util.Map;
 import java.util.Objects;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.LazyOptional;
-import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.NpcAPI;
@@ -38,16 +31,13 @@ import noppes.npcs.util.CustomNPCsScheduler;
 import noppes.npcs.util.NBTJsonUtil;
 import noppes.npcs.util.TempFile;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class PlayerData
-implements ICapabilityProvider, ICustomPlayerData {
+implements ICustomPlayerData {
 
-   private static final Identifier key = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "playerdata");
-   public static Capability<PlayerData> PLAYERDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() { });
+   private static final Map<Player, PlayerData> DATA = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
-   private final LazyOptional<PlayerData> instance;
 
    private EntityNPCInterface activeCompanion;
 
@@ -83,7 +73,6 @@ implements ICapabilityProvider, ICustomPlayerData {
    public final Map<String, TempFile> clientScriptFiles = new HashMap<>();
 
    public PlayerData() {
-      instance = LazyOptional.of(() -> this);
       timers = new DataTimers(this);
    }
 
@@ -199,15 +188,6 @@ implements ICapabilityProvider, ICustomPlayerData {
       }
    }
 
-   @Override
-   public <T> @Nonnull LazyOptional<T> getCapability(@Nonnull Capability<T> capability, Direction facing) {
-      return capability == PLAYERDATA_CAPABILITY ? instance.cast() : LazyOptional.empty();
-   }
-
-   public static void register(AttachCapabilitiesEvent<Entity> event) {
-      if (event.getObject() instanceof Player) { event.addCapability(key, new PlayerData()); }
-   }
-
    public synchronized void save(boolean update) {
       CustomNPCsScheduler.runTack(() -> {
          try {
@@ -268,13 +248,14 @@ implements ICapabilityProvider, ICustomPlayerData {
       return new CompoundTag();
    }
 
-   public static @Nonnull PlayerData get(@Nullable Player player) {
+   public static PlayerData get(@Nullable Player player) {
       if (player == null || player.level().isClientSide()) {
          return ClientProxy.getPlayerData();
       }
-      LazyOptional<PlayerData> liz = player.getCapability(PLAYERDATA_CAPABILITY, null);
-      if (!liz.isPresent()) { LogWriter.warn("Hmmm. Why is a new \"PlayerData\" being created?"); }
-      PlayerData data = liz.orElse(new PlayerData());
+      PlayerData data;
+      synchronized (DATA) {
+         data = DATA.computeIfAbsent(player, p -> new PlayerData());
+      }
       if (data.player == null) {
          data.player = player;
          data.playerLevel = player.experienceLevel;

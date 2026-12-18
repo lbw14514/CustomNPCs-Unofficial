@@ -1,6 +1,5 @@
 package noppes.npcs.api.wrapper;
 
-import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,63 +13,37 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityDispatcher;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.LazyOptional;
-import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.controllers.PixelmonHelper;
 import noppes.npcs.entity.EntityProjectile;
-import noppes.npcs.mixin.minecraftforge.common.capabilities.ICapabilityProviderMixin;
 import noppes.npcs.shared.common.util.LogWriter;
-import org.jetbrains.annotations.NotNull;
 
-public class WrapperEntityData implements ICapabilityProvider {
+public class WrapperEntityData {
 
-   public static Capability<WrapperEntityData> ENTITYDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
-   private final LazyOptional<WrapperEntityData> instance = LazyOptional.of(() -> this);
+   private static final java.util.Map<Entity, WrapperEntityData> DATA = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
    public IEntity<?> base;
-   private static final Identifier CNPCS_CAPKEY = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "entitydata");
 
    public WrapperEntityData(IEntity<?> base) {
       this.base = base;
    }
 
-   public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, Direction facing) {
-      return capability == ENTITYDATA_CAPABILITY ? this.instance.cast() : LazyOptional.empty();
-   }
-
    public static IEntity<?> get(Entity entity) {
       if (entity == null || entity.position() == Vec3.ZERO) { return null; }
       try {
-         CapabilityDispatcher dispatcher = ((ICapabilityProviderMixin) entity).getCapas();
-         if (dispatcher == null) {
-            LogWriter.warn("Unable to get EntityData for " + entity);
-            return getData(entity).base;
-         }
-         else {
-            LazyOptional<WrapperEntityData> liz = dispatcher.getCapability(ENTITYDATA_CAPABILITY, null);
-            boolean error = !liz.isPresent() && !entity.level().isClientSide();
-            WrapperEntityData data = liz.orElse(getData(entity));
-            if (error || data.base == null) {
-               LogWriter.warn("Unable to get EntityData for " + entity);
-               if (data.base == null) { data = getData(entity); }
+         WrapperEntityData data;
+         synchronized (DATA) {
+            data = DATA.get(entity);
+            if (data == null) {
+               data = getData(entity);
+               if (data != null) { DATA.put(entity, data); }
             }
-            return data.base;
          }
+         return data == null ? null : data.base;
       }
       catch (Exception e) { LogWriter.error(e); }
       return null;
    }
-
-   public static void register(AttachCapabilitiesEvent<Entity> event) {
-      event.addCapability(CNPCS_CAPKEY, getData(event.getObject()));
-   }
-
    private static WrapperEntityData getData(Entity entity) {
       if (entity != null) {
          if (entity instanceof Player) {

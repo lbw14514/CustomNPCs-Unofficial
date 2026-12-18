@@ -22,7 +22,6 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import net.neoforged.neoforge.event.CommandEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -237,15 +236,6 @@ public class ServerEventsHandler {
       CustomNpcs.debugData.start(event.getEntity());
       PlayerData.get((Player)event.getEntity()).updateCompanion(event.getLevel());
       CustomNpcs.debugData.end(event.getEntity());
-   }
-
-   @SubscribeEvent(priority = EventPriority.LOW)
-   public void cnpcAttachCapabilitiesEntity(AttachCapabilitiesEvent<Entity> event) {
-      CustomNpcs.debugData.start(event.getObject());
-      if (event.getObject() instanceof Player) { PlayerData.register(event); }
-      if (event.getObject() instanceof LivingEntity) { MarkData.register(event); }
-       WrapperEntityData.register(event);
-       CustomNpcs.debugData.end(event.getObject());
    }
 
 

@@ -2,27 +2,19 @@ package noppes.npcs.controllers.data;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.LazyOptional;
-import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.MarkType;
 import noppes.npcs.api.entity.data.IMark;
 import noppes.npcs.api.handler.data.IAvailability;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.PacketMarkData;
-import org.jetbrains.annotations.NotNull;
 
-public class MarkData implements ICapabilityProvider {
+public class MarkData {
 
    public class Mark implements IMark {
 
@@ -72,15 +64,16 @@ public class MarkData implements ICapabilityProvider {
 
    }
 
-   public static Capability<MarkData> MARKDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
-   private static final Identifier CNPCS_CAPKEY = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "markdata");
+   private static final java.util.Map<LivingEntity, MarkData> DATA = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
    private static final String NBT_KEY = "cnpcmarkdata";
    protected static volatile boolean hasMarksInGame;
 
-   public static void register(AttachCapabilitiesEvent<Entity> event) { event.addCapability(CNPCS_CAPKEY, new MarkData()); }
 
    public static MarkData get(LivingEntity entity) {
-      MarkData data = entity.getCapability(MARKDATA_CAPABILITY, null).orElse(new MarkData());
+      MarkData data;
+      synchronized (DATA) {
+         data = DATA.computeIfAbsent(entity, e -> new MarkData());
+      }
       if (data.entity == null) {
          data.entity = entity;
          data.setNBT(entity.getPersistentData().getCompoundOrEmpty(NBT_KEY));
@@ -90,7 +83,6 @@ public class MarkData implements ICapabilityProvider {
 
    public static  boolean hasMarksInGame() { return hasMarksInGame; }
 
-   private final LazyOptional<MarkData> instance = LazyOptional.of(() -> this);
 
    private LivingEntity entity;
    public List<MarkData.Mark> marks = new ArrayList<>();
@@ -125,11 +117,6 @@ public class MarkData implements ICapabilityProvider {
       }
       compound.put("marks", list);
       return compound;
-   }
-
-   @Override
-   public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, Direction facing) {
-      return capability == MARKDATA_CAPABILITY ? instance.cast() : LazyOptional.empty();
    }
 
    public void save() { entity.getPersistentData().put(NBT_KEY, getNBT()); }
