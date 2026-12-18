@@ -456,13 +456,13 @@ public class Util implements IMethods {
             else if (compound.getBooleanOr("IsBoolean", false)) { return compound.getBooleanOr("V", false); }
         }
         else if (tag instanceof EndTag) { return null; }
-        else if (tag instanceof ByteTag) { return ((ByteTag) tag).getAsByte(); }
-        else if (tag instanceof ShortTag) { return ((ShortTag) tag).getAsShort(); }
-        else if (tag instanceof IntTag) { return ((IntTag) tag).getAsInt(); }
-        else if (tag instanceof LongTag) { return ((LongTag) tag).getAsLong(); }
-        else if (tag instanceof FloatTag) { return ((FloatTag) tag).getAsFloat(); }
-        else if (tag instanceof DoubleTag) { return ((DoubleTag) tag).getAsDouble(); }
-        else if (tag instanceof StringTag) { return tag.getAsString(); }
+        else if (tag instanceof ByteTag) { return ((ByteTag) tag).byteValue(); }
+        else if (tag instanceof ShortTag) { return ((ShortTag) tag).shortValue(); }
+        else if (tag instanceof IntTag) { return ((IntTag) tag).intValue(); }
+        else if (tag instanceof LongTag) { return ((LongTag) tag).longValue(); }
+        else if (tag instanceof FloatTag) { return ((FloatTag) tag).floatValue(); }
+        else if (tag instanceof DoubleTag) { return ((DoubleTag) tag).doubleValue(); }
+        else if (tag instanceof StringTag) { return tag.asString().orElse(""); }
         else if (tag instanceof ByteArrayTag) { return ((ByteArrayTag) tag).getAsByteArray(); }
         else if (tag instanceof IntArrayTag) { return ((IntArrayTag) tag).getAsIntArray(); }
         else if (tag instanceof LongArrayTag) { return ((LongArrayTag) tag).getAsLongArray(); }
@@ -879,7 +879,7 @@ public class Util implements IMethods {
     }
 
     public Dist getSide() {
-        if (FMLEnvironment.dist == Dist.DEDICATED_SERVER) {
+        if (FMLEnvironment.getDist() == Dist.DEDICATED_SERVER) {
             return Dist.DEDICATED_SERVER;
         }
         if ("Server thread".equals(Thread.currentThread().getName())) {
@@ -1263,8 +1263,8 @@ public class Util implements IMethods {
 
     public boolean removeItem(ServerPlayer player, ItemStack stack, int count, boolean ignoreDamage, boolean ignoreNBT) {
         if (player == null || stack == null || stack.isEmpty()) { return false; }
-        for (int i = 0; i < player.getInventory().items.size(); ++i) {
-            ItemStack is = player.getInventory().items.get(i);
+        for (int i = 0; i < player.getInventory().getNonEquipmentItems().size(); ++i) {
+            ItemStack is = player.getInventory().getNonEquipmentItems().get(i);
             if (NoppesUtilServer.isItemStackNull(is)) { continue; }
             if (NoppesUtilPlayer.compareItems(stack, is, ignoreDamage, ignoreNBT)) {
                 if (count < is.getCount()) {
@@ -1324,7 +1324,7 @@ public class Util implements IMethods {
     public int inventoryItemCount(Player player, ItemStack stack, Availability availability, boolean ignoreDamage, boolean ignoreNBT) {
         if (player == null || (availability != null && !availability.isAvailable(player)) || stack.isEmpty()) { return 0; }
         int count = 0;
-        for (ItemStack is : player.getInventory().items) {
+        for (ItemStack is : player.getInventory().getNonEquipmentItems()) {
             if (!NoppesUtilServer.isItemStackNull(is) && NoppesUtilPlayer.compareItems(stack, is, ignoreDamage, ignoreNBT)) {
                 count += is.getCount();
             }
@@ -1626,8 +1626,8 @@ public class Util implements IMethods {
         Map<ItemStack, Boolean> map = new HashMap<>();
         for (ItemStack stack : counts.keySet()) {
             int count = 0;
-            for (int i = 0; i < player.getInventory().items.size(); ++i) {
-                ItemStack s = player.getInventory().items.get(i);
+            for (int i = 0; i < player.getInventory().getNonEquipmentItems().size(); ++i) {
+                ItemStack s = player.getInventory().getNonEquipmentItems().get(i);
                 if (NoppesUtilServer.isItemStackNull(s)) {
                     continue;
                 }
