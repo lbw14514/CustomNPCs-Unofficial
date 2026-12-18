@@ -1,11 +1,9 @@
 package noppes.npcs.api.wrapper.data;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import noppes.npcs.api.entity.data.IAttributeModifier;
 import noppes.npcs.api.entity.data.INpcAttribute;
-import noppes.npcs.mixin.world.entity.ai.attributes.IAttributeModifierMixin;
-
-import java.util.UUID;
 
 public class AttributeModifierWrapper implements IAttributeModifier {
 
@@ -18,52 +16,54 @@ public class AttributeModifierWrapper implements IAttributeModifier {
     }
 
     @Override
-    public double getAmount() { return modifer.getAmount(); }
+    public double getAmount() { return modifer.amount(); }
 
     @Override
-    public String getId() { return modifer.getId().toString(); }
+    public String getId() { return modifer.id().toString(); }
 
     @Override
     public AttributeModifier getMCModifier() { return modifer; }
 
     @Override
-    public String getName() { return modifer.getName(); }
+    public String getName() { return modifer.id().toString(); }
 
     @Override
-    public int getOperation() { return modifer.getOperation().ordinal(); }
+    public int getOperation() { return modifer.operation().ordinal(); }
 
     @Override
     public IAttributeModifier setAmount(double amount) {
-        if (parent == null) {
-            ((IAttributeModifierMixin) modifer).setAmount(amount);
-            return this;
+        AttributeModifier newModifier = new AttributeModifier(modifer.id(), amount, modifer.operation());
+        if (parent != null) {
+            parent.getMCAttribute().removeModifier(modifer);
+            parent.getMCAttribute().addTransientModifier(newModifier);
+            return parent.getModifier(newModifier.id().toString());
         }
-        AttributeModifier newModifier = new AttributeModifier(modifer.getId(), modifer.getName(), amount, modifer.getOperation());
-        parent.getMCAttribute().removeModifier(modifer);
-        parent.getMCAttribute().addTransientModifier(newModifier);
-        return parent.getModifier(newModifier.getName());
+        return new AttributeModifierWrapper(null, newModifier);
     }
 
     @Override
     public IAttributeModifier setName(String name) {
-        if (parent == null) {
-            try { ((IAttributeModifierMixin) modifer).setId(UUID.fromString(name)); } catch (Exception ignored) {}
-            return this;
+        Identifier id = AttributeHelper.toModifierId(name);
+        AttributeModifier newModifier = new AttributeModifier(id, modifer.amount(), modifer.operation());
+        if (parent != null) {
+            parent.getMCAttribute().removeModifier(modifer);
+            parent.getMCAttribute().addTransientModifier(newModifier);
+            return parent.getModifier(newModifier.id().toString());
         }
-        AttributeModifier newModifier = new AttributeModifier(modifer.getId(), name, modifer.getAmount(), modifer.getOperation());
-        parent.getMCAttribute().removeModifier(modifer);
-        parent.getMCAttribute().addTransientModifier(newModifier);
-        return parent.getModifier(newModifier.getName());
+        return new AttributeModifierWrapper(null, newModifier);
     }
 
     @Override
     public void setOperation(int operation) {
-        ((IAttributeModifierMixin) modifer).setOperation(AttributeModifier.Operation.values()[operation % AttributeModifier.Operation.values().length]);
+        AttributeModifier newModifier = new AttributeModifier(modifer.id(), modifer.amount(), AttributeModifier.Operation.values()[operation % AttributeModifier.Operation.values().length]);
+        if (parent != null) {
+            parent.getMCAttribute().removeModifier(modifer);
+            parent.getMCAttribute().addTransientModifier(newModifier);
+        }
     }
 
     @Override
     public String toString() {
         return modifer.toString().replace("AttributeModifier", "AttributeModifierWrapper");
     }
-
 }

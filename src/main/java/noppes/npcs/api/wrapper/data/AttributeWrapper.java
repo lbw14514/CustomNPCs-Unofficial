@@ -53,7 +53,7 @@ public class AttributeWrapper implements INpcAttribute {
     public IAttributeModifier addModifier(String modifierName, double amount, int operation) {
         if (modifierName == null || modifierName.isEmpty() || hasModifier(modifierName)) { return null; }
         if (operation < 0) { operation *= -1; }
-        AttributeModifier modifier = new AttributeModifier(modifierName, amount, AttributeModifier.Operation.values()[operation % AttributeModifier.Operation.values().length]);
+        AttributeModifier modifier = new AttributeModifier(AttributeHelper.toModifierId(modifierName), amount, AttributeModifier.Operation.values()[operation % AttributeModifier.Operation.values().length]);
         attribute.addTransientModifier(modifier);
         return getModifier(modifierName);
     }
@@ -82,24 +82,13 @@ public class AttributeWrapper implements INpcAttribute {
     @Override
     public IAttributeModifier getModifier(String uuidOrName) {
         if (uuidOrName == null || uuidOrName.isEmpty()) { return null; }
-        AttributeModifier modifier = null;
-        try {
-            UUID uuid = UUID.fromString(uuidOrName);
-            modifier = attribute.getModifier(uuid);
-        }
-        catch (Exception e) { LogWriter.error(e); }
+        AttributeModifier modifier = attribute.getModifier(AttributeHelper.toModifierId(uuidOrName));
         if (modifier == null) {
             for (AttributeModifier am : attribute.getModifiers()) {
-                if (am.getName().equals(uuidOrName)) {
-                    modifier = am;
-                    break;
-                }
+                if (am.id().toString().equals(uuidOrName)) { modifier = am; break; }
             }
         }
-        if (modifier != null) {
-            return new AttributeModifierWrapper(this, modifier);
-        }
-        return null;
+        return modifier == null ? null : new AttributeModifierWrapper(this, modifier);
     }
 
     @Override
@@ -133,27 +122,13 @@ public class AttributeWrapper implements INpcAttribute {
     @Override
     public boolean hasModifier(IAttributeModifier modifier) {
         if (modifier == null) { return false; }
-        boolean has = attribute.hasModifier(modifier.getMCModifier());
-        if (has) { return true; }
-        for (AttributeModifier am : attribute.getModifiers()) {
-            if (am.getId().equals(modifier.getMCModifier().getId())) { return true; }
-        }
-        return false;
+        return attribute.hasModifier(modifier.getMCModifier().id());
     }
 
     @Override
     public boolean hasModifier(String uuidOrName) {
         if (uuidOrName == null || uuidOrName.isEmpty()) { return false; }
-        boolean has = false;
-        try {
-            UUID uuid = UUID.fromString(uuidOrName);
-            has = attribute.getModifier(uuid) != null;
-        } catch (Exception e) { LogWriter.error(e); }
-        if (has) { return true; }
-        for (AttributeModifier am : attribute.getModifiers()) {
-            if (am.getName().equals(uuidOrName)) { return true; }
-        }
-        return false;
+        return attribute.hasModifier(AttributeHelper.toModifierId(uuidOrName));
     }
 
     @Override
@@ -168,18 +143,8 @@ public class AttributeWrapper implements INpcAttribute {
     @Override
     public boolean removeModifier(IAttributeModifier modifier) {
         if (modifier == null) { return false; }
-        if (hasModifier(modifier)) {
-            attribute.removeModifier(modifier.getMCModifier());
-            boolean has = hasModifier(modifier);
-            if (!has) { return true; }
-            for (AttributeModifier am : attribute.getModifiers()) {
-                if (am.getId().equals(modifier.getMCModifier().getId())) {
-                    attribute.removeModifier(am);
-                    return true;
-                }
-            }
-        }
-        return false;
+        attribute.removeModifier(modifier.getMCModifier());
+        return !attribute.hasModifier(modifier.getMCModifier().id());
     }
 
     @Override
