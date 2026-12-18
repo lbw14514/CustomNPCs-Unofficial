@@ -12,7 +12,7 @@ public class ScriptItemEventHandler {
 
    @SubscribeEvent
    public void cnpcEntityJoinLevel(EntityJoinLevelEvent event) {
-      if (event.getLevel().isClientSide || !(event.getEntity() instanceof ItemEntity entity)) { return; }
+      if (event.getLevel().isClientSide() || !(event.getEntity() instanceof ItemEntity entity)) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       ItemStack stack = entity.getItem();
       if (!stack.isEmpty() && stack.getItem() == CustomItems.scripted_item && EventHooks.onScriptItemSpawn(ItemScripted.GetWrapper(stack), entity)) {
@@ -23,7 +23,7 @@ public class ScriptItemEventHandler {
 
    @SubscribeEvent
    public void cnpcItemToss(ItemTossEvent event) {
-      if (event.getEntity().level().isClientSide) { return; }
+      if (event.getEntity().level().isClientSide()) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       ItemEntity entity = event.getEntity();
       ItemStack stack = entity.getItem();
@@ -33,7 +33,7 @@ public class ScriptItemEventHandler {
 
    @SubscribeEvent
    public void cnpcItemPickup(EntityItemPickupEvent event) {
-      if (event.getEntity().level().isClientSide) { return; }
+      if (event.getEntity().level().isClientSide()) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       ItemEntity entity = event.getItem();
       ItemStack stack = entity.getItem();

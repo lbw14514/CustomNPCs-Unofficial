@@ -211,7 +211,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public long getTime() {
-      return level.getDayTime();
+      return level.getOverworldClockTime();
    }
 
    public void setTime(long time) {
@@ -286,7 +286,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public boolean isDay() {
-      return level.getDayTime() % 24000L < 12000L;
+      return level.getOverworldClockTime() % 24000L < 12000L;
    }
 
    public boolean isRaining() {

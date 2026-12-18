@@ -151,7 +151,7 @@ public class RoleCompanion extends RoleInterface {
       if (npc != null && eating != null && !eating.isEmpty()) {
          ItemStack eatingStack = eating.getMCItemStack();
          RandomSource rand = npc.getRandom();
-         if (npc.level().isClientSide) {
+         if (npc.level().isClientSide()) {
             for(int j = 0; j < 2; ++j) {
                Vec3 vec3 = new Vec3(((double)rand.nextFloat() - 0.5D) * 0.1D, Math.random() * 0.1D + 0.1D, 0.0D);
                vec3.xRot(-npc.getXRot() * 3.1415927F / 180.0F);

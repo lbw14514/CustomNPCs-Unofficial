@@ -98,7 +98,7 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
    }
 
    @Override
-   public boolean isEnabled() { return CustomNpcs.EnableScripting && enabled && ScriptController.HasStart && !scripts.isEmpty() && level != null && !level.isClientSide; }
+   public boolean isEnabled() { return CustomNpcs.EnableScripting && enabled && ScriptController.HasStart && !scripts.isEmpty() && level != null && !level.isClientSide(); }
 
    @Override
    public void clearConsoleText(Long key) {
@@ -122,7 +122,7 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
    }
 
    @Override
-   public boolean isClient() { return getLevel() == null || getLevel().isClientSide; }
+   public boolean isClient() { return getLevel() == null || getLevel().isClientSide(); }
 
    @Override
    public boolean getEnabled() { return enabled; }

@@ -69,7 +69,7 @@ public class TileBorder extends TileNpcEntity implements Predicate<Entity> {
    }
 
    public static void tick(Level level, BlockPos pos, BlockState ignoredState, TileBorder tile) {
-      if (level.isClientSide || tile.level == null) { return; }
+      if (level.isClientSide() || tile.level == null) { return; }
       List<Entity> list = new ArrayList<>();
       AABB box = new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, pos.getY() + tile.height + 1, pos.getZ() + 1);
       try { list = level.getEntitiesOfClass(Entity.class, box, tile); }

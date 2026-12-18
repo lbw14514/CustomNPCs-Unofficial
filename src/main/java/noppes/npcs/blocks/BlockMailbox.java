@@ -59,7 +59,7 @@ public class BlockMailbox extends BlockInterface {
    @SuppressWarnings("deprecation")
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
-      if (!level.isClientSide && playerIn instanceof ServerPlayer player) {
+      if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
          Packets.send(player, new PacketGuiOpen(EnumGuiType.PlayerMailbox, pos));
       }
       return InteractionResult.SUCCESS;

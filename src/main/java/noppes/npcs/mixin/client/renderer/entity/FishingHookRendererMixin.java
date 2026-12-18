@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -118,9 +118,9 @@ public class FishingHookRendererMixin {
                 PoseStack.Pose lastPose = pose.last();
                 // 16 parts
                 float j = 16.0f;
-                int r = FastColor.ARGB32.red(item.getFishingLineColor());
-                int g = FastColor.ARGB32.green(item.getFishingLineColor());
-                int b = FastColor.ARGB32.blue(item.getFishingLineColor());
+                int r = ARGB.red(item.getFishingLineColor());
+                int g = ARGB.green(item.getFishingLineColor());
+                int b = ARGB.blue(item.getFishingLineColor());
                 for(float k = 0; k <= j; ++k) { npcs$customStringVertex(f4, f5, f6, vertexconsumer, lastPose, k / j, (k + 1.0f) / j, r, g, b); }
                 pose.popPose();
             }

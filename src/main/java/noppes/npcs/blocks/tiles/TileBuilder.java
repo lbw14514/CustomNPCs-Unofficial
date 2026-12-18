@@ -146,7 +146,7 @@ public class TileBuilder extends BlockEntity {
    public boolean hasSchematic() { return schematic != null; }
 
    public static void tick(Level level, BlockPos pos, BlockState ignoredState, TileBuilder tile) {
-      if (!level.isClientSide && tile.hasSchematic() && !tile.finished) {
+      if (!level.isClientSide() && tile.hasSchematic() && !tile.finished) {
          --tile.ticks;
          if (tile.ticks <= 0) {
             tile.ticks = 200;

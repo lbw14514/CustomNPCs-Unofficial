@@ -37,7 +37,7 @@ public class BlockCarpentryBench extends BlockInterface {
    @SuppressWarnings("deprecation")
    public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player playerIn,
                                          @NotNull InteractionHand hand, @NotNull BlockHitResult ray) {
-      if (!level.isClientSide && playerIn instanceof ServerPlayer player) {
+      if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
          NoppesUtilServer.openContainerGui(player, EnumGuiType.PlayerAnvil, (buffer) -> buffer.writeBlockPos(pos));
       }
 

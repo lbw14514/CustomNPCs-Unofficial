@@ -60,7 +60,7 @@ public class TileWaypoint extends TileNpcEntity {
    }
 
    public static void tick(Level level, BlockPos ignoredPos, BlockState ignoredState, TileWaypoint tile) {
-      if (level.isClientSide || tile.name.isEmpty()) { return; }
+      if (level.isClientSide() || tile.name.isEmpty()) { return; }
       --tile.ticks;
       if (tile.ticks > 0) { return; }
       tile.ticks = 10;

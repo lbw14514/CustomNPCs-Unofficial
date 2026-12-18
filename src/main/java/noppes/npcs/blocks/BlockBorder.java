@@ -50,7 +50,7 @@ public class BlockBorder extends BlockInterface {
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, Player player,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       ItemStack currentItem = player.getInventory().getSelected();
-      if (!level.isClientSide && currentItem.getItem() == CustomItems.wand) {
+      if (!level.isClientSide() && currentItem.getItem() == CustomItems.wand) {
          SPacketGuiOpen.sendOpenGui((ServerPlayer) player, EnumGuiType.Border, null, pos);
          return InteractionResult.SUCCESS;
       }
@@ -117,7 +117,7 @@ public class BlockBorder extends BlockInterface {
             newTile.setChanged();
          }
 
-         if (!level.isClientSide && entity instanceof ServerPlayer player) {
+         if (!level.isClientSide() && entity instanceof ServerPlayer player) {
             if (adjacent == null) { SPacketGuiOpen.sendOpenGui(player, EnumGuiType.Border, null, pos); }
             else {
                player.sendSystemMessage(Component.translatable("copy.settings.adjacent.block",

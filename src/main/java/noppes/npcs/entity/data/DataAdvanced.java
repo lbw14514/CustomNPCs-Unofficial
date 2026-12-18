@@ -183,7 +183,7 @@ public class DataAdvanced implements INPCAdvanced {
    public void playSound(int type, float volume, float pitch) {
       String sound = getSound(type);
       if (sound != null) {
-         if (!npc.level().isClientSide) {
+         if (!npc.level().isClientSide()) {
             Packets.sendNearby(npc.level(), npc.blockPosition(), 16,
                  new PacketPlaySound(sound, SoundSource.NEUTRAL, npc.getX(), npc.getY(), npc.getZ(), volume, pitch));
          }

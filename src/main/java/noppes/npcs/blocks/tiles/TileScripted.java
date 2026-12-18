@@ -316,7 +316,7 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    }
 
    @Override
-   public boolean isEnabled() { return CustomNpcs.EnableScripting && enabled && ScriptController.HasStart && !scripts.isEmpty() && level != null && !level.isClientSide; }
+   public boolean isEnabled() { return CustomNpcs.EnableScripting && enabled && ScriptController.HasStart && !scripts.isEmpty() && level != null && !level.isClientSide(); }
 
    @Override
    public void clearConsoleText(Long key) {
@@ -435,7 +435,7 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    }
 
    @Override
-   public boolean isClient() { return level == null || level.isClientSide; }
+   public boolean isClient() { return level == null || level.isClientSide(); }
 
    @Override
    public boolean getEnabled() { return enabled; }

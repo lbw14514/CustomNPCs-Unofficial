@@ -98,7 +98,7 @@ public class ModelEyeData extends MpmPartData {
    }
 
    public void update(LivingEntity npc) {
-      if (npc != null && npc.isAlive() && !disableBlink && !npc.level().isClientSide) {
+      if (npc != null && npc.isAlive() && !disableBlink && !npc.level().isClientSide()) {
          if (blinkStart < 0L) { ++blinkStart; }
          else if (blinkStart == 0L) {
             if (npc.isRemoved() || npc.isSleeping()) { return; }

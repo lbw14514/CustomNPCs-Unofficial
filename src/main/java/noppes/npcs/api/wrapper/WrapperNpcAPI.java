@@ -79,7 +79,7 @@ public class WrapperNpcAPI extends NpcAPI {
 
    @Override
    public ICustomNpc<?> createNPC(Level level) {
-      if (level.isClientSide) {
+      if (level.isClientSide()) {
          return null;
       }
       EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level);
@@ -104,7 +104,7 @@ public class WrapperNpcAPI extends NpcAPI {
 
    @Override
    public ICustomNpc<?> spawnNPC(Level level, int x, int y, int z) {
-      if (level.isClientSide) {
+      if (level.isClientSide()) {
          return null;
       }
       EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level);

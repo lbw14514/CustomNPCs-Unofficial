@@ -63,7 +63,7 @@ public class CustomBow extends BowItem implements ICustomElement, Vanishable {
             if ((double) f < 0.1D) { return; }
             boolean flag1 = player.getAbilities().instabuild || (itemstack.getItem() instanceof ArrowItem &&
                     ((ArrowItem) itemstack.getItem()).isInfinite(itemstack, bowStack, player));
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 ArrowItem arrowitem = (ArrowItem)(itemstack.getItem() instanceof ArrowItem ? itemstack.getItem() : Items.ARROW);
                 AbstractArrow abstractarrow = arrowitem.createArrow(level, itemstack, player);
                 abstractarrow = customArrow(abstractarrow);

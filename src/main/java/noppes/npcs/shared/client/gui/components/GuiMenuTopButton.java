@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
@@ -51,10 +51,10 @@ public class GuiMenuTopButton extends GuiButtonNop {
                graphics.fill(x, y, x + width, y + h, 0xFFA0A0A0);
             }
             if (layerColor != 0) {
-               RenderSystem.setShaderColor((float) FastColor.ARGB32.red(layerColor) / 255.0f,
-                       (float) FastColor.ARGB32.green(layerColor) / 255.0f,
-                       (float) FastColor.ARGB32.blue(layerColor) / 255.0f,
-                       (float) FastColor.ARGB32.alpha(layerColor) / 255.0f);
+               RenderSystem.setShaderColor((float) ARGB.red(layerColor) / 255.0f,
+                       (float) ARGB.green(layerColor) / 255.0f,
+                       (float) ARGB.blue(layerColor) / 255.0f,
+                       (float) ARGB.alpha(layerColor) / 255.0f);
             }
             if (texture == null) {
                graphics.blit(resource, getX(), getY(), 0, state * 20, getWidth() / 2, h);

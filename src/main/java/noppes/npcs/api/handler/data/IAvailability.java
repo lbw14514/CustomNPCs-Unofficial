@@ -25,7 +25,7 @@ public interface IAvailability {
    void removeFaction(@ParamName("id") int id);
 
    // New from Unofficial (BetaZavr)
-   int[] getDaytime();
+   int[] getOverworldClockTime();
 
    int getHealth();
 

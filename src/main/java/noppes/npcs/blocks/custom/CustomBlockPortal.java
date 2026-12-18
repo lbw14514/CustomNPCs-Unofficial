@@ -152,7 +152,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
             }
             portalTile.type = state.getValue(TYPE);
 
-            if (!level.isClientSide && placer instanceof ServerPlayer player) {
+            if (!level.isClientSide() && placer instanceof ServerPlayer player) {
                 if (adjacent == null) { SPacketGuiOpen.sendOpenGui(player, EnumGuiType.Portal, null, pos); }
                 else {
                     player.sendSystemMessage(Component.translatable("copy.settings.adjacent.block",
@@ -231,7 +231,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
     @SuppressWarnings("deprecation")
     public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player,
                                           @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
-        if (level.isClientSide) { return InteractionResult.SUCCESS; }
+        if (level.isClientSide()) { return InteractionResult.SUCCESS; }
         if (player instanceof ServerPlayer sPlayer && player.getInventory().getSelected().getItem() == CustomItems.wand) {
             SPacketGuiOpen.sendOpenGui(sPlayer, EnumGuiType.Portal, null, pos);
             return InteractionResult.SUCCESS;

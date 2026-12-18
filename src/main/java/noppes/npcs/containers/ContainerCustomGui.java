@@ -75,7 +75,7 @@ public class ContainerCustomGui extends AbstractContainerMenu {
    @Override
    public void removed(@Nonnull Player playerIn) {
       super.removed(playerIn);
-      if (!playerIn.level().isClientSide) {
+      if (!playerIn.level().isClientSide()) {
          EventHooks.onCustomGuiClose((PlayerWrapper<?>) Objects.requireNonNull(NpcAPI.Instance()).getIEntity(playerIn), customGui);
       }
    }

@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.components.*;
@@ -141,7 +141,7 @@ public class SubGuiColorSelector
               .setSize(60, 20)
               .setHoverTexts("hover.back");
       if (hasAlpha) {
-         alpha = FastColor.ARGB32.alpha(color) / 255.0f;
+         alpha = ARGB.alpha(color) / 255.0f;
          alphaSlider = addSlider(0, guiLeft + 30, guiTop + 173, alpha)
                  .setSize(84, 14)
                  .setHoverTexts("color.alpha");

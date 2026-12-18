@@ -13,7 +13,7 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
@@ -208,10 +208,10 @@ public class GuiButtonNop extends Button implements IComponentGui {
             graphics.fill(x, y, x + width, y + height, 0xFFA0A0A0);
          }
          if (layerColor != 0) {
-            RenderSystem.setShaderColor((float) FastColor.ARGB32.red(layerColor) / 255.0f,
-                    (float) FastColor.ARGB32.green(layerColor) / 255.0f,
-                    (float) FastColor.ARGB32.blue(layerColor) / 255.0f,
-                    (float) FastColor.ARGB32.alpha(layerColor) / 255.0f);
+            RenderSystem.setShaderColor((float) ARGB.red(layerColor) / 255.0f,
+                    (float) ARGB.green(layerColor) / 255.0f,
+                    (float) ARGB.blue(layerColor) / 255.0f,
+                    (float) ARGB.alpha(layerColor) / 255.0f);
          }
          if (texture == null) {
             try {

@@ -51,7 +51,7 @@ public class BlockWaypoint extends BlockInterface {
 
    @Override
    public void setPlacedBy(Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity entity, @Nonnull ItemStack item) {
-      if (!level.isClientSide && entity instanceof ServerPlayer sPlayer) {
+      if (!level.isClientSide() && entity instanceof ServerPlayer sPlayer) {
          SPacketGuiOpen.sendOpenGui(sPlayer, EnumGuiType.Waypoint, null, pos);
       }
    }

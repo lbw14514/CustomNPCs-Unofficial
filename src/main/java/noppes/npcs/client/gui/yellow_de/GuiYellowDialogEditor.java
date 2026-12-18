@@ -18,7 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.OptionType;
 import noppes.npcs.api.handler.data.IDialogCategory;
@@ -137,7 +137,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         rightTab.yde_scroll.setCustomFont(UtilYDE.FONT);
         rightTab.add(rightTab.yde_scroll);
 
-        if (FastColor.ARGB32.alpha(YDEController.backColor) != 192) {
+        if (ARGB.alpha(YDEController.backColor) != 192) {
             int alpha = 0xC0000000;
             YDEController.backColor = (YDEController.backColor & 0xFFFFFF) | alpha;
             YDEController.backHoverColor = (YDEController.backHoverColor & 0xFFFFFF) | alpha;
@@ -292,9 +292,9 @@ public class GuiYellowDialogEditor extends GuiBasic
         int gridColor = category == null || category.id < 0 ? YDEController.gridColorEmpty : YDEController.gridColor;
         UtilYDE.renderDot(graphics, new float[] { centerU, centerV }, 0.75f, false, gridColor);
         // lines
-        float r = (float) FastColor.ARGB32.red(gridColor) / 255.0F;
-        float g = (float) FastColor.ARGB32.green(gridColor) / 255.0F;
-        float b = (float) FastColor.ARGB32.blue(gridColor) / 255.0F;
+        float r = (float) ARGB.red(gridColor) / 255.0F;
+        float g = (float) ARGB.green(gridColor) / 255.0F;
+        float b = (float) ARGB.blue(gridColor) / 255.0F;
         float step = 20.0f;
         if (category != null) {
             centerU = (int) (category.x + w / 2.0f);
@@ -1300,9 +1300,9 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     private void renderBorder(@Nonnull GuiGraphics graphics, int x, int y, int w, int h, int color) {
         if (category == null) { return; }
-        float r = FastColor.ARGB32.red(color) / 255.0f;
-        float g = FastColor.ARGB32.green(color) / 255.0f;
-        float b = FastColor.ARGB32.blue(color) / 255.0f;
+        float r = ARGB.red(color) / 255.0f;
+        float g = ARGB.green(color) / 255.0f;
+        float b = ARGB.blue(color) / 255.0f;
         int s;
         int e;
         int step = 5;

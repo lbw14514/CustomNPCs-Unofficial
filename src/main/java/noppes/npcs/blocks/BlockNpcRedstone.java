@@ -70,7 +70,7 @@ public class BlockNpcRedstone extends BlockInterface {
 
    @Override
    public void setPlacedBy(Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity entity, @Nonnull ItemStack item) {
-      if (!level.isClientSide && entity instanceof ServerPlayer player) {
+      if (!level.isClientSide() && entity instanceof ServerPlayer player) {
          SPacketGuiOpen.sendOpenGui(player, EnumGuiType.RedstoneBlock, null, pos);
       }
    }

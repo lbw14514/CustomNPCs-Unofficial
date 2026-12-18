@@ -114,7 +114,7 @@ public class BlockScripted
    @Override
    @SuppressWarnings("deprecation")
    public void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockCollide(tile, entityIn); }
       }
@@ -122,7 +122,7 @@ public class BlockScripted
 
    @Override
    public void handlePrecipitation(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Precipitation type) {
-      if (!level.isClientSide && type == Precipitation.RAIN) {
+      if (!level.isClientSide() && type == Precipitation.RAIN) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockRainFill(tile); }
       }
@@ -130,7 +130,7 @@ public class BlockScripted
 
    @Override
    public void fallOn(Level level, @Nonnull BlockState state, @Nonnull BlockPos pos, @Nonnull Entity entity, float fallDistance) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { fallDistance = EventHooks.onScriptBlockFallenUpon(tile, entity, fallDistance); }
          super.fallOn(level, state, pos, entity, fallDistance);
@@ -140,7 +140,7 @@ public class BlockScripted
    @Override
    @SuppressWarnings("deprecation")
    public void attack(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockClicked(tile, player); }
       }
@@ -149,7 +149,7 @@ public class BlockScripted
    @Override
    @SuppressWarnings("deprecation")
    public void onRemove(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull BlockState newState, boolean isMoving) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockBreak(tile); }
       }
@@ -158,7 +158,7 @@ public class BlockScripted
 
    @Override
    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null && EventHooks.onScriptBlockHarvest(tile, player)) {
             return false;
@@ -175,7 +175,7 @@ public class BlockScripted
 
    @Override
    public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile != null && EventHooks.onScriptBlockExploded(tile)) {
             return;
@@ -188,7 +188,7 @@ public class BlockScripted
    @Override
    @SuppressWarnings("deprecation")
    public void neighborChanged(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Block neighborBlock, @Nonnull BlockPos pos2, boolean isMoving) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile == null) { return; }
          EventHooks.onScriptBlockNeighborChanged(tile, pos2);
@@ -261,7 +261,7 @@ public class BlockScripted
       if (f == -1.0F) {
          return 0.0F;
       } else {
-         int i = ForgeHooks.isCorrectToolForDrops(state, player) ? 30 : 100;
+         int i = player.hasCorrectToolForDrops(state) ? 30 : 100;
          return player.getDigSpeed(state, pos) / f / (float)i;
       }
    }

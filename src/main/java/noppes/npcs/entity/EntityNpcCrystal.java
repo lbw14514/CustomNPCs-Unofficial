@@ -22,7 +22,7 @@ public class EntityNpcCrystal extends EntityNPCInterface {
    public void tick() {
       this.discard();
       this.setNoAi(true);
-      if (!this.level().isClientSide) {
+      if (!this.level().isClientSide()) {
          CompoundTag compound = new CompoundTag();
          this.addAdditionalSaveData(compound);
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, this.level());

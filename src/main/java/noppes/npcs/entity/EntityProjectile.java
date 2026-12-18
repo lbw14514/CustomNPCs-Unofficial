@@ -199,7 +199,7 @@ public class EntityProjectile extends ThrowableProjectile {
 
    @OnlyIn(Dist.CLIENT)
    public void lerpTo(double par1, double par3, double par5, float par7, float par8, int par9, boolean bo) {
-      if (!level().isClientSide || !inGround) {
+      if (!level().isClientSide() || !inGround) {
          setPos(par1, par3, par5);
          setRot(par7, par8);
       }
@@ -274,7 +274,7 @@ public class EntityProjectile extends ThrowableProjectile {
          if (accelerate) {
             motion = motion.add(accelerationX, accelerationY, accelerationZ);
          }
-         if (level().isClientSide && entityData.get(Particle) > 0) {
+         if (level().isClientSide() && entityData.get(Particle) > 0) {
             level().addParticle(Objects.requireNonNull(ParticleType.getMCType(entityData.get(Particle))), getX(), getY(), getZ(), 0.0D, 0.0D, 0.0D);
          }
          setDeltaMovement(motion);
@@ -308,7 +308,7 @@ public class EntityProjectile extends ThrowableProjectile {
    }
 
    protected void onHit(@NotNull HitResult movingObjectPosition) {
-      if (!level().isClientSide) {
+      if (!level().isClientSide()) {
          BlockPos pos;
          Entity e = null;
          ProjectileEvent.ImpactEvent event;
@@ -335,7 +335,7 @@ public class EntityProjectile extends ThrowableProjectile {
          if (d == 0.0F) { d = 0.001F; }
          if (e.hurt(damageSources().thrown(this, getOwner()), d)) {
             if (e instanceof LivingEntity entityLiving) {
-               if (!level().isClientSide && (isArrow() || sticksToWalls())) {
+               if (!level().isClientSide() && (isArrow() || sticksToWalls())) {
                   entityLiving.setArrowCount(entityLiving.getArrowCount() + 1);
                }
                if (destroyedOnEntityHit && !(e instanceof EnderMan)) {
@@ -412,7 +412,7 @@ public class EntityProjectile extends ThrowableProjectile {
          }
          remove(RemovalReason.DISCARDED);
       }
-      if (!level().isClientSide && !isArrow() && !sticksToWalls()) { remove(RemovalReason.DISCARDED); }
+      if (!level().isClientSide() && !isArrow() && !sticksToWalls()) { remove(RemovalReason.DISCARDED); }
    }
 
    public void addAdditionalSaveData(CompoundTag compound) {
@@ -593,7 +593,7 @@ public class EntityProjectile extends ThrowableProjectile {
    }
 
    public void playerTouch(@NotNull Player playerIn) {
-      if (!level().isClientSide && canBePickedUp && inGround && arrowShake <= 0) {
+      if (!level().isClientSide() && canBePickedUp && inGround && arrowShake <= 0) {
          if (playerIn.getInventory().add(getItemDisplay())) {
             inGround = false;
             playSound(SoundEvents.ITEM_PICKUP, 0.2F, ((random.nextFloat() - random.nextFloat()) * 0.7F + 1.0F) * 2.0F);

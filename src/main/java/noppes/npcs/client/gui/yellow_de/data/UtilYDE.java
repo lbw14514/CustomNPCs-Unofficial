@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import noppes.npcs.api.util.IRayTraceRotate;
 import noppes.npcs.api.util.IRayTraceVec;
 import noppes.npcs.client.ClientProxy;
@@ -31,9 +31,9 @@ public class UtilYDE {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.enableDepthTest();
-        int r = FastColor.ARGB32.red(color);
-        int g = FastColor.ARGB32.green(color);
-        int b = FastColor.ARGB32.blue(color);
+        int r = ARGB.red(color);
+        int g = ARGB.green(color);
+        int b = ARGB.blue(color);
         int nx = Math.abs(p0[0] - p1[0]) > Math.abs(p0[1] - p1[1]) ? 1 : 0;
         int ny = nx == 1 ? 0 : 1;
         int alpha = hovered ? 192 : 148;
@@ -124,9 +124,9 @@ public class UtilYDE {
     }
 
     public static void renderDot(GuiGraphics graphics, float[] point, float scale, boolean hovered, int color) {
-        float rC = FastColor.ARGB32.red(color) / 255.0f;
-        float gC = FastColor.ARGB32.green(color) / 255.0f;
-        float bC = FastColor.ARGB32.blue(color) / 255.0f;
+        float rC = ARGB.red(color) / 255.0f;
+        float gC = ARGB.green(color) / 255.0f;
+        float bC = ARGB.blue(color) / 255.0f;
 
         PoseStack matrixStack = graphics.pose();
         matrixStack.pushPose();

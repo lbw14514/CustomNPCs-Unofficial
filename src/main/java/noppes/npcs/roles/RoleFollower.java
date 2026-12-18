@@ -190,7 +190,7 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
 
    @SuppressWarnings("ConstantConditions")
    public Player getOwner() {
-      if (npc != null && npc.level() != null && !npc.level().isClientSide && (ownerUUID != null && !ownerUUID.isEmpty())) {
+      if (npc != null && npc.level() != null && !npc.level().isClientSide() && (ownerUUID != null && !ownerUUID.isEmpty())) {
          try {
             UUID uuid = UUID.fromString(ownerUUID);
              return npc.level().getPlayerByUUID(uuid);

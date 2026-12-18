@@ -41,7 +41,7 @@ public class ServerTickHandler {
       // fixed a bug where NPCs wouldn't attack if they were less than 0.5
       if (player.getHealth() > 0 && player.getHealth() < 1.0f) { player.setHealth(1.0f); }
       PlayerData data = PlayerData.get(player);
-      if (player.getCommandSenderWorld().getDayTime() % 24000L == 1L || player.getCommandSenderWorld().getDayTime() % 240000L == 12001L ||
+      if (player.getCommandSenderWorld().getOverworldClockTime() % 24000L == 1L || player.getCommandSenderWorld().getOverworldClockTime() % 240000L == 12001L ||
               (data.prevHeldItem != player.getMainHandItem() && (data.prevHeldItem.getItem() == CustomItems.wand || player.getMainHandItem().getItem() == CustomItems.wand))) {
          VisibilityController.instance.onUpdate(player);
       }

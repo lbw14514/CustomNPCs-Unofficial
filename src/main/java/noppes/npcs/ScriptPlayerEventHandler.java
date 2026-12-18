@@ -247,7 +247,7 @@ public class ScriptPlayerEventHandler {
 
    @SubscribeEvent
    public void cnpcRightClick(RightClickBlock event) {
-      if (event.getEntity().level().isClientSide || event.getHand() != InteractionHand.MAIN_HAND || !(event.getLevel() instanceof ServerLevel)) { return; }
+      if (event.getEntity().level().isClientSide() || event.getHand() != InteractionHand.MAIN_HAND || !(event.getLevel() instanceof ServerLevel)) { return; }
       ServerPlayer player = (ServerPlayer) event.getEntity();
       CustomNpcs.debugData.start(player);
       if (!(event.getItemStack().getItem() instanceof INPCToolItem)) {
@@ -417,7 +417,7 @@ public class ScriptPlayerEventHandler {
 
    @SubscribeEvent
    public void cnpcArrowLoose(ArrowLooseEvent event) {
-      if (event.getEntity().level().isClientSide || !(event.getLevel() instanceof ServerLevel)) { return; }
+      if (event.getEntity().level().isClientSide() || !(event.getLevel() instanceof ServerLevel)) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       event.setCanceled(EventHooks.onPlayerRanged(new PlayerEvent.RangedLaunchedEvent(PlayerData.get(event.getEntity()).getIPlayer())));
       CustomNpcs.debugData.end(event.getEntity());
@@ -425,7 +425,7 @@ public class ScriptPlayerEventHandler {
 
    @SubscribeEvent
    public void cnpcBreak(BreakEvent event) {
-      if (event.getPlayer().level().isClientSide || !(event.getLevel() instanceof ServerLevel)) { return; }
+      if (event.getPlayer().level().isClientSide() || !(event.getLevel() instanceof ServerLevel)) { return; }
       CustomNpcs.debugData.start(event.getPlayer());
       PlayerEvent.BreakEvent breakEvent = new PlayerEvent.BreakEvent(PlayerData.get(event.getPlayer()).getIPlayer(),
               Objects.requireNonNull(NpcAPI.Instance()).getIBlock((ServerLevel)event.getLevel(), event.getPos()), event.getExpToDrop());
@@ -609,7 +609,7 @@ public class ScriptPlayerEventHandler {
          player.inventoryMenu.addSlotListener(new ContainerListener() {
             @Override
             public void slotChanged(@NotNull AbstractContainerMenu container, int slotInd, @NotNull ItemStack stack) {
-               if (!player.level().isClientSide) {
+               if (!player.level().isClientSide()) {
                   PlayerQuestData playerdata = PlayerData.get(player).questData;
                   CustomNPCsScheduler.runTack(() -> {
                      for (QuestData data : playerdata.activeQuests.values()) {
@@ -677,7 +677,7 @@ public class ScriptPlayerEventHandler {
          PlayerEvent.ChatEvent chatEvent = new PlayerEvent.ChatEvent(PlayerData.get(player).getIPlayer(), event.getMessage().getString());
          event.setCanceled(EventHooks.onPlayerChat(chatEvent));
          if (!event.isCanceled()) {
-            if (!message.equals(chatEvent.message)) { event.setMessage(Component.empty().append(ForgeHooks.newChatWithLinks(chatEvent.message))); }
+            if (!message.equals(chatEvent.message)) { event.setMessage(Component.empty().append(net.neoforged.neoforge.common.CommonHooks.newChatWithLinks(chatEvent.message))); }
             Packets.sendNearby(player.level(), player.blockPosition(), 32,
                     new PacketChatBubble(player.getId(), Component.translatable(chatEvent.message), false));
          }

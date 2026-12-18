@@ -64,7 +64,7 @@ public class ItemSoulstoneFilled extends Item {
 
    @Override
    public @Nonnull InteractionResult useOn(UseOnContext context) {
-      if (context.getLevel().isClientSide) { return InteractionResult.SUCCESS; }
+      if (context.getLevel().isClientSide()) { return InteractionResult.SUCCESS; }
       ItemStack stack = context.getItemInHand();
       if (Spawn(context.getPlayer(), stack, context.getLevel(), context.getClickedPos()) == null) { return InteractionResult.FAIL; }
       if (context.getPlayer() != null && !context.getPlayer().isCreative()) { stack.split(1); }
@@ -72,7 +72,7 @@ public class ItemSoulstoneFilled extends Item {
    }
 
    public static Entity Spawn(Player player, ItemStack stack, Level level, BlockPos pos) {
-      if (!level.isClientSide && stack.getTag() != null && stack.getTag().contains("Entity")) {
+      if (!level.isClientSide() && stack.getTag() != null && stack.getTag().contains("Entity")) {
          CompoundTag compound = stack.getTag().getCompoundOrEmpty("Entity");
          Entity entity = EntityType.create(compound, level).orElse(null);
          if (entity != null) {

@@ -46,7 +46,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
     public @Nonnull InteractionResultHolder<ItemStack> use(@Nonnull Level level, @Nonnull Player player, @Nonnull InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (player.fishing != null) {
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 int i = player.fishing.retrieve(itemstack);
                 itemstack.hurtAndBreak(i, player, (pl) -> pl.broadcastBreakEvent(hand));
             }
@@ -55,7 +55,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
         }
         else {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
-            if (!level.isClientSide) {
+            if (!level.isClientSide()) {
                 int speedBonus = EnchantmentHelper.getFishingSpeedBonus(itemstack) + nbtData.getIntOr("AddSpeedBonus", 0);
                 int luckBonus = EnchantmentHelper.getFishingLuckBonus(itemstack) + nbtData.getIntOr("AddLuckBonus", 0);
                 level.addFreshEntity(new FishingHook(player, level, luckBonus, speedBonus));

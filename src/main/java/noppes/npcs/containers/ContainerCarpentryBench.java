@@ -61,7 +61,7 @@ public class ContainerCarpentryBench extends RecipeBookMenu<CraftingContainer> {
    protected static void slotChangedCraftingGrid(AbstractContainerMenu menu, Level level, Player playerIn,
                                                  CraftingContainer craftingContainer, ResultContainer resultContainer) {
       MinecraftServer server = level.getServer();
-      if (!level.isClientSide && server != null && playerIn instanceof ServerPlayer player) {
+      if (!level.isClientSide() && server != null && playerIn instanceof ServerPlayer player) {
          ItemStack itemstack = ItemStack.EMPTY;
          Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) server.getRecipeManager()).getByName();
          for (Recipe<?> recipe : new ArrayList<>(byName.values())) {

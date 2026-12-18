@@ -69,7 +69,7 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
             if (button.id >= 10) {
                if (minecraft == null) { minecraft = Minecraft.getInstance(); }
                selected = button;
-               lastPressedTime = startPressedTime = (minecraft.level == null ? 0L : minecraft.level.getDayTime());
+               lastPressedTime = startPressedTime = (minecraft.level == null ? 0L : minecraft.level.getOverworldClockTime());
                addExperience(1);
             }
             break;
@@ -81,10 +81,10 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
       if (minecraft == null) { minecraft = Minecraft.getInstance(); }
       super.render(graphics, mouseX, mouseY, partialTicks);
-      long time = (minecraft.level == null ? 0L : minecraft.level.getDayTime());
+      long time = (minecraft.level == null ? 0L : minecraft.level.getOverworldClockTime());
       if (selected != null && time - startPressedTime > 4L && lastPressedTime < time && time % 4L == 0L) {
          if (selected.mouseClicked(mouseX, mouseY, 0)) {
-            lastPressedTime = minecraft.level.getDayTime();
+            lastPressedTime = minecraft.level.getOverworldClockTime();
             if (lastPressedTime - startPressedTime < 20L) { addExperience(1); }
             else if (lastPressedTime - startPressedTime < 40L) { addExperience(2); }
             else if (lastPressedTime - startPressedTime < 60L) { addExperience(4); }

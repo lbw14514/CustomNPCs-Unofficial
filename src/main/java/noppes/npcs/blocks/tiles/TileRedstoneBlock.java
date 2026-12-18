@@ -36,7 +36,7 @@ public class TileRedstoneBlock extends TileNpcEntity {
    }
 
    public static void tick(Level level, BlockPos pos, BlockState state, TileRedstoneBlock tile) {
-      if (tile.level == null || tile.level.isClientSide) { return; }
+      if (tile.level == null || tile.level.isClientSide()) { return; }
       --tile.ticks;
       if (tile.ticks > 0) { return; }
 

@@ -179,7 +179,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
    }
 
    public void spawn() {
-      if (levelWrapper == null || levelWrapper.getMCLevel().isClientSide) {
+      if (levelWrapper == null || levelWrapper.getMCLevel().isClientSide()) {
          return;
       }
       if (levelWrapper.getEntity(entity.getStringUUID()) != null) {

@@ -30,7 +30,7 @@ public class EntityChairMount extends Entity {
    public void baseTick() {
       super.baseTick();
       this.level();
-      if (!this.level().isClientSide && this.getPassengers().isEmpty()) {
+      if (!this.level().isClientSide() && this.getPassengers().isEmpty()) {
          this.discard();
       }
    }

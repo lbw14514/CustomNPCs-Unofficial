@@ -93,7 +93,7 @@ public class NPCSpawning {
             ChunkPos pos = levelchunk.getPos();
             Biome biome = level.getBiome(pos.getWorldPosition()).value();
             if (SpawnController.instance.hasSpawnList(level.registryAccess().registryOrThrow(Registries.BIOME).getKey(biome))) {
-               AABB bb = new AABB(pos.getMinBlockX(), 0.0D, pos.getMinBlockZ(), pos.getMaxBlockX(), level.getMaxBuildHeight(), pos.getMaxBlockZ());
+               AABB bb = new AABB(pos.getMinBlockX(), 0.0D, pos.getMinBlockZ(), pos.getMaxBlockX(), (level.getMaxY() + 1), pos.getMaxBlockZ());
                List<Entity> entities = Lists.newArrayList();
                sectionManager.getEntities(EntityType.PLAYER, bb.inflate(4.0D), (e) -> {
                   if (e instanceof Entity entity) { entities.add(entity); }

@@ -4,7 +4,7 @@ import com.mojang.math.Transformation;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraftforge.client.model.obj.ObjModel;
 import noppes.npcs.api.mixin.client.model.obj.IObjModelMixin;
 import org.apache.commons.lang3.tuple.Pair;
@@ -49,10 +49,10 @@ public class ObjModelMixin implements IObjModelMixin {
 
     @Override
     public void cnpcs$setColorMask(int newColorMask) {
-        cnpcs$colorMask.x = FastColor.ARGB32.red(newColorMask) / 255.0f;
-        cnpcs$colorMask.y = FastColor.ARGB32.green(newColorMask) / 255.0f;
-        cnpcs$colorMask.z = FastColor.ARGB32.blue(newColorMask) / 255.0f;
-        float alpha = FastColor.ARGB32.alpha(newColorMask) / 255.0f;
+        cnpcs$colorMask.x = ARGB.red(newColorMask) / 255.0f;
+        cnpcs$colorMask.y = ARGB.green(newColorMask) / 255.0f;
+        cnpcs$colorMask.z = ARGB.blue(newColorMask) / 255.0f;
+        float alpha = ARGB.alpha(newColorMask) / 255.0f;
         if (alpha == 0.0f && cnpcs$colorMask.x != 0.0f && cnpcs$colorMask.y != 0.0f && cnpcs$colorMask.z != 0.0f) { alpha = 1.0f; }
         cnpcs$colorMask.w = alpha;
     }

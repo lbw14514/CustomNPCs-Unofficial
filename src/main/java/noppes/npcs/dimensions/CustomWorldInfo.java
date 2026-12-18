@@ -216,7 +216,7 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
         nbt.putFloat("spawnAngle", getSpawnAngle());
         // --- Time ---
         nbt.putLong("Time", getGameTime());
-        nbt.putLong("DayTime", getDayTime());
+        nbt.putLong("DayTime", getOverworldClockTime());
         // --- Player (loadedPlayerTag) ---
         CompoundTag playerTag = ((IPrimaryLevelDataMixin) this).getLoadedPlayerTag();
         if (playerTag != null) { nbt.put("Player", playerTag); }
@@ -471,7 +471,7 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     public void setMCGameTime(long time) { setGameTime(time); }
 
     @Override
-    public long getMCDayTime() { return getDayTime(); }
+    public long getMCDayTime() { return getOverworldClockTime(); }
     @Override
     public void setMCDayTime(long time) { setDayTime(time); }
 

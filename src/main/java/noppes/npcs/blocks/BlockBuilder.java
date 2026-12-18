@@ -44,7 +44,7 @@ public class BlockBuilder extends BlockInterface {
     @SuppressWarnings("deprecation")
     public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player,
                                           @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             ItemStack currentItem = player.getInventory().getSelected();
             if (currentItem.getItem() == CustomItems.wand || currentItem.getItem() == CustomBlocks.builder_item) {
                 SPacketGuiOpen.sendOpenGui((ServerPlayer) player, EnumGuiType.BuilderBlock, null, pos);
@@ -57,7 +57,7 @@ public class BlockBuilder extends BlockInterface {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         int rotation = Mth.floor((context.getRotation() / 90.0F) + 0.5D) & 3;
-        if (!context.getLevel().isClientSide) {
+        if (!context.getLevel().isClientSide()) {
             SPacketGuiOpen.sendOpenGui((ServerPlayer) context.getPlayer(), EnumGuiType.BuilderBlock, null, context.getClickedPos());
         }
         return this.defaultBlockState().setValue(ROTATION, rotation);

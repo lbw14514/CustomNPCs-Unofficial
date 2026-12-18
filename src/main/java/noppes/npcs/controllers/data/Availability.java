@@ -112,7 +112,7 @@ public class Availability implements ICompatibilty, IAvailability {
    public boolean isAvailable(Player player) {
       if (!hasOptions) { return true; }
       if (daytime[0] >= 0 && daytime[0] <= 23 && daytime[1] >= 0 && daytime[1] <= 23 && daytime[0] != daytime[1]) {
-         int time = (int) ((player.level().getDayTime() + 30000L) % 24000L) / 1000;
+         int time = (int) ((player.level().getOverworldClockTime() + 30000L) % 24000L) / 1000;
          boolean bo;
          if (daytime[0] < daytime[1]) { bo = time >= daytime[0] && time <= daytime[1]; }
          else { bo = time >= daytime[0] || time <= daytime[1]; }
@@ -291,7 +291,7 @@ public class Availability implements ICompatibilty, IAvailability {
    public boolean isAvailable(IPlayer<?> player) { return isAvailable(player.getMCEntity()); }
 
    @Override
-   public int[] getDaytime() { return daytime; }
+   public int[] getOverworldClockTime() { return daytime; }
 
    @Override
    public int getHealth() { return health; }
@@ -884,7 +884,7 @@ public class Availability implements ICompatibilty, IAvailability {
       boolean gm = player.isCreative();
       // daytime
       if (daytime[0] >= 0 && daytime[0] <= 23 && daytime[1] >= 0 && daytime[1] <= 23 && daytime[0] != daytime[1]) {
-         int time = (int) ((player.level().getDayTime() + 30000L) % 24000L) / 1000;
+         int time = (int) ((player.level().getOverworldClockTime() + 30000L) % 24000L) / 1000;
          boolean bo;
          if (daytime[0] < daytime[1]) { bo = time >= daytime[0] && time <= daytime[1]; }
          else { bo = time >= daytime[0] || time <= daytime[1]; }

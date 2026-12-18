@@ -40,7 +40,7 @@ public class SlotCustomGui extends Slot {
    @Override
    public void set(@Nonnull ItemStack is) {
       super.set(is);
-      if (!player.level().isClientSide && getItem() != slot.getStack().getMCItemStack()) {
+      if (!player.level().isClientSide() && getItem() != slot.getStack().getMCItemStack()) {
          if (!slot.isPlayerSlot()) {
             slot.setStack(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(getItem()));
             ((CustomGuiItemSlotWrapper)slot).onUpdate(gui);

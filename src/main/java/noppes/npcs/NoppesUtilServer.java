@@ -86,12 +86,12 @@ public class NoppesUtilServer {
    public static EntityNPCInterface getEditingNpc(Player player) { return PlayerData.get(player).editingNpc; }
 
    public static void setEditingQuest(@Nonnull Player player, @Nonnull Quest quest) {
-      if (player.level().isClientSide) { editingQuestsClient.put(player.getUUID(), quest); }
+      if (player.level().isClientSide()) { editingQuestsClient.put(player.getUUID(), quest); }
       else { editingQuests.put(player.getUUID(), quest); }
    }
 
    public static Quest getEditingQuest(@Nonnull Player player) {
-      return player.level().isClientSide ? editingQuestsClient.get(player.getUUID()) : editingQuests.get(player.getUUID());
+      return player.level().isClientSide() ? editingQuestsClient.get(player.getUUID()) : editingQuests.get(player.getUUID());
    }
 
    public static void openDialog(Player player, EntityNPCInterface npc, Dialog dia) {
@@ -242,7 +242,7 @@ public class NoppesUtilServer {
    }
 
    public static void openScreen(ServerPlayer player, MenuProvider containerSupplier, Consumer<FriendlyByteBuf> extraDataWriter) {
-      if (!player.level().isClientSide) {
+      if (!player.level().isClientSide()) {
          player.doCloseContainer();
          player.nextContainerCounter();
          int openContainerId = player.containerCounter;
@@ -340,7 +340,7 @@ public class NoppesUtilServer {
    }
 
    public static void givePlayerItem(Entity entity, Player player, ItemStack item) {
-      if (!entity.level().isClientSide && item != null && !item.isEmpty()) {
+      if (!entity.level().isClientSide() && item != null && !item.isEmpty()) {
          item = item.copy();
          float f = 0.7F;
          double d = (double)(entity.level().random.nextFloat() * f) + (double)(1.0F - f);

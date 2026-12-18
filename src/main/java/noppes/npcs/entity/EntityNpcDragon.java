@@ -56,7 +56,7 @@ public class EntityNpcDragon extends EntityNPCInterface {
    public void tick() {
       discard();
       setNoAi(true);
-      if (!level().isClientSide) {
+      if (!level().isClientSide()) {
          CompoundTag compound = new CompoundTag();
          addAdditionalSaveData(compound);
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level());
@@ -75,7 +75,7 @@ public class EntityNpcDragon extends EntityNPCInterface {
    public void aiStep() {
       prevAnimTime = animTime;
       float f;
-      if (level().isClientSide && getHealth() <= 0.0F) {
+      if (level().isClientSide() && getHealth() <= 0.0F) {
          if (!exploded) {
             exploded = true;
             f = (random.nextFloat() - 0.5F) * 8.0F;

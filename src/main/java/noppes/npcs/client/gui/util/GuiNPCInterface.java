@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import org.joml.Matrix4f;
@@ -38,15 +38,15 @@ public abstract class GuiNPCInterface extends GuiBasic {
 
    public static void fill(GuiGraphics graphics, float left, float top, float right, float bottom, int colorLeft, int colorRight) {
       VertexConsumer vertexconsumer = graphics.bufferSource().getBuffer(RenderType.gui());
-      float leftA = (float) FastColor.ARGB32.alpha(colorLeft) / 255.0F;
-      float leftR = (float) FastColor.ARGB32.red(colorLeft) / 255.0F;
-      float leftG = (float) FastColor.ARGB32.green(colorLeft) / 255.0F;
-      float leftB = (float) FastColor.ARGB32.blue(colorLeft) / 255.0F;
+      float leftA = (float) ARGB.alpha(colorLeft) / 255.0F;
+      float leftR = (float) ARGB.red(colorLeft) / 255.0F;
+      float leftG = (float) ARGB.green(colorLeft) / 255.0F;
+      float leftB = (float) ARGB.blue(colorLeft) / 255.0F;
 
-      float rightA = (float) FastColor.ARGB32.alpha(colorRight) / 255.0F;
-      float rightR = (float) FastColor.ARGB32.red(colorRight) / 255.0F;
-      float rightG = (float) FastColor.ARGB32.green(colorRight) / 255.0F;
-      float rightB = (float) FastColor.ARGB32.blue(colorRight) / 255.0F;
+      float rightA = (float) ARGB.alpha(colorRight) / 255.0F;
+      float rightR = (float) ARGB.red(colorRight) / 255.0F;
+      float rightG = (float) ARGB.green(colorRight) / 255.0F;
+      float rightB = (float) ARGB.blue(colorRight) / 255.0F;
 
       Matrix4f matrix4f = graphics.pose().last().pose();
       vertexconsumer.vertex(matrix4f, left, top, 0.0f).color(leftR, leftG, leftB, leftA).endVertex();

@@ -2,7 +2,7 @@ package noppes.npcs.api.wrapper;
 
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.overlay.IOverlayTexturedRect;
 import noppes.npcs.util.ValueUtil;
@@ -138,7 +138,7 @@ public class OverlayTexturedRectWrapper extends OverlayComponentWrapper implemen
    }
 
    @Override
-   public float[] getRGB() { return new float[] { FastColor.ARGB32.red(color), FastColor.ARGB32.green(color), FastColor.ARGB32.blue(color), FastColor.ARGB32.alpha(color) }; }
+   public float[] getRGB() { return new float[] { ARGB.red(color), ARGB.green(color), ARGB.blue(color), ARGB.alpha(color) }; }
 
    @Override
    public int getColor() { return color; }

@@ -118,7 +118,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
             worldIn.removeBlock(pos, false);
          } else {
             TileScriptedDoor tile = (TileScriptedDoor)worldIn.getBlockEntity(pos);
-            if (!worldIn.isClientSide && tile != null) {
+            if (!worldIn.isClientSide() && tile != null) {
                EventHooks.onScriptBlockNeighborChanged(tile, pos2);
             }
 
@@ -154,7 +154,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
    @Override
    @SuppressWarnings("deprecation")
    public void attack(@Nonnull BlockState state, Level level, @Nonnull  BlockPos pos, @Nonnull Player playerIn) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          BlockPos blockpos1 = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
          BlockState iblockstate1 = pos.equals(blockpos1) ? state : level.getBlockState(blockpos1);
          if (iblockstate1.getBlock() == this) {
@@ -169,7 +169,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
       if (state.getBlock() != newState.getBlock()) {
          BlockPos blockpos1 = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
          BlockState iblockstate1 = pos.equals(blockpos1) ? state : level.getBlockState(blockpos1);
-         if (!level.isClientSide && iblockstate1.getBlock() == this) {
+         if (!level.isClientSide() && iblockstate1.getBlock() == this) {
             TileScriptedDoor tile = (TileScriptedDoor)level.getBlockEntity(pos);
             if (tile != null) { EventHooks.onScriptBlockBreak(tile); }
          }
@@ -179,7 +179,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
 
    @Override
    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScriptedDoor tile = (TileScriptedDoor)level.getBlockEntity(pos);
          if (tile != null && EventHooks.onScriptBlockHarvest(tile, player)) {
             return false;
@@ -191,7 +191,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
    @Override
    @SuppressWarnings("deprecation")
    public void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn) {
-      if (!level.isClientSide) {
+      if (!level.isClientSide()) {
          TileScriptedDoor tile = (TileScriptedDoor)level.getBlockEntity(pos);
          if (tile != null) { EventHooks.onScriptBlockCollide(tile, entityIn); }
       }
@@ -217,7 +217,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
       if (f == -1.0F) {
          return 0.0F;
       } else {
-         int i = ForgeHooks.isCorrectToolForDrops(state, player) ? 30 : 100;
+         int i = player.hasCorrectToolForDrops(state) ? 30 : 100;
          return player.getDigSpeed(state, pos) / f / (float)i;
       }
    }

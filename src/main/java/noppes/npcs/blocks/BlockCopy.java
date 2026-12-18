@@ -27,7 +27,7 @@ public class BlockCopy extends BlockInterface {
    @SuppressWarnings("deprecation")
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
-      if (!level.isClientSide && playerIn instanceof ServerPlayer player) {
+      if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
          if (player.getInventory().getSelected().getItem() == CustomItems.wand) {
             SPacketGuiOpen.sendOpenGui(player, EnumGuiType.CopyBlock, null, pos);
          }
@@ -38,7 +38,7 @@ public class BlockCopy extends BlockInterface {
 
    @Override
    public BlockState getStateForPlacement(BlockPlaceContext context) {
-      if (!context.getLevel().isClientSide && context.getPlayer() instanceof ServerPlayer player) {
+      if (!context.getLevel().isClientSide() && context.getPlayer() instanceof ServerPlayer player) {
          SPacketGuiOpen.sendOpenGui(player, EnumGuiType.CopyBlock, null, context.getClickedPos());
       }
       return defaultBlockState();

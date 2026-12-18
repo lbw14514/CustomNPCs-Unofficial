@@ -39,7 +39,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
@@ -841,9 +841,9 @@ public class ClientEventHandler {
                                     Mth.sqrt((float) mc.player.distanceToSqr(task.pos.getCenter())) < 500.0) {
                                 int r = task.rangeCompass -1;
                                 AABB aabb = new AABB(-r, -r, -r, r, r, r);
-                                red = FastColor.ARGB32.red(task.colorCompass) / 255.0f;
-                                green = FastColor.ARGB32.green(task.colorCompass) / 255.0f;
-                                blue = FastColor.ARGB32.blue(task.colorCompass) / 255.0f;
+                                red = ARGB.red(task.colorCompass) / 255.0f;
+                                green = ARGB.green(task.colorCompass) / 255.0f;
+                                blue = ARGB.blue(task.colorCompass) / 255.0f;
 
                                 event.getPoseStack().pushPose();
                                 RenderSystem.enableBlend();
@@ -2639,9 +2639,9 @@ public class ClientEventHandler {
                                     matrixStack.pushPose();
                                     RenderSystem.enableBlend();
                                     RenderSystem.defaultBlendFunc();
-                                    RenderSystem.setShaderColor(FastColor.ARGB32.red(taskColor) / 255.0f,
-                                            FastColor.ARGB32.green(taskColor) / 255.0f,
-                                            FastColor.ARGB32.blue(taskColor) / 255.0f,
+                                    RenderSystem.setShaderColor(ARGB.red(taskColor) / 255.0f,
+                                            ARGB.green(taskColor) / 255.0f,
+                                            ARGB.blue(taskColor) / 255.0f,
                                             ValueUtil.correctFloat(-0.0175f * (float) (angles.getDistance() - range) + 1.175f, 0.3f, 1.0f));
                                     float rot = (yaw - (float) angles.getYaw()) % 360;
                                     if (rot > 180) { rot -= 360.0f; }
@@ -2677,9 +2677,9 @@ public class ClientEventHandler {
                                     matrixStack.pushPose();
                                     RenderSystem.enableBlend();
                                     RenderSystem.defaultBlendFunc();
-                                    RenderSystem.setShaderColor(FastColor.ARGB32.red(taskColor) / 255.0f,
-                                            FastColor.ARGB32.green(taskColor) / 255.0f,
-                                            FastColor.ARGB32.blue(taskColor) / 255.0f,
+                                    RenderSystem.setShaderColor(ARGB.red(taskColor) / 255.0f,
+                                            ARGB.green(taskColor) / 255.0f,
+                                            ARGB.blue(taskColor) / 255.0f,
                                             0.5f);
                                     int w;
                                     if (t < 0) {
@@ -3032,10 +3032,7 @@ public class ClientEventHandler {
         public int getHeight() { return mc.level != null ? mc.level.getHeight() : 384; }
 
         @Override
-        public int getMinBuildHeight() { return mc.level != null ? mc.level.getMinBuildHeight() : -64; }
-
-        @Override
-        public int getMaxBuildHeight() { return getMinBuildHeight() + getHeight(); }
+        public int getMinY() { return mc.level != null ? mc.level.getMinY() : -64; }
 
         @Override
         public int getLightEmission(@Nonnull BlockPos pos) { return centerState.getLightEmission(this, pos); }

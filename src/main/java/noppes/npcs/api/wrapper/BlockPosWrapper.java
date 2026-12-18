@@ -33,7 +33,7 @@ public class BlockPosWrapper implements IPos {
          }
       }
       x = Math.min(Integer.MAX_VALUE, Math.max(Integer.MIN_VALUE, bx));
-      y = Math.min(level == null ? 320 : level.getMaxBuildHeight(), Math.max(level == null ? -64 : level.getMinBuildHeight(), by));
+      y = Math.min(level == null ? 320 : (level.getMaxY() + 1), Math.max(level == null ? -64 : level.getMinY(), by));
       z = Math.min(Integer.MAX_VALUE, Math.max(Integer.MIN_VALUE, bz));
       blockPos = new BlockPos((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
    }

@@ -324,7 +324,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
          y = ValueUtil.correctInt(y, 0, 256);
          player.setRespawnPosition(getWorld().getMCLevel().dimension(),
                  new BlockPos(ValueUtil.correctInt(x, -30000000, 30000000),
-                         ValueUtil.correctInt(y, player.level().getMinBuildHeight(), player.level().getMaxBuildHeight()),
+                         ValueUtil.correctInt(y, player.level().getMinY(), (player.level().getMaxY() + 1)),
                          ValueUtil.correctInt(z, -30000000, 30000000)),
                  0.0F, true, false);
       }

@@ -206,7 +206,7 @@ public class ServerEventsHandler {
 
    @SubscribeEvent
    public void cnpcLivingDeath(LivingDeathEvent event) {
-      if (event.getEntity().level().isClientSide) { return; }
+      if (event.getEntity().level().isClientSide()) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       Entity source = NoppesUtilServer.getDamageSource(event.getSource());
       if (source != null) {
@@ -233,7 +233,7 @@ public class ServerEventsHandler {
 
    @SubscribeEvent
    public void cnpcEntityJoinLevel(EntityJoinLevelEvent event) {
-      if (event.getLevel().isClientSide || !(event.getEntity() instanceof Player)) { return; }
+      if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Player)) { return; }
       CustomNpcs.debugData.start(event.getEntity());
       PlayerData.get((Player)event.getEntity()).updateCompanion(event.getLevel());
       CustomNpcs.debugData.end(event.getEntity());
@@ -264,7 +264,7 @@ public class ServerEventsHandler {
 
    @SubscribeEvent
    public void cnpcStartTracking(StartTracking event) {
-      if (event.getTarget() instanceof LivingEntity && !event.getTarget().level().isClientSide) {
+      if (event.getTarget() instanceof LivingEntity && !event.getTarget().level().isClientSide()) {
          CustomNpcs.debugData.start(event.getEntity());
          if (event.getTarget() instanceof EntityNPCInterface npc) {
             npc.tracking.add(event.getEntity().getId());

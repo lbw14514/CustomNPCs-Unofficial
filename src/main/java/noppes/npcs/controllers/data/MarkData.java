@@ -139,7 +139,7 @@ public class MarkData implements ICapabilityProvider {
       m.setType(type);
       marks.add(m);
       hasMarksInGame = true;
-      if (!entity.level().isClientSide) { syncClients(); }
+      if (!entity.level().isClientSide()) { syncClients(); }
       return m;
    }
 
@@ -149,7 +149,7 @@ public class MarkData implements ICapabilityProvider {
       m.color = color;
       marks.add(m);
       hasMarksInGame = true;
-      if (!entity.level().isClientSide) { syncClients(); }
+      if (!entity.level().isClientSide()) { syncClients(); }
       return m;
    }
 

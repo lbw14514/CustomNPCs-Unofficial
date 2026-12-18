@@ -62,7 +62,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -337,7 +337,7 @@ public abstract class EntityNPCInterface
          // fell out of the world
          if (!isClientSide() && ais.noHasStartPos()) {
             startYPos = calculateStartYPos(ais.startPos());
-            if (startYPos < (double) level().getMinBuildHeight() && !isClientSide()) { discard(); }
+            if (startYPos < (double) level().getMinY() && !isClientSide()) { discard(); }
          }
          // to script event
          EventHooks.onNPCTick(this);
@@ -715,10 +715,10 @@ public abstract class EntityNPCInterface
    private boolean customHurt(@Nonnull DamageSource source, float amount) {
       if (!net.minecraftforge.common.ForgeHooks.onLivingAttack(this, source, amount)) return false;
       if (isInvulnerableTo(source)) { return false; }
-      if (level().isClientSide) { return false; }
+      if (level().isClientSide()) { return false; }
       if (isDeadOrDying()) { return false; }
       if (source.is(DamageTypeTags.IS_FIRE) && hasEffect(MobEffects.FIRE_RESISTANCE)) { return false; }
-      if (isSleeping() && !level().isClientSide) { stopSleeping(); }
+      if (isSleeping() && !level().isClientSide()) { stopSleeping(); }
       noActionTime = 0;
       float f = amount;
       boolean isBlockedDamage = false;
@@ -916,7 +916,7 @@ public abstract class EntityNPCInterface
    }
 
    private void updateTasks() {
-       if (!level().isClientSide && level() instanceof ServerLevel) {
+       if (!level().isClientSide() && level() instanceof ServerLevel) {
          clearTasks(goalSelector);
          clearTasks(targetSelector);
          if (!isKilled()) {
@@ -1094,7 +1094,7 @@ public abstract class EntityNPCInterface
    }
 
    public ServerPlayer getFakeChatPlayer() {
-      if (level().isClientSide) { return null; }
+      if (level().isClientSide()) { return null; }
       else {
          EntityUtil.Copy(this, ChatEventPlayer);
          ChatEventProfile.npc = this;
@@ -1309,7 +1309,7 @@ public abstract class EntityNPCInterface
    }
 
    public void onCollide() {
-      if (!ais.aiDisabled && isAlive() && tickCount % 4 == 0 && !level().isClientSide) {
+      if (!ais.aiDisabled && isAlive() && tickCount % 4 == 0 && !level().isClientSide()) {
          AABB axisAlignedBB;
          if (getVehicle() != null && getVehicle().isAlive()) { axisAlignedBB = getBoundingBox().minmax(getVehicle().getBoundingBox()).inflate(1.0D, 0.0D, 1.0D); }
          else { axisAlignedBB = getBoundingBox().inflate(1.0D, 0.5D, 1.0D); }
@@ -1506,7 +1506,7 @@ public abstract class EntityNPCInterface
          hasDied = true;
          ejectPassengers();
          stopRiding();
-         if (!level().isClientSide && stats.spawnCycle != 3 && stats.spawnCycle != 4) {
+         if (!level().isClientSide() && stats.spawnCycle != 3 && stats.spawnCycle != 4) {
             setHealth(-1.0F);
             setSprinting(false);
             getNavigation().stop();
@@ -1542,12 +1542,12 @@ public abstract class EntityNPCInterface
    }
 
    public double getStartYPos() {
-      return startYPos < (double) level().getMinBuildHeight() ? calculateStartYPos(ais.startPos()) : startYPos;
+      return startYPos < (double) level().getMinY() ? calculateStartYPos(ais.startPos()) : startYPos;
    }
 
    private double calculateStartYPos(BlockPos pos) {
       BlockPos startPos = ais.startPos();
-      while(pos.getY() > level().getMinBuildHeight()) {
+      while(pos.getY() > level().getMinY()) {
          BlockState state = level().getBlockState(pos);
          VoxelShape shape = state.getShape(level(), pos);
          if (!shape.isEmpty()) {
@@ -1556,11 +1556,11 @@ public abstract class EntityNPCInterface
          }
          pos = pos.below();
       }
-      return level().getMinBuildHeight();
+      return level().getMinY();
    }
 
    private BlockPos calculateTopPos(BlockPos pos) {
-      for(BlockPos check = pos; check.getY() > level().getMinBuildHeight(); check = check.below()) {
+      for(BlockPos check = pos; check.getY() > level().getMinY(); check = check.below()) {
          BlockState state = level().getBlockState(pos);
          VoxelShape shape = state.getShape(level(), pos);
          if (!shape.isEmpty()) { return check; }
@@ -1574,14 +1574,14 @@ public abstract class EntityNPCInterface
 
    public boolean isInRange(double posX, double posY, double posZ, double range) {
       double y = Math.abs(getY() - posY);
-      if (posY >= (double) level().getMinBuildHeight() && y > range) { return false; }
+      if (posY >= (double) level().getMinY() && y > range) { return false; }
       double x = Math.abs(getX() - posX);
       double z = Math.abs(getZ() - posZ);
       return x <= range && z <= range;
    }
 
    public void givePlayerItem(Player player, ItemStack stack) {
-      if (!ais.aiDisabled && !level().isClientSide) {
+      if (!ais.aiDisabled && !level().isClientSide()) {
          stack = stack.copy();
          float f = 0.7F;
          double d = (double)(level().random.nextFloat() * f) + (double)(1.0F - f);
@@ -1617,7 +1617,7 @@ public abstract class EntityNPCInterface
       return fac == null ? FactionController.instance.getFaction(FactionController.instance.getFirstFactionId()) : fac;
    }
 
-   public boolean isClientSide() { return level().isClientSide; }
+   public boolean isClientSide() { return level().isClientSide(); }
 
    public void setFaction(int id) {
       if (id >= 0 && !isClientSide()) { entityData.set(FactionData, id); }
@@ -1725,7 +1725,7 @@ public abstract class EntityNPCInterface
    @Override
    @SuppressWarnings("ConstantConditions")
    public @Nonnull CommandSourceStack createCommandSourceStack() {
-      if (level().isClientSide) { return super.createCommandSourceStack(); }
+      if (level().isClientSide()) { return super.createCommandSourceStack(); }
       EntityUtil.Copy(this, CommandPlayer);
       ((IEntityMixin) ChatEventPlayer).setLevel(level());
       CommandPlayer.setPos(getX(), getY(), getZ());
