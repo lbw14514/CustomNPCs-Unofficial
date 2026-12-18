@@ -71,6 +71,13 @@ repositories {
 }
 
 dependencies {
+    // 26.1 运行时缺脚本引擎 打包 Rhino 作为默认 JS 引擎（MPL 2.0 许可证 用途：提供 javax.script JS 引擎替代 Java 25 已移除的 Nashorn）
+    jarJar(implementation('org.mozilla:rhino:1.9.3')) {
+        version {
+            strictly '[1.9.3]'
+            prefer '1.9.3'
+        }
+    }
 }
 
 tasks.named('processResources', ProcessResources).configure {

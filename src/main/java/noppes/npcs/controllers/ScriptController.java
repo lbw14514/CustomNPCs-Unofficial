@@ -92,11 +92,10 @@ public class ScriptController {
       Constructor<?> constructor;
       String language = "";
       List<String> extensions;
-      // Rhino
+      // Rhino via own compat engine (avoids JSR223 BindingsObject NativeJavaClass conversion bug)
       try {
-         c = Class.forName("org.mozilla.javascript.engine.RhinoScriptEngineFactory");
-         constructor = c.getDeclaredConstructor();
-         factory = (ScriptEngineFactory) constructor.newInstance();
+         Class<?> rhinoCore = Class.forName("org.mozilla.javascript.Context");
+         factory = (ScriptEngineFactory) Class.forName("noppes.npcs.controllers.scripts.RhinoCompatEngineFactory").getDeclaredConstructor().newInstance();
          factory.getScriptEngine();
          manager.registerEngineName("rhino", factory);
          manager.registerEngineExtension("js", factory);
@@ -105,8 +104,8 @@ public class ScriptController {
          languages.put(language, ".js");
          factories.put(language.toLowerCase(), factory);
          executorProviders.put(language.toLowerCase(), Jsr223Executor::new);
-         LogWriter.info("Added script Library: \"" + language + "\"; type: \"RhinoScriptEngineFactory\"; files index: \".js\"");
-      } catch (Exception e) { LogWriter.debug("Rhino JS is missed"); }
+         LogWriter.info("Added script Library: \"" + language + "\"; type: \"" + factory.getEngineName() + "\"; files index: \".js\"");
+      } catch (Exception e) { LogWriter.debug("Rhino JS is missed: " + e); }
       // Groovy
       try {
          c = Class.forName("org.codehaus.groovy.jsr223.GroovyScriptEngineFactory");
