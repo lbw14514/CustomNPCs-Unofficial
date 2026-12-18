@@ -148,7 +148,7 @@ public class UtilYDE {
     public static void fill(GuiGraphicsExtractor graphics,
                             float x0, float y0, float x1, float y1,
                             float r, float g, float b, float a) {
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         Matrix4f matrix = graphics.pose().last().pose();
         consumer.addVertex(matrix, x0, y0, 0.0f).setColor(r, g, b, a);
         consumer.addVertex(matrix, x0, y1, 0.0f).setColor(r, g, b, a);

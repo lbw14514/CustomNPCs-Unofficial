@@ -68,7 +68,7 @@ public class CustomGuiItemRendererWrapper extends CustomGuiComponentWrapper impl
    @Override
    public CompoundTag toNBT(CompoundTag nbt) {
       super.toNBT(nbt);
-      nbt.put("stack", stack.getMCItemStack().serializeNBT());
+      nbt.put("stack", noppes.npcs.util.StackNbt.save(stack.getMCItemStack()));
       nbt.putFloat("scale", scale);
       nbt.putInt("width", width);
       nbt.putInt("height", height);

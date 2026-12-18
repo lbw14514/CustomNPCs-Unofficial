@@ -38,7 +38,7 @@ public abstract class GuiNPCInterface extends GuiBasic {
    }
 
    public static void fill(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int colorLeft, int colorRight) {
-      VertexConsumer vertexconsumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
+      VertexConsumer vertexconsumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
       float leftA = (float) ARGB.alpha(colorLeft) / 255.0F;
       float leftR = (float) ARGB.red(colorLeft) / 255.0F;
       float leftG = (float) ARGB.green(colorLeft) / 255.0F;

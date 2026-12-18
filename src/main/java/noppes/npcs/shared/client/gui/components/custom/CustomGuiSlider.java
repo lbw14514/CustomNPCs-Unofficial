@@ -1,5 +1,7 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
+import net.minecraft.resources.Identifier;
+
 import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -115,13 +117,13 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       if (!visible) { return; }
       Minecraft minecraft = Minecraft.getInstance();
       Font font = minecraft.font;
-      LegacyRenderCompat.noop(0, WIDGETS_LOCATION);
+      LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop();
       LegacyRenderCompat.noop();
       LegacyRenderCompat.noop();
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX(), getY(), (float)(0), (float)(46), width / 2, height, 256, 256);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + width / 2, getY(), (float)(200 - width / 2), (float)(46), width / 2, height, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX(), getY(), (float)(0), (float)(46), width / 2, height, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX() + width / 2, getY(), (float)(200 - width / 2), (float)(46), width / 2, height, 256, 256);
       renderBg(graphics);
       int j = getFGColor();
       graphics.centeredText(font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, j | Mth.ceil(alpha * 255.0F) << 24);
@@ -171,14 +173,14 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(0, WIDGETS_LOCATION);
+         LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
          int lvt_4_1_ = (isHovered ? 2 : 1) * 20;
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)), getY(), (float)(0), (float)(46 + lvt_4_1_), 4, height / 2, 256, 256);
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)), getY() + height / 2, (float)(0), (float)(46 + lvt_4_1_ + 20 - height / 2), 4, height / 2, 256, 256);
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)) + 4, getY(), (float)(196), (float)(46 + lvt_4_1_), 4, height / 2, 256, 256);
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, getX() + (int)((double)sliderValue * (double)(width - 8)) + 4, getY() + height / 2, (float)(196), (float)(46 + lvt_4_1_ + 20 - height / 2), 4, height / 2, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX() + (int)((double)sliderValue * (double)(width - 8)), getY(), (float)(0), (float)(46 + lvt_4_1_), 4, height / 2, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX() + (int)((double)sliderValue * (double)(width - 8)), getY() + height / 2, (float)(0), (float)(46 + lvt_4_1_ + 20 - height / 2), 4, height / 2, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX() + (int)((double)sliderValue * (double)(width - 8)) + 4, getY(), (float)(196), (float)(46 + lvt_4_1_), 4, height / 2, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX() + (int)((double)sliderValue * (double)(width - 8)) + 4, getY() + height / 2, (float)(196), (float)(46 + lvt_4_1_ + 20 - height / 2), 4, height / 2, 256, 256);
          graphics.pose().popMatrix();
       }
    }

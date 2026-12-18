@@ -72,7 +72,7 @@ public class CustomGuiColoredLine extends GuiLabel implements IComponentCustomGu
       double nx = -dy / length * component.getThickness() / 2.0D;
       double ny = dx / length * component.getThickness() / 2.0D;
       double z = id * 0.01D;
-      VertexConsumer builder = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
+      VertexConsumer builder = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
       builder.addVertex(component.getXEnd() + nx, component.getYEnd() + ny, z).setColor(r, g, b, a);
       builder.addVertex(component.getXEnd() - nx, component.getYEnd() - ny, z).setColor(r, g, b, a);
       builder.addVertex((double) getX() - nx, (double) getY() - ny, z).setColor(r, g, b, a);

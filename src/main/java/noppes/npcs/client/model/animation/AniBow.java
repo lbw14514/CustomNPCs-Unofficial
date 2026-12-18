@@ -22,7 +22,7 @@ public class AniBow implements AnimationBase {
          ticks2 = 1.0F;
       }
 
-      ticks += (ticks2 - ticks) * Minecraft.getInstance().getDeltaFrameTime();
+      ticks += (ticks2 - ticks) * Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
       model.body.xRot = ticks;
       model.head.xRot = ticks;
       model.leftArm.xRot = ticks;

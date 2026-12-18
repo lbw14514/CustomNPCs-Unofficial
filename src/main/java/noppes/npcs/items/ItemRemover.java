@@ -77,7 +77,7 @@ public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
         if (builder.inv.getCountEmpty() != 0 || st.isEmpty()) { return; }
         BlockEntity tile = player.level().getBlockEntity(pos);
         if (tile != null) {
-            st.setTag(tile.serializeNBT());
+            noppes.npcs.util.StackNbt.setTag(st, noppes.npcs.util.NbtCompat.saveBlockEntity(tile, player.level().registryAccess()));
         }
         String name = "";
         Identifier regName = BuiltInRegistries.ITEM.getKey(st.getItem());

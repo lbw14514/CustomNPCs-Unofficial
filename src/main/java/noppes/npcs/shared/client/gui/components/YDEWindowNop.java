@@ -263,7 +263,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         float g = (color >> 8) / 255.0f;
         float b = (color & 0xFF) / 255.0f;
         float right = w - 6;
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         Matrix4f matrix = graphics.pose().last().pose();
         consumer.addVertex(matrix, 6.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
         consumer.addVertex(matrix, 0.0f, 6.0f, 0.0f).setColor(r, g, b, 0.75f);

@@ -76,7 +76,7 @@ public class CustomGuiItemSlotWrapper extends CustomGuiComponentWrapper implemen
    @Override
    public CompoundTag toNBT(CompoundTag nbt) {
       super.toNBT(nbt);
-      nbt.put("stack", stack.getMCItemStack().serializeNBT());
+      nbt.put("stack", noppes.npcs.util.StackNbt.save(stack.getMCItemStack()));
       nbt.putInt("guiType", guiType);
       nbt.putBoolean("playerSlot", isPlayerSlot());
       return nbt;

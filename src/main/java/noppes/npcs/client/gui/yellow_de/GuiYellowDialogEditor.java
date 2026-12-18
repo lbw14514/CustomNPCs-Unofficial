@@ -1308,7 +1308,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         int step = 5;
         int u = (int) ((System.currentTimeMillis() % (step * 100L)) / (step * 10L)) - step;
 
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         Matrix4f matrix = graphics.pose().last().pose();
         while (u < w) {
             s = x + ValueUtil.correctInt(u, 0, w);

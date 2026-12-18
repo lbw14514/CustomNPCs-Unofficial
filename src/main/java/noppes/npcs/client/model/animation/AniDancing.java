@@ -10,7 +10,7 @@ public class AniDancing implements AnimationBase {
    public void animatePost(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Entity entity, HumanoidModel<? extends LivingEntity> model, int animationStart) {
       float dancing = (float)entity.tickCount / 4.0F;
       float dancing2 = (float)(entity.tickCount + 1) / 4.0F;
-      dancing += (dancing2 - dancing) * Minecraft.getInstance().getDeltaFrameTime();
+      dancing += (dancing2 - dancing) * Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
       float x = (float)Math.sin(dancing);
       float y = (float)Math.abs(Math.cos(dancing));
       model.hat.x = model.head.x = x * 0.75F;

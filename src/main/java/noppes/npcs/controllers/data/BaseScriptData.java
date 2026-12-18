@@ -138,7 +138,7 @@ public abstract class BaseScriptData implements IScriptHandler {
                     .append(Component.literal(iEntity.getUUID()).withStyle(ChatFormatting.GRAY))
                     .append(Component.literal("\" in ").withStyle(ChatFormatting.DARK_GRAY));
 
-            dimID = iEntity.getWorld().getMCLevel() == null ? "overworld" : iEntity.getWorld().getMCLevel().dimensionTypeId().identifier().toString();
+            dimID = iEntity.getWorld().getMCLevel() == null ? "overworld" : iEntity.getWorld().getMCLevel().dimension().identifier().toString();
             x = Math.round(iEntity.getPos().getX() * 100.0d) / 100.0d;
             y = Math.round(iEntity.getPos().getY() * 100.0d) / 100.0d;
             z = Math.round(iEntity.getPos().getZ() * 100.0d) / 100.0d;
@@ -147,7 +147,7 @@ public abstract class BaseScriptData implements IScriptHandler {
         if (pos.isEmpty() && event instanceof BlockEvent && ((BlockEvent) event).block != null) { iBlock = ((BlockEvent) event).block; }
         if (iBlock != null) {
             message.append(Component.literal("Block in ").withStyle(ChatFormatting.GRAY));
-            dimID = iBlock.getWorld().getMCLevel() == null ? "overworld" : iBlock.getWorld().getMCLevel().dimensionTypeId().identifier().toString();
+            dimID = iBlock.getWorld().getMCLevel() == null ? "overworld" : iBlock.getWorld().getMCLevel().dimension().identifier().toString();
             x = Math.floor(iBlock.getPos().getX());
             y = Math.floor(iBlock.getPos().getY());
             z = Math.floor(iBlock.getPos().getZ());

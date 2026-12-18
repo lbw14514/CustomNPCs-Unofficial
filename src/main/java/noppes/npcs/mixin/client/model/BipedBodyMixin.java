@@ -45,7 +45,7 @@ public class BipedBodyMixin<T extends LivingEntity> {
          if (npc.advanced.animationType == 1) {
             if (npc.puppet.isActive()) {
                float pi = (float) Math.PI;
-               float partialTicks = Minecraft.getInstance().getDeltaFrameTime();
+               float partialTicks = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
                if (!npc.puppet.head.disabled) {
                   bipedModel.hat.xRot = bipedModel.head.xRot = npc.puppet.getRotationX(npc.puppet.head, npc.puppet.head2, partialTicks) * pi;
                   bipedModel.hat.yRot = bipedModel.head.yRot = npc.puppet.getRotationY(npc.puppet.head, npc.puppet.head2, partialTicks) * pi;

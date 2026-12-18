@@ -108,7 +108,7 @@ public class PlayerScriptData extends BaseScriptData {
       }
       else { message.append(Component.literal("; ").withStyle(ChatFormatting.DARK_GRAY)); }
       if (event instanceof PlayerEvent && ((PlayerEvent) event).player instanceof Player player) {
-         String dimID = player.level().dimensionTypeId().identifier().toString();
+         String dimID = player.level().dimension().identifier().toString();
          double x = Math.round(player.getX() * 100.0d) / 100.0d;
          double y = Math.round(player.getY() * 100.0d) / 100.0d;
          double z = Math.round(player.getZ() * 100.0d) / 100.0d;

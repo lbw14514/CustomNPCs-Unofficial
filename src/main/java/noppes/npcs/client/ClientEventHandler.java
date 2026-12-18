@@ -975,7 +975,7 @@ public class ClientEventHandler {
             Camera camera = mc.gameRenderer.getMainCamera();
             float amplitude = crashes.get(crashes.endTime - mc.level.getGameTime());
             if (amplitude != 0.0f) {
-                float partialTicks = mc.getDeltaFrameTime();
+                float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
                 float currentYaw = camera.getYRot();
                 float currentPitch = camera.getXRot();
                 switch (crashes.type) {
@@ -1744,7 +1744,7 @@ public class ClientEventHandler {
         // Walls
         float alpha = 0.3f;
         matrixStack.pushPose();
-        VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.gui());
+        VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.lines());
 
         vertices.addVertex(matrix4f, p0.x + x, minY, p0.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);
         vertices.addVertex(matrix4f, p0.x + x, maxY, p0.y + z).setColor(0.75f, 0.75f, 0.75f, alpha);

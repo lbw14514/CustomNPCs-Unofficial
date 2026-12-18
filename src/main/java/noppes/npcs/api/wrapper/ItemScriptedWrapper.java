@@ -196,7 +196,7 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
 
       IPlayer<?> iPlayer = getIPlayer(event);
       if (iPlayer != null) {
-         String dimID = iPlayer.getWorld().getMCLevel().dimensionTypeId().identifier().toString();
+         String dimID = iPlayer.getWorld().getMCLevel().dimension().identifier().toString();
          double x = Math.round(iPlayer.getX() * 100.0d) / 100.0d;
          double y = Math.round(iPlayer.getY() * 100.0d) / 100.0d;
          double z = Math.round(iPlayer.getZ() * 100.0d) / 100.0d;

@@ -468,7 +468,7 @@ public class GuiCustomWindowNop extends GuiBasic
         float r = (colorLine >> 16) / 255.0f;
         float g = (colorLine >> 8) / 255.0f;
         float b = (colorLine & 0xFF) / 255.0f;
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.gui());
+        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         Matrix4f matrix = graphics.pose().last().pose();
         consumer.addVertex(matrix, 0.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
         consumer.addVertex(matrix, 0.0f, 8.0f, 0.0f).setColor(r, g, b, 1.0f);
