@@ -71,7 +71,7 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
             VertexConsumer ivertexbuilder = buffer.getBuffer(RenderTypes.entityCutout(this.getTextureLocation(projectile)));
             PoseStack.Pose matrixstack$entry = matrixStack.last();
             Matrix4f matrix4f = matrixstack$entry.pose();
-            Matrix3f matrix3f = matrixstack$entry.setNormal();
+            Matrix3f matrix3f = matrixstack$entry.normal();
             this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, -2, 0.0F, 0.15625F, -1, 0, 0, packedLight);
             this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, -2, 2, 0.15625F, 0.15625F, -1, 0, 0, packedLight);
             this.drawVertex(matrix4f, matrix3f, ivertexbuilder, -7, 2, 2, 0.15625F, 0.3125F, -1, 0, 0, packedLight);

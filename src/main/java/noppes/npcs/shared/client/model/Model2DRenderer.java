@@ -260,7 +260,7 @@ public class Model2DRenderer extends NopModelPart {
             mstack.translate(0.0F, 0.0F, -1.0F * f);
             mstack.mulPose(Axis.YP.rotationDegrees(180.0F));
          }
-         renderModel(location, mstack.last().setNormal(), mstack.last().pose(), builder, lightMapUV, overlayUV, red, green, blue, alpha);
+         renderModel(location, mstack.last().normal(), mstack.last().pose(), builder, lightMapUV, overlayUV, red, green, blue, alpha);
          mstack.popPose();
       }
    }
@@ -279,7 +279,7 @@ public class Model2DRenderer extends NopModelPart {
             Tesselator t = Tesselator.getInstance();
             BufferBuilder bufferbuilder = t.getBuilder();
             bufferbuilder.begin(Mode.TRIANGLES, CustomRenderStates.POS_TEX_NORMAL);
-            renderModel(resource, mmstack.last().setNormal(), mmstack.last().pose(), bufferbuilder, lightMapUV, overlayUV, red, green, blue, alpha);
+            renderModel(resource, mmstack.last().normal(), mmstack.last().pose(), bufferbuilder, lightMapUV, overlayUV, red, green, blue, alpha);
             cache.upload(bufferbuilder.end());
             mmstack.popPose();
          }

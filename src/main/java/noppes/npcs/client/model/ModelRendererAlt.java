@@ -131,7 +131,7 @@ public class ModelRendererAlt {
     /*
     public void translateAndRotate(PoseStack pose, float partialTicks) {
         Matrix4f matrix4f = pose.last().pose();
-        Matrix3f matrix3f = pose.last().setNormal();
+        Matrix3f matrix3f = pose.last().normal();
 
         float ox = offsetAnimX;
         if (smallArms) {

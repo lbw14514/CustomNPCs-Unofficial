@@ -66,7 +66,7 @@ public class FishingHookRendererMixin {
                     pose.mulPose(Axis.YP.rotationDegrees(180.0F));
                     PoseStack.Pose posestack$pose = pose.last();
                     Matrix4f matrix4f = posestack$pose.pose();
-                    Matrix3f matrix3f = posestack$pose.setNormal();
+                    Matrix3f matrix3f = posestack$pose.normal();
                     RenderType renderType = RENDER_TYPE;
                     Identifier customTexture = item.getFishingHookTexture();
                     if (customTexture != null) {
@@ -153,7 +153,7 @@ public class FishingHookRendererMixin {
         f3 /= f6;
         f4 /= f6;
         f5 /= f6;
-        vertexConsumer.addVertex(pose.pose(), f, f1, f2).setColor(red, green, blue, 255).setNormal(pose.setNormal(), f3, f4, f5);
+        vertexConsumer.addVertex(pose.pose(), f, f1, f2).setColor(red, green, blue, 255).setNormal(pose.normal(), f3, f4, f5);
     }
 
     @Unique

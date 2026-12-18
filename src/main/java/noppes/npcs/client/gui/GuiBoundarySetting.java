@@ -238,7 +238,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
         float alpha = (float) (color >> 24 & 255) / 255.0F;
 
         Matrix4f matrix4f = graphics.pose().last().pose();
-        Matrix3f matrix3f = graphics.pose().last().setNormal();
+        Matrix3f matrix3f = graphics.pose().last().normal();
         VertexConsumer vertices = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
 

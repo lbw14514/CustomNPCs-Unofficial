@@ -280,7 +280,7 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 				} else {
 					matrixScale.pushPose();
 					((ILivingRendererMixin) standardRender).callScale(entity, matrixScale, partialTicks);
-					if (matrixScale.last().setNormal().isFinite()) {
+					if (matrixScale.last().normal().isFinite()) {
 						matrixScale.popPose();
 						((ILivingRendererMixin) standardRender).callScale(entity, matrixScale, partialTicks);
 					} else {

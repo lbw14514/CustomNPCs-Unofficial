@@ -162,7 +162,7 @@ public class NopModelPart {
 
    private void compile(Pose pose, VertexConsumer vertexConsumer, int lightMapUV, int overlayCoords, float red, float green, float blue, float alpha) {
       Matrix4f matrix4f = pose.pose();
-      Matrix3f matrix3f = pose.setNormal();
+      Matrix3f matrix3f = pose.normal();
       for (ModelBox MpmModelPart$modelbox : cubes) {
          TexturedQuad[] var13 = MpmModelPart$modelbox.polygons;
          for (TexturedQuad MpmModelPart$texturedquad : var13) {

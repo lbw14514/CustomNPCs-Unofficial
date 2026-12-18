@@ -1574,7 +1574,7 @@ public class ClientEventHandler {
             matrixStack.popPose();
 
             Matrix4f matrix4f = matrixStack.last().pose();
-            Matrix3f matrix3f = matrixStack.last().setNormal();
+            Matrix3f matrix3f = matrixStack.last().normal();
             VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.lines());
             float playerX = (float) mc.player.getX() + (float) (mc.player.getDeltaMovement().x * partialTicks) - (float) camera.position().x - (float) mc.player.getDeltaMovement().x;
             float playerY = (float) mc.player.getY() + mc.player.getEyeHeight() * 0.9f + (float) (mc.player.getDeltaMovement().y * partialTicks) - (float) camera.position().y - (float) mc.player.getDeltaMovement().y;
@@ -1677,7 +1677,7 @@ public class ClientEventHandler {
             // bound lines
             List<float[]> lines = reg.getContourLines();
             Matrix4f matrix4f = matrixStack.last().pose();
-            Matrix3f matrix3f = matrixStack.last().setNormal();
+            Matrix3f matrix3f = matrixStack.last().normal();
             VertexConsumer vertices = bufferSource.getBuffer(RenderTypes.lines());
             matrixStack.pushPose();
             float x = 0.5f - (float) camera.position().x;
@@ -1733,7 +1733,7 @@ public class ClientEventHandler {
     private void renderAddSegment(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, Point[] points, Point p1, float minY, float maxY) {
         if (points == null || points.length != 2 || p1 == null) { return; }
         Matrix4f matrix4f = matrixStack.last().pose();
-        Matrix3f matrix3f = matrixStack.last().setNormal();
+        Matrix3f matrix3f = matrixStack.last().normal();
         Point p0 = points[0];
         Point p2 = points[1];
         if (p0 == null || p2 == null) { return; }
@@ -1849,7 +1849,7 @@ public class ClientEventHandler {
 
     private void renderVertex(PoseStack matrixStack, VertexConsumer vertices, Camera camera, float x, float y, float z, float red, float green, float blue) {
         Matrix4f matrix4f = matrixStack.last().pose();
-        Matrix3f matrix3f = matrixStack.last().setNormal();
+        Matrix3f matrix3f = matrixStack.last().normal();
         float sizeS = 0.15f;
 
         x -= (float) camera.position().x;
