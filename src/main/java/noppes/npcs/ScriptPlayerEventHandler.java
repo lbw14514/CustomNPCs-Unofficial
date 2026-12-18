@@ -45,7 +45,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.Score;
 import net.neoforged.api.distmarker.Dist;
-import net.minecraftforge.common.ForgeHooks;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
