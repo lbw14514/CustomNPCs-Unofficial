@@ -58,8 +58,8 @@ public class CommonUtil {
    }
 
    public static boolean isOp(Player player) {
-      if (player == null || player.getServer() == null) { return false; }
-      return player.getServer().getPlayerList().isOp(player.getGameProfile());
+      if (player == null || player.level().getServer() == null) { return false; }
+      return player.level().getServer().getPlayerList().isOp(player.getGameProfile());
    }
 
    // New from Unofficial (BetaZavr)

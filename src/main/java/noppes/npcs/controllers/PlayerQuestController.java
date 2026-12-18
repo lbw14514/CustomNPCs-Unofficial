@@ -52,7 +52,7 @@ public class PlayerQuestController {
          if (quest.repeat == EnumQuestRepeat.NONE) { return false; }
          long questTime = questData.getFinishedTime(quest.id);
          long time;
-         MinecraftServer server = player.getServer();
+         MinecraftServer server = player.level().getServer();
          if (server == null) { server = CustomNpcs.Server; }
          if (server != null) { time = server.overworld().getGameTime(); }
          else { time = player.level().getGameTime(); }

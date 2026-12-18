@@ -166,12 +166,12 @@ public class ScriptPlayerEventHandler {
 
             pdata.updateClient = true;
             if (questObjective.isItemLeave()) {
-               boolean ch = ItemStack.isSameItem(player.getInventory().getSelected(), crafting);
+               boolean ch = ItemStack.isSameItem(player.getInventory().getSelectedItem(), crafting);
                crafting.split(size);
                player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
                if (ch) {
                   CompoundTag nbtStack = new CompoundTag();
-                  StackNbt.save(player.getInventory().getSelected(), nbtStack);
+                  StackNbt.save(player.getInventory().getSelectedItem(), nbtStack);
                   Packets.send(player, new PacketDetectHeldItem(-1, nbtStack));
                }
             }
@@ -650,7 +650,7 @@ public class ScriptPlayerEventHandler {
       if (player.level().dimension().identifier().getNamespace().equals(CustomNpcs.MODID)) { // protection against remote measurements
          data.game.logPos = new double[] { player.getX(), player.getY(), player.getZ() };
          data.game.logPosDimID = player.level().dimension();
-         ServerLevel level = Objects.requireNonNull(player.getServer()).getLevel(Level.OVERWORLD);
+         ServerLevel level = Objects.requireNonNull(player.level().getServer()).getLevel(Level.OVERWORLD);
          if (level != null) {
             BlockPos coords = NoppesUtilServer.getSafeTpPos(level, level.getSharedSpawnPos(), 1, 255);
             double x = coords.getX();
@@ -813,7 +813,7 @@ public class ScriptPlayerEventHandler {
               Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(event.getCrafting()),
               Objects.requireNonNull(NpcAPI.Instance()).getIContainer(event.getInventory()));
       EventHooks.onEvent(EventHooks.getPlayerHandler(), EnumScriptType.ITEM_CRAFTED, craftEvent);
-      if (!craftEvent.crafting.isEmpty() && player.getServer() != null) {
+      if (!craftEvent.crafting.isEmpty() && player.level().getServer() != null) {
          CustomNPCsScheduler.runTack(() -> doCraftQuest(player, craftEvent.crafting.getMCItemStack()));
       }
       CustomNpcs.debugData.end(player);

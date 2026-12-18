@@ -108,7 +108,7 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    @Override
    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       RenderSystem.setShader(GameRenderer::getPositionTexShader);
-      RenderSystem.setShaderTexture(0, WIDGETS_LOCATION);
+      RenderSystem.setShaderTexture(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
@@ -119,10 +119,10 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       int y = getY();
       int wp = width / 2;
       // background
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y, (float)(0), (float)(46), wp, h0, 256, 256); // left up
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y + h0, (float)(0), (float)(66 - h1), wp, h1, 256, 256); // left down
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + wp, y, (float)(200 - wp), (float)(46), wp, h0, 256, 256); // right up
-      graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + wp, y + h0, (float)(200 - wp), (float)(66 - h1), wp, h1, 256, 256); // right down
+      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, (float)(0), (float)(46), wp, h0, 256, 256); // left up
+      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y + h0, (float)(0), (float)(66 - h1), wp, h1, 256, 256); // left down
+      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x + wp, y, (float)(200 - wp), (float)(46), wp, h0, 256, 256); // right up
+      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x + wp, y + h0, (float)(200 - wp), (float)(66 - h1), wp, h1, 256, 256); // right down
       // scroll
       renderBg(graphics);
       GuiButtonNop.renderString(graphics, getMessage(), getX(), getY(), getX() + getWidth(), getY() + getHeight(),
@@ -168,20 +168,20 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       if (visible) {
          RenderSystem.setShader(GameRenderer::getPositionTexShader);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.setShaderTexture(0, WIDGETS_LOCATION);
+         RenderSystem.setShaderTexture(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
          int lvt_4_1_ = (isHovered || isFocused() ? 2 : 1) * 20;
          int x = getX() + (int)((double)sliderValue * (double)(getWidth() - 8));
          int y = getY();
          int h0 = getHeight() / 2;
          int h1 = getHeight() - h0;
          // left top side
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y, (float)(0), (float)(46 + lvt_4_1_), 4, h0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, (float)(0), (float)(46 + lvt_4_1_), 4, h0, 256, 256);
          // left bottom side
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x, y + h0, (float)(0), (float)(66 + lvt_4_1_ - h1), 4, h1, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y + h0, (float)(0), (float)(66 + lvt_4_1_ - h1), 4, h1, 256, 256);
          // right top side
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + 4, y, (float)(196), (float)(46 + lvt_4_1_), 4, h0, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x + 4, y, (float)(196), (float)(46 + lvt_4_1_), 4, h0, 256, 256);
          // right bottom side
-         graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS_LOCATION, x + 4, y + h0, (float)(196), (float)(66 + lvt_4_1_ - h1), 4, h1, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x + 4, y + h0, (float)(196), (float)(66 + lvt_4_1_ - h1), 4, h1, 256, 256);
       }
    }
 

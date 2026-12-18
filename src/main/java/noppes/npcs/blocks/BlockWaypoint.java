@@ -37,8 +37,8 @@ public class BlockWaypoint extends BlockInterface {
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player &&
-              (player.getInventory().getSelected().getItem() == CustomItems.wand ||
-              player.getInventory().getSelected().getItem() == CustomBlocks.waypoint_item)) {
+              (player.getInventory().getSelectedItem().getItem() == CustomItems.wand ||
+              player.getInventory().getSelectedItem().getItem() == CustomBlocks.waypoint_item)) {
          if ((CustomNpcs.OpsOnly && !CommonUtil.isOp(player)) ||
                  !CustomNpcsPermissions.hasPermission(player, CustomNpcsPermissions.EDIT_BLOCKS)) {
             player.sendSystemMessage(Component.translatable("availability.permission"));

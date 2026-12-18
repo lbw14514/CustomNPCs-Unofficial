@@ -186,8 +186,8 @@ public class DataDisplay implements INPCDisplay {
 
    public void loadProfile() {
       if (playerProfile != null && !StringUtil.isNullOrEmpty(playerProfile.getName())) {
-         if (npc.getServer() == null) { SkullBlockEntity.updateGameprofile(playerProfile, (profile) -> playerProfile = profile); }
-         else { playerProfile = getGameprofile(npc.getServer(), playerProfile); }
+         if (npc.level().getServer() == null) { SkullBlockEntity.updateGameprofile(playerProfile, (profile) -> playerProfile = profile); }
+         else { playerProfile = getGameprofile(npc.level().getServer(), playerProfile); }
       }
    }
 

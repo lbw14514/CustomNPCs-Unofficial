@@ -78,7 +78,7 @@ public class SPacketPlayerMailSend extends PacketServerBasic {
                NoppesUtilServer.sendGuiClose(player, comp);
                EntityNPCInterface npc2 = NoppesUtilServer.getEditingNpc(player);
                if (npc2 == null || !EventHooks.onNPCRole(npc2, new RoleEvent.MailmanEvent(player, npc2.wrappedNPC, mail))) {
-                  PlayerDataController.instance.addPlayerMessage(player.getServer(), name, mail);
+                  PlayerDataController.instance.addPlayerMessage(player.level().getServer(), name, mail);
                   player.sendSystemMessage(Component.translatable("mailbox.success", name));
                }
             }

@@ -110,8 +110,8 @@ public class PlayerSkinController {
             }
         }
         else { Packets.send(player, new PacketSkin(0, new CompoundTag())); }
-        if (player.getServer() != null) {
-            for (ServerPlayer pl : player.getServer().getPlayerList().getPlayers()) {
+        if (player.level().getServer() != null) {
+            for (ServerPlayer pl : player.level().getServer().getPlayerList().getPlayers()) {
                 if (pl.equals(player) || !data.containsKey(pl.getUUID())) { continue; }
                 Packets.send(player, new PacketSkin(1, getNBT(pl.getUUID())));
             }

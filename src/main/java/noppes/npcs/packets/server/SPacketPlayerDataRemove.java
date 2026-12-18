@@ -58,11 +58,11 @@ public class SPacketPlayerDataRemove extends PacketServerBasic {
    @Override
    protected void handle() {
       CustomNpcs.debugData.start("Packets");
-      MinecraftServer server = player.getServer();
+      MinecraftServer server = player.level().getServer();
       if (server == null) { server = CustomNpcs.Server; }
       if (name != null && !name.isEmpty() && server != null) {
          ServerPlayer pl = server.getPlayerList().getPlayerByName(name);
-         PlayerData playerdata = PlayerDataController.instance.getDataFromUsername(player.getServer(), name);
+         PlayerData playerdata = PlayerDataController.instance.getDataFromUsername(player.level().getServer(), name);
          switch (type) {
             case Players: {
                if (playerdata != null) {
@@ -139,7 +139,7 @@ public class SPacketPlayerDataRemove extends PacketServerBasic {
                Collections.addAll(list, server.getPlayerList().getPlayerNamesArray());
                for (String name : list) {
                   ServerPlayer p = server.getPlayerList().getPlayerByName(name);
-                  PlayerData pData = PlayerDataController.instance.getDataFromUsername(player.getServer(), name);
+                  PlayerData pData = PlayerDataController.instance.getDataFromUsername(player.level().getServer(), name);
                   if (pData != null) {
                      pData.clear();
                      if (p != null) {

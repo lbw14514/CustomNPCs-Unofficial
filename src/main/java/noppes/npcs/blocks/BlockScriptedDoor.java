@@ -71,7 +71,7 @@ public class BlockScriptedDoor extends BlockNpcDoorInterface {
          BlockPos blockpos1 = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos : pos.below();
          BlockState iblockstate1 = pos.equals(blockpos1) ? state : level.getBlockState(blockpos1);
          if (iblockstate1.getBlock() != this) { return InteractionResult.FAIL; }
-         ItemStack heldItem = player.getInventory().getSelected();
+         ItemStack heldItem = player.getInventory().getSelectedItem();
          if (heldItem.getItem() == CustomItems.wand ||
                  heldItem.getItem() == CustomItems.scripter ||
                  heldItem.getItem() == CustomBlocks.scripted_door_item) {

@@ -67,14 +67,14 @@ public class SPacketPlayerDataGet extends PacketServerBasic {
    public static void sendPlayerData(EnumPlayerData type, ServerPlayer player, String name) {
       // time
       long time;
-      MinecraftServer server = player.getServer();
+      MinecraftServer server = player.level().getServer();
       if (server == null) { server = CustomNpcs.Server; }
       if (server != null) { time = server.overworld().getGameTime(); }
       else { time = player.level().getGameTime(); }
       Packets.send(player, new PacketOverworldTime(time));
       // data
       Map<String, Integer> map = new HashMap<>();
-      PlayerData playerdata = PlayerDataController.instance.getDataFromUsername(player.getServer(), name);
+      PlayerData playerdata = PlayerDataController.instance.getDataFromUsername(player.level().getServer(), name);
       if (playerdata == null && type != EnumPlayerData.Players) {
          NoppesUtilServer.sendScrollData(player, map);
          return;

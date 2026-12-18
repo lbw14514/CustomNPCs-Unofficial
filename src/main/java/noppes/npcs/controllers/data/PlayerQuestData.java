@@ -124,7 +124,7 @@ public class PlayerQuestData implements IPlayerData {
          }
          else {
             if (player != null) {
-               MinecraftServer server = player.getServer();
+               MinecraftServer server = player.level().getServer();
                if (server == null) { server = CustomNpcs.Server; }
                if (server != null) { finishedQuests.put(quest.id, server.overworld().getGameTime()); }
                else { finishedQuests.put(quest.id, player.level().getGameTime()); }

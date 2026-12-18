@@ -43,7 +43,7 @@ public class SPacketSetBuildData extends PacketServerBasic {
     @Override
     public void handle() {
         CustomNpcs.debugData.start("Packets");
-        ItemStack stack = player.getInventory().getSelected();
+        ItemStack stack = player.getInventory().getSelectedItem();
         if (stack.getItem() instanceof ISpecBuilder &&
                 compound.contains("ID") &&
                 compound.contains("BuilderType")) {

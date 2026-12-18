@@ -59,9 +59,9 @@ public class SPacketPlayerDataSet extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        if (name != null && !name.isEmpty() && player.getServer() != null) {
-            ServerPlayer pl = player.getServer().getPlayerList().getPlayerByName(name);
-            PlayerData playerdata = PlayerDataController.instance.getDataFromUsername(player.getServer(), name);
+        if (name != null && !name.isEmpty() && player.level().getServer() != null) {
+            ServerPlayer pl = player.level().getServer().getPlayerList().getPlayerByName(name);
+            PlayerData playerdata = PlayerDataController.instance.getDataFromUsername(player.level().getServer(), name);
             if (playerdata != null) {
                 switch (type) {
                     case Quest: {

@@ -59,7 +59,7 @@ public abstract class PacketServerBasic extends PacketBasic {
                      return;
                   }
                }
-               if (!parent.toolAllowed(parent.player.getInventory().getSelected())) { parent.warn(prs.toString()); }
+               if (!parent.toolAllowed(parent.player.getInventory().getSelectedItem())) { parent.warn(prs.toString()); }
                else { parent.handle(); }
             }
          } catch (Exception e) { LOGGER.error(e); }

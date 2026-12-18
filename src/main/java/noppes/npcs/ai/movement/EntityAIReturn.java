@@ -151,7 +151,7 @@ public class EntityAIReturn extends Goal {
       if (wasAttacked) { npc.setTarget(null); }
       npc.getNavigation().stop();
       if (!npc.homeDimensionId.equals(npc.level().dimension())) {
-         Util.instance.teleportEntity(npc.getServer(), npc, npc.homeDimensionId, npc.getStartXPos(), npc.getStartYPos(), npc.getStartZPos());
+         Util.instance.teleportEntity(npc.level().getServer(), npc, npc.homeDimensionId, npc.getStartXPos(), npc.getStartYPos(), npc.getStartZPos());
       }
       else { npc.setPos(endPos.x, endPos.y, endPos.z); }
    }

@@ -45,7 +45,7 @@ public class BlockBuilder extends BlockInterface {
     public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player,
                                           @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
         if (!level.isClientSide()) {
-            ItemStack currentItem = player.getInventory().getSelected();
+            ItemStack currentItem = player.getInventory().getSelectedItem();
             if (currentItem.getItem() == CustomItems.wand || currentItem.getItem() == CustomBlocks.builder_item) {
                 SPacketGuiOpen.sendOpenGui((ServerPlayer) player, EnumGuiType.BuilderBlock, null, pos);
             }

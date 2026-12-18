@@ -124,7 +124,7 @@ public class SPacketQuestCompletionCheck extends PacketServerBasic {
             }
             if (event.moneyReward > 0) { data.game.addMoney(event.moneyReward); }
             event.factionOptions.addPoints(player);
-            if (event.mail.isValid()) { PlayerDataController.instance.addPlayerMessage(player.getServer(), player.getName().getString(), quest.mail); }
+            if (event.mail.isValid()) { PlayerDataController.instance.addPlayerMessage(player.level().getServer(), player.getName().getString(), quest.mail); }
             for (IItemStack item : event.itemRewards) {
                if (item != null) {
                   NoppesUtilServer.givePlayerItem(player, player, item.getMCItemStack());

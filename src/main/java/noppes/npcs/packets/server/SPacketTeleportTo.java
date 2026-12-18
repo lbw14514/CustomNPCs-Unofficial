@@ -55,8 +55,8 @@ public class SPacketTeleportTo extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        if (player.getServer() != null) {
-            ServerLevel level = player.getServer().getLevel(dimension);
+        if (player.level().getServer() != null) {
+            ServerLevel level = player.level().getServer().getLevel(dimension);
             if (level == null) { level = (ServerLevel) player.level(); }
             BlockPos coords = new BlockPos(pos);
             if (coords.equals(BlockPos.ZERO)) {

@@ -348,9 +348,9 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    @Override
    public boolean hasAdvancement(String achievement) {
       if (entity instanceof ServerPlayer player) {
-         Advancement advancement = Objects.requireNonNull(player.getServer()).getAdvancements().getAdvancement(Objects.requireNonNull(Identifier.tryParse(achievement)));
+         Advancement advancement = Objects.requireNonNull(player.level().getServer()).getAdvancements().getAdvancement(Objects.requireNonNull(Identifier.tryParse(achievement)));
          if (advancement == null) { throw new CustomNPCsException("Advancement doesnt exist"); }
-         AdvancementProgress progress = player.getServer().getPlayerList().getPlayerAdvancements(player).getOrStartProgress(advancement);
+         AdvancementProgress progress = player.level().getServer().getPlayerList().getPlayerAdvancements(player).getOrStartProgress(advancement);
          return progress.isDone();
       }
       return false;
@@ -498,7 +498,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
 
    @Override
    public void sendMail(IPlayerMail mail) {
-      PlayerDataController.instance.addPlayerMessage(entity.getServer(), entity.getName().getString(), (PlayerMail) mail);
+      PlayerDataController.instance.addPlayerMessage(entity.level().getServer(), entity.getName().getString(), (PlayerMail) mail);
    }
 
    @Override

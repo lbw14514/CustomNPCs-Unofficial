@@ -108,7 +108,7 @@ public class DimensionController {
         }
         World worldObj = DimensionManager.getWorld(dimensionID);
         if (!worldObj.playerEntities.isEmpty()) {
-            WorldServer world = Objects.requireNonNull(sender.getServer()).getWorld(0);
+            WorldServer world = Objects.requireNonNull(sender.level().getServer()).getWorld(0);
             BlockPos coords = world.getSpawnCoordinate();
             if (coords == null) {
                 coords = world.getSpawnPoint();

@@ -64,7 +64,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
         if (compound != null && compound.contains("NPCID")) {
             EntityNPCInterface npcIn = null;
             ServerLevel level;
-            MinecraftServer server = player.getServer() != null ? player.getServer() : CustomNpcs.Server;
+            MinecraftServer server = player.level().getServer() != null ? player.level().getServer() : CustomNpcs.Server;
             if (compound.contains("NPCDIM") && server != null) {
                 level = server.getLevel(ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("NPCDIM", ""))));
             }

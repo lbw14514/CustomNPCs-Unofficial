@@ -45,7 +45,7 @@ public class SPacketPlayerDataCleaning extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        MinecraftServer server = player.getServer();
+        MinecraftServer server = player.level().getServer();
         if (server == null) { server = CustomNpcs.Server; }
         if (server != null) {
             File dirMod = CustomNpcs.getLevelSaveDirectory("playerdata");

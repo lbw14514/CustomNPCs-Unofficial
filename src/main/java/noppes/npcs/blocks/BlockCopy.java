@@ -28,7 +28,7 @@ public class BlockCopy extends BlockInterface {
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
-         if (player.getInventory().getSelected().getItem() == CustomItems.wand) {
+         if (player.getInventory().getSelectedItem().getItem() == CustomItems.wand) {
             SPacketGuiOpen.sendOpenGui(player, EnumGuiType.CopyBlock, null, pos);
          }
          return InteractionResult.SUCCESS;

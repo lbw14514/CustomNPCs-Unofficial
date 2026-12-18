@@ -217,7 +217,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          }
          if (texture == null) {
             try {
-               graphics.blitNineSliced(WIDGETS_LOCATION, x, y, width, height, 20, 4, 200, 20, 0, state);
+               graphics.blitNineSliced(Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, width, height, 20, 4, 200, 20, 0, state);
             }
             catch (Exception ignored) { }
          }

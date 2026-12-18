@@ -49,7 +49,7 @@ public class BlockBorder extends BlockInterface {
    @SuppressWarnings("deprecation")
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, Player player,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
-      ItemStack currentItem = player.getInventory().getSelected();
+      ItemStack currentItem = player.getInventory().getSelectedItem();
       if (!level.isClientSide() && currentItem.getItem() == CustomItems.wand) {
          SPacketGuiOpen.sendOpenGui((ServerPlayer) player, EnumGuiType.Border, null, pos);
          return InteractionResult.SUCCESS;

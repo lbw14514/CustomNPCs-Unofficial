@@ -252,7 +252,7 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
             if (b instanceof CropBlock crop && crop.isMaxAge(state)) {
                Item item = crop.getCloneItemStack(npc.level(), pos, state).getItem();
                Builder builder = (new Builder((ServerLevel)npc.level())).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos)).withParameter(LootContextParams.TOOL, npc.getMainHandItem()).withParameter(LootContextParams.BLOCK_STATE, state).withOptionalParameter(LootContextParams.BLOCK_ENTITY, npc.level().getBlockEntity(pos));
-               LootTable loottable = Objects.requireNonNull(npc.getServer()).getLootData().getLootTable(b.getLootTable());
+               LootTable loottable = Objects.requireNonNull(npc.level().getServer()).getLootData().getLootTable(b.getLootTable());
                List<ItemStack> l = loottable.getRandomItems(builder.create(LootContextParamSets.BLOCK));
                npc.level().setBlock(pos, crop.getStateForAge(0), 2);
                if (l.isEmpty()) { holding = ItemStack.EMPTY; }

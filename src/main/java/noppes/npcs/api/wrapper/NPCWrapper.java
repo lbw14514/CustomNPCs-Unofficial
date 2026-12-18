@@ -171,7 +171,7 @@ public class NPCWrapper<T extends EntityNPCInterface> extends EntityLivingWrappe
    }
 
    public String executeCommand(String command) {
-      if (!Objects.requireNonNull(this.entity.getServer()).isCommandBlockEnabled()) {
+      if (!Objects.requireNonNull(this.entity.level().getServer()).isCommandBlockEnabled()) {
          throw new CustomNPCsException("Command blocks need to be enabled to executeCommands");
       } else {
          return NoppesUtilServer.runCommand(this.entity, this.entity.getName().getString(), command, null);

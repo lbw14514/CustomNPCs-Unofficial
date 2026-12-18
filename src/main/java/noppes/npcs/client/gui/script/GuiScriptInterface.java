@@ -187,7 +187,7 @@ public class GuiScriptInterface
          addLabel(2, x, guiTop + 36, "gui.enabled");
          addYesNo(104, x + 60, guiTop + 31, handler.getEnabled())
                  .setSize(50, 20);
-         if (player.getServer() != null) {
+         if (player.level().getServer() != null) {
             addButton(106, x, guiTop + 55, "script.openfolder")
                     .setSize(150, 20);
          }

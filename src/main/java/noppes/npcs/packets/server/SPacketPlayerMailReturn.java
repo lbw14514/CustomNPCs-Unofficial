@@ -46,7 +46,7 @@ public class SPacketPlayerMailReturn extends PacketServerBasic {
         PlayerData data = PlayerData.get(player);
         PlayerMail mail = data.mailData.get(id);
         if (mail != null) {
-            PlayerData plData = PlayerDataController.instance.getDataFromUsername(player.getServer(), mail.sender);
+            PlayerData plData = PlayerDataController.instance.getDataFromUsername(player.level().getServer(), mail.sender);
             if (plData == null) {
                 if (!mail.sender.isEmpty()) { player.sendSystemMessage(Component.translatable("mailbox.error.return.player", mail.sender)); }
             }

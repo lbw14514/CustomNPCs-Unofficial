@@ -46,8 +46,8 @@ public class SPacketDimensionTeleport extends PacketServerBasic {
    @Override
    protected void handle() {
       CustomNpcs.debugData.start("Packets");
-      if (player.getServer() != null) {
-         ServerLevel level = player.getServer().getLevel(id);
+      if (player.level().getServer() != null) {
+         ServerLevel level = player.level().getServer().getLevel(id);
          if (level != null) {
             BlockPos coords = level.getSharedSpawnPos();
             if (!level.isEmptyBlock(coords)) { coords = level.getHeightmapPos(Types.MOTION_BLOCKING_NO_LEAVES, coords);}
@@ -64,7 +64,7 @@ public class SPacketDimensionTeleport extends PacketServerBasic {
    public static void teleportPlayer(ServerPlayer player, ResourceKey<Level> dimension,
                                      double x, double y, double z, float yaw, float pitch) {
       if (player.level().dimension() != dimension) {
-         MinecraftServer server = player.getServer();
+         MinecraftServer server = player.level().getServer();
          ServerLevel level = null;
          if (server != null) { level = server.getLevel(dimension); }
          if (level == null) {

@@ -219,7 +219,7 @@ public class ServerEventsHandler {
          else if (source instanceof EntityNPCInterface && ((EntityNPCInterface) source).getOwner() instanceof Player) { player = (Player) ((EntityNPCInterface) source).getOwner(); }
          else if (source instanceof TamableAnimal && ((TamableAnimal)source).getOwner() instanceof Player) { player = (Player)((TamableAnimal) source).getOwner(); }
          else { player = null;}
-         if (player != null && player.getServer() != null) {
+         if (player != null && player.level().getServer() != null) {
             CustomNPCsScheduler.runTack(() -> doKillQuest(player, event.getEntity(), true));
             if (event.getEntity() instanceof EntityNPCInterface) {
                CustomNPCsScheduler.runTack(() -> doFactionPoints(player, (EntityNPCInterface)event.getEntity()));
@@ -296,8 +296,8 @@ public class ServerEventsHandler {
             CommandContext<CommandSourceStack> context = event.getParseResults().getContext().build(event.getParseResults().getReader().getString());
             Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
              for (ServerPlayer pl : players) {
-                if (pl.getServer() == null) { continue; }
-                pl.getServer().execute(ListenableFutureTask.create(Executors.callable(() -> {
+                if (pl.level().getServer() == null) { continue; }
+                pl.level().getServer().execute(ListenableFutureTask.create(Executors.callable(() -> {
                     PlayerQuestData playerdata = PlayerData.get(pl).questData;
                     for (QuestData data : playerdata.activeQuests.values()) {
                        for (QuestObjective obj : data.quest.getObjectives(pl)) {

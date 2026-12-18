@@ -79,7 +79,7 @@ public class BlockScripted
    @SuppressWarnings("deprecation")
    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn, @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
-         ItemStack heldItem = player.getInventory().getSelected();
+         ItemStack heldItem = player.getInventory().getSelectedItem();
          if (heldItem.getItem() != CustomItems.wand && heldItem.getItem() != CustomItems.scripter) {
             Vec3 vec = ray.getLocation();
             float x = (float)(vec.x - (double)pos.getX());

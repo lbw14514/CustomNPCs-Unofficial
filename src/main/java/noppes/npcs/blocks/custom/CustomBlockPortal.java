@@ -232,7 +232,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
     public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player,
                                           @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
         if (level.isClientSide()) { return InteractionResult.SUCCESS; }
-        if (player instanceof ServerPlayer sPlayer && player.getInventory().getSelected().getItem() == CustomItems.wand) {
+        if (player instanceof ServerPlayer sPlayer && player.getInventory().getSelectedItem().getItem() == CustomItems.wand) {
             SPacketGuiOpen.sendOpenGui(sPlayer, EnumGuiType.Portal, null, pos);
             return InteractionResult.SUCCESS;
         }

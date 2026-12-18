@@ -111,7 +111,7 @@ public class NoppesUtilServer {
       dia.factionOptions.addPoints(player);
       if (dialog.hasQuest()) { PlayerQuestController.addActiveQuest(dialog.getQuest(), player, false); }
       if (!dialog.command.isEmpty()) { runCommand(npc, npc.getName().getString(), dialog.command, player); }
-      if (dialog.mail.isValid()) { PlayerDataController.instance.addPlayerMessage(player.getServer(), player.getName().getString(), dialog.mail); }
+      if (dialog.mail.isValid()) { PlayerDataController.instance.addPlayerMessage(player.level().getServer(), player.getName().getString(), dialog.mail); }
       // Change from Unofficial (BetaZavr)
       PlayerDialogData data = playerdata.dialogData;
       if (!data.has(dialog.id) && dialog.id >= 0) {

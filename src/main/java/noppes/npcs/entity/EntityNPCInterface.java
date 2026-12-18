@@ -1258,8 +1258,8 @@ public abstract class EntityNPCInterface
          double x = getStartXPos();
          double y = getStartYPos();
          double z = getStartZPos();
-         if (!level().dimension().equals(homeDimensionId) && getServer() != null) {
-            ServerLevel homeLevel = getServer().getLevel(homeDimensionId);
+         if (!level().dimension().equals(homeDimensionId) && level().getServer() != null) {
+            ServerLevel homeLevel = level().getServer().getLevel(homeDimensionId);
             if (homeLevel != null) {
                if (changeDimension(homeLevel) instanceof EntityNPCInterface cnpc) {
                   cnpc.moveTo(x, y, z, getYRot(), getXRot());

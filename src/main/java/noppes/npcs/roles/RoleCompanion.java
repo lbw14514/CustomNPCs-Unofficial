@@ -326,7 +326,7 @@ public class RoleCompanion extends RoleInterface {
       if (uuid != null && !uuid.isEmpty()) {
          try {
             UUID id = UUID.fromString(uuid);
-            MinecraftServer server = npc != null ? npc.getServer() : null;
+            MinecraftServer server = npc != null ? npc.level().getServer() : null;
             return NoppesUtilServer.getPlayer(server != null ? server : CustomNpcs.Server, id);
          } catch (Exception ignored) { }
       }
