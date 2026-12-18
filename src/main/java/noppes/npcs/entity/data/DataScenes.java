@@ -79,7 +79,7 @@ public class DataScenes {
       posClick.setStyle(posClick.getStyle().withColor(ChatFormatting.BLUE)
               .withUnderlined(true)
               .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " +
-                      npc.level().dimension().location() +
+                      npc.level().dimension().identifier() +
                       " " + npc.getX() +
                       " " + (npc.getY() + 0.25d) +
                       " " + npc.getZ()))

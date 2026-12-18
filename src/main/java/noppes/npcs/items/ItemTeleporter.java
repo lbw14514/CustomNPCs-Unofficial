@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -50,17 +49,17 @@ public class ItemTeleporter extends Item implements INPCToolItem {
    }
 
    @Override
-   public @Nonnull InteractionResultHolder<ItemStack> use(@Nonnull Level level, Player playerIn, @Nonnull InteractionHand hand) {
+   public @Nonnull InteractionResult use(@Nonnull Level level, Player playerIn, @Nonnull InteractionHand hand) {
       ItemStack stack = playerIn.getItemInHand(hand);
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player && hand == InteractionHand.MAIN_HAND) {
          if ((CustomNpcs.OpsOnly && !CommonUtil.isOp(player)) ||
                  !CustomNpcsPermissions.hasPermission(player, CustomNpcsPermissions.TOOL_TELEPORTER)) {
             player.sendSystemMessage(Component.translatable("availability.permission"));
-            return new InteractionResultHolder<>(InteractionResult.FAIL, stack);
+            return InteractionResult.FAIL;
          }
          Packets.send(player, new PacketGuiOpen(EnumGuiType.NpcDimensions, BlockPos.ZERO));
       }
-      return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+      return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
    }
 
    @Override

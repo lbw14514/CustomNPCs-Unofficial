@@ -53,7 +53,7 @@ public class NBTTags {
          CompoundTag compound = tagList.getCompoundOrEmpty(i);
          Ingredient ingredients;
          Tag tag = compound.get("Ingredients");
-         if (tag instanceof ListTag ingredientsNBT && ingredientsNBT.getElementType() == (byte) 10) {
+         if (tag instanceof ListTag ingredientsNBT && noppes.npcs.util.TagUtil.elementType(ingredientsNBT) == (byte) 10) {
             List<ItemStack> ings = new ArrayList<>();
             for (int j = 0; j < ingredientsNBT.size(); j++) { ings.add(StackNbt.load(ingredientsNBT.getCompoundOrEmpty(j))); }
             ingredients = Ingredient.of(ings.toArray(new ItemStack[0]));
@@ -335,7 +335,7 @@ public class NBTTags {
          } // OLD
          else {
             Tag tag = compound.get("String");
-            if (tag instanceof ListTag list && list.getElementType() == 8) {
+            if (tag instanceof ListTag list && noppes.npcs.util.TagUtil.elementType(list) == 8) {
                StringBuilder totalStr = new StringBuilder();
                for (int j = 0; j < list.size(); j++) { totalStr.append(list.getStringOr(j, "")); }
                if (!totalStr.isEmpty()) { map.put(time, totalStr.toString()); }

@@ -74,7 +74,7 @@ public class GuiPortalBlock extends GuiNPCInterface
             if (!line.isEmpty() && dd != null) {
                 dimIDs[i] = line;
                 dataDimIDs.put(i, dd);
-                if (line.equals(dimension.location().toString())) { p = i; }
+                if (line.equals(dimension.identifier().toString())) { p = i; }
                 i++;
             }
         }

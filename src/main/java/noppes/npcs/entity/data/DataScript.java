@@ -38,7 +38,7 @@ public class DataScript extends BaseScriptData {
               .append(Component.literal("\"; UUID: \"").withStyle(ChatFormatting.DARK_GRAY))
               .append(Component.literal(npc != null ? npc.getUUID().toString() : "null").withStyle(ChatFormatting.GRAY))
               .append(Component.literal("\" in ").withStyle(ChatFormatting.DARK_GRAY));
-      String dimID = npc == null || npc.level() == null ? "overworld" : npc.level().dimensionTypeId().location().toString();
+      String dimID = npc == null || npc.level() == null ? "overworld" : npc.level().dimensionTypeId().identifier().toString();
       double x = npc != null ? Math.round(npc.getX() * 100.0d) / 100.0d : 0.0d;
       double y = npc != null ? Math.round(npc.getY() * 100.0d) / 100.0d : 0.0d;
       double z = npc != null ? Math.round(npc.getZ() * 100.0d) / 100.0d : 0.0d;

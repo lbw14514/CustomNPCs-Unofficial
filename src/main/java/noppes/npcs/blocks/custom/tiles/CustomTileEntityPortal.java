@@ -184,8 +184,8 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
     }
 
     private CompoundTag writeDisplay(CompoundTag compound) {
-        compound.putString("DimensionID", dimensionId.location().toString());
-        compound.putString("HomeDimensionID", homeDimensionId.location().toString());
+        compound.putString("DimensionID", dimensionId.identifier().toString());
+        compound.putString("HomeDimensionID", homeDimensionId.identifier().toString());
         if (PORTAL_TEXTURE != null) { compound.putString("TexturePortal", PORTAL_TEXTURE.toString()); }
         if (SKY_TEXTURE != null) { compound.putString("TextureSky", SKY_TEXTURE.toString()); }
         compound.putInt("Type", type);

@@ -278,7 +278,7 @@ public class Dialog implements ICompatibilty, IDialog {
          compound.putInt("Slot", slot);
          compound.putString("NpcName", name);
          compound.putUUID("UUID", uuid);
-         compound.putString("Dimension", dim.location().toString());
+         compound.putString("Dimension", dim.identifier().toString());
          return compound;
       }
 

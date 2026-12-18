@@ -212,12 +212,12 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
     }
 
     public boolean contains(Entity entity) {
-        return entity.level().dimension().location().equals(dimension) && contains(entity.getX(), entity.getY(), entity.getZ(), entity.getBbHeight());
+        return entity.level().dimension().identifier().equals(dimension) && contains(entity.getX(), entity.getY(), entity.getZ(), entity.getBbHeight());
     }
 
     @Override
     public boolean contains(IEntity<?> entity) {
-        return entity.getWorld().getMCLevel().dimension().location().equals(dimension) && contains(entity.getX(), entity.getY(), entity.getZ(), entity.getHeight());
+        return entity.getWorld().getMCLevel().dimension().identifier().equals(dimension) && contains(entity.getX(), entity.getY(), entity.getZ(), entity.getHeight());
     }
 
     @Override
@@ -989,7 +989,7 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
             Packets.sendAll(new PacketBorderData(save(new CompoundTag())));
             update = false;
         }
-        if (!points.isEmpty() && dimension.equals(level.dimension().location())) {
+        if (!points.isEmpty() && dimension.equals(level.dimension().identifier())) {
             List<LivingEntity> entitiesInside = level.getEntitiesOfClass(LivingEntity.class, getAxisAlignedBB().inflate(1.0d), this);
             for (LivingEntity entity : entitiesInside) {
                 if (!entitiesWithinRegion.contains(entity) && canEntityEnter(entity)) {

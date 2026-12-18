@@ -52,7 +52,7 @@ public class SPacketNbtBookBlockSave extends PacketServerBasic {
       if (tile != null) {
          tile.load(data);
          tile.setChanged();
-         LogWriter.info(player.getName() + " edited NBT of BlockEntity in dimension ID:\"" + player.level().dimension().location() + "\" at " + pos);
+         LogWriter.info(player.getName() + " edited NBT of BlockEntity in dimension ID:\"" + player.level().dimension().identifier() + "\" at " + pos);
       }
       CustomNpcs.debugData.end("Packets");
    }

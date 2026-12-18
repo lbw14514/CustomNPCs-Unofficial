@@ -601,7 +601,7 @@ public class BuilderData {
             String x = "" + pos.getX();
             String y = "" + pos.getY();
             String z = "" + pos.getZ();
-            String dimId = player.level().dimension().location().toString();
+            String dimId = player.level().dimension().identifier().toString();
             switch (schMap.size()) {
                 case 1: {
                     schMap.put(1, pos);

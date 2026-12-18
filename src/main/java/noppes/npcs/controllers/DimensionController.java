@@ -66,14 +66,14 @@ public class DimensionController {
     public static boolean has(ResourceKey<Level> location) {
         if (location == null) { return false; }
         for (String line : data.keySet()) {
-            if (line.equals(location.location().toString())) { return true; }
+            if (line.equals(location.identifier().toString())) { return true; }
         }
         return false;
     }
 
     public static void setSpawn(Level level, BlockPos pos, float angle) {
         if (level == null || pos == null) { return; }
-        String key = level.dimension().location().toString();
+        String key = level.dimension().identifier().toString();
         if (!data.containsKey(key)) { data.put(key, new DimensionData(level)); }
         data.get(key).spawnPos = pos;
         data.get(key).spawnAngle = angle;
@@ -82,7 +82,7 @@ public class DimensionController {
 
     public static @Nonnull DimensionData get(ServerLevel level) {
         if (level == null) { return new DimensionData(); }
-        String key = level.dimension().location().toString();
+        String key = level.dimension().identifier().toString();
         if (data.containsKey(key)) { return data.get(key); }
         data.put(key, new DimensionData(level));
         return data.get(key);

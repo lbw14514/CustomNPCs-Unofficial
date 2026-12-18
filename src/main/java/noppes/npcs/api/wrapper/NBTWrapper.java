@@ -135,7 +135,7 @@ public class NBTWrapper implements INbt {
       ListTag list = compound.getListOrEmpty(key);
       Object[] nbts = new Object[list.size()];
       for(int i = 0; i < list.size(); ++i) {
-         switch (list.getElementType()) {
+         switch (noppes.npcs.util.TagUtil.elementType(list)) {
             case 0: {
                nbts[i] = 0;
                break;
@@ -202,7 +202,7 @@ public class NBTWrapper implements INbt {
       } else if (b.getId() != 9) {
          throw new CustomNPCsException("NBT tag " + key + " isn't a list");
       } else {
-         return ((ListTag)b).getElementType();
+         return noppes.npcs.util.TagUtil.elementType((ListTag) b);
       }
    }
 
@@ -286,7 +286,7 @@ public class NBTWrapper implements INbt {
       if (tag == null) {
          throw new CustomNPCsException("Value \"" + value + "\" - cannot be converted to tag from \"" + keyList + "\" ListTag!");
       }
-      if (tag.getId() != ((ListTag) list).getElementType()) {
+      if (tag.getId() != noppes.npcs.util.TagUtil.elementType((ListTag) list)) {
          throw new CustomNPCsException("Value \"" + value + "\" - does not match storage type in \"" + keyList + "\"ListTag!");
       }
       ((ListTag) list).add(tag);

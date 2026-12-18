@@ -304,7 +304,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
         if (region.size() >= 3) { drawRegion(graphics, work, mu, mv, su, sv, sy); }
         int hx, hz;
         Point p = null;
-        if (region.dimension.equals(player.level().dimension().location())) { p = region.points.get(region.getIdNearestPoint(player.blockPosition())); }
+        if (region.dimension.equals(player.level().dimension().identifier())) { p = region.points.get(region.getIdNearestPoint(player.blockPosition())); }
         // Nearest Point Green
         if (p != null) {
             hx = (int) (((double) p.x - mu) * su);

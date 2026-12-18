@@ -240,7 +240,7 @@ public class GuiQuestModern
         int count = 0;
         for (Component line : block.lines) {
             int height = y + count * ClientProxy.Font.height(null);
-            stack.drawCenteredString(font, line, x + width / 2, height, color);
+            stack.centeredText(font, line, x + width / 2, height, color);
             ++count;
         }
     }
@@ -250,7 +250,7 @@ public class GuiQuestModern
         int count = 0;
         for (Component line : block.lines) {
             int height = y + count * ClientProxy.Font.height(null);
-            stack.drawString(font, line, x, height, color);
+            stack.text(font, line, x, height, color);
             ++count;
         }
     }

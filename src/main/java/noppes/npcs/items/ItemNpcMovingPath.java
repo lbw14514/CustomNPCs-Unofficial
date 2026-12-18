@@ -14,7 +14,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -51,10 +50,10 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
       CompoundTag compound = stack.getOrCreateTag();
       if (compound.getIntOr("NPCID", 0) != npc.getId() ||
               !compound.getUUID("NPCUUID").equals(npc.getUUID()) ||
-              !compound.getStringOr("NPCDIM", "").equals(npc.level().dimension().location().toString())) {
+              !compound.getStringOr("NPCDIM", "").equals(npc.level().dimension().identifier().toString())) {
          compound.putInt("NPCID", npc.getId());
          compound.putUUID("NPCUUID", npc.getUUID());
-         compound.putString("NPCDIM", npc.level().dimension().location().toString());
+         compound.putString("NPCDIM", npc.level().dimension().identifier().toString());
          player.sendSystemMessage(Component.translatable("message.pather.register", npc.getName(), stack.getDisplayName()));
          if (player instanceof  ServerPlayer sPlayer) {
             Packets.send(sPlayer, new PacketMenuSave(npc, EnumMenuType.MOVING_PATH));
@@ -90,7 +89,7 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
       return null;
    }
 
-   public @Nonnull InteractionResultHolder<ItemStack> use(Level level, Player playerIn, @Nonnull InteractionHand hand) {
+   public @Nonnull InteractionResult use(Level level, Player playerIn, @Nonnull InteractionHand hand) {
       ItemStack stack = playerIn.getItemInHand(hand);
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player && hand == InteractionHand.MAIN_HAND) {
          EntityNPCInterface npc = getNpc(stack, level);
@@ -98,12 +97,12 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
             if ((CustomNpcs.OpsOnly && !CommonUtil.isOp(player)) ||
                     !CustomNpcsPermissions.hasPermission(player, CustomNpcsPermissions.TOOL_PATHER)) {
                player.sendSystemMessage(Component.translatable("availability.permission"));
-               return new InteractionResultHolder<>(InteractionResult.FAIL, stack);
+               return InteractionResult.FAIL;
             }
             NoppesUtilServer.sendOpenGui(player, EnumGuiType.MovingPath, npc);
          }
       }
-      return new InteractionResultHolder<>(InteractionResult.SUCCESS, stack);
+      return InteractionResult.SUCCESS.heldItemTransformedTo(stack);
    }
 
    public @Nonnull InteractionResult useOn(UseOnContext context) {

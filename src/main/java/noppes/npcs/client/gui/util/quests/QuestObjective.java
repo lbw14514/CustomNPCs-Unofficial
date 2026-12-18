@@ -383,7 +383,7 @@ public class QuestObjective implements IQuestObjective {
         }
         else {
             for (ResourceKey<Level> key : CustomNpcs.Server.levelKeys()) {
-                if (key.location().equals(location)) {
+                if (key.identifier().equals(location)) {
                     dimension = location;
                     return;
                 }

@@ -169,7 +169,7 @@ public class WrapperNpcAPI extends NpcAPI {
       }
       Identifier loc = Identifier.tryParse(dimensionName);
       for (Level level : levels) {
-         if (level.dimension().location().equals(loc)) { return getIWorld(level); }
+         if (level.dimension().identifier().equals(loc)) { return getIWorld(level); }
       }
       throw new CustomNPCsException((Thread.currentThread().getName().toLowerCase().contains("client") ? "Not found" : "Unknown") + " dimension: \"" + loc + "\"");
    }
@@ -193,7 +193,7 @@ public class WrapperNpcAPI extends NpcAPI {
             return getIWorld(level);
          }
       }
-      throw new CustomNPCsException((Thread.currentThread().getName().toLowerCase().contains("client") ? "Not found" : "Unknown") + " dimension: \"" + resourceKey.location() + "\"");
+      throw new CustomNPCsException((Thread.currentThread().getName().toLowerCase().contains("client") ? "Not found" : "Unknown") + " dimension: \"" + resourceKey.identifier() + "\"");
    } // OLD
 
    @Override

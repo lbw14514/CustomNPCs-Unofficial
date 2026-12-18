@@ -616,7 +616,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
       }
 
       public CompoundTag save(CompoundTag compound) {
-         compound.putString("CompleterPosDimension", dimension.location().toString());
+         compound.putString("CompleterPosDimension", dimension.identifier().toString());
          compound.putLong("CompleterPos", npcPos.asLong());
          compound.putUUID("CompleterUUID", uuid);
          compound.putString("CompleterName", name);

@@ -49,7 +49,7 @@ public class MiniMapData implements IMiniMapData {
                 int eq = 0;
                 for (ResourceKey<Level> idp : dimIDs) {
                     for (ResourceKey<Level> idd : mmd.dimIDs) {
-                        if (idp.location().equals(idd.location())) { eq++; break; }
+                        if (idp.identifier().equals(idd.identifier())) { eq++; break; }
                     }
                 }
                 equalDimIDs = dimIDs.size() == eq;
@@ -67,7 +67,7 @@ public class MiniMapData implements IMiniMapData {
     @Override
     public List<String> getDimensions() {
         List<String> list = new ArrayList<>();
-        for (ResourceKey<Level> key : dimIDs) { list.add(key.location().toString()); }
+        for (ResourceKey<Level> key : dimIDs) { list.add(key.identifier().toString()); }
         return list;
     }
 
@@ -148,7 +148,7 @@ public class MiniMapData implements IMiniMapData {
         }
         compound.put("GsonData", gsonList);
         ListTag dimsList = new ListTag();
-        for (ResourceKey<Level> key : dimIDs) { dimsList.add(StringTag.valueOf(key.location().toString())); }
+        for (ResourceKey<Level> key : dimIDs) { dimsList.add(StringTag.valueOf(key.identifier().toString())); }
         compound.put("DimensionID", dimsList);
         return compound;
     }
@@ -233,7 +233,7 @@ public class MiniMapData implements IMiniMapData {
         StringBuilder ds = new StringBuilder();
         for (ResourceKey<Level> id : dimIDs) {
             if (!ds.isEmpty()) { ds.append(", "); }
-            ds.append(id.location());
+            ds.append(id.identifier());
         }
         ds = new StringBuilder("[" + ds + "]");
         String qd = "";

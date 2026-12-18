@@ -79,7 +79,7 @@ public class SubGuiNpcTransporter extends GuiNPCInterface2
                           .append(Component.literal("; Z: ").withStyle(ChatFormatting.GRAY))
                           .append(Component.literal("" + loc.pos.getZ()).withStyle(ChatFormatting.GOLD))
                           .append(Component.literal("; Dimension: ").withStyle(ChatFormatting.GRAY))
-                          .append(Component.literal(loc.dimension.location().toString()).withStyle(ChatFormatting.BLUE)));
+                          .append(Component.literal(loc.dimension.identifier().toString()).withStyle(ChatFormatting.BLUE)));
                   j++;
                }
             }

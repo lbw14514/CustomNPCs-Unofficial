@@ -4,7 +4,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,10 +36,10 @@ public class ItemNpcWand extends Item implements INPCToolItem {
    public ItemNpcWand() { super((new Properties()).stacksTo(1)); }
 
    @Override
-   public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, @NotNull InteractionHand hand) {
+   public @NotNull InteractionResult use(Level level, Player player, @NotNull InteractionHand hand) {
       ItemStack itemstack = player.getItemInHand(hand);
       if (level.isClientSide()) { CustomNpcs.proxy.openGui(player, EnumGuiType.NpcRemote); }
-      return new InteractionResultHolder<>(InteractionResult.SUCCESS, itemstack);
+      return InteractionResult.SUCCESS.heldItemTransformedTo(itemstack);
    }
 
    @Override

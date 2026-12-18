@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.*;
@@ -45,7 +44,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
     }
 
     @Override
-    public @Nonnull InteractionResultHolder<ItemStack> use(@Nonnull Level level, @Nonnull Player player, @Nonnull InteractionHand hand) {
+    public @Nonnull InteractionResult use(@Nonnull Level level, @Nonnull Player player, @Nonnull InteractionHand hand) {
         ItemStack itemstack = player.getItemInHand(hand);
         if (player.fishing != null) {
             if (!level.isClientSide()) {
@@ -65,7 +64,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
             player.awardStat(Stats.ITEM_USED.get(this));
             player.gameEvent(GameEvent.ITEM_INTERACT_START);
         }
-        return InteractionResultHolder.sidedSuccess(itemstack, level.isClientSide());
+        return (level.isClientSide() ? InteractionResult.SUCCESS.heldItemTransformedTo(itemstack) : InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(itemstack));
     }
 
     @Override

@@ -207,7 +207,7 @@ public class SubGuiNpcQuestTypeItem
          } // TP
          case 10: {
             task.pos = player.blockPosition();
-            task.dimension = player.level().dimension().location();
+            task.dimension = player.level().dimension().identifier();
             init();
             break;
          } // set player pos

@@ -134,7 +134,7 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
       if (compound == null) {
          LogWriter.error("Clone summoning Error: Missing NBT Tags: "
                  + "null or Level: "
-                 + level.dimension().location());
+                 + level.dimension().identifier());
          return null;
       }
       ServerCloneController.Instance.cleanTags(compound);

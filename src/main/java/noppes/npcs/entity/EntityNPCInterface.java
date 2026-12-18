@@ -1674,7 +1674,7 @@ public abstract class EntityNPCInterface
       compound.putInt("AnimationType", animationType.ordinal());
       compound.put("Puppet", puppet.save(new CompoundTag()));
       if (this instanceof EntityCustomNpc) { compound.put("ModelData", ((EntityCustomNpc)this).modelData.save()); }
-      compound.putString("HomeDimension", homeDimensionId.location().toString());
+      compound.putString("HomeDimension", homeDimensionId.identifier().toString());
       return compound;
    }
 

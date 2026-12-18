@@ -82,7 +82,7 @@ public class WorldWrapper implements IWorld {
 
    private WorldWrapper(Level levelIn) {
       level = levelIn;
-      dimension = new DimensionWrapper(levelIn.dimension().location(), levelIn.dimensionType());
+      dimension = new DimensionWrapper(levelIn.dimension().identifier(), levelIn.dimensionType());
    }
 
    public static void clearTempdata() { tempdata.clear(); }
@@ -394,7 +394,7 @@ public class WorldWrapper implements IWorld {
    public String getBiomeName(int x, int z) {
       try {
          Optional<ResourceKey<Biome>> t = level.getBiome(new BlockPos(x, 0, z)).unwrapKey();
-         if (t.isPresent()) { return t.get().location().toString(); }
+         if (t.isPresent()) { return t.get().identifier().toString(); }
       }
       catch (Exception ignored) {}
       return "";

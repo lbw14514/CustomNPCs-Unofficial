@@ -93,8 +93,8 @@ public class GuiNpcDimension extends GuiNPCInterface
               handler.isDelete(id) ? "gui.restore" : "gui.remove")
               .setSize(60, 20)
               .setIsEnabled(scroll.hasSelected() &&
-                      !id.location().getPath().equals("custom_dimension") &&
-                      id.location().getNamespace().equals(CustomNpcs.MODID) &&
+                      !id.identifier().getPath().equals("custom_dimension") &&
+                      id.identifier().getNamespace().equals(CustomNpcs.MODID) &&
                       DimensionController.has(id))
               .setHoverTexts("dimensions.hover.del");
    }

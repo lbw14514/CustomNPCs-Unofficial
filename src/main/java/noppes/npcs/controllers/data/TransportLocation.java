@@ -19,7 +19,7 @@ public class TransportLocation implements ITransportLocation {
    public String name = "default name";
    public BlockPos pos;
    public int type = 0;
-   public ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Level.OVERWORLD.location());
+   public ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Level.OVERWORLD.identifier());
    public TransportCategory category;
 
    // New from Unofficial (BetaZavr)
@@ -59,7 +59,7 @@ public class TransportLocation implements ITransportLocation {
       compound.putDouble("PosY", pos.getY());
       compound.putDouble("PosZ", pos.getZ());
       compound.putInt("Type", type);
-      compound.putString("DimensionType", dimension.location().toString());
+      compound.putString("DimensionType", dimension.identifier().toString());
       compound.putString("Name", name);
 
       // New from Unofficial (BetaZavr)
@@ -75,7 +75,7 @@ public class TransportLocation implements ITransportLocation {
    public int getId() { return id; }
 
    @Override
-   public String getDimension() { return dimension.location().toString(); }
+   public String getDimension() { return dimension.identifier().toString(); }
 
    @Override
    public int getX() { return pos.getX(); }

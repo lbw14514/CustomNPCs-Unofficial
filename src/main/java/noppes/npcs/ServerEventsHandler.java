@@ -82,7 +82,7 @@ public class ServerEventsHandler {
                     obj.getEnumType() != EnumQuestTask.KILL &&
                             obj.getEnumType() != EnumQuestTask.AREAKILL) { continue; }
             // dimension
-            if (!obj.dimension.toString().equals("minecraft:any") && !player.level().dimension().location().equals(obj.dimension)) { continue; }
+            if (!obj.dimension.toString().equals("minecraft:any") && !player.level().dimension().identifier().equals(obj.dimension)) { continue; }
             // check target name
             String objectiveName = obj.getTargetName();
             boolean next = false;

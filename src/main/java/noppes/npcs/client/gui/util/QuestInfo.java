@@ -87,7 +87,7 @@ public class QuestInfo {
                         }
                         if (entity == null) {
                             IPos pos = allObj[i].getCompassPos();
-                            if (level.dimension().location().toString().equals(allObj[i].getCompassDimension())) {
+                            if (level.dimension().identifier().toString().equals(allObj[i].getCompassDimension())) {
                                 int r = allObj[i].getCompassRange();
                                 List<Entity> list = level.getEntities(null, new AABB(pos.getX() - r, pos.getY() - r, pos.getZ() - r, pos.getX() + r, pos.getY() + r, pos.getZ() + r));
                                 for (Entity en : list) {

@@ -276,7 +276,7 @@ public class SubGuiNpcQuestTypeKill
          } // TP
          case 10: {
             task.pos = player.blockPosition();
-            task.dimension = player.level().dimension().location();
+            task.dimension = player.level().dimension().identifier();
             init();
             break;
          } // set player pos
@@ -304,7 +304,7 @@ public class SubGuiNpcQuestTypeKill
       String name = Util.instance.deleteColor(scroll.getSelected());
       getTextField(0).setValue(name);
       // clear point
-      task.dimension = player.level().dimension().location();
+      task.dimension = player.level().dimension().identifier();
       task.pos = BlockPos.ZERO;
       task.compassEntityName = "";
       task.entityClass = "";
@@ -314,7 +314,7 @@ public class SubGuiNpcQuestTypeKill
          Entity entity = dataEntities.get(scroll.getNormalSelected());
          task.entityClass = entity.getClass().getSimpleName();
          if (!entity.blockPosition().equals(BlockPos.ZERO)) {
-            task.dimension = entity.level().dimension().location();
+            task.dimension = entity.level().dimension().identifier();
             task.pos = entity.blockPosition();
             task.compassEntityName = name;
             int range = 5;

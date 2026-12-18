@@ -69,7 +69,7 @@ public class SPacketDimensionSettings extends PacketServerBasic {
         DimensionHandler handler = DimensionHandler.getInstance();
 
         if (existingKey != null) {
-            CustomWorldInfo existing = (CustomWorldInfo) handler.getMCWorldInfo(existingKey.location().toString());
+            CustomWorldInfo existing = (CustomWorldInfo) handler.getMCWorldInfo(existingKey.identifier().toString());
             if (existing != null) {
                 existing.load(settings);
                 handler.setDirty();

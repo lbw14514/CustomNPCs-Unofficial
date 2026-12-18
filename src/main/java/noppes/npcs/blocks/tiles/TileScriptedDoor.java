@@ -149,7 +149,7 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
                  .append(Component.literal("\"; ").withStyle(ChatFormatting.DARK_GRAY));
       }
       else { message.append(Component.literal("; ").withStyle(ChatFormatting.DARK_GRAY)); }
-      String dimID = level == null ? "null" : level.dimensionTypeId().location().toString();
+      String dimID = level == null ? "null" : level.dimensionTypeId().identifier().toString();
       double x = Math.round(worldPosition.getX() * 100.0d) / 100.0d;
       double y = Math.round(worldPosition.getY() * 100.0d) / 100.0d;
       double z = Math.round(worldPosition.getZ() * 100.0d) / 100.0d;

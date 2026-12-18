@@ -52,7 +52,7 @@ public class SPacketNbtBookEntitySave extends PacketServerBasic {
          entity.load(data);
          LogWriter.info(player.getName() + " edited NBT of Entity:\"" + entity.getName().getString() +
                  "\" UUID:\"" + entity.getUUID() +
-                 "\"  in dimension ID:\"" + player.level().dimension().location() + "\" at " + entity.blockPosition());
+                 "\"  in dimension ID:\"" + player.level().dimension().identifier() + "\" at " + entity.blockPosition());
       }
       CustomNpcs.debugData.end("Packets");
    }

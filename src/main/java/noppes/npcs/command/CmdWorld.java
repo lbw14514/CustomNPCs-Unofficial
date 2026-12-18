@@ -169,7 +169,7 @@ public class CmdWorld {
                             for (ServerLevel level : CustomNpcs.Server.getAllLevels()) {
                                 int id = i;
                                 context.getSource().sendSuccess(() -> Component.translatable("command.world.level.info",
-                                        ((char) 167) + "6" + id, level.dimension().location().toString(),
+                                        ((char) 167) + "6" + id, level.dimension().identifier().toString(),
                                         Component.translatable("command.world.load." + level.isLoaded(BlockPos.ZERO)).getString()), false);
                                 i++;
                             }
@@ -191,7 +191,7 @@ public class CmdWorld {
         }
         return Component.empty()
                 .append(Component.literal("\"").withStyle(ChatFormatting.GRAY))
-                .append(Component.literal(level.dimension().location().toString()).withStyle(ChatFormatting.RESET))
+                .append(Component.literal(level.dimension().identifier().toString()).withStyle(ChatFormatting.RESET))
                 .append(Component.literal("\" X:").withStyle(ChatFormatting.GRAY))
                 .append(Component.literal("" + pos.getX()).withStyle(ChatFormatting.RESET))
                 .append(Component.literal(" Y:").withStyle(ChatFormatting.GRAY))
@@ -205,20 +205,20 @@ public class CmdWorld {
     private static void setSpawn(CommandSourceStack source, ServerLevel level, BlockPos pos, float angle) {
         if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { level.setDefaultSpawnPos(pos, angle); }
         DimensionController.setSpawn(level, pos, angle);
-        source.sendSuccess(() -> Component.translatable("command.world.set.spawn", level.dimension().location().toString(), "" + pos.getX(), "" + pos.getY(), "" + pos.getZ(), "" + angle), true);
+        source.sendSuccess(() -> Component.translatable("command.world.set.spawn", level.dimension().identifier().toString(), "" + pos.getX(), "" + pos.getY(), "" + pos.getZ(), "" + angle), true);
     }
 
     private static void teleportTo(CommandSourceStack source, Collection<ServerPlayer> targets, ServerLevel level, double x, double y, double z, float yaw, float pitch) {
         for (ServerPlayer target : targets) {
             Util.instance.transferEntity(target, level, x, y, z, yaw, pitch);
-            source.sendSuccess(() -> Component.translatable("command.world.tp", target.getName().getString(), level.dimension().location().toString()), false);
+            source.sendSuccess(() -> Component.translatable("command.world.tp", target.getName().getString(), level.dimension().identifier().toString()), false);
         }
     }
 
     public static SuggestionProvider<CommandSourceStack> getLevelSuggests() {
         return (context, builder) -> {
             for (ResourceKey<Level>  key : CustomNpcs.Server.levelKeys()) {
-                builder.suggest(key.location().toString());
+                builder.suggest(key.identifier().toString());
             }
             return builder.buildFuture();
         };

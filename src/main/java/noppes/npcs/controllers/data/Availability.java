@@ -281,7 +281,7 @@ public class Availability implements ICompatibilty, IAvailability {
 
    public boolean regionAvailable(Player player, EnumAvailabilityRegion aData, Zone3D region) {
       if (aData != EnumAvailabilityRegion.Always) {
-         boolean inSide = player.level().dimension().location().equals(region.dimension) && region.contains(player.getX());
+         boolean inSide = player.level().dimension().identifier().equals(region.dimension) && region.contains(player.getX());
          return (!inSide || aData != EnumAvailabilityRegion.OutSide) && (inSide || aData != EnumAvailabilityRegion.InSide);
       }
       return true;

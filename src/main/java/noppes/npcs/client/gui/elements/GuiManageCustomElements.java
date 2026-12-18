@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.elements;
 
+import net.minecraft.util.LightCoordsUtil;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.vertex.PoseStack;

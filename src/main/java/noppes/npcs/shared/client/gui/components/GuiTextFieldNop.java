@@ -74,7 +74,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
    public GuiTextFieldNop(@Nullable IGuiInterface parent, int idIn, int x, int y, int width, int height, Object value) {
       super(Minecraft.getInstance().font, x, y, width, height, value == null ? Component.empty() :
               value instanceof Component component ? component :
-                      value instanceof ResourceKey<?> resKey ? Component.literal(resKey.location().toString()) :
+                      value instanceof ResourceKey<?> resKey ? Component.literal(resKey.identifier().toString()) :
                       Component.literal(value.toString()));
       setMaxLength(500);
       Component mes = getMessage();
@@ -514,7 +514,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
 
    public void setValue(@Nonnull Object object) {
       setValue(object instanceof Component component ? component.getString() :
-              object instanceof ResourceKey<?> resKey ? resKey.location().toString() :
+              object instanceof ResourceKey<?> resKey ? resKey.identifier().toString() :
               object.toString());
    }
 

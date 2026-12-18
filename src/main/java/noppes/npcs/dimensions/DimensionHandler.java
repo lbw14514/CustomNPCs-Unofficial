@@ -60,7 +60,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         setDirty();
         loadDimension(levelKey, info);
         if (player != null) {
-            player.sendSystemMessage(Component.translatable("message.dimensions.created", info.getMCLevelName(), levelKey.location()));
+            player.sendSystemMessage(Component.translatable("message.dimensions.created", info.getMCLevelName(), levelKey.identifier()));
         }
         syncWithClients();
     }
@@ -108,7 +108,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         toBeDeleted.remove(levelKey);
         setDirty();
         if (player != null) {
-            player.sendSystemMessage(Component.translatable("message.dimensions.restored", levelKey.location()));
+            player.sendSystemMessage(Component.translatable("message.dimensions.restored", levelKey.identifier()));
         }
         syncWithClients();
     }
@@ -158,7 +158,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         for (Map.Entry<ResourceKey<Level>, CustomWorldInfo> entry : dimensionInfo.entrySet()) {
             if (toBeDeleted.contains(entry.getKey())) continue;
             CompoundTag nbt = new CompoundTag();
-            nbt.putString("dimensionID", entry.getKey().location().toString());
+            nbt.putString("dimensionID", entry.getKey().identifier().toString());
             nbt.put("worldInfo", entry.getValue().save());
             list.add(nbt);
         }
@@ -166,7 +166,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         ListTag delList = new ListTag();
         for (ResourceKey<Level> key : toBeDeleted) {
             CompoundTag nbt = new CompoundTag();
-            nbt.putString("dimensionID", key.location().toString());
+            nbt.putString("dimensionID", key.identifier().toString());
             delList.add(nbt);
         }
         compound.put("toBeDeleted", delList);
@@ -234,9 +234,9 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
             ((IMinecraftServerMixin) server).getLevels().put(levelKey, newLevel);
             NeoForge.EVENT_BUS.post(new LevelEvent.Load(newLevel));
             /**/
-            LogWriter.debug("Loaded custom dimension: " + levelKey.location());
+            LogWriter.debug("Loaded custom dimension: " + levelKey.identifier());
         } catch (Exception e) {
-            LogWriter.error("Error loading custom dimension: " + levelKey.location(), e);
+            LogWriter.error("Error loading custom dimension: " + levelKey.identifier(), e);
         }
     }
 
@@ -292,7 +292,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
             if (dimId == Level.OVERWORLD || dimId == Level.NETHER || dimId == Level.END) {
                 CompoundTag nbt = new CompoundTag();
                 nbt.putBoolean("loaded", true);
-                nbt.putString("name", dimId.location().toString());
+                nbt.putString("name", dimId.identifier().toString());
                 nbt.putBoolean("deleted", false);
                 list.add(nbt);
             }

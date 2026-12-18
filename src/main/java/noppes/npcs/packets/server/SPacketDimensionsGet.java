@@ -60,7 +60,7 @@ public class SPacketDimensionsGet extends PacketServerBasic {
          CompoundTag nbt = new CompoundTag();
          nbt.putBoolean("deleted", level == null);
          nbt.putBoolean("loaded", level != null && level.isLoaded(BlockPos.ZERO));
-         nbt.putString("name", level != null ? level.dimension().location().toString() : id);
+         nbt.putString("name", level != null ? level.dimension().identifier().toString() : id);
          list.add(nbt);
          if (level != null) { all.add(level); }
       }
@@ -69,7 +69,7 @@ public class SPacketDimensionsGet extends PacketServerBasic {
             CompoundTag nbt = new CompoundTag();
             nbt.putBoolean("deleted", false);
             nbt.putBoolean("loaded", level.isLoaded(BlockPos.ZERO));
-            nbt.putString("name", level.dimension().location().toString());
+            nbt.putString("name", level.dimension().identifier().toString());
             list.add(nbt);
             all.add(level);
          }

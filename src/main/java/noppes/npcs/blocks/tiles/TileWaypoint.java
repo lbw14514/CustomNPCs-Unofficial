@@ -82,7 +82,7 @@ public class TileWaypoint extends TileNpcEntity {
                for (QuestObjective questObjective : data.quest.getObjectives(player)) {
                   if (data.quest.step == 1 && !bo) { break; }
                   // dimension
-                  if (!questObjective.dimension.toString().equals("minecraft:any") && !player.level().dimension().location().equals(questObjective.dimension)) { continue; }
+                  if (!questObjective.dimension.toString().equals("minecraft:any") && !player.level().dimension().identifier().equals(questObjective.dimension)) { continue; }
                   bo = questObjective.isCompleted();
                   if (questObjective.getEnumType() != EnumQuestTask.LOCATION || !questObjective.getTargetName().equals(tile.name)) { continue; }
 

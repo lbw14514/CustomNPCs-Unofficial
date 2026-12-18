@@ -62,7 +62,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         if (StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("RegionID")) { id = StackNbt.getTag(stack).getIntOr("RegionID", 0); }
         // Shift + LMB = New Region
         if (data.overlay.isPressedShift()) {
-            Zone3D reg = BorderController.getInstance().createNew(player.level().dimension().location().toString(), pos);
+            Zone3D reg = BorderController.getInstance().createNew(player.level().dimension().identifier().toString(), pos);
             BorderController.getInstance().save();
             BorderController.getInstance().update(reg.getId());
             SPacketGuiOpen.sendOpenGui(player, EnumGuiType.BoundarySetting, null, new BlockPos(reg.getId(), 0, 0));
@@ -111,10 +111,10 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         // Shift + RMB = Show Region settings
         if (reg == null || result.getType() == HitResult.Type.MISS || data.overlay.isPressedShift()) {
             if (reg == null && !BorderController.getInstance().regions.isEmpty()) {
-                List<Zone3D> list = BorderController.getInstance().getNearestRegions(player.level().dimension().location().toString(), x, y, z, 1);
+                List<Zone3D> list = BorderController.getInstance().getNearestRegions(player.level().dimension().identifier().toString(), x, y, z, 1);
                 if (!list.isEmpty()) {reg = list.get(0); }
             }
-            if (reg == null && result.getType() != HitResult.Type.MISS) { reg = BorderController.getInstance().createNew(player.level().dimension().location().toString(), pos); }
+            if (reg == null && result.getType() != HitResult.Type.MISS) { reg = BorderController.getInstance().createNew(player.level().dimension().identifier().toString(), pos); }
             if (reg != null) {
                 StackNbt.updateTag(player.getMainHandItem(), c -> c.putInt("RegionID", reg.getId()));
                 SPacketGuiOpen.sendOpenGui(player, EnumGuiType.BoundarySetting, null, new BlockPos(id, reg.getIdNearestPoint(player.blockPosition()), 0));

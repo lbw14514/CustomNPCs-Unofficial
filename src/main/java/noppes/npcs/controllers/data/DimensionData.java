@@ -36,7 +36,7 @@ public class DimensionData {
         compound.putBoolean("loaded", isLoad);
         compound.putLong("pos", spawnPos.asLong());
         compound.putFloat("angle", spawnAngle);
-        if (dimensionId != null) { compound.putString("id", dimensionId.location().toString()); }
+        if (dimensionId != null) { compound.putString("id", dimensionId.identifier().toString()); }
         return compound;
     }
 

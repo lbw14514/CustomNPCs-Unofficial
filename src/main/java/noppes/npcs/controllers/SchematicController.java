@@ -70,7 +70,7 @@ public class SchematicController {
       if (player != null && pos != null && wrapper != null) {
          long ticks = 3000L + wrapper.size * SchematicController.time + (long) Math.floor((double) wrapper.size / CustomNpcs.MaxBuilderBlocks) * 1000L;
          player.sendSystemMessage(Component.translatable("schematic.info.started", wrapper.schema.getName(),
-                 "" + pos.getX(), "" + pos.getY(), "" + pos.getZ(), player.level().dimension().location().toString(),
+                 "" + pos.getX(), "" + pos.getY(), "" + pos.getZ(), player.level().dimension().identifier().toString(),
                  Util.instance.ticksToElapsedTime(ticks, true, true, false)));
          SchematicController.Instance.build(wrapper, player.createCommandSourceStack());
       }

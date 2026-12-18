@@ -1464,7 +1464,7 @@ public class Util implements IMethods {
         if (server != null) {
             y = ValueUtil.correctDouble(y, -4096, 4096);
             ServerLevel level = server.getLevel(dimension);
-            if (level != null && !entity.level().dimension().location().equals(dimension.location())) {
+            if (level != null && !entity.level().dimension().identifier().equals(dimension.identifier())) {
                 if (entity instanceof ServerPlayer player) {
                     SPacketDimensionTeleport.teleportPlayer(player, dimension, x, y, z, player.getYRot(), player.getXRot());
                     return player;

@@ -28,7 +28,7 @@ public class PlayerGameData implements IPlayerData {
         public FollowerSet(EntityNPCInterface npcIn) {
             npc = npcIn;
             id = npcIn.getUUID();
-            dimId = npcIn.level().dimension().location();
+            dimId = npcIn.level().dimension().identifier();
         }
 
         public FollowerSet(CompoundTag nbt) {

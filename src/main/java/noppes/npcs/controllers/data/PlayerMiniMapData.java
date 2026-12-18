@@ -81,7 +81,7 @@ public class PlayerMiniMapData implements IPlayerData, IPlayerMiniMap {
         List<MiniMapData> list = new ArrayList<>();
         for (MiniMapData mmd : points) {
             for (ResourceKey<Level> id : mmd.dimIDs) {
-                if (id.location().toString().equals(dimensionId)) {
+                if (id.identifier().toString().equals(dimensionId)) {
                     list.add(mmd);
                     break;
                 }
@@ -96,7 +96,7 @@ public class PlayerMiniMapData implements IPlayerData, IPlayerMiniMap {
             if (mmd.isQuestTask(questId, taskId)) { return mmd; }
             if (mmd.name.equals(questName)) {
                 for (ResourceKey<Level> id : mmd.dimIDs) {
-                    if (id.location().toString().equals(dimensionId)) { return mmd; }
+                    if (id.identifier().toString().equals(dimensionId)) { return mmd; }
                 }
             }
         }
@@ -183,7 +183,7 @@ public class PlayerMiniMapData implements IPlayerData, IPlayerMiniMap {
         List<MiniMapData> tempList = new ArrayList<>(points);
         for (MiniMapData mmd : tempList) {
             for (ResourceKey<Level> id : mmd.dimIDs) {
-                if (id.location().toString().equals(dimensionId)) {
+                if (id.identifier().toString().equals(dimensionId)) {
                     remove = true;
                     break;
                 }
@@ -221,7 +221,7 @@ public class PlayerMiniMapData implements IPlayerData, IPlayerMiniMap {
                 int eq = 0;
                 for (ResourceKey<Level> idp : mmp.dimIDs) {
                     for (ResourceKey<Level> idd : mmd.dimIDs) {
-                        if (idp.location().equals(idd.location())) { eq++; break; }
+                        if (idp.identifier().equals(idd.identifier())) { eq++; break; }
                     }
                 }
                 equalDimIDs = mmp.dimIDs.size() == eq;

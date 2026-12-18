@@ -128,7 +128,7 @@ public class ScriptPlayerEventHandler {
             if (questData.quest.step == 1 && !bo) { break; }
             bo = questObjective.isCompleted();
             // dimension
-            if (!questObjective.dimension.toString().equals("minecraft:any") && !player.level().dimension().location().equals(questObjective.dimension)) { continue; }
+            if (!questObjective.dimension.toString().equals("minecraft:any") && !player.level().dimension().identifier().equals(questObjective.dimension)) { continue; }
             // craft only
             if (questObjective.getEnumType() != EnumQuestTask.CRAFT) { continue; }
             int size = 0;
@@ -647,7 +647,7 @@ public class ScriptPlayerEventHandler {
          data.bankData.lastBank.save();
          data.bankData.lastBank = null;
       }
-      if (player.level().dimension().location().getNamespace().equals(CustomNpcs.MODID)) { // protection against remote measurements
+      if (player.level().dimension().identifier().getNamespace().equals(CustomNpcs.MODID)) { // protection against remote measurements
          data.game.logPos = new double[] { player.getX(), player.getY(), player.getZ() };
          data.game.logPosDimID = player.level().dimension();
          ServerLevel level = Objects.requireNonNull(player.getServer()).getLevel(Level.OVERWORLD);

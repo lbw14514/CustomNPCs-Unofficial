@@ -391,7 +391,7 @@ public class PlayerEvent extends CustomNPCsEvent {
          super(player);
          pos = posIn;
          portal = portalIn;
-         dimension = dimensionIn.location().toString();
+         dimension = dimensionIn.identifier().toString();
       }
 
    }

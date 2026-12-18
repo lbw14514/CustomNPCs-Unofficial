@@ -73,7 +73,7 @@ public class ServerTickHandler {
             if (npc != null && npc.role instanceof RoleFollower follower) {
                if (!player.level().dimension().equals(npc.level().dimension())) {
                   npc = (EntityNPCInterface) Util.instance.teleportEntity(player.getServer(), npc, player.level().dimension(), player.getX(), player.getY(), player.getZ());
-                  fs.dimId = npc.level().dimension().location();
+                  fs.dimId = npc.level().dimension().identifier();
                   fs.id = npc.getUUID();
                   npc.getNavigation().moveTo(player, npc.ais.canSprint ? 1.3 : 1.0d);
                }

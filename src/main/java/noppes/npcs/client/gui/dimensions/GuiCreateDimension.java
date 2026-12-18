@@ -49,7 +49,7 @@ public class GuiCreateDimension extends Screen {
         seedField.setMaxLength(32);
 
         if (editingKey != null) {
-            CustomWorldInfo info = (CustomWorldInfo) DimensionHandler.getInstance().getMCWorldInfo(editingKey.location().toString());
+            CustomWorldInfo info = (CustomWorldInfo) DimensionHandler.getInstance().getMCWorldInfo(editingKey.identifier().toString());
             if (info != null) {
                 nameField.setValue(info.getMCLevelName());
                 gameTypeName = info.getMCGameType().getName();

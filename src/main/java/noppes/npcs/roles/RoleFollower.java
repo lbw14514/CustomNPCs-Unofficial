@@ -131,7 +131,7 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
    public boolean aiShouldExecute() {
       // New from Unofficial (BetaZavr)
       if (npc.getHealth() <= 0.0f) { return false; }
-      if ((ownerUUID == null || ownerUUID.isEmpty()) && !npc.level().dimension().location().equals(npc.homeDimensionId.location())) {
+      if ((ownerUUID == null || ownerUUID.isEmpty()) && !npc.level().dimension().identifier().equals(npc.homeDimensionId.identifier())) {
          npc = (EntityNPCInterface) Util.instance.teleportEntity(npc.level().getServer(), npc,
                  npc.homeDimensionId, npc.getStartXPos(), npc.getStartYPos(), npc.getStartZPos());
          return false;
@@ -143,7 +143,7 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
       }
       PlayerGameData.FollowerSet fs = plData.game.getFollower(npc);
       if (fs == null) { fs = plData.game.addFollower(npc); }
-      fs.dimId = npc.level().dimension().location();
+      fs.dimId = npc.level().dimension().identifier();
       fs.npc = npc;
       owner = getOwner();
       if (!infiniteDays && (getCurrentTime() - hiredTime) > (long) getDays() * (long) Level.TICKS_PER_DAY) {
@@ -161,9 +161,9 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
       }
       if (owner == null) { return false; }
       double dist = npc.distanceTo(owner);
-      if (!owner.level().dimension().location().equals(npc.level().dimension().location())) {
+      if (!owner.level().dimension().identifier().equals(npc.level().dimension().identifier())) {
          npc = (EntityNPCInterface) Util.instance.teleportEntity(npc.level().getServer(), npc, owner.level().dimension(), owner.getX(), owner.getY(), owner.getZ());
-         fs.dimId = npc.level().dimension().location();
+         fs.dimId = npc.level().dimension().identifier();
          fs.id = npc.getUUID();
          fs.npc = npc;
          npc.getNavigation().moveTo(owner, npc.ais.canSprint ? 1.3 : 1.0d);

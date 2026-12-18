@@ -31,7 +31,7 @@ public class PlayerCompassData implements ICompassData, IPlayerData {
     public boolean isCustomPoint = false;
     public boolean questLogIsFast = false;
     public boolean isFlat = false;
-    public ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Level.OVERWORLD.location());
+    public ResourceKey<Level> dimension = ResourceKey.create(Registries.DIMENSION, Level.OVERWORLD.identifier());
     public int questID;
     public int color = (int) (Math.random() * 16777215.0);
     private int range = 5;
@@ -47,7 +47,7 @@ public class PlayerCompassData implements ICompassData, IPlayerData {
         compassNbt.putString("Name", name);
         compassNbt.putString("Title", title);
         compassNbt.putString("NPCName", npc);
-        compassNbt.putString("DimensionID", dimension.location().toString());
+        compassNbt.putString("DimensionID", dimension.identifier().toString());
         compassNbt.putIntArray("BlockPos", new int[] { pos.getX(), pos.getY(), pos.getZ() });
         compassNbt.putInt("Range", range);
         compassNbt.putInt("Type", taskType);
@@ -79,9 +79,9 @@ public class PlayerCompassData implements ICompassData, IPlayerData {
         if (p.length >= 3) { pos = new BlockPos(p[0], p[1], p[2]); }
         if (compassNbt.contains("DimensionID")) { // in 1.12.2
             switch (compassNbt.getIntOr("DimensionID", 0)) {
-                case -1: setDimensionID(Level.NETHER.location().toString()); break;
-                case 1: setDimensionID(Level.END.location().toString()); break;
-                default: setDimensionID(Level.OVERWORLD.location().toString()); break;
+                case -1: setDimensionID(Level.NETHER.identifier().toString()); break;
+                case 1: setDimensionID(Level.END.identifier().toString()); break;
+                default: setDimensionID(Level.OVERWORLD.identifier().toString()); break;
             }
         }
         else { setDimensionID(compassNbt.getStringOr("DimensionID", "")); }
@@ -108,7 +108,7 @@ public class PlayerCompassData implements ICompassData, IPlayerData {
     }
 
     @Override
-    public String getDimensionID() { return dimension.location().toString(); }
+    public String getDimensionID() { return dimension.identifier().toString(); }
 
     @Override
     public String getName() { return name; }

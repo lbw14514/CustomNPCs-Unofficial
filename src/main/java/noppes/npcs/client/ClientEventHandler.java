@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import net.minecraft.util.LightCoordsUtil;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -840,7 +842,7 @@ public class ClientEventHandler {
                 for (Quest quest : new ArrayList<>(QuestController.instance.quests.values())) {
                     try {
                         for (QuestObjective task : List.of(quest.questInterface.tasks)) {
-                            if (task != null && mc.player.level().dimension().location().equals(task.dimension) &&
+                            if (task != null && mc.player.level().dimension().identifier().equals(task.dimension) &&
                                     Mth.sqrt((float) mc.player.distanceToSqr(task.pos.getCenter())) < 500.0) {
                                 int r = task.rangeCompass -1;
                                 AABB aabb = new AABB(-r, -r, -r, r, r, r);
@@ -942,9 +944,9 @@ public class ClientEventHandler {
             // Show Regions
             RenderSystem.enableBlend();
             double dist = 250.0d;
-            for (Zone3D reg : BorderController.getInstance().getRegionsInWorld(mc.level.dimension().location())) {
+            for (Zone3D reg : BorderController.getInstance().getRegionsInWorld(mc.level.dimension().identifier())) {
                 if (mc.player.isCreative()) { dist = Math.max(250.0d, Math.max(Math.max(reg.getMaxX(), reg.getMaxY()), reg.getMaxZ()) * 2.0d); }
-                if (reg == null || !reg.dimension.equals(mc.level.dimension().location()) || reg.distanceTo(mc.player) > dist) { continue; }
+                if (reg == null || !reg.dimension.equals(mc.level.dimension().identifier()) || reg.distanceTo(mc.player) > dist) { continue; }
                 if (mc.player.isCreative()) { renderRegion(event.getPoseStack(), bufferSource, event.getCamera(), event.getPartialTick(), reg, id); }
                 else if (reg.showInClient) { renderRegion(event.getPoseStack(), bufferSource, event.getCamera(), reg, -1); }
             }
@@ -2360,7 +2362,7 @@ public class ClientEventHandler {
                         title = Util.instance.getOldFormattedText(Component.translatable(compassData.title));
                         taskColor = compassData.color;
                         taskType = compassData.getTaskType();
-                        if (!mc.level.dimension().location().toString().equals(compassData.getDimensionID())) { taskType = 7; }
+                        if (!mc.level.dimension().identifier().toString().equals(compassData.getDimensionID())) { taskType = 7; }
                         range = compassData.getRange();
                         if (compassData.getNPCName().isEmpty()) {
                             n = Component.translatable("entity." + compassData.getNPCName() + ".name").getString();
@@ -2409,7 +2411,7 @@ public class ClientEventHandler {
                                         n = select.getOrientationEntityName();
                                     }
                                 }
-                                if (!mc.level.dimension().location().equals(select.dimension)) { taskType = 7; }
+                                if (!mc.level.dimension().identifier().equals(select.dimension)) { taskType = 7; }
                                 if (taskType != EnumQuestTask.KILL.ordinal() && taskType != EnumQuestTask.AREAKILL.ordinal()) { range = 1; }
                                 if (select.rangeCompass > 0) {
                                     range = select.rangeCompass;

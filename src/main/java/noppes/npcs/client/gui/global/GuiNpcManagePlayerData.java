@@ -673,7 +673,7 @@ public class GuiNpcManagePlayerData extends GuiNPCInterface2
                   pos = Component.empty()
                           .append(Component.translatable("parameter.world").withStyle(ChatFormatting.GRAY))
                           .append(Component.literal(" ID:\"").withStyle(ChatFormatting.GRAY))
-                          .append(Component.translatable(loc.dimension.location().toString()).withStyle(ChatFormatting.GREEN))
+                          .append(Component.translatable(loc.dimension.identifier().toString()).withStyle(ChatFormatting.GREEN))
                           .append(Component.literal("\"").withStyle(ChatFormatting.GRAY))
                           .append("<br>")
                           .append(Component.translatable("parameter.position").withStyle(ChatFormatting.GRAY))

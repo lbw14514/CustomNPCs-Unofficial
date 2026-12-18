@@ -25,7 +25,7 @@ public class NpcScriptData extends BaseScriptData {
         else { message.append(Component.literal("; ").withStyle(ChatFormatting.DARK_GRAY)); }
         boolean bo = event instanceof NpcEvent && ((NpcEvent) event).npc != null;
         if (bo) {
-            String dimID = ((NpcEvent) event).npc.getWorld() == null ? "overworld" : ((NpcEvent) event).npc.getWorld().getMCLevel().dimensionTypeId().location().toString();
+            String dimID = ((NpcEvent) event).npc.getWorld() == null ? "overworld" : ((NpcEvent) event).npc.getWorld().getMCLevel().dimensionTypeId().identifier().toString();
             double x = Math.round(((NpcEvent) event).npc.getX() * 100.0d) / 100.0d;
             double y = Math.round(((NpcEvent) event).npc.getY() * 100.0d) / 100.0d;
             double z = Math.round(((NpcEvent) event).npc.getZ() * 100.0d) / 100.0d;

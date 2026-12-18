@@ -453,7 +453,7 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
                  .append(Component.literal("\"; ").withStyle(ChatFormatting.DARK_GRAY));
       }
       else { message.append(Component.literal("; ").withStyle(ChatFormatting.DARK_GRAY)); }
-      String dimID = level == null ? "null" : level.dimensionTypeId().location().toString();
+      String dimID = level == null ? "null" : level.dimensionTypeId().identifier().toString();
       double x = 0.5d + Math.round(worldPosition.getX() * 100.0d) / 100.0d;
       double y = 0.5d + Math.round(worldPosition.getY() * 100.0d) / 100.0d;
       double z = 0.5d + Math.round(worldPosition.getZ() * 100.0d) / 100.0d;
