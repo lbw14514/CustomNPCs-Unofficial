@@ -26,7 +26,7 @@ public class ItemModelMesherMixin {
    )
    public void getModel(ItemStack itemStack, CallbackInfoReturnable<BakedModel> cir) {
       if (itemStack.getItem() == CustomItems.scripted_item) {
-         ItemScriptedWrapper scriptedWrapper = (ItemScriptedWrapper) itemStack.getCapability(ItemStackWrapper.ITEMSCRIPTEDDATA_CAPABILITY, null).orElse(ItemStackWrapper.AIR);
+         ItemScriptedWrapper scriptedWrapper = (ItemScriptedWrapper) ItemStackWrapper.createNew(itemStack);
          if (scriptedWrapper == ItemStackWrapper.AIR) { return; }
          Item item = null;
          if (scriptedWrapper.texture != null) {

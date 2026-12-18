@@ -183,7 +183,7 @@ public class DropSet implements Container, ICustomDrop {
         if (!tags.isEmpty()) {
             for (DropNbtSet dns : tags) {
                 if (dns.stream().length > 0 && (dns.getChance() >= 1.0d || dns.getChance() * addChance / 100.0d < Math.random())) {
-                    ItemStackWrapper iStack = dItem.getCapability(ItemStackWrapper.ITEMSCRIPTEDDATA_CAPABILITY, null).orElse(ItemStackWrapper.AIR);
+                    ItemStackWrapper iStack = ItemStackWrapper.createNew(dItem);
                     if (iStack != ItemStackWrapper.AIR) { dns.createAndPut(iStack); }
                 }
             }

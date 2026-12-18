@@ -131,7 +131,7 @@ public class WrapperNpcAPI extends NpcAPI {
    @Override
    public IItemStack getIItemStack(ItemStack stackMC) {
       return stackMC != null && !stackMC.isEmpty() ?
-              stackMC.getCapability(ItemStackWrapper.ITEMSCRIPTEDDATA_CAPABILITY, null).orElse(ItemStackWrapper.AIR) :
+              ItemStackWrapper.createNew(stackMC) :
               ItemStackWrapper.AIR;
    }
 

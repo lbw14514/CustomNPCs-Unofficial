@@ -248,12 +248,6 @@ public class ServerEventsHandler {
        CustomNpcs.debugData.end(event.getObject());
    }
 
-   @SubscribeEvent
-   public void cnpcAttachCapabilitiesItem(AttachCapabilitiesEvent<ItemStack> event) {
-      CustomNpcs.debugData.start("Item");
-      ItemStackWrapper.register(event);
-      CustomNpcs.debugData.end("Item");
-   }
 
    @SubscribeEvent
    public void cnpcSaveToFile(SaveToFile event) {

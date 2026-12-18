@@ -9,36 +9,28 @@ import com.google.gson.JsonParseException;
 
 import java.util.*;
 import java.util.Map.Entry;
-import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.WritableBookItem;
 import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.IPlantable;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilitySerializable;
-import net.minecraftforge.common.util.LazyOptional;
-import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilPlayer;
 import noppes.npcs.api.CustomNPCsException;
@@ -51,17 +43,14 @@ import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.api.wrapper.data.Data;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.items.ItemScripted;
-import org.jetbrains.annotations.NotNull;
 
-public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<CompoundTag> {
+public class ItemStackWrapper implements IItemStack {
 
    protected static final EquipmentSlot[] VALID_EQUIPMENT_SLOTS = new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
    protected static final Identifier key = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "itemscripteddata");
 
-   public static Capability<ItemStackWrapper> ITEMSCRIPTEDDATA_CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {});
    public static ItemStackWrapper AIR = new ItemStackWrapper(ItemStack.EMPTY);
 
-   protected final LazyOptional<ItemStackWrapper> instance = LazyOptional.of(() -> this);
    protected final Data tempdata;
    protected final Data storeddata;
    protected IEntity<?> owner = null;
@@ -97,62 +86,55 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    @Override
    public void setAttribute(String name, double value) { setAttribute(name, value, -1); }
 
+   private static Holder<Attribute> findAttribute(String name) {
+      return BuiltInRegistries.ATTRIBUTE.stream().filter(h -> h.value().getDescriptionId().equals(name)).findFirst().orElse(null);
+   }
+
    @Override
    public void setAttribute(String name, double value, int slot) {
-      if (slot >= -1 && slot <= 5) {
-         CompoundTag compound = StackNbt.getTag(item);
-         if (compound == null) { StackNbt.setTag(item, compound = new CompoundTag()); }
-         ListTag tagList = compound.getListOrEmpty("AttributeModifiers");
-         ListTag newList = new ListTag();
-         UUID uuid = null;
-         for(int i = 0; i < tagList.size(); ++i) {
-            CompoundTag c = tagList.getCompoundOrEmpty(i);
-            if (!c.getStringOr("AttributeName", "").equals(name)) { newList.add(c); }
-            else { uuid = c.getUUID("UUID"); }
-         }
-         if (value != 0.0D) {
-            CompoundTag nbt = (new AttributeModifier(name, value, Operation.ADDITION)).save();
-            nbt.putString("AttributeName", name);
-            if (slot >= 0) { nbt.putString("Slot", EquipmentSlot.values()[slot].getName()); }
-            if (uuid != null) { nbt.putUUID("UUID", uuid); }
-            newList.add(nbt);
-         }
-         compound.put("AttributeModifiers", newList);
+      if (slot < -1 || slot > 5) { throw new CustomNPCsException("Slot has to be between -1 and 5, given was: " + slot); }
+      Holder<Attribute> attr = findAttribute(name);
+      if (attr == null) { return; }
+      ItemAttributeModifiers cur = item.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+      List<ItemAttributeModifiers.Entry> list = new ArrayList<>(cur.modifiers());
+      list.removeIf(e -> e.attribute().value().getDescriptionId().equals(name));
+      if (value != 0.0D) {
+         EquipmentSlotGroup group = slot >= 0 ? EquipmentSlotGroup.bySlot(EquipmentSlot.values()[slot]) : EquipmentSlotGroup.ANY;
+         list.add(new ItemAttributeModifiers.Entry(attr, new AttributeModifier(key, value, Operation.ADD_VALUE), group));
       }
-      else { throw new CustomNPCsException("Slot has to be between -1 and 5, given was: " + slot); }
+      item.set(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(list));
    }
 
    @Override
    public double getAttribute(String name) {
-      CompoundTag compound = StackNbt.getTag(item);
-      if (compound == null) { return 0.0D; }
-      Multimap<Attribute, AttributeModifier> map = item.getAttributeModifiers(EquipmentSlot.MAINHAND);
-      Iterator<Entry<Attribute, AttributeModifier>> var4 = map.entries().iterator();
-      Entry<Attribute, AttributeModifier> entry;
-      do {
-         if (!var4.hasNext()) { return 0.0D; }
-         entry = var4.next();
-      } while(!entry.getKey().getDescriptionId().equals(name));
-      AttributeModifier mod = entry.getValue();
-      return mod.getAmount();
+      for (ItemAttributeModifiers.Entry entry : item.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
+         if (entry.attribute().value().getDescriptionId().equals(name)) { return entry.modifier().amount(); }
+      }
+      return 0.0D;
    }
 
    @Override
    public boolean hasAttribute(String name) {
-      CompoundTag compound = StackNbt.getTag(item);
-      if (compound != null) {
-         ListTag tagList = compound.getListOrEmpty("AttributeModifiers");
-         for (int i = 0; i < tagList.size(); ++i) {
-            CompoundTag c = tagList.getCompoundOrEmpty(i);
-            if (c.getStringOr("AttributeName", "").equals(name)) { return true; }
-         }
+      for (ItemAttributeModifiers.Entry entry : item.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
+         if (entry.attribute().value().getDescriptionId().equals(name)) { return true; }
       }
       return false;
    }
 
+   private static Holder<Enchantment> resolveEnchant(String id) {
+      Identifier loc = Identifier.tryParse(id);
+      if (loc == null) { return null; }
+      net.minecraft.core.RegistryAccess access = null;
+      if (CustomNpcs.Server != null) { access = CustomNpcs.Server.registryAccess(); }
+      else if (net.minecraft.client.Minecraft.getInstance().level != null) { access = net.minecraft.client.Minecraft.getInstance().level.registryAccess(); }
+      if (access == null) { return null; }
+      return access.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+            .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, loc)).orElse(null);
+   }
+
    @Override
    public void addEnchantment(String id, int strenght) {
-      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(Identifier.tryParse(id));
+      Holder<Enchantment> ench = resolveEnchant(id);
       if (ench == null) { throw new CustomNPCsException("Unknown enchant id:" + id); }
       item.enchant(ench, strenght);
    }
@@ -162,43 +144,27 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public boolean hasEnchant(String id) {
-      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(Identifier.tryParse(id));
+      Holder<Enchantment> ench = resolveEnchant(id);
       if (ench == null) { throw new CustomNPCsException("Unknown enchant id:" + id); }
-      if (!isEnchanted()) { return false; }
-      ListTag list = item.getEnchantmentTags();
-      for(int i = 0; i < list.size(); ++i) {
-         CompoundTag compound = list.getCompoundOrEmpty(i);
-         if (compound.getStringOr("id", "").equalsIgnoreCase(id)) { return true; }
-      }
-      return false;
+      return item.getEnchantments().getLevel(ench) > 0;
    }
 
    @Override
    public boolean removeEnchant(String id) {
-      Enchantment ench = ForgeRegistries.ENCHANTMENTS.getValue(Identifier.tryParse(id));
+      Holder<Enchantment> ench = resolveEnchant(id);
       if (ench == null) { throw new CustomNPCsException("Unknown enchant id:" + id); }
-      if (!isEnchanted()) { return false; }
-      ListTag list = item.getEnchantmentTags();
-      ListTag newList = new ListTag();
-      for(int i = 0; i < list.size(); ++i) {
-         CompoundTag compound = list.getCompoundOrEmpty(i);
-         if (!compound.getStringOr("id", "").equalsIgnoreCase(id)) { newList.add(compound); }
-      }
-      if (list.size() == newList.size()) { return false; }
-      CompoundTag compound = StackNbt.getTag(item);
-      if (compound == null) { StackNbt.setTag(item, compound = new CompoundTag()); }
-      compound.put("ench", newList);
+      if (item.getEnchantments().getLevel(ench) <= 0) { return false; }
+      net.minecraft.world.item.enchantment.EnchantmentHelper.updateEnchantments(item, mutable -> mutable.removeIf(h -> h == ench));
       return true;
    }
-
    @Override
    public boolean isBlock() { return Block.byItem(item.getItem()) != Blocks.AIR; }
 
    @Override
-   public boolean hasCustomName() { return item.hasCustomHoverName(); }
+   public boolean hasCustomName() { return item.has(DataComponents.CUSTOM_NAME); }
 
    @Override
-   public void setCustomName(String name) { item.setHoverName(Component.translatable(name)); }
+   public void setCustomName(String name) { item.set(DataComponents.CUSTOM_NAME, Component.translatable(name)); }
 
    @Override
    public String getDisplayName() { return item.getHoverName().getString(); }
@@ -234,7 +200,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    @Override
    public void damageItem(int damage, IMob<?> living) {
       if (living != null) {
-         item.hurtAndBreak(damage, living.getMCEntity(), (e) -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+         if (living.getMCEntity() instanceof net.minecraft.world.entity.LivingEntity livingEntity) { item.hurtAndBreak(damage, livingEntity, EquipmentSlot.MAINHAND); }
       }
       else if (item.isDamageableItem()) {
          if (item.getDamageValue() <= damage) {
@@ -251,7 +217,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    @SuppressWarnings("deprecation")
-   public int getFoodLevel() { return item.getItem().getFoodProperties() != null ? item.getItem().getFoodProperties().getNutrition() : 0; }
+   public int getFoodLevel() { net.minecraft.world.food.FoodProperties food = item.get(DataComponents.FOOD); return food != null ? food.nutrition() : 0; }
 
    @Override
    public IItemStack copy() { return createNew(item.copy()); }
@@ -286,15 +252,12 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public double getAttackDamage() {
-      Multimap<Attribute, AttributeModifier> map = item.getAttributeModifiers(EquipmentSlot.MAINHAND);
       double damage = 0.0D;
-      for (Entry<Attribute, AttributeModifier> entry : map.entries()) {
-         if (entry.getKey() == Attributes.ATTACK_DAMAGE) {
-            AttributeModifier mod = entry.getValue();
-            damage = mod.getAmount();
-         }
+      for (ItemAttributeModifiers.Entry entry : item.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
+         if (entry.attribute().value() == Attributes.ATTACK_DAMAGE.value()) { damage += entry.modifier().amount(); }
       }
-      return damage + (double)EnchantmentHelper.getDamageBonus(item, MobType.UNDEFINED);
+      // 26.1 附魔增伤改为数据驱动附魔 这里暂只算属性基础值 附魔加成待按 EnchantmentHelper.modifyDamage 补回
+      return damage;
    }
 
    @Override
@@ -302,8 +265,8 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public int getType() {
-      if (item.getItem() instanceof IPlantable) { return ItemType.SEEDS.get(); }
-      return item.getItem() instanceof SwordItem ? ItemType.SWORD.get() : ItemType.NORMAL.get();
+      if (BuiltInRegistries.ITEM.getKey(item.getItem()).getPath().endsWith("_seeds")) { return ItemType.SEEDS.get(); }
+      return item.has(DataComponents.WEAPON) ? ItemType.SWORD.get() : ItemType.NORMAL.get();
    }
 
    @Override
@@ -314,21 +277,12 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
       return false;
    }
 
-   @Override
-   public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> capability, Direction facing) {
-      return capability == ITEMSCRIPTEDDATA_CAPABILITY ? instance.cast() : LazyOptional.empty();
-   }
 
-   public static void register(AttachCapabilitiesEvent<ItemStack> event) {
-      ItemStackWrapper wrapper = createNew(event.getObject());
-      event.addCapability(key, wrapper);
-   }
-
-   private static ItemStackWrapper createNew(ItemStack item) {
+   public static ItemStackWrapper createNew(ItemStack item) {
       if (item != null && !item.isEmpty()) {
          if (item.getItem() instanceof ItemScripted) { return new ItemScriptedWrapper(item); }
          if (item.getItem() != Items.WRITTEN_BOOK && item.getItem() != Items.WRITABLE_BOOK && !(item.getItem() instanceof WritableBookItem) && !(item.getItem() instanceof WrittenBookItem)) {
-            if (item.getItem() instanceof ArmorItem) { return new ItemArmorWrapper(item); }
+            if (item.has(DataComponents.EQUIPPABLE)) { return new ItemArmorWrapper(item); }
             Block block = Block.byItem(item.getItem());
             return block != Blocks.AIR ? new ItemBlockWrapper(item) : new ItemStackWrapper(item);
          }
@@ -339,35 +293,24 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public String[] getLore() {
-      CompoundTag compound = item.getTagElement("display");
-      if (compound != null && compound.getTagType("Lore") == 9) {
-         ListTag tagList = compound.getListOrEmpty("Lore");
-         if (tagList.isEmpty()) { return new String[0]; }
-         List<String> lore = new ArrayList<>();
-         for(int i = 0; i < tagList.size(); ++i) { lore.add(tagList.getStringOr(i, "")); }
-         return lore.toArray(new String[0]);
-      }
-      return new String[0];
+      ItemLore lore = item.get(DataComponents.LORE);
+      if (lore == null || lore.lines().isEmpty()) { return new String[0]; }
+      List<String> list = new ArrayList<>();
+      for (Component line : lore.lines()) { list.add(noppes.npcs.util.ComponentJson.toJson(line)); }
+      return list.toArray(new String[0]);
    }
 
    @Override
    public void setLore(String[] lore) {
-      CompoundTag compound = item.getOrCreateTagElement("display");
-      if (lore != null && lore.length != 0) {
-         ListTag tagList = new ListTag();
-         for (String string : lore) {
-            String s = string;
-            try {
-               noppes.npcs.util.ComponentJson.fromJson(s);
-            } catch (JsonParseException var9) {
-               s = noppes.npcs.util.ComponentJson.toJson(Component.translatable(s));
-            }
-            tagList.add(StringTag.valueOf(s));
-         }
-         compound.put("Lore", tagList);
-      } else {
-         compound.remove("Lore");
+      if (lore == null || lore.length == 0) {
+         item.remove(DataComponents.LORE);
+         return;
       }
+      List<Component> lines = new ArrayList<>();
+      for (String string : lore) {
+         lines.add(noppes.npcs.util.ComponentJson.fromJson(string));
+      }
+      item.set(DataComponents.LORE, new ItemLore(lines));
    }
 
    @Override
