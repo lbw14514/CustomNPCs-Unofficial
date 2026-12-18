@@ -112,7 +112,7 @@ public class CustomParticle extends SingleQuadParticle implements ICustomElement
         oRoll = roll;
         if (age++ >= lifetime) { remove(); }
         else {
-            CustomParticleEvent event = new CustomParticleEvent.UpdateEvent(this);
+            CustomParticleEvent.UpdateEvent event = new CustomParticleEvent.UpdateEvent(this);
             EventHooks.onEvent(ScriptController.Instance.clientScripts, event.name, event);
             if (!event.isCanceled()) {
                 yd -= 0.04D * (double)gravity;
@@ -134,6 +134,80 @@ public class CustomParticle extends SingleQuadParticle implements ICustomElement
         }
     }
 
+    @Override
+    public float getQuadSize(float partialTicks) {
+        return 0.75f * Mth.clamp(((float) age + partialTicks) / (float) lifetime * 32.0f, 0.0f, 1.0f);
+    }
+
+    @Override
+    public boolean canCollide() { return collide; }
+
+    @Override
+    public int getAge() { return age; }
+
+    @Override
+    public int getColorMask() { return (int) (((int) (rCol * 255.0f) << 16) + ((int) (gCol * 255.0f) << 8) + bCol * 255.0f); }
+
+    @Override
+    public float getHeight() { return bbHeight; }
+
+    @Override
+    public String getObj() { return obj == null ? "" : obj.toString(); }
+
+    @Override
+    public double[] getPrevPoses() { return new double[] { xo, yo, zo }; }
+
+    @Override
+    public float getAlphaF() { return alpha; }
+
+    @Override
+    public float getRotationX() { return rollX; }
+
+    @Override
+    public float getRotationY() { return roll; }
+
+    @Override
+    public float getRotationZ() { return rollZ; }
+
+    @Override
+    public float getScale() { return quadSize; }
+
+    @Override
+    public String getTexture() { return texture.toString(); }
+
+    @Override
+    public int getTotalAge() { return lifetime; }
+
+    @Override
+    public float getWidth() { return bbWidth; }
+
+    @Override
+    public IWorld getWorld() { return Objects.requireNonNull(NpcAPI.Instance()).getIWorld(level); }
+
+    @Override
+    public boolean isAlive() { return !removed; }
+
+    @Override
+    public boolean onGround() { return onGround; }
+
+    @Override
+    public double posX() { return x; }
+
+    @Override
+    public double posY() { return y; }
+
+    @Override
+    public double posZ() { return z; }
+
+    @Override
+    public void setAge(int ticks) { age = ValueUtil.correctInt(ticks, 0, Integer.MAX_VALUE); }
+
+    @Override
+    public void setColorMask(int color) {
+        rCol = (float) (color >> 16 & 255) / 255.0F;
+        gCol = (float) (color >> 8 & 255) / 255.0F;
+        bCol = (float) (color & 255) / 255.0F;
+    }
     @Override
     public void setCustomSize(float width, float height) { bbWidth = width; bbHeight = height; }
 
@@ -182,7 +256,7 @@ public class CustomParticle extends SingleQuadParticle implements ICustomElement
         public Provider(SpriteSet ignored) {}
 
         public CustomParticle createParticle(@Nonnull CustomParticleType particleType, @Nonnull ClientLevel level,
-                                       double x, double y, double z, double dx, double dy, double dz) {
+                                       double x, double y, double z, double dx, double dy, double dz, net.minecraft.util.RandomSource random) {
             return new CustomParticle(level, x, y, z, dx, dy, dz, particleType.nbtData);
         }
     }
