@@ -49,7 +49,7 @@ public class SPacketDimensionTeleport extends PacketServerBasic {
       if (player.level().getServer() != null) {
          ServerLevel level = player.level().getServer().getLevel(id);
          if (level != null) {
-            BlockPos coords = level.getSharedSpawnPos();
+            BlockPos coords = level.getRespawnData().globalPos().pos();
             if (!level.isEmptyBlock(coords)) { coords = level.getHeightmapPos(Types.MOTION_BLOCKING_NO_LEAVES, coords);}
             else {
                while(level.isEmptyBlock(coords) && coords.getY() > 0) { coords = coords.below(); }

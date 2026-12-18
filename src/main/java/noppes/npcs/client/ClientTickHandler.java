@@ -234,7 +234,7 @@ public class ClientTickHandler {
                   } // Enter
                }
             }
-            long winID = mc.getWindow().getWindow();
+            long winID = mc.getWindow().handle();
             boolean isCtrlPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(winID, InputConstants.KEY_RCONTROL);
             boolean isShiftPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RSHIFT);
             boolean isAltPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LALT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RALT);
@@ -295,7 +295,7 @@ public class ClientTickHandler {
    public void cnpcMouseInput(int key, double x, double y, double dx, double dy, double scrolled, boolean isDown) {
       CustomNpcs.debugData.start(null);
       Minecraft mc = Minecraft.getInstance();
-      long winID = mc.getWindow().getWindow();
+      long winID = mc.getWindow().handle();
       boolean isCtrlPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(winID, InputConstants.KEY_RCONTROL);
       boolean isShiftPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RSHIFT);
       boolean isAltPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LALT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RALT);

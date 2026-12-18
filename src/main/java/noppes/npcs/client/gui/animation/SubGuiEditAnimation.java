@@ -1773,7 +1773,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     private boolean isPressAndKey(int type, int id) {
         if (waitKey > 0 && waitKeyID == id) { return false; }
-        boolean isPress = type == 0 ? hasAltDown() : type == 1 ? hasControlDown() : hasShiftDown() && InputConstants.isKeyDown(minecraft.getWindow().getWindow(), id);
+        boolean isPress = type == 0 ? hasAltDown() : type == 1 ? hasControlDown() : hasShiftDown() && InputConstants.isKeyDown(minecraft.getWindow().handle(), id);
         if (isPress) {
             waitKey = 30;
             waitKeyID = id;

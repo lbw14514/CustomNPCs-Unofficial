@@ -729,7 +729,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
 
    public static void checkAltH() {
       if (altHTime >= System.currentTimeMillis()) { return; }
-      long id = Minecraft.getInstance().getWindow().getWindow();
+      long id = Minecraft.getInstance().getWindow().handle();
       if ((InputConstants.isKeyDown(id, InputConstants.KEY_LALT) || InputConstants.isKeyDown(id, InputConstants.KEY_RALT)) && InputConstants.isKeyDown(id, InputConstants.KEY_H)) {
          altHTime = System.currentTimeMillis() + 1000L;
          showHoverText = !showHoverText;

@@ -81,7 +81,7 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         ServerLevel level = CustomNpcs.Server.getLevel(levelKey);
         if (level != null && !level.players().isEmpty()) {
             ServerLevel overworld = CustomNpcs.Server.overworld();
-            BlockPos coords = overworld.getSharedSpawnPos();
+            BlockPos coords = overworld.getRespawnData().globalPos().pos();
             if (!overworld.isEmptyBlock(coords)) {
                 coords = overworld.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, coords);
             } else {

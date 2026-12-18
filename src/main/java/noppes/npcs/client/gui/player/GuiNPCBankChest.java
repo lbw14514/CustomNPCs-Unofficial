@@ -459,7 +459,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (startXMouse != 0 && startYMouse != 0) {
-         GLFW.glfwSetCursorPos(minecraft.getWindow().getWindow(),
+         GLFW.glfwSetCursorPos(minecraft.getWindow().handle(),
                  startXMouse * minecraft.getWindow().getGuiScale(),
                  startYMouse * minecraft.getWindow().getGuiScale());
          startXMouse = 0;

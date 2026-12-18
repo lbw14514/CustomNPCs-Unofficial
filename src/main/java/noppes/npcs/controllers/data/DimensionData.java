@@ -20,8 +20,8 @@ public class DimensionData {
 
     public DimensionData(@Nonnull Level level) {
         dimensionId = level.dimension();
-        spawnPos = level.getSharedSpawnPos();
-        spawnAngle = level.getSharedSpawnAngle();
+        spawnPos = level.getRespawnData().globalPos().pos();
+        spawnAngle = level.getRespawnData().yaw();
     }
 
     public DimensionData(CompoundTag compound) {

@@ -121,7 +121,7 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
             if (server != null) { sLevel = server.getLevel(dimensionId); }
         }
         if (pos == null) { pos  = new BlockPos(0, -1, 0); }
-        if (pos.getY() < 0 && sLevel != null) { pos = new BlockPos(sLevel.getSharedSpawnPos()); }
+        if (pos.getY() < 0 && sLevel != null) { pos = new BlockPos(sLevel.getRespawnData().globalPos().pos()); }
         if (pos.getY() < 0) { pos.above(70 - pos.getY()); }
         return NoppesUtilServer.getSafeTpPos(sLevel, pos, 253, 1);
     }

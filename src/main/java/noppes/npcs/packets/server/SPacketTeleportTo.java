@@ -60,7 +60,7 @@ public class SPacketTeleportTo extends PacketServerBasic {
             if (level == null) { level = (ServerLevel) player.level(); }
             BlockPos coords = new BlockPos(pos);
             if (coords.equals(BlockPos.ZERO)) {
-                coords = level.getSharedSpawnPos();
+                coords = level.getRespawnData().globalPos().pos();
                 if (!level.isEmptyBlock(coords)) {
                     coords = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, coords);
                 }

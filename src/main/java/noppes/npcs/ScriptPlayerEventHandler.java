@@ -648,7 +648,7 @@ public class ScriptPlayerEventHandler {
          data.game.logPosDimID = player.level().dimension();
          ServerLevel level = Objects.requireNonNull(player.level().getServer()).getLevel(Level.OVERWORLD);
          if (level != null) {
-            BlockPos coords = NoppesUtilServer.getSafeTpPos(level, level.getSharedSpawnPos(), 1, 255);
+            BlockPos coords = NoppesUtilServer.getSafeTpPos(level, level.getRespawnData().globalPos().pos(), 1, 255);
             double x = coords.getX();
             double y = coords.getY();
             double z = coords.getZ();

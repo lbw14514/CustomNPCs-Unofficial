@@ -38,8 +38,8 @@ public class CmdWorld {
                                             BlockPos pos;
                                             float angle;
                                             if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) {
-                                                pos = level.getSharedSpawnPos();
-                                                angle = level.getSharedSpawnAngle();
+                                                pos = level.getRespawnData().globalPos().pos();
+                                                angle = level.getRespawnData().yaw();
                                             }
                                             else {
                                                 pos = DimensionController.get(level).spawnPos;
@@ -55,7 +55,7 @@ public class CmdWorld {
                                             Coordinates location = Vec3Argument.getCoordinates(context, "location");
                                             Vec3 pos = location.getPosition(context.getSource());
                                             float angle;
-                                            if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getSharedSpawnAngle(); }
+                                            if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getRespawnData().yaw(); }
                                             else { angle = DimensionController.get(level).spawnAngle; }
                                             teleportTo(context.getSource(), EntityArgument.getPlayers(context, "targets"), level,
                                                     pos.x, pos.y, pos.z, angle, 0.0f);
@@ -101,7 +101,7 @@ public class CmdWorld {
                             ServerLevel level = context.getSource().getLevel();
                             Vec3 vec = context.getSource().getPosition();
                             float angle;
-                            if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getSharedSpawnAngle(); }
+                            if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getRespawnData().yaw(); }
                             else { angle = DimensionController.get(level).spawnAngle; }
                             if (context.getSource().getPlayer() != null) { angle = context.getSource().getPlayer().getYRot(); }
                             setSpawn(context.getSource(), level, new BlockPos((int) Math.floor(vec.x), (int) Math.floor(vec.y), (int) Math.floor(vec.z)), angle);
@@ -111,7 +111,7 @@ public class CmdWorld {
                                 .executes((context) -> {
                                     ServerLevel level = context.getSource().getLevel();
                                     float angle;
-                                    if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getSharedSpawnAngle(); }
+                                    if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getRespawnData().yaw(); }
                                     else { angle = DimensionController.get(level).spawnAngle; }
                                     if (context.getSource().getPlayer() != null) { angle = context.getSource().getPlayer().getYRot(); }
                                     Coordinates location = Vec3Argument.getCoordinates(context, "location");
@@ -134,7 +134,7 @@ public class CmdWorld {
                                     ServerLevel level = DimensionArgument.getDimension(context, "dimension");
                                     Vec3 vec = context.getSource().getPosition();
                                     float angle;
-                                    if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getSharedSpawnAngle(); }
+                                    if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getRespawnData().yaw(); }
                                     else { angle = DimensionController.get(level).spawnAngle; }
                                     setSpawn(context.getSource(), level, new BlockPos((int) Math.floor(vec.x), (int) Math.floor(vec.y), (int) Math.floor(vec.z)), angle);
                                     return 1;
@@ -145,7 +145,7 @@ public class CmdWorld {
                                             Coordinates location = Vec3Argument.getCoordinates(context, "location");
                                             Vec3 pos = location.getPosition(context.getSource());
                                             float angle;
-                                            if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getSharedSpawnAngle(); }
+                                            if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { angle = level.getRespawnData().yaw(); }
                                             else { angle = DimensionController.get(level).spawnAngle; }
                                             if (context.getSource().getPlayer() != null) { angle = context.getSource().getPlayer().getYRot(); }
                                             setSpawn(context.getSource(), level, new BlockPos((int) Math.floor(pos.x), (int) Math.floor(pos.y), (int) Math.floor(pos.z)), angle);
@@ -182,8 +182,8 @@ public class CmdWorld {
         BlockPos pos;
         float angle;
         if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) {
-            pos = level.getSharedSpawnPos();
-            angle = level.getSharedSpawnAngle();
+            pos = level.getRespawnData().globalPos().pos();
+            angle = level.getRespawnData().yaw();
         }
         else {
             pos = DimensionController.get(level).spawnPos;

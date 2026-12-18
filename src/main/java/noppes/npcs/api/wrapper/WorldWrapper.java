@@ -278,7 +278,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public IBlock getSpawnPoint() {
-      return Objects.requireNonNull(NpcAPI.Instance()).getIBlock(level, level.getSharedSpawnPos());
+      return Objects.requireNonNull(NpcAPI.Instance()).getIBlock(level, level.getRespawnData().globalPos().pos());
    }
 
    public void setSpawnPoint(IBlock block) {

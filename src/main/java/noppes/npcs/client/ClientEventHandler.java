@@ -962,7 +962,7 @@ public class ClientEventHandler {
             }
         }
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-            long winID = mc.getWindow().getWindow();
+            long winID = mc.getWindow().handle();
             PlayerData playerData = PlayerData.get(mc.player);
             boolean isMoved = InputConstants.isKeyDown(winID, mc.options.keyUp.getKey().getValue()) ||
                     InputConstants.isKeyDown(winID, mc.options.keyDown.getKey().getValue()) ||

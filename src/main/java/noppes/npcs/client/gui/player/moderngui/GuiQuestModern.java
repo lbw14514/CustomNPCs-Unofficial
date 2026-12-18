@@ -264,7 +264,7 @@ public class GuiQuestModern
             mouse.setGrabbed(false);
             mouse.setX(0.0D);
             mouse.setY(0.0D);
-            InputConstants.grabOrReleaseMouse(minecraft.getWindow().getWindow(), 212995, 0.0D, 0.0D);
+            InputConstants.grabOrReleaseMouse(minecraft.getWindow().handle(), 212995, 0.0D, 0.0D);
             isGrabbed = true;
         }
         else if (!grab && isGrabbed) {
