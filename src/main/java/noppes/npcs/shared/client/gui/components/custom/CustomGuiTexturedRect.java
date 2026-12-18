@@ -93,7 +93,6 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       isHovered = mouseX >= x && mouseY >= y && mouseX < r && mouseY < b;
       PoseStack matrixStack = graphics.pose();
       matrixStack.pushPose();
-      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       LegacyRenderCompat.noop(0, texture);
       Matrix4f m = matrixStack.last().pose();

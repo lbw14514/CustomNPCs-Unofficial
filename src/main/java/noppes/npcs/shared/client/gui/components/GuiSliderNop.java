@@ -109,7 +109,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    @Override
    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop();
@@ -168,7 +167,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
          int lvt_4_1_ = (isHovered || isFocused() ? 2 : 1) * 20;

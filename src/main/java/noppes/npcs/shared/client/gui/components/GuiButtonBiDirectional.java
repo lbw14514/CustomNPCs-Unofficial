@@ -44,7 +44,6 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       PoseStack matrixStack = graphics.pose();
 
       matrixStack.pushPose();
-      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop(0, resource);
       matrixStack.translate(getX(), getY(), 0.0f);

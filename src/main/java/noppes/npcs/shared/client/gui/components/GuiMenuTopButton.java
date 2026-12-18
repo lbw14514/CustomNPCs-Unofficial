@@ -39,7 +39,6 @@ public class GuiMenuTopButton extends GuiButtonNop {
       if (visible) {
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, texture != null ? texture : resource);
          int h = height - (isFocused() ? 0 : 2);

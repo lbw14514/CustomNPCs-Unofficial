@@ -196,7 +196,6 @@ public class GuiTextArea
          }
       }
       if (hasVerticalScrollbar()) {
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, GuiCustomScrollNop.resource);
          int sbSize = (int) Math.max((1.0f * container.visibleLines / container.linesCount * height), 2);

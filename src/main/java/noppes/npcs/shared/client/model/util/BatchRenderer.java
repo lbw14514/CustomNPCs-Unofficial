@@ -42,7 +42,6 @@ public class BatchRenderer {
          if (!batches.isEmpty()) {
             RenderSystem.assertOnRenderThread();
             renderType.setupRenderState();
-            LegacyRenderCompat.noop(GameRenderer::getPositionTexColorNormalShader);
             ShaderInstance shaderinstance = RenderSystem.getShader();
             if (shaderinstance == null) { return; }
             for (Batch b : batches) {

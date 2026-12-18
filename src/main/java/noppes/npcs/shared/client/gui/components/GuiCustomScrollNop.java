@@ -213,7 +213,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       }
 
       // draw scrolling
-      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       if (scrollHeight < height - 2) {
          double xPos = mouseX - x;
          double yPos = mouseY - y;

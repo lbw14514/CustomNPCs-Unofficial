@@ -129,7 +129,6 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.popPose();
 
             // draw scrolling
-            LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
             double xPos = mouseX - guiLeft;
             double yPos = mouseY - guiTop;
             drawHorizontalScrollBar(graphics, isScrollingX ? 0.5f : xPos >= 1 && xPos < width - 11 && yPos >= height - 10 && yPos < height - 1 ? 0.75f : 1.0f);

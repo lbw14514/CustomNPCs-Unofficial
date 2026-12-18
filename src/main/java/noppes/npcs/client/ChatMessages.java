@@ -71,7 +71,6 @@ public class ChatMessages implements IChatMessages {
       Map<Long, TextBlockClient> messages = getMessages();
       if (!messages.isEmpty()) {
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(GameRenderer::getPositionColorLightmapShader);
          if (inRange) { render(poseStack, typeBuffer, typeBuffer.getBuffer(typeDepth), textscale, false, lightMapUV, isPlayer); }
          render(poseStack, typeBuffer, typeBuffer.getBuffer(type), textscale, true, lightMapUV, isPlayer);
       }

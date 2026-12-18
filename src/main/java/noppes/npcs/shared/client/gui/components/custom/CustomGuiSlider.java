@@ -115,7 +115,6 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       if (!visible) { return; }
       Minecraft minecraft = Minecraft.getInstance();
       Font font = minecraft.font;
-      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       LegacyRenderCompat.noop(0, WIDGETS_LOCATION);
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop();
@@ -171,7 +170,6 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    @Override
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, WIDGETS_LOCATION);
          int lvt_4_1_ = (isHovered ? 2 : 1) * 20;

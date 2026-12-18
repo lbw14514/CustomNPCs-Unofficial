@@ -99,7 +99,6 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
         matrixStack.pushPose();
         matrixStack.translate(guiLeft + 123.0f, 3.0f, 0.0f);
         matrixStack.scale(bgScale, bgScale, bgScale);
-        LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         int maxRow = ValueUtil.correctInt((int) Math.ceil((float) h / 248.0f), 2, 10);
         int tileHeight = h / maxRow;

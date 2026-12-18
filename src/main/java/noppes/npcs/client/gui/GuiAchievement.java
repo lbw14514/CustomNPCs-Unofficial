@@ -38,7 +38,6 @@ public class GuiAchievement implements Toast {
          firstDrawTime = delta;
          newDisplay = false;
       }
-      LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       LegacyRenderCompat.noop(0, TEXTURE);
       graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, (float)(0), (float)(32 * type), 160, 32, 256, 256);

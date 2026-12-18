@@ -99,7 +99,6 @@ public class WrapperRenderSystem implements IRenderSystem {
         Identifier location = Identifier.parse(Identifier);
 
         LegacyRenderCompat.noop(0, location);
-        LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
 
         float w = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_WIDTH);
         float h = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_HEIGHT);

@@ -67,7 +67,6 @@ public class SubGuiNpcQuestTypeManual
          int v = guiTop;
          PoseStack matrixStack = graphics.pose();
          matrixStack.pushPose();
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, background);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, u, v, (float)(252), (float)(0), 4, imageHeight, 256, 256);

@@ -157,7 +157,6 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
       public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          Minecraft mc = Minecraft.getInstance();
          PoseStack matrixStack = graphics.pose();
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          LegacyRenderCompat.noop(0, resource);
          ItemStack item = talent.item;

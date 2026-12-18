@@ -187,7 +187,6 @@ public class TrueTypeFont {
     public void fillGradient(Matrix4f m, float x, float y, float textureX, float textureY, float width, float height, int r, int g, int b) {
         float f = 0.00390625F;
         float zLevel = 0.0f;
-        LegacyRenderCompat.noop(GameRenderer::getPositionTexColorShader);
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
         builder.addVertex(m, x, y + height, zLevel)
@@ -208,8 +207,6 @@ public class TrueTypeFont {
     private void fillColor(PoseStack posestack, float x, float y, float w, float h, int r, int g, int b) {
         Matrix4f m = posestack.last().pose();
         float zLevel = 0.0f;
-
-        LegacyRenderCompat.noop(GameRenderer::getPositionColorShader);
 
         BufferBuilder builder = Tesselator.getInstance().getBuilder();
         builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);

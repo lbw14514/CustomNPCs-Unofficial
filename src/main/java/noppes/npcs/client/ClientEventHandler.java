@@ -1612,7 +1612,6 @@ public class ClientEventHandler {
             matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
             LegacyRenderCompat.noop(red, green, blue, 1.0f);
             LegacyRenderCompat.noop(0, BORDER[(int) (time % 16L)]);
-            LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
             Matrix4f matrix4f = matrixStack.last().pose();
             BufferBuilder buffer = Tesselator.getInstance().getBuilder();
             buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
@@ -1641,7 +1640,6 @@ public class ClientEventHandler {
             matrixStack.pushPose();
             matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
             LegacyRenderCompat.noop(0, BORDER[(int) (time % 16L)]);
-            LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
             Matrix4f matrix4f = matrixStack.last().pose();
             BufferBuilder buffer = Tesselator.getInstance().getBuilder();
             buffer.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX);

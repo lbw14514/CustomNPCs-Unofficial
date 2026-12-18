@@ -50,7 +50,6 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + height;
-         LegacyRenderCompat.noop(GameRenderer::getPositionTexShader);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
          LegacyRenderCompat.noop(0, resource);
          graphics.pose().pushMatrix();
