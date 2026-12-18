@@ -1681,5 +1681,18 @@ public class Util implements IMethods {
 
    public static net.minecraft.world.item.ItemStack[] getIngredientItems(net.minecraft.world.item.crafting.Ingredient ingredient) {
       return ingredient.items().map(holder -> new net.minecraft.world.item.ItemStack(holder.value())).toArray(net.minecraft.world.item.ItemStack[]::new);
+   }
+   public static net.minecraft.world.item.crafting.Ingredient ingredientOf(net.minecraft.world.item.ItemStack stack) {
+      return net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, stack);
+   }
+
+   public static net.minecraft.world.item.crafting.Ingredient ingredientOf(net.minecraft.world.item.ItemStack[] stacks) {
+      net.minecraft.world.item.crafting.Ingredient[] children = java.util.Arrays.stream(stacks)
+            .filter(stack -> !stack.isEmpty())
+            .map(stack -> net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, stack))
+            .toArray(net.minecraft.world.item.crafting.Ingredient[]::new);
+      if (children.length == 0) { return net.minecraft.world.item.crafting.Ingredient.of(java.util.stream.Stream.empty()); }
+      if (children.length == 1) { return children[0]; }
+      return net.neoforged.neoforge.common.crafting.CompoundIngredient.of(children);
    }
 }

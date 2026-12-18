@@ -441,7 +441,7 @@ public class CustomItems {
       float speed = tier.contains("Efficiency") ? tier.getFloatOr("Efficiency", 0.0f) : 2.0f;
       float damage = tier.contains("EntityDamage") ? tier.getFloatOr("EntityDamage", 0.0f) : 0.0f;
       Ingredient ingredient;
-      if (tier.contains("RepairItem")) { ingredient = Ingredient.of(StackNbt.load(tier.getCompoundOrEmpty("RepairItem"))); }
+      if (tier.contains("RepairItem")) { ingredient = noppes.npcs.util.Util.ingredientOf(StackNbt.load(tier.getCompoundOrEmpty("RepairItem"))); }
       else if (tier.contains("RepairItemTag")) { ingredient = Ingredient.of(TagKey.create(Registries.ITEM, Identifier.parse(tier.getStringOr("RepairItemTag", "")))); }
       else { ingredient = Ingredient.of(ItemTags.PLANKS); }
 

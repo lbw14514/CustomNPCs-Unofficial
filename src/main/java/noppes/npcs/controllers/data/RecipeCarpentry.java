@@ -71,7 +71,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       ingredients = recipeItemsIn;
       if (ingredients.isEmpty()) {
          ingredients = NonNullList.create();
-         ingredients.add(Ingredient.of(new ItemStack(Blocks.COBBLESTONE)));
+         ingredients.add(noppes.npcs.util.Util.ingredientOf(new ItemStack(Blocks.COBBLESTONE)));
       }
       result = resultIn;
       if (result.isEmpty()) { result = new ItemStack(Blocks.COBBLESTONE); }
@@ -120,9 +120,9 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       for(int slotId = 0; slotId < width * height; ++slotId) {
          char c = lineData.charAt(slotId);
          if (mapData.containsKey(c)) {
-            ingredients.add(slotId, Ingredient.of(mapData.get(c).copy()));
+            ingredients.add(slotId, noppes.npcs.util.Util.ingredientOf(mapData.get(c).copy()));
          } else {
-            ingredients.add(slotId, Ingredient.EMPTY);
+            ingredients.add(slotId, Ingredient.of(java.util.stream.Stream.empty()));
          }
       }
       return new RecipeCarpentry(location, group, width, height, isGlobal, isShaped, ingredients, result);
@@ -368,7 +368,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       ingredients = NBTTags.getIngredientList(compound.getListOrEmpty("Materials"));
       if (ingredients.isEmpty()) {
          ingredients = NonNullList.create();
-         ingredients.add(Ingredient.of(new ItemStack(Blocks.COBBLESTONE)));
+         ingredients.add(noppes.npcs.util.Util.ingredientOf(new ItemStack(Blocks.COBBLESTONE)));
       }
       result = compound.contains("Item") ? StackNbt.load(compound.getCompoundOrEmpty("Item")) : ItemStack.EMPTY;
       if (result.isEmpty()) { result = new ItemStack(Blocks.COBBLESTONE); }
@@ -390,7 +390,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          for(int j = 0; j < gridHeight; ++j) {
             int u = i - x;
             int v = j - y;
-            Ingredient ingredient = Ingredient.EMPTY;
+            Ingredient ingredient = Ingredient.of(java.util.stream.Stream.empty());
             if (u >= 0 && v >= 0 && u < width && v < height) {
                if (isRevers) { ingredient = ingredients.get(width - u - 1 + v * width); }
                else { ingredient = ingredients.get(u + v * width); }
@@ -493,7 +493,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
             ItemStack[] items = new ItemStack[list.size()];
             int i = 0;
             for (IItemStack iStack : list) { items[i++] = iStack.getMCItemStack(); }
-            ingredients.add(Ingredient.of(items));
+            ingredients.add(noppes.npcs.util.Util.ingredientOf(items));
          }
          RecipeController.getInstance().updateToAll();
       }
@@ -571,7 +571,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          int width = buf.readVarInt(); // width
          int height = buf.readVarInt(); // height
          String group = buf.readUtf(); // group
-         NonNullList<Ingredient> ingredients = NonNullList.withSize(width * height, Ingredient.EMPTY);
+         NonNullList<Ingredient> ingredients = NonNullList.withSize(width * height, Ingredient.of(java.util.stream.Stream.empty()));
          ingredients.replaceAll(ignored -> Ingredient.fromNetwork(buf)); // ingredients
          ItemStack itemstack = buf.readItem(); // result
          RecipeCarpentry npcRecipe = new RecipeCarpentry(idIn, group, width, height,

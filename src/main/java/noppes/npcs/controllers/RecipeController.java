@@ -83,7 +83,7 @@ public class RecipeController implements IRecipeHandler {
    public RecipeCarpentry addRecipe(String name, String group, boolean global, ItemStack result, int width, int height, ItemStack... objects) {
       NonNullList<Ingredient> list = NonNullList.create();
       for(ItemStack item : objects) {
-         if (!item.isEmpty()) { list.add(Ingredient.of(item)); }
+         if (!item.isEmpty()) { list.add(noppes.npcs.util.Util.ingredientOf(item)); }
       }
       RecipeCarpentry recipe = new RecipeCarpentry(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name), group, width, height, global, true, list, result);
       return addAndSaveRecipe(recipe);

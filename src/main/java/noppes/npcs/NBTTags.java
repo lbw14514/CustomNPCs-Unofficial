@@ -56,9 +56,9 @@ public class NBTTags {
          if (tag instanceof ListTag ingredientsNBT && noppes.npcs.util.TagUtil.elementType(ingredientsNBT) == (byte) 10) {
             List<ItemStack> ings = new ArrayList<>();
             for (int j = 0; j < ingredientsNBT.size(); j++) { ings.add(StackNbt.load(ingredientsNBT.getCompoundOrEmpty(j))); }
-            ingredients = Ingredient.of(ings.toArray(new ItemStack[0]));
+            ingredients = noppes.npcs.util.Util.ingredientOf(ings.toArray(new ItemStack[0]));
          }
-         else { ingredients = Ingredient.of(StackNbt.load(compound)); }
+         else { ingredients = noppes.npcs.util.Util.ingredientOf(StackNbt.load(compound)); }
          list.add(compound.getByteOr("Slot", (byte) 0) & 0xFF, ingredients);
       }
       return list;

@@ -24,7 +24,7 @@ public class AttributeSet implements IAttributeSet {
     public AttributeSet(DropSet p) {
         parent = p;
         values = new double[] { 0.0d, 0.05d };
-        attr = new RangedAttribute(Attributes.MAX_HEALTH.getDescriptionId(), Attributes.MAX_HEALTH.getDefaultValue(),-1024.0d, 1024.0d);
+        attr = new RangedAttribute(Attributes.MAX_HEALTH.value().getDescriptionId(), Attributes.MAX_HEALTH.value().getDefaultValue(),-1024.0d, 1024.0d);
         chance = 100.0d;
         slot = 0;
     }

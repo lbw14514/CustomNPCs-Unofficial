@@ -32,7 +32,7 @@ public class RecipesDefault {
       RecipeController rData = RecipeController.getInstance();
       while (rData.containsName(name)) { name += "_"; }
       NonNullList<Ingredient> ingredients = NonNullList.create();
-      for (int slotId = 0; slotId < stacks.length; slotId ++) { ingredients.add(slotId, Ingredient.of(stacks[slotId])); }
+      for (int slotId = 0; slotId < stacks.length; slotId ++) { ingredients.add(slotId, noppes.npcs.util.Util.ingredientOf(stacks[slotId])); }
       RecipeCarpentry recipe = new RecipeCarpentry(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name), group, wight, height,
               wight <= 3 && height <= 3, isShaped, ingredients, result);
       recipe.isKnown = isKnown;

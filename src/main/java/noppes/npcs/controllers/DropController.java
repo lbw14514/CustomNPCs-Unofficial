@@ -104,7 +104,7 @@ public class DropController {
         EnchantSet ench0 = (EnchantSet) df0.addEnchant(Enchantments.UNBREAKING);
         ench0.setChance(50.0d);
         ench0.setLevels(1, 5);
-        AttributeSet attr = (AttributeSet) df0.addAttribute(Attributes.ATTACK_DAMAGE.getDescriptionId());
+        AttributeSet attr = (AttributeSet) df0.addAttribute(Attributes.ATTACK_DAMAGE.value().getDescriptionId());
         attr.setChance(25.0d);
         attr.setValues(1.0d, 3.0d);
         attr.setSlot(0);
