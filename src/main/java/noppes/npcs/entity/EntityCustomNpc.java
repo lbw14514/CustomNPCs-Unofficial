@@ -28,29 +28,24 @@ public class EntityCustomNpc extends EntityNPCFlying {
    }
 
    @Override
-   public void readAdditionalSaveData(@Nonnull CompoundTag compound) {
-      if (compound.contains("NpcModelData")) {
-         modelData.load(compound.getCompoundOrEmpty("NpcModelData"));
-      }
-      super.readAdditionalSaveData(compound);
+   public void readAdditionalSaveData(@Nonnull ValueInput input) {
+      input.read("NpcModelData", CompoundTag.CODEC).ifPresent(tag -> modelData.load(tag));
+      super.readAdditionalSaveData(input);
    }
 
    @Override
-   public void addAdditionalSaveData(@Nonnull CompoundTag compound) {
-      super.addAdditionalSaveData(compound);
-      compound.put("NpcModelData", modelData.save());
+   public void addAdditionalSaveData(@Nonnull ValueOutput output) {
+      super.addAdditionalSaveData(output);
+      output.store("NpcModelData", CompoundTag.CODEC, modelData.save());
    }
 
    @Override
-   public boolean saveAsPassenger(@Nonnull CompoundTag compound) {
-      boolean bo = super.saveAsPassenger(compound);
-      if (bo) {
-         String s = getEncodeId();
-         if (s != null && s.equals("minecraft:" + CustomNpcs.MODID + ".customnpc")) {
-            compound.putString("id", CustomNpcs.MODID + ":customnpc");
-         }
+   public void saveAsPassenger(@Nonnull ValueOutput output) {
+      super.saveAsPassenger(output);
+      String s = getEncodeId();
+      if (s != null && s.equals("minecraft:" + CustomNpcs.MODID + ".customnpc")) {
+         output.putString("id", CustomNpcs.MODID + ":customnpc");
       }
-      return bo;
    }
 
    @Override
@@ -72,8 +67,8 @@ public class EntityCustomNpc extends EntityNPCFlying {
    }
 
    @Override
-   public boolean startRiding(@Nonnull Entity entityIn, boolean force) {
-      boolean b = super.startRiding(entityIn, force);
+   public boolean forceStartRiding(@Nonnull Entity entityIn, boolean force) {
+      boolean b = super.forceStartRiding(entityIn, force);
       refreshDimensions();
       return b;
    }
@@ -88,7 +83,7 @@ public class EntityCustomNpc extends EntityNPCFlying {
    }
 
    @Override
-   public @Nonnull EntityDimensions getDimensions(@Nonnull Pose pos) {
+   protected @Nonnull EntityDimensions getDefaultDimensions(@Nonnull Pose pos) {
       if (modelData == null) {
          return EntityDimensions.scalable(0.6F, 1.8F);
       }
@@ -96,8 +91,8 @@ public class EntityCustomNpc extends EntityNPCFlying {
          Entity entity = modelData.getEntity(this);
          if (entity == null) {
             float height = 1.9F - modelData.getBodyY() + (modelData.getPartConfig(EnumParts.HEAD).scaleY - 1.0F) / 2.0F;
-            if (baseSize.height != height) {
-               baseSize = EntityDimensions.scalable(baseSize.width, height);
+            if (baseSize.height() != height) {
+               baseSize = EntityDimensions.scalable(baseSize.width(), height);
             }
             return super.getDimensions(pos);
          } else {
@@ -105,8 +100,8 @@ public class EntityCustomNpc extends EntityNPCFlying {
             if (entity instanceof EntityNPCInterface) {
                return size.scale(display.getSize() * 0.2F);
             } else {
-               float width = size.width / 5.0F * display.getSize();
-               float height = size.height / 5.0F * display.getSize();
+               float width = size.width() / 5.0F * display.getSize();
+               float height = size.height() / 5.0F * display.getSize();
                if (width < 0.1F) {
                   width = 0.1F;
                }

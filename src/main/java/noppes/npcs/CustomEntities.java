@@ -48,17 +48,17 @@ public class CustomEntities {
       if (event.getRegistryKey() == net.minecraft.core.registries.Registries.ENTITY_TYPE && event.getRegistry() != null) {
          CustomNpcs.debugData.start("Mod");
          types.clear();
-         registerNpc(event.getRegistry(),"npcpony", EntityNpcPony::new);
-         registerNpc(event.getRegistry(), "npccrystal", EntityNpcCrystal::new);
-         registerNpc(event.getRegistry(), "npcslime", EntityNpcSlime::new);
-         registerNpc(event.getRegistry(), "npcdragon", EntityNpcDragon::new);
-         registerNpc(event.getRegistry(), "npcgolem", EntityNPCGolem::new);
-         registerNpc(event.getRegistry(), "customnpc", EntityCustomNpc::new);
-         registerNpc(event.getRegistry(), "customnpc64x32", EntityNPC64x32::new);
-         registerNpc(event.getRegistry(), "customnpcalex", EntityNpcAlex::new);
-         registerNpc(event.getRegistry(), "customnpcclassic", EntityNpcClassicPlayer::new);
-         registerNewEntity(event.getRegistry(), "customnpcchairmount", EntityChairMount::new, 10, false, 0.001F, 0.001F);
-         registerNewEntity(event.getRegistry(), "customnpcprojectile", EntityProjectile::new, 20, true, 0.5F, 0.5F);
+         registerNpc(event,"npcpony", EntityNpcPony::new);
+         registerNpc(event, "npccrystal", EntityNpcCrystal::new);
+         registerNpc(event, "npcslime", EntityNpcSlime::new);
+         registerNpc(event, "npcdragon", EntityNpcDragon::new);
+         registerNpc(event, "npcgolem", EntityNPCGolem::new);
+         registerNpc(event, "customnpc", EntityCustomNpc::new);
+         registerNpc(event, "customnpc64x32", EntityNPC64x32::new);
+         registerNpc(event, "customnpcalex", EntityNpcAlex::new);
+         registerNpc(event, "customnpcclassic", EntityNpcClassicPlayer::new);
+         registerNewEntity(event, "customnpcchairmount", EntityChairMount::new, 10, false, 0.001F, 0.001F);
+         registerNewEntity(event, "customnpcprojectile", EntityProjectile::new, 20, true, 0.5F, 0.5F);
          CustomNpcs.debugData.end("Mod");
       }
    }

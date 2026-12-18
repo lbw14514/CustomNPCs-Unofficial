@@ -177,7 +177,7 @@ public class BlockScripted
 
    @Override
    @SuppressWarnings("deprecation")
-   protected void neighborChanged(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Block block, @org.jspecify.annotations.Nullable net.minecraft.world.level.redstone.Orientation orientation, boolean isMoving) {
+   protected void neighborChanged(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Block block, net.minecraft.world.level.redstone.Orientation orientation, boolean isMoving) {
       if (!level.isClientSide()) {
          TileScripted tile = (TileScripted)level.getBlockEntity(pos);
          if (tile == null) { return; }
