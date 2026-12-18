@@ -6,7 +6,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerBlockEntity;
@@ -56,48 +55,8 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
      * @author BetaZavr
      * @reason Added faction ID for flag display
      */
-    @Inject(method = "load", at = @At("TAIL"))
-    public void npcs$load(CompoundTag compound, CallbackInfo ci) {
-        boolean needClear = false;
-        if (compound.contains("FactionID")) {
-            npcs$factionId = compound.getIntOr("FactionID", 0);
-            needClear = true;
-        }
-        if (compound.contains("FlagResource")) {
-            npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("FlagResource", "")));
-            needClear = true;
-        }
-        if (needClear) { npcs$clearMain(); }
-    }
-
-    /**
-     * @author BetaZavr
-     * @reason Added faction ID for flag display
-     */
-    @Inject(method = "fromItem(Lnet/minecraft/world/item/ItemStack;)V", at = @At("TAIL"))
-    public void npcs$fromItem(ItemStack stack, CallbackInfo ci) {
-        npcs$factionId = -1;
-        CompoundTag compound = BlockItem.getBlockEntityData(stack);
-        if (compound != null) {
-            boolean needClear = false;
-            if (compound.contains("FactionID")) {
-                npcs$factionId = compound.getIntOr("FactionID", 0);
-                needClear = true;
-            }
-            if (compound.contains("FlagResource")) {
-                npcs$resourceFlag = Identifier.parse(NoppesUtilServer.validLocation(compound.getStringOr("FlagResource", "")));
-                needClear = true;
-            }
-            if (needClear) { npcs$clearMain(); }
-        }
-    }
-
-    /**
-     * @author BetaZavr
-     * @reason Added faction ID for flag display
-     */
-    @Inject(method = "saveAdditional", at = @At("TAIL"))
-    public void npcs$saveAdditional(CompoundTag compound, CallbackInfo ci) {
+    @Inject(method = "saveAdditional(Lnet/minecraft/world/level/storage/ValueOutput;)V", at = @At("TAIL"))
+    public void npcs$saveAdditional(net.minecraft.world.level.storage.ValueOutput compound, CallbackInfo ci) {
         compound.putInt("FactionID", npcs$factionId);
         if (npcs$resourceFlag != null) { compound.putString("FlagResource", npcs$resourceFlag.toString()); }
     }

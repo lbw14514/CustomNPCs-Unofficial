@@ -1,5 +1,8 @@
 package noppes.npcs.mixin.world.item;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.alchemy.Potion;
@@ -26,11 +29,11 @@ public class CreativeModeTabsMixin {
     )
     private static <T extends Holder.Reference<Potion>> Stream<T> filterStream(Stream<T> stream, Predicate<? super T> predicate) {
         return stream.filter(holder -> {
-            if (!holder.is(Potions.EMPTY_ID)) {
-                return !(holder.value() instanceof CustomPotion) && !CustomPotions.CUSTOMS.containsKey(holder.value().getName(""));
+            if (!(holder.value() instanceof CustomPotion)) {
+               Identifier key = BuiltInRegistries.POTION.getKey(holder.value());
+               return key == null || !CustomPotions.CUSTOMS.containsKey(key.getPath());
             }
-            return false;
-        });
+            return false;        });
     }
 
 }
