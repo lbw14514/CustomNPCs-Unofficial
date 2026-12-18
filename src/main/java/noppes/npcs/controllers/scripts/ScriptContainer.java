@@ -387,7 +387,7 @@ public class ScriptContainer {
             value = ((ByteArrayTag) tag).getAsByteArray();
             break;
          case 8:
-            value = tag.getAsString();
+            value = tag.asString().orElse("");
             break;
          case 9: // List
             List<Object> list = new ArrayList<>();

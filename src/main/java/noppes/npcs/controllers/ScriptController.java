@@ -773,7 +773,7 @@ public class ScriptController {
       boolean err = false;
       if (file.exists()) {
          try {
-            CompoundTag compound = NbtIo.read(file);
+            CompoundTag compound = NbtIo.read(file.toPath());
             if (compound != null) {
                for (int i = 0; i < compound.getListOrEmpty("Agreements").size(); i++) {
                   agreements.add(compound.getListOrEmpty("Agreements").getStringOr(i, ""));
@@ -787,7 +787,7 @@ public class ScriptController {
          }
       }
       if (!file.exists() || err) {
-         try { NbtIo.write(new CompoundTag(), file); }
+         try { NbtIo.write(new CompoundTag(), file.toPath()); }
          catch (Exception e) { LogWriter.error("Error default save agreements:", e); }
       }
       LogWriter.debug("Found "+agreements.size()+" agreements");
@@ -801,7 +801,7 @@ public class ScriptController {
          ListTag list = new ListTag();
          for (String agreement : agreements) { list.add(StringTag.valueOf(agreement)); }
          compound.put("Agreements", list);
-         NbtIo.write(compound, file);
+         NbtIo.write(compound, file.toPath());
       }
       catch (Exception e) { LogWriter.error("Error save agreements:", e); }
       LogWriter.debug("Save "+agreements.size()+" agreements");
