@@ -67,10 +67,8 @@ public class SubGuiNpcQuestTypeItem
    }
 
    public SubGuiNpcQuestTypeItem(ContainerNpcQuestTypeItem container, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, 176, 217);
       setBackground("inventorymenu.png");
-      imageWidth = 176;
-      imageHeight = 217;
       closeOnEsc = true;
 
       task = container.task;

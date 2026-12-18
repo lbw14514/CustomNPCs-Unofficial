@@ -52,12 +52,10 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
     protected boolean heldIsForbidden = false;
 
     public SubGuiNpcAuctionCreateLot(ContainerAuctionCreateLot container, Inventory inv, Component ignoredTitle) {
-        super(container, inv, Component.empty());
+        super(container, inv, Component.empty(), 256, 203);
         background = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/background_" + container.auction.getTextureType() + ".png");
         widthTexture = 256;
         heightTexture = 256;
-        imageWidth = 256;
-        imageHeight = 203;
 
         slots = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/inventory_" + container.auction.getTextureType() + ".png");
     }

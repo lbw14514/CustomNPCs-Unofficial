@@ -31,9 +31,8 @@ public class GuiNpcFollowerSetup
    protected final RoleFollower role;
 
    public GuiNpcFollowerSetup(ContainerNPCFollowerSetup container, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, 176, 200);
       setBackground("followersetup.png");
-      imageHeight = 200;
 
       backGui = EnumGuiType.MainMenuAdvanced;
       role = (RoleFollower) npc.role;

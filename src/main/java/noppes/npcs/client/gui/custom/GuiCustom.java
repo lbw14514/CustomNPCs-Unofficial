@@ -190,8 +190,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
 
    public void setGuiWrapper(CustomGuiWrapper guiWrapperIn) {
       guiWrapper = guiWrapperIn;
-      imageWidth = guiWrapperIn.getWidth();
-      imageHeight = guiWrapperIn.getHeight();
+      setImageSize(guiWrapperIn.getWidth(), guiWrapperIn.getHeight());
       background = new CustomGuiTexturedRect(this, (CustomGuiTexturedRectWrapper) guiWrapperIn.getBackgroundRect());
       if (guiWrapperIn.getSubGuiWrapper() != null) {
          if (subgui == null &&minecraft.player != null) {

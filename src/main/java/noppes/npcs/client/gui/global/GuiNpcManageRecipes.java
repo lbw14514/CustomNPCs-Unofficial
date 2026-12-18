@@ -60,10 +60,9 @@ public class GuiNpcManageRecipes
    private boolean wait = false;
 
    public GuiNpcManageRecipes(ContainerManageRecipes containerIn, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn, 176, 200);
       setBackground("inventorymenu.png");
       drawDefaultBackground = false;
-      imageHeight = 200;
       backGui = EnumGuiType.MainMenuGlobal;
 
       resetData();

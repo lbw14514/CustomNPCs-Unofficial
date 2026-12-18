@@ -81,16 +81,13 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
    protected Slot hoverSlot;
 
    public GuiNPCBankChest(ContainerNPCBank container, Inventory inv, Component ignoredTitle) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty());
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty(),
+            container.items.getContainerSize() > 0 ? 190 : 178, container.items.getContainerSize() > 0 ? 238 : 143);
       hoverIsGame = true;
       if (container.items.getContainerSize() > 0) {
          background = INVENTORY_ITEMS;
-         imageWidth = 190;
-         imageHeight = 238;
       } else {
          background = INVENTORY_EMPTY;
-         imageWidth = 178;
-         imageHeight = 143;
       }
       isMany = container.items.getContainerSize() > 45;
       if (isMany) { scrollMax = (int) (Math.max(0.0d, Math.ceil((double) container.items.getContainerSize() / 9.0d)) * 18.0d - 90.0d); }

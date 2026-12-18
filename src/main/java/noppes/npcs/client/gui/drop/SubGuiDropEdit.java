@@ -66,11 +66,9 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
     protected int slot;
 
     public SubGuiDropEdit(ContainerNPCDropSetup container, Inventory inv, Component ignoredTitle) {
-        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty());
+        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty(), 421, 217);
         setBackground("npcdrop.png");
         closeOnEsc = true;
-        imageWidth = 421;
-        imageHeight = 217;
 
         drop = container.inventoryDS;
         if (drop != null) { amount = new int[] { drop.getMinAmount(), drop.getMaxAmount() }; }

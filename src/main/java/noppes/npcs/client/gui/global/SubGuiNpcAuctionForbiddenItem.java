@@ -15,9 +15,7 @@ import javax.annotation.Nonnull;
 public class SubGuiNpcAuctionForbiddenItem extends GuiBasicContainer<ContainerAuctionForbiddenItem> {
 
     public SubGuiNpcAuctionForbiddenItem(ContainerAuctionForbiddenItem container, Inventory inv, Component ignoredTitle) {
-        super(container, inv, Component.empty());
-        imageWidth = 200;
-        imageHeight = 166;
+        super(container, inv, Component.empty(), 200, 166);
     }
 
     @Override

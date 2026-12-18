@@ -45,11 +45,9 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
     protected int maxRange = 10;
 
     public GuiBuilderTools(ContainerBuilderSettings cont, Inventory inv, Component titleIn) {
-        super(cont, inv, titleIn);
+        super(cont, inv, titleIn, 228, 216);
         setBackground("bgfilled.png");
         closeOnEsc = true;
-        imageWidth = 228;
-        imageHeight = 216;
 
         container = cont;
         builder = cont.builderData;

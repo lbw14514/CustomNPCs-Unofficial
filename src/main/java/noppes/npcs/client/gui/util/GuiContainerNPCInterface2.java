@@ -29,10 +29,17 @@ public abstract class GuiContainerNPCInterface2<T extends AbstractContainerMenu>
    }
 
    public GuiContainerNPCInterface2(EntityNPCInterface npc, T cont, Inventory inv, Component titleIn, int activeMenu) {
-      super(npc, cont, inv, titleIn);
+      this(npc, cont, inv, titleIn, activeMenu, 420, 166);
+   }
+
+   public GuiContainerNPCInterface2(EntityNPCInterface npc, T cont, Inventory inv, Component titleIn, int width, int height) {
+      this(npc, cont, inv, titleIn, -1, width, height);
+   }
+
+   public GuiContainerNPCInterface2(EntityNPCInterface npc, T cont, Inventory inv, Component titleIn, int activeMenu, int width, int height) {
+      super(npc, cont, inv, titleIn, width, height);
       drawDefaultBackground = false;
       menuYOffset = 0;
-      imageWidth = 420;
       menuTabs = new GuiNpcMenu(this, activeMenu, npc);
    }
 

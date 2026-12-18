@@ -67,10 +67,8 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
     protected boolean start;
 
     public SubGuiNPCManageDeal(ContainerNPCTraderSetup container, Inventory inv, Component titleIn) {
-        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
+        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, 380, 217);
         setBackground("npcdrop.png");
-        imageWidth = 380;
-        imageHeight = 217;
 
         for (int slotId = 0; slotId < 10; ++slotId) {
             slotPoses[slotId][0] = container.getSlot(slotId).x;

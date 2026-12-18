@@ -16,9 +16,8 @@ import javax.annotation.Nonnull;
 public class GuiEntityInventory extends GuiBasicContainer<ContainerEntityInventory> {
 
     public GuiEntityInventory(ContainerEntityInventory container, Inventory inv, Component titleIn) {
-        super(container, inv, titleIn);
+        super(container, inv, titleIn, 172, 166);
         setBackground("companioninv.png");
-        imageWidth = 172;
         inventoryLabelX = 167;
     }
 

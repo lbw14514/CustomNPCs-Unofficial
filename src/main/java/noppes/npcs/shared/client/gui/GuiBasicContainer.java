@@ -656,5 +656,16 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    public void drawNpc(@Nonnull GuiGraphicsExtractor graphics, Entity entity, int x, int y, float zoomed, int rotation, int vertical, int followCursor) {
       wrapper.drawNpc(graphics, entity, x, y, zoomed, rotation, vertical, followCursor, guiLeft, guiTop);
    }
-
+
+   // 26.1 imageWidth/imageHeight 是父类 final 构造参数 动态界面用反射同步父类字段
+   protected void setImageSize(int width, int height) {
+      try {
+         java.lang.reflect.Field w = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class.getDeclaredField("imageWidth");
+         w.setAccessible(true);
+         w.setInt(this, width);
+         java.lang.reflect.Field h = net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class.getDeclaredField("imageHeight");
+         h.setAccessible(true);
+         h.setInt(this, height);
+      } catch (Exception e) { throw new RuntimeException(e); }
+   }
 }

@@ -34,11 +34,9 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
     protected boolean wait = false;
 
     public GuiNPCDeadInventory(ContainerDead container, Inventory inv, Component ignoredTitle) {
-        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty());
+        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, Component.empty(), 177, container.size + 152);
         setBackground("largebg.png");
         drawDefaultBackground = false;
-        imageWidth = 177;
-        imageHeight = container.size + 152;
 
         menu = container;
         Packets.sendServer(new SPacketDeadLootsGet());

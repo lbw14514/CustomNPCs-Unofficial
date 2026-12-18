@@ -46,9 +46,8 @@ public class GuiNpcInv extends GuiContainerNPCInterface2<ContainerNPCInv>
    protected DropsTemplate temp;
 
    public GuiNpcInv(ContainerNPCInv containerIn, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn, 4);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn, 4, 420, 200);
       setBackground("npcinv.png");
-      imageHeight = 200;
 
       container = containerIn;
       displayNpc = Util.instance.copyToGUI(npc, player.level(), false);

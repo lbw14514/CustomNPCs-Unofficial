@@ -25,9 +25,8 @@ public class GuiNpcItemGiver extends GuiContainerNPCInterface2<ContainerNpcItemG
    protected final JobItemGiver role;
 
    public GuiNpcItemGiver(ContainerNpcItemGiver container, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, 176, 200);
       setBackground("npcitemgiver.png");
-      imageHeight = 200;
 
       backGui = EnumGuiType.MainMenuAdvanced;
       role = (JobItemGiver) npc.job;

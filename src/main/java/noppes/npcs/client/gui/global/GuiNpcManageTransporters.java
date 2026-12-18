@@ -51,9 +51,8 @@ public class GuiNpcManageTransporters extends GuiContainerNPCInterface2<Containe
     protected GuiCustomScrollNop locations;
 
     public GuiNpcManageTransporters(ContainerNPCTransports containerIn, Inventory inv, Component titleIn) {
-        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn);
+        super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), containerIn, inv, titleIn, 176, 200);
         setBackground("inventorymenu.png");
-        imageHeight = 200;
 
         backGui = EnumGuiType.MainMenuGlobal;
         container = containerIn;

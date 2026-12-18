@@ -39,9 +39,7 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
     private final String lock;
 
     public GuiCustomContainer(ContainerChestCustom container, Inventory inv, Component title) {
-        super(container, inv, title);
-        imageWidth = 176;
-        imageHeight = 116 + container.height;
+        super(container, inv, title, 176, 116 + container.height);
 
         isMany = container.customChest.getContainerSize() > 45;
         maxRows = (int) Math.ceil((double) container.customChest.getContainerSize() / 9.0d) - 5;

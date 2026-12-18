@@ -49,12 +49,12 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
    protected GuiLabel moneyL;
 
    public GuiNpcFollower(ContainerNPCFollowerHire container, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, 176,
+            ((RoleFollower) NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player).role).inventory.getContainerSize() > 0 ? 230 : 146);
       setBackground("follower.png");
 
       role = (RoleFollower) npc.role;
       // New from Unofficial (BetaZavr)
-      imageHeight = role.inventory.getContainerSize() > 0 ? 230 : 146;
       int i = 0;
       if (role.infiniteDays) { i = 4; }
       else {

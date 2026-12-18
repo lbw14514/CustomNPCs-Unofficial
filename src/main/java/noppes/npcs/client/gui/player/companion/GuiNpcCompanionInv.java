@@ -23,9 +23,7 @@ public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCom
    protected final RoleCompanion role;
 
    public GuiNpcCompanionInv(ContainerNPCCompanion container, Inventory inv, Component titleIn) {
-      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn);
-      imageWidth = 171;
-      imageHeight = 166;
+      super(NoppesUtilServer.getEditingNpc(Minecraft.getInstance().player), container, inv, titleIn, 171, 166);
 
       role = (RoleCompanion) npc.role;
    }
