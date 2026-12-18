@@ -495,7 +495,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       if (background != null) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         matrixStack.translate((float)guiLeft, (float) guiTop, 0.0F);
+         matrixStack.translate((float)guiLeft, (float) guiTop);
          LegacyRenderCompat.noop();
 
          //LogWriter.info("TEST: ["+imageWidth+"; "+imageHeight+"]; "+width+"; "+height+"] "+background);

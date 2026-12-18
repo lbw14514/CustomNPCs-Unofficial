@@ -46,7 +46,7 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
       LegacyRenderCompat.noop(0, resource);
-      matrixStack.translate(getX(), getY(), 0.0f);
+      matrixStack.translate(getX(), getY());
       float scale = (float) height / 20.0f;
       matrixStack.scale(1.0f, scale);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(hoverL ? 40 : 20), 11, 20, 256, 256);

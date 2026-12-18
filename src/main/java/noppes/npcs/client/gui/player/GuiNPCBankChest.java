@@ -345,7 +345,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // safe
       matrixStack.pushMatrix();
-      matrixStack.translate((float) u - 29.0f, (float) v + 14.0f, 0.0f);
+      matrixStack.translate((float) u - 29.0f, (float) v + 14.0f);
       matrixStack.scale(0.5f, 0.5f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(0), (float)(0), 70, 194, 256, 256);
       matrixStack.popMatrix();
@@ -361,7 +361,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          matrixStack.popMatrix();
          // bar
          matrixStack.pushMatrix();
-         matrixStack.translate(u + 181.5f, v + (isMany ? 14.5f + scrollBarY : 33.0f), 0.0f);
+         matrixStack.translate(u + 181.5f, v + (isMany ? 14.5f + scrollBarY : 33.0f));
          matrixStack.scale(0.5f, 0.5f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, -30, (float)(215), (float)(0), 20, 30, 256, 256); // up
          graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(215), (float)(30), 20, 31, 256, 256); // down
@@ -422,7 +422,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          }
          if (money > 0 || donat > 0) {
             matrixStack.pushMatrix();
-            matrixStack.translate(u + slot.x + 4, v + slot.y - (money > 0 && donat > 0 ? 27 : 22), 0.0f);
+            matrixStack.translate(u + slot.x + 4, v + slot.y - (money > 0 && donat > 0 ? 27 : 22));
             float s = 16.0f / 250.f;
             matrixStack.scale(s, s);
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
@@ -786,7 +786,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          // animation
          matrixStack.pushMatrix();
-         matrixStack.translate(getX(), getY(), 0);
+         matrixStack.translate(getX(), getY());
          matrixStack.scale(0.5f, 0.5f);
          // door
          if (isCeil) { drawDoor(graphics, listener.menu.ceil == ceil || isHovered); }
@@ -831,7 +831,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                matrixStack.translate(f1, -4.0d);
                graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(136), (float)(0), 20, 41, 256, 256);
                matrixStack.pushMatrix();
-               matrixStack.scale(2.0f * (float) d1, 1.0f, 1.0f);
+               matrixStack.scale(2.0f * (float) d1, 1.0f);
                graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, -6, 0, (float)(130), (float)(0), 6, 41, 256, 256);
                matrixStack.popMatrix();
             }

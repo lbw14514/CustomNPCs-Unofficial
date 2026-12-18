@@ -509,7 +509,7 @@ public class GuiConfigEntries extends GuiBasic
         h0 = (scrollHeight - 1) / 2;
         h1 = scrollHeight - h0;
         matrixStack.pushMatrix();
-        matrixStack.translate(guiLeft + width - 9.0f, guiTop + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
+        matrixStack.translate(guiLeft + width - 9.0f, guiTop + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f);
         LegacyRenderCompat.noop(color, color, color, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);

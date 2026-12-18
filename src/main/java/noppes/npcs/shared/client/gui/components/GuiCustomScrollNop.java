@@ -521,7 +521,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       h0 = (scrollHeight - 1) / 2;
       h1 = scrollHeight - h0;
       matrixStack.pushMatrix();
-      matrixStack.translate(x + width - 9.0f, y + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f, 0.0f);
+      matrixStack.translate(x + width - 9.0f, y + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f);
       LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
@@ -775,7 +775,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          }
          else {
             boolean hasStack = stacks != null && !stacks.isEmpty() && i < stacks.size();
-            matrixStack.translate(x + (hasStack ? -13.0f : 0.5f) + rd.tW, y + k - 1.5f + rd.tH, rd.tD);
+            matrixStack.translate(x + (hasStack ? -13.0f : 0.5f) + rd.tW, y + k - 1.5f + rd.tH);
             float scale = 12.0f / (float) (Math.max(rd.width, rd.height));
             float scaleX = scale;
             float scaleY = scale;

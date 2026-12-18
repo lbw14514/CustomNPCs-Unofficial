@@ -291,7 +291,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
          }
          if (renderStack != null && !renderStack.isEmpty()) {
             matrixStack.pushMatrix();
-            matrixStack.translate((float) getX() + (float) getWidth() / 2.0f - 8.0f, (float) getY() + (float) getHeight() / 2.0f - 8.0f, 30.0F);
+            matrixStack.translate((float) getX() + (float) getWidth() / 2.0f - 8.0f, (float) getY() + (float) getHeight() / 2.0f - 8.0f);
             graphics.fakeItem(renderStack, 0, 0);
             graphics.itemDecorations(mc.font, renderStack, 0, 0, null);
             matrixStack.popMatrix();

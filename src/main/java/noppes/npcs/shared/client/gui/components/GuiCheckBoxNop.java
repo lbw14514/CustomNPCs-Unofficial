@@ -52,7 +52,7 @@ public class GuiCheckBoxNop extends GuiButtonNop {
         LegacyRenderCompat.noop();
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        matrixStack.translate((float) getX(), (float) getY(), 0.0f);
+        matrixStack.translate((float) getX(), (float) getY());
         float s = (float) height / 20.0f;
         matrixStack.scale(s, s);
         graphics.blit(TEXTURE, 0, 0, isFocused() ? 20.0F : 0.0F, selected ? 20.0F : 0.0F, 20, 20, 64, 64);

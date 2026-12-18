@@ -98,7 +98,7 @@ public class GuiTextArea
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // background
       matrixStack.pushMatrix();
-      matrixStack.translate(getX() - 1, getY() - 1, 0.0f);
+      matrixStack.translate(getX() - 1, getY() - 1);
       if (isYDE) {
          matrixStack.scale(0.5f, 0.5f);
          graphics.fill(0, 0, width * 2 + 2, height * 2 + 2, 0xFFA0A0A0);

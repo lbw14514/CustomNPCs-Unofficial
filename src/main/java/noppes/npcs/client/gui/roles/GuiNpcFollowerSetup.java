@@ -132,7 +132,7 @@ public class GuiNpcFollowerSetup
       if (textField != null) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         matrixStack.translate(textField.getX() + textField.getWidth() + 14, textField.getY(), 0.0f);
+         matrixStack.translate(textField.getX() + textField.getWidth() + 14, textField.getY());
          float sc = 16.0f / 250.f;
          matrixStack.scale(sc, sc);
          graphics.blit(RenderPipelines.GUI_TEXTURED, role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);

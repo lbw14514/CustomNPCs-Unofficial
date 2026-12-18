@@ -389,7 +389,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       if (background != null) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         matrixStack.translate((float)guiLeft, (float)guiTop, 0.0F);
+         matrixStack.translate((float)guiLeft, (float)guiTop);
          matrixStack.scale(bgScale, bgScale);
          if (widthTexture != 0 && heightTexture != 0) {
             int maxRow = ValueUtil.correctInt((int) Math.ceil((float) imageHeight / (float) (heightTexture - 2 * borderTexture)), 2, 10);

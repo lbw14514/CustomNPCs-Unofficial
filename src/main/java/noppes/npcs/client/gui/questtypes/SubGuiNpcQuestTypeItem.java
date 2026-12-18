@@ -226,7 +226,7 @@ public class SubGuiNpcQuestTypeItem
       if (background != null) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);
+         matrixStack.translate((float) guiLeft, (float) guiTop);
          matrixStack.scale(bgScale, bgScale);
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth - 4, imageHeight, 256, 256);

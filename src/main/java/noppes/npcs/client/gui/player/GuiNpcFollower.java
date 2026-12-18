@@ -192,7 +192,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
          if (role.rates.containsKey(3) && role.rentalMoney > 0 && moneyL != null) {
             // icon
             matrixStack.pushMatrix();
-            matrixStack.translate(moneyL.getX() + moneyL.getWidth() - 3.0f, moneyL.getY() - 2.0f, 0.0f);
+            matrixStack.translate(moneyL.getX() + moneyL.getWidth() - 3.0f, moneyL.getY() - 2.0f);
             float sc = 16.0f / 250.f;
             matrixStack.scale(sc, sc);
             graphics.blit(RenderPipelines.GUI_TEXTURED, role.rentalIsDonat ? GuiBasic.DONAT : GuiBasic.MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
@@ -229,7 +229,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
       GuiButtonNop button = getButton(6);
       if (button != null) {
          matrixStack.pushMatrix();
-         matrixStack.translate(button.getX() + button.getWidth() - 12.0f, button.getY() + button.getHeight() + 2.0f, 0.0f);
+         matrixStack.translate(button.getX() + button.getWidth() - 12.0f, button.getY() + button.getHeight() + 2.0f);
          matrixStack.scale(0.5f, 0.5f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(98), (float)(48), 24, 24, 256, 256);
          matrixStack.popMatrix();

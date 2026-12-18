@@ -118,7 +118,7 @@ public class GuiLineNop extends AbstractWidget implements IComponentGui {
                     && mouseY < getY() + (isVertical ? height : (int) thickness);
             org.joml.Matrix3x2fStack matrixStack = graphics.pose();
             matrixStack.pushMatrix();
-            matrixStack.translate(getX(), getY(), 0.0f);
+            matrixStack.translate(getX(), getY());
             matrixStack.scale(scale, scale);
             graphics.fill(0, 0,
                     (int) ((isVertical ? thickness : width) / scale),

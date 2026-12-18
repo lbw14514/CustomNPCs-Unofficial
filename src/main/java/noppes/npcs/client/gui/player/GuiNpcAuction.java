@@ -131,7 +131,7 @@ public class GuiNpcAuction extends GuiBasic {
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        matrixStack.translate((float) guiLeft, (float) guiTop, 0.0F);
+        matrixStack.translate((float) guiLeft, (float) guiTop);
 
         matrixStack.scale(bgScale, bgScale);
 
@@ -162,7 +162,7 @@ public class GuiNpcAuction extends GuiBasic {
         if (label != null) {
             matrixStack.pushMatrix();
             float w = font.width(label.getMessage()) + 1.0f;
-            matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f, 0.0F);
+            matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f);
             matrixStack.scale(scale, scale);
             graphics.blit(RenderPipelines.GUI_TEXTURED, MONEY, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popMatrix();
@@ -171,7 +171,7 @@ public class GuiNpcAuction extends GuiBasic {
         if (label != null) {
             matrixStack.pushMatrix();
             float w = font.width(label.getMessage()) + 1.0f;
-            matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f, 0.0F);
+            matrixStack.translate((float) label.getX() + w, (float) guiTop + imageHeight - 14.5f);
             matrixStack.scale(scale, scale);
             graphics.blit(RenderPipelines.GUI_TEXTURED, DONAT, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popMatrix();

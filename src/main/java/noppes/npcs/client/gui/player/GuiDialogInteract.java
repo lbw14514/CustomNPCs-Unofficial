@@ -256,7 +256,7 @@ public class GuiDialogInteract
       if (guiSettings.windowTexture != null) {
          matrixStack.pushMatrix();
          matrixStack.translate(guiSettings.guiLeft, 0.0f);
-         matrixStack.scale((float) guiSettings.dialogWidth / 256.0f, height / 256.0f, 1.0f);
+         matrixStack.scale((float) guiSettings.dialogWidth / 256.0f, height / 256.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, guiSettings.windowTexture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
          matrixStack.popMatrix();
       }

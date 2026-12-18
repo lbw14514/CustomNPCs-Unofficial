@@ -58,7 +58,7 @@ public class OverlayTexturedRectComponent implements IOverlayRenderComponent {
       }
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      matrixStack.translate(xPos, yPos, (float) id * 0.01F);
+      matrixStack.translate(xPos, yPos);
       matrixStack.scale(scale, scale);
       if (layerColor[3] != 0) { LegacyRenderCompat.noop(layerColor[0], layerColor[1], layerColor[2], layerColor[3]); }
       Identifier resLoc = Identifier.tryParse(texture);

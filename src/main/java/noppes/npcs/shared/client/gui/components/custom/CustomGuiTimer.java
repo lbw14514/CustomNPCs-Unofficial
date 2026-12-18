@@ -59,8 +59,8 @@ public class CustomGuiTimer extends GuiLabel implements IComponentCustomGui {
         if (!visible) { return; }
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        matrixStack.translate(0.0F, 0.0F, (float)id * 0.01F);
-        matrixStack.scale(component.getScale(), component.getScale(), 0.0F);
+        matrixStack.translate(0.0F, 0.0F);
+        matrixStack.scale(component.getScale(), component.getScale());
         int x = (int) (getX() / component.getScale());
         int y = (int) (getY() / component.getScale());
         int r = (int) ((getX() + width) / component.getScale());

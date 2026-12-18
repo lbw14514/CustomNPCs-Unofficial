@@ -65,7 +65,7 @@ public class CustomGuiButtonList extends CustomGuiButton {
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       super.renderWidget(graphics, mouseX, mouseY, partialTicks);
       matrixStack.pushMatrix();
-      matrixStack.translate((float)getX(), (float)getY(), (float) id * 0.01F);
+      matrixStack.translate((float)getX(), (float)getY());
       isRight = mouseX >= getX() + width / 2;
       left.textureY = leftWrapper.getTextureY() + getYImage(isHovered && !isRight) * leftWrapper.getHeight();
       left.extractRenderState(graphics,  - getX(), mouseY - getY(), partialTicks);

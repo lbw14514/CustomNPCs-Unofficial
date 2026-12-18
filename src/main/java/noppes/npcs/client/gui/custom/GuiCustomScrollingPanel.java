@@ -75,7 +75,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
          button.setY(1 + scrollPercentage * scrollMaxHeight / 100);
          button.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          setScrollAmount(scrollPercentage * (maxSize - comps.height) / 100);
-         matrixStack.translate(0.0F, (float)(-comps.scrollAmount), 0.0F);
+         matrixStack.translate(0.0F, (float)(-comps.scrollAmount));
          for (ICustomGuiComponent component : comps.getComponents()) {
             if (comps.isVisible(component)) {
                if (components.get(component.getId()) instanceof Renderable renderable) { renderable.extractRenderState(graphics, mouseX, mouseY + comps.scrollAmount, partialTicks); }

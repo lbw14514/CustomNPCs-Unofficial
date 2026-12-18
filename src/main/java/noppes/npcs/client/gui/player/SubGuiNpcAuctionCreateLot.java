@@ -299,7 +299,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             prise.setHoverTexts(Component.translatable("auction.hover.buyout", 0, currency));
             // currency
             matrixStack.pushMatrix();
-            matrixStack.translate(prise.getX() + prise.getWidth() + 12, prise.getY() + 1, 0);
+            matrixStack.translate(prise.getX() + prise.getWidth() + 12, prise.getY() + 1);
             graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
             matrixStack.pushMatrix();
             LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
@@ -317,7 +317,7 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
         matrixStack.pushMatrix();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-        matrixStack.translate(font.width(currency), -1.5f, 0.0f);
+        matrixStack.translate(font.width(currency), -1.5f);
         float scale = 12.0f / 256.0f;
         matrixStack.scale(scale, scale);
         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);

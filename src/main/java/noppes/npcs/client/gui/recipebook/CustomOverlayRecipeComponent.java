@@ -207,7 +207,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             // items
             org.joml.Matrix3x2fStack matrixStack = graphics.pose();
             matrixStack.pushMatrix();
-            matrixStack.translate(getX() + 2, getY() + 2, 150.0D);
+            matrixStack.translate(getX() + 2, getY() + 2);
             for(OverlayRecipeButton.Pos recipeButtonPos : ingredientPos) {
                 if (recipeButtonPos.ingredients.length > 0) {
                     matrixStack.pushMatrix();

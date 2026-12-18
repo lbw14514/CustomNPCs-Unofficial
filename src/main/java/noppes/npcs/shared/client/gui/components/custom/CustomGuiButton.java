@@ -80,7 +80,7 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      matrixStack.translate((float)getX(), (float)getY(), (float) id * 0.01F);
+      matrixStack.translate((float)getX(), (float)getY());
       int i;
       if (component.getTexture().equals("textures/gui/widgets.png")) { i = !active ? 0 : (isHovered ? 2 : 1); }
       else { i = isHovered ? 1 : 0; }

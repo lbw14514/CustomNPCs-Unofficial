@@ -41,7 +41,7 @@ public class CustomGuiTextArea extends GuiTextArea implements IComponentCustomGu
       if (height <= 0) { height = 10; }
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      matrixStack.translate(0.0F, 0.0F, (float)id * 0.01F);
+      matrixStack.translate(0.0F, 0.0F);
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       matrixStack.popMatrix();
       if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {

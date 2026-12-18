@@ -1031,7 +1031,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                float s = 0.666666f * sc;
                // slots
                matrixStack.pushMatrix();
-               matrixStack.translate(getX() + width - 2 - mw * sc, getY() + height - 2.0f - 16.0f * sc, 0.0f);
+               matrixStack.translate(getX() + width - 2 - mw * sc, getY() + height - 2.0f - 16.0f * sc);
                matrixStack.scale(s, s);
                for (int i = 0; i < size; i++) {
                   graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, i * 24, 0, (float)(0), (float)(0), 24, 24, 256, 256);
@@ -1183,7 +1183,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
          matrixStack.pushMatrix();
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         matrixStack.translate(getX(), getY(), 0.0f);
+         matrixStack.translate(getX(), getY());
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 0, 0, (float)(0), (float)(txrY + stateL), 19, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, width - 20, 0, (float)(256 - 19), (float)(txrY + stateR), 19, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 19, 0, (float)(19), (float)(txrY + state), wl, 20, 256, 256);

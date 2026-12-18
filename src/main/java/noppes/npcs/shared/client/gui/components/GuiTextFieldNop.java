@@ -282,7 +282,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (customFont != null) {
          matrixStack.pushMatrix();
-         matrixStack.translate(getX(), getY(), 0.0f);
+         matrixStack.translate(getX(), getY());
          matrixStack.scale(0.5f, 0.5f);
          if (bordered) {
             color = (isFocused() ? (new Color(0xFFFFFF).getRGB() & 0xFFFFFF) :

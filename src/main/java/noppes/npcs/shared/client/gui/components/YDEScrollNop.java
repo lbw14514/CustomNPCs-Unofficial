@@ -121,7 +121,7 @@ public class YDEScrollNop extends GuiBasic
             graphics.verticalLine(w, 0, h, color);
             if (tabHeight > 0) {
                 w -= 4;
-                matrixStack.translate(2.5f, (tabHeight - 4) * 2.0f + 0.5f, 0.0f);
+                matrixStack.translate(2.5f, (tabHeight - 4) * 2.0f + 0.5f);
                 graphics.horizontalLine(0, w, 0, color);
                 graphics.horizontalLine(0, w, 4, color);
             }

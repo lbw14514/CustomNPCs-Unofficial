@@ -51,7 +51,7 @@ public class OverlayLabelComponent implements IOverlayRenderComponent {
       }
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      matrixStack.translate(xPos, yPos, (float) id * 0.01F);
+      matrixStack.translate(xPos, yPos);
       matrixStack.scale(scale, scale);
       graphics.text(minecraft.font, text, 0, 0, color);
       matrixStack.popMatrix();

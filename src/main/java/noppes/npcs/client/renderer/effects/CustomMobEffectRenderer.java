@@ -50,7 +50,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
         if (!isLoad) { load(); }
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        matrixStack.translate((float) x, (float) y + 7.0f, 0.0f);
+        matrixStack.translate((float) x, (float) y + 7.0f);
         matrixStack.scale(0.0703125f, 0.0703125f);
         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
         matrixStack.popMatrix();
@@ -63,7 +63,7 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
         graphics.setColor(1.0F, 1.0F, 1.0F, alpha);
-        matrixStack.translate((float) x + 3.0f, (float) y + 3.0f, 0.0f);
+        matrixStack.translate((float) x + 3.0f, (float) y + 3.0f);
         matrixStack.scale(0.0703125f, 0.0703125f);
         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
