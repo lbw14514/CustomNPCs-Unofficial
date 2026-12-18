@@ -43,14 +43,14 @@ public class ItemSoulstoneEmpty extends Item {
             if (name == null) { name = "generic"; }
             stone.addTagElement("Name", StringTag.valueOf(name));
             if (entity instanceof EntityNPCInterface npc) {
-               stone.addTagElement("DisplayName", StringTag.valueOf(Component.Serializer.toJson(entity.getName())));
+               stone.addTagElement("DisplayName", StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(entity.getName())));
                if (npc.role.getEnumType() == RoleType.COMPANION) {
                   RoleCompanion role = (RoleCompanion) npc.role;
                   stone.addTagElement("ExtraText", StringTag.valueOf("companion.stage,: ," + role.stage.name));
                }
             }
             else if (entity.hasCustomName() && entity.getCustomName() != null) {
-               stone.addTagElement("DisplayName", StringTag.valueOf(Component.Serializer.toJson(entity.getCustomName())));
+               stone.addTagElement("DisplayName", StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(entity.getCustomName())));
             }
             NoppesUtilServer.givePlayerItem(player, player, stone);
             if (!player.isCreative()) {

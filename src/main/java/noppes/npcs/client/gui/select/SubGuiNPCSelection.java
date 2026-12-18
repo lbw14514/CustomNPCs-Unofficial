@@ -100,7 +100,7 @@ public class SubGuiNPCSelection
         for (int i = 0; i < nbtList.size(); ++i) {
             CompoundTag nbt = nbtList.getCompoundOrEmpty(i);
             int id = nbt.getIntOr("Id", 0);
-            MutableComponent name = Component.Serializer.fromJson(nbt.getStringOr("Name", ""));
+            MutableComponent name = noppes.npcs.util.ComponentJson.fromJson(nbt.getStringOr("Name", ""));
             if (name == null) { name = Component.literal("not_name"); }
             ChatFormatting type = switch (nbt.getIntOr("Type", 0)) {
                 case 1 -> ChatFormatting.GREEN; // friendly

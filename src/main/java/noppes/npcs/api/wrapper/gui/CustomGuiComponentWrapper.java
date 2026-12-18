@@ -164,7 +164,7 @@ public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
       nbt.putIntArray("size", new int[]{ width, height });
       if (hoverText != null) {
          ListTag list = new ListTag();
-         for (Component component : hoverText) { list.add(StringTag.valueOf(Component.Serializer.toJson(component))); }
+         for (Component component : hoverText) { list.add(StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(component))); }
          if (!list.isEmpty()) { nbt.put("hover", list); }
       }
       nbt.putInt("type", getType());
@@ -181,7 +181,7 @@ public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
       hoverText.clear();
       if (nbt.contains("hover")) {
          ListTag list = nbt.getListOrEmpty("hover");
-         for (int i = 0; i < list.size(); ++i) { hoverText.add(Component.Serializer.fromJson(list.getStringOr(i, ""))); }
+         for (int i = 0; i < list.size(); ++i) { hoverText.add(noppes.npcs.util.ComponentJson.fromJson(list.getStringOr(i, ""))); }
       }
       return this;
    }

@@ -960,7 +960,7 @@ public class ScriptController {
       nbtC.putString("NbtIo", "Java.type(\"net.minecraft.nbt.NbtIo\")");
       nbtC.putString("ParticleTypes", "Java.type(\"net.minecraft.core.particles.ParticleTypes\")");
 
-      nbtC.putString("Serializer", "Java.type(\"net.minecraft.network.chat.Component.Serializer\")");
+      nbtC.putString("Serializer", "Java.type(\"noppes.npcs.util.ComponentJson\")");
       nbtC.putString("Component", "Java.type(\"net.minecraft.network.chat.Component\")");
       nbtC.putString("Style", "Java.type(\"net.minecraft.network.chat.Style\")");
       nbtC.putString("ClickEvent", "Java.type(\"net.minecraft.network.chat.ClickEvent\")");

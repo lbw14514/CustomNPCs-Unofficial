@@ -1367,7 +1367,7 @@ public class Util implements IMethods {
     }
 
     public String getOldFormattedText(Component component) {
-        return parseJson(gson.fromJson(Component.Serializer.toJson(component), JsonElement.class).getAsJsonObject());
+        return parseJson(gson.fromJson(noppes.npcs.util.ComponentJson.toJson(component), JsonElement.class).getAsJsonObject());
     }
 
     private String parseJson(JsonObject js) {

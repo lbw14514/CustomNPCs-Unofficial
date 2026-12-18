@@ -17,7 +17,7 @@ public class ComponentWrapper implements IComponent {
         MutableComponent component;
         if (text == null || text.isEmpty()) { component = Component.empty(); }
         else {
-            try { component = Component.Serializer.fromJson(text); }
+            try { component = noppes.npcs.util.ComponentJson.fromJson(text); }
             catch (Exception e) {
                 component = Component.translatable(text);
                 if (component.getString().equals(text)) { component = Component.literal(text); }
@@ -68,6 +68,6 @@ public class ComponentWrapper implements IComponent {
     public String getFormattedText() { return Util.instance.getOldFormattedText(component); }
 
     @Override
-    public String toJson() { return Component.Serializer.toJson(component); }
+    public String toJson() { return noppes.npcs.util.ComponentJson.toJson(component); }
 
 }

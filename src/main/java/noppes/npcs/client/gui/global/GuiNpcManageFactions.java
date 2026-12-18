@@ -212,7 +212,7 @@ public class GuiNpcManageFactions
             break;
          } // select frend factions
          case 8: {
-            setSubGui(new GuiTextAreaScreen(0, Component.Serializer.toJson(faction.description)));
+            setSubGui(new GuiTextAreaScreen(0, noppes.npcs.util.ComponentJson.toJson(faction.description)));
             break;
          } // description set
          case 9: {
@@ -385,7 +385,7 @@ public class GuiNpcManageFactions
          init();
       }
       if (subgui instanceof GuiTextAreaScreen gui) {
-         faction.description = Component.Serializer.fromJson(gui.text);
+         faction.description = noppes.npcs.util.ComponentJson.fromJson(gui.text);
       }
       else if (subgui instanceof SubGuiColorSelector gui) {
          faction.color = gui.color;

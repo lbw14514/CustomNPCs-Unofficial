@@ -12,7 +12,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Component.Serializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobType;
@@ -357,9 +356,9 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
          for (String string : lore) {
             String s = string;
             try {
-               Serializer.fromJson(s);
+               noppes.npcs.util.ComponentJson.fromJson(s);
             } catch (JsonParseException var9) {
-               s = Serializer.toJson(Component.translatable(s));
+               s = noppes.npcs.util.ComponentJson.toJson(Component.translatable(s));
             }
             tagList.add(StringTag.valueOf(s));
          }

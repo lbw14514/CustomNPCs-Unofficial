@@ -38,7 +38,7 @@ public class ItemSoulstoneFilled extends Item {
             String key = compound.getStringOr("DisplayName", "");
             MutableComponent displayName = Component.empty();
             try {
-               MutableComponent preName = Component.Serializer.fromJson(key);
+               MutableComponent preName = noppes.npcs.util.ComponentJson.fromJson(key);
                if (preName != null) {
                   preName.withStyle(ChatFormatting.BLUE);
                   displayName.append(preName);

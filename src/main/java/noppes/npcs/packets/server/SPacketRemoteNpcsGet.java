@@ -81,7 +81,7 @@ public class SPacketRemoteNpcsGet extends PacketServerBasic {
                else if (entity instanceof Animal) { nbt.putInt("Type", 3); }
             }
             else { nbt.putInt("Type", 0); }
-            nbt.putString("Name", Component.Serializer.toJson(entity.getName()));
+            nbt.putString("Name", noppes.npcs.util.ComponentJson.toJson(entity.getName()));
             nbt.putString("Class", entity.getClass().getSimpleName());
             ListTag posList = new ListTag();
             posList.add(DoubleTag.valueOf(entity.getX()));

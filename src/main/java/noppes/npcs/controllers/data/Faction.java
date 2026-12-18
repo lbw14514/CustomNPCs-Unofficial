@@ -60,7 +60,7 @@ public class Faction implements IFaction {
       // New from Unofficial (BetaZavr)
       frendFactions.addAll(NBTTags.getIntegerSet(compound.getListOrEmpty("FrendFactions")));
       if (compound.contains("Flag")) { setFlag(compound.getStringOr("Flag", "")); }
-      if (compound.contains("Description")) { description = Component.Serializer.fromJson(compound.getStringOr("Description", "")); }
+      if (compound.contains("Description")) { description = noppes.npcs.util.ComponentJson.fromJson(compound.getStringOr("Description", "")); }
    }
 
    @Override
@@ -80,7 +80,7 @@ public class Faction implements IFaction {
 
       // New from Unofficial (BetaZavr)
       compound.putString("Flag", flag != null ? flag.toString() : "");
-      compound.putString("Description", Component.Serializer.toJson(description));
+      compound.putString("Description", noppes.npcs.util.ComponentJson.toJson(description));
       compound.put("FrendFactions", NBTTags.nbtIntegerCollection(frendFactions));
       return compound;
    }

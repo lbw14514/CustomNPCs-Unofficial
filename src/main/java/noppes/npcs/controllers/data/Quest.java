@@ -575,7 +575,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
             if (chance != 100.0d) {
                CompoundTag compound = stack.getOrCreateTagElement("display");
                ListTag tagList = compound.getListOrEmpty("Lore");
-               tagList.add(StringTag.valueOf(Component.Serializer.toJson(
+               tagList.add(StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(
                        Component.translatable("inv.dropChance").append(": " + (Math.round(chance * 10.0d) / 10.0d) + "%"))));
                compound.put("Lore", tagList);
             }
