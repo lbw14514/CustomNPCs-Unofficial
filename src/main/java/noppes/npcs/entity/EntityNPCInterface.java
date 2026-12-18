@@ -363,7 +363,7 @@ public abstract class EntityNPCInterface
    public boolean dismountsUnderwater() { return false; }
 
    @Override
-   public boolean doHurtTarget(@Nonnull Entity entity) {
+   public boolean doHurtTarget(@Nonnull ServerLevel level, @Nonnull Entity entity) {
       if (animateAi != null && !isClientSide()) {
          return animateAi.playAttackEntityCustomAnimation(entity);
       }
@@ -425,9 +425,9 @@ public abstract class EntityNPCInterface
    }
 
    @Override
-   protected float tickHeadTurn(float targetYaw, float movementSpeed) {
-      if (!isAlive()) { return 0.0F; }
-      super.tickHeadTurn(targetYaw); return 0.0F;
+   protected void tickHeadTurn(float targetYaw) {
+      if (!isAlive()) { super.tickHeadTurn(targetYaw); return; }
+      super.tickHeadTurn(targetYaw);
    }
 
    @Override
@@ -797,8 +797,8 @@ public abstract class EntityNPCInterface
    }
 
    @Override
-   protected void actuallyHurt(@Nonnull DamageSource damageSrc, float damageAmount) {
-      super.actuallyHurt(damageSrc, damageAmount);
+   protected void actuallyHurt(@Nonnull ServerLevel level, @Nonnull DamageSource damageSrc, float damageAmount) {
+      super.actuallyHurt(level, damageSrc, damageAmount);
       combatHandler.damage(damageSrc, damageAmount);
    }
 
@@ -1046,7 +1046,7 @@ public abstract class EntityNPCInterface
       if (ais.movementType == 2) { return isInWater() ? 10.0F : 0.0F; }
       else {
          float weight = (float)level().getLightEmission(pos) - 0.5F;
-         if (level().getBlockState(pos).isSolidRender(level(), pos)) { weight += 10.0F; }
+         if (level().getBlockState(pos).isSolidRender()) { weight += 10.0F; }
          return weight;
       }
    }
@@ -1093,7 +1093,7 @@ public abstract class EntityNPCInterface
       if (line != null) {
          if (line.getShowText() && !line.getText().isEmpty()) {
             ServerChatEvent event = new ServerChatEvent(getFakeChatPlayer(), line.getText(), Component.translatable(line.getText().replace("%", "%%")));
-            if (CustomNpcs.NpcSpeachTriggersChatEvent && (NeoForge.EVENT_BUS.post(event) || event.getMessage() == null)) { return; }
+            if (CustomNpcs.NpcSpeachTriggersChatEvent) { NeoForge.EVENT_BUS.post(event); if (event.isCanceled() || event.getMessage() == null) { return; } }
             line.setText(event.getMessage().getString().replace("%%", "%"));
          }
          List<Player> inRange = level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(20.0D, 20.0D, 20.0D));
@@ -1255,7 +1255,7 @@ public abstract class EntityNPCInterface
                }
             }
          }
-         if (!isTransfer) { moveTo(x, y, z, getYRot(), getXRot()); }
+         if (!isTransfer) { snapTo(x, y, z, getYRot(), getXRot()); }
       }
       killedTime = 0L;
       clearFire();
@@ -1305,9 +1305,6 @@ public abstract class EntityNPCInterface
          }
       }
    }
-
-   @Override
-   public void handleInsidePortal(@Nonnull BlockPos pos) { }
 
    public void cloakUpdate() {
       prevChasingPosX = chasingPosX;
@@ -1364,25 +1361,10 @@ public abstract class EntityNPCInterface
    }
 
    @Override
-   public @Nonnull Iterable<ItemStack> getArmorSlots() {
-      ArrayList<ItemStack> list = new ArrayList<>();
-      for(int i = 0; i < 4; ++i) { list.add(ItemStackWrapper.MCItem(inventory.armor.get(3 - i))); }
-      return list;
-   }
+   protected void dropCustomDeathLoot(@Nonnull ServerLevel level, @Nonnull DamageSource source, boolean recentlyHitIn) { }
 
    @Override
-   public @Nonnull Iterable<ItemStack> getAllSlots() {
-      ArrayList<ItemStack> list = new ArrayList<>();
-      list.add(ItemStackWrapper.MCItem(inventory.weapons.get(0)));
-      list.add(ItemStackWrapper.MCItem(inventory.weapons.get(2)));
-      return list;
-   }
-
-   @Override
-   protected void dropCustomDeathLoot(@Nonnull DamageSource source, int looting, boolean recentlyHitIn) { }
-
-   @Override
-   protected void dropFromLootTable(@Nonnull DamageSource damageSourceIn, boolean attackedRecently) { }
+   protected void dropFromLootTable(@Nonnull ServerLevel level, @Nonnull DamageSource damageSourceIn, boolean attackedRecently) { }
 
    @Override
    public void die(@Nonnull DamageSource damagesource) {
@@ -1414,7 +1396,6 @@ public abstract class EntityNPCInterface
                }
                ItemStack held = !e.getMainHandItem().isEmpty() ? e.getMainHandItem() : e.getOffhandItem();
                if (held.isEnchanted()) {
-                  enchLv += EnchantmentHelper.getMobLooting(e);
                   j++;
                }
             }
@@ -1717,7 +1698,7 @@ public abstract class EntityNPCInterface
    public boolean fireImmune() { return stats.immuneToFire; }
 
    @Override
-   public boolean causeFallDamage(float distance, float modifier, @Nonnull DamageSource source) {
+   public boolean causeFallDamage(double distance, float modifier, @Nonnull DamageSource source) {
       return !stats.noFallDamage && super.causeFallDamage(distance, modifier, source);
    }
 
@@ -1728,11 +1709,11 @@ public abstract class EntityNPCInterface
 
    @Override
    public boolean canCollideWith(@Nonnull Entity entity) {
-      return canBeCollidedWith() && ais.canBeCollide && super.canCollideWith(entity);
+      return canBeCollidedWith(entity) && ais.canBeCollide && super.canCollideWith(entity);
    }
 
    @Override
-   public boolean canBeCollidedWith() { return !isKilled() && display.getHitboxState() == 2; }
+   public boolean canBeCollidedWith(@org.jspecify.annotations.Nullable Entity other) { return !isKilled() && display.getHitboxState() == 2; }
 
    @Override
    protected void pushEntities() {
@@ -1752,9 +1733,6 @@ public abstract class EntityNPCInterface
    public String getJobData() { return entityData.get(RoleData); }
 
    public void setJobData(String s) { entityData.set(RoleData, s); }
-
-   @Override
-   public @Nonnull Level getCommandSenderWorld() { return level(); }
 
    @Override
    public boolean isInvisibleTo(@Nonnull Player player) { return display.getVisible() == 1 && player.getMainHandItem().getItem() != CustomItems.wand && !display.getAvailability().hasOptions(); }
@@ -1803,25 +1781,6 @@ public abstract class EntityNPCInterface
    }
 
    @Override
-   public boolean isAlliedTo(@org.jspecify.annotations.Nullable Entity entity) {
-      if (!isClientSide()) {
-         if (entity instanceof Player && getFaction().isFriendlyToPlayer((Player)entity)) { return true; }
-         if (entity == getOwner()) { return true; }
-         if (entity instanceof EntityNPCInterface && ((EntityNPCInterface)entity).faction.id == faction.id) { return true; }
-      }
-      return super.isAlliedTo(entity);
-   }
-
-   @SuppressWarnings("unchecked")
-   public void setDataWatcher(SynchedEntityData entityData) {
-      List<DataValue<?>> list = new ArrayList<>();
-      for (DataItem<Object> entry : ((ISynchedEntityData) entityData).cnpcs$getAll()) {
-         if (entry.getValue() instanceof DataValue) { list.add((DataValue<Object>) entry.getValue()); }
-      }
-      entityData.assignValues(list);
-   }
-
-   @Override
    public void travel(@Nonnull Vec3 travelVector) {
       BlockPos pos = blockPosition();
       if (isAlive() && isVehicle() && ais.mountControl && getControllingPassenger() != null) {
@@ -1857,9 +1816,6 @@ public abstract class EntityNPCInterface
    }
 
    @Override
-   public boolean canBeLeashed(@Nonnull Player player) { return false; }
-
-   @Override
    public boolean isLeashed() { return false; }
 
    public boolean nearPosition(BlockPos pos) {
@@ -1884,7 +1840,7 @@ public abstract class EntityNPCInterface
                else { check = pos.offset(j * facing.getStepX(), 0, i); }
                check = calculateTopPos(check);
                if (!level().getBlockState(check).isSolidRender() && !level().getBlockState(check.above()).isSolidRender()) {
-                  moveTo(check.getX() + 0.5D, check.getY(), check.getZ() + 0.5D, getYRot(), getXRot());
+                  snapTo(check.getX() + 0.5D, check.getY(), check.getZ() + 0.5D, getYRot(), getXRot());
                   getNavigation().stop();
                   break;
                }
