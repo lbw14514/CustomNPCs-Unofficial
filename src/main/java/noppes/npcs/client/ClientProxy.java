@@ -1,5 +1,9 @@
 package noppes.npcs.client;
 
+import noppes.npcs.CustomNpcs;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
@@ -123,7 +127,7 @@ import noppes.npcs.util.ValueUtil;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-@net.neoforged.fml.common.EventBusSubscriber(modid = CustomNPCs.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = CustomNPCs.MODID, value = Dist.CLIENT)
 public class ClientProxy extends CommonProxy {
 
    private static final PlayerData playerData = new PlayerData();
@@ -179,26 +183,7 @@ public class ClientProxy extends CommonProxy {
          Optional<? extends ModContainer> cont = ModList.get().getModContainerById(CustomNpcs.MODID);
          cont.ifPresent(modContainer -> modContainer.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, CustomNpcsGuiFactory.FACTORY));
 
-         for (ICustomElement element : CustomItems.customitems) {
-            if (element instanceof CustomShield shield) {
-               ItemProperties.register(shield, Identifier.parse("blocking"),
-                       (stack, level, entity, option) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
-            }
-            else if (element instanceof CustomBow bow) {
-               ItemProperties.register(bow, Identifier.parse("pull"),
-                       (stack, level, entity, option) -> entity == null || entity.getUseItem() != stack ? 0.0F : (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / bow.getSpeed());
-               ItemProperties.register(bow, Identifier.parse("pulling"),
-                       (stack, level, entity, option) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
-            }
-            else if (element instanceof CustomFishingRod fishingRod) {
-               ItemProperties.register(fishingRod, Identifier.parse("cast"), (stack, level, entity, option) -> {
-                  if (entity == null) { return 0.0F; }
-                  boolean isMainStack = entity.getMainHandItem() == stack;
-                  boolean isOffStack = !isMainStack && entity.getOffhandItem() == stack;
-                  return (isMainStack || isOffStack) && entity instanceof Player player && player.fishing != null ? 1.0F : 0.0F;
-               });
-            }
-         }
+         // 26.1 ItemProperties 已移除 弓与盾的拉弓/格挡模型属性待按 26.1 物品模型体系重写
          CustomNpcsLangPack.load();
       });
    }
