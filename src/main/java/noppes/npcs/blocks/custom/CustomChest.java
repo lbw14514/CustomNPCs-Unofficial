@@ -156,7 +156,7 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
                 (containerId, playerInventory, playerEntity) -> new ContainerChestCustom(containerId, playerInventory, chest),
                 chest.getDisplayName()
         );
-        net.minecraftforge.network.NetworkHooks.openScreen(serverPlayer, menuProvider, pos);
+        net.neoforged.neoforge.network.NetworkHooks.openScreen(serverPlayer, menuProvider, pos);
 
         return InteractionResult.CONSUME;
     }

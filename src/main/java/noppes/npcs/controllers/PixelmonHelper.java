@@ -11,7 +11,7 @@ import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.eventbus.EventBus;
+import net.neoforged.bus.EventBus;
 import net.neoforged.fml.ModList;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.shared.client.gui.util.NoppesStringUtils;

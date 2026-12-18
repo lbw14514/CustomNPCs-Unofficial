@@ -1,6 +1,6 @@
 package noppes.npcs.mixin.minecraftforge.client.gui.widget;
 
-import net.minecraftforge.client.gui.widget.ScrollPanel;
+import net.neoforged.neoforge.client.gui.widget.ScrollPanel;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

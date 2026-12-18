@@ -4,7 +4,7 @@ import java.util.function.Consumer;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.client.CustomTileEntityItemStackRenderer;
 

@@ -1,6 +1,6 @@
 package noppes.npcs.config;
 
-import net.minecraftforge.client.ConfigScreenHandler;
+import net.neoforged.neoforge.client.ConfigScreenHandler;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.config.CustomNpcsConfigGui;
 

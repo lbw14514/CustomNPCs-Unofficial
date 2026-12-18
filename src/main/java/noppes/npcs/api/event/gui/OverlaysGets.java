@@ -1,7 +1,7 @@
 package noppes.npcs.api.event.gui;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraftforge.client.gui.overlay.NamedGuiOverlay;
+import net.neoforged.neoforge.client.gui.overlay.NamedGuiOverlay;
 import net.neoforged.bus.api.ICancellableEvent;
 import net.neoforged.bus.api.Event;
 import noppes.npcs.api.interfaces.IgnoreForAPI;

@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import noppes.npcs.client.renderer.items.BlockCustomPortalItemRenderer;
 import noppes.npcs.items.ItemNpcBlock;
 import org.jetbrains.annotations.NotNull;

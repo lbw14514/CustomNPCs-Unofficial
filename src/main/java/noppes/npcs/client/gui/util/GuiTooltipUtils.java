@@ -18,9 +18,9 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.ForgeHooksClient;
-import net.minecraftforge.client.event.RenderTooltipEvent.Color;
-import net.minecraftforge.client.event.RenderTooltipEvent.Pre;
+import net.neoforged.neoforge.client.ForgeHooksClient;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent.Color;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent.Pre;
 import noppes.npcs.mixin.client.gui.screens.inventory.tooltip.IClientTextTooltipMixin;
 import org.joml.Vector2ic;
 

@@ -1,6 +1,6 @@
 package noppes.npcs.api.mixin.client.model.obj;
 
-import net.minecraftforge.client.model.obj.ObjModel;
+import net.neoforged.neoforge.client.model.obj.ObjModel;
 import org.joml.Vector3f;
 
 import java.util.List;

@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ARGB;
-import net.minecraftforge.client.model.obj.ObjModel;
+import net.neoforged.neoforge.client.model.obj.ObjModel;
 import noppes.npcs.api.mixin.client.model.obj.IObjModelMixin;
 import org.apache.commons.lang3.tuple.Pair;
 import org.joml.Vector3f;

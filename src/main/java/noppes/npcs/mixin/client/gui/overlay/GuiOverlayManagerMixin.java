@@ -1,8 +1,8 @@
 package noppes.npcs.mixin.client.gui.overlay;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraftforge.client.gui.overlay.GuiOverlayManager;
-import net.minecraftforge.client.gui.overlay.NamedGuiOverlay;
+import net.neoforged.neoforge.client.gui.overlay.GuiOverlayManager;
+import net.neoforged.neoforge.client.gui.overlay.NamedGuiOverlay;
 import net.neoforged.neoforge.common.NeoForge;
 import noppes.npcs.api.event.gui.OverlaysGets;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,7 +17,7 @@ public class GuiOverlayManagerMixin {
     /**
      * @author BetaZavr
      * @reason allows you to define layers for rendering
-     * see class net.minecraftforge.client.gui.overlay.VanillaGuiOverlay
+     * see class net.neoforged.neoforge.client.gui.overlay.VanillaGuiOverlay
      */
     @Overwrite
     public static ImmutableList<NamedGuiOverlay> getOverlays() {

@@ -81,7 +81,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.minecraftforge.entity.IEntityAdditionalSpawnData;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.neoforge.network.NetworkHooks;
 import noppes.npcs.*;
 import noppes.npcs.ai.CombatHandler;
 import noppes.npcs.ai.EntityAIAnimation;

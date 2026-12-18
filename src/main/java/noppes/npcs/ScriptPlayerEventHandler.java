@@ -66,13 +66,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClick
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.BlockEvent.BreakEvent;
 import net.neoforged.neoforge.event.level.LevelEvent.CreateSpawnPosition;
-import net.minecraftforge.eventbus.EventBus;
+import net.neoforged.bus.EventBus;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.GenericEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.LogicalSide;
-import net.minecraftforge.network.NetworkEvent.ClientCustomPayloadEvent;
+import net.neoforged.neoforge.network.NetworkEvent.ClientCustomPayloadEvent;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.api.entity.IPlayer;

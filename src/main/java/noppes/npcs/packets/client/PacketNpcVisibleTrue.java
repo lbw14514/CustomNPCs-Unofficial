@@ -7,7 +7,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.minecraftforge.network.PlayMessages.SpawnEntity;
+import net.neoforged.neoforge.network.PlayMessages.SpawnEntity;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.shared.common.PacketBasic;
 import noppes.npcs.shared.common.util.LogWriter;
