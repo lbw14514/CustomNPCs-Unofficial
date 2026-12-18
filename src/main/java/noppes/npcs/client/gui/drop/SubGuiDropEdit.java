@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
@@ -312,7 +312,7 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
     }
 
     @Override
-    protected void slotClicked(@Nonnull Slot slotIn, int slotId, int mouseButton, @Nonnull ClickType type) {
+    protected void slotClicked(@Nonnull Slot slotIn, int slotId, int mouseButton, @Nonnull ContainerInput type) {
         if (hasSubGui()) { return; }
         super.slotClicked(slotIn, slotId, mouseButton, type);
         reset = 1;
