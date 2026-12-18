@@ -1,11 +1,13 @@
 package noppes.npcs;
 
+import net.minecraft.sounds.SoundEvents;
+
 import net.minecraft.tags.BlockTags;
 
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -334,7 +336,7 @@ public class CustomItems {
    private static Properties getProperty(CompoundTag nbtItem) {
       Properties properties = new Properties();
       CompoundTag nbtProperties = nbtItem.getCompoundOrEmpty("Properties");
-      if (nbtProperties.contains("MaxStackDamage")) { properties.defaultDurability(nbtProperties.getIntOr("MaxStackDamage", 0)); }
+      if (nbtProperties.contains("MaxStackDamage")) { properties.durability(nbtProperties.getIntOr("MaxStackDamage", 0)); }
       else { properties.stacksTo(nbtProperties.contains("MaxStackSize") ? nbtProperties.getIntOr("MaxStackSize", 0) : 64); }
       if (nbtProperties.contains("Rarity")) {
          properties.rarity(switch (nbtProperties.getStringOr("Rarity", "").toLowerCase()) {
@@ -345,8 +347,7 @@ public class CustomItems {
          });
       }
       if (nbtProperties.contains("FireResistant") && nbtProperties.getBooleanOr("FireResistant", false)) { properties.fireResistant(); }
-      if (nbtProperties.contains("CanRepair") && !nbtProperties.getBooleanOr("CanRepair", false)) { properties.setNoRepair(); }
-      if (nbtProperties.contains("RepairItem")) {
+            if (nbtProperties.contains("RepairItem")) {
          Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(nbtProperties.getStringOr("RepairItem", "")));
          if (item != null) { properties.craftRemainder(item); }
       }
@@ -368,31 +369,30 @@ public class CustomItems {
          CompoundTag food = nbtProperties.getCompoundOrEmpty("FoodData");
          FoodProperties.Builder builder = new FoodProperties.Builder();
          builder.nutrition(food.contains("Nutrition") ? food.getIntOr("Nutrition", 0) : 3);
-         builder.saturationMod(food.contains("Saturation") ? food.getFloatOr("Saturation", 0.0f) : 0.3f);
-         if (food.contains("IsMeat") && food.getBooleanOr("IsMeat", false)) { builder.meat(); }
-         if (food.contains("AlwaysEdible") && food.getBooleanOr("AlwaysEdible", false)) { builder.alwaysEat(); }
-         if (food.contains("IsFastFood") && food.getBooleanOr("IsFastFood", false)) { builder.fast(); }
+         builder.saturationModifier(food.contains("Saturation") ? food.getFloatOr("Saturation", 0.0f) : 0.3f);
+         if (food.contains("AlwaysEdible") && food.getBooleanOr("AlwaysEdible", false)) { builder.alwaysEdible(); }
+         List<net.minecraft.world.item.consume_effects.ConsumeEffect> consumeEffects = new ArrayList<>();
          if (food.contains("Effects")) {
             ListTag list = food.getListOrEmpty("Effects");
             for (int i = 0; i < list.size(); i++) {
                CompoundTag nbt = list.getCompoundOrEmpty(i);
-               MobEffect effect = null;
+               net.minecraft.core.Holder<MobEffect> effect = null;
                if (nbt.contains("Name")) {
-                  effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(nbt.getStringOr("Name", "")));
+                  effect = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(nbt.getStringOr("Name", ""))).orElse(null);
                }
                if (effect == null && nbt.contains("Id")) {
                   effect = switch (nbt.getIntOr("Id", 0)) {
-                     case 1 -> MobEffects.MOVEMENT_SPEED;
-                     case 2 -> MobEffects.MOVEMENT_SLOWDOWN;
-                     case 3 -> MobEffects.DIG_SPEED;
-                     case 4 -> MobEffects.DIG_SLOWDOWN;
-                     case 5 -> MobEffects.DAMAGE_BOOST;
-                     case 6 -> MobEffects.HEAL;
-                     case 7 -> MobEffects.HARM;
-                     case 8 -> MobEffects.JUMP;
-                     case 9 -> MobEffects.CONFUSION;
+                     case 1 -> MobEffects.SPEED;
+                     case 2 -> MobEffects.SLOWNESS;
+                     case 3 -> MobEffects.HASTE;
+                     case 4 -> MobEffects.MINING_FATIGUE;
+                     case 5 -> MobEffects.STRENGTH;
+                     case 6 -> MobEffects.INSTANT_HEALTH;
+                     case 7 -> MobEffects.INSTANT_DAMAGE;
+                     case 8 -> MobEffects.JUMP_BOOST;
+                     case 9 -> MobEffects.NAUSEA;
                      case 10 -> MobEffects.REGENERATION;
-                     case 11 -> MobEffects.DAMAGE_RESISTANCE;
+                     case 11 -> MobEffects.RESISTANCE;
                      case 12 -> MobEffects.FIRE_RESISTANCE;
                      case 13 -> MobEffects.WATER_BREATHING;
                      case 14 -> MobEffects.INVISIBILITY;
@@ -419,20 +419,21 @@ public class CustomItems {
                   };
                }
                if (effect != null) {
-                  MobEffect finalEffect = effect;
-                  builder.effect(() -> new MobEffectInstance(finalEffect,
+                  MobEffectInstance instance = new MobEffectInstance(effect,
                           nbt.contains("DurationTicks") ? ValueUtil.correctInt(nbt.getIntOr("DurationTicks", 0), 0, Integer.MAX_VALUE) : 100,
                           nbt.contains("Amplifier") ? ValueUtil.correctInt(nbt.getIntOr("Amplifier", 0), 0, Integer.MAX_VALUE) : 0,
                           nbt.contains("Ambient") && nbt.getBooleanOr("Ambient", false),
                           !nbt.contains("ShowParticles") || nbt.getBooleanOr("ShowParticles", false),
-                          !nbt.contains("ShowIcon") || nbt.getBooleanOr("ShowIcon", false)),
-                          ValueUtil.correctFloat(nbt.getFloatOr("Probability", 0.0f), 0.0f, 1.0f));
+                          !nbt.contains("ShowIcon") || nbt.getBooleanOr("ShowIcon", false));
+                  float probability = ValueUtil.correctFloat(nbt.getFloatOr("Probability", 0.0f), 0.0f, 1.0f);
+                  consumeEffects.add(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(instance, probability));
                }
             }
          }
-         properties.food(builder.build());
-      }
-      return properties;
+         net.minecraft.world.item.component.Consumable consumable = new net.minecraft.world.item.component.Consumable(1.6F,
+               net.minecraft.world.item.ItemUseAnimation.EAT, SoundEvents.GENERIC_EAT, true, consumeEffects);
+         properties.food(builder.build(), consumable);
+      }      return properties;
    }
 
    private static ToolMaterial getTier(CompoundTag nbtItem) {
