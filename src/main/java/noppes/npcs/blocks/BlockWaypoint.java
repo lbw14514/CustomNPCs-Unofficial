@@ -30,7 +30,7 @@ import noppes.npcs.shared.common.CommonUtil;
 
 public class BlockWaypoint extends BlockInterface {
 
-   public BlockWaypoint() { super(Properties.copy(Blocks.BARRIER).sound(SoundType.METAL)); }
+   public BlockWaypoint() { super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.METAL)); }
 
    @Override
    @SuppressWarnings("deprecation")

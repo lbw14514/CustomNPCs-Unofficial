@@ -38,7 +38,7 @@ public class BlockBorder extends BlockInterface {
    public static final IntegerProperty ROTATION = IntegerProperty.create("rotation", 0, 3);
 
    public BlockBorder() {
-      super(Properties.copy(Blocks.BARRIER).sound(SoundType.STONE));
+      super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.STONE));
    }
 
    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {

@@ -73,7 +73,7 @@ public class PlayerSkinController {
 
     public UUID loadPlayerSkin(CompoundTag nbtSkin) {
         if (nbtSkin == null) { return null; }
-        UUID uuid = nbtSkin.getUUID("UUID");
+        UUID uuid = noppes.npcs.util.NbtCompat.getUUID(nbtSkin, "UUID");
         ListTag list = nbtSkin.getListOrEmpty("Textures");
         if (list.isEmpty()) {
             playerNames.remove(uuid);
@@ -131,7 +131,7 @@ public class PlayerSkinController {
 
     public CompoundTag getNBT(UUID uuid) {
         CompoundTag nbtPlayer = new CompoundTag();
-        nbtPlayer.putUUID("UUID", uuid);
+        noppes.npcs.util.NbtCompat.putUUID(nbtPlayer, "UUID", uuid);
         ListTag textures = new ListTag();
         for (Type type : data.get(uuid).keySet()) {
             SkinData sd = data.get(uuid).get(type);

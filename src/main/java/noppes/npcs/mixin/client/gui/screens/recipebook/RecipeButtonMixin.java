@@ -79,7 +79,7 @@ public class RecipeButtonMixin {
             }
             if (npcs$availabilityType == -1) { npcs$availabilityType = 0; }
             // vanilla
-            if (!Screen.hasControlDown()) { time += partialTicks; }
+            if (!net.minecraft.client.Minecraft.getInstance().hasControlDown()) { time += partialTicks; }
             int u = 29;
             if (!collection.hasCraftable() || !npcRecipe.availability.isAvailable(mc.player)) { u += 25; }
             int v = 206;

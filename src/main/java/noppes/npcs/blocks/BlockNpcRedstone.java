@@ -36,7 +36,7 @@ public class BlockNpcRedstone extends BlockInterface {
    public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
 
    public BlockNpcRedstone() {
-      super(Properties.copy(Blocks.STONE).lightLevel((state) -> 12).strength(50.0F, 2000.0F));
+      super(Properties.ofFullCopy(Blocks.STONE).lightLevel((state) -> 12).strength(50.0F, 2000.0F));
    }
 
    @Override

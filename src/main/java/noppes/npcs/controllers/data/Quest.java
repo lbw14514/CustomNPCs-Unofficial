@@ -608,7 +608,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
             npcPos = new BlockPos(pos[0], pos[1], pos[2]);
          }
          else if (compound.contains("CompleterPos")) { npcPos = BlockPos.of(compound.getLongOr("CompleterPos", 0L)); }
-         try { uuid = compound.getUUID("CompleterUUID"); } catch (Exception ignored) {}
+         try { uuid = noppes.npcs.util.NbtCompat.getUUID(compound, "CompleterUUID"); } catch (Exception ignored) {}
          if (compound.contains("CompleterIsStrict")) { strict = compound.getBooleanOr("CompleterIsStrict", false); }
          if (compound.contains("CompleterNpc")) { spawnData = compound.getCompoundOrEmpty("CompleterNpc"); }
          if (compound.contains("CompleterName")) { name = compound.getStringOr("CompleterName", ""); }
@@ -618,7 +618,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
       public CompoundTag save(CompoundTag compound) {
          compound.putString("CompleterPosDimension", dimension.identifier().toString());
          compound.putLong("CompleterPos", npcPos.asLong());
-         compound.putUUID("CompleterUUID", uuid);
+         noppes.npcs.util.NbtCompat.putUUID(compound, "CompleterUUID", uuid);
          compound.putString("CompleterName", name);
          compound.putBoolean("CompleterIsStrict", strict);
          compound.put("CompleterNpc", spawnData);

@@ -71,7 +71,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
             else { level = (ServerLevel) player.level(); }
             if (level != null) {
                 if (level.getEntity(compound.getIntOr("NPCID", 0)) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
-                else if (Util.instance.getEntityByUUID(compound.getUUID("NPCUUID"), level, true) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
+                else if (Util.instance.getEntityByUUID(noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID"), level, true) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
             }
             else if (player.level().getEntity(compound.getIntOr("NPCID", 0)) instanceof EntityNPCInterface cnpc) { npcIn = cnpc; }
             if (npcIn == null) {
@@ -84,7 +84,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
             if (npcIn.getId() != compound.getIntOr("NPCID", 0) ||
                     level == null ||
                     !npcIn.level().dimension().equals(level.dimension()) ||
-                    !npcIn.getUUID().equals(compound.getUUID("NPCUUID"))) {
+                    !npcIn.getUUID().equals(noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID"))) {
                 compound.putInt("NPCID", npcIn.getId());
                 compound.putUUID("NPCUUID", npcIn.getUUID());
                 compound.putString("NPCDIM", npcIn.level().dimension().identifier().toString());

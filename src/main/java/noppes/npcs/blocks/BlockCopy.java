@@ -21,7 +21,7 @@ import javax.annotation.Nonnull;
 
 public class BlockCopy extends BlockInterface {
 
-   public BlockCopy() { super(Properties.copy(Blocks.BARRIER).sound(SoundType.STONE)); }
+   public BlockCopy() { super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.STONE)); }
 
    @Override
    @SuppressWarnings("deprecation")

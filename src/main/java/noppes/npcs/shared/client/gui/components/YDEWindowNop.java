@@ -367,7 +367,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         if (isHovered && mouseButton == 0) {
             if (isMoved) { isMoved = false; }
             else {
-                if (Screen.hasControlDown()) {
+                if (net.minecraft.client.Minecraft.getInstance().hasControlDown()) {
                     if (listener.hasSelect(node.id)) { listener.removeSelect(node.id); } else { listener.addSelect(node.id); }
                 }
                 else { listener.setActive(node.id); }

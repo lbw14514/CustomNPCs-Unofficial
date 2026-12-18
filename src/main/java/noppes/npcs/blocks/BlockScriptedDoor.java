@@ -42,7 +42,7 @@ import java.util.Objects;
 public class BlockScriptedDoor extends BlockNpcDoorInterface {
 
    public BlockScriptedDoor() {
-      super(Properties.copy(Blocks.IRON_DOOR).strength(5.0F, 10.0F));
+      super(Properties.ofFullCopy(Blocks.IRON_DOOR).strength(5.0F, 10.0F));
    }
 
    @Override

@@ -339,7 +339,7 @@ public class GuiTextArea
       int j;
       if (keyCode == InputConstants.KEY_LEFT) {
          j = 1;
-         if (Screen.hasControlDown()) {
+         if (net.minecraft.client.Minecraft.getInstance().hasControlDown()) {
             Matcher m = container.regexWord.matcher(text.substring(0, cursorPosition));
             while (m.find()) {
                if (m.start() == m.end()) { continue; }
@@ -351,7 +351,7 @@ public class GuiTextArea
       } // left arrow
       if (keyCode == InputConstants.KEY_RIGHT) {
          j = 1;
-         if (Screen.hasControlDown()) {
+         if (net.minecraft.client.Minecraft.getInstance().hasControlDown()) {
             Matcher m = container.regexWord.matcher(text.substring(cursorPosition));
             if ((m.find() && m.start() > 0) || m.find()) {
                j = m.start();
@@ -410,14 +410,14 @@ public class GuiTextArea
          addText(NoppesStringUtils.getClipboardContents());
          return true;
       } // parse
-      if (keyCode == InputConstants.KEY_Z && Screen.hasControlDown()) {
+      if (keyCode == InputConstants.KEY_Z && net.minecraft.client.Minecraft.getInstance().hasControlDown()) {
          if (!undoList.isEmpty()) {
             redoList.add(new AreaUndoData(text, cursorPosition, startSelection, endSelection, scrolledLine));
             setUndoData(undoList.remove(undoList.size() - 1));
          }
          return true;
       } // undo (Ctrl+Z)
-      if (keyCode == InputConstants.KEY_Y && Screen.hasControlDown()) {
+      if (keyCode == InputConstants.KEY_Y && net.minecraft.client.Minecraft.getInstance().hasControlDown()) {
          if (!redoList.isEmpty()) {
             undoList.add(new AreaUndoData(text, cursorPosition, startSelection, endSelection, scrolledLine));
             if (undoList.size() > 100) { undoList.remove(0); }

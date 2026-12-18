@@ -397,7 +397,7 @@ public class GuiNpcManageRecipes
          case 2: {
             ItemStack stack = button.getRenderStack().copy();
             if (heldStack.isEmpty()) {
-               if (Screen.hasControlDown()) { stack.setCount(stack.getMaxStackSize()); }
+               if (net.minecraft.client.Minecraft.getInstance().hasControlDown()) { stack.setCount(stack.getMaxStackSize()); }
                Packets.sendServer(new SPacketDetectHeldItem(stack));
                return true;
             } // copy
@@ -407,7 +407,7 @@ public class GuiNpcManageRecipes
             if (id >= 10 && id < 27) {
                if (!isModRecipe) { return false; }
                if (id == 10) {
-                  if (Screen.hasAltDown()) { recipe.product.setCount(1); }
+                  if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) { recipe.product.setCount(1); }
                   else {
                      if (heldStack.isEmpty()) { recipe.product.setCount(Math.max(1, recipe.product.getCount() - 1)); } // -1
                      else if (NoppesUtilPlayer.compareItems(recipe.product, heldStack, false, false)) { // +N
@@ -430,7 +430,7 @@ public class GuiNpcManageRecipes
                   } // show list of ingredients
                   int pos = id - 11;
                   ItemStack[] array = recipe.ingredients.get(pos);
-                  if (Screen.hasControlDown()) {
+                  if (net.minecraft.client.Minecraft.getInstance().hasControlDown()) {
                      if (heldStack.isEmpty() || array.length >= 16) { return false; }
                      if (array.length == 0) {
                         array = new ItemStack[] { heldStack.copy() };
@@ -454,7 +454,7 @@ public class GuiNpcManageRecipes
                         }
                      }
                   } // try to add new
-                  else if (Screen.hasAltDown()) {
+                  else if (net.minecraft.client.Minecraft.getInstance().hasAltDown()) {
                      if (button.getRenderStackId() < array.length) {
                         array[button.getRenderStackId()].setCount(1);
                         button.setStacks(array);

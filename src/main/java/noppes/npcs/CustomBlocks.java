@@ -304,7 +304,7 @@ public class CustomBlocks {
                   if (element instanceof CustomFluid fluid && fluid.getBlock() != null) {
                      registryBlock(location, fluid.getBlock(), names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                      registryBlock(location + "_cauldron",
-                             new CustomCauldronBlock(BlockBehaviour.Properties.copy(Blocks.WATER_CAULDRON),
+                             new CustomCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON),
                                      CauldronInteraction.newInteractionMap(), fluid, nbtBlock),
                              names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
 

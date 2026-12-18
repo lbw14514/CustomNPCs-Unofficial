@@ -45,7 +45,7 @@ public class TransportLocation implements ITransportLocation {
             inventory.load(compound.getCompoundOrEmpty("CostInv"));
          }
          npc = null;
-         if (compound.contains("NpcUUID")) { npc = compound.getUUID("NpcUUID"); }
+         if (compound.contains("NpcUUID")) { npc = noppes.npcs.util.NbtCompat.getUUID(compound, "NpcUUID"); }
          money = compound.getLongOr("Cost", 0L);
          yaw = compound.getFloatOr("PlayerYaw", 0.0f);
          pitch = compound.getFloatOr("PlayerPitch", 0.0f);
@@ -64,7 +64,7 @@ public class TransportLocation implements ITransportLocation {
 
       // New from Unofficial (BetaZavr)
       compound.put("CostInv", inventory.save());
-      if (npc != null) { compound.putUUID("NpcUUID", npc); }
+      if (npc != null) { noppes.npcs.util.NbtCompat.putUUID(compound, "NpcUUID", npc); }
       compound.putLong("Cost", money);
       compound.putFloat("PlayerYaw", yaw);
       compound.putFloat("PlayerPitch", pitch);

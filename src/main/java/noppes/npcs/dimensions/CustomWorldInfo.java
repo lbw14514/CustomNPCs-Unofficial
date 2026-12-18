@@ -138,7 +138,7 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
         }
         if (nbt.contains("WanderingTraderSpawnDelay")) { setMCWanderingTraderSpawnDelay(nbt.getIntOr("WanderingTraderSpawnDelay", 0)); }
         if (nbt.contains("WanderingTraderSpawnChance")) { setMCWanderingTraderSpawnChance(nbt.getIntOr("WanderingTraderSpawnChance", 0)); }
-        setMCWanderingTraderId(nbt.contains("WanderingTraderId") ? nbt.getUUID("WanderingTraderId") : null);
+        setMCWanderingTraderId(nbt.contains("WanderingTraderId") ? noppes.npcs.util.NbtCompat.getUUID(nbt, "WanderingTraderId") : null);
         setMCWasModded(nbt.getBooleanOr("WasModded", false));
         Tag scheduledTag = nbt.get("ScheduledEvents");
         if (scheduledTag != null) {
@@ -241,7 +241,7 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
         nbt.putInt("WanderingTraderSpawnChance", getMCWanderingTraderSpawnChance());
         UUID traderId = getMCWanderingTraderId();
         if (traderId != null) {
-            nbt.putUUID("WanderingTraderId", traderId);
+            noppes.npcs.util.NbtCompat.putUUID(nbt, "WanderingTraderId", traderId);
         }
         // --- WasModded ---
         nbt.putBoolean("WasModded", getMCWasModded());

@@ -159,7 +159,7 @@ public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
       nbt.putInt("id", id);
       nbt.putBoolean("enabled", enabled);
       nbt.putBoolean("visible", visible);
-      nbt.putUUID("uniqueId", uniqueId);
+      noppes.npcs.util.NbtCompat.putUUID(nbt, "uniqueId", uniqueId);
       nbt.putIntArray("pos", new int[]{ posX, posY });
       nbt.putIntArray("size", new int[]{ width, height });
       if (hoverText != null) {
@@ -175,7 +175,7 @@ public abstract class CustomGuiComponentWrapper implements ICustomGuiComponent {
       setId(nbt.getIntOr("id", 0));
       setEnabled(nbt.getBooleanOr("enabled", false));
       setVisible(nbt.getBooleanOr("visible", false));
-      uniqueId = nbt.getUUID("uniqueId");
+      uniqueId = noppes.npcs.util.NbtCompat.getUUID(nbt, "uniqueId");
       setPos(nbt.getIntArray("pos").orElse(new int[0])[0], nbt.getIntArray("pos").orElse(new int[0])[1]);
       setSize(nbt.getIntArray("size").orElse(new int[0])[0], nbt.getIntArray("size").orElse(new int[0])[1]);
       hoverText.clear();

@@ -49,7 +49,7 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
    public static void register(@Nonnull EntityNPCInterface npc, @Nonnull ItemStack stack, @Nonnull Player player) {
       CompoundTag compound = stack.getOrCreateTag();
       if (compound.getIntOr("NPCID", 0) != npc.getId() ||
-              !compound.getUUID("NPCUUID").equals(npc.getUUID()) ||
+              !noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID").equals(npc.getUUID()) ||
               !compound.getStringOr("NPCDIM", "").equals(npc.level().dimension().identifier().toString())) {
          compound.putInt("NPCID", npc.getId());
          compound.putUUID("NPCUUID", npc.getUUID());
@@ -76,7 +76,7 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
             if (level != null) {
                entity = level.getEntity(compound.getIntOr("NPCID", 0));
                if (!(entity instanceof EntityNPCInterface)) {
-                  entity = Util.instance.getEntityByUUID(compound.getUUID("NPCUUID"), level, true);
+                  entity = Util.instance.getEntityByUUID(noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID"), level, true);
                }
             }
          }

@@ -54,7 +54,7 @@ public class BlockScripted
    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
    public BlockScripted() {
-      super(Properties.copy(Blocks.STONE).sound(SoundType.STONE).strength(5.0F, 10.0F));
+      super(Properties.ofFullCopy(Blocks.STONE).sound(SoundType.STONE).strength(5.0F, 10.0F));
       registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false));
    }
 

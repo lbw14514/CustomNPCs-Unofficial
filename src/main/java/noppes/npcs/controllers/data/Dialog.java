@@ -269,7 +269,7 @@ public class Dialog implements ICompatibilty, IDialog {
       public StartedNpcData(@Nonnull CompoundTag compound) {
          slot = compound.getIntOr("Slot", 0);
          name = compound.getStringOr("NpcName", "");
-         uuid = compound.getUUID("UUID");
+         uuid = noppes.npcs.util.NbtCompat.getUUID(compound, "UUID");
          dim = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("Dimension", "")));
       }
 
@@ -277,7 +277,7 @@ public class Dialog implements ICompatibilty, IDialog {
          CompoundTag compound = new CompoundTag();
          compound.putInt("Slot", slot);
          compound.putString("NpcName", name);
-         compound.putUUID("UUID", uuid);
+         noppes.npcs.util.NbtCompat.putUUID(compound, "UUID", uuid);
          compound.putString("Dimension", dim.identifier().toString());
          return compound;
       }

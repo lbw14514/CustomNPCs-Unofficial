@@ -36,7 +36,7 @@ public class BlockMailbox extends BlockInterface {
    public final int type;
 
    public BlockMailbox(int typeIn) {
-      super(Properties.copy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(5.0F, 10.0F));
+      super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(5.0F, 10.0F));
       type = typeIn;
    }
 
