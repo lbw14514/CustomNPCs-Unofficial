@@ -1,6 +1,6 @@
 package noppes.npcs.mixin;
 
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import noppes.npcs.util.CustomNPCsScheduler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
