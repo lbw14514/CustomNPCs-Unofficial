@@ -377,12 +377,9 @@ public class RoleCompanion extends RoleInterface {
 
    public boolean canWearArmor(ItemStack item) {
       int level = getTalentLevel(EnumCompanionTalent.ARMOR);
-      if (item != null && item.getItem() instanceof ArmorItem armor && level > 0) {
+      if (item != null && noppes.npcs.util.ArmorCompat.isArmor(item) && level > 0) {
          if (level >= 5) { return true; }
-         int reduction = 1;
-         if (armor.getMaterial() instanceof ArmorMaterials) {
-            reduction = ((IArmorMaterialsMixin) armor.getMaterial()).getDurabilityMultiplier();
-         }
+         int reduction = Math.max(1, item.getMaxDamage() / 16);
          return reduction <= 5 || reduction <= 7 && level >= 2 || reduction <= 15 && level >= 3 || reduction <= 33 && level == 4;
       }
       return false;
@@ -466,7 +463,7 @@ public class RoleCompanion extends RoleInterface {
          while(ita.hasNext()) {
             Entry<Integer, IItemStack> entry = ita.next();
             IItemStack item = entry.getValue();
-            if (item != null && item.getMCItemStack().getItem() instanceof ArmorItem) {
+            if (item != null && noppes.npcs.util.ArmorCompat.isArmor(item.getMCItemStack())) {
                hasArmor = true;
                item.getMCItemStack().hurtAndBreak((int)damage, npc, (entity) -> entity.broadcastBreakEvent(EquipmentSlot.byTypeAndIndex(Type.ARMOR, entry.getKey())));
                if (item.getStackSize() <= 0) { ita.remove(); }
@@ -480,8 +477,8 @@ public class RoleCompanion extends RoleInterface {
       int armorValue = 0;
       if (npc != null) {
          for (IItemStack armor : npc.inventory.armor.values()) {
-            if (armor != null && armor.getMCItemStack().getItem() instanceof ArmorItem) {
-               armorValue += ((ArmorItem) armor.getMCItemStack().getItem()).getDefense();
+            if (armor != null && noppes.npcs.util.ArmorCompat.isArmor(armor.getMCItemStack())) {
+               armorValue += (int) noppes.npcs.util.ArmorCompat.armorValue(armor.getMCItemStack());
             }
          }
       }

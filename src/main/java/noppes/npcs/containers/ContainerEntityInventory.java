@@ -78,8 +78,8 @@ public class ContainerEntityInventory extends AbstractContainerMenu {
         if (slot.hasItem()) {
             ItemStack inSlot = slot.getItem();
             if (index >= 6) {
-                if (inSlot.getItem() instanceof ArmorItem armorItem) {
-                    Slot armSlot = slots.get(armorItem.getEquipmentSlot().getFilterFlag() + 1);
+                net.minecraft.world.entity.EquipmentSlot equipSlot = noppes.npcs.util.ArmorCompat.armorSlot(inSlot); if (equipSlot != null) {
+                    Slot armSlot = slots.get(equipSlot.getId() + 1);
                     ItemStack armorStack = armSlot.getItem().copy();
                     armSlot.set(inSlot);
                     slot.set(armorStack);

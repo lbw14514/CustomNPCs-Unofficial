@@ -50,8 +50,8 @@ public class ContainerNPCInv extends AbstractContainerMenu {
       if (slot.hasItem()) {
          ItemStack inSlot = slot.getItem();
          if (index >= 16 + (ArmourersWorkshopApi.isAvailable() ? 2 : 0)) { // player inventory
-            if (inSlot.getItem() instanceof ArmorItem armorItem) {
-               Slot armSlot = switch (armorItem.getEquipmentSlot()) {
+            net.minecraft.world.entity.EquipmentSlot equipSlot = noppes.npcs.util.ArmorCompat.armorSlot(inSlot); if (equipSlot != null) {
+               Slot armSlot = switch (equipSlot) {
                   case CHEST -> slots.get(1);
                   case LEGS -> slots.get(2);
                   case FEET -> slots.get(3);

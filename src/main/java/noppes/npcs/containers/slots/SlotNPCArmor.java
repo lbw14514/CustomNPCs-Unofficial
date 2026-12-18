@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
+import noppes.npcs.util.ArmorCompat;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 
@@ -34,8 +35,8 @@ public class SlotNPCArmor extends Slot {
 
    @Override
    public boolean mayPlace(@Nonnull ItemStack itemstack) {
-      if (itemstack.getItem() instanceof ElytraItem elytra) { return elytra.getEquipmentSlot() == armorType; }
-      if (itemstack.getItem() instanceof ArmorItem armor) { return armor.getEquipmentSlot() == armorType; }
+      net.minecraft.world.entity.EquipmentSlot slot = ArmorCompat.armorSlot(itemstack);
+      if (slot != null) { return slot == armorType; }
       if (itemstack.getItem() instanceof BlockItem ||
               itemstack.getItem() instanceof SwordItem ||
               itemstack.getItem() instanceof BowItem) { return armorType == EquipmentSlot.HEAD; }
