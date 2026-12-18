@@ -4,9 +4,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.world.item.crafting.RecipeBookCategories;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.Identifier;
@@ -14,14 +12,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RegisterRecipeBookCategoriesEvent;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
-import net.neoforged.neoforge.client.gui.overlay.VanillaGuiOverlay;
+
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
@@ -51,88 +47,24 @@ public class ClientRegisterEvents {
 
     /** HUD Bar Interface */
     @SubscribeEvent
-    public static void registerOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerBelow(
-                VanillaGuiOverlay.CHAT_PANEL.id(),
-                "cnpc_mail",
-                ClientEventHandler::renderMailOverlay
-        );
-        event.registerBelow(
-                VanillaGuiOverlay.CHAT_PANEL.id(),
-                "cnpc_compass",
-                ClientEventHandler::renderCompassOverlay
-        );
-        event.registerBelow(
-                VanillaGuiOverlay.CHAT_PANEL.id(),
-                "cnpc_nbtbook",
-                ClientEventHandler::renderNbtBookOverlay
-        );
+    public static void registerOverlays(RegisterGuiLayersEvent event) {
+        event.registerBelow(VanillaGuiLayers.CHAT,
+                Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "cnpc_mail"),
+                (graphics, deltaTracker) -> ClientEventHandler.renderMailOverlay(null, graphics, 0.0F, 0, 0));
+        event.registerBelow(VanillaGuiLayers.CHAT,
+                Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "cnpc_compass"),
+                (graphics, deltaTracker) -> ClientEventHandler.renderCompassOverlay(null, graphics, 0.0F, 0, 0));
+        event.registerBelow(VanillaGuiLayers.CHAT,
+                Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "cnpc_nbtbook"),
+                (graphics, deltaTracker) -> ClientEventHandler.renderNbtBookOverlay(null, graphics, 0.0F, 0, 0));
     }
-
-    @SubscribeEvent
-    public static void registerShaders(RegisterShadersEvent event) {
-        File dir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/shaders/core");
-        for (File file : Util.instance.getFiles(dir, ".json")) {
-            ShaderData shaderData = ShaderData.of(file);
-            try {
-                event.registerShader(
-                        new ShaderInstance(event.getResourceProvider(), shaderData.id, shaderData.format),
-                        shader -> {
-                            shaderData.shader = shader;
-                            SHADERS.put(shaderData.id, shaderData);
-                        }
-                );
-                LogWriter.debug("Load shader \"" + shaderData.id + "\"");
-            }
-            catch (Exception e) { LogWriter.error("Error load shader", e); }
-        }
-    }
-
-    @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            for (ICustomElement fluid : CustomBlocks.customfluid.values()) {
-                if (fluid instanceof CustomFluid liquid) {
-                    ItemBlockRenderTypes.setRenderLayer(liquid.getSource(), RenderType.translucent());
-                    ItemBlockRenderTypes.setRenderLayer(liquid.getFlowing(), RenderType.translucent());
-                }
-            }
-        });
-    }
-
     @SubscribeEvent
     public static void cnpcsRegisterParticle(RegisterParticleProvidersEvent event) {
-        MutableSpriteSet spriteSet = new MutableSpriteSet();
-        ParticleEngine.SpriteParticleRegistration<CustomParticleType> provider = CustomParticle.Provider::new;
-        for (ParticleType<CustomParticleType> particleType: CustomParticleTypes.CUSTOMS.values()) {
-            event.registerSpecial(particleType, provider.create(spriteSet));
+        CustomParticle.Provider provider = new CustomParticle.Provider(null);
+        for (ParticleType<CustomParticleType> particleType : CustomParticleTypes.CUSTOMS.values()) {
+            event.registerSpecial(particleType, provider);
         }
     }
-
-    @SubscribeEvent
-    @SuppressWarnings("ConstantConditions")
-    public static void cnpcsRegisterRecipe(RegisterRecipeBookCategoriesEvent event) {
-        event.registerBookCategories(RecipeController.CRAFTING_CUSTOM_GLOBAL, RecipeBookCategories.CRAFTING_CATEGORIES);
-        event.registerBookCategories(RecipeController.CRAFTING_CUSTOM_ANVIL, ClientRecipeRegister.CRAFTING_CUSTOM_ANVIL_CATEGORIES);
-        CustomNPCsScheduler.runTack(() -> {
-            while (true) {
-                if (CustomItems.wand != null && CustomItems.cloner != null && CustomBlocks.carpenty_item != null) {
-                    try {
-                        ((IRecipeBookCategoriesMixin) (Object) ClientRecipeRegister.CRAFTING_CUSTOM_GLOBAL_CATEGORY).setItemIcons(
-                                ImmutableList.of(new ItemStack(CustomItems.wand), new ItemStack(CustomItems.cloner))
-                        );
-                        ((IRecipeBookCategoriesMixin) (Object) ClientRecipeRegister.CRAFTING_CUSTOM_ANVIL_CATEGORY).setItemIcons(
-                                ImmutableList.of(new ItemStack(CustomBlocks.carpenty_item))
-                        );
-                    } catch (Exception e) {
-                        LogWriter.error(e);
-                    }
-                    break;
-                }
-            }
-        });
-    }
-
     @OnlyIn(Dist.CLIENT)
     static class MutableSpriteSet implements SpriteSet {
         private List<TextureAtlasSprite> sprites;
