@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
@@ -100,8 +102,8 @@ public class SPacketToolMobSpawner extends PacketServerBasic {
             ItemStack stack = player.getMainHandItem();
             CompoundTag nbt = null;
             if (stack.getItem() == CustomItems.cloner) {
-               nbt = stack.getTag();
-               if (nbt == null) { stack.setTag(nbt = new CompoundTag()); }
+               nbt = StackNbt.getTag(stack);
+               if (nbt == null) { StackNbt.setTag(stack, nbt = new CompoundTag()); }
             }
             if (entity == null) {
                if (nbt != null && nbt.contains("Settings")) {

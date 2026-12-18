@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper.gui;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.NpcAPI;
@@ -140,7 +142,7 @@ public class CustomGuiButtonWrapper extends CustomGuiComponentWrapper implements
       setTextureHoverOffset(nbt.getIntOr("textureHoverOffset", 0));
       setLabel(nbt.getStringOr("label", ""));
       texture.fromNBT(nbt.getCompoundOrEmpty("texture"));
-      ItemStack it = ItemStack.of(nbt.getCompoundOrEmpty("item"));
+      ItemStack it = StackNbt.load(nbt.getCompoundOrEmpty("item"));
       item = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(it);
       return this;
    }

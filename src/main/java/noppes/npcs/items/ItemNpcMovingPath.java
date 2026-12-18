@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -61,7 +63,7 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
    }
 
    public static @Nullable EntityNPCInterface getNpc(@Nonnull ItemStack stack, @Nonnull Level levelIn) {
-      CompoundTag compound = stack.getTag();
+      CompoundTag compound = StackNbt.getTag(stack);
       if (compound != null && compound.contains("NPCID")) {
          Level level = levelIn;
          Entity entity = null;

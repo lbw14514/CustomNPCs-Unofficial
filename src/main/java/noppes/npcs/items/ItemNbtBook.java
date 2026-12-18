@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -54,7 +56,7 @@ public class ItemNbtBook extends Item implements INPCToolItem {
       Packets.send(player, new PacketGuiOpen(EnumGuiType.NbtBook, new BlockPos((int) Math.floor(player.getX()), (int) Math.floor(player.getY()), (int) Math.floor(player.getZ()))));
       CompoundTag compound = new CompoundTag();
       compound.putBoolean("Item", true);
-      compound.put("Data", player.getOffhandItem().save(new CompoundTag()));
+      compound.put("Data", StackNbt.save(player.getOffhandItem()));
       Packets.send(player, new PacketGuiData(compound));
    }
 

@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -314,16 +316,16 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
    }
 
    public void saveScriptData() {
-      CompoundTag c = item.getTag();
+      CompoundTag c = StackNbt.getTag(item);
       if (c == null) {
-         item.setTag(c = new CompoundTag());
+         StackNbt.setTag(item, c = new CompoundTag());
       }
 
       c.put("ScriptedData", getScriptNBT(new CompoundTag()));
    }
 
    public void loadScriptData() {
-      CompoundTag c = item.getTag();
+      CompoundTag c = StackNbt.getTag(item);
       if (c != null) {
          setScriptNBT(c.getCompoundOrEmpty("ScriptedData"));
       }

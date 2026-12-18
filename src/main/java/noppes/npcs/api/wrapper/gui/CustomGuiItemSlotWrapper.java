@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper.gui;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -83,7 +85,7 @@ public class CustomGuiItemSlotWrapper extends CustomGuiComponentWrapper implemen
    @Override
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
-      setStack(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(ItemStack.of(nbt.getCompoundOrEmpty("stack"))));
+      setStack(Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(StackNbt.load(nbt.getCompoundOrEmpty("stack"))));
       setGuiType(nbt.getIntOr("guiType", 0));
       if (nbt.getBooleanOr("playerSlot", false)) { player = CustomNpcs.proxy.getPlayer(); }
       return this;

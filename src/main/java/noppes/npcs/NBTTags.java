@@ -1,5 +1,7 @@
 package noppes.npcs;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 import java.util.List;
 
@@ -26,7 +28,7 @@ public class NBTTags {
          if (nbtStack.contains("Slot")) { slotId = nbtStack.getIntOr("Slot", 0); }
          else if (nbtStack.contains("Slot")) { slotId = nbtStack.getByteOr("Slot", (byte) 0) & 0xFF; }
          else { continue; }
-         if (slotId >= 0 && slotId < inv.getContainerSize()) { inv.setItem(slotId, ItemStack.of(nbtStack)); }
+         if (slotId >= 0 && slotId < inv.getContainerSize()) { inv.setItem(slotId, StackNbt.load(nbtStack)); }
       }
    }
 
@@ -39,7 +41,7 @@ public class NBTTags {
          if (nbtStack.contains("Slot")) { slotId = nbtStack.getIntOr("Slot", 0); }
          else if (nbtStack.contains("Slot")) { slotId = nbtStack.getByteOr("Slot", (byte) 0) & 0xFF; }
          else { continue; }
-         IItemStack iStack = api != null ? api.getIItemStack(ItemStack.of(nbtStack)) : ItemStackWrapper.AIR;
+         IItemStack iStack = api != null ? api.getIItemStack(StackNbt.load(nbtStack)) : ItemStackWrapper.AIR;
          map.put(slotId, iStack);
       }
       return map;
@@ -53,10 +55,10 @@ public class NBTTags {
          Tag tag = compound.get("Ingredients");
          if (tag instanceof ListTag ingredientsNBT && ingredientsNBT.getElementType() == (byte) 10) {
             List<ItemStack> ings = new ArrayList<>();
-            for (int j = 0; j < ingredientsNBT.size(); j++) { ings.add(ItemStack.of(ingredientsNBT.getCompoundOrEmpty(j))); }
+            for (int j = 0; j < ingredientsNBT.size(); j++) { ings.add(StackNbt.load(ingredientsNBT.getCompoundOrEmpty(j))); }
             ingredients = Ingredient.of(ings.toArray(new ItemStack[0]));
          }
-         else { ingredients = Ingredient.of(ItemStack.of(compound)); }
+         else { ingredients = Ingredient.of(StackNbt.load(compound)); }
          list.add(compound.getByteOr("Slot", (byte) 0) & 0xFF, ingredients);
       }
       return list;
@@ -160,7 +162,7 @@ public class NBTTags {
          if (!item.isEmpty()) {
             CompoundTag compound = new CompoundTag();
             compound.putByte("Slot", (byte)slot);
-            item.save(compound);
+            StackNbt.save(item, compound);
             nbtList.add(compound);
          }
       }
@@ -174,7 +176,7 @@ public class NBTTags {
             if (!NoppesUtilServer.isItemStackNull(entry.getValue().getMCItemStack())) {
                CompoundTag compound = new CompoundTag();
                compound.putByte("Slot", entry.getKey().byteValue());
-               entry.getValue().getMCItemStack().save(compound);
+               StackNbt.save(entry.getValue().getMCItemStack(), compound);
                nbtList.add(compound);
             }
          }
@@ -190,7 +192,7 @@ public class NBTTags {
             CompoundTag compound = new CompoundTag();
             compound.putByte("Slot", (byte) slot);
             ListTag ingredients = new ListTag();
-            for (ItemStack ing : ingredient.getItems()) { ingredients.add(ing.save(new CompoundTag())); }
+            for (ItemStack ing : ingredient.getItems()) { ingredients.add(StackNbt.save(ing)); }
             compound.put("Ingredients", ingredients);
             nbtList.add(compound);
          }

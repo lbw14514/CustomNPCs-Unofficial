@@ -1,5 +1,7 @@
 package noppes.npcs.packets.client;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.ToastComponent;
 import net.minecraft.nbt.CompoundTag;
@@ -72,7 +74,7 @@ public class PacketAchievement extends PacketBasic {
                  .append(quest.getTitle());
          int[] pr = compound.getIntArray("Progress").orElse(new int[0]);
          if (compound.getStringOr("Type", "").equalsIgnoreCase("craft")) {
-            ItemStack item = ItemStack.of(compound.getCompoundOrEmpty("Item"));
+            ItemStack item = StackNbt.load(compound.getCompoundOrEmpty("Item"));
             showMessage = (MutableComponent) item.getDisplayName();
          } else {
             showMessage = Component.translatable(compound.getStringOr("TargetName", ""));

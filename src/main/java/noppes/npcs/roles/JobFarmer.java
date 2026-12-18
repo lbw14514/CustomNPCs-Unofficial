@@ -1,5 +1,7 @@
 package noppes.npcs.roles;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
@@ -61,7 +63,7 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
       super.load(compound);
       type = JobType.FARMER;
       chestMode = compound.getIntOr("JobChestMode", 0);
-      holding = ItemStack.of(compound.getCompoundOrEmpty("JobHolding"));
+      holding = StackNbt.load(compound.getCompoundOrEmpty("JobHolding"));
       blockTicks = 1100;
       // New from Unofficial (BetaZavr)
       if (compound.contains("Range")) { setRange(compound.getIntOr("Range", 0)); }
@@ -71,7 +73,7 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
    public CompoundTag save(CompoundTag compound) {
       super.save(compound);
       compound.putInt("JobChestMode", chestMode);
-      if (!holding.isEmpty()) { compound.put("JobHolding", holding.save(new CompoundTag())); }
+      if (!holding.isEmpty()) { compound.put("JobHolding", holdStackNbt.save(ing)); }
       // New from Unofficial (BetaZavr)
       compound.putInt("Range", range);
       return compound;

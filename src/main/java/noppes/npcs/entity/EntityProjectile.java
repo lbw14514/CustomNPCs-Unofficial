@@ -1,5 +1,7 @@
 package noppes.npcs.entity;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 
 import net.minecraft.core.BlockPos;
@@ -481,7 +483,7 @@ public class EntityProjectile extends ThrowableProjectile {
          setDeltaMovement(new Vec3(tagList.getDoubleOr(0, 0.0d), tagList.getDoubleOr(1, 0.0d), tagList.getDoubleOr(2, 0.0d)));
       }
       CompoundTag var2 = compound.getCompoundOrEmpty("Item");
-      ItemStack item = ItemStack.of(var2);
+      ItemStack item = StackNbt.load(var2);
       if (item.isEmpty()) { discard(); }
       else { entityData.set(ItemStackThrown, item); }
    }

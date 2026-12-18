@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -100,7 +102,7 @@ public class QuestData {
                   CompoundTag nbt = crafts.getCompoundOrEmpty(i);
                   if (nbt.getIntOr("ObjectPos", 0) == pos) {
                      if (nbt.contains("Slot")) {
-                        nbt.put("Item", task.getItemStack().save(new CompoundTag()));
+                        nbt.put("Item", StackNbt.save(task.getItemStack()));
                         found = true;
                      }
                      else { crafts.remove(i); }
@@ -109,7 +111,7 @@ public class QuestData {
                }
                if (!found) {
                   CompoundTag nbt = new CompoundTag();
-                  nbt.put("Item", task.getItemStack().save(new CompoundTag()));
+                  nbt.put("Item", StackNbt.save(task.getItemStack()));
                   nbt.putInt("Value", 0);
                   nbt.putInt("ObjectPos", pos);
                   crafts.add(nbt);

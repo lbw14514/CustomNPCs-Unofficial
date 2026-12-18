@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -46,7 +48,7 @@ public class SPacketNbtBookStackSave extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        ItemStack mcItem = ItemStack.of(data);
+        ItemStack mcItem = StackNbt.load(data);
         if (mcItem.isEmpty()) { player.sendSystemMessage(Component.translatable("nbt.book.not.correct.nbt")); }
         else {
             player.setItemInHand(InteractionHand.OFF_HAND, mcItem);

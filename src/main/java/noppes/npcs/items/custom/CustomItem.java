@@ -1,5 +1,7 @@
 package noppes.npcs.items.custom;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.google.common.collect.ImmutableMultimap;
@@ -71,7 +73,7 @@ public class CustomItem extends Item implements ICustomElement {
         }
         if (nbtItem.contains("Enchantability")) { enchantability = nbtItem.getIntOr("Enchantability", 0); }
         else { enchantability = 10; }
-        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = ItemStack.EMPTY; }
 
         if (attackDamage > 0.0d) {

@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -160,7 +162,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
             break;
          } // edit
          case 1: {
-            if (stack != null && !stack.isEmpty()) { Packets.sendServer(new SPacketGiveStack(stack.save(new CompoundTag()))); }
+            if (stack != null && !stack.isEmpty()) { Packets.sendServer(new SPacketGiveStack(StackNbt.save(stack))); }
             break;
          } // copy stack
          case 2: {
@@ -245,7 +247,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
 
    @Override
    public void setGuiData(CompoundTag nbt) {
-      if (nbt.contains("Item") && nbt.getBooleanOr("Item", false)) { stack = ItemStack.of(nbt.getCompoundOrEmpty("Data")); }
+      if (nbt.contains("Item") && nbt.getBooleanOr("Item", false)) { stack = StackNbt.load(nbt.getCompoundOrEmpty("Data")); }
       else if (nbt.contains("EntityId")) {
          entityId = nbt.getIntOr("EntityId", 0);
          entity = player.level().getEntity(entityId);

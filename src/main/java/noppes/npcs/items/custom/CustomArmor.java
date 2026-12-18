@@ -1,5 +1,7 @@
 package noppes.npcs.items.custom;
 
+import noppes.npcs.util.StackNbt;
+
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.client.renderer.block.model.ItemTransform;
@@ -69,7 +71,7 @@ public class CustomArmor extends ArmorItem implements ICustomElement {
         if (tough > 0.0f) { ((IArmorItemMixin) this).setToughness(tough); }
         if (enchantabilityIn > 0) { enchantability = enchantabilityIn; }
         else { enchantability = armorMaterial.getEnchantmentValue(); }
-        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
         if (knockback > 0) { ((IArmorItemMixin) this).setKnockbackResistance(knockback); }
         if (nbtData.contains("OBJData")) {

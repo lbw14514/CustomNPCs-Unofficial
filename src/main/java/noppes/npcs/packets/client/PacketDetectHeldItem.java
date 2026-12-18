@@ -1,5 +1,7 @@
 package noppes.npcs.packets.client;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.FriendlyByteBuf;
@@ -33,7 +35,7 @@ public class PacketDetectHeldItem extends PacketBasic {
     @OnlyIn(Dist.CLIENT)
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        ItemStack stack = ItemStack.of(data);
+        ItemStack stack = StackNbt.load(data);
         if (slotID >= 0) { player.getInventory().setItem(slotID, stack); }
         else { player.containerMenu.setCarried(stack); }
         CustomNpcs.debugData.end("Packets");

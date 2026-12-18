@@ -1,5 +1,7 @@
 package noppes.npcs.items.custom;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -34,7 +36,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
         nbtData = nbtItem;
         if (nbtItem.contains("Enchantability") && nbtItem.getIntOr("Enchantability", 0) > 0) { enchantability = nbtItem.getIntOr("Enchantability", 0); }
         else { enchantability = 1; }
-        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
 
         fishingLineColor = nbtData.contains("FishingLineColor") ? nbtData.getIntOr("FishingLineColor", 0) : 0;

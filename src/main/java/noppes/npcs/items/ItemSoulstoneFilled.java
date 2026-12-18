@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -31,7 +33,7 @@ public class ItemSoulstoneFilled extends Item {
    @Override
    @OnlyIn(Dist.CLIENT)
    public void appendHoverText(@Nonnull ItemStack stack, Level level, @Nonnull List<Component> list, @Nonnull TooltipFlag flag) {
-      CompoundTag compound = stack.getTag();
+      CompoundTag compound = StackNbt.getTag(stack);
       if (compound != null && compound.contains("Entity")) {
          MutableComponent name = Component.translatable(compound.getStringOr("Name", ""));
          if (compound.contains("DisplayName")) {
@@ -52,7 +54,7 @@ public class ItemSoulstoneFilled extends Item {
             }
          }
          list.add(name);
-         if (stack.getTag().contains("ExtraText")) {
+         if (StackNbt.getTag(stack).contains("ExtraText")) {
             MutableComponent text = Component.literal("");
             String[] split = compound.getStringOr("ExtraText", "").split(",");
             for (String s : split) { text.append(Component.translatable(s)); }
@@ -72,8 +74,8 @@ public class ItemSoulstoneFilled extends Item {
    }
 
    public static Entity Spawn(Player player, ItemStack stack, Level level, BlockPos pos) {
-      if (!level.isClientSide() && stack.getTag() != null && stack.getTag().contains("Entity")) {
-         CompoundTag compound = stack.getTag().getCompoundOrEmpty("Entity");
+      if (!level.isClientSide() && StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("Entity")) {
+         CompoundTag compound = StackNbt.getTag(stack).getCompoundOrEmpty("Entity");
          Entity entity = EntityType.create(compound, level).orElse(null);
          if (entity != null) {
             entity.setPos(pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D);

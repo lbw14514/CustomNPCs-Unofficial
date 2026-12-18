@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,8 +42,7 @@ public class SPacketRegionRemove extends PacketServerBasic {
         CustomNpcs.debugData.start("Packets");
         if (BorderController.getInstance().regions.containsKey(regionID)) {
             if (!player.getMainHandItem().isEmpty() && player.getMainHandItem().getItem() instanceof ItemBoundary) {
-                CompoundTag compound = player.getMainHandItem().getOrCreateTag();
-                compound.remove("RegionID");
+                StackNbt.updateTag(player.getMainHandItem(), c -> c.remove("RegionID"));
             }
             if (BorderController.getInstance().removeRegion(regionID)) {
                 for (ServerPlayer p : CustomNpcs.Server.getPlayerList().getPlayers()) { BorderController.getInstance().sendTo(p); }

@@ -1,5 +1,7 @@
 package noppes.npcs.client.layer.block;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +63,7 @@ public class LayerBlockModel implements ILayerBlockModel {
         CompoundTag nbtLayer = new CompoundTag();
         // models
         if (!itemModel.isEmpty()) {
-            nbtLayer.put("ItemModel", itemModel.getMCItemStack().save(new CompoundTag()));
+            nbtLayer.put("ItemModel", StackNbt.save(itemModel.getMCItemStack()));
         }
         if (!blockModel.isEmpty()) {
             nbtLayer.put("BlockModel", blockModel.save());
@@ -112,7 +114,7 @@ public class LayerBlockModel implements ILayerBlockModel {
         CompoundTag nbtLayer = nbt.getMCNBT();
         // models
         if (nbtLayer.contains("ItemModel")) {
-            itemModel = (ItemStackWrapper) Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(ItemStack.of(nbtLayer.getCompoundOrEmpty("ItemModel")));
+            itemModel = (ItemStackWrapper) Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(StackNbt.load(nbtLayer.getCompoundOrEmpty("ItemModel")));
         }
         if (nbtLayer.contains("BlockModel")) {
             blockModel = BlockWrapper.of(nbt.getMCNBT().getCompoundOrEmpty("BlockModel"));

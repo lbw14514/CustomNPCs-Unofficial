@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.NpcAPI;
@@ -38,7 +40,7 @@ public class OverlayRenderItemWrapper extends OverlayComponentWrapper implements
    @Override
    public void fromNbt(INbt iNbt) {
       super.fromNbt(iNbt);
-      item = ItemStack.of(iNbt.getCompoundOrEmpty("item").getMCNBT());
+      item = StackNbt.load(iNbt.getCompoundOrEmpty("item").getMCNBT());
    }
 
 }

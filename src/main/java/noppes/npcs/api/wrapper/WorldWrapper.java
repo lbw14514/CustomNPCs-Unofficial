@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.google.common.collect.Lists;
@@ -367,7 +369,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public IItemStack createItemFromNbt(INbt nbt) {
-      ItemStack item = ItemStack.of(nbt.getMCNBT());
+      ItemStack item = StackNbt.load(nbt.getMCNBT());
       if (item.isEmpty()) {
          throw new CustomNPCsException("Failed to create an item from given NBT");
       } else {

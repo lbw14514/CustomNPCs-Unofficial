@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
@@ -44,7 +46,7 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
          boolean summon = false;
          ItemStack stackCloner = player.getMainHandItem();
          if (data.overlay.isPressedShift()) {
-            CompoundTag nbt = stackCloner.getTag();
+            CompoundTag nbt = StackNbt.getTag(stackCloner);
             if (nbt != null && nbt.contains("Settings")) {
                CompoundTag nbtData = nbt.getCompoundOrEmpty("Settings");
                if (nbtData.getBooleanOr("isServerClone", false)) {
@@ -80,7 +82,7 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
    @Override
    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
       list.add(Component.translatable("info.item.cloner"));
-      CompoundTag nbt = stack.getTag();
+      CompoundTag nbt = StackNbt.getTag(stack);
       if (nbt == null || !nbt.contains("Settings")) {
          list.add(Component.translatable("info.item.cloner.empty.0"));
          list.add(Component.translatable("info.item.cloner.empty.1"));
@@ -93,7 +95,7 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
    @OnlyIn(Dist.CLIENT)
    @Override
    public boolean isFoil(@Nonnull ItemStack stack) {
-      CompoundTag nbt = stack.getTag();
+      CompoundTag nbt = StackNbt.getTag(stack);
       return super.isFoil(stack) || (nbt != null && nbt.contains("Settings") &&
               !nbt.getCompoundOrEmpty("Settings").getStringOr("Name", "").isEmpty());
    }

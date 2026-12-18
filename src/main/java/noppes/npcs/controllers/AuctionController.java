@@ -1,5 +1,7 @@
 package noppes.npcs.controllers;
 
+import noppes.npcs.util.StackNbt;
+
 import com.google.common.collect.Lists;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -350,7 +352,7 @@ public class AuctionController implements IAuctionHandler {
                             ListTag nbtList = compound.getListOrEmpty("Statistics");
                             for (int i = 0; i < nbtList.size(); i++) {
                                 CompoundTag stat = nbtList.getCompoundOrEmpty(i);
-                                statistics.put(ItemStack.of(stat.getCompoundOrEmpty("Key")),
+                                statistics.put(StackNbt.load(stat.getCompoundOrEmpty("Key")),
                                         new Double[] { stat.getDoubleOr("Count", 0.0d), stat.getDoubleOr("Cost", 0.0d) });
                             }
                         } else {

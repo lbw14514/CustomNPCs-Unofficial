@@ -1,5 +1,7 @@
 package noppes.npcs.schematics;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -45,7 +47,7 @@ public class SchematicBlockData {
                     new BlockHitResult(new Vec3(0.0f, 0.0f, 0.0f), Direction.DOWN, BlockPos.ZERO, false)));
         }
         nbtTile = null;
-        if (stack.hasTag() && stack.getTag() != null) { nbtTile = stack.getTag().copy(); }
+        if (StackNbt.hasTag(stack) && StackNbt.getTag(stack) != null) { nbtTile = StackNbt.getTag(stack).copy(); }
     }
 
     public void set(BlockPos pos) {

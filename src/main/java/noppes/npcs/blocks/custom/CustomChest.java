@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.custom;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -112,8 +114,8 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
     public void setPlacedBy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity placer, @Nonnull ItemStack item) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof CustomTileEntityChest tile) {
-            if (item.hasTag() && item.getTag() != null && item.getTag().contains("BlockEntityTag")) {
-                tile.load(item.getTag().getCompoundOrEmpty("BlockEntityTag"));
+            if (StackNbt.hasTag(item) && StackNbt.getTag(item) != null && StackNbt.getTag(item).contains("BlockEntityTag")) {
+                tile.load(StackNbt.getTag(item).getCompoundOrEmpty("BlockEntityTag"));
             }
         }
     }

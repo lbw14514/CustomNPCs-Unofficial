@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -919,7 +921,7 @@ public class ClientEventHandler {
             // Show rayTrace point
             int id = -1;
             if (mainStack.getItem() instanceof IItemBoundary) {
-                if (mainStack.getTag() != null && mainStack.getTag().contains("RegionID")) { id = mainStack.getTag().getIntOr("RegionID", 0); }
+                if (StackNbt.getTag(mainStack) != null && StackNbt.getTag(mainStack).contains("RegionID")) { id = StackNbt.getTag(mainStack).getIntOr("RegionID", 0); }
                 Zone3D reg = BorderController.getInstance().getRegion(id);
                 // choosing a central position to create a new region
                 if ((PlayerData.get(mc.player).overlay.isPressedShift() || reg == null) &&

@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -58,7 +60,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
     }
 
     protected boolean getIsNotFoundNpc(ItemStack stack) {
-        CompoundTag compound = stack.getTag();
+        CompoundTag compound = StackNbt.getTag(stack);
         if (compound != null && compound.contains("NPCID")) {
             EntityNPCInterface npcIn = null;
             ServerLevel level;
@@ -76,7 +78,7 @@ public class SPacketResetItemMoving extends PacketServerBasic {
                 compound.remove("NPCID");
                 compound.remove("NPCUUID");
                 compound.remove("NPCDIM");
-                if (compound.isEmpty()) { stack.setTag(null); }
+                if (compound.isEmpty()) { StackNbt.setTag(stack, null); }
                 return true;
             }
             if (npcIn.getId() != compound.getIntOr("NPCID", 0) ||

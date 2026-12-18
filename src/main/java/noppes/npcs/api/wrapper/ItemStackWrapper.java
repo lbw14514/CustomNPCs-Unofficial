@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.google.common.collect.Multimap;
@@ -98,8 +100,8 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    @Override
    public void setAttribute(String name, double value, int slot) {
       if (slot >= -1 && slot <= 5) {
-         CompoundTag compound = item.getTag();
-         if (compound == null) { item.setTag(compound = new CompoundTag()); }
+         CompoundTag compound = StackNbt.getTag(item);
+         if (compound == null) { StackNbt.setTag(item, compound = new CompoundTag()); }
          ListTag tagList = compound.getListOrEmpty("AttributeModifiers");
          ListTag newList = new ListTag();
          UUID uuid = null;
@@ -122,7 +124,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public double getAttribute(String name) {
-      CompoundTag compound = item.getTag();
+      CompoundTag compound = StackNbt.getTag(item);
       if (compound == null) { return 0.0D; }
       Multimap<Attribute, AttributeModifier> map = item.getAttributeModifiers(EquipmentSlot.MAINHAND);
       Iterator<Entry<Attribute, AttributeModifier>> var4 = map.entries().iterator();
@@ -137,7 +139,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public boolean hasAttribute(String name) {
-      CompoundTag compound = item.getTag();
+      CompoundTag compound = StackNbt.getTag(item);
       if (compound != null) {
          ListTag tagList = compound.getListOrEmpty("AttributeModifiers");
          for (int i = 0; i < tagList.size(); ++i) {
@@ -183,8 +185,8 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
          if (!compound.getStringOr("id", "").equalsIgnoreCase(id)) { newList.add(compound); }
       }
       if (list.size() == newList.size()) { return false; }
-      CompoundTag compound = item.getTag();
-      if (compound == null) { item.setTag(compound = new CompoundTag()); }
+      CompoundTag compound = StackNbt.getTag(item);
+      if (compound == null) { StackNbt.setTag(item, compound = new CompoundTag()); }
       compound.put("ench", newList);
       return true;
    }
@@ -211,16 +213,16 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
 
    @Override
    public INbt getNbt() {
-      CompoundTag compound = item.getTag();
+      CompoundTag compound = StackNbt.getTag(item);
       if (compound == null) {
-         item.setTag(compound = new CompoundTag());
+         StackNbt.setTag(item, compound = new CompoundTag());
       }
       return new NBTWrapper(compound);
    }
 
    @Override
    public boolean hasNbt() {
-      CompoundTag compound = item.getTag();
+      CompoundTag compound = StackNbt.getTag(item);
       return compound != null && !compound.isEmpty();
    }
 
@@ -278,7 +280,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    @Override
    public INbt getItemNbt() {
       CompoundTag compound = new CompoundTag();
-      item.save(compound);
+      StackNbt.save(item, compound);
       return new NBTWrapper(compound);
    }
 
@@ -393,7 +395,7 @@ public class ItemStackWrapper implements IItemStack, ICapabilitySerializable<Com
    }
 
    @Override
-   public void removeNbt() { item.setTag(null); }
+   public void removeNbt() { StackNbt.setTag(item, null); }
 
    @Override
    public boolean compare(IItemStack item, boolean ignoreNBT) {

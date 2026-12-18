@@ -1,5 +1,7 @@
 package noppes.npcs;
 
+import noppes.npcs.util.StackNbt;
+
 import java.io.*;
 import java.lang.reflect.*;
 import java.net.URL;
@@ -153,7 +155,7 @@ public class ScriptPlayerEventHandler {
                compound.putInt("QuestID", questData.quest.id);
                compound.putString("Type", "craft");
                compound.putIntArray("Progress", new int[] { amount, questObjective.getMaxProgress() });
-               compound.put("Item", crafting.save(new CompoundTag()));
+               compound.put("Item", StackNbt.save(crafting));
                compound.putInt("MessageType", 0);
                Packets.send(player, new PacketAchievement(Component.empty(), Component.empty(), 0, compound));
             }
@@ -169,7 +171,7 @@ public class ScriptPlayerEventHandler {
                player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
                if (ch) {
                   CompoundTag nbtStack = new CompoundTag();
-                  player.getInventory().getSelected().save(nbtStack);
+                  StackNbt.save(player.getInventory().getSelected(), nbtStack);
                   Packets.send(player, new PacketDetectHeldItem(-1, nbtStack));
                }
             }
@@ -442,7 +444,7 @@ public class ScriptPlayerEventHandler {
       CustomNpcs.debugData.start(event.getEntity());
       if (event.getPlacedBlock().getBlock() instanceof BannerBlock && player.getMainHandItem().getItem() instanceof BannerItem) {
          CompoundTag nbt = new CompoundTag();
-         player.getMainHandItem().save(nbt);
+         StackNbt.save(player.getMainHandItem(), nbt);
          if (nbt.contains("BlockEntityTag") && nbt.getCompoundOrEmpty("BlockEntityTag").contains("FactionID")) {
             BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
             if (blockEntity instanceof BannerBlockEntity tile) {
@@ -454,7 +456,7 @@ public class ScriptPlayerEventHandler {
               BlockWrapper.createNew(((ServerLevel) event.getLevel()).getLevel(), event.getPos(), event.getPlacedBlock()))));
       if (event.isCanceled()) {
          CompoundTag nbtStack = new CompoundTag();
-         player.getMainHandItem().save(nbtStack);
+         StackNbt.save(player.getMainHandItem(), nbtStack);
          Packets.send(player, new PacketDetectHeldItem(player.getInventory().selected, nbtStack));
       }
       CustomNpcs.debugData.end(event.getEntity());

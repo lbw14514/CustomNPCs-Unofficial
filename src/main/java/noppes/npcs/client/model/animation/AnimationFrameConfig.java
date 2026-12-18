@@ -1,5 +1,7 @@
 package noppes.npcs.client.model.animation;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 
 import net.minecraft.nbt.CompoundTag;
@@ -175,10 +177,10 @@ public class AnimationFrameConfig implements IAnimationFrame {
         NpcAPI api = NpcAPI.Instance();
         if (compound.contains("HoldRightStack")) {
             assert api != null;
-            this.setHoldRightStack(api.getIItemStack(ItemStack.of(compound.getCompoundOrEmpty("HoldRightStack")))); }
+            this.setHoldRightStack(api.getIItemStack(StackNbt.load(compound.getCompoundOrEmpty("HoldRightStack")))); }
         if (compound.contains("HoldLeftStack")) {
             assert api != null;
-            this.setHoldLeftStack(api.getIItemStack(ItemStack.of(compound.getCompoundOrEmpty("HoldLeftStack")))); }
+            this.setHoldLeftStack(api.getIItemStack(StackNbt.load(compound.getCompoundOrEmpty("HoldLeftStack")))); }
 
         this.parts.clear();
         for (int i = 0; i < compound.getListOrEmpty("PartConfigs").size(); i++) {
@@ -290,8 +292,8 @@ public class AnimationFrameConfig implements IAnimationFrame {
         compound.putInt("Version", 1);
         compound.putInt("HoldRightType", this.holdRightType);
         compound.putInt("HoldLeftType", this.holdLeftType);
-        compound.put("HoldRightStack", this.holdRightStack.getMCItemStack().save(new CompoundTag()));
-        compound.put("HoldLeftStack", this.holdLeftStack.getMCItemStack().save(new CompoundTag()));
+        compound.put("HoldRightStack", StackNbt.save(this.holdRightStack.getMCItemStack()));
+        compound.put("HoldLeftStack", StackNbt.save(this.holdLeftStack.getMCItemStack()));
         compound.putByteArray("ShowStacks", new byte[] { (byte) (showMainHand ? 1 : 0), (byte) (showOffHand ? 1 : 0), (byte) (showHelmet ? 1 : 0), (byte) (showBody ? 1 : 0), (byte) (showLegs ? 1 : 0), (byte) (showFeets ? 1 : 0) });
 
         ListTag listDHB = new ListTag();

@@ -1,5 +1,7 @@
 package noppes.npcs.entity.data;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 
 import net.minecraft.ChatFormatting;
@@ -186,8 +188,8 @@ public class DropSet implements Container, ICustomDrop {
                 }
             }
         }
-        if (dItem.hasTag()) {
-            if (dItem.getTag() != null && dItem.getTag().isEmpty()) { dItem.setTag(null); }
+        if (StackNbt.hasTag(dItem)) {
+            if (StackNbt.getTag(dItem) != null && StackNbt.getTag(dItem).isEmpty()) { StackNbt.setTag(dItem, null); }
         }
         return dItem;
     }
@@ -280,7 +282,7 @@ public class DropSet implements Container, ICustomDrop {
         amount = new int[] { 1, 1 };
         // Amount
         if (itemIn.getCount() > 1) { amount[1] = itemIn.getCount(); }
-        CompoundTag itemNbt = itemIn.getTag() == null ? new CompoundTag() : itemIn.getTag();
+        CompoundTag itemNbt = StackNbt.getTag(itemIn) == null ? new CompoundTag() : StackNbt.getTag(itemIn);
         // Enchants
         if (itemNbt.contains("ench") || itemNbt.contains("StoredEnchantments")) {
             String key = itemNbt.contains("ench") ? "ench" : "StoredEnchantments";
@@ -321,9 +323,9 @@ public class DropSet implements Container, ICustomDrop {
         setChance(ch);
         // Simple Item Set
         CompoundTag itemFromNbt = new CompoundTag();
-        itemIn.save(itemFromNbt);
+        StackNbt.save(itemIn, itemFromNbt);
         if (!itemNbt.isEmpty()) { itemFromNbt.put("tag", itemNbt); }
-        ItemStack newItem = ItemStack.of(itemFromNbt);
+        ItemStack newItem = StackNbt.load(itemFromNbt);
         newItem.setCount(1);
         item = newItem;
     }
@@ -588,7 +590,7 @@ public class DropSet implements Container, ICustomDrop {
     public void clearContent() { }
 
     public void load(CompoundTag nbtDS) {
-        item = ItemStack.of(nbtDS.getCompoundOrEmpty("Item"));
+        item = StackNbt.load(nbtDS.getCompoundOrEmpty("Item"));
         chance = nbtDS.getDoubleOr("Chance", 0.0d);
         if (nbtDS.contains("LootMode")) { lootMode = nbtDS.getBooleanOr("LootMode", false) ? 1 : 0;}
         else if (nbtDS.contains("LootMode")) { lootMode = nbtDS.getIntOr("LootMode", 0);}
@@ -637,7 +639,7 @@ public class DropSet implements Container, ICustomDrop {
 
     public CompoundTag save() {
         CompoundTag nbtDS = new CompoundTag();
-        nbtDS.put("Item", item.save(new CompoundTag()));
+        nbtDS.put("Item", StackNbt.save(item));
         nbtDS.putDouble("Chance", chance);
         nbtDS.putInt("LootMode", lootMode);
         nbtDS.putBoolean("TiedToLevel", tiedToLevel);

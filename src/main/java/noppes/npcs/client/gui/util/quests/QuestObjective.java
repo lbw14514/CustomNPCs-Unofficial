@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util.quests;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.HashMap;
@@ -130,7 +132,7 @@ public class QuestObjective implements IQuestObjective {
         for (int i = 0; i < data.extraData.getListOrEmpty("Crafts").size(); ++i) {
             CompoundTag compound = data.extraData.getListOrEmpty("Crafts").getCompoundOrEmpty(i);
             if (compound.getIntOr("ObjectPos", 0) != objectPos) { continue; }
-            map.put(ItemStack.of(compound.getCompoundOrEmpty("Item")), compound.getIntOr("Value", 0));
+            map.put(StackNbt.load(compound.getCompoundOrEmpty("Item")), compound.getIntOr("Value", 0));
         }
         return map;
     }
@@ -180,7 +182,7 @@ public class QuestObjective implements IQuestObjective {
         }
         if (type == EnumQuestTask.AREAKILL) { nbtTask.putInt("Range", range); }
         if (!item.isEmpty()) {
-            nbtTask.put("Item", item.save(new CompoundTag()));
+            nbtTask.put("Item", StackNbt.save(item));
             nbtTask.putBoolean("LeaveItem", leaveItem);
             nbtTask.putBoolean("IgnoreDamage", ignoreDamage);
             nbtTask.putBoolean("IgnoreNBT", ignoreNBT);
@@ -356,7 +358,7 @@ public class QuestObjective implements IQuestObjective {
         }
         if (nbtTask.contains("Range")) { setAreaRange(nbtTask.getIntOr("Range", 0)); }
         if (nbtTask.contains("Item")) {
-            setItem(ItemStack.of(nbtTask.getCompoundOrEmpty("Item")));
+            setItem(StackNbt.load(nbtTask.getCompoundOrEmpty("Item")));
             leaveItem = nbtTask.getBooleanOr("LeaveItem", false);
             ignoreDamage = nbtTask.getBooleanOr("IgnoreDamage", false);
             ignoreNBT = nbtTask.getBooleanOr("IgnoreNBT", false);
@@ -413,7 +415,7 @@ public class QuestObjective implements IQuestObjective {
             Set<ItemStack> sets = new HashSet<>();
             for(int i = 0; i < nbtList.size(); ++i) {
                 CompoundTag compound = nbtList.getCompoundOrEmpty(i);
-                ItemStack item = ItemStack.of(compound.getCompoundOrEmpty("Item"));
+                ItemStack item = StackNbt.load(compound.getCompoundOrEmpty("Item"));
                 if (compound.getIntOr("ObjectPos", 0) == objectPos) {
                     for (ItemStack craft : crafted.keySet()) {
                         if (NoppesUtilPlayer.compareItems(item, craft, ignoreDamage, ignoreNBT)) {
@@ -426,7 +428,7 @@ public class QuestObjective implements IQuestObjective {
             for (ItemStack item : crafted.keySet()) {
                 if (sets.contains(item)) { continue; }
                 CompoundTag compound = new CompoundTag();
-                compound.put("Item", item.save(new CompoundTag()));
+                compound.put("Item", StackNbt.save(item));
                 compound.putInt("Value", crafted.get(item));
                 compound.putInt("ObjectPos", objectPos);
                 nbtList.add(compound);
@@ -612,7 +614,7 @@ public class QuestObjective implements IQuestObjective {
             compound.putInt("QuestID", questData.quest.id);
             compound.putString("Type", "craft");
             compound.putIntArray("Progress", new int[] { progress, maxProgress });
-            compound.put("Item", item.save(new CompoundTag()));
+            compound.put("Item", StackNbt.save(item));
             if (player instanceof ServerPlayer sPlayer) {
                 Packets.send(sPlayer, new PacketAchievement(Component.empty(), Component.empty(), 0, compound));
             }

@@ -1,5 +1,7 @@
 package noppes.npcs.items.custom;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +26,7 @@ public class CustomShield extends ShieldItem implements ICustomElement {
             enchantability = nbtItem.getIntOr("Enchantability", 0);
         }
         else { enchantability = 0; }
-        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
     }
 

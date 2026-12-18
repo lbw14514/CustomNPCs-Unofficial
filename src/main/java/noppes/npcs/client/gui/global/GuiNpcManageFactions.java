@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.client.renderer.RenderPipelines;
 
 import java.util.*;
@@ -227,11 +229,11 @@ public class GuiNpcManageFactions
             if (faction.id >= 0) {
                ItemStack stack = new ItemStack(Items.WHITE_BANNER);
                stack.setHoverName(Component.literal(faction.name));
-               CompoundTag nbt = stack.getTag();
-               if (nbt == null) { stack.setTag(nbt = new CompoundTag()); }
+               CompoundTag nbt = StackNbt.getTag(stack);
+               if (nbt == null) { StackNbt.setTag(stack, nbt = new CompoundTag()); }
                nbt.put("BlockEntityTag", new CompoundTag());
                nbt.getCompoundOrEmpty("BlockEntityTag").putInt("FactionID", faction.id);
-               Packets.sendServer(new SPacketGiveStack(stack.save(new CompoundTag())));
+               Packets.sendServer(new SPacketGiveStack(StackNbt.save(stack)));
             }
             break;
          } // get flag

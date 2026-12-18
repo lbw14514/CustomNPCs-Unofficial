@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -41,9 +43,9 @@ public class ItemSaver extends Item implements INPCToolItem, ISpecBuilder {
             list.add(Component.translatable("info.item.builder.range.1", "" + builder.region[0], "" + builder.region[1], "" + builder.region[2]));
         } else {
             list.add(Component.translatable("info.item.builder.main.2"));
-            CompoundTag tags = stack.getTag();
+            CompoundTag tags = StackNbt.getTag(stack);
             if (tags != null && tags.contains("ID") && tags.contains("BuilderType")) {
-                Packets.sendServerDelayed(new SPacketGetBuildData(stack.getTag().getIntOr("ID", 0), stack.getTag().getIntOr("BuilderType", 0)), stack, 2000);
+                Packets.sendServerDelayed(new SPacketGetBuildData(StackNbt.getTag(stack).getIntOr("ID", 0), StackNbt.getTag(stack).getIntOr("BuilderType", 0)), stack, 2000);
             }
         }
     }
@@ -53,7 +55,7 @@ public class ItemSaver extends Item implements INPCToolItem, ISpecBuilder {
         if (pos == null) { return; }
         PlayerData data = PlayerData.get(player);
         BuilderData builder = ItemBuilder.getBuilder(stack, player);
-        if (data == null || !stack.hasTag() || builder == null || builder.getID() == -1) {
+        if (data == null || !StackNbt.hasTag(stack) || builder == null || builder.getID() == -1) {
             Packets.send(player, new PacketGuiOpen(getGUIType(), new BlockPos(-1, getType(), 0)));
             return;
         }
@@ -69,7 +71,7 @@ public class ItemSaver extends Item implements INPCToolItem, ISpecBuilder {
         if (pos == null) { return; }
         PlayerData data = PlayerData.get(player);
         BuilderData builder = ItemBuilder.getBuilder(stack, player);
-        if (data == null || !stack.hasTag() || builder == null || builder.getID() == -1) {
+        if (data == null || !StackNbt.hasTag(stack) || builder == null || builder.getID() == -1) {
             Packets.send(player, new PacketGuiOpen(getGUIType(), new BlockPos(-1, getType(), 0)));
             return;
         }

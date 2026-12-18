@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 
 import net.minecraft.ChatFormatting;
@@ -360,7 +362,7 @@ public class AuctionHouse implements IAuction {
 
         public void load(CompoundTag compound) {
             if (compound != null) {
-                setItem(ItemStack.of(compound.getCompoundOrEmpty("Item")));
+                setItem(StackNbt.load(compound.getCompoundOrEmpty("Item")));
                 ignoreDamage = compound.getBooleanOr("IgnoreDamage", false);
                 ignoreNBT = compound.getBooleanOr("IgnoreNBT", false);
             }
@@ -368,7 +370,7 @@ public class AuctionHouse implements IAuction {
 
         public CompoundTag save() {
             CompoundTag compound = new CompoundTag();
-            compound.put("Item", inventory.getItem(0).save(new CompoundTag()));
+            compound.put("Item", StackNbt.save(inventory.getItem(0)));
             compound.putBoolean("IgnoreDamage", ignoreDamage);
             compound.putBoolean("IgnoreNBT", ignoreNBT);
             return compound;

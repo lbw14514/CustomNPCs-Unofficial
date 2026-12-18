@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import java.io.File;
 import java.nio.file.Files;
 import java.util.*;
@@ -38,9 +40,9 @@ public class Bank {
       public CeilSettings(CompoundTag nbtCeil) { load(nbtCeil); }
 
       public void load(CompoundTag nbtCeil) {
-         if (nbtCeil.contains("CeilCurrency")) { openStack = ItemStack.of(nbtCeil.getCompoundOrEmpty("CeilCurrency")); }
+         if (nbtCeil.contains("CeilCurrency")) { openStack = StackNbt.load(nbtCeil.getCompoundOrEmpty("CeilCurrency")); }
          else { openStack = ItemStack.EMPTY; }
-         if (nbtCeil.contains("CeilUpgrade")) { upgradeStack = ItemStack.of(nbtCeil.getCompoundOrEmpty("CeilUpgrade")); }
+         if (nbtCeil.contains("CeilUpgrade")) { upgradeStack = StackNbt.load(nbtCeil.getCompoundOrEmpty("CeilUpgrade")); }
          else { upgradeStack = ItemStack.EMPTY; }
          startCells = nbtCeil.getIntOr("StartCeil", 0);
          maxCells = nbtCeil.getIntOr("MaxCeil", 0);
@@ -65,8 +67,8 @@ public class Bank {
       }
 
       public void save(CompoundTag nbtCeil) {
-         if (openStack != null && !openStack.isEmpty()) { nbtCeil.put("CeilCurrency", openStack.save(new CompoundTag())); }
-         if (upgradeStack != null && !upgradeStack.isEmpty()) { nbtCeil.put("CeilUpgrade", upgradeStack.save(new CompoundTag())); }
+         if (openStack != null && !openStack.isEmpty()) { nbtCeil.put("CeilCurrency", StackNbt.save(openStack)); }
+         if (upgradeStack != null && !upgradeStack.isEmpty()) { nbtCeil.put("CeilUpgrade", StackNbt.save(upgradeStack)); }
          nbtCeil.putInt("StartCeil", startCells);
          nbtCeil.putInt("MaxCeil", maxCells);
          nbtCeil.putInt("CeilId", ceil);

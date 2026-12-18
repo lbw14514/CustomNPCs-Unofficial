@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.BlockPos;
@@ -48,9 +50,9 @@ public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
             list.add(Component.translatable("info.item.builder.range.0", "" + builder.region[0], "" + builder.region[1], "" + builder.region[2]));
         } else {
             list.add(Component.translatable("info.item.builder.main.2"));
-            CompoundTag tags = stack.getTag();
+            CompoundTag tags = StackNbt.getTag(stack);
             if (tags != null && tags.contains("ID") && tags.contains("BuilderType")) {
-                Packets.sendServerDelayed(new SPacketGetBuildData(stack.getTag().getIntOr("ID", 0), stack.getTag().getIntOr("BuilderType", 0)), stack, 2000);
+                Packets.sendServerDelayed(new SPacketGetBuildData(StackNbt.getTag(stack).getIntOr("ID", 0), StackNbt.getTag(stack).getIntOr("BuilderType", 0)), stack, 2000);
             }
         }
     }
@@ -60,7 +62,7 @@ public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
         if (pos == null) { return; }
         PlayerData data = PlayerData.get(player);
         BuilderData builder = ItemBuilder.getBuilder(stack, player);
-        if (data == null || !stack.hasTag() || builder == null || builder.getID() == -1) {
+        if (data == null || !StackNbt.hasTag(stack) || builder == null || builder.getID() == -1) {
             NoppesUtilServer.openContainerGui(player, getGUIType(), (buffer) -> {
                 buffer.writeInt(-1);
                 buffer.writeBlockPos(new BlockPos(-1, getType(), 0));
@@ -100,7 +102,7 @@ public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
         builder.chances.put(emp, 100);
         player.sendSystemMessage(Component.translatable("builder.add.block", name));
         CompoundTag nbtStack = builder.getNbt();
-        stack.setTag(nbtStack);
+        StackNbt.setTag(stack, nbtStack);
         player.containerMenu.broadcastChanges();
         Packets.send(player, new PacketSyncUpdate(builder.getID(), 7, nbtStack));
     }
@@ -110,7 +112,7 @@ public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
         if (pos == null) { return; }
         PlayerData data = PlayerData.get(player);
         BuilderData builder = ItemBuilder.getBuilder(stack, player);
-        if (data == null || !stack.hasTag() || builder == null || builder.getID() == -1) {
+        if (data == null || !StackNbt.hasTag(stack) || builder == null || builder.getID() == -1) {
             NoppesUtilServer.openContainerGui(player, getGUIType(), (buffer) -> {
                 buffer.writeInt(-1);
                 buffer.writeBlockPos(new BlockPos(-1, getType(), 0));

@@ -1,5 +1,7 @@
 package noppes.npcs.packets.client;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -47,7 +49,7 @@ public class PacketOpenCase extends PacketBasic {
         buf.writeInt(msg.map.size());
         for (ItemStack stack : msg.map.keySet()) {
             CompoundTag nbt = new CompoundTag();
-            stack.save(nbt);
+            StackNbt.save(stack, nbt);
             nbt.putInt("CnpcStackSize", msg.map.get(stack));
             buf.writeNbt(nbt);
         }
@@ -62,7 +64,7 @@ public class PacketOpenCase extends PacketBasic {
             if (nbt != null) {
                 int count = nbt.getIntOr("CnpcStackSize", 0);
                 nbt.remove("CnpcStackSize");
-                mapIn.put(ItemStack.of(nbt), count);
+                mapIn.put(StackNbt.load(nbt), count);
             }
         }
         return new PacketOpenCase(dealID, mapIn);

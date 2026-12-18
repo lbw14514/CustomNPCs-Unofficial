@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -57,15 +59,14 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         }
         catch (Exception e) { LogWriter.error(e); }
         BlockPos pos = new BlockPos(x, y, z);
-        if (stack.getTag() != null && stack.getTag().contains("RegionID")) { id = stack.getTag().getIntOr("RegionID", 0); }
+        if (StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("RegionID")) { id = StackNbt.getTag(stack).getIntOr("RegionID", 0); }
         // Shift + LMB = New Region
         if (data.overlay.isPressedShift()) {
             Zone3D reg = BorderController.getInstance().createNew(player.level().dimension().location().toString(), pos);
             BorderController.getInstance().save();
             BorderController.getInstance().update(reg.getId());
             SPacketGuiOpen.sendOpenGui(player, EnumGuiType.BoundarySetting, null, new BlockPos(reg.getId(), 0, 0));
-            CompoundTag compound = stack.getOrCreateTag();
-            compound.putInt("RegionID", reg.getId());
+            StackNbt.updateTag(stack, c -> c.putInt("RegionID", reg.getId()));
             return;
         }
         // LMB = remove point
@@ -91,7 +92,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         BlockHitResult result = player.level().clip(new ClipContext(vec3d, vec3d2, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 
         int id = -1;
-        if (stack.getTag() != null && stack.getTag().contains("RegionID")) { id = stack.getTag().getIntOr("RegionID", 0); }
+        if (StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("RegionID")) { id = StackNbt.getTag(stack).getIntOr("RegionID", 0); }
         Zone3D reg = BorderController.getInstance().getRegion(id);
         int x = result.getBlockPos().getX();
         int y = result.getBlockPos().getY();
@@ -115,8 +116,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
             }
             if (reg == null && result.getType() != HitResult.Type.MISS) { reg = BorderController.getInstance().createNew(player.level().dimension().location().toString(), pos); }
             if (reg != null) {
-                CompoundTag compound = player.getMainHandItem().getOrCreateTag();
-                compound.putInt("RegionID", reg.getId());
+                StackNbt.updateTag(player.getMainHandItem(), c -> c.putInt("RegionID", reg.getId()));
                 SPacketGuiOpen.sendOpenGui(player, EnumGuiType.BoundarySetting, null, new BlockPos(id, reg.getIdNearestPoint(player.blockPosition()), 0));
             }
             return;
@@ -152,8 +152,8 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
     public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
         list.add(Component.translatable("info.item.boundary", Component.translatable("tile.npcborder.name").getString()));
         Zone3D reg = null;
-        if (stack.getTag() != null && stack.getTag().contains("RegionID")) {
-            reg = BorderController.getInstance().getRegion(stack.getTag().getIntOr("RegionID", 0));
+        if (StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("RegionID")) {
+            reg = BorderController.getInstance().getRegion(StackNbt.getTag(stack).getIntOr("RegionID", 0));
         }
         if (reg == null) {
             list.add(Component.translatable("info.item.boundary.2"));

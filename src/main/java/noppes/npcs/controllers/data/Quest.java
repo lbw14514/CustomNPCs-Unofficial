@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import com.google.common.base.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -139,7 +141,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
          ListTag tagList = compound.getCompoundOrEmpty("Rewards").getListOrEmpty("NpcMiscInv");
          for(int i = 0, j = 0; i < tagList.size(); ++i) {
             DropSet ds = new DropSet(this);
-            ds.setItem(0, ItemStack.of(tagList.getCompoundOrEmpty(i)));
+            ds.setItem(0, StackNbt.load(tagList.getCompoundOrEmpty(i)));
             ds.chance = 100.0d;
             ds.amount = new int[] { ds.item.getCount(), ds.item.getCount() };
             ds.pos = j++;

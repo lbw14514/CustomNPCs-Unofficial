@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 
 import com.google.common.base.Predicate;
@@ -203,7 +205,7 @@ public class Marcet implements IMarcet, Predicate<EntityNPCInterface> {
         inventory.clear();
         for (int i = 0; i < compound.getListOrEmpty("Inventory").size(); i++) {
             CompoundTag nbt = compound.getListOrEmpty("Inventory").getCompoundOrEmpty(i);
-            inventory.put(ItemStack.of(nbt), nbt.getIntOr("TotalCount", 0));
+            inventory.put(StackNbt.load(nbt), nbt.getIntOr("TotalCount", 0));
         }
 
         sections.clear();
@@ -350,7 +352,7 @@ public class Marcet implements IMarcet, Predicate<EntityNPCInterface> {
         ListTag items = new ListTag();
         for (ItemStack stack : new ArrayList<>(inventory.keySet())) {
             CompoundTag nbt = new CompoundTag();
-            stack.save(nbt);
+            StackNbt.save(stack, nbt);
             nbt.putInt("TotalCount", inventory.get(stack));
             items.add(nbt);
         }

@@ -1,5 +1,7 @@
 package noppes.npcs.potions;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffect;
@@ -37,7 +39,7 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
         super(category, nbtPotion.getIntOr("LiquidColor", 0));
         nbtData = nbtPotion;
 
-        if (nbtPotion.contains("CureItem")) { cureItem = ItemStack.of(nbtPotion.getCompoundOrEmpty("CureItem")); }
+        if (nbtPotion.contains("CureItem")) { cureItem = StackNbt.load(nbtPotion.getCompoundOrEmpty("CureItem")); }
         else { cureItem = ItemStack.EMPTY; }
 
         if (nbtPotion.contains("Modifiers")) {

@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.client.gui.screens.inventory;
 
+import noppes.npcs.util.StackNbt;
+
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -61,8 +63,8 @@ public class AbstractContainerScreenMixin {
                     };
                 }
             }
-            if (slotIn.getItem().getTag() != null && slotIn.getItem().getTag().contains("RarityShow")) {
-                CompoundTag nbt = slotIn.getItem().getTag().getCompoundOrEmpty("RarityShow");
+            if (StackNbt.getTag(slotIn.getItem()) != null && StackNbt.getTag(slotIn.getItem()).contains("RarityShow")) {
+                CompoundTag nbt = StackNbt.getTag(slotIn.getItem()).getCompoundOrEmpty("RarityShow");
                 if (nbt.contains("color") || nbt.contains("color") ||
                         nbt.contains("color")) {
                     int c;

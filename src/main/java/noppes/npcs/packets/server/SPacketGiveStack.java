@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -47,7 +49,7 @@ public class SPacketGiveStack extends PacketServerBasic {
     @Override
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
-        ItemStack mcItem = ItemStack.of(data);
+        ItemStack mcItem = StackNbt.load(data);
         if (!mcItem.isEmpty() && player.getInventory().add(mcItem.copy())) {
             NoppesUtilServer.playSound(player, SoundEvents.ITEM_PICKUP, 0.2F, ((player.getRandom().nextFloat() - player.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
             player.inventoryMenu.broadcastChanges();

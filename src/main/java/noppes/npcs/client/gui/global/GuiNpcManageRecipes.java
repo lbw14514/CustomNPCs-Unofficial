@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.global;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.awt.*;
@@ -149,7 +151,7 @@ public class GuiNpcManageRecipes
                itemName = Component.literal(registryName.toString());
                count = Component.literal("Count: ").withStyle(ChatFormatting.GRAY)
                        .append(Component.literal("" + stack.getCount()).withStyle(ChatFormatting.GOLD));
-               if (stack.hasTag()) {
+               if (StackNbt.hasTag(stack)) {
                   itemName.append(Component.literal("; (").withStyle(ChatFormatting.GRAY))
                           .append(Component.literal("has NBT").withStyle(ChatFormatting.LIGHT_PURPLE))
                           .append(Component.literal(")").withStyle(ChatFormatting.GRAY));

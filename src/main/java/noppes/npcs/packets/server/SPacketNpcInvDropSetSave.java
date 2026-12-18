@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
@@ -45,7 +47,7 @@ public class SPacketNpcInvDropSetSave extends PacketServerBasic {
     protected void handle() {
         CustomNpcs.debugData.start("Packets");
         int slot = compound.getIntOr("Slot", 0);
-        ItemStack stack = ItemStack.of(compound.getCompoundOrEmpty("Item"));
+        ItemStack stack = StackNbt.load(compound.getCompoundOrEmpty("Item"));
         if (stack.isEmpty()) { npc.inventory.removeDrop(slot); } // remove
         else if (slot == -1) {
             DropSet drop = (DropSet) npc.inventory.addDropItem(stack, 1.0d);

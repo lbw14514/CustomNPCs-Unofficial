@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper.gui;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -52,7 +54,7 @@ public class WrapperRecipe {
         compound.putString("Id", id.toString());
         compound.putString("Name", id.getPath());
         compound.putString("Group", group.getString());
-        compound.put("Item", product.save(new CompoundTag()));
+        compound.put("Item", StackNbt.save(product));
         int size = isGlobal ? 3 : 4;
         int maxX = 0;
         int maxY = 0;
@@ -83,7 +85,7 @@ public class WrapperRecipe {
             ListTag ings = new ListTag();
             if (!isShaped) {
                 if (ingredients.get(slotId) != null) {
-                    for (ItemStack ing : ingredients.get(slotId)) { ings.add(ing.save(new CompoundTag())); }
+                    for (ItemStack ing : ingredients.get(slotId)) { ings.add(StackNbt.save(ing)); }
                     if (!ings.isEmpty()) {
                         nbt.putByte("Slot", (byte) (nsPos++));
                         nbt.put("Ingredients", ings);
@@ -96,7 +98,7 @@ public class WrapperRecipe {
                 if (x >= minX && y >= minY && x < minX + width && y < minY + height) {
                     x -= minX;
                     y -= minY;
-                    for (ItemStack ing : ingredients.get(slotId)) { ings.add(ing.save(new CompoundTag())); }
+                    for (ItemStack ing : ingredients.get(slotId)) { ings.add(StackNbt.save(ing)); }
                     nbt.putByte("Slot", (byte) (x + y * width));
                     nbt.put("Ingredients", ings);
                 }

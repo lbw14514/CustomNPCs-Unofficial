@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
@@ -51,8 +53,8 @@ public class ItemBookWrapper extends ItemStackWrapper implements IItemBook {
    public int getType() { return ItemType.BOOK.get(); }
 
    private CompoundTag getTag() {
-      CompoundTag comp = item.getTag();
-      if (comp == null) { item.setTag(comp = new CompoundTag()); }
+      CompoundTag comp = StackNbt.getTag(item);
+      if (comp == null) { StackNbt.setTag(item, comp = new CompoundTag()); }
       return comp;
    }
 

@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.*;
 
 import com.google.gson.*;
@@ -345,7 +347,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       compound.putInt("Width", width);
       compound.putInt("Height", height);
       compound.put("Materials", NBTTags.nbtIngredientList(ingredients));
-      compound.put("Item", result.save(new CompoundTag()));
+      compound.put("Item", StackNbt.save(result));
       compound.put("Availability", availability.save(new CompoundTag()));
       compound.putBoolean("IgnoreDamage", ignoreDamage);
       compound.putBoolean("IgnoreNBT", ignoreNBT);
@@ -368,7 +370,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          ingredients = NonNullList.create();
          ingredients.add(Ingredient.of(new ItemStack(Blocks.COBBLESTONE)));
       }
-      result = compound.contains("Item") ? ItemStack.of(compound.getCompoundOrEmpty("Item")) : ItemStack.EMPTY;
+      result = compound.contains("Item") ? StackNbt.load(compound.getCompoundOrEmpty("Item")) : ItemStack.EMPTY;
       if (result.isEmpty()) { result = new ItemStack(Blocks.COBBLESTONE); }
       availability.load(compound.getCompoundOrEmpty("Availability"));
 

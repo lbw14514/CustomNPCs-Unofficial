@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
@@ -61,7 +63,7 @@ public class SPacketTemplateDropSetSave extends PacketServerBasic {
             DropsTemplate template = dData.templates.get(templateId);
             if (template != null) {
                 int slot = compound.getIntOr("Slot", 0);
-                ItemStack stack = ItemStack.of(compound.getCompoundOrEmpty("Item"));
+                ItemStack stack = StackNbt.load(compound.getCompoundOrEmpty("Item"));
                 if (stack.isEmpty()) {
                     if (slot < 0) { template.removeGroup(groupId); }
                     else { template.removeDrop(groupId, slot); }

@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
@@ -42,8 +44,7 @@ public class SPacketRegionSetOnItem extends PacketServerBasic {
         if (BorderController.getInstance().regions.containsKey(regionID)) { BorderController.getInstance().sendTo(player); }
         else {
             if (!player.getMainHandItem().isEmpty() && player.getMainHandItem().getItem() instanceof ItemBoundary) {
-                CompoundTag compound = player.getMainHandItem().getOrCreateTag();
-                compound.putInt("RegionID", regionID);
+                StackNbt.updateTag(player.getMainHandItem(), c -> c.putInt("RegionID", regionID));
             }
         }
         CustomNpcs.debugData.end("Packets");

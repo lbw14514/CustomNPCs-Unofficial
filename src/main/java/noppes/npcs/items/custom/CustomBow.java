@@ -1,5 +1,7 @@
 package noppes.npcs.items.custom;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -34,12 +36,12 @@ public class CustomBow extends BowItem implements ICustomElement, Vanishable {
     public CustomBow(@Nonnull Item.Properties properties, @Nonnull CompoundTag nbtItem) {
         super(properties);
         nbtData = nbtItem;
-        itemArrow = nbtItem.contains("Bullet") ? ItemStack.of(nbtItem.getCompoundOrEmpty("Bullet")) : ItemStack.EMPTY;
+        itemArrow = nbtItem.contains("Bullet") ? StackNbt.load(nbtItem.getCompoundOrEmpty("Bullet")) : ItemStack.EMPTY;
         isFlame = nbtItem.getBooleanOr("SetFlame", false);
 
         if (nbtItem.contains("Enchantability") && nbtItem.getIntOr("Enchantability", 0) > 0) { enchantability = nbtItem.getIntOr("Enchantability", 0); }
         else { enchantability = 1; }
-        if (nbtItem.contains("RepairItem")) { repairItemStack = ItemStack.of(nbtItem.getCompoundOrEmpty("RepairItem")); }
+        if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = null; }
         if (nbtItem.contains("CritChance")) { critChance = nbtItem.getFloatOr("CritChance", 0.0f); }
         else { critChance = 0.0f; }

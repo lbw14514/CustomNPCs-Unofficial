@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.StackNbt;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -67,7 +69,7 @@ public class PlayerMail implements IPlayerMail, Container {
       for (int i = 0; i < list.size(); ++i) {
          CompoundTag nbt = list.getCompoundOrEmpty(i);
          int j = nbt.getByteOr("Slot", (byte) 0) & 0xFF;
-         if (j < items.size()) { items.set(j, ItemStack.of(nbt)); }
+         if (j < items.size()) { items.set(j, StackNbt.load(nbt)); }
       }
       money = compound.getIntOr("Money", 0);
       donat = compound.getIntOr("Donat", 0);

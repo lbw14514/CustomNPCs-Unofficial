@@ -1,5 +1,7 @@
 package noppes.npcs.packets.server;
 
+import noppes.npcs.util.StackNbt;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
@@ -67,7 +69,7 @@ public class SPacketSetBuildData extends PacketServerBasic {
                 };
             }
             else { stack = stack.copy(); }
-            stack.setTag(nbtStack);
+            StackNbt.setTag(stack, nbtStack);
             player.getInventory().setItem(player.getInventory().selected, stack);
             player.containerMenu.broadcastChanges();
             Packets.send(player, new PacketSyncUpdate(id, 7, nbtStack));
