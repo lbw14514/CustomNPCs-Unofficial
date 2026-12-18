@@ -9,11 +9,10 @@ import net.minecraft.network.syncher.SynchedEntityData.DataItem;
 import net.minecraft.network.syncher.SynchedEntityData.DataValue;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.chicken.Chicken;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistries;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.mixin.world.entity.IEntityMixin;
@@ -29,8 +28,6 @@ public class EntityUtil {
       if (copied == null || entity == null) { return; }
       ((IEntityMixin) entity).setLevel(copied.level());
       entity.deathTime = copied.deathTime;
-      entity.walkDist = copied.walkDist;
-      entity.walkDistO = copied.walkDist;
       entity.moveDist = copied.moveDist;
       entity.zza = copied.zza;
       entity.xxa = copied.xxa;
@@ -79,17 +76,6 @@ public class EntityUtil {
       entity.hurtTime = copied.hurtTime;
       entity.deathTime = copied.deathTime;
       entity.getPersistentData().merge(copied.getPersistentData());
-      if (entity instanceof Player ePlayer && copied instanceof Player cPlayer) {
-         ePlayer.bob = cPlayer.bob;
-         ePlayer.oBob = cPlayer.oBob;
-         ePlayer.xCloakO = cPlayer.xCloakO;
-         ePlayer.yCloakO = cPlayer.yCloakO;
-         ePlayer.zCloakO = cPlayer.zCloakO;
-         ePlayer.xCloak = cPlayer.xCloak;
-         ePlayer.yCloak = cPlayer.yCloak;
-         ePlayer.zCloak = cPlayer.zCloak;
-      }
-
       EquipmentSlot[] var9 = EquipmentSlot.values();
       int var12 = var9.length;
 
@@ -108,10 +94,6 @@ public class EntityUtil {
       entity.tickCount = copied.tickCount;
       if (entity instanceof EnderDragon) {
          entity.setYRot(entity.getYRot() + 180.0F);
-      }
-
-      if (entity instanceof Chicken) {
-         ((Chicken)entity).flap = copied.onGround() ? 0.0F : 1.0F;
       }
 
       var9 = EquipmentSlot.values();
@@ -148,9 +130,9 @@ public class EntityUtil {
    public static HashMap<EntityType<? extends Entity>, Class<? extends Entity>> getAllEntitiesClasses(Level level) {
       if (!entityClasses.isEmpty()) { return entityClasses; }
       HashMap<EntityType<? extends Entity>, Class<? extends Entity>> data = new HashMap<>();
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
-            Entity e = ent.create(level);
+            Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {
                if (LivingEntity.class.isAssignableFrom(e.getClass())) { data.put(ent, e.getClass()); }
                e.discard();
@@ -163,9 +145,9 @@ public class EntityUtil {
 
    public static HashMap<String, Identifier> getAllEntities(Level level, boolean withNpcs) {
       HashMap<String, Identifier> data = new HashMap<>();
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
-            Entity e = ent.create(level);
+            Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {
                if (LivingEntity.class.isAssignableFrom(e.getClass()) && (withNpcs || !EntityNPCInterface.class.isAssignableFrom(e.getClass()))) {
                   data.put(ent.getDescriptionId(), BuiltInRegistries.ENTITY_TYPE.getKey(ent));
