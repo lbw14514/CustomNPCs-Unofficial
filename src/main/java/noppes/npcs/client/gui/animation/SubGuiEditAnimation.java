@@ -2037,7 +2037,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             if (e instanceof EntityNPCInterface) { le = Util.instance.copyToGUI((EntityNPCInterface) e, player.level(), true); }
             else {
                 e.save(nbt);
-                Optional<Entity> entityO = EntityType.create(nbt, npc.level());
+                Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, npc.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
                 if (entityO.isPresent()) { le = entityO.get(); }
             }
             if (le != null) {

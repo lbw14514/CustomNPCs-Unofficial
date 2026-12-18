@@ -124,7 +124,7 @@ public class DropController {
             try {
                 File file = new File(CustomNpcs.Dir, "drops.dat");
                 if (file.exists()) {
-                    CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file));
+                    CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                     load(nbtFile);
                 }
             } catch (Exception ignored) { }
@@ -133,7 +133,7 @@ public class DropController {
                 File file = new File(saveDir, "drops.dat");
                 if (file.exists()) {
                     try {
-                        CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file));
+                        CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                         load(nbtFile);
                     } catch (IOException e) { LogWriter.error(e); }
                 }
@@ -148,7 +148,7 @@ public class DropController {
                     File file = new File(saveDir, "drops.dat_old");
                     if (file.exists()) {
                         try {
-                            CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file));
+                            CompoundTag nbtFile = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                             load(nbtFile);
                         } catch (IOException err) { LogWriter.error(err); }
                     }

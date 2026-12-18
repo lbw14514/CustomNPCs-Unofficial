@@ -228,7 +228,7 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
       if (showingClones == 0) {
          CompoundTag npcNbt = ClientCloneController.Instance.getCloneData(player.createCommandSourceStack(), sel, activeTab);
          if (npcNbt != null) {
-            Optional<Entity> entityO = EntityType.create(npcNbt, player.level());
+            Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
             select = null;
             if (entityO.isPresent() && entityO.get() instanceof LivingEntity entity) {
                npcNbt.putBoolean("ClientClone", true);

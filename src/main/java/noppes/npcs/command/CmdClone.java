@@ -184,7 +184,7 @@ public class CmdClone {
          throw noppes.npcs.util.CommandError.of(Component.literal("Location needed"));
       } else {
          Level world = context.getSource().getLevel();
-         Optional<Entity> p = EntityType.create(compound, world);
+         Optional<Entity> p = Optional.ofNullable(EntityType.loadEntityRecursive(compound, world, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
          if (p.isEmpty()) { return; }
          Entity entity = p.get();
          entity.setPos((double) pos.getX() + 0.5D, (double) pos.getY() + 1.0D, (double) pos.getZ() + 0.5D);

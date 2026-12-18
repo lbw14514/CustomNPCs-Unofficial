@@ -140,7 +140,7 @@ public class Bank {
       try {
          // create new or new
          if (file != null) {
-            if (file.exists() && file.isFile()) { lastPublicBank.load(NbtIo.readCompressed(Files.newInputStream(file.toPath()))); } // load
+            if (file.exists() && file.isFile()) { lastPublicBank.load(NbtIo.readCompressed(Files.newInputStream(file.toPath()), net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } // load
             else if (!file.exists() || file.delete()) { NbtIo.writeCompressed(lastPublicBank.getNBT(), Files.newOutputStream(file.toPath())); } // create
          }
       }

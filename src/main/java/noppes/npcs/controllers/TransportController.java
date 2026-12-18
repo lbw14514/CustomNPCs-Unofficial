@@ -56,13 +56,13 @@ public class TransportController {
          try {
             File file = new File(saveDir, "transport.dat");
             if (file.exists()) {
-               load(NbtIo.readCompressed(new FileInputStream(file)));
+               load(NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
             }
          } catch (IOException var5) {
             try {
                File file = new File(saveDir, "transport.dat_old");
                if (file.exists()) {
-                  load(NbtIo.readCompressed(new FileInputStream(file)));
+                  load(NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
                }
             } catch (IOException ignored) {
             }

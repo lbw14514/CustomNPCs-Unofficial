@@ -28,7 +28,7 @@ public class JobSpawnerNbtData implements IJobSpawner.IJobSpawnerData {
     @Override
     public Component getTitle() {
         if (title == null) {
-            Optional<Entity> entityO = EntityType.create(compound, parent.level());
+            Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(compound, parent.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
             title = entityO.map(Entity::getName).orElse(Component.literal(compound.getStringOr("id", "")));
         }
         return title;
@@ -45,13 +45,13 @@ public class JobSpawnerNbtData implements IJobSpawner.IJobSpawnerData {
 
     @Override
     public IEntity<?> getEntity() {
-        Optional<Entity> entityO = EntityType.create(compound, parent.level());
+        Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(compound, parent.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
         return entityO.map(entity -> Objects.requireNonNull(NpcAPI.Instance()).getIEntity(entity)).orElse(null);
     }
 
     @Override
     public boolean isValid() {
-        return EntityType.create(compound, parent.level()).isPresent();
+        return Optional.ofNullable(EntityType.loadEntityRecursive(compound, parent.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e)).isPresent();
     }
 
     @Override

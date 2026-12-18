@@ -192,7 +192,7 @@ public class SchematicController {
          catch (FileNotFoundException var7) { return null; }
       }
       try {
-         CompoundTag compound = NbtIo.readCompressed(stream);
+         CompoundTag compound = NbtIo.readCompressed(stream, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
          stream.close();
          if (name.toLowerCase().endsWith(".schem")) {
             SpongeSchem bp = new SpongeSchem(name);

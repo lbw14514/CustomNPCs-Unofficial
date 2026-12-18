@@ -125,7 +125,7 @@ public class DialogController implements IDialogHandler {
    }
 
    private void loadCategoriesOld(File file) throws Exception {
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
          DialogCategory category = new DialogCategory();

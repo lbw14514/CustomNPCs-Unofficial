@@ -46,7 +46,7 @@ public class GuiNpcHealer
       backGui = EnumGuiType.MainMenuAdvanced;
       job = (JobHealer)npc.job;
       for (Identifier rl : BuiltInRegistries.MOB_EFFECT.keySet()) {
-         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(rl);
+         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(rl).map(h -> h.value()).orElse(null);
          potions.put(Component.empty().append(Component.translatable("effect." + rl.toString().replace(":", "."))
                  .withStyle(potion == null ? ChatFormatting.LIGHT_PURPLE :
                          potion.isBeneficial() ? ChatFormatting.GREEN : ChatFormatting.RED)), rl);

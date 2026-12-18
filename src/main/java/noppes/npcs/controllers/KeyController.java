@@ -118,7 +118,7 @@ public class KeyController implements IKeyBinding {
         CustomNpcs.debugData.end(null);
     }
 
-    private void load(File file) throws IOException { load(NbtIo.readCompressed(file)); }
+    private void load(File file) throws IOException { load(NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
 
     public void load(CompoundTag compound) {
         keybindings.clear();

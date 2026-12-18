@@ -35,7 +35,7 @@ public class JobSpawnerCloneData implements IJobSpawner.IJobSpawnerData {
             CompoundTag compound = ServerCloneController.Instance.getCloneData(null, name, tab);
             if (compound != null) {
                 ServerCloneController.Instance.cleanTags(compound);
-                Optional<Entity> entityO = EntityType.create(compound, parent.level());
+                Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(compound, parent.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
                 title = entityO.map(Entity::getName).orElse(Component.literal(compound.getStringOr("id", "")));
             }
             else { title = Component.literal("NotFound"); }
@@ -57,7 +57,7 @@ public class JobSpawnerCloneData implements IJobSpawner.IJobSpawnerData {
         CompoundTag compound = ServerCloneController.Instance.getCloneData(null, name, tab);
         if (compound != null) {
             ServerCloneController.Instance.cleanTags(compound);
-            Optional<Entity> entityO = EntityType.create(compound, parent.level());
+            Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(compound, parent.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
             return entityO.map(entity -> Objects.requireNonNull(NpcAPI.Instance()).getIEntity(entity)).orElse(null);
         }
         return null;

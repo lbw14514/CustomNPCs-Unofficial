@@ -30,7 +30,7 @@ public class DimensionController {
         if (dir != null) {
             File file = new File(dir, "dimensions.dat");
             if (file.exists()) {
-                try { load(NbtIo.readCompressed(file)); } catch (Exception e) { LogWriter.error(e); }
+                try { load(NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } catch (Exception e) { LogWriter.error(e); }
             }
             isLoad = true;
         }

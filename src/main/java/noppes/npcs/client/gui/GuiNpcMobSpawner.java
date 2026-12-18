@@ -230,7 +230,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
       if (GuiNpcMobSpawner.showingClones == 0) { // client
          CompoundTag npcNbt = ClientCloneController.Instance.getCloneData(player.createCommandSourceStack(), scroll.getSelected(), activeTab);
          if (npcNbt == null) { return; }
-         Optional<Entity> entityO = EntityType.create(npcNbt, player.level());
+         Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity living) { selectNpc = living; }
       }
       else if (GuiNpcMobSpawner.showingClones == 1) { // mob

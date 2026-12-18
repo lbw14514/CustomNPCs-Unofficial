@@ -376,7 +376,7 @@ public class GuiNpcNaturalSpawns
 
    private Component getTitle(CompoundTag compound) {
       displayNpc = null;
-      Optional<Entity> entityO = EntityType.create(compound, player.level());
+      Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(compound, player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
       if (entityO.isPresent()) {
          displayNpc = entityO.get();
          return displayNpc.getName();

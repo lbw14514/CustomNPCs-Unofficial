@@ -1149,7 +1149,7 @@ public class Util implements IMethods {
         if (npcParent == null) { npcParent = CustomEntities.entityCustomNpc.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null); }
         if (npcParent == null) { return null; }
         npcParent.saveAsPassenger(npcNbt);
-        Optional<Entity> type = EntityType.create(npcNbt, level);
+        Optional<Entity> type = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
         EntityNPCInterface npc = null;
         if (type.isPresent()) { npc = (EntityNPCInterface) type.get(); }
         if (npc == null) { return npcParent; }

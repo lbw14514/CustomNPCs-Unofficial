@@ -94,7 +94,7 @@ public class QuestInfo {
                                             en.getClass().getSimpleName().equals(allObj[i].entityClass)) {
                                         CompoundTag compound = new CompoundTag();
                                         en.save(compound);
-                                        Optional<Entity> type = EntityType.create(compound, level);
+                                        Optional<Entity> type = Optional.ofNullable(EntityType.loadEntityRecursive(compound, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
                                         if (type.isPresent() && type.get() instanceof EntityNPCInterface npcEntity) {
                                             entity = Util.instance.copyToGUI(npcEntity, level, false);
                                             break;

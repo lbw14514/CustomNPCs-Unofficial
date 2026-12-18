@@ -171,7 +171,7 @@ public class MarcetController implements IMarcetHandler {
     private void load(File file) throws IOException {
         DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(new FileInputStream(file))));
         try { load(NbtIo.read(stream)); }
-        catch (Exception e) { load(NbtIo.readCompressed(stream)); }
+        catch (Exception e) { load(NbtIo.readCompressed(stream, net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
         stream.close();
     }
 

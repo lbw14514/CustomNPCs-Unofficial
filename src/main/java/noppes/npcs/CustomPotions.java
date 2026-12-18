@@ -40,7 +40,7 @@ public class CustomPotions {
                     resave = true;
                 }
                 Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "custom_potion_" + name);
-                if (BuiltInRegistries.MOB_EFFECT.get(location) == null) {
+                if (BuiltInRegistries.MOB_EFFECT.get(location).map(h -> h.value()).orElse(null) == null) {
                     PotionData data = new PotionData(location, nbtPotion);
                     CUSTOMS.put(location.getPath(), data);
                     if (name.equals("potionexample") || nbtPotion.getBooleanOr("CreateAllFiles", false)) { CustomNpcs.proxy.createAllFiles(data); }

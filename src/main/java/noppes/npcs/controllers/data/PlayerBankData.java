@@ -40,7 +40,7 @@ public class PlayerBankData implements IPlayerData  {
       File file = CustomNpcs.getLevelSaveDirectory("playerdata/" + main.uuid + "/banks/" + bank.id + ".dat");
       try {
          if (file != null) {
-            if (file.exists() && file.isFile()) { lastBank.load(NbtIo.readCompressed(Files.newInputStream(file.toPath()))); } // load
+            if (file.exists() && file.isFile()) { lastBank.load(NbtIo.readCompressed(Files.newInputStream(file.toPath()), net.minecraft.nbt.NbtAccounter.unlimitedHeap())); } // load
             else if (!file.exists() || file.delete()) { NbtIo.writeCompressed(lastBank.getNBT(), Files.newOutputStream(file.toPath())); } // create
          }
       } catch (Exception e) { LogWriter.error(e); }

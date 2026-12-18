@@ -150,7 +150,7 @@ public class RecipeController implements IRecipeHandler {
    }
 
    private void loadCategories(File file) throws Exception {
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       globalRecipes.clear();
       anvilRecipes.clear();
       int version = compound.getIntOr("Version", 0);

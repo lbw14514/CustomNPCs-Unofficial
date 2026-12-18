@@ -1064,7 +1064,7 @@ public class ClientEventHandler {
         if (npc.ais.getMovingType() == 2 && (movingPath.isEmpty() || mc.level.getGameTime() % 100L == 0L)) {
             CompoundTag npcNbt = new CompoundTag();
             npc.saveAsPassenger(npcNbt);
-            Optional<Entity> entityO = EntityType.create(npcNbt, mc.level);
+            Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, mc.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
             if (entityO.isPresent()) {
                 Entity entity = entityO.get();
                 entity.setUUID(UUID.randomUUID());

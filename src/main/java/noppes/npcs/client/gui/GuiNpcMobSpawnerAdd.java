@@ -29,7 +29,7 @@ public class GuiNpcMobSpawnerAdd extends GuiNPCInterface implements IGuiData, IT
       imageWidth = 256;
       imageHeight = 216;
 
-      if (minecraft != null && minecraft.level != null) { toClone = EntityType.create(compoundIn, minecraft.level).orElse(null); }
+      if (minecraft != null && minecraft.level != null) { toClone = Optional.ofNullable(EntityType.loadEntityRecursive(compoundIn, minecraft.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e)).orElse(null); }
       compound = compoundIn;
    }
 

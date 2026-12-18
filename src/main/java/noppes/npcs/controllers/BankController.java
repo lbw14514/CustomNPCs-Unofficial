@@ -60,7 +60,7 @@ public class BankController {
    }
 
    private void loadBanksData(File file) throws IOException {
-      loadBanks(NbtIo.readCompressed(new FileInputStream(file)));
+      loadBanks(NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap()));
    }
 
    public void loadBanks(CompoundTag compound) {

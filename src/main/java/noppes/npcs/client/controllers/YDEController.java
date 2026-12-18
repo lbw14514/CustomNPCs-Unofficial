@@ -48,7 +48,7 @@ public class YDEController {
         CompoundTag compound = new CompoundTag();
         File file = new File(CustomNpcs.Dir, "yde_data.dat");
         if (file.exists()) {
-            try { compound = NbtIo.readCompressed(file); }
+            try { compound = NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap()); }
             catch (Exception e) { LogWriter.error(e); }
         }
         CompoundTag levelsTag = compound.getCompoundOrEmpty("levels");

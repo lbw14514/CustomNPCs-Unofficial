@@ -347,7 +347,7 @@ public class AuctionController implements IAuctionHandler {
             for (File file : list) {
                 if (file.getName().endsWith(".dat")) {
                     try {
-                        CompoundTag compound = NbtIo.readCompressed(file);
+                        CompoundTag compound = NbtIo.readCompressed(file, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
                         if (file.getName().equals("statistics.dat")) {
                             ListTag nbtList = compound.getListOrEmpty("Statistics");
                             for (int i = 0; i < nbtList.size(); i++) {

@@ -71,7 +71,7 @@ public class ServerCloneController implements ICloneHandler {
 
    private Map<Integer, Map<String, CompoundTag>> loadOldClones(File file) throws Exception {
       Map<Integer, Map<String, CompoundTag>> clones = new HashMap<>();
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       ListTag list = compound.getListOrEmpty("Data");
       for (int i = 0; i < list.size(); ++i) {
          CompoundTag nbt = list.getCompoundOrEmpty(i);
@@ -211,7 +211,7 @@ public class ServerCloneController implements ICloneHandler {
       CompoundTag compound = getCloneData(null, name, tab);
       if (compound == null) { throw new CustomNPCsException("Unknown clone tab:" + tab + " name:" + name); }
       cleanTags(compound);
-      Entity entity = EntityType.create(compound, level.getMCLevel()).orElse(null);
+      Entity entity = Optional.ofNullable(EntityType.loadEntityRecursive(compound, level.getMCLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e)).orElse(null);
       return entity == null ? null : Objects.requireNonNull(NpcAPI.Instance()).getIEntity(entity);
    }
 

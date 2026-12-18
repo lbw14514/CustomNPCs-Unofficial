@@ -58,7 +58,7 @@ public class PlayerSkinController {
         CustomNpcs.debugData.start("Mod");
         try {
             File saveDir = CustomNpcs.getLevelSaveDirectory();
-            CompoundTag compound = NbtIo.readCompressed(new File(saveDir, filename + ".dat"));
+            CompoundTag compound = NbtIo.readCompressed(new File(saveDir, filename + ".dat"), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
             loadPlayerSkins(compound);
         } catch (Exception e) { save(); }
         CustomNpcs.debugData.end("Mod");

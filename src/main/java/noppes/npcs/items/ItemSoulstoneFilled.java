@@ -76,7 +76,7 @@ public class ItemSoulstoneFilled extends Item {
    public static Entity Spawn(Player player, ItemStack stack, Level level, BlockPos pos) {
       if (!level.isClientSide() && StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("Entity")) {
          CompoundTag compound = StackNbt.getTag(stack).getCompoundOrEmpty("Entity");
-         Entity entity = EntityType.create(compound, level).orElse(null);
+         Entity entity = Optional.ofNullable(EntityType.loadEntityRecursive(compound, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e)).orElse(null);
          if (entity != null) {
             entity.setPos(pos.getX() + 0.5D, pos.getY() + 1.2D, pos.getZ() + 0.5D);
             if (entity instanceof EntityNPCInterface npc) {

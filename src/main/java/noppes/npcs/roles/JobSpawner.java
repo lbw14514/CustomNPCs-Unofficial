@@ -230,7 +230,7 @@ public class JobSpawner extends JobInterface implements IJobSpawner {
                name = sdNbt.getStringOr("ClonedName", "");
             }
             else if (sdNbt.contains("id")) {
-               Optional<Entity> entity = EntityType.create(sdNbt, npc.level());
+               Optional<Entity> entity = Optional.ofNullable(EntityType.loadEntityRecursive(sdNbt, npc.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
                if (entity.isPresent()) { name = entity.get().getName().getString(); }
             }
             compound.getListOrEmpty(key).getCompoundOrEmpty(j).remove("EntityNBT");

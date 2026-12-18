@@ -162,7 +162,7 @@ public class WorldWrapper implements IWorld {
    }
 
    public IEntity<?> createEntityFromNBT(INbt nbt) {
-      Entity entity = EntityType.create(nbt.getMCNBT(), level).orElse(null);
+      Entity entity = EntityType.loadEntityRecursive(nbt.getMCNBT(), level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e);
       if (entity == null) {
          throw new CustomNPCsException("Failed to create an entity from given NBT");
       } else {

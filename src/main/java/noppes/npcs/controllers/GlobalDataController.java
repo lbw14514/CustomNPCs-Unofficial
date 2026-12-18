@@ -39,7 +39,7 @@ public class GlobalDataController {
    }
 
    private void loadData(File file) throws Exception {
-      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file));
+      CompoundTag compound = NbtIo.readCompressed(new FileInputStream(file), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
       this.itemGiverId = compound.getIntOr("itemGiverId", 0);
    }
 

@@ -373,7 +373,7 @@ public class SchematicWrapper {
    @SuppressWarnings("ConstantConditions")
    public void spawn(CompoundTag entityNbt) {
       entityNbt.putString("id", NoppesUtilServer.validLocation(entityNbt.getStringOr("id", "")));
-      Entity entity = EntityType.create(entityNbt, level).orElse(null);
+      Entity entity = EntityType.loadEntityRecursive(entityNbt, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e);
       if (entity != null) {
          UUID uuid = entity.getUUID();
          List<Entity> entities = WorldWrapper.createNew(level).getEntities(Entity.class, EntitySelector.NO_CREATIVE_OR_SPECTATOR);

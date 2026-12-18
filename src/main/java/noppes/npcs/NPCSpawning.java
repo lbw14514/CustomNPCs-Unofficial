@@ -143,7 +143,7 @@ public class NPCSpawning {
       try {
          CompoundTag nbt = data.getCompound();
          if (!nbt.isEmpty()) {
-            Entity entity = EntityType.create(nbt, level.getLevel()).orElse(null);
+            Entity entity = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, level.getLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e)).orElse(null);
             if (entity instanceof Mob entityLiving) {
                if (entity instanceof EntityCustomNpc npc) {
                   npc.stats.spawnCycle = 4;
