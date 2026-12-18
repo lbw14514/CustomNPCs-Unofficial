@@ -41,10 +41,10 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
    public static void renderEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, double z, float yaw, float pitch) {
       Lighting.setupForEntityInInventory();
       EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-      entityrenderdispatcher.setRenderShadow(false);
+      noppes.npcs.util.LegacyRenderCompat.noop();
       LegacyRenderCompat.noop(() -> entityrenderdispatcher.render(entity, x, y, z, yaw, pitch, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), 15728880));
       graphics.flush();
-      entityrenderdispatcher.setRenderShadow(true);
+      noppes.npcs.util.LegacyRenderCompat.noop();
    }
 
    @Override
@@ -156,7 +156,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       }
       Lighting.setupForEntityInInventory();
       EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-      entityrenderdispatcher.setRenderShadow(false);
+      noppes.npcs.util.LegacyRenderCompat.noop();
       LegacyRenderCompat.noop(() -> {
          if (showRiders) {
             entity.getPassengersAndSelf().forEach((e) -> {
@@ -173,7 +173,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       });
 
       graphics.flush();
-      entityrenderdispatcher.setRenderShadow(true);
+      noppes.npcs.util.LegacyRenderCompat.noop();
       posestack.scale(1.0F, 1.0F, -1.0F);
       posestack.translate(0.0F, 0.0F, -1050.0F);
       LegacyRenderCompat.noop();

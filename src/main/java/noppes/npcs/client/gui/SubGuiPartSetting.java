@@ -152,7 +152,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
 
             matrixStack.pushPose();
             EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-            entityRendererManager.setRenderShadow(false);
+            noppes.npcs.util.LegacyRenderCompat.noop();
             MultiBufferSource.BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
             VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
 
@@ -173,7 +173,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             matrixStack.popPose();
 
             matrixStack.popPose();
-            entityRendererManager.setRenderShadow(true);
+            noppes.npcs.util.LegacyRenderCompat.noop();
             LegacyRenderCompat.noop();
             super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;

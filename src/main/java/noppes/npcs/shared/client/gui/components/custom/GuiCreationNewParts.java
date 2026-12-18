@@ -365,7 +365,7 @@ public class GuiCreationNewParts
          matrixStack.translate((float) getX(), (float)(getY() - listener.scrollingPanel.comps.scrollAmount), 1.0F);
          matrixStack.pushPose();
          EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-         entityRendererManager.setRenderShadow(false);
+         noppes.npcs.util.LegacyRenderCompat.noop();
          BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
          VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
          Lighting.setupForEntityInInventory();
@@ -457,7 +457,7 @@ public class GuiCreationNewParts
          iRenderTypeBuffer.endBatch();
          matrixStack.popPose();
          posestack.popPose();
-         entityRendererManager.setRenderShadow(true);
+         noppes.npcs.util.LegacyRenderCompat.noop();
          LegacyRenderCompat.noop();
       }
 
@@ -755,7 +755,7 @@ public class GuiCreationNewParts
          PoseStack matrixStack = new PoseStack();
          matrixStack.pushPose();
          EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-         entityRendererManager.setRenderShadow(false);
+         noppes.npcs.util.LegacyRenderCompat.noop();
          BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
          VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
          Lighting.setupForEntityInInventory();
@@ -774,7 +774,7 @@ public class GuiCreationNewParts
          iRenderTypeBuffer.endBatch();
          matrixStack.popPose();
          posestack.popPose();
-         entityRendererManager.setRenderShadow(true);
+         noppes.npcs.util.LegacyRenderCompat.noop();
          LegacyRenderCompat.noop();
       }
 

@@ -244,7 +244,7 @@ public class GuiModelPart extends GuiBasic {
 
         matrixStack.pushPose();
         EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-        entityRendererManager.setRenderShadow(false);
+        noppes.npcs.util.LegacyRenderCompat.noop();
         MultiBufferSource.BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
 
@@ -340,7 +340,7 @@ public class GuiModelPart extends GuiBasic {
         matrixStack.popPose();
 
         matrixStack.popPose();
-        entityRendererManager.setRenderShadow(true);
+        noppes.npcs.util.LegacyRenderCompat.noop();
         LegacyRenderCompat.noop();
     }
 

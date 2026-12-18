@@ -434,7 +434,7 @@ public class EntityProjectile extends ThrowableProjectile {
          throwerName = thrower.getUUID().toString();
       }
       compound.putString("ownerName", throwerName == null ? "" : throwerName);
-      compound.put("Item", getItemDisplay().save(new CompoundTag()));
+      compound.put("Item", noppes.npcs.util.StackNbt.save(getItemDisplay()));
       compound.putFloat("damagev2", damage);
       compound.putInt("punch", punch);
       compound.putInt("size", entityData.get(Size));

@@ -92,7 +92,7 @@ public class PlayerMail implements IPlayerMail, Container {
          if (!(items.get(i)).isEmpty()) {
             CompoundTag nbt = new CompoundTag();
             nbt.putByte("Slot", (byte) i);
-            (items.get(i)).save(nbt);
+            noppes.npcs.util.StackNbt.save(items.get(i), nbt);
             list.add(nbt);
          }
       }
