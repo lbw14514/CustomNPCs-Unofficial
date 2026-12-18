@@ -31,18 +31,6 @@ public class CustomShield extends ShieldItem implements ICustomElement {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public int getEnchantmentValue() { return enchantability; }
-
-    @Override
-    public boolean isValidRepairItem(@Nonnull ItemStack armorStack, @Nonnull ItemStack repairStack) {
-        if (repairItemStack != null) {
-            return NoppesUtilPlayer.compareItems(repairItemStack, repairStack, false, false);
-        }
-        return super.isValidRepairItem(armorStack, repairStack);
-    }
-
-    @Override
     public String getCustomName() { return nbtData.getStringOr("RegistryName", ""); }
 
     @Override

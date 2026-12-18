@@ -2,26 +2,29 @@ package noppes.npcs.items.custom;
 
 import noppes.npcs.util.StackNbt;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.event.ForgeEventFactory;
-import noppes.npcs.NoppesUtilPlayer;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
 
 import javax.annotation.Nonnull;
 
-public class CustomBow extends BowItem implements ICustomElement, Vanishable {
+public class CustomBow extends BowItem implements ICustomElement {
 
     protected final @Nonnull CompoundTag nbtData;
     protected final ItemStack repairItemStack;
@@ -51,61 +54,47 @@ public class CustomBow extends BowItem implements ICustomElement, Vanishable {
         else { speed = 30.0f; }
     }
 
-    @Override
-    public void releaseUsing(@Nonnull ItemStack bowStack, @Nonnull Level level, @Nonnull LivingEntity entityIn, int timeLeft) {
-        if (entityIn instanceof Player player) {
-            boolean flag = player.getAbilities().instabuild || EnchantmentHelper.getTagEnchantmentLevel(Enchantments.INFINITY_ARROWS, bowStack) > 0;
-            ItemStack itemstack = player.getProjectile(bowStack);
-
-            int i = getUseDuration(bowStack) - timeLeft;
-            i = ForgeEventFactory.onArrowLoose(bowStack, level, player, i, !itemstack.isEmpty() || flag);
-            if (i < 0 || (itemstack.isEmpty() && !flag))  { return; }
-            if (itemstack.isEmpty()) { itemstack = new ItemStack(Items.ARROW); }
-            float f = getPowerForTime(i);
-            if ((double) f < 0.1D) { return; }
-            boolean flag1 = player.getAbilities().instabuild || (itemstack.getItem() instanceof ArrowItem &&
-                    ((ArrowItem) itemstack.getItem()).isInfinite(itemstack, bowStack, player));
-            if (!level.isClientSide()) {
-                ArrowItem arrowitem = (ArrowItem)(itemstack.getItem() instanceof ArrowItem ? itemstack.getItem() : Items.ARROW);
-                AbstractArrow abstractarrow = arrowitem.createArrow(level, itemstack, player);
-                abstractarrow = customArrow(abstractarrow);
-                abstractarrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, f * 3.0F, 1.0F);
-                // crit
-                if (f == 1.0F) { abstractarrow.setCritArrow(!(critChance > 0.0f) || !(critChance <= 1.0f) || level.getRandom().nextFloat() < critChance); }
-                // ench power
-                int j = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.POWER_ARROWS, bowStack);
-                double damage = (attackDamage > 0.0d ? attackDamage : abstractarrow.getBaseDamage()) * (i > 40 ? 1.0d : (double) i / 40.0d);
-                abstractarrow.setBaseDamage(damage);
-                if (j > 0) { abstractarrow.setBaseDamage(abstractarrow.getBaseDamage() + (double) j * 0.5D + 0.5D); }
-                // ench punch
-                int k = EnchantmentHelper.getTagEnchantmentLevel(Enchantments.PUNCH_ARROWS, bowStack);
-                if (k > 0) { abstractarrow.setKnockback(k); }
-                // ench flame
-                if (isFlame || EnchantmentHelper.getTagEnchantmentLevel(Enchantments.FLAMING_ARROWS, bowStack) > 0) { abstractarrow.setSecondsOnFire(100); }
-                bowStack.hurtAndBreak(1, player, pl -> pl.broadcastBreakEvent(player.getUsedItemHand()));
-                if (flag1 || player.getAbilities().instabuild && (itemstack.is(Items.SPECTRAL_ARROW) || itemstack.is(Items.TIPPED_ARROW))) {
-                    abstractarrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
-                }
-                level.addFreshEntity(abstractarrow);
-            }
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F) + f * 0.5F);
-            if (!flag1 && !player.getAbilities().instabuild) {
-                itemstack.shrink(1);
-                if (itemstack.isEmpty()) { player.getInventory().removeItem(itemstack); }
-            }
-            player.awardStat(Stats.ITEM_USED.get(this));
-        }
+    private static int enchantLevel(Level level, ItemStack stack, ResourceKey<Enchantment> key) {
+        Holder<Enchantment> holder = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(key).orElse(null);
+        return holder == null ? 0 : EnchantmentHelper.getItemEnchantmentLevel(holder, stack);
     }
 
     @Override
-    public int getEnchantmentValue() { return enchantability; }
-
-    @Override
-    public boolean isValidRepairItem(@Nonnull ItemStack armorStack, @Nonnull ItemStack repairStack) {
-        if (repairItemStack != null) {
-            return NoppesUtilPlayer.compareItems(repairItemStack, repairStack, false, false);
+    public boolean releaseUsing(@Nonnull ItemStack bowStack, @Nonnull Level level, @Nonnull LivingEntity entityIn, int timeLeft) {
+        if (!(entityIn instanceof Player player)) { return false; }
+        boolean flag = player.hasInfiniteMaterials() || enchantLevel(level, bowStack, Enchantments.INFINITY) > 0;
+        ItemStack itemstack = player.getProjectile(bowStack);
+        int i = getUseDuration(bowStack, entityIn) - timeLeft;
+        i = net.neoforged.neoforge.event.EventHooks.onArrowLoose(bowStack, level, player, i, !itemstack.isEmpty() || flag);
+        if (i < 0 || (itemstack.isEmpty() && !flag)) { return false; }
+        if (itemstack.isEmpty()) { itemstack = new ItemStack(Items.ARROW); }
+        float f = getPowerForTime(i);
+        if ((double) f < 0.1D) { return false; }
+        boolean flag1 = player.hasInfiniteMaterials() || (itemstack.getItem() instanceof ArrowItem arrowItem && arrowItem.isInfinite(itemstack, bowStack, player));
+        if (level instanceof ServerLevel serverLevel) {
+            ArrowItem arrowitem = (ArrowItem) (itemstack.getItem() instanceof ArrowItem ? itemstack.getItem() : Items.ARROW);
+            AbstractArrow abstractarrow = arrowitem.createArrow(level, itemstack, player, bowStack);
+            abstractarrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, f * 3.0F, 1.0F);
+            if (f == 1.0F) { abstractarrow.setCritArrow(!(critChance > 0.0f) || !(critChance <= 1.0f) || level.getRandom().nextFloat() < critChance); }
+            int j = enchantLevel(level, bowStack, Enchantments.POWER);
+            double damage = (attackDamage > 0.0d ? attackDamage : abstractarrow.getBaseDamage()) * (i > 40 ? 1.0d : (double) i / 40.0d);
+            abstractarrow.setBaseDamage(damage);
+            if (j > 0) { abstractarrow.setBaseDamage(abstractarrow.getBaseDamage() + (double) j * 0.5D + 0.5D); }
+            // 26.1 冲击附魔由箭矢发射时的武器附魔在 doKnockback 里读取 不再单独 setKnockback
+            if (isFlame || enchantLevel(level, bowStack, Enchantments.FLAME) > 0) { abstractarrow.igniteForSeconds(5.0F); }
+            bowStack.hurtAndBreak(1, player, player.getUsedItemHand());
+            if (flag1 || player.hasInfiniteMaterials() && (itemstack.is(Items.SPECTRAL_ARROW) || itemstack.is(Items.TIPPED_ARROW))) {
+                abstractarrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+            }
+            level.addFreshEntity(abstractarrow);
         }
-        return super.isValidRepairItem(armorStack, repairStack);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F) + f * 0.5F);
+        if (!flag1 && !player.hasInfiniteMaterials()) {
+            itemstack.shrink(1);
+            if (itemstack.isEmpty()) { player.getInventory().removeItem(itemstack); }
+        }
+        player.awardStat(Stats.ITEM_USED.get(this));
+        return true;
     }
 
     @Override

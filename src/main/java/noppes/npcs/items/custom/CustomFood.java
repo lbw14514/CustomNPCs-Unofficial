@@ -1,14 +1,13 @@
 package noppes.npcs.items.custom;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.util.ValueUtil;
-import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
@@ -27,9 +26,8 @@ public class CustomFood extends Item implements ICustomElement {
     }
 
     @Override
-    public int getUseDuration(@Nonnull ItemStack foodStack) {
-        @Nullable FoodProperties food = getFoodProperties(foodStack, null);
-        return itemUseDuration / (food != null && food.isFastFood() ? 2 : 1);
+    public int getUseDuration(@Nonnull ItemStack foodStack, @Nonnull LivingEntity user) {
+        return itemUseDuration;
     }
 
     @Override
