@@ -429,7 +429,7 @@ public abstract class EntityNPCInterface
    @Override
    protected float tickHeadTurn(float targetYaw, float movementSpeed) {
       if (!isAlive()) { return 0.0F; }
-      super.tickHeadTurn(targetYaw); return;
+      super.tickHeadTurn(targetYaw); return 0.0F;
    }
 
    @Override
@@ -761,13 +761,11 @@ public abstract class EntityNPCInterface
             if (!source.is(DamageTypeTags.NO_ANGER)) { setLastHurtByMob(livingentity); }
          }
          if (entity1 instanceof Player player) {
-            lastHurtByPlayerTime = 100;
-            lastHurtByPlayer = player;
+            setLastHurtByPlayer(player, 100);
          }
          else if (entity1 instanceof TamableAnimal tamableEntity && tamableEntity.isTame()) {
-            lastHurtByPlayerTime = 100;
             LivingEntity owner = tamableEntity.getOwner();
-            if (owner instanceof Player ownerPlayer) { lastHurtByPlayer = ownerPlayer; }
+            if (owner instanceof Player ownerPlayer) { setLastHurtByPlayer(ownerPlayer, 100); }
             else { lastHurtByPlayer = null; }
          }
       }
