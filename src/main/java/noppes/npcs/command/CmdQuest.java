@@ -7,7 +7,6 @@ import java.util.Collection;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import net.minecraft.commands.CommandRuntimeException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -167,7 +166,7 @@ public class CmdQuest {
         return command;
     }
 
-    private static @Nonnull Quest getQuest(CommandContext<CommandSourceStack> context) throws CommandRuntimeException {
+    private static @Nonnull Quest getQuest(CommandContext<CommandSourceStack> context) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         String questValue = "";
         Quest quest = null;
         try {
@@ -183,7 +182,7 @@ public class CmdQuest {
             }
             catch (Exception ignored) { }
         }
-        if (quest == null) { throw new CommandRuntimeException(Component.literal("Unknown QuestID \"").append(questValue).append("\"")); }
+        if (quest == null) { throw noppes.npcs.util.CommandError.of(Component.literal("Unknown QuestID \"").append(questValue).append("\"")); }
         return quest;
     }
 

@@ -4,7 +4,6 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import java.util.Collection;
-import net.minecraft.commands.CommandRuntimeException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -40,7 +39,7 @@ public class CmdDialog {
                  if (!players.isEmpty()) {
                     Dialog dialog = DialogController.instance.dialogs.get(IntegerArgumentType.getInteger(context, "dialog"));
                     if (dialog == null) {
-                       throw new CommandRuntimeException(Component.literal("Unknown DialogID"));
+                       throw noppes.npcs.util.CommandError.of(Component.literal("Unknown DialogID"));
                     }
                     for (ServerPlayer player : players) {
                        PlayerData data = PlayerData.get(player);
@@ -59,7 +58,7 @@ public class CmdDialog {
                          if (!players.isEmpty()) {
                             Dialog dialog = DialogController.instance.dialogs.get(IntegerArgumentType.getInteger(context, "dialog"));
                             if (dialog == null) {
-                               throw new CommandRuntimeException(Component.literal("Unknown DialogID"));
+                               throw noppes.npcs.util.CommandError.of(Component.literal("Unknown DialogID"));
                             }
                             for (ServerPlayer player : players) {
                                PlayerData data = PlayerData.get(player);
@@ -79,7 +78,7 @@ public class CmdDialog {
                                  if (!players.isEmpty()) {
                                      Dialog dialog = DialogController.instance.dialogs.get(IntegerArgumentType.getInteger(context, "dialog"));
                                      if (dialog == null) {
-                                         throw new CommandRuntimeException(Component.literal("Unknown DialogID"));
+                                         throw noppes.npcs.util.CommandError.of(Component.literal("Unknown DialogID"));
                                      }
                                      EntityDialogNpc npc = new EntityDialogNpc(context.getSource().getLevel());
                                      npc.dialogs = new int[] { dialog.id };

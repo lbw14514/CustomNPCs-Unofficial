@@ -5,7 +5,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import java.util.Collection;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import net.minecraft.commands.CommandRuntimeException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -44,7 +43,7 @@ public class CmdFaction {
                                                     }
                                                     catch (Exception ignored) { }
                                                 }
-                                                if (faction == null) { throw new CommandRuntimeException(Component.literal("Unknown FactionID \"").append(factionValue).append("\"")); }
+                                                if (faction == null) { throw noppes.npcs.util.CommandError.of(Component.literal("Unknown FactionID \"").append(factionValue).append("\"")); }
                                                 int points = IntegerArgumentType.getInteger(context, "points");
                                                 for (ServerPlayer player : players) {
                                                     PlayerData data = PlayerData.get(player);
@@ -61,7 +60,7 @@ public class CmdFaction {
                                             if (!players.isEmpty()) {
                                                 Faction faction = FactionController.instance.factions.get(IntegerArgumentType.getInteger(context, "faction"));
                                                 if (faction == null) {
-                                                    throw new CommandRuntimeException(Component.literal("Unknown FactionID"));
+                                                    throw noppes.npcs.util.CommandError.of(Component.literal("Unknown FactionID"));
                                                 }
                                                 int points = IntegerArgumentType.getInteger(context, "points");
                                                 for (ServerPlayer player : players) {
@@ -78,7 +77,7 @@ public class CmdFaction {
                                     if (!players.isEmpty()) {
                                         Faction faction = FactionController.instance.factions.get(IntegerArgumentType.getInteger(context, "faction"));
                                         if (faction == null) {
-                                            throw new CommandRuntimeException(Component.literal("Unknown FactionID"));
+                                            throw noppes.npcs.util.CommandError.of(Component.literal("Unknown FactionID"));
                                         }
                                         for (ServerPlayer player : players) {
                                             PlayerData data = PlayerData.get(player);
@@ -93,7 +92,7 @@ public class CmdFaction {
                                     if (!players.isEmpty()) {
                                         Faction faction = FactionController.instance.factions.get(IntegerArgumentType.getInteger(context, "faction"));
                                         if (faction == null) {
-                                            throw new CommandRuntimeException(Component.literal("Unknown FactionID"));
+                                            throw noppes.npcs.util.CommandError.of(Component.literal("Unknown FactionID"));
                                         }
                                         for (ServerPlayer player : players) {
                                             PlayerData data = PlayerData.get(player);

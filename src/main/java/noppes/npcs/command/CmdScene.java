@@ -6,7 +6,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import java.util.Iterator;
 import java.util.Map.Entry;
-import net.minecraft.commands.CommandRuntimeException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -35,7 +34,7 @@ public class CmdScene {
           String name = StringArgumentType.getString(context, "name");
           DataScenes.SceneState state = DataScenes.StartedScenes.get(name.toLowerCase());
           if (state == null) {
-             throw new CommandRuntimeException(Component.translatable("scene.unknown", name));
+             throw noppes.npcs.util.CommandError.of(Component.translatable("scene.unknown", name));
           } else {
              state.ticks = IntegerArgumentType.getInteger(context, "time");
              context.getSource().sendSuccess(() -> Component.translatable("scene.time.set", name, state.ticks), false);

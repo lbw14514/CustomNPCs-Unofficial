@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Optional;
 
 import com.mojang.brigadier.suggestion.SuggestionProvider;
-import net.minecraft.commands.CommandRuntimeException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -70,7 +69,7 @@ public class CmdClone {
                                           break;
                                       }
                                   }
-                                  if (!deleted) { throw new CommandRuntimeException(Component.translatable("message.mod.error", tab, nameToDel)); }
+                                  if (!deleted) { throw noppes.npcs.util.CommandError.of(Component.translatable("message.mod.error", tab, nameToDel)); }
                                   return 1;
                               })
                       )));
@@ -180,9 +179,9 @@ public class CmdClone {
       int tab = IntegerArgumentType.getInteger(context, "tab");
       CompoundTag compound = ServerCloneController.Instance.getCloneData(context.getSource(), name, tab);
       if (compound == null) {
-         throw new CommandRuntimeException(Component.literal("Unknown npc"));
+         throw noppes.npcs.util.CommandError.of(Component.literal("Unknown npc"));
       } else if (pos == BlockPos.ZERO) {
-         throw new CommandRuntimeException(Component.literal("Location needed"));
+         throw noppes.npcs.util.CommandError.of(Component.literal("Location needed"));
       } else {
          Level world = context.getSource().getLevel();
          Optional<Entity> p = EntityType.create(compound, world);
