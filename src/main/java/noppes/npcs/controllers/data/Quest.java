@@ -5,6 +5,7 @@ import noppes.npcs.util.StackNbt;
 import com.google.common.base.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
@@ -14,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -454,7 +456,7 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
                boolean has = false;
                if (rewardType == EnumRewardType.ALL) {
                   for (TempDropData tdd : list) {
-                     if (ItemStack.isSameItemSameTags(ds.item, tdd.stack)) {
+                     if (ItemStack.isSameItemSameComponents(ds.item, tdd.stack)) {
                         tdd.add(ds);
                         has = true;
                         break;
@@ -575,11 +577,10 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
             chance /= chances.size();
             chance = ValueUtil.correctDouble(chance, 0.0d, 100.0d);
             if (chance != 100.0d) {
-               CompoundTag compound = stack.getOrCreateTagElement("display");
-               ListTag tagList = compound.getListOrEmpty("Lore");
-               tagList.add(StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(
-                       Component.translatable("inv.dropChance").append(": " + (Math.round(chance * 10.0d) / 10.0d) + "%"))));
-               compound.put("Lore", tagList);
+               // 26.1 物品 Lore 走 DataComponents.LORE，不再写 display 自定义标签
+               Component line = Component.translatable("inv.dropChance").append(": " + (Math.round(chance * 10.0d) / 10.0d) + "%");
+               ItemLore lore = stack.get(DataComponents.LORE);
+               stack.set(DataComponents.LORE, lore == null ? new ItemLore(List.of(line)) : lore.withLineAdded(line));
             }
          }
          return stack;

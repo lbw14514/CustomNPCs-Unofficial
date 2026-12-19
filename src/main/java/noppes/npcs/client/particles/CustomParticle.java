@@ -135,12 +135,10 @@ public class CustomParticle extends SingleQuadParticle implements ICustomElement
     }
 
     @Override
-    public float getQuadSize(float partialTicks) {
-        return 0.75f * Mth.clamp(((float) age + partialTicks) / (float) lifetime * 32.0f, 0.0f, 1.0f);
-    }
+    public boolean canCollide() { return collide; }
 
     @Override
-    public boolean canCollide() { return collide; }
+    public void setCanCollide(boolean collide) { this.collide = collide; }
 
     @Override
     public int getAge() { return age; }

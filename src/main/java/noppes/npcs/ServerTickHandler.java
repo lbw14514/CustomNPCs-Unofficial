@@ -143,7 +143,6 @@ public class ServerTickHandler {
 
    @SubscribeEvent
    public void cnpcServerTick(ServerTickEvent.Pre event) {
-      if (!(event.getEntity() instanceof ServerPlayer player)) { return; }
       CustomNpcs.debugData.start("Mod");
       ticks++;
       // New from Unofficial (BetaZavr)

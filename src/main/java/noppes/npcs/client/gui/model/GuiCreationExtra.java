@@ -8,6 +8,7 @@ import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -123,7 +124,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
       EntityRenderer<? super LivingEntity, ?> render = minecraft.getEntityRenderDispatcher().getRenderer(entity);
       // 26.1 纹理由渲染状态决定，先抽取状态再取纹理
       if (render instanceof LivingEntityRenderer living) {
-         npc.display.setSkinTexture(living.getTextureLocation(living.createRenderState(entity, 1.0F)).toString());
+         npc.display.setSkinTexture(living.getTextureLocation((LivingEntityRenderState) living.createRenderState(entity, 1.0F)).toString());
       }
    }
 

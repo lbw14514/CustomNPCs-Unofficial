@@ -235,7 +235,7 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
             if (isIn) { break; }
         }
         if (isIn) { return true; }
-        isIn = poly.contains(dx);
+        isIn = poly.contains(dx, dz);
         return isIn;
     }
 
@@ -1016,7 +1016,7 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
         ForgeEvent.EnterToRegion event = new ForgeEvent.EnterToRegion(entity, this);
         EventHooks.onEvent(ScriptController.Instance.playerScripts, EnumScriptType.REGION_ENTER, event);
         if (entity.isRemoved()) { return false; }
-        if (!NeoForge.EVENT_BUS.post(event) && !event.isCanceled()) {
+        if (!NeoForge.EVENT_BUS.post(event).isCanceled()) {
             ServerPlayer player = convertToPlayer(entity);
             if (player == null || player.isCreative() || availability.isAvailable(player) || !keepOut) { return true; }
             motionPlayer(player);
@@ -1029,7 +1029,7 @@ public class Zone3D implements IBorder, Predicate<LivingEntity> {
         ForgeEvent.LeaveRegion event = new ForgeEvent.LeaveRegion(entity, this);
         EventHooks.onEvent(ScriptController.Instance.playerScripts, EnumScriptType.REGION_LEAVE, event);
         if (entity.isRemoved()) { return true; }
-        if (!NeoForge.EVENT_BUS.post(event) && !event.isCanceled()) {
+        if (!NeoForge.EVENT_BUS.post(event).isCanceled()) {
             ServerPlayer player = convertToPlayer(entity);
             if (player == null || availability.isAvailable(player) || player.isCreative() || keepOut) { return true; }
             motionPlayer(player);

@@ -2,6 +2,7 @@ package noppes.npcs.ai.attack;
 
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -102,7 +103,7 @@ public class EntityAIAttackTarget
       if (distance <= range && (npc.canSee(entityTarget) || distance < minRange) && attackTick <= 0) {
          attackTick = npc.stats.melee.getDelay();
          npc.swing(InteractionHand.MAIN_HAND);
-         npc.doHurtTarget(entityTarget);
+         if (npc.level() instanceof ServerLevel serverLevel) { npc.doHurtTarget(serverLevel, entityTarget); }
       }
    }
 

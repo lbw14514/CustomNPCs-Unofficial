@@ -17,10 +17,6 @@ public interface IPathMixin {
 
     @Accessor List<Node> getNodes();
 
-    @Accessor @Nullable Set<Target> getTargetNodes();
-
-    @Mutable @Accessor void setTargetNodes(@Nullable Set<Target> newTargetNodes);
-
     @Accessor boolean getReached();
 
     @Accessor int getNextNodeIndex();
@@ -31,12 +27,52 @@ public interface IPathMixin {
 
     @Mutable @Accessor void setTarget(BlockPos newTarget);
 
-    @Accessor Node[] getOpenSet();
+    @Nullable @Accessor("debugData") Path.DebugData cnpcs$getDebugData();
 
-    @Mutable @Accessor void setOpenSet(Node[] newOpenSet);
+    @Accessor("debugData") void cnpcs$setDebugData(@Nullable Path.DebugData data);
 
-    @Accessor Node[] getClosedSet();
+    // 26.1 搜索节点和占用集合移到可选 debugData 保留兼容读写 丢失调试快照不影响实际寻路
+    default @Nullable Set<Target> getTargetNodes() {
+        Path.DebugData data = cnpcs$getDebugData();
+        return data == null ? null : data.targetNodes();
+    }
 
-    @Mutable @Accessor void setClosedSet(Node[] newClosedSet);
+    default void setTargetNodes(@Nullable Set<Target> newTargetNodes) {
+        Path.DebugData data = cnpcs$getDebugData();
+        Set<Target> targets = newTargetNodes == null ? Set.of() : newTargetNodes;
+        if (data == null) {
+            cnpcs$setDebugData(new Path.DebugData(new Node[0], new Node[0], targets));
+        } else {
+            cnpcs$setDebugData(new Path.DebugData(data.openSet(), data.closedSet(), targets));
+        }
+    }
+
+    default Node[] getOpenSet() {
+        Path.DebugData data = cnpcs$getDebugData();
+        return data == null ? new Node[0] : data.openSet();
+    }
+
+    default void setOpenSet(Node[] newOpenSet) {
+        Path.DebugData data = cnpcs$getDebugData();
+        if (data == null) {
+            cnpcs$setDebugData(new Path.DebugData(newOpenSet, new Node[0], Set.of()));
+        } else {
+            cnpcs$setDebugData(new Path.DebugData(newOpenSet, data.closedSet(), data.targetNodes()));
+        }
+    }
+
+    default Node[] getClosedSet() {
+        Path.DebugData data = cnpcs$getDebugData();
+        return data == null ? new Node[0] : data.closedSet();
+    }
+
+    default void setClosedSet(Node[] newClosedSet) {
+        Path.DebugData data = cnpcs$getDebugData();
+        if (data == null) {
+            cnpcs$setDebugData(new Path.DebugData(new Node[0], newClosedSet, Set.of()));
+        } else {
+            cnpcs$setDebugData(new Path.DebugData(data.openSet(), newClosedSet, data.targetNodes()));
+        }
+    }
 
 }

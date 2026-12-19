@@ -1,7 +1,5 @@
 package noppes.npcs;
 
-import com.google.common.collect.ImmutableMap;
-import com.google.common.collect.Maps;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.Identifier;
@@ -11,20 +9,13 @@ import net.minecraft.stats.RecipeBook;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import noppes.npcs.api.ICustomElement;
-import noppes.npcs.api.handler.data.INpcRecipe;
 import noppes.npcs.client.model.animation.AnimationConfig;
 import noppes.npcs.constants.EnumGuiType;
-import noppes.npcs.controllers.RecipeController;
-import noppes.npcs.controllers.data.RecipeCarpentry;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.stats.IRecipeBookMixin;
-import noppes.npcs.mixin.world.item.crafting.IRecipeManagerMixin;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -83,57 +74,11 @@ public class CommonProxy {
    }
 
    public void syncRecipeManager() {
-      RecipeManager manager = CustomNpcs.proxy.getRecipeManager();
-      if (manager == null) { return; }
-      Map<RecipeType<?>, Map<Identifier, Recipe<?>>> recipes = ((IRecipeManagerMixin) manager).getRecipes();
-      Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) manager).getByName();
-      // new
-      Map<RecipeType<?>, Map<Identifier, Recipe<?>>> newRecipes = Maps.newHashMap();
-      Map<Identifier, Recipe<?>> newByName = Maps.newHashMap(byName);
-      // collect
-      for (Map.Entry<RecipeType<?>, Map<Identifier, Recipe<?>>> entry : new ArrayList<>(recipes.entrySet())) {
-         if (entry.getKey() != RecipeType.CRAFTING) {
-            newRecipes.put(entry.getKey(), entry.getValue());
-         }
-         else {
-            Map<Identifier, Recipe<?>> map = new HashMap<>();
-            if (recipes.get(entry.getKey()) != null) {
-               for (Map.Entry<Identifier, Recipe<?>> entryCr : new ArrayList<>(recipes.get(RecipeType.CRAFTING).entrySet())) {
-                  if (!(entryCr.getValue() instanceof RecipeCarpentry)) { map.put(entryCr.getKey(), entryCr.getValue()); }
-               }
-            }
-            RecipeController rData = RecipeController.getInstance();
-            for (int i = 0; i < 2; i++) {
-               for (INpcRecipe npcRecipe : (i == 0 ? rData.getAllGlobalRecipes() : rData.getAllAnvilRecipes())) {
-                  RecipeCarpentry recipe = (RecipeCarpentry) npcRecipe;
-                  map.put(recipe.getId(), recipe);
-                  newByName.put(recipe.getId(), recipe);
-               }
-            }
-            newRecipes.put(entry.getKey(), map);
-         }
-      }
-      // changed
-      ((IRecipeManagerMixin) manager).setRecipes(ImmutableMap.copyOf(newRecipes));
-      ((IRecipeManagerMixin) manager).setByName(ImmutableMap.copyOf(newByName));
-      if (CustomNpcs.Server != null) {
-         for (ServerPlayer player : CustomNpcs.Server.getPlayerList().getPlayers()) { syncRecipe(player.getRecipeBook()); }
-      }
+      // 2026-12-19 26.1 RecipeManager 改为 RecipeMap/RecipeDisplay 旧配方表混入访问器已不存在，ClientProxy 也停用了自定义配方书注入，这里保持空实现；注意 mixins.customnpcs.json 里两个旧混入仍注册，需另行处理
    }
 
    protected void syncRecipe(RecipeBook book) {
-      RecipeManager manager = CustomNpcs.proxy.getRecipeManager();
-      Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) manager).getByName();
-      Set<Identifier> known = ((IRecipeBookMixin) book).getKnown();
-      known.removeIf(id -> !byName.containsKey(id));
-      ((IRecipeBookMixin) book).getHighlight().removeIf(id -> !byName.containsKey(id));
-      RecipeController rData = RecipeController.getInstance();
-      for (int i = 0; i < 2; i++) {
-         for (INpcRecipe npcRecipe : (i == 0 ? rData.getAllGlobalRecipes() : rData.getAllAnvilRecipes())) {
-            if (npcRecipe.isKnown()) { book.add((Recipe<?>) npcRecipe); }
-         }
-      }
-
+      // 26.1 RecipeBook 不再保存配方列表，只保留页签开关，旧 known/highlight/add 全部移除，这里保持空实现
    }
 
    public @Nullable Level getOverWorld() {

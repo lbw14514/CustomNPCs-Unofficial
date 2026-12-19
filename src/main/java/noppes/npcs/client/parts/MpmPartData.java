@@ -35,20 +35,17 @@ public class MpmPartData {
    }
 
    public Identifier getUrlTexture() {
-       if (textureUrl == null) {
-          if (!url.isEmpty()) {
-             Identifier resource = ResourceDownloader.getUrlResourceLocation(url, false);
-             File file = ResourceDownloader.getUrlFile(url, false);
-             TextureManager texturemanager = Minecraft.getInstance().getTextureManager();
-             SimpleTexture empty = new SimpleTexture(resource);
-             AbstractTexture object = texturemanager.getTexture(resource, empty);
-             if (object == empty) {
-                textureUrl = getDefaultTexture();
-                ResourceDownloader.load(new ImageDownloadAlt(file, url, resource, getDefaultTexture(), false, () -> textureUrl = resource));
-             } else {
-                textureUrl = resource;
-             }
-          }
+       if (textureUrl != null) { return textureUrl; }
+       if (url.isEmpty()) { return null; }
+       Identifier resource = ResourceDownloader.getUrlResourceLocation(url, false);
+       File file = ResourceDownloader.getUrlFile(url, false);
+       TextureManager texturemanager = Minecraft.getInstance().getTextureManager();
+       // 26.1 getTexture 不再接收预建纹理 也不暴露注册查询 下载完成后注册的是 ImageDownloadAlt 以此判断是否就绪
+       AbstractTexture object = texturemanager.getTexture(resource);
+       if (object instanceof ImageDownloadAlt) {
+          textureUrl = resource;
+       } else {
+          ResourceDownloader.load(new ImageDownloadAlt(file, url, resource, getDefaultTexture(), false, () -> textureUrl = resource));
        }
        return textureUrl;
    }

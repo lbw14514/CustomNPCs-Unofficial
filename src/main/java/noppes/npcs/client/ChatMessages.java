@@ -69,7 +69,7 @@ public class ChatMessages implements IChatMessages {
       poseStack.pushPose();
       poseStack.translate(0.0F, (float)textYSize * var14, 0.0F);
       poseStack.scale(textScale, textScale, textScale);
-      poseStack.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
+      poseStack.mulPose(mc.gameRenderer.getMainCamera().rotation());
       poseStack.scale(-var14, -var14, var14);
 
       Color[] cs = isPlayer ? CustomNpcs.ChatPlayerColors : CustomNpcs.ChatNpcColors;
@@ -146,7 +146,7 @@ public class ChatMessages implements IChatMessages {
    private void draw(VertexConsumer iVertex, Matrix4f matrix, int lightMapUV, float x, float y, float z, float red, float green, float blue) {
       Vector4f v = new Vector4f(x, y, z, 1.0F);
       v.mul(matrix);
-      iVertex.addVertex(v.x(), v.y(), v.z()).setColor(red, green, blue, 1.0F).setUv2(lightMapUV);
+      iVertex.addVertex(v.x(), v.y(), v.z()).setColor(red, green, blue, 1.0F).setLight(lightMapUV);
    }
 
    @SuppressWarnings("unused")

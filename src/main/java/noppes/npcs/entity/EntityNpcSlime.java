@@ -24,7 +24,8 @@ public class EntityNpcSlime extends EntityNPCInterface {
       this.baseSize = EntityDimensions.scalable(0.8F, 0.8F);
    }
 
-   public @NotNull EntityDimensions getDimensions(@NotNull Pose pos) {
+   @Override
+   protected @NotNull EntityDimensions getDefaultDimensions(@NotNull Pose pos) {
       return EntityDimensions.scalable(0.8F, 0.8F);
    }
 

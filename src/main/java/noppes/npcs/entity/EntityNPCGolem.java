@@ -21,7 +21,8 @@ public class EntityNPCGolem extends EntityNPCInterface {
       this.baseSize = EntityDimensions.scalable(1.4F, 2.5F);
    }
 
-   public @NotNull EntityDimensions getDimensions(@NotNull Pose pos) {
+   @Override
+   protected @NotNull EntityDimensions getDefaultDimensions(@NotNull Pose pos) {
       this.currentAnimation = this.entityData.get(Animation);
       if (this.currentAnimation == 2) {
          return EntityDimensions.scalable(0.5F, 0.5F);

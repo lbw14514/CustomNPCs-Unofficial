@@ -1,6 +1,7 @@
 package noppes.npcs.ai.attack;
 
 import net.minecraft.world.InteractionHand;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.monster.RangedAttackMob;
@@ -118,7 +119,7 @@ public abstract class EntityAICustom extends Goal {
 		}
 		meleeTick = npc.stats.melee.getDelayRNG();
 		npc.swing(InteractionHand.MAIN_HAND);
-		npc.doHurtTarget(target);
+		if (npc.level() instanceof ServerLevel serverLevel) { npc.doHurtTarget(serverLevel, target); }
 		attacked();
 		hasAttack = true;
 	}

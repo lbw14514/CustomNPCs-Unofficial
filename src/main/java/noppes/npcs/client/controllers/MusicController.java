@@ -62,7 +62,7 @@ public class MusicController {
          Map<SoundInstance, Integer> soundDeleteTime = mix.getSoundDeleteTime();
          Map<SoundInstance, ChannelAccess.ChannelHandle> instanceToChannel = mix.getInstanceToChannel();
          for (SoundInstance sound : soundDeleteTime.keySet()) {
-            if (sound.getLocation().equals(resource) &&
+            if (sound.getIdentifier().equals(resource) &&
                     soundDeleteTime.containsKey(sound) && soundDeleteTime.get(sound) <= mix.getTickCount() ||
                     instanceToChannel.containsKey(sound)) { return true; }
          }

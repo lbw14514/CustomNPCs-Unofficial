@@ -110,7 +110,7 @@ public class SkinData implements IPlayerSkin {
         composite.putInt("leg", legs);
         composite.putInt("jacket", jacket);
         composite.putInt("shoes", shoes);
-        composite.putIntArray("peculiarities", peculiarities);
+        composite.putIntArray("peculiarities", peculiarities.stream().mapToInt(Integer::intValue).toArray());
         if (cacheResLoc != null) { composite.putString("CacheResLoc", cacheResLoc.toString()); }
         compound.put("Composite", composite);
 

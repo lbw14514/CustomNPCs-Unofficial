@@ -53,7 +53,7 @@ public class ModelBuffer {
     public static void render(ParameterizedModel model, PoseStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay) {
         trimCache();
         if (model != null) {
-            try { model.render(matrixStack, bufferSource, lightMap, overlay, Minecraft.getInstance().getPartialTick(), null); }
+            try { model.render(matrixStack, bufferSource, lightMap, overlay, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false), null); }
             catch (Exception e) {
                 LogWriter.error("Error render OBJ model \"" + model.modelLocation + "\"", e);
                 NOT_FOUND.add(model.modelLocation);

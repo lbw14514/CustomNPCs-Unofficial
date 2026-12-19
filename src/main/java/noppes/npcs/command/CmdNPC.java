@@ -119,7 +119,7 @@ public class CmdNPC {
                                   EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, pw);
                                   npc.display.setName(name);
                                   Vec3 pos = context.getSource().getPosition();
-                                  npc.absMoveTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
+                                  npc.absSnapTo(pos.x, pos.y, pos.z, 0.0F, 0.0F);
                                   npc.ais.setStartPos(new BlockPos((int)pos.x, (int)pos.y, (int)pos.z));
                                   pw.addFreshEntity(npc);
                                   npc.setHealth(npc.getMaxHealth());

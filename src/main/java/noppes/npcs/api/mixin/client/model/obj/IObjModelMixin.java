@@ -1,6 +1,5 @@
 package noppes.npcs.api.mixin.client.model.obj;
 
-import net.neoforged.neoforge.client.model.obj.ObjModel;
 import org.joml.Vector3f;
 
 import java.util.List;
@@ -13,7 +12,7 @@ public interface IObjModelMixin {
 
     void cnpcs$setColorMask(int newColorMask);
 
-    Map<String, ObjModel.ModelGroup> cnpcs$getParts();
+    Map<String, ?> cnpcs$getParts();
 
     List<Vector3f> cnpcs$getNormals();
 

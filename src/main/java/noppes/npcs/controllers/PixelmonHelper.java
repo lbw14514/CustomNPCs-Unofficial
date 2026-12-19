@@ -217,7 +217,7 @@ public class PixelmonHelper {
             f = c.getDeclaredField("REGISTERED_SPECIES");
             f.setAccessible(true);
             Int2ObjectOpenHashMap<Object> species = (Int2ObjectOpenHashMap<Object>)f.get(null);
-            Object specie = species.get(names.getIntOr(name, 0));
+            Object specie = species.get(names.getOrDefault(name, 0));
             c = Class.forName("com.pixelmonmod.pixelmon.api.pokemon.PokemonFactory");
             Object pokemon = c.getMethod("create", specie.getClass()).invoke(null, specie);
             pixelmonClass.getMethod("setPokemon", pokemon.getClass()).invoke(entity, pokemon);

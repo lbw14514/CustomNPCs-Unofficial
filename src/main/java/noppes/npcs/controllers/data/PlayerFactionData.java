@@ -59,7 +59,8 @@ public class PlayerFactionData implements IPlayerData {
             PlayerWrapper<?> wrapper = (PlayerWrapper<?>) Objects.requireNonNull(NpcAPI.Instance()).getIEntity(player);
             PlayerEvent.FactionUpdateEvent event = new PlayerEvent.FactionUpdateEvent(wrapper, faction, faction.defaultPoints, true);
             EventHooks.onPlayerFactionChange(event);
-            if (!event.isCanceled() && event.faction != null) {
+            // FactionUpdateEvent 在 26.1 未实现 ICancellableEvent，没有 isCanceled
+            if (event.faction != null) {
                int value = ValueUtil.correctInt(event.points, 0, Integer.MAX_VALUE);
                if (value >= 0) { factionData.put(event.faction.getId(), value); }
                else { factionData.remove(event.faction.getId()); }

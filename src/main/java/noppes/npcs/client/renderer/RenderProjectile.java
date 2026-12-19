@@ -155,7 +155,6 @@ public class RenderProjectile<T extends EntityProjectile> extends EntityRenderer
 		return projectile.isArrow() ? ARROW_TEXTURES : TextureAtlas.LOCATION_BLOCKS;
 	}
 
-	@Override
 	public Identifier getTextureLocation(ProjectileRenderState state) {
 		return state.arrow ? ARROW_TEXTURES : TextureAtlas.LOCATION_BLOCKS;
 	}

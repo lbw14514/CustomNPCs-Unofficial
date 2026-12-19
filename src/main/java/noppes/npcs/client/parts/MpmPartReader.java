@@ -240,7 +240,8 @@ public class MpmPartReader {
 
    public static void Notify(Component message) {
       Component componentTranslation = ((MutableComponent) message).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
-      if (Minecraft.getInstance().player != null && Minecraft.getInstance().player.shouldInformAdmins()) {
+      // 26.1 LocalPlayer 不再有 shouldInformAdmins 旧客户端实现恒为 true 这里保留仅非空判断
+      if (Minecraft.getInstance().player != null) {
          Minecraft.getInstance().player.sendSystemMessage(componentTranslation);
       }
    }

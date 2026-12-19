@@ -1,13 +1,5 @@
 package noppes.npcs.mixin.client.renderer;
 
-import net.minecraft.client.renderer.CubeMap;
-import net.minecraft.resources.Identifier;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
-
-@Mixin(value = CubeMap.class, priority = 502)
+// 2026-12-19 26.1 CubeMap 已无 images 数组 停用并已从配置移除
 public interface ICubeMapMixin {
-
-    @Accessor Identifier[] getImages();
-
 }

@@ -1,17 +1,5 @@
 package noppes.npcs.mixin.stats;
 
-import net.minecraft.resources.Identifier;
-import net.minecraft.stats.RecipeBook;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.gen.Accessor;
-
-import java.util.Set;
-
-@Mixin(value = RecipeBook.class, priority = 502)
+// 2026-12-19 26.1 RecipeBook 已无 known/highlight 字段 删除失效访问器并已从配置移除
 public interface IRecipeBookMixin {
-
-    @Accessor Set<Identifier> getKnown();
-
-    @Accessor Set<Identifier> getHighlight();
-
 }

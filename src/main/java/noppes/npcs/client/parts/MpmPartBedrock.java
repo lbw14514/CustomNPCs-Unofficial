@@ -16,6 +16,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.mixin.client.model.geom.IModelPartMixin;
 import noppes.npcs.shared.common.util.NopVector2i;
@@ -38,8 +39,9 @@ public class MpmPartBedrock extends MpmPartAbstractClient {
          float f = 0.0625F;
          mStack.translate(-this.rotatePoint.x * f, -this.rotatePoint.y * f, -this.rotatePoint.z * f);
          mStack.scale(this.scale.x, this.scale.y, this.scale.z);
+         int color = ARGB.colorFromFloat(1.0F, data.color.x, data.color.y, data.color.z);
          for (ModelPart modelpart : children.values()) {
-            modelpart.render(mStack, c, lightMapUV, OverlayTexture.NO_OVERLAY, data.color.x, data.color.y, data.color.z, 1.0F);
+            modelpart.render(mStack, c, lightMapUV, OverlayTexture.NO_OVERLAY, color);
          }
       }
 

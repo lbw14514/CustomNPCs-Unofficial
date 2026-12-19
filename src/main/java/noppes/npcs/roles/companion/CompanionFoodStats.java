@@ -1,6 +1,7 @@
 package noppes.npcs.roles.companion;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
@@ -17,13 +18,14 @@ public class CompanionFoodStats {
    private int foodTimer;
    private int prevFoodLevel = 20;
 
-   private void addStats(int foodLevel, float saturationLevel) {
-      foodLevel = Math.min(foodLevel + foodLevel, 20);
-      foodSaturationLevel = Math.min(foodSaturationLevel + (float)foodLevel * saturationLevel * 2.0F, (float)foodLevel);
+   private void addStats(int nutrition, float saturation) {
+      // 26.1 的 FoodProperties 直接给饱和值 不再给修饰系数 这里按原版 FoodData.add 的口径累加
+      this.foodLevel = Math.min(nutrition + this.foodLevel, 20);
+      this.foodSaturationLevel = Math.min(this.foodSaturationLevel + saturation, (float)this.foodLevel);
    }
 
    public void onFoodEaten(FoodProperties food, ItemStack ignoredItemstack) {
-      addStats(food.getNutrition(), food.getSaturationModifier());
+      addStats(food.nutrition(), food.saturation());
    }
 
    public void onUpdate(EntityNPCInterface npc) {
@@ -34,7 +36,8 @@ public class CompanionFoodStats {
          if (foodSaturationLevel > 0.0F) { foodSaturationLevel = Math.max(foodSaturationLevel - 1.0F, 0.0F); }
          else if (enumdifficulty != Difficulty.PEACEFUL) { foodLevel = Math.max(foodLevel - 1, 0); }
       }
-      if (Boolean.TRUE.equals(npc.level().getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)) && foodLevel >= 18 && npc.getHealth() > 0.0F && npc.getHealth() < npc.getMaxHealth()) {
+      boolean naturalRegeneration = npc.level() instanceof ServerLevel serverLevel && Boolean.TRUE.equals(serverLevel.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION));
+      if (naturalRegeneration && foodLevel >= 18 && npc.getHealth() > 0.0F && npc.getHealth() < npc.getMaxHealth()) {
          ++foodTimer;
          if (foodTimer >= 80) {
             npc.heal(1.0F);

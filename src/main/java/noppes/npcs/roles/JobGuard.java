@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
@@ -51,7 +52,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
          if (compound.getBooleanOr("GuardAttackAnimals", false)) {
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                String name = ent.getDescriptionId();
-               Entity entityO = ent.create(npc.level());
+               Entity entityO = ent.create(npc.level(), EntitySpawnReason.COMMAND);
                if (entityO != null && entityO.getClass().isAssignableFrom(Animal.class) && !targets.contains(name)) {
                   targets.add(name);
                }
@@ -60,7 +61,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
          if (compound.getBooleanOr("GuardAttackMobs", false)) {
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                String name = ent.getDescriptionId();
-               Entity entityO = ent.create(npc.level());
+               Entity entityO = ent.create(npc.level(), EntitySpawnReason.COMMAND);
                if (entityO != null && entityO.getClass().isAssignableFrom(Mob.class) &&
                        !ent.getClass().isAssignableFrom(Creeper.class) &&
                        !targets.contains(name)) {
@@ -71,7 +72,7 @@ public class JobGuard extends JobInterface implements IJobGuard {
          if (compound.getBooleanOr("GuardAttackCreepers", false)) {
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                String name = ent.getDescriptionId();
-               Entity entityO = ent.create(npc.level());
+               Entity entityO = ent.create(npc.level(), EntitySpawnReason.COMMAND);
                if (entityO != null && entityO.getClass().isAssignableFrom(Creeper.class) && !targets.contains(name)) {
                   targets.add(name);
                }

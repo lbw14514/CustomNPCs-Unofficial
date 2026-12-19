@@ -3,6 +3,7 @@ package noppes.npcs.blocks;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
@@ -41,14 +43,17 @@ public class BlockBorder extends BlockInterface {
       super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.STONE));
    }
 
+   @Override
+   protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }
+
    protected void createBlockStateDefinition(Builder<Block, BlockState> builder) {
       builder.add(ROTATION);
    }
 
    @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, Player player,
-                                         @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
+   public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, Level level, @Nonnull BlockPos pos, Player player,
+                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       ItemStack currentItem = player.getInventory().getSelectedItem();
       if (!level.isClientSide() && currentItem.getItem() == CustomItems.wand) {
          SPacketGuiOpen.sendOpenGui((ServerPlayer) player, EnumGuiType.Border, null, pos);

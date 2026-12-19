@@ -86,7 +86,7 @@ public class SyncController {
    // New from Unofficial (BetaZavr)
    private static void syncAllRecipes(ServerPlayer player) {
       RecipeController.getInstance().sendTo(player);
-      player.awardRecipes(RecipeController.instance.getKnownRecipes());
+      // 26.1 awardRecipes 只收 RecipeHolder，自定义配方也不在原版配方书里，不再下发已学配方
    }
 
 }

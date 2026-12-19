@@ -1,10 +1,8 @@
 package noppes.npcs.ai.target;
 
-import java.util.function.Predicate;
-import javax.annotation.Nullable;
-
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.scores.Team;
 import noppes.npcs.constants.EnumSeeTarget;
@@ -18,7 +16,7 @@ public class EntityAIClosestTarget<T extends LivingEntity> extends NearestAttack
 
    private int unseenTicks1;
 
-   public EntityAIClosestTarget(EntityNPCInterface npc, Class<T> c, int range, EnumSeeTarget mustSee, boolean mustReach, @Nullable Predicate<LivingEntity> selector) {
+   public EntityAIClosestTarget(EntityNPCInterface npc, Class<T> c, int range, EnumSeeTarget mustSee, boolean mustReach, TargetingConditions.Selector selector) {
       super(npc, c, range, mustSee != EnumSeeTarget.NONE && mustSee != EnumSeeTarget.BLIND, mustReach, selector);
       if (npc.ais.attackInvisible) { targetConditions.ignoreInvisibilityTesting(); }
       if (mustSee == EnumSeeTarget.NONE || mustSee == EnumSeeTarget.BLIND) { targetConditions.ignoreLineOfSight(); }

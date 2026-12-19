@@ -141,11 +141,11 @@ public class NpcGroundPathNavigator extends GroundPathNavigation {
                double d0 = (double)k + 0.5D - vec31.x;
                double d1 = (double)l + 0.5D - vec31.z;
                if (d0 * p_179683_8_ + d1 * p_179683_10_ >= 0.0D) {
-                  PathType pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(this.mob, k, y - 1, l);
+                  PathType pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(k, y - 1, l);
                   if (pathNodeType == PathType.WATER || pathNodeType == PathType.LAVA || pathNodeType == PathType.OPEN) {
                      return false;
                   }
-                  pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(this.mob, k, y, l);
+                  pathNodeType = ((NpcWalkNodeEvaluator)this.nodeEvaluator).getCachedBlockType(k, y, l);
                   float f = this.mob.getPathfindingMalus(pathNodeType);
                   if (f < 0.0F || f >= 8.0F) {
                      return false;

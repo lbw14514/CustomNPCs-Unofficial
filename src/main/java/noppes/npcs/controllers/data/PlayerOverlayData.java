@@ -93,7 +93,7 @@ public class PlayerOverlayData implements IPlayerData {
                     list.add(overlay.getNBT());
                 }
             }
-            overlayNBT.putIntArray("OverlayIDs", lIDs);
+            overlayNBT.putIntArray("OverlayIDs", lIDs.stream().mapToInt(Integer::intValue).toArray());
             overlayNBT.put("Overlays", list);
         }
         else { overlayNBT.putIntArray("OverlayIDs", overlays.stream().mapToInt(Integer::intValue).toArray()); }

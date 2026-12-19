@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
@@ -579,7 +580,7 @@ public class BuilderData {
                 }
                 CompoundTag tag = new CompoundTag();
                 NbtCompat.save(entity, tag);
-                Entity newEntity = EntityType.loadEntityRecursive(tag, level, (e) -> {
+                Entity newEntity = EntityType.loadEntityRecursive(tag, level, EntitySpawnReason.COMMAND, (e) -> {
                     e.snapTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                     return e;
                 });
@@ -848,7 +849,7 @@ public class BuilderData {
                 }
                 CompoundTag tag = new CompoundTag();
                 NbtCompat.save(entity, tag);
-                Entity newEntity = EntityType.loadEntityRecursive(tag, level, (e) -> {
+                Entity newEntity = EntityType.loadEntityRecursive(tag, level, EntitySpawnReason.COMMAND, (e) -> {
                     e.snapTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                     return e;
                 });

@@ -158,8 +158,8 @@ public abstract class BaseScriptData implements IScriptHandler {
             MutableComponent posClick = Component.literal(pos);
             posClick.setStyle(posClick.getStyle().withColor(ChatFormatting.BLUE)
                     .withUnderlined(true)
-                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " + dimID + " " + x + " " + (y + tpY) + " "+z))
-                    .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("script.hover.error.pos.tp"))));
+                    .withClickEvent(new ClickEvent.RunCommand("/noppes world tp @p " + dimID + " " + x + " " + (y + tpY) + " "+z))
+                    .withHoverEvent(new HoverEvent.ShowText(Component.translatable("script.hover.error.pos.tp"))));
             message.append(posClick);
         }
         return message.append(Component.literal("; Side: " + (Util.instance.getSide() == Dist.DEDICATED_SERVER ? "Server" : "Client")).withStyle(ChatFormatting.DARK_GRAY));

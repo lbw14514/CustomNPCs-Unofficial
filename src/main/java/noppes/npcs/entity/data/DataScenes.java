@@ -353,8 +353,8 @@ public class DataScenes {
 
                IItemStack itemstack = null;
                if (!args[1].equalsIgnoreCase("none")) {
-                  Identifier Identifier = Identifier.tryParse(args[1]);
-                  Item item = BuiltInRegistries.ITEM.getValue(Identifier);
+                  Identifier id = Identifier.tryParse(args[1]);
+                  Item item = BuiltInRegistries.ITEM.getValue(id);
                   if (item != null) {
                      int ix = args.length >= 3 ? ValueUtil.correctInt(Integer.parseInt(args[2]), 1, 64) : 1;
                      itemstack = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(new ItemStack(item, ix));

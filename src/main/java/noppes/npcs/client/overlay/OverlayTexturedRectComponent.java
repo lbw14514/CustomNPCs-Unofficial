@@ -6,6 +6,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.api.constants.AlignmentType;
 import noppes.npcs.api.overlay.IOverlayTexturedRect;
@@ -63,7 +64,7 @@ public class OverlayTexturedRectComponent implements IOverlayRenderComponent {
       if (layerColor[3] != 0) { LegacyRenderCompat.noop(layerColor[0], layerColor[1], layerColor[2], layerColor[3]); }
       Identifier resLoc = Identifier.tryParse(texture);
       if (texture.isEmpty() || resLoc == null) { graphics.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010); } // no texture
-      else { graphics.blit(resLoc, 0, 0, textureX, textureY, width, height, textureMaxX, textureMaxY); }
+      else { graphics.blit(RenderPipelines.GUI_TEXTURED, resLoc, 0, 0, textureX, textureY, width, height, textureMaxX, textureMaxY); }
       matrixStack.popMatrix();
    }
 

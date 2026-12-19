@@ -94,10 +94,12 @@ public class TempFile {
         saveType = 0;
         size = file.length();
         try {
-            CompoundTag nbt = NbtIo.read(file);
-            fileType = 2;
-            reset(NBTJsonUtil.Convert(nbt));
-            return;
+            CompoundTag nbt = NbtIo.read(file.toPath());
+            if (nbt != null) {
+                fileType = 2;
+                reset(NBTJsonUtil.Convert(nbt));
+                return;
+            }
         } catch (IOException e) { LogWriter.error("Error:", e); }
 
         String text = Util.instance.loadFile(file);
@@ -169,7 +171,7 @@ public class TempFile {
             }
             case 2: {
                 try {
-                    NbtIo.write(getDataNbt(), file);
+                    NbtIo.write(getDataNbt(), file.toPath());
                     LogWriter.debug("Save nbt compressed to file: " + file.getAbsolutePath());
                 } catch (IOException e) {
                     LogWriter.error("Error save nbt compressed to file: " + file.getAbsolutePath(), e);

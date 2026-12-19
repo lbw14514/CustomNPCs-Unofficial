@@ -1,12 +1,11 @@
 package noppes.npcs.mixin.client.model.geom;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.player.PlayerModel;
 import noppes.npcs.client.ClientProxy;
 import noppes.npcs.client.parts.ModelPartConfig;
 import noppes.npcs.constants.EnumParts;
-import noppes.npcs.mixin.client.renderer.entity.layers.IHumanoidArmorLayerMixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -46,30 +45,31 @@ public class ModelPartMixin {
       if (ClientProxy.data == null) {
          return null;
       }
-      HumanoidModel<?> inner = ((IHumanoidArmorLayerMixin<?, ?>) ClientProxy.armorLayer).getInnerModel();
-      HumanoidModel<?> outer = ((IHumanoidArmorLayerMixin<?, ?>) ClientProxy.armorLayer).getOuterModel();
+      // 26.1 盔甲层改渲染状态 不再暴露旧 inner/outer 模型 这里只匹配玩家基础模型
+      PlayerModel playerModel = ClientProxy.playerModel;
+      if (playerModel == null) {
+         return null;
+      }
       ModelPart model = (ModelPart) (Object) this;
-      if (model != ClientProxy.playerModel.body && model != ClientProxy.playerModel.jacket && model != outer.body && model != inner.body) {
-         if (model != ClientProxy.playerModel.head && model != ClientProxy.playerModel.hat && model != outer.head) {
-            if (model != ClientProxy.playerModel.leftLeg && model != ClientProxy.playerModel.leftPants && model != outer.leftLeg && model != inner.leftLeg) {
-               if (model != ClientProxy.playerModel.rightLeg && model != ClientProxy.playerModel.rightPants && model != outer.rightLeg && model != inner.rightLeg) {
-                  if (model != ClientProxy.playerModel.leftArm && model != ClientProxy.playerModel.leftSleeve && model != outer.leftArm) {
-                     return model != ClientProxy.playerModel.rightArm && model != ClientProxy.playerModel.rightSleeve && model != outer.rightArm ? null : ClientProxy.data.getPartConfig(EnumParts.ARM_RIGHT);
-                  } else {
-                     return ClientProxy.data.getPartConfig(EnumParts.ARM_LEFT);
-                  }
-               } else {
-                  return ClientProxy.data.getPartConfig(EnumParts.LEG_RIGHT);
-               }
-            } else {
-               return ClientProxy.data.getPartConfig(EnumParts.LEG_LEFT);
-            }
-         } else {
-            return ClientProxy.data.getPartConfig(EnumParts.HEAD);
-         }
-      } else {
+      if (model == playerModel.body || model == playerModel.jacket) {
          return ClientProxy.data.getPartConfig(EnumParts.BODY);
       }
+      if (model == playerModel.head || model == playerModel.hat) {
+         return ClientProxy.data.getPartConfig(EnumParts.HEAD);
+      }
+      if (model == playerModel.leftLeg || model == playerModel.leftPants) {
+         return ClientProxy.data.getPartConfig(EnumParts.LEG_LEFT);
+      }
+      if (model == playerModel.rightLeg || model == playerModel.rightPants) {
+         return ClientProxy.data.getPartConfig(EnumParts.LEG_RIGHT);
+      }
+      if (model == playerModel.leftArm || model == playerModel.leftSleeve) {
+         return ClientProxy.data.getPartConfig(EnumParts.ARM_LEFT);
+      }
+      if (model == playerModel.rightArm || model == playerModel.rightSleeve) {
+         return ClientProxy.data.getPartConfig(EnumParts.ARM_RIGHT);
+      }
+      return null;
    }
 
 }

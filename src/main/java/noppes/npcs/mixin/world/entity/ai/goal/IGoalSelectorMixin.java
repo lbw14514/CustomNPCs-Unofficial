@@ -12,7 +12,8 @@ import java.util.Map;
 @Mixin(value = GoalSelector.class, priority = 502)
 public interface IGoalSelectorMixin {
 
-    @Accessor int getNewGoalRate();
+    // 26.1 每 tick 都会选目标 旧节奏改成 1 兼容扫描间隔
+    default int getNewGoalRate() { return 1; }
 
     @Accessor Map<Goal.Flag, WrappedGoal> getLockedFlags();
 

@@ -34,7 +34,7 @@ public class CommonUtil {
       if (CustomNpcs.Server != null) {
           for (ServerPlayer player : CustomNpcs.Server.getPlayerList().getPlayers()) {
               if (CustomNpcsPermissions.hasPermission(player, CustomNpcsPermissions.ADMIN) ||
-                      (player.shouldInformAdmins() && isOp(player))) {
+                      (CustomNpcs.Server.shouldInformAdmins() && isOp(player))) {
                  if (isScriptError) { Packets.send(player, new PacketScriptError(component)); }
                  else if (CustomNpcs.DisplayErrorInChat) { player.sendSystemMessage(component); }
                  isSend = true;
@@ -59,7 +59,7 @@ public class CommonUtil {
 
    public static boolean isOp(Player player) {
       if (player == null || player.level().getServer() == null) { return false; }
-      return player.level().getServer().getPlayerList().isOp(player.getGameProfile());
+      return player.level().getServer().getPlayerList().isOp(player.nameAndId());
    }
 
    // New from Unofficial (BetaZavr)

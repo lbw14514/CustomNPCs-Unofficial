@@ -10,6 +10,7 @@ import java.util.Objects;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import noppes.npcs.controllers.CobblemonHelper;
@@ -36,7 +37,7 @@ public class ModelData extends ModelDataShared {
       if (!hasEntity()) { return null; }
       if (entity == null) {
          try {
-            entity = (LivingEntity) Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getValue(getEntityName())).create(npc.level());
+            entity = (LivingEntity) Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getValue(getEntityName())).create(npc.level(), EntitySpawnReason.MOB_SUMMONED);
             if (entity == null) { return null; }
             CompoundTag comp = new CompoundTag();
             NbtCompat.saveWithoutId(entity, comp);

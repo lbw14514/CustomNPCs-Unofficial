@@ -17,7 +17,7 @@ public class ChunkController {
    public void clear() { loaded.clear(); }
 
    public void unload(ServerLevel level, UUID id, int xChunk, int zChunk) {
-      long i = ChunkPos.asLong(xChunk, zChunk);
+      long i = ChunkPos.pack(xChunk, zChunk);
       List<UUID> list = loaded.get(i);
       if (list != null) {
          list.remove(id);
@@ -30,7 +30,7 @@ public class ChunkController {
 
    public void load(ServerLevel world, UUID id, int xChunk, int zChunk) {
       if (size() < CustomNpcs.ChuckLoaders) {
-         long i = ChunkPos.asLong(xChunk, zChunk);
+         long i = ChunkPos.pack(xChunk, zChunk);
          List<UUID> list = loaded.computeIfAbsent(i, k -> new ArrayList<>());
          list.add(id);
          if (list.size() == 1) { world.setChunkForced(xChunk, zChunk, true); }

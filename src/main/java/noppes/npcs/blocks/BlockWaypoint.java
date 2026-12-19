@@ -1,5 +1,6 @@
 package noppes.npcs.blocks;
 
+import com.mojang.serialization.MapCodec;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SoundType;
@@ -33,8 +35,11 @@ public class BlockWaypoint extends BlockInterface {
    public BlockWaypoint() { super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.METAL)); }
 
    @Override
+   protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }
+
+   @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
+   public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player &&
               (player.getInventory().getSelectedItem().getItem() == CustomItems.wand ||

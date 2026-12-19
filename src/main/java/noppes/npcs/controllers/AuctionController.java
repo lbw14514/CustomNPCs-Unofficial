@@ -384,7 +384,7 @@ public class AuctionController implements IAuctionHandler {
             ListTag list = new ListTag();
             for (Map.Entry<ItemStack, Double[]> entry : statistics.entrySet()) {
                 CompoundTag stat = new CompoundTag();
-                stat.put("Key", entry.getKey().save(new CompoundTag()));
+                stat.put("Key", StackNbt.save(entry.getKey()));
                 stat.putDouble("Count", entry.getValue()[0]);
                 stat.putDouble("Cost", entry.getValue()[1]);
             }

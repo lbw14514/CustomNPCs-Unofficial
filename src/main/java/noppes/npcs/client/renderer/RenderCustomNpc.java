@@ -29,6 +29,11 @@ import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.client.parts.ModelData;
+import noppes.npcs.client.layer.LayerGlow;
+import noppes.npcs.client.layer.LayerHeadwear;
+import noppes.npcs.client.layer.LayerNpcCloak;
+import noppes.npcs.client.layer.LayerNpcElytra;
+import noppes.npcs.client.layer.LayerParts;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
@@ -61,7 +66,12 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 		armorLayer = new HumanoidArmorLayer<NpcRenderState, M, HumanoidModel<NpcRenderState>>(
 				this, armorModels, manager.getEquipmentRenderer());
 		addLayer(armorLayer);
-		// 26.1 有坑 noppes 自定义层仍按旧立即渲染实现 尚未迁移成提交节点 先不加入 layers
+		// 26.1 自定义层已迁移为提交节点 这里重新挂回渲染器
+		addLayer(new LayerHeadwear<>(this));
+		addLayer(new LayerNpcCloak<>(this));
+		addLayer(new LayerNpcElytra<>(manager, this));
+		addLayer(new LayerParts<>(this));
+		addLayer(new LayerGlow<>(this));
 	}
 
 	@Override

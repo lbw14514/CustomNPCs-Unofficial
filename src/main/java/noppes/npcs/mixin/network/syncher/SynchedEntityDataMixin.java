@@ -1,12 +1,7 @@
 package noppes.npcs.mixin.network.syncher;
 
 import com.google.common.collect.Lists;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
-import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import java.util.List;
-import java.util.concurrent.locks.ReadWriteLock;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
 import javax.annotation.Nullable;
 
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -19,22 +14,20 @@ import org.spongepowered.asm.mixin.Shadow;
 @Mixin(value = SynchedEntityData.class, priority = 498)
 public class SynchedEntityDataMixin implements ISynchedEntityData {
 
-   @Final @Shadow private Int2ObjectMap<DataItem<?>> itemsById = new Int2ObjectOpenHashMap<>();
-   @Final @Shadow private ReadWriteLock lock = new ReentrantReadWriteLock();
+   @Final @Shadow private DataItem<?>[] itemsById;
 
    @Nullable
-   @SuppressWarnings("unchecked")
+   @SuppressWarnings({"unchecked", "rawtypes"})
    public <T> List<DataItem<T>> cnpcs$getAll() {
       List<DataItem<T>> list = null;
-      lock.readLock().lock();
-      DataItem<T> dataitem;
-      for(ObjectIterator<?> var2 = itemsById.values().iterator(); var2.hasNext(); list.add(new DataItem<>(dataitem.getAccessor(), (T) dataitem.value()))) {
-         dataitem = (DataItem<T>) var2.next();
+      for (DataItem<?> dataitem : itemsById) {
+         if (dataitem == null) { continue; }
          if (list == null) {
             list = Lists.newArrayList();
          }
+         // EntityUtil 仍按旧 DataItem.getValue() 返回 DataValue 的约定解包
+         list.add(new DataItem(dataitem.getAccessor(), dataitem.value()));
       }
-      lock.readLock().unlock();
       return list;
    }
 

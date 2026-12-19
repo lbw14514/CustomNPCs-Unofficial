@@ -6,10 +6,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomEntities;
 import noppes.npcs.CustomNpcs;
 import org.jetbrains.annotations.NotNull;
@@ -31,8 +33,9 @@ public class EntityNpcDragon extends EntityNPCInterface {
       display.setSkinTexture(CustomNpcs.MODID + ":textures/entity/dragon/blackdragon.png");
    }
 
-   public double getPassengersRidingOffset() {
-      return 1.1D;
+   @Override
+   protected Vec3 getPassengerAttachmentPoint(@NotNull Entity passenger, @NotNull EntityDimensions dimensions, float scale) {
+      return new Vec3(0.0D, 1.1D * (double)scale, 0.0D);
    }
 
    public double[] getMovementOffsets(int i, float f) {
@@ -94,7 +97,8 @@ public class EntityNpcDragon extends EntityNPCInterface {
       super.aiStep();
    }
 
-   public @NotNull EntityDimensions getDimensions(@NotNull Pose pos) {
+   @Override
+   protected @NotNull EntityDimensions getDefaultDimensions(@NotNull Pose pos) {
       return size;
    }
 

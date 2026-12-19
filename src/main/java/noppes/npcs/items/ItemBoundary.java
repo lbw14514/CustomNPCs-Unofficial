@@ -116,7 +116,8 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
             }
             if (reg == null && result.getType() != HitResult.Type.MISS) { reg = BorderController.getInstance().createNew(player.level().dimension().identifier().toString(), pos); }
             if (reg != null) {
-                StackNbt.updateTag(player.getMainHandItem(), c -> c.putInt("RegionID", reg.getId()));
+                Zone3D targetRegion = reg;
+                StackNbt.updateTag(player.getMainHandItem(), c -> c.putInt("RegionID", targetRegion.getId()));
                 SPacketGuiOpen.sendOpenGui(player, EnumGuiType.BoundarySetting, null, new BlockPos(id, reg.getIdNearestPoint(player.blockPosition()), 0));
             }
             return;

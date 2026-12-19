@@ -156,8 +156,8 @@ public class WrapperRecipe {
                 int x = slotId % 3;
                 int y = (int) Math.floor((double) slotId / 3.0d);
                 if (x < wrapper.width && y < wrapper.height) {
-                    Ingredient ing = ings.get(x + y * wrapper.width).orElse(Ingredient.EMPTY);
-                    wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ing));
+                    Ingredient ing = ings.get(x + y * wrapper.width).orElse(null);
+                    wrapper.ingredients.put(slotId, ing == null ? new ItemStack[0] : noppes.npcs.util.Util.getIngredientItems(ing));
                 }
                 else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }

@@ -18,7 +18,7 @@ public class ServerPlayerMixin {
             cancellable = true
     )
     private void npcs$fudgeSpawnLocation(ServerLevel p_9202_, CallbackInfo ci) {
-        if (((Player) (Object) this).getGameProfile() instanceof GameProfileAlt) {
+        if (GameProfileAlt.isAlt(((Player) (Object) this).getGameProfile())) {
             ci.cancel();
         }
     }

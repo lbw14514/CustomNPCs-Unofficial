@@ -1,5 +1,6 @@
 package noppes.npcs.dimensions;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
@@ -14,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import noppes.npcs.CustomNpcs;
@@ -31,18 +33,17 @@ import java.util.*;
 
 public class DimensionHandler extends SavedData implements IDimensionHandler {
 
-    private static final String NAME = "customnpcs_dimensions";
+    // 26.1 按命名空间分目录存到 data/customnpcs/dimensions.dat 旧版 data/customnpcs_dimensions.dat 需另行迁移
+    private static final String NAME = "dimensions";
+    public static final Codec<DimensionHandler> CODEC = CompoundTag.CODEC.xmap(DimensionHandler::load, handler -> handler.save(new CompoundTag()));
+    public static final SavedDataType<DimensionHandler> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, NAME), DimensionHandler::new, CODEC);
     private final Map<ResourceKey<Level>, CustomWorldInfo> dimensionInfo = new LinkedHashMap<>();
     private final Set<ResourceKey<Level>> toBeDeleted = new HashSet<>();
 
     public DimensionHandler() {}
 
     public static DimensionHandler getInstance(ServerLevel overworld) {
-        return overworld.getDataStorage().computeIfAbsent(
-                DimensionHandler::load,
-                DimensionHandler::new,
-                NAME
-        );
+        return overworld.getDataStorage().computeIfAbsent(TYPE);
     }
 
     public static DimensionHandler getInstance() {
@@ -151,8 +152,6 @@ public class DimensionHandler extends SavedData implements IDimensionHandler {
         if (nbt != null) load(nbt.getMCNBT());
     }
 
-    @Override
-    @Nonnull
     public CompoundTag save(@Nonnull CompoundTag compound) {
         ListTag list = new ListTag();
         for (Map.Entry<ResourceKey<Level>, CustomWorldInfo> entry : dimensionInfo.entrySet()) {

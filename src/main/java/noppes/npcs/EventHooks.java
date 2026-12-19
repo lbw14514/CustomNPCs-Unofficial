@@ -14,6 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
 import noppes.npcs.api.IPos;
 import noppes.npcs.api.IWorld;
 import noppes.npcs.api.NpcAPI;
@@ -343,7 +344,7 @@ public class EventHooks {
          LogWriter.info("Found new Forge Event \"" + eventName + "\" to event: "+event.getClass().getName());
       }
       handler.runScript(eventName, event);
-      if (event.isCanceled() && event.isCancelable()) { event.setCanceled(true); }
+      if (event instanceof ICancellableEvent cancellable && cancellable.isCanceled()) { cancellable.setCanceled(true); }
    }
 
    public static boolean onQuestCanceled(QuestEvent.QuestCanceledEvent event) { return onEvent(getPlayerHandler(), EnumScriptType.QUEST_CANCELED, event); }
@@ -487,7 +488,8 @@ public class EventHooks {
          ScriptController.Instance.npcsScripts.runScript(enumFunction, event);
       }
       handler.runScript(enumFunction, event);
-      return WrapperNpcAPI.EVENT_BUS.post(event) && event.isCanceled();
+      WrapperNpcAPI.EVENT_BUS.post(event);
+      return event instanceof ICancellableEvent cancellable && cancellable.isCanceled();
    }
 
    @SuppressWarnings("unused")

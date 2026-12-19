@@ -5,6 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.FlowingFluid;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
@@ -18,10 +19,14 @@ public class CustomBlockLiquid extends LiquidBlock implements ICustomElement {
     protected final @Nonnull CompoundTag nbtData;
     public final @Nonnull Identifier name;
 
-    public CustomBlockLiquid(@Nonnull Identifier nameIn, @Nonnull Supplier<? extends CustomFluid> supplier, @Nonnull BlockBehaviour.Properties property, @Nonnull CompoundTag nbtBlock) {
-        super(supplier, property);
+    public CustomBlockLiquid(@Nonnull Identifier nameIn, @Nonnull FlowingFluid fluid, @Nonnull BlockBehaviour.Properties property, @Nonnull CompoundTag nbtBlock) {
+        super(fluid, property);
         nbtData = nbtBlock;
         name = nameIn;
+    }
+
+    public CustomBlockLiquid(@Nonnull Identifier nameIn, @Nonnull Supplier<? extends CustomFluid> supplier, @Nonnull BlockBehaviour.Properties property, @Nonnull CompoundTag nbtBlock) {
+        this(nameIn, supplier.get(), property, nbtBlock);
     }
 
     @Override

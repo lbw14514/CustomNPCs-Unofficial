@@ -12,6 +12,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.NoppesUtilServer;
@@ -146,10 +147,10 @@ public class PlayerMail implements IPlayerMail, Container {
    public boolean stillValid(@Nonnull Player player) { return true; }
 
    @Override
-   public void startOpen(@Nonnull Player player) { }
+   public void startOpen(@Nonnull ContainerUser user) { }
 
    @Override
-   public void stopOpen(@Nonnull Player player) { }
+   public void stopOpen(@Nonnull ContainerUser user) { }
 
    @Override
    public boolean canPlaceItem(int slotId, @Nonnull ItemStack itemStack) { return true; }

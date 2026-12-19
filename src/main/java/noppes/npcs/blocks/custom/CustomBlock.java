@@ -4,9 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -28,7 +26,6 @@ import noppes.npcs.CustomBlocks;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
-import noppes.npcs.mixin.world.level.block.state.properties.IIntegerPropertyMixin;
 import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
@@ -47,7 +44,7 @@ public class CustomBlock extends Block implements ICustomElement {
     protected final @Nonnull CompoundTag nbtData;
 
     public CustomBlock(@Nonnull Properties property, @Nonnull CompoundTag nbtBlock) {
-        super(property);
+        super(applySpawnRule(property, nbtBlock));
         nbtData = nbtBlock;
 
         if (nbtBlock.get("AABB") instanceof ListTag tagList && noppes.npcs.util.TagUtil.elementType(tagList) == (byte) 6 && tagList.size() > 5) {
@@ -63,7 +60,7 @@ public class CustomBlock extends Block implements ICustomElement {
             EAST_BLOCK_AABB = Shapes.create(new AABB(1 - v[5], v[1], v[0], 1 - v[2], v[4], v[3]));
         }
         if (BO != null) { registerDefaultState(stateDefinition.any().setValue(BO, false)); }
-        else if (INT != null) { registerDefaultState(stateDefinition.any().setValue(INT, ((IIntegerPropertyMixin) INT).getMin())); }
+        else if (INT != null) { registerDefaultState(stateDefinition.any().setValue(INT, INT.getPossibleValues().get(0))); }
         else if (FACING != null) { registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
     }
 
@@ -135,11 +132,6 @@ public class CustomBlock extends Block implements ICustomElement {
     }
 
     @Override
-    public boolean isValidSpawn(BlockState state, BlockGetter level, BlockPos pos, SpawnPlacements.Type type, @javax.annotation.Nullable EntityType<?> entityType) {
-        return nbtData.contains("IsValidSpawn") ? nbtData.getBooleanOr("IsValidSpawn", false) : super.isValidSpawn(state, level, pos, type, entityType);
-    }
-
-    @Override
     protected void createBlockStateDefinition(@Nonnull StateDefinition.Builder<Block, BlockState> stateDefinition) {
         if (CustomBlocks.registryNbt.contains("Property")) {
             CompoundTag nbtProperty = CustomBlocks.registryNbt.getCompoundOrEmpty("Property");
@@ -179,5 +171,14 @@ public class CustomBlock extends Block implements ICustomElement {
 
     @Override
     public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
+
+    // 26.1 只能在 Properties 构造时注册生成条件，旧的 isValidSpawn 覆写已移除
+    private static Properties applySpawnRule(Properties property, CompoundTag nbtBlock) {
+        if (nbtBlock.contains("IsValidSpawn")) {
+            boolean validSpawn = nbtBlock.getBooleanOr("IsValidSpawn", false);
+            property.isValidSpawn((state, level, pos, entityType) -> validSpawn);
+        }
+        return property;
+    }
 
 }

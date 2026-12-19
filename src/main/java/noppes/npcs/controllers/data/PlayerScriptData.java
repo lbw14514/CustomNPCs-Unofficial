@@ -115,8 +115,8 @@ public class PlayerScriptData extends BaseScriptData {
          MutableComponent posClick = Component.literal("dimension ID:" + dimID + "; X:" + x + "; Y:" + y + "; Z:" + z);
          Style style = posClick.getStyle().withColor(ChatFormatting.BLUE);
          style = style.withUnderlined(true);
-         style = style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " + dimID + " " + x + " " + y + " "+z));
-         style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("script.hover.error.pos.tp")));
+         style = style.withClickEvent(new ClickEvent.RunCommand("/noppes world tp @p " + dimID + " " + x + " " + y + " "+z));
+         style = style.withHoverEvent(new HoverEvent.ShowText(Component.translatable("script.hover.error.pos.tp")));
          posClick.setStyle(style);
          message.append(Component.literal("name: \"").withStyle(ChatFormatting.DARK_GRAY))
                  .append(Component.literal(player.getName().getString()).withStyle(ChatFormatting.GRAY))

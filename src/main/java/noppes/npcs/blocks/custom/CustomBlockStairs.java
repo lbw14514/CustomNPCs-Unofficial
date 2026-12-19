@@ -2,10 +2,7 @@ package noppes.npcs.blocks.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,18 +17,13 @@ public class CustomBlockStairs extends StairBlock implements ICustomElement {
     protected final @Nonnull CompoundTag nbtData;
 
     public CustomBlockStairs(@Nonnull BlockState statePlanks, @Nonnull Properties properties, @Nonnull CompoundTag nbtBlock) {
-        super(() -> statePlanks, properties);
+        super(statePlanks, applySpawnRule(properties, nbtBlock));
         nbtData = nbtBlock;
     }
 
     @Override
     public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity) {
         return nbtData.contains("IsLadder") ? nbtData.getBooleanOr("IsLadder", false) : super.isLadder(state, level, pos, entity);
-    }
-
-    @Override
-    public boolean isValidSpawn(BlockState state, BlockGetter level, BlockPos pos, SpawnPlacements.Type type, @javax.annotation.Nullable EntityType<?> entityType) {
-        return nbtData.contains("IsValidSpawn") ? nbtData.getBooleanOr("IsValidSpawn", false) : super.isValidSpawn(state, level, pos, type, entityType);
     }
 
     @Override
@@ -48,5 +40,13 @@ public class CustomBlockStairs extends StairBlock implements ICustomElement {
 
     @Override
     public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
+
+    private static Properties applySpawnRule(Properties properties, CompoundTag nbtBlock) {
+        if (nbtBlock.contains("IsValidSpawn")) {
+            boolean validSpawn = nbtBlock.getBooleanOr("IsValidSpawn", false);
+            properties.isValidSpawn((state, level, pos, entityType) -> validSpawn);
+        }
+        return properties;
+    }
 
 }

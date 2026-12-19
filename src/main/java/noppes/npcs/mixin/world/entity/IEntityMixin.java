@@ -1,6 +1,5 @@
 package noppes.npcs.mixin.world.entity;
 
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
@@ -14,10 +13,6 @@ public interface IEntityMixin {
    @Accessor void setLevel(Level newLevel);
 
    @Accessor SynchedEntityData getEntityData();
-
-   @Accessor BlockPos getPortalEntrancePos();
-
-   @Accessor void setPortalEntrancePos(BlockPos newBlockPos);
 
    @Accessor("removalReason") Entity.RemovalReason getRemoval();
 

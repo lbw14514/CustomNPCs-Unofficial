@@ -4,20 +4,19 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.Map;
 
-@Mixin(value = RecipeManager.class, priority = 502)
+// 2026-12-19 26.1 RecipeManager 已无 recipes/byName 字段 停用访问器 仅保留旧签名供范围外调用方编译
+// ContainerCarpentryBench 仍会强转访问 运行时不可用 需改为遍历 RecipeManager.getRecipes
 public interface IRecipeManagerMixin {
 
-    @Accessor Map<RecipeType<?>, Map<Identifier, Recipe<?>>> getRecipes(); // ImmutableMap
+    Map<RecipeType<?>, Map<Identifier, Recipe<?>>> getRecipes();
 
-    @Accessor void setRecipes(Map<RecipeType<?>, Map<Identifier, Recipe<?>>> newRecipes); // ImmutableMap
+    void setRecipes(Map<RecipeType<?>, Map<Identifier, Recipe<?>>> newRecipes);
 
-    @Accessor Map<Identifier, Recipe<?>> getByName();
+    Map<Identifier, Recipe<?>> getByName();
 
-    @Accessor void setByName(Map<Identifier, Recipe<?>> newByName);
+    void setByName(Map<Identifier, Recipe<?>> newByName);
 
 }

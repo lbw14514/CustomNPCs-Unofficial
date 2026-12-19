@@ -15,7 +15,7 @@ public class NpcDamageSource extends DamageSource {
    private static Holder<DamageType> type = null;
 
    public static NpcDamageSource create(EntityNPCInterface npc) {
-      if (type == null) { type = npc.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(NPC); }
+      if (type == null) { type = npc.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(NPC); }
       return new NpcDamageSource(type, npc);
    }
 

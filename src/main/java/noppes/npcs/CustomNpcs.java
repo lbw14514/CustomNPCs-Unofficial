@@ -11,8 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetObjectivePacket;
 import net.minecraft.network.protocol.game.ClientboundSetScorePacket;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.ServerScoreboard;
-import net.minecraft.server.ServerScoreboard.Method;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -252,7 +250,7 @@ public class CustomNpcs {
    public static int CoinCommission = 5;
 
    public static boolean FixUpdateFromPre_1_12 = false;
-   public static CommonProxy proxy = FMLEnvironment.dist == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
+   public static CommonProxy proxy = FMLEnvironment.getDist() == Dist.CLIENT ? new ClientProxy() : new CommonProxy();
    public static CustomNpcs instance;
    public static boolean FreezeNPCs = false;
    public static final String MODID = "customnpcs";
@@ -398,9 +396,9 @@ public class CustomNpcs {
       ServerLevel level;
       level = event.getServer().getLevel(Level.OVERWORLD);
       if (level != null) {
-         EntityNPCInterface.ChatEventPlayer = new FakePlayer(level, EntityNPCInterface.ChatEventProfile);
-         EntityNPCInterface.CommandPlayer = new FakePlayer(level, EntityNPCInterface.CommandProfile);
-         EntityNPCInterface.GenericPlayer = new FakePlayer(level, EntityNPCInterface.GenericProfile);
+         EntityNPCInterface.ChatEventPlayer = new FakePlayer(level, EntityNPCInterface.ChatEventProfile.getProfile());
+         EntityNPCInterface.CommandPlayer = new FakePlayer(level, EntityNPCInterface.CommandProfile.getProfile());
+         EntityNPCInterface.GenericPlayer = new FakePlayer(level, EntityNPCInterface.GenericProfile.getProfile());
       }
       legacyScoreboardDirtyHooksUnavailable();
       debugData.end("Mod");

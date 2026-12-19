@@ -8,7 +8,6 @@ import com.google.gson.JsonParseException;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.authlib.properties.Property;
-import com.mojang.authlib.yggdrasil.response.MinecraftTexturesPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.core.UUIDUtil;
@@ -65,7 +64,7 @@ public class PacketSkin extends PacketBasic {
                 if (property != null) {
                     try {
                         String json = new String(Base64.getDecoder().decode(property.value()), StandardCharsets.UTF_8);
-                        CustomTexturesPayload ctp = (CustomTexturesPayload) gson.fromJson(json, MinecraftTexturesPayload.class);
+                        CustomTexturesPayload ctp = gson.fromJson(json, CustomTexturesPayload.class);
                         map = ctp.textures;
                     }
                     catch (JsonParseException ignored) {}

@@ -1,6 +1,7 @@
 package noppes.npcs.ai.target;
 
 import java.util.EnumSet;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -26,11 +27,11 @@ public class EntityAIWatchClosest extends Goal {
    }
 
    public boolean canUse() {
-       if (npc.getRandom().nextFloat() < 0.002F && !npc.isInteracting()) {
+      if (npc.getRandom().nextFloat() < 0.002F && !npc.isInteracting() && npc.level() instanceof ServerLevel level) {
          if (npc.getTarget() != null) { closestEntity = npc.getTarget(); }
-         if (watchedClass == Player.class) { closestEntity = npc.level().getNearestPlayer(npc, maxDistance); }
-         else { closestEntity = npc.level().getNearestEntity(watchedClass, predicate, npc, npc.getX(), npc.getEyeY(), npc.getZ(), npc.getBoundingBox().inflate(maxDistance, 3.0D, maxDistance)); }
-      }
+         if (watchedClass == Player.class) { closestEntity = level.getNearestPlayer(npc, maxDistance); }
+         else { closestEntity = level.getNearestEntity(watchedClass, predicate, npc, npc.getX(), npc.getEyeY(), npc.getZ(), npc.getBoundingBox().inflate(maxDistance, 3.0D, maxDistance)); }
+       }
       return closestEntity != null;
    }
 

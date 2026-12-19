@@ -1,8 +1,9 @@
 package noppes.npcs.ai.selector;
 
-import com.google.common.base.Predicate;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.constants.EnumCompanionJobs;
@@ -12,14 +13,14 @@ import noppes.npcs.roles.JobGuard;
 import noppes.npcs.roles.RoleCompanion;
 import noppes.npcs.roles.companion.CompanionGuard;
 
-public class NPCAttackSelector implements Predicate<LivingEntity> {
+public class NPCAttackSelector implements TargetingConditions.Selector {
 
    private final EntityNPCInterface npc;
 
    public NPCAttackSelector(EntityNPCInterface npcIn) { npc = npcIn; }
 
    @Override
-   public boolean apply(LivingEntity entity) {
+   public boolean test(LivingEntity entity, ServerLevel level) {
       if (entity != null && entity.isAlive() &&
               entity != npc &&
               npc.isInRange(entity, npc.stats.aggroRange) &&

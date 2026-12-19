@@ -18,6 +18,7 @@ import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
@@ -109,7 +110,7 @@ public class EntityProjectile extends ThrowableProjectile {
 
    @Override
    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
-      super.defineSynchedData(builder);
+      // 26.1 的 ThrowableProjectile 与 Projectile 不再实现 defineSynchedData Entity 里的父实现是抽象的 这里没有可调用的 super
       builder.define(ItemStackThrown, ItemStack.EMPTY);
       builder.define(Velocity, 10);
       builder.define(Size, 10);
@@ -401,7 +402,7 @@ public class EntityProjectile extends ThrowableProjectile {
          // 26.1 entityInside 需要 InsideBlockEffectApplier 这里暂不触发方块内部效果 待按新实体运动流程补回
       }
       if (explosiveRadius > 0) {
-         boolean terrainDamage = Boolean.TRUE.equals(level().getGameRules().get(GameRules.MOB_GRIEFING)) && explosiveDamage;
+         boolean terrainDamage = level() instanceof ServerLevel serverLevel && Boolean.TRUE.equals(serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) && explosiveDamage;
          level().explode(getOwner() == null ? this : getOwner(), getX(), getY(), getZ(), (float)explosiveRadius, effect == 666, terrainDamage ? ExplosionInteraction.TNT : ExplosionInteraction.NONE);
          if (effect != 0) {
             AABB axisAlignedBB = getBoundingBox().inflate(explosiveRadius * 2.0D, explosiveRadius * 2.0D, explosiveRadius * 2.0D);

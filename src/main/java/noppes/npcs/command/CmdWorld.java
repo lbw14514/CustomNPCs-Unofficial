@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.level.storage.PrimaryLevelData;
 import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomNpcs;
@@ -203,7 +204,8 @@ public class CmdWorld {
     }
 
     private static void setSpawn(CommandSourceStack source, ServerLevel level, BlockPos pos, float angle) {
-        if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { level.setDefaultSpawnPos(pos, angle); }
+        // 26.1 默认出生点改为整包写入 RespawnData 并同步客户端 与原版 setworldspawn 一致
+        if (((ILevelMixin) level).getLevelData() instanceof PrimaryLevelData) { level.setRespawnData(LevelData.RespawnData.of(level.dimension(), pos, angle, 0.0F)); }
         DimensionController.setSpawn(level, pos, angle);
         source.sendSuccess(() -> Component.translatable("command.world.set.spawn", level.dimension().identifier().toString(), "" + pos.getX(), "" + pos.getY(), "" + pos.getZ(), "" + angle), true);
     }

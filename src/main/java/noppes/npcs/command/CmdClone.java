@@ -176,7 +176,7 @@ public class CmdClone {
       }
    }
 
-   private static void spawnClone(CommandContext<CommandSourceStack> context, BlockPos pos, String newName) {
+   private static void spawnClone(CommandContext<CommandSourceStack> context, BlockPos pos, String newName) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
       String name = StringArgumentType.getString(context, "npc").replaceAll("%", " ");
       int tab = IntegerArgumentType.getInteger(context, "tab");
       CompoundTag compound = ServerCloneController.Instance.getCloneData(context.getSource(), name, tab);

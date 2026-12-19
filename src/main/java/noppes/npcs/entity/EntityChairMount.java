@@ -4,8 +4,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.Level;
@@ -20,11 +23,18 @@ public class EntityChairMount extends Entity {
       super(type, world);
    }
 
-   public double getPassengersRidingOffset() {
-      return 0.5D;
+   @Override
+   protected Vec3 getPassengerAttachmentPoint(@NotNull Entity passenger, @NotNull EntityDimensions dimensions, float scale) {
+      return new Vec3(0.0D, 0.5D * (double)scale, 0.0D);
    }
 
-   protected void defineSynchedData() {
+   @Override
+   protected void defineSynchedData(SynchedEntityData.Builder builder) {
+   }
+
+   @Override
+   public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float damage) {
+      return false;
    }
 
    public void baseTick() {

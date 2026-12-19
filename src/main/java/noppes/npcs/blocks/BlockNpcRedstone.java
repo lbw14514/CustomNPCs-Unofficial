@@ -1,10 +1,12 @@
 package noppes.npcs.blocks;
 
+import com.mojang.serialization.MapCodec;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -13,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
@@ -40,8 +43,11 @@ public class BlockNpcRedstone extends BlockInterface {
    }
 
    @Override
+   protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }
+
+   @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
+   public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player &&
               (player.getInventory().getSelectedItem().getItem() == CustomItems.wand ||
@@ -77,7 +83,7 @@ public class BlockNpcRedstone extends BlockInterface {
 
    @Override
    @SuppressWarnings("deprecation")
-   public void onRemove(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState newState, boolean isMoving) {
+   public void affectNeighborsAfterRemoval(@Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos, boolean isMoving) {
       onPlace(state, level, pos, state, isMoving);
    }
 

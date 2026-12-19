@@ -145,7 +145,7 @@ public class SpawnController {
 
    public SpawnData getRandomSpawnData(Identifier biome) {
       List<SpawnData> list = getSpawnList(biome);
-      return list != null && !list.isEmpty() ? WeightedRandom.getRandomItem(random, list).orElse(null) : null;
+      return list != null && !list.isEmpty() ? WeightedRandom.getRandomItem(random, list, spawn -> spawn.getWeight().asInt()).orElse(null) : null;
    }
 
    public boolean hasSpawnList(Identifier biome) { return biomes.containsKey(biome) && !(biomes.get(biome)).isEmpty(); }

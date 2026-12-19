@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
+import noppes.npcs.client.layer.LayerPonyModel;
 import noppes.npcs.client.model.ModelPony;
 import noppes.npcs.client.model.ModelPonyArmor;
 import noppes.npcs.entity.EntityNpcPony;
@@ -23,6 +24,8 @@ public class RenderNPCPony<T extends EntityNpcPony, M extends ModelPony<T>> exte
 
 	public RenderNPCPony(Context manager, M model) {
 		super(manager, model, 0.5F);
+		// 26.1 小马仍靠旧顶点接口自绘 由自定义几何层在缓冲阶段回放
+		addLayer(new LayerPonyModel<>(this, this::getTextureLocation));
 		this.modelBipedMain = model;
 		this.modelArmorChestPlate = new ModelPonyArmor<>(1.0F);
 		this.modelArmor = new ModelPonyArmor<>(0.5F);

@@ -317,7 +317,6 @@ public class GuiCustomWindowNop extends GuiBasic
         return this;
     }
 
-    @Override
     public GuiCustomWindowNop setSize(int width, int height) {
         imageWidth = width;
         imageHeight = height;

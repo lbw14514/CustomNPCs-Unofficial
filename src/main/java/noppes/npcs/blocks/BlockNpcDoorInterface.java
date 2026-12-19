@@ -18,7 +18,7 @@ import net.minecraft.world.level.storage.loot.LootParams.Builder;
 
 public abstract class BlockNpcDoorInterface extends DoorBlock implements EntityBlock {
 
-   public BlockNpcDoorInterface(Properties properties) { super(properties, BlockSetType.STONE); }
+   public BlockNpcDoorInterface(Properties properties) { super(BlockSetType.STONE, properties); }
 
    @Override
    @SuppressWarnings("deprecation")

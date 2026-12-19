@@ -2,8 +2,6 @@ package noppes.npcs.client.renderer.items;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -20,7 +18,8 @@ import org.joml.Matrix4f;
 import javax.annotation.Nonnull;
 
 @OnlyIn(Dist.CLIENT)
-public class BlockCustomPortalItemRenderer extends BlockEntityWithoutLevelRenderer {
+// 26.1 移除了 BlockEntityWithoutLevelRenderer 且项目内已无调用方 保留空壳 物品形态暂不渲染 有坑
+public class BlockCustomPortalItemRenderer {
 
     private static final float[][] STATES = {
             {0.0f, 0.0f, 0.25f, 1.0f, 1.0f, 0.65f},
@@ -31,10 +30,8 @@ public class BlockCustomPortalItemRenderer extends BlockEntityWithoutLevelRender
     private static final long CYCLE_MS = 3L * STATE_MS;
 
     public BlockCustomPortalItemRenderer() {
-        super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
     }
 
-    @Override
     public void renderByItem(ItemStack stack, @Nonnull ItemDisplayContext displayContext, @Nonnull PoseStack pose,
                              @Nonnull MultiBufferSource buffer, int packedLight, int packedOverlay) {
         if (!(stack.getItem() instanceof ItemNpcBlock itemBlock) ||

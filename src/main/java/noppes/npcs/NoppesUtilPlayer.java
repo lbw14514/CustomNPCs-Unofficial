@@ -5,8 +5,6 @@ import noppes.npcs.util.StackNbt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.Objects;
-
 public class NoppesUtilPlayer {
 
    public static boolean compareItems(ItemStack item, ItemStack item2, boolean ignoreDamage, boolean ignoreNBT) {
@@ -18,7 +16,7 @@ public class NoppesUtilPlayer {
    private static boolean compareItemDetails(ItemStack item, ItemStack item2, boolean ignoreDamage, boolean ignoreNBT) {
       if (item.getItem() != item2.getItem()) { return false; }
       if (!ignoreDamage && item.getDamageValue() != item2.getDamageValue()) { return false; }
-      return ignoreNBT || Objects.equals(StackNbt.getTag(item), item2.getTag());
+      return ignoreNBT || StackNbt.getTag(item).equals(StackNbt.getTag(item2));
    }
 
    public static boolean compareItems(Player player, ItemStack item, boolean ignoreDamage, boolean ignoreNBT) {

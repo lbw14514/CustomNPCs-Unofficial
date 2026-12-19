@@ -7,6 +7,7 @@ import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.Entity;
@@ -111,7 +112,7 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
          try {
             // 26.1 纹理由渲染状态决定，先抽取状态再取纹理
             if (render instanceof LivingEntityRenderer living && entity instanceof net.minecraft.world.entity.LivingEntity livingEntity) {
-               net.minecraft.resources.Identifier texture = living.getTextureLocation(living.createRenderState(livingEntity, 1.0F));
+               net.minecraft.resources.Identifier texture = living.getTextureLocation((LivingEntityRenderState) living.createRenderState(livingEntity, 1.0F));
                if (!texture.toString().equals("minecraft:missingno")) {
                   npc.display.setSkinTexture(texture.toString());
                }

@@ -1,33 +1,27 @@
 package noppes.npcs.mixin.world.level.block.entity;
 
-import com.google.common.collect.Lists;
-import com.mojang.datafixers.util.Pair;
-import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerBlockEntity;
-import net.minecraft.world.level.block.entity.BannerPattern;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.mixin.world.level.block.entity.ITileEntityBanner;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import javax.annotation.Nullable;
-import java.util.List;
-
 @Mixin(value = BannerBlockEntity.class, priority = 498)
 public class BannerBlockEntityMixin implements ITileEntityBanner {
 
-    @Shadow private DyeColor baseColor;
-    @Shadow @Nullable private ListTag itemPatterns;
-    @Shadow @Nullable private List<Pair<Holder<BannerPattern>, DyeColor>> patterns;
+    @Mutable @Final @Shadow private DyeColor baseColor;
+    @Shadow private BannerPatternLayers patterns;
 
     @Unique public int npcs$factionId = -1;
     @Unique public Identifier npcs$resourceFlag = null;
@@ -64,8 +58,7 @@ public class BannerBlockEntityMixin implements ITileEntityBanner {
     @Unique
     private void npcs$clearMain() {
         baseColor = DyeColor.WHITE;
-        itemPatterns = new ListTag();
-        patterns = Lists.newArrayList();
+        patterns = BannerPatternLayers.EMPTY;
     }
 
 }

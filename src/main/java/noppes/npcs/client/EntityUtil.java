@@ -117,7 +117,14 @@ public class EntityUtil {
             target.currentAnimation = npc.currentAnimation;
             npc.refreshDimensions();
          }
-         target.setDataWatcher(npc.getEntityData());
+         // 26.1 没有 setDataWatcher 实体数据表是 final 只能按相同访问器逐项复制
+         for (DataItem<Object> entry : copiedData) {
+            for (DataItem<Object> targetEntry : data) {
+               if (targetEntry.getAccessor() == entry.getAccessor()) {
+                  target.getEntityData().set(targetEntry.getAccessor(), entry.getValue());
+               }
+            }
+         }
       }
 
       if (entity instanceof EntityCustomNpc target && copied instanceof EntityCustomNpc npc) {
@@ -130,7 +137,7 @@ public class EntityUtil {
    public static HashMap<EntityType<? extends Entity>, Class<? extends Entity>> getAllEntitiesClasses(Level level) {
       if (!entityClasses.isEmpty()) { return entityClasses; }
       HashMap<EntityType<? extends Entity>, Class<? extends Entity>> data = new HashMap<>();
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList().toList()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
             Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {
@@ -145,7 +152,7 @@ public class EntityUtil {
 
    public static HashMap<String, Identifier> getAllEntities(Level level, boolean withNpcs) {
       HashMap<String, Identifier> data = new HashMap<>();
-      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList().toList()) {
+      for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
             Entity e = ent.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
             if (e != null) {

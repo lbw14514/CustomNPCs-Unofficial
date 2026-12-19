@@ -179,7 +179,12 @@ public class NopModelPart {
                float f5 = positionTextureVertex.pos.z() / 16.0F;
                Vector4f vector4f = new Vector4f(f3, f4, f5, 1.0F);
                vector4f.mul(matrix4f);
-               vertexConsumer.addVertex(vector4f.x(), vector4f.y(), vector4f.z(), red, green, blue, alpha, positionTextureVertex.u, positionTextureVertex.v, overlayCoords, lightMapUV, f, f1, f2);
+               vertexConsumer.addVertex(vector4f.x(), vector4f.y(), vector4f.z())
+                       .setColor(red, green, blue, alpha)
+                       .setUv(positionTextureVertex.u, positionTextureVertex.v)
+                       .setOverlay(overlayCoords)
+                       .setLight(lightMapUV)
+                       .setNormal(f, f1, f2);
             }
          }
       }

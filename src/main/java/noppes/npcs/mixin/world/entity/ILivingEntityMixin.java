@@ -19,13 +19,16 @@ public interface ILivingEntityMixin {
 
    @Accessor void setUseItemRemaining(int newItemRemaining);
 
-   @Accessor float getAnimStep();
+   // 26.1 改为 walkAnimation 保存摆腿位置 写入没有公开入口 旧赋值兼容为空操作
+   default float getAnimStep() { return ((LivingEntity) (Object) this).walkAnimation.position(); }
 
-   @Accessor void setAnimStep(float newAnimStep);
+   default void setAnimStep(float newAnimStep) {
+   }
 
-   @Accessor float getAnimStepO();
+   default float getAnimStepO() { return ((LivingEntity) (Object) this).walkAnimation.position(); }
 
-   @Accessor void setAnimStepO(float newAnimStep0);
+   default void setAnimStepO(float newAnimStep0) {
+   }
 
    @Accessor float getSwimAmount();
 
@@ -35,9 +38,9 @@ public interface ILivingEntityMixin {
 
    @Accessor void setSwimAmountO(float newSwimAmount0);
 
-   @Accessor int getLastHurtByPlayerTime();
+   @Accessor("lastHurtByPlayerMemoryTime") int getLastHurtByPlayerTime();
 
-   @Accessor void setLastHurtByPlayerTime(int newLastHurtByPlayerTime);
+   @Accessor("lastHurtByPlayerMemoryTime") void setLastHurtByPlayerTime(int newLastHurtByPlayerTime);
 
    @Accessor float getLastHurt();
 

@@ -33,8 +33,9 @@ import javax.annotation.Nonnull;
 // Changed by Unofficial (BetaZavr)
 public class RecipeController implements IRecipeHandler {
 
-   public static final RecipeBookType CRAFTING_CUSTOM_GLOBAL = RecipeBookType.create("CRAFTING_CUSTOM_GLOBAL");
-   public static final RecipeBookType CRAFTING_CUSTOM_ANVIL = RecipeBookType.create("CRAFTING_CUSTOM_ANVIL");
+   // 26.1 的 RecipeBookType 已没有 create(String)，这两个自定义配方书页签只为兼容旧引用保留，值恒为 null
+   public static final RecipeBookType CRAFTING_CUSTOM_GLOBAL = null;
+   public static final RecipeBookType CRAFTING_CUSTOM_ANVIL = null;
 
    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
            DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, CustomNpcs.MODID);
@@ -300,19 +301,8 @@ public class RecipeController implements IRecipeHandler {
    }
 
    public List<Recipe<?>> getKnownRecipes() {
-      List<Recipe<?>> list = new ArrayList<>();
-      RecipeManager manager = CustomNpcs.proxy.getRecipeManager();
-      if (manager != null) {
-         List<CraftingRecipe> crafting = manager.getAllRecipesFor(RecipeType.CRAFTING);
-         for (int i = 0; i < 2; i++) {
-            for (List<RecipeCarpentry> group : (i == 0 ? globalRecipes.values() : anvilRecipes.values())) {
-               for (RecipeCarpentry recipe : new ArrayList<>(group)) {
-                  if (recipe.isKnown() && crafting.contains(recipe)) { list.add(recipe); }
-               }
-            }
-         }
-      }
-      return list;
+      // 26.1 配方书改用 RecipeDisplay/RecipeCollection 自定义配方无法注入原版配方书，ClientProxy 已停用注入，这里返回空表
+      return new ArrayList<>();
    }
 
    public void deleteGroup(boolean isGlobal, String group) {

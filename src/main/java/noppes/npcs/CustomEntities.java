@@ -3,6 +3,7 @@ package noppes.npcs;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;

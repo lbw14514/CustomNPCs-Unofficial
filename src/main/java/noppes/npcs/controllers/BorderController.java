@@ -65,7 +65,7 @@ public class BorderController implements IBorderHandler {
 
     public int getRegionID(String dimensionID, Entity entity) {
         for (Zone3D reg : regions.values()) {
-            if (reg.dimension.toString().equals(dimensionID) && reg.contains(entity.getX())) {
+            if (reg.dimension.toString().equals(dimensionID) && reg.contains(entity.getX(), entity.getY(), entity.getZ(), entity.getBbHeight())) {
                 return reg.getId();
             }
         }
@@ -74,7 +74,7 @@ public class BorderController implements IBorderHandler {
 
     public int getRegionID(String dimensionID, BlockPos pos) {
         for (Zone3D reg : regions.values()) {
-            if (reg.dimension.toString().equals(dimensionID) && reg.contains(pos.getX())) {
+            if (reg.dimension.toString().equals(dimensionID) && reg.contains(pos.getX(), pos.getY(), pos.getZ(), 1.0d)) {
                 return reg.getId();
             }
         }

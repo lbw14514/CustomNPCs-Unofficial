@@ -3,6 +3,8 @@ package noppes.npcs.roles;
 import java.util.*;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -146,7 +148,9 @@ public class JobItemGiver extends JobInterface implements IJobItemGiver {
       for (ItemStack is : player.getInventory().getNonEquipmentItems()) {
          if (!is.isEmpty() && is.getItem() == item) { return true; }
       }
-      for (ItemStack is : player.getInventory().armor) {
+      // 26.1 装备栏不再放在背包的 armor 列表里 按装备槽取护甲
+      for (EquipmentSlot slot : EquipmentSlotGroup.ARMOR) {
+         ItemStack is = player.getItemBySlot(slot);
          if (!is.isEmpty() && is.getItem() == item) { return true; }
       }
       return false;

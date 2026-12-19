@@ -56,7 +56,8 @@ public class CustomGuiController {
             ((CustomGuiWrapper) event.gui).getScriptHandler().run(EnumScriptType.CUSTOM_GUI_SLOT_CLICKED.function, event);
          }
       }
-      return WrapperNpcAPI.EVENT_BUS.post(event);
+      WrapperNpcAPI.EVENT_BUS.post(event);
+      return event.isCanceled();
    }
 
    public static void onClose(CustomGuiEvent.CloseEvent event) {

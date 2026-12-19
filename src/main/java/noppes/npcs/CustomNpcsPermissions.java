@@ -10,6 +10,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -204,7 +205,7 @@ public class CustomNpcsPermissions {
 
    public static boolean hasPermission(ServerPlayer player, PermissionNode<Boolean> permission) {
       if (permission == null) { return true; }
-      if (CustomNpcs.OpsOnly && (player == null || !player.hasPermissions(4))) { return false; }
+      if (CustomNpcs.OpsOnly && (player == null || !player.permissions().hasPermission(Permissions.COMMANDS_OWNER))) { return false; }
       return CustomNpcs.DisablePermissions ?
               PermissionAPI.getPermission(player, ADMIN) || PermissionAPI.getPermission(player, permission) :
               ADMIN.getDefaultResolver().resolve(player, player.getUUID()) ||

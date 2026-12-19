@@ -29,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.entity.*;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
@@ -494,31 +495,9 @@ public class Util implements IMethods {
             SPacketDimensionTeleport.teleportPlayer(player, level.dimension(), x, y, z, yaw, pitch);
         }
         else {
-            // e.teleportTo()
-            if (level == entity.level()) {
-                entity.snapTo(x, y, z, yaw, pitch);
-                // teleportPassengers()
-                entity.getSelfAndPassengers().forEach((passenger) -> {
-                    Entity.MoveFunction moveFunction = Entity::snapTo;
-                    for (Entity newPass : passenger.getPassengers()) {
-                        if (newPass.hasPassenger(newPass)) {
-                            double d0 = entity.getY() + entity.getPassengersRidingOffset() + newPass.getMyRidingOffset();
-                            moveFunction.accept(newPass, entity.getX(), d0, entity.getZ());
-                        }
-                    }
-                });
-                entity.setYHeadRot(yaw);
-            } else {
-                entity.unRide();
-                Entity newE = entity.getType().create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null);
-                if (newE == null) { return entity; }
-                newE.restoreFrom(entity);
-                newE.snapTo(x, y, z, yaw, pitch);
-                newE.setYHeadRot(yaw);
-                newE.setRemoved(Entity.RemovalReason.CHANGED_DIMENSION);
-                level.addDuringTeleport(newE);
-                return newE;
-            }
+            // 26.1 changeDimension 并入 Entity.teleport(TeleportTransition) 同维度与跨维度都走它 乘客由原版一并迁移
+            Entity newE = entity.teleport(new TeleportTransition(level, new Vec3(x, y, z), Vec3.ZERO, yaw, pitch, TeleportTransition.DO_NOTHING));
+            return newE != null ? newE : entity;
         }
         return entity;
     }
@@ -1469,7 +1448,7 @@ public class Util implements IMethods {
                     SPacketDimensionTeleport.teleportPlayer(player, dimension, x, y, z, player.getYRot(), player.getXRot());
                     return player;
                 }
-                else { newEntity = entity.changeDimension(level); }
+                else { newEntity = entity.teleport(new TeleportTransition(level, new Vec3(x, y, z), Vec3.ZERO, entity.getYRot(), entity.getXRot(), TeleportTransition.DO_NOTHING)); }
             }
             if (newEntity == null) { newEntity = entity; }
             newEntity.snapTo(x, y, z, entity.getYRot(), entity.getXRot());
