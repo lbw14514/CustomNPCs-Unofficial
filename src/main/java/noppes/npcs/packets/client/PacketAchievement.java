@@ -25,13 +25,13 @@ import java.util.List;
 public class PacketAchievement extends PacketBasic {
 
    protected static int channelId;
-   private final Component title;
-   private final Component message;
-   private final int type;
+   final Component title;
+   final Component message;
+   final int type;
 
    // New from Unofficial (BetaZavr)
    // quest progress data:
-   private final CompoundTag compound;
+   final CompoundTag compound;
 
    public PacketAchievement(Component titleIn, Component messageIn, int typeIn, CompoundTag compoundIn) {
       title = titleIn;
@@ -54,39 +54,8 @@ public class PacketAchievement extends PacketBasic {
    @Override
    public int getChannelId() { return channelId; }
 
-   @SuppressWarnings("rawtypes")
-   @OnlyIn(Dist.CLIENT)
+   @Override
    protected void handle() {
-      CustomNpcs.debugData.start("Packets");
-      Minecraft minecraft = Minecraft.getInstance();
-      MutableComponent showTitle = Component.empty().append(title);
-      MutableComponent showMessage = Component.empty().append(message);
-      // has quest
-      if (compound.contains("questID") && compound.getIntOr("questID", 0) >= 0) {
-         IQuest quest = QuestController.instance.get(compound.getIntOr("questID", 0));
-         if (quest == null) {
-            CustomNpcs.debugData.end("Packets");
-            return;
-         }
-         showTitle = Component.translatable("quest.name")
-                 .append(Component.literal(": "))
-                 .append(quest.getTitle());
-         int[] pr = compound.getIntArray("Progress").orElse(new int[0]);
-         if (compound.getStringOr("Type", "").equalsIgnoreCase("craft")) {
-            ItemStack item = StackNbt.load(compound.getCompoundOrEmpty("Item"));
-            showMessage = (MutableComponent) item.getDisplayName();
-         } else {
-            showMessage = Component.translatable(compound.getStringOr("TargetName", ""));
-         }
-         if (pr[0] >= pr[1]) { // is complete
-            showMessage.append(Component.literal(" -"));
-            showMessage.append(Component.translatable("quest.task." + compound.getStringOr("Type", "") + ".0"));
-         } else {
-            showMessage.append(Component.literal(" = " + pr[0] + "/" + pr[1]));
-         }
-      }
-      minecraft.getToastManager().addToast(new GuiAchievement(showTitle, showMessage, type));
-      CustomNpcs.debugData.end("Packets");
+      ClientPacketHandler.handleAchievement(this);
    }
-
 }

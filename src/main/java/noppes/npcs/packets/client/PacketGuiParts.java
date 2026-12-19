@@ -15,8 +15,8 @@ import noppes.npcs.shared.common.PacketBasic;
 public class PacketGuiParts extends PacketBasic {
 
    protected static int channelId;
-   private final int id;
-   private final CompoundTag data;
+   final int id;
+   final CompoundTag data;
 
    public PacketGuiParts(int idIn, CompoundTag dataIn) {
       id = idIn;
@@ -33,19 +33,8 @@ public class PacketGuiParts extends PacketBasic {
    @Override
    public int getChannelId() { return channelId; }
 
-   @OnlyIn(Dist.CLIENT)
+   @Override
    protected void handle() {
-      CustomNpcs.debugData.start("Packets");
-      Entity entity = player.level().getEntity(id);
-      if (Minecraft.getInstance().screen instanceof GuiCustom gui && entity instanceof EntityCustomNpc npc) {
-         GuiCreationNewParts parts = new GuiCreationNewParts(gui, npc);
-         gui.initCallback = () -> {
-            gui.add(parts);
-            parts.init();
-         };
-         gui.setGuiData(data);
-      }
-      CustomNpcs.debugData.end("Packets");
+      ClientPacketHandler.handleGuiParts(this);
    }
-
 }

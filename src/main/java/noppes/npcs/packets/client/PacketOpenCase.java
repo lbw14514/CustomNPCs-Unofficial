@@ -19,8 +19,8 @@ import java.util.*;
 public class PacketOpenCase extends PacketBasic {
 
     protected static int channelId;
-    private final Map<ItemStack, Integer> map = new LinkedHashMap<>();
-    private final int dealID;
+    final Map<ItemStack, Integer> map = new LinkedHashMap<>();
+    final int dealID;
 
     public PacketOpenCase(int dealIDIn, List<ItemStack> inventory) {
         dealID = dealIDIn;
@@ -73,14 +73,8 @@ public class PacketOpenCase extends PacketBasic {
     @Override
     public int getChannelId() { return channelId; }
 
-    @OnlyIn(Dist.CLIENT)
-    protected void handle() {
-        CustomNpcs.debugData.start("Packets");
-        if (!map.isEmpty()) {
-            Minecraft mc = Minecraft.getInstance();
-            mc.setScreen(new GuiOpenCase(mc.screen, dealID, map));
-        }
-        CustomNpcs.debugData.end("Packets");
-    }
-
+   @Override
+   protected void handle() {
+      ClientPacketHandler.handleOpenCase(this);
+   }
 }

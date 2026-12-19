@@ -16,8 +16,8 @@ import noppes.npcs.shared.common.util.LogWriter;
 public class PacketUpdatePhysics extends PacketBasic {
 
    protected static int channelId;
-   private final ClientboundAddEntityPacket pkt;
-   private final int id;
+   final ClientboundAddEntityPacket pkt;
+   final int id;
 
    public PacketUpdatePhysics(Entity entity) {
       id = entity.getId();
@@ -47,18 +47,8 @@ public class PacketUpdatePhysics extends PacketBasic {
    @Override
    public int getChannelId() { return channelId; }
 
-   @OnlyIn(Dist.CLIENT)
+   @Override
    protected void handle() {
-      CustomNpcs.debugData.start("Packets");
-      Minecraft minecraft = Minecraft.getInstance();
-      ClientLevel w = minecraft.level;
-      if (w != null) {
-         Minecraft mc = Minecraft.getInstance();
-         if (w.getEntity(id) == null && pkt != null && mc.getConnection() != null) {
-            mc.getConnection().handleAddEntity(pkt);
-         }
-         if (PhysicsHelper.Enabled) { PhysicsHelper.resetEntityPhysics(w, id); }
-      }
-      CustomNpcs.debugData.end("Packets");
+      ClientPacketHandler.handleUpdatePhysics(this);
    }
 }

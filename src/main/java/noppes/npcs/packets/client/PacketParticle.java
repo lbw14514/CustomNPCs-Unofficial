@@ -13,12 +13,12 @@ import noppes.npcs.shared.common.PacketBasic;
 public class PacketParticle extends PacketBasic {
 
    protected static int channelId;
-   private final double posX;
-   private final double posY;
-   private final double posZ;
-   private final float height;
-   private final float width;
-   private final String name;
+   final double posX;
+   final double posY;
+   final double posZ;
+   final float height;
+   final float width;
+   final String name;
 
    public PacketParticle(double x, double y, double z, float heightIn, float widthIn, String nameIn) {
       posX = x;
@@ -45,20 +45,8 @@ public class PacketParticle extends PacketBasic {
    @Override
    public int getChannelId() { return channelId; }
 
-   @OnlyIn(Dist.CLIENT)
+   @Override
    protected void handle() {
-      CustomNpcs.debugData.start("Packets");
-      Level level = Minecraft.getInstance().level;
-      if (level != null) {
-         RandomSource rand = level.getRandom();
-         if (name.equals("heal")) {
-            for(int k = 0; k < 6; ++k) {
-               level.addParticle(net.minecraft.core.particles.SpellParticleOption.create(ParticleTypes.INSTANT_EFFECT, -1, 1.0F), posX + (rand.nextDouble() - 0.5D) * (double)width, posY + rand.nextDouble() * (double)height, posZ + (rand.nextDouble() - 0.5D) * (double)width, 0.0D, 0.0D, 0.0D);
-               level.addParticle(net.minecraft.core.particles.SpellParticleOption.create(ParticleTypes.EFFECT, -1, 1.0F), posX + (rand.nextDouble() - 0.5D) * (double)width, posY + rand.nextDouble() * (double)height, posZ + (rand.nextDouble() - 0.5D) * (double)width, 0.0D, 0.0D, 0.0D);
-            }
-         }
-      }
-      CustomNpcs.debugData.end("Packets");
+      ClientPacketHandler.handleParticle(this);
    }
-
 }

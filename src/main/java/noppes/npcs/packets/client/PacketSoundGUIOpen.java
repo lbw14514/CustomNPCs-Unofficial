@@ -20,12 +20,8 @@ public class PacketSoundGUIOpen extends PacketBasic {
    @Override
    public int getChannelId() { return channelId; }
 
-   @OnlyIn(Dist.CLIENT)
+   @Override
    protected void handle() {
-      CustomNpcs.debugData.start("Packets");
-      try { Minecraft.getInstance().setScreen(new SubGuiSoundSelection(Minecraft.getInstance().screen, 0, null, "")); }
-      catch (Exception e) { LogWriter.error(e); }
-      CustomNpcs.debugData.end("Packets");
+      ClientPacketHandler.handleSoundGuiOpen(this);
    }
-
 }

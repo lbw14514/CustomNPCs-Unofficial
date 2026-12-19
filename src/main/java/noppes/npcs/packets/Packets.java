@@ -432,11 +432,6 @@ public class Packets {
          CLASS_IDS.put(packetClass, id);
          totalIndex++;
       }
-      catch (LinkageError e) {
-         // 26.1 专用服务端缺客户端类 引用 Toast 等的客户端专属包先跳过 保留 id 计数
-         LogWriter.error("Skip packet missing client class[" + totalIndex + "]: " + packetClass.getSimpleName(), new RuntimeException(e));
-         totalIndex++;
-      }
       catch (Exception e) {
          LogWriter.error("Error register packet[" + totalIndex + "]: " + packetClass.getSimpleName(), e);
          throw new RuntimeException("Error register " + CustomNpcs.MODNAME + " packet " + packetClass.getSimpleName());
