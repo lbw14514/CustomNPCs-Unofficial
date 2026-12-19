@@ -27,7 +27,7 @@ public class ModelNpcCrystal<T extends EntityNpcCrystal> extends EntityModel<Hum
    public ModelNpcCrystal() {
       super(createLayer().bakeRoot());
       this.rootScale = this.root().getChild("root_scale");
-      this.rootShift = this.root().getChild("root_shift");
+      this.rootShift = this.rootScale.getChild("root_shift");
       this.spin = this.rootShift.getChild("spin");
       this.lift = this.spin.getChild("lift");
       this.scaleA = this.lift.getChild("scale_a");

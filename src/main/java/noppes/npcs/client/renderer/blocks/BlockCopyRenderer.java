@@ -20,7 +20,8 @@ import noppes.npcs.schematics.Schematic;
 
 public class BlockCopyRenderer extends BlockRendererInterface<TileCopy, BlockCopyRenderer.CopyRenderState>{
 
-	private final static ItemStack item = new ItemStack(CustomBlocks.copy);
+	// 2026-12-19 首次资源重载时物品组件尚未绑定 静态初始化 ItemStack 会抛 Components not bound yet 改为首次渲染时创建
+	private static ItemStack item;
 	public static Schematic schematic = null;
 	public static BlockPos pos = null;
     private final ItemModelResolver itemModelResolver;
@@ -47,6 +48,7 @@ public class BlockCopyRenderer extends BlockRendererInterface<TileCopy, BlockCop
         state.width = tile.width;
         state.height = tile.height;
         state.length = tile.length;
+        if (item == null) { item = new ItemStack(CustomBlocks.copy_item); }
         itemModelResolver.updateForTopItem(state.item, item, ItemDisplayContext.NONE, tile.getLevel(), null, 0);
     }
 

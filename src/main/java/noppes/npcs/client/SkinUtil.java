@@ -24,7 +24,6 @@ import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.PlayerSkinController;
 import noppes.npcs.controllers.data.SkinData;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.multiplayer.IPlayerInfoMixin;
 import noppes.npcs.shared.client.util.CTextureUtil;
 import noppes.npcs.shared.client.util.ImageDownloadAlt;
 import noppes.npcs.shared.client.util.ResourceDownloader;
@@ -45,8 +44,7 @@ public class SkinUtil {
       if (connection == null) { return; }
       PlayerInfo playerInfo = connection.getPlayerInfo(uuid);
       if (playerInfo == null) { return; }
-      Map<MinecraftProfileTexture.Type, Identifier> map = ((IPlayerInfoMixin) playerInfo).getTextureLocations();
-      map.clear();
+      // 2026-12-19 IPlayerInfoMixin 停用 26.1 PlayerInfo 没有可写纹理映射 不再伪造空表 仅继续创建纹理资源
       for (SkinData skinData : data.values()) {
          if (!skinData.isValid()) {
             LogWriter.debug("Check not valid skinData: " + skinData);
@@ -54,7 +52,6 @@ public class SkinUtil {
          }
          createPlayerSkin(skinData);
          LogWriter.debug("Set: "+skinData.type()+" = \""+skinData.getLocation()+"\"");
-         map.put(skinData.type(), skinData.getLocation());
       }
    }
 

@@ -21,7 +21,8 @@ public class NoiseChunkGeneratorMixin {
       ChunkPos chunkpos = region.getCenter();
       int x = chunkpos.getMinBlockX();
       int z = chunkpos.getMinBlockZ();
-      Biome biome = region.getBiome((new ChunkPos(x, z)).getWorldPosition()).value();
+      // 2026-12-19 26.1 生成出生点区块时按原版方式在中心区块最高点取群系 否则越界访问不可用区块崩溃
+   Biome biome = region.getBiome(chunkpos.getWorldPosition().atY(region.getMaxY())).value();
       NPCSpawning.performLevelGenSpawning(region, biome, x, z, region.getRandom());
    }
 
