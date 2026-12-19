@@ -49,7 +49,7 @@ public class JobChunkLoader extends JobInterface {
 
          if (playerLastSeen > -1L) {
             if (System.currentTimeMillis() > playerLastSeen + 600000L) {
-               ChunkController.instance.unload((ServerLevel) npc.level(), npc.getUUID(), npc.chunkPosition().x, npc.chunkPosition().z);
+               ChunkController.instance.unload((ServerLevel) npc.level(), npc.getUUID(), npc.chunkPosition().x(), npc.chunkPosition().z());
                chunks.clear();
                playerLastSeen = -1L;
                return false;
@@ -64,9 +64,9 @@ public class JobChunkLoader extends JobInterface {
                }
             }
             for (ChunkPos chunk : list) {
-               if (!chunks.contains(chunk)) { ChunkController.instance.load((ServerLevel)npc.level(), npc.getUUID(), chunk.x, chunk.z); }
+               if (!chunks.contains(chunk)) { ChunkController.instance.load((ServerLevel)npc.level(), npc.getUUID(), chunk.x(), chunk.z()); }
             }
-            for (ChunkPos chunk : chunks) { ChunkController.instance.unload((ServerLevel)npc.level(), npc.getUUID(), chunk.x, chunk.z); }
+            for (ChunkPos chunk : chunks) { ChunkController.instance.unload((ServerLevel)npc.level(), npc.getUUID(), chunk.x(), chunk.z()); }
             chunks = list;
          }
       }
@@ -76,7 +76,7 @@ public class JobChunkLoader extends JobInterface {
    @Override
    public void reset() {
       if (npc != null && !npc.isClientSide()) {
-         ChunkController.instance.unload((ServerLevel)npc.level(), npc.getUUID(), npc.chunkPosition().x, npc.chunkPosition().z);
+         ChunkController.instance.unload((ServerLevel)npc.level(), npc.getUUID(), npc.chunkPosition().x(), npc.chunkPosition().z());
          chunks.clear();
          playerLastSeen = 0L;
       }

@@ -27,7 +27,8 @@ public class NBTWrapper implements INbt {
 
    @Override
    public boolean has(String key, int type) {
-      return compound.contains(key, type);
+      Tag tag = compound.get(key);
+      return tag != null && tag.getId() == type;
    }
 
    @Override
@@ -141,11 +142,11 @@ public class NBTWrapper implements INbt {
                break;
             }
             case 1: {
-               nbts[i] = ((ByteTag) list.get(i)).getAsByte();
+               nbts[i] = ((ByteTag) list.get(i)).value();
                break;
             }
             case 2: {
-               nbts[i] = ((ShortTag) list.get(i)).getAsShort();
+               nbts[i] = ((ShortTag) list.get(i)).value();
                break;
             }
             case 3: {
@@ -153,7 +154,7 @@ public class NBTWrapper implements INbt {
                break;
             }
             case 4: {
-               nbts[i] = ((LongTag) list.get(i)).getAsShort();
+               nbts[i] = (short) ((LongTag) list.get(i)).value();
                break;
             }
             case 5: {
@@ -185,7 +186,7 @@ public class NBTWrapper implements INbt {
                break;
             }
             case 99: {
-               nbts[i] = ((NumericTag) list.get(i)).getAsNumber();
+               nbts[i] = ((NumericTag) list.get(i)).asNumber().orElse(0);
                break;
             }
             default: { break; }
@@ -294,7 +295,7 @@ public class NBTWrapper implements INbt {
 
    @Override
    public INbt getCompound(String key) {
-      return new NBTWrapper(compound.getCompound(key));
+      return new NBTWrapper(compound.getCompound(key).orElseGet(CompoundTag::new));
    }
 
    @Override
