@@ -32,7 +32,7 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
    }
 
    @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
       if (offsetHoverX != 0 || offsetHoverY != 0) {
          mouseX -= offsetHoverX;

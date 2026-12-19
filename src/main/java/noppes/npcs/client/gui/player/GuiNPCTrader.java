@@ -878,7 +878,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
 @Override
- void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+ protected void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          LegacyRenderCompat.noop();
          GuiNPCTrader parent = (GuiNPCTrader) listener;
@@ -1120,7 +1120,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          int state = 0;
@@ -1162,7 +1162,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
       @Override
-      protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+      public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          hoverL = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + 20 && mouseY < getY() + height;
@@ -1206,7 +1206,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
 @Override
- void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+ protected void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!enabled || !visible) { return; }
          setTextColor(getTextColor());
          int x = getX() - 3;

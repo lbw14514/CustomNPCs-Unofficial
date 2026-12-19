@@ -52,7 +52,7 @@ public abstract class AbstractTab extends AbstractButton {
       return this;
    }
 
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
       active = false;
       if (visible) {

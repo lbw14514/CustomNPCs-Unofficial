@@ -60,10 +60,10 @@ public class CustomGuiButtonList extends CustomGuiButton {
    }
 
    @Override
-   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (!visible) { return; }
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-      super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+      super.extractContents(graphics, mouseX, mouseY, partialTicks);
       matrixStack.pushMatrix();
       matrixStack.translate((float)getX(), (float)getY());
       isRight = mouseX >= getX() + width / 2;

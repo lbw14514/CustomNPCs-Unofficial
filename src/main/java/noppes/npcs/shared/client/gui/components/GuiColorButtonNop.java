@@ -17,7 +17,7 @@ public class GuiColorButtonNop extends GuiButtonNop {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (!visible) { return; }
         int x = getX();
         int y = getY();

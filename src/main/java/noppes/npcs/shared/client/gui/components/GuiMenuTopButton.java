@@ -35,7 +35,7 @@ public class GuiMenuTopButton extends GuiButtonNop {
    }
 
    @Override
-   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();

@@ -65,16 +65,7 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
    public int getId() { return id; }
 
    @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (!active || !visible) { return; }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-         listener.setHoverText(component.getHoverTextList());
-      }
-   }
-
-   @Override
-   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
@@ -94,6 +85,9 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
                  -180.0F, 1.0f, null);
       }
       matrixStack.popMatrix();
+      if (isHovered && active && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+         listener.setHoverText(component.getHoverTextList());
+      }
    }
 
    public void renderLabel(GuiGraphicsExtractor graphics) {

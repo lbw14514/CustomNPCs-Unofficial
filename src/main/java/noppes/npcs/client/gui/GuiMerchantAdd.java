@@ -356,6 +356,11 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
          visible = false;
       }
 
+      @Override
+      protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+         // 2026-12-19 26.1 AbstractButton 新增抽象方法 此按钮外观由外层界面绘制
+      }
+
       public int getIndex() { return index; }
 
       public void renderToolTip(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {

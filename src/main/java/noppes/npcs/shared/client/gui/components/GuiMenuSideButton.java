@@ -31,7 +31,7 @@ public class GuiMenuSideButton extends GuiButtonNop {
    }
 
    @Override
-   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
