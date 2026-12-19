@@ -1,5 +1,7 @@
 package noppes.npcs.potions;
 
+import net.minecraft.core.Holder;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.nbt.CompoundTag;
@@ -52,13 +54,14 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
                     UUID uuid;
                     try { uuid = UUID.fromString(potionModifier.getStringOr("UUID", "")); }
                     catch (Exception e) { uuid = UUID.randomUUID(); }
-                    addAttributeModifier(new RangedAttribute(potionModifier.getStringOr("AttributeName", ""),
-                                    ValueUtil.correctDouble(d, m, n), ValueUtil.min(m, n), ValueUtil.max(m, n)),
-                            uuid.toString(), potionModifier.getDoubleOr("Amount", 0.0d),
+                    RangedAttribute rangedAttribute = new RangedAttribute(potionModifier.getStringOr("AttributeName", ""),
+                            ValueUtil.correctDouble(d, m, n), ValueUtil.min(m, n), ValueUtil.max(m, n));
+                    addAttributeModifier(Holder.direct(rangedAttribute),
+                            noppes.npcs.api.wrapper.data.AttributeHelper.toModifierId(uuid.toString()), potionModifier.getDoubleOr("Amount", 0.0d),
                             switch (potionModifier.getIntOr("Operation", 0)) {
-                                case 1 -> AttributeModifier.Operation.MULTIPLY_BASE;
-                                case 2 -> AttributeModifier.Operation.MULTIPLY_TOTAL;
-                                default -> AttributeModifier.Operation.ADDITION;
+                                case 1 -> AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
+                                case 2 -> AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
+                                default -> AttributeModifier.Operation.ADD_VALUE;
                             });
                 }
                 catch (Exception e) { LogWriter.error("Error create or added attribute modifier #" + i + " to custom potion: \"" + getCustomName() + "\"", e); }
@@ -67,18 +70,14 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
     }
 
     @Override
-    @OnlyIn(Dist.CLIENT)
-    public void initializeClient(Consumer<IClientMobEffectExtensions> consumer) { consumer.accept(new CustomMobEffectRenderer(this)); }
-
-    @Override
-    public void applyInstantenousEffect(@Nullable Entity source, @Nullable Entity indirectSource,
+    public void applyInstantenousEffect(net.minecraft.server.level.ServerLevel serverLevel, @Nullable Entity source, @Nullable Entity indirectSource,
                                         @Nonnull LivingEntity entityLiving, int amplifier, double health) {
         EventHooks.onCustomPotionEvent(new CustomPotionEvent.AffectEntity(this, source, indirectSource,
                 entityLiving, amplifier, health), EnumScriptType.POTION_AFFECT);
     }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         int step = nbtData.contains("Duration") ? nbtData.getIntOr("Duration", 0) : 10;
         boolean isReady = duration % step == 0;
         if (isReady || duration % 10 == 0) {
@@ -90,14 +89,15 @@ public class CustomMobEffect extends MobEffect implements ICustomElement {
     }
 
     @Override
-    public void applyEffectTick(@Nullable LivingEntity entityLiving, int amplifier) {
+    public boolean applyEffectTick(@Nonnull net.minecraft.server.level.ServerLevel serverLevel, LivingEntity entityLiving, int amplifier) {
         EventHooks.onCustomPotionEvent(new CustomPotionEvent.PerformEffect(this, entityLiving, amplifier), EnumScriptType.POTION_PERFORM);
+        return true;
     }
 
     @Override
-    public void removeAttributeModifiers(@Nonnull LivingEntity entityLivingBaseIn, @Nonnull AttributeMap attributeMapIn, int amplifier) {
-        super.removeAttributeModifiers(entityLivingBaseIn, attributeMapIn, amplifier);
-        EventHooks.onCustomPotionEvent(new CustomPotionEvent.EndEffect(this, entityLivingBaseIn, amplifier), EnumScriptType.POTION_END);
+    public void removeAttributeModifiers(@Nonnull AttributeMap attributeMapIn) {
+        super.removeAttributeModifiers(attributeMapIn);
+        // 2026-12-19 26.1 不再传实体与等级 EndEffect 事件暂时无法在这里按旧参数触发
     }
 
     @Override

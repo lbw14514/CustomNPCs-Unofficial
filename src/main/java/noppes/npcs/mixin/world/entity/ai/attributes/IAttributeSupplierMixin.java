@@ -1,5 +1,7 @@
 package noppes.npcs.mixin.world.entity.ai.attributes;
 
+import net.minecraft.core.Holder;
+
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -11,6 +13,6 @@ import java.util.Map;
 @Mixin(value = AttributeSupplier.class, priority = 502)
 public interface IAttributeSupplierMixin {
 
-    @Accessor Map<Attribute, AttributeInstance> getInstances();
+    @Accessor("instances") Map<Holder<Attribute>, AttributeInstance> getInstances();
 
 }

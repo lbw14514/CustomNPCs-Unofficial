@@ -109,14 +109,14 @@ public class AttributeSet implements IAttributeSet {
     @Override
     public void setAttribute(String name) {
         attr = switch (name) {
-            case "generic.maxHealth" -> Attributes.MAX_HEALTH;
-            case "generic.followRange" -> Attributes.FOLLOW_RANGE;
-            case "generic.knockbackResistance" -> Attributes.KNOCKBACK_RESISTANCE;
-            case "generic.movementSpeed" -> Attributes.MOVEMENT_SPEED;
-            case "generic.attackDamage" -> Attributes.ATTACK_DAMAGE;
-            case "generic.attackSpeed" -> Attributes.ATTACK_SPEED;
-            case "generic.armor" -> Attributes.ARMOR;
-            case "generic.luck" -> Attributes.LUCK;
+            case "generic.maxHealth" -> Attributes.MAX_HEALTH.value();
+            case "generic.followRange" -> Attributes.FOLLOW_RANGE.value();
+            case "generic.knockbackResistance" -> Attributes.KNOCKBACK_RESISTANCE.value();
+            case "generic.movementSpeed" -> Attributes.MOVEMENT_SPEED.value();
+            case "generic.attackDamage" -> Attributes.ATTACK_DAMAGE.value();
+            case "generic.attackSpeed" -> Attributes.ATTACK_SPEED.value();
+            case "generic.armor" -> Attributes.ARMOR.value();
+            case "generic.luck" -> Attributes.LUCK.value();
             default -> new RangedAttribute(name, 0.0D, -1024.0D, 1024.0D);
         };
     }

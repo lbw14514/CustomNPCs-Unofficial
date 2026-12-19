@@ -1,5 +1,9 @@
 package noppes.npcs.api.wrapper.data;
 
+import noppes.npcs.mixin.world.entity.ai.attributes.IAttributeMapMixin;
+
+import net.minecraft.core.Holder;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -22,7 +26,13 @@ public class AttributeWrapper implements INpcAttribute {
         minValue = ValueUtil.min(minValue, maxValue);
         maxValue = ValueUtil.max(minValue, maxValue);
         RangedAttribute rangedAttribute = new RangedAttribute(name, ValueUtil.correctDouble(baseValue, minValue, maxValue), minValue, maxValue);
-        attribute = entity.getAttributes().getInstance(rangedAttribute);
+        Holder<Attribute> holder = Holder.direct(rangedAttribute);
+        // 未注册的动态属性 26.1 注册表拿不到实例 直接构造并登记到 AttributeMap 的更新集合
+        attribute = new AttributeInstance(holder, inst -> {
+            IAttributeMapMixin map = (IAttributeMapMixin) entity.getAttributes();
+            map.getAttributesToUpdate().add(inst);
+            if (inst.getAttribute().value().isClientSyncable()) { map.getAttributesToSync().add(inst); }
+        });
         custom = name.equals("generic.maxHealth") || name.equals("generic.knockbackResistance")
                 || name.equals("generic.movementSpeed") || (name.equals("generic.armor")
                 || name.equals("generic.armorToughness")) || (name.equals("generic.attackDamage")
@@ -63,7 +73,7 @@ public class AttributeWrapper implements INpcAttribute {
 
     @Override
     public double getMaxValue() {
-        if (attribute.getAttribute() instanceof RangedAttribute attr) { return attr.getMaxValue(); }
+        if (attribute.getAttribute().value() instanceof RangedAttribute attr) { return attr.getMaxValue(); }
         return 0.0d;
     }
 
@@ -71,11 +81,11 @@ public class AttributeWrapper implements INpcAttribute {
     public AttributeInstance getMCAttribute() { return attribute; }
 
     @Override
-    public Attribute getMCBaseAttribute() { return attribute == null ? null : attribute.getAttribute(); }
+    public Attribute getMCBaseAttribute() { return attribute == null ? null : attribute.getAttribute().value(); }
 
     @Override
     public double getMinValue() {
-        if (attribute.getAttribute() instanceof RangedAttribute attr) { return attr.getMinValue(); }
+        if (attribute.getAttribute().value() instanceof RangedAttribute attr) { return attr.getMinValue(); }
         return 0.0d;
     }
 
@@ -106,7 +116,9 @@ public class AttributeWrapper implements INpcAttribute {
     @Override
     public IAttributeModifier[] getModifiersByOperation(int operation) {
         if (operation < 0) { operation *= -1; }
-        Collection<AttributeModifier> col = attribute.getModifiers(AttributeModifier.Operation.values()[operation % AttributeModifier.Operation.values().length]);
+        AttributeModifier.Operation op = AttributeModifier.Operation.values()[operation % AttributeModifier.Operation.values().length];
+        List<AttributeModifier> col = new ArrayList<>();
+        for (AttributeModifier am : attribute.getModifiers()) { if (am.operation() == op) { col.add(am); } }
         IAttributeModifier[] modifiers = new IAttributeModifier[col.size()];
         int i = 0;
         for (AttributeModifier am : col) { modifiers[i++] = new AttributeModifierWrapper(this, am); }
@@ -155,7 +167,7 @@ public class AttributeWrapper implements INpcAttribute {
 
     @Override
     public void setMaxValue(double maxValue) {
-        if (attribute.getAttribute() instanceof RangedAttribute attr) {
+        if (attribute.getAttribute().value() instanceof RangedAttribute attr) {
             double minValue = attr.getMinValue();
             minValue = ValueUtil.min(minValue, maxValue);
             maxValue = ValueUtil.max(minValue, maxValue);
@@ -166,7 +178,7 @@ public class AttributeWrapper implements INpcAttribute {
 
     @Override
     public void setMinValue(double minValue) {
-        if (attribute.getAttribute() instanceof RangedAttribute attr) {
+        if (attribute.getAttribute().value() instanceof RangedAttribute attr) {
             double maxValue = attr.getMaxValue();
             minValue = ValueUtil.min(minValue, maxValue);
             maxValue = ValueUtil.max(minValue, maxValue);

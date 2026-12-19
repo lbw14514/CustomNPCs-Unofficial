@@ -220,31 +220,30 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    @Override
    public INpcAttribute addAttribute(INpcAttribute attribute) {
       if (attribute == null || hasAttribute(attribute)) { return null; }
-      Attribute baseAttribute = attribute.getMCBaseAttribute();
-      if (baseAttribute == null) { return null; }
       AttributeInstance attr = attribute.getMCAttribute();
+      if (attr == null) { return null; }
       // register
-      Map<Attribute, AttributeInstance> attributes = ((IAttributeMapMixin) entity.getAttributes()).getAttributes();
-      Set<AttributeInstance> dirtyAttributes = ((IAttributeMapMixin) entity.getAttributes()).getDirtyAttributes();
+      Map<Holder<Attribute>, AttributeInstance> attributes = ((IAttributeMapMixin) entity.getAttributes()).getAttributes();
+      Set<AttributeInstance> dirtyAttributes = ((IAttributeMapMixin) entity.getAttributes()).getAttributesToSync();
       AttributeSupplier supplier = ((IAttributeMapMixin) entity.getAttributes()).getSupplier();
-      if (attr.getAttribute().isClientSyncable()) {
+      if (attr.getAttribute().value().isClientSyncable()) {
          for (AttributeInstance a : dirtyAttributes) {
             if (a.getAttribute().value().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
-               dirtyAttributes.remove(attr);
+               dirtyAttributes.remove(a);
                break;
             }
          }
          dirtyAttributes.add(attr);
       }
-      Attribute key = attr.getAttribute();
-      for (Map.Entry<Attribute, AttributeInstance> entry : attributes.entrySet()) {
-         if (entry.getKey().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
+      Holder<Attribute> key = attr.getAttribute();
+      for (Map.Entry<Holder<Attribute>, AttributeInstance> entry : attributes.entrySet()) {
+         if (entry.getKey().value().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
             key = entry.getKey();
             break;
          }
       }
       attributes.put(key, attr);
-      Map<Attribute, AttributeInstance> instances = ((IAttributeSupplierMixin) supplier).getInstances();
+      Map<Holder<Attribute>, AttributeInstance> instances = ((IAttributeSupplierMixin) supplier).getInstances();
       instances.put(key, attr);
       return attribute;
    }
@@ -257,12 +256,13 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
 
    @Override
    public boolean hasAttribute(INpcAttribute attribute) {
-      return entity.getAttributes().hasAttribute(attribute.getMCBaseAttribute());
+      AttributeInstance inst = attribute.getMCAttribute();
+      return inst != null && entity.getAttributes().hasAttribute(inst.getAttribute());
    }
 
    @Override
    public boolean hasAttribute(String attributeName) {
-      for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
+      for (AttributeInstance attr : this.entity.getAttributes().getAttributesToUpdate()) {
          if (attr.getAttribute().value().getDescriptionId().equals(attributeName)) { return true; }
       }
       return false;
@@ -270,7 +270,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
 
    @Override
    public INpcAttribute getIAttribute(String attributeName) {
-      for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
+      for (AttributeInstance attr : this.entity.getAttributes().getAttributesToUpdate()) {
          if (attr.getAttribute().value().getDescriptionId().equals(attributeName)) {
             return Objects.requireNonNull(NpcAPI.Instance()).getIAttribute(attr);
          }
@@ -281,7 +281,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    @Override
    public String[] getIAttributeNames() {
       List<String> list = new ArrayList<>();
-      for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
+      for (AttributeInstance attr : this.entity.getAttributes().getAttributesToUpdate()) {
          list.add(attr.getAttribute().value().getDescriptionId());
       }
       return list.toArray(new String[0]);
@@ -290,7 +290,7 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    @Override
    public INpcAttribute[] getIAttributes() {
       List<INpcAttribute> list = new ArrayList<>();
-      for (AttributeInstance attr : this.entity.getAttributes().getDirtyAttributes()) {
+      for (AttributeInstance attr : this.entity.getAttributes().getAttributesToUpdate()) {
          list.add(Objects.requireNonNull(NpcAPI.Instance()).getIAttribute(attr));
       }
       return list.toArray(new INpcAttribute[0]);
@@ -300,27 +300,28 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
    public boolean removeAttribute(INpcAttribute attribute) {
       if (attribute == null || !attribute.isCustom() || !this.hasAttribute(attribute)) { return false; }
       AttributeInstance attr = attribute.getMCAttribute();
+      if (attr == null) { return false; }
       // remove
-      Map<Attribute, AttributeInstance> attributes = ((IAttributeMapMixin) entity.getAttributes()).getAttributes();
-      Set<AttributeInstance> dirtyAttributes = ((IAttributeMapMixin) entity.getAttributes()).getDirtyAttributes();
+      Map<Holder<Attribute>, AttributeInstance> attributes = ((IAttributeMapMixin) entity.getAttributes()).getAttributes();
+      Set<AttributeInstance> dirtyAttributes = ((IAttributeMapMixin) entity.getAttributes()).getAttributesToSync();
       AttributeSupplier supplier = ((IAttributeMapMixin) entity.getAttributes()).getSupplier();
-      if (attr.getAttribute().isClientSyncable()) {
+      if (attr.getAttribute().value().isClientSyncable()) {
          for (AttributeInstance a : dirtyAttributes) {
             if (a.getAttribute().value().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
-               dirtyAttributes.remove(attr);
+               dirtyAttributes.remove(a);
                break;
             }
          }
       }
-      Attribute key = attr.getAttribute();
-      for (Map.Entry<Attribute, AttributeInstance> entry : attributes.entrySet()) {
-         if (entry.getKey().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
+      Holder<Attribute> key = attr.getAttribute();
+      for (Map.Entry<Holder<Attribute>, AttributeInstance> entry : attributes.entrySet()) {
+         if (entry.getKey().value().getDescriptionId().equals(attr.getAttribute().value().getDescriptionId())) {
             key = entry.getKey();
             break;
          }
       }
       attributes.remove(key);
-      Map<Attribute, AttributeInstance> instances = ((IAttributeSupplierMixin) supplier).getInstances();
+      Map<Holder<Attribute>, AttributeInstance> instances = ((IAttributeSupplierMixin) supplier).getInstances();
       instances.remove(key);
       return true;
    }
