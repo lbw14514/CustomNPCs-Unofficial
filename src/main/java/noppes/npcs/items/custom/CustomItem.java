@@ -4,17 +4,11 @@ import noppes.npcs.util.StackNbt;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -35,7 +29,6 @@ public class CustomItem extends Item implements ICustomElement {
     protected final ItemStack repairItemStack;
     protected final Map<Block, Float> collectionBlocks = new HashMap<>();
     protected final Map<TagKey<Block>, Float> collectionBlockTags = new HashMap<>();
-    protected final Multimap<Attribute, AttributeModifier> defaultModifiers;
     protected final double attackDamage;
     protected final double attackSpeed;
 
@@ -75,13 +68,6 @@ public class CustomItem extends Item implements ICustomElement {
         if (nbtItem.contains("RepairItem")) { repairItemStack = StackNbt.load(nbtItem.getCompoundOrEmpty("RepairItem")); }
         else { repairItemStack = ItemStack.EMPTY; }
 
-        if (attackDamage > 0.0d) {
-            ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", attackDamage, AttributeModifier.Operation.ADDITION));
-            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", nbtItem.contains("SpeedAttack") ? (float) nbtItem.getDoubleOr("SpeedAttack", 0.0d) : -2.4f, AttributeModifier.Operation.ADDITION));
-            defaultModifiers = builder.build();
-        }
-        else { defaultModifiers = ImmutableMultimap.of(); }
     }
 
     @Override
@@ -98,30 +84,12 @@ public class CustomItem extends Item implements ICustomElement {
 
     @Override
     @Deprecated
-    public boolean isCorrectToolForDrops(@Nonnull BlockState state) {
+    public boolean isCorrectToolForDrops(@Nonnull ItemStack stack, @Nonnull BlockState state) {
         for (Map.Entry<Block, Float> entry : collectionBlocks.entrySet()) {
             if (state.is(entry.getKey())) { return true; }
         }
         // vanilla
-        return super.isCorrectToolForDrops(state);
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public int getEnchantmentValue() { return enchantability; }
-
-    @Override
-    public boolean isValidRepairItem(@Nonnull ItemStack armorStack, @Nonnull ItemStack repairStack) {
-        if (repairItemStack != null) {
-            return NoppesUtilPlayer.compareItems(repairItemStack, repairStack, false, false);
-        }
-        return super.isValidRepairItem(armorStack, repairStack);
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public @Nonnull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(@Nonnull EquipmentSlot slot) {
-        return slot == EquipmentSlot.MAINHAND ? defaultModifiers : ImmutableMultimap.of();
+        return super.isCorrectToolForDrops(stack, state);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package noppes.npcs.items.custom;
 
+import net.minecraft.world.InteractionResult;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.nbt.CompoundTag;
@@ -22,7 +24,7 @@ import noppes.npcs.api.wrapper.NBTWrapper;
 
 import javax.annotation.Nonnull;
 
-public class CustomFishingRod extends FishingRodItem implements ICustomElement, Vanishable {
+public class CustomFishingRod extends FishingRodItem implements ICustomElement {
 
     protected final @Nonnull CompoundTag nbtData;
     protected final ItemStack repairItemStack;
@@ -49,7 +51,7 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
         if (player.fishing != null) {
             if (!level.isClientSide()) {
                 int i = player.fishing.retrieve(itemstack);
-                itemstack.hurtAndBreak(i, player, (pl) -> pl.broadcastBreakEvent(hand));
+                itemstack.hurtAndBreak(i, player, hand);
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.NEUTRAL, 1.0F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
             player.gameEvent(GameEvent.ITEM_INTERACT_FINISH);
@@ -57,25 +59,14 @@ public class CustomFishingRod extends FishingRodItem implements ICustomElement, 
         else {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
             if (!level.isClientSide()) {
-                int speedBonus = EnchantmentHelper.getFishingSpeedBonus(itemstack) + nbtData.getIntOr("AddSpeedBonus", 0);
-                int luckBonus = EnchantmentHelper.getFishingLuckBonus(itemstack) + nbtData.getIntOr("AddLuckBonus", 0);
+                int speedBonus = nbtData.getIntOr("AddSpeedBonus", 0);
+                int luckBonus = nbtData.getIntOr("AddLuckBonus", 0);
                 level.addFreshEntity(new FishingHook(player, level, luckBonus, speedBonus));
             }
             player.awardStat(Stats.ITEM_USED.get(this));
             player.gameEvent(GameEvent.ITEM_INTERACT_START);
         }
         return (level.isClientSide() ? InteractionResult.SUCCESS.heldItemTransformedTo(itemstack) : InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(itemstack));
-    }
-
-    @Override
-    public int getEnchantmentValue() { return enchantability; }
-
-    @Override
-    public boolean isValidRepairItem(@Nonnull ItemStack armorStack, @Nonnull ItemStack repairStack) {
-        if (repairItemStack != null) {
-            return NoppesUtilPlayer.compareItems(repairItemStack, repairStack, false, false);
-        }
-        return super.isValidRepairItem(armorStack, repairStack);
     }
 
     @Override
