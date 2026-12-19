@@ -64,6 +64,14 @@ public class CustomBlock extends Block implements ICustomElement {
         else if (FACING != null) { registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
     }
 
+    // 2026-12-19 26.1 Properties.noParticlesOnBreak 已移除 改由方块破坏粒子覆写读取配置
+    @Override
+    protected void spawnDestroyParticles(@Nonnull Level level, @Nonnull net.minecraft.world.entity.player.Player player, @Nonnull BlockPos pos, @Nonnull BlockState state) {
+        if (!nbtData.getCompoundOrEmpty("Properties").getBooleanOr("noParticlesOnBreak", false)) {
+            super.spawnDestroyParticles(level, player, pos, state);
+        }
+    }
+
     @Override
     public void setPlacedBy(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState state, @Nullable LivingEntity entity, @Nonnull ItemStack item) {
         if (FACING != null && entity != null) {

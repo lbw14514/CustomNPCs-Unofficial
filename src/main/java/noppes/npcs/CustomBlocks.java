@@ -532,7 +532,7 @@ public class CustomBlocks {
       if (nbtProperties.contains("forceSolidOn") && nbtProperties.getBooleanOr("forceSolidOn", false)) { properties.forceSolidOn(); }
       if (nbtProperties.contains("forceSolidOff") && nbtProperties.getBooleanOr("forceSolidOff", false)) { properties.forceSolidOff(); }
       if (nbtProperties.contains("isAir") && nbtProperties.getBooleanOr("isAir", false)) { properties.air(); }
-      // 2026-12-19 26.1 noParticlesOnBreak 已移除 关闭破坏粒子选项暂不生效
+        // 26.1 Properties.noParticlesOnBreak 已移除 CustomBlock.spawnDestroyParticles 读取 nbtData.Properties.noParticlesOnBreak 决定是否生成破坏粒子
       if (nbtProperties.contains("replaceable") && nbtProperties.getBooleanOr("replaceable", false)) { properties.replaceable(); }
       if (nbtProperties.contains("noLootTable") && nbtProperties.getBooleanOr("noLootTable", false)) { properties.noLootTable(); }
       if (nbtProperties.contains("requiresCorrectToolForDrops") && nbtProperties.getBooleanOr("requiresCorrectToolForDrops", false)) { properties.requiresCorrectToolForDrops(); }
