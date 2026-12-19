@@ -1,5 +1,5 @@
 {
-    "loader": "forge:obj",
+    "loader": "neoforge:obj",
     "flip_v": true,
     "model": "customnpcs:models/item/obj/scripted_item.obj",
     "textures": {

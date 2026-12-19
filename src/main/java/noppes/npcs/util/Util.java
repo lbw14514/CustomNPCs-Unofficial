@@ -1046,6 +1046,9 @@ public class Util implements IMethods {
 
     public InputStream getModInputStream(String fileName) {
         if (fileName == null || fileName.isEmpty() || fileName.lastIndexOf(".") == -1) { return null; }
+        // 2026-12-19 开发环境 owningFile 只指向 build/classes 资源在 build/resources/main 先走类路径
+        InputStream classpathStream = Util.class.getClassLoader().getResourceAsStream("assets/customnpcs/data/" + fileName);
+        if (classpathStream != null) { return classpathStream; }
         LogWriter.info("Getting a list of mod files by key \"" + fileName + "\"");
         InputStream inputStream = null;
         Optional<? extends ModContainer> modContainer = ModList.get().getModContainerById(CustomNpcs.MODID);
