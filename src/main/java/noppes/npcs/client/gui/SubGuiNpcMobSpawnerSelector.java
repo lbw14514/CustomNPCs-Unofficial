@@ -23,6 +23,7 @@ import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.entity.data.role.IJobSpawner;
 import noppes.npcs.client.EntityUtil;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 import noppes.npcs.client.controllers.ClientCloneController;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.packets.Packets;
@@ -167,7 +168,8 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
             rot = (int) (3L * minecraft.level.getGameTime() % 360L);
             cursor = 1;
          }
-         drawNpc(graphics, select, 210, 80, 1.0f, rot, 0, cursor);
+         GuiLegacyCompat.renderEntity(graphics, select, 210, 80, 1.0f, rot, 0,
+                 wrapper.mouseX, wrapper.mouseY, guiLeft, guiTop, cursor, true);
       }
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();

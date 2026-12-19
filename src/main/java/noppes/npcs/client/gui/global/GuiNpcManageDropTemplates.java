@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.global;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import java.awt.*;
 import java.util.*;
@@ -268,8 +267,6 @@ public class GuiNpcManageDropTemplates extends GuiNPCInterface2
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         if (scrollGroups != null) {
-            LegacyRenderCompat.noop();
-            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             int color = new Color(0xFF606060).getRGB();
             graphics.verticalLine(scrollGroups.getX() - 2, guiTop + 4, guiTop + imageHeight + 12, color);
         }

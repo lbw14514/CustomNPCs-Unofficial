@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.yellow_de;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -283,7 +283,6 @@ public class GuiYellowDialogEditor extends GuiBasic
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-        LegacyRenderCompat.noop();
         // Grid
         matrixStack.pushMatrix();
         matrixStack.translate((float) (0.0f), (float) (0.0f));
@@ -449,7 +448,6 @@ public class GuiYellowDialogEditor extends GuiBasic
         float scale = 2.0f / guiScale;
         xMouse = mouseX / scale;
         yMouse = mouseY / scale;
-        LegacyRenderCompat.noop();
         // tabs
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         int tabHeight = leftTab.imageHeight / 2;
@@ -558,7 +556,6 @@ public class GuiYellowDialogEditor extends GuiBasic
         matrixStack.popMatrix();
         if ((hoverIsGame || (CustomNpcs.ShowDescriptions && GuiBasic.showHoverText)) && !hoverText.isEmpty()) {
             if (!hoverIsGame) { hoverText.add(Component.translatable("hover.alt.h")); }
-            LegacyRenderCompat.noop();
             if (hoverFont == null) { GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX, ValueUtil.correctInt(mouseY, 16, height)); }
             else {
                 scale = 2.0f;
@@ -1299,11 +1296,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     private void renderBorder(@Nonnull GuiGraphicsExtractor graphics, int x, int y, int w, int h, int color) {
         if (category == null) { return; }
-        // 2026-12-19 有坑 26.1 移除了立即渲染线段管线，动画虚线边框改为 2D 实线边框
-        graphics.fill(x, y, x + w, y + 1, color);
-        graphics.fill(x, y + h, x + w + 1, y + h + 1, color);
-        graphics.fill(x, y, x + 1, y + h + 1, color);
-        graphics.fill(x + w, y, x + w + 1, y + h + 1, color);
+        GuiLegacyCompat.drawDashedBorder(graphics, x, y, w, h, color);
     }
     public void movedSelectNodes(int addX, int addY) {
         for (int id : selects) {

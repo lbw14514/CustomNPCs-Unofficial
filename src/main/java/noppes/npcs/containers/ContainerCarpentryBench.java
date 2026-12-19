@@ -1,7 +1,10 @@
 package noppes.npcs.containers;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -11,25 +14,26 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.AbstractCraftingMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.RecipeCraftingHolder;
 import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.util.Mth;
+import net.neoforged.neoforge.event.EventHooks;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomContainer;
 import noppes.npcs.controllers.RecipeController;
 import noppes.npcs.controllers.data.RecipeCarpentry;
+import noppes.npcs.server.compat.RecipePlacementCompat;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 // net.minecraft.world.inventory.CraftingMenu
@@ -46,12 +50,13 @@ public class ContainerCarpentryBench extends AbstractCraftingMenu {
    private final Player player;
    private final ContainerLevelAccess access;
    private boolean placingRecipe;
+   private RecipeCarpentry activeRecipe;
 
    public ContainerCarpentryBench(int id, Inventory inv, BlockPos pos) {
       super(CustomContainer.container_carpentrybench, id, 4, 4);
       access = ContainerLevelAccess.create(inv.player.level(), pos);
       player = inv.player;
-      addResultSlot(player, 140, 41);
+      addSlot(new CarpentryResultSlot(player, craftSlots, resultSlots, RESULT_SLOT, 140, 41));
       addCraftingGridSlots(30, 14);
       addStandardInventorySlots(inv, 8, 98);
    }
@@ -62,22 +67,29 @@ public class ContainerCarpentryBench extends AbstractCraftingMenu {
       if (!(playerIn instanceof ServerPlayer serverPlayer)) { return; }
       CraftingInput input = craftingContainer.asCraftInput();
       RecipeCarpentry matched = null;
+      RecipeHolder<?> usedHolder = null;
       if (recipeHint != null && recipeHint.value() instanceof RecipeCarpentry hinted && hinted.matches(input, level)) {
          matched = hinted;
+         usedHolder = recipeHint;
       }
       if (matched == null) {
-         for (RecipeCarpentry recipe : RecipeController.getInstance().getCraftingRecipes(false)) {
+         List<RecipeCarpentry> candidates = RecipeController.getInstance().getCraftingRecipes(false);
+         candidates.sort(Comparator.comparing(recipe -> recipe.getId().toString()));
+         for (RecipeCarpentry recipe : candidates) {
             if (recipe.matches(input, level)) {
                matched = recipe;
+               usedHolder = new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, recipe.getId()), recipe);
                break;
             }
          }
       }
       ItemStack result = ItemStack.EMPTY;
-      if (matched != null) {
+      if (matched != null && resultContainer.setRecipeUsed(serverPlayer, usedHolder)) {
          ItemStack assembled = matched.assemble(input);
          if (assembled.isItemEnabled(level.enabledFeatures())) { result = assembled; }
       }
+      if (matched == null) { resultContainer.setRecipeUsed(null); }
+      if (menu instanceof ContainerCarpentryBench bench) { bench.activeRecipe = matched; }
       resultContainer.setItem(RESULT_SLOT, result);
       menu.setRemoteSlot(RESULT_SLOT, result);
       serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), RESULT_SLOT, result));
@@ -111,25 +123,7 @@ public class ContainerCarpentryBench extends AbstractCraftingMenu {
       }
       beginPlacingRecipe();
       try {
-         List<Slot> inputSlots = getInputGridSlots();
-         boolean gridEmpty = true;
-         for (Slot slot : inputSlots) {
-            if (slot.hasItem()) { gridEmpty = false; break; }
-         }
-         if (!gridEmpty) {
-            if (!allowDroppingItemsToClear && !canReturnGrid(inventory, inputSlots)) {
-               return RecipeBookMenu.PostPlaceAction.NOTHING;
-            }
-            returnGrid(inventory, inputSlots);
-         }
-         PlacementPlan plan = planPlacement(custom, inventory, inputSlots.size(), useMaxItems);
-         if (plan == null) {
-            inventory.setChanged();
-            return RecipeBookMenu.PostPlaceAction.PLACE_GHOST_RECIPE;
-         }
-         applyPlacement(plan, inventory, inputSlots);
-         inventory.setChanged();
-         return RecipeBookMenu.PostPlaceAction.NOTHING;
+         return RecipePlacementCompat.place(this, custom, useMaxItems, allowDroppingItemsToClear, inventory);
       } finally {
          @SuppressWarnings("unchecked")
          RecipeHolder<CraftingRecipe> typed = (RecipeHolder<CraftingRecipe>) (RecipeHolder<?>) recipe;
@@ -137,167 +131,71 @@ public class ContainerCarpentryBench extends AbstractCraftingMenu {
       }
    }
 
-   private static boolean canReturnGrid(Inventory inventory, List<Slot> inputSlots) {
-      List<ItemStack> items = inventory.getNonEquipmentItems();
-      int[] counts = new int[items.size()];
-      for (int i = 0; i < items.size(); i++) { counts[i] = items.get(i).getCount(); }
-      for (Slot slot : inputSlots) {
-         ItemStack stack = slot.getItem();
-         if (stack.isEmpty()) { continue; }
-         int remaining = stack.getCount();
-         for (int i = 0; i < items.size() && remaining > 0; i++) {
-            ItemStack inv = items.get(i);
-            if (inv.isEmpty()) { continue; }
-            int limit = inv.getMaxStackSize();
-            if (counts[i] < limit && ItemStack.isSameItemSameComponents(inv, stack)) {
-               int moved = Math.min(remaining, limit - counts[i]);
-               counts[i] += moved;
-               remaining -= moved;
+   // 非全局木工配方不在原版 RecipeMap 里 原版 ResultSlot 取不到剩余物会把整堆材料当成剩余物退回
+   private final class CarpentryResultSlot extends ResultSlot {
+      private final CraftingContainer grid;
+      private final Player owner;
+      private int takenCount;
+
+      CarpentryResultSlot(Player player, CraftingContainer grid, ResultContainer result, int slot, int x, int y) {
+         super(player, grid, result, slot, x, y);
+         this.grid = grid;
+         this.owner = player;
+      }
+
+      @Override
+      public ItemStack remove(int amount) {
+         if (this.hasItem()) { takenCount += Math.min(amount, this.getItem().getCount()); }
+         return super.remove(amount);
+      }
+
+      @Override
+      protected void onQuickCraft(ItemStack picked, int count) {
+         takenCount += count;
+         checkTakeAchievements(picked);
+      }
+
+      @Override
+      protected void onSwapCraft(int count) { takenCount += count; }
+
+      @Override
+      protected void checkTakeAchievements(ItemStack carried) {
+         if (takenCount > 0) {
+            carried.onCraftedBy(owner, takenCount);
+            EventHooks.firePlayerCraftingEvent(owner, carried, grid);
+         }
+         if (this.container instanceof RecipeCraftingHolder holder) {
+            holder.awardUsedRecipes(owner, grid.getItems());
+         }
+         takenCount = 0;
+      }
+
+      @Override
+      public void onTake(Player player, ItemStack carried) {
+         this.checkTakeAchievements(carried);
+         CraftingInput input = grid.asCraftInput();
+         NonNullList<ItemStack> remaining = activeRecipe != null
+                 ? activeRecipe.getRemainingItems(input)
+                 : CraftingRecipe.defaultCraftingReminder(input);
+         for (int slot = 0; slot < grid.getContainerSize(); slot++) {
+            ItemStack stack = grid.getItem(slot);
+            ItemStack replacement = slot < remaining.size() ? remaining.get(slot) : ItemStack.EMPTY;
+            if (!stack.isEmpty()) {
+               grid.removeItem(slot, 1);
+               stack = grid.getItem(slot);
+            }
+            if (replacement.isEmpty()) { continue; }
+            if (stack.isEmpty()) {
+               grid.setItem(slot, replacement);
+            } else if (ItemStack.isSameItemSameComponents(stack, replacement)) {
+               replacement.grow(stack.getCount());
+               grid.setItem(slot, replacement);
+            } else if (!player.getInventory().add(replacement)) {
+               player.drop(replacement, false);
             }
          }
-         for (int i = 0; i < items.size() && remaining > 0; i++) {
-            if (counts[i] == 0) {
-               int moved = Math.min(remaining, stack.getMaxStackSize());
-               counts[i] = moved;
-               remaining -= moved;
-            }
-         }
-         if (remaining > 0) { return false; }
-      }
-      return true;
-   }
-
-   private static void returnGrid(Inventory inventory, List<Slot> inputSlots) {
-      for (Slot slot : inputSlots) {
-         ItemStack stack = slot.getItem();
-         if (stack.isEmpty()) { continue; }
-         ItemStack copy = stack.copy();
-         slot.set(ItemStack.EMPTY);
-         inventory.placeItemBackInInventory(copy, false);
       }
    }
-
-   private PlacementPlan planPlacement(RecipeCarpentry recipe, Inventory inventory, int inputSlotCount, boolean useMaxItems) {
-      // 有形状配方先试原方向 摆不下再试水平镜像 旧版匹配两种方向都认
-      int orientations = recipe.isShaped() ? 2 : 1;
-      for (int flip = 0; flip < orientations; flip++) {
-         List<Cell> cells = collectCells(recipe, flip == 1, inputSlotCount);
-         if (cells == null || cells.isEmpty()) { continue; }
-         int[] sources = matchCells(recipe, cells, inventory);
-         if (sources == null) { continue; }
-         int amount = useMaxItems ? maxCraftAmount(sources, inventory) : 1;
-         int[] targets = new int[cells.size()];
-         for (int i = 0; i < cells.size(); i++) { targets[i] = cells.get(i).gridIndex(); }
-         return new PlacementPlan(targets, sources, amount);
-      }
-      return null;
-   }
-
-   private List<Cell> collectCells(RecipeCarpentry recipe, boolean mirror, int inputSlotCount) {
-      List<Ingredient> ingredients = recipe.getIngredients();
-      List<Cell> cells = new ArrayList<>();
-      if (recipe.isShaped()) {
-         int width = recipe.getWidth();
-         int height = recipe.getHeight();
-         int gridWidth = getGridWidth();
-         int gridHeight = getGridHeight();
-         if (width <= 0 || height <= 0 || width > gridWidth || height > gridHeight) { return null; }
-         int startRow = height < gridHeight / 2.0F ? Mth.floor(gridHeight / 2.0F - height / 2.0F) : 0;
-         int startCol = width < gridWidth / 2.0F ? Mth.floor(gridWidth / 2.0F - width / 2.0F) : 0;
-         for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
-               int index = row * width + col;
-               if (index >= ingredients.size()) { continue; }
-               Ingredient ingredient = ingredients.get(index);
-               if (ingredient == null || ingredient.isEmpty()) { continue; }
-               int targetCol = startCol + (mirror ? width - 1 - col : col);
-               int gridIndex = (startRow + row) * gridWidth + targetCol;
-               if (gridIndex < 0 || gridIndex >= inputSlotCount) { return null; }
-               cells.add(new Cell(gridIndex, ingredient));
-            }
-         }
-      } else {
-         for (Ingredient ingredient : ingredients) {
-            if (ingredient == null || ingredient.isEmpty()) { continue; }
-            if (cells.size() >= inputSlotCount) { return null; }
-            cells.add(new Cell(cells.size(), ingredient));
-         }
-      }
-      return cells;
-   }
-
-   private static int[] matchCells(RecipeCarpentry recipe, List<Cell> cells, Inventory inventory) {
-      List<ItemStack> items = inventory.getNonEquipmentItems();
-      List<Integer> tokenSlots = new ArrayList<>();
-      for (int slot = 0; slot < items.size(); slot++) {
-         ItemStack stack = items.get(slot);
-         if (stack.isEmpty()) { continue; }
-         int units = Math.min(stack.getCount(), cells.size());
-         for (int unit = 0; unit < units; unit++) { tokenSlots.add(slot); }
-      }
-      int tokenCount = tokenSlots.size();
-      if (tokenCount < cells.size()) { return null; }
-      List<List<Integer>> acceptable = new ArrayList<>(cells.size());
-      for (Cell cell : cells) {
-         List<Integer> candidates = new ArrayList<>();
-         for (int token = 0; token < tokenCount; token++) {
-            if (recipe.matchesIngredient(cell.ingredient(), items.get(tokenSlots.get(token)))) { candidates.add(token); }
-         }
-         if (candidates.isEmpty()) { return null; }
-         acceptable.add(candidates);
-      }
-      int[] tokenMatch = new int[tokenCount];
-      Arrays.fill(tokenMatch, -1);
-      int[] cellToken = new int[cells.size()];
-      Arrays.fill(cellToken, -1);
-      for (int cell = 0; cell < cells.size(); cell++) {
-         if (!augment(cell, acceptable, tokenMatch, cellToken, new boolean[tokenCount])) { return null; }
-      }
-      int[] sources = new int[cells.size()];
-      for (int cell = 0; cell < cells.size(); cell++) { sources[cell] = tokenSlots.get(cellToken[cell]); }
-      return sources;
-   }
-
-   // 同一种物品可能同时满足多个格子的材料 用增广路分配 避免先到先得抢走别的格子唯一能用的物品
-   private static boolean augment(int cell, List<List<Integer>> acceptable, int[] tokenMatch, int[] cellToken, boolean[] seen) {
-      for (int token : acceptable.get(cell)) {
-         if (seen[token]) { continue; }
-         seen[token] = true;
-         int owner = tokenMatch[token];
-         if (owner == -1 || augment(owner, acceptable, tokenMatch, cellToken, seen)) {
-            tokenMatch[token] = cell;
-            cellToken[cell] = token;
-            return true;
-         }
-      }
-      return false;
-   }
-
-   private static int maxCraftAmount(int[] sources, Inventory inventory) {
-      List<ItemStack> items = inventory.getNonEquipmentItems();
-      int[] used = new int[items.size()];
-      for (int source : sources) { used[source]++; }
-      int amount = Integer.MAX_VALUE;
-      for (int slot = 0; slot < items.size(); slot++) {
-         if (used[slot] == 0) { continue; }
-         ItemStack stack = items.get(slot);
-         amount = Math.min(amount, stack.getCount() / used[slot]);
-         amount = Math.min(amount, stack.getMaxStackSize());
-      }
-      return amount == Integer.MAX_VALUE ? 1 : Math.max(1, amount);
-   }
-
-   private static void applyPlacement(PlacementPlan plan, Inventory inventory, List<Slot> inputSlots) {
-      for (int i = 0; i < plan.targets().length; i++) {
-         ItemStack taken = inventory.removeItem(plan.sources()[i], plan.amount());
-         if (taken.isEmpty()) { continue; }
-         inputSlots.get(plan.targets()[i]).set(taken);
-      }
-   }
-
-   private record Cell(int gridIndex, Ingredient ingredient) {}
-
-   private record PlacementPlan(int[] targets, int[] sources, int amount) {}
 
    @Override
    public void removed(@Nonnull Player playerIn) {

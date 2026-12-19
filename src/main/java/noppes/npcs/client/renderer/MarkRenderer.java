@@ -29,32 +29,42 @@ public class MarkRenderer {
 	public static Model2DRenderer renderer = new Model2DRenderer(32, 32, 0, 0, 32, 32, modelCash.get(MarkType.EXCLAMATION));
 
 	public static void submit(SubmitNodeCollector collector, PoseStack poseStack, RenderNPCInterface.NpcRenderState state) {
-		if (state.markType == MarkType.NONE) { return; }
+		MarkDisplay mark = new MarkDisplay(state.markType, state.markColor, state.markAlpha, state.markScale,
+				state.markYaw, state.markRotation, state.markRotate, state.mark3D, state.isInvisible, state.appearsGlowing());
+		submit(collector, poseStack, mark, state.boundingBoxHeight, state.lightCoords);
+	}
+
+	public static void submit(SubmitNodeCollector collector, PoseStack poseStack, MarkDisplay mark, float boundingBoxHeight, int lightCoords) {
+		if (mark.type() == MarkType.NONE) { return; }
 		// 旧版 3D 分支把标记贴图 png 当成 OBJ 路径传给 ModelBuffer 原本就加载不出模型 不冒充已恢复
-		if (state.mark3D) { return; }
-		Identifier texture = textureCash.get(state.markType);
+		if (mark.is3d()) { return; }
+		Identifier texture = textureCash.get(mark.type());
 		if (texture == null) { return; }
 		poseStack.pushPose();
-		poseStack.translate(0.0F, state.boundingBoxHeight + 0.6F, 0.0F);
+		poseStack.translate(0.0F, boundingBoxHeight + 0.6F, 0.0F);
 		poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
-		poseStack.mulPose(Axis.YP.rotationDegrees(state.markYaw));
-		poseStack.scale(state.markScale, state.markScale, state.markScale);
-		if (state.markRotate) { poseStack.mulPose(Axis.YP.rotationDegrees(state.markRotation)); }
+		poseStack.mulPose(Axis.YP.rotationDegrees(mark.yaw()));
+		poseStack.scale(mark.scale(), mark.scale(), mark.scale());
+		if (mark.rotate()) { poseStack.mulPose(Axis.YP.rotationDegrees(mark.rotation())); }
 		poseStack.translate(-0.5F, 0.0F, 0.0F);
 		RenderType renderType;
-		if (!state.isInvisible) {
+		if (!mark.invisible()) {
 			renderType = RenderTypes.entityCutout(texture);
 		} else {
-			renderType = state.appearsGlowing() ? RenderTypes.outline(texture) : RenderTypes.entityTranslucent(texture);
+			renderType = mark.glowing() ? RenderTypes.outline(texture) : RenderTypes.entityTranslucent(texture);
 		}
-		float red = (state.markColor >> 16 & 255) / 255.0F;
-		float green = (state.markColor >> 8 & 255) / 255.0F;
-		float blue = (state.markColor & 255) / 255.0F;
+		float red = (mark.color() >> 16 & 255) / 255.0F;
+		float green = (mark.color() >> 8 & 255) / 255.0F;
+		float blue = (mark.color() & 255) / 255.0F;
 		RecordedGeometry geometry = new RecordedGeometry();
-		renderer.render(texture, poseStack, geometry.getBuffer(renderType), state.lightCoords, OverlayTexture.NO_OVERLAY,
-				red, green, blue, state.markAlpha);
+		renderer.render(texture, poseStack, geometry.getBuffer(renderType), lightCoords, OverlayTexture.NO_OVERLAY,
+				red, green, blue, mark.alpha());
 		geometry.submit(collector);
 		poseStack.popPose();
+	}
+
+	public record MarkDisplay(MarkType type, int color, float alpha, float scale, float yaw, float rotation,
+							  boolean rotate, boolean is3d, boolean invisible, boolean glowing) {
 	}
 
 }

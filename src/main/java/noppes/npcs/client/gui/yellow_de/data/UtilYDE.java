@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.yellow_de.data;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -115,11 +115,12 @@ public class UtilYDE {
     }
 
     public static void renderDot(GuiGraphicsExtractor graphics, float[] point, float scale, boolean hovered, int color) {
+        int tint = GuiLegacyCompat.color(ARGB.red(color) / 255.0F, ARGB.green(color) / 255.0F, ARGB.blue(color) / 255.0F, hovered ? 1.0F : 0.75F);
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
         matrixStack.translate(point[0] - 3.5f * scale, point[1] - 3.5f * scale);
         matrixStack.scale(0.5f * scale, 0.5f * scale);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(18), 14, 14, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(18), 14, 14, 256, 256, tint);
         matrixStack.popMatrix();
     }
 

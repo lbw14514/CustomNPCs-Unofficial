@@ -34,6 +34,7 @@ import noppes.npcs.client.layer.LayerHeadwear;
 import noppes.npcs.client.layer.LayerNpcCloak;
 import noppes.npcs.client.layer.LayerNpcElytra;
 import noppes.npcs.client.layer.LayerParts;
+import noppes.npcs.client.compat.OverheadDisplayCompat;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
@@ -97,6 +98,8 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 			// 防止伪装目标仍指向本渲染器时无限提取
 			if (renderer != this) {
 				EntityRenderState otherState = renderer.createRenderState(entity, partialTicks);
+				// 变形目标只借模型和姿态 头顶内容由 NPC 本体统一提交
+				OverheadDisplayCompat.clearMorphState(otherState);
 				otherState.nameTag = null;
 				otherState.scoreText = null;
 				otherState.leashStates = null;

@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -338,7 +338,6 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
       int u = (width - imageWidth) / 2 - 8;
       int v = (height - imageHeight) / 2;
-      LegacyRenderCompat.noop();
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // safe
       matrixStack.pushMatrix();
@@ -348,22 +347,21 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       matrixStack.popMatrix();
       // scroll bar
       if (menu.items.getContainerSize() > 0) {
-         if (!isMany) { LegacyRenderCompat.noop(0.5f, 0.5f, 0.5f, 1.0F); }
+         int tint = isMany ? 0xFFFFFFFF : GuiLegacyCompat.color(0.5f, 0.5f, 0.5f, 1.0F);
          // place
          matrixStack.pushMatrix();
          matrixStack.translate((float) (u + 181.5), (float) (v + 18));
          matrixStack.scale(0.5f, 0.5f);
-         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(236), (float)(0), 20, 170, 256, 256); // up
-         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 170, (float)(236), (float)(86), 20, 170, 256, 256); // down
+         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(236), (float)(0), 20, 170, 256, 256, tint); // up
+         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 170, (float)(236), (float)(86), 20, 170, 256, 256, tint); // down
          matrixStack.popMatrix();
          // bar
          matrixStack.pushMatrix();
          matrixStack.translate(u + 181.5f, v + (isMany ? 14.5f + scrollBarY : 33.0f));
          matrixStack.scale(0.5f, 0.5f);
-         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, -30, (float)(215), (float)(0), 20, 30, 256, 256); // up
-         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(215), (float)(30), 20, 31, 256, 256); // down
+         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, -30, (float)(215), (float)(0), 20, 30, 256, 256, tint); // up
+         graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(215), (float)(30), 20, 31, 256, 256, tint); // down
          matrixStack.popMatrix();
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       }
       // Slots
       hoverSlot = null;
@@ -389,7 +387,6 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                   if (hoverSlot.isHighlightable()) {
                      // 26.1 移除了 getSlotColor/renderSlotHighlight，直接用半透明白色高亮
                      graphics.fill(xs, ys, xs + 16, ys + 16, 0x80FFFFFF);
-                     LegacyRenderCompat.noop();
                   }
                }
             }
@@ -778,22 +775,21 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          if (!visible) { return; }
          Minecraft mc = Minecraft.getInstance();
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
-         LegacyRenderCompat.noop();
+         int alphaTint = GuiLegacyCompat.color(1.0F, 1.0F, 1.0F, alpha);
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          // animation
          matrixStack.pushMatrix();
          matrixStack.translate(getX(), getY());
          matrixStack.scale(0.5f, 0.5f);
          // door
-         if (isCeil) { drawDoor(graphics, listener.menu.ceil == ceil || isHovered); }
+         if (isCeil) { drawDoor(graphics, listener.menu.ceil == ceil || isHovered, alphaTint); }
          else {
+            int tint = alphaTint;
             if (isHovered) {
                float f = MouseCompat.activeButton(mc.mouseHandler) == 0 ? 0.5f : 0.75f;
-               LegacyRenderCompat.noop(f, f, f, alpha);
+               tint = GuiLegacyCompat.color(f, f, f, alpha);
             }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(txrY), txrW, txrH, 256, 256);
-            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(txrY), txrW, txrH, 256, 256, tint);
          } // up or down
          matrixStack.popMatrix();
          // text
@@ -805,7 +801,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          matrixStack.popMatrix();
       }
 
-      private void drawDoor(GuiGraphicsExtractor graphics, boolean isOpen) {
+      private void drawDoor(GuiGraphicsExtractor graphics, boolean isOpen, int tint) {
          // inside
          float f0 = 0.0f;
          NpcMiscInventory inv = listener.menu.data.get(ceil);
@@ -813,11 +809,11 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
             f0 = inv.getContainerSize() == 0 ? 1.0f : (float) inv.getCountEmpty() / (float) inv.getContainerSize();
          }
          int y = f0 >= 0.95f ? 106 : f0 <= 0.2f ? 50 : 78;
-         graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(y), txrW, txrH, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(y), txrW, txrH, 256, 256, tint);
          double d0 = (double) ticks;
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          if (d0 < 0) { ticks = 0; d0 = 0; }
-         if (d0 == 0.0d) { graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(txrY), txrW, txrH, 256, 256); }
+         if (d0 == 0.0d) { graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(txrY), txrW, txrH, 256, 256, tint); }
          else if (d0 < 500.0d) {
             double d1 = Math.sin(Math.toRadians(90 * d0 / 500.0d));
             if (d1 < 0.5d) {
@@ -826,10 +822,10 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                        0.0d, 21.0f);
                matrixStack.scale(f0, 1.0f);
                matrixStack.translate((float) f1, -4.0f);
-               graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(136), (float)(0), 20, 41, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(136), (float)(0), 20, 41, 256, 256, tint);
                matrixStack.pushMatrix();
                matrixStack.scale(2.0f * (float) d1, 1.0f);
-               graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, -6, 0, (float)(130), (float)(0), 6, 41, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, -6, 0, (float)(130), (float)(0), 6, 41, 256, 256, tint);
                matrixStack.popMatrix();
             }
             else {
@@ -838,12 +834,12 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                        11.227d, 38.0d);
                matrixStack.scale(f0, 1.0f);
                matrixStack.translate((float) f1, -4.0f);
-               graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(130), (float)(0), 26, 41, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(130), (float)(0), 26, 41, 256, 256, tint);
             }
          }
          else {
             matrixStack.translate(38.0f, -4.0f);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(130), (float)(0), 26, 41, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(130), (float)(0), 26, 41, 256, 256, tint);
          }
          long l = System.currentTimeMillis() - lastTick;
          ticks = ValueUtil.correctLong(ticks + (isOpen ? l : -l), 0L, 500L);

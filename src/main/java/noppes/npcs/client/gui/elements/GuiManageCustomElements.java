@@ -36,6 +36,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.joml.Matrix4f;
 
 /**
  * Main manager GUI for creating and editing custom elements (Blocks, Items, Particles).
@@ -247,7 +248,19 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
             if (objParticle == null || !objParticle.modelLocation.equals(obj)) {
                 objParticle = ModelBuffer.getParameterizedModel(obj, null, null, false, 0);
             }
-            // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，OBJ 粒子模型预览停用，退回贴图
+            if (objParticle != null) {
+                float particleScale = particle.nbtData.getFloatOr("Scale", 0.0F) * 26.0F;
+                if (particleScale > 0.0F) {
+                    float angle = (System.currentTimeMillis() % 5000L) * 360.0F / 5000.0F;
+                    Matrix4f transform = ModelBuffer.guiMatrix(graphics)
+                            .translate(x + 13.0F, y + 13.0F, 50.0F)
+                            .rotate(Axis.XP.rotationDegrees(30.0F))
+                            .rotate(Axis.YP.rotationDegrees(angle))
+                            .scale(-particleScale, -particleScale, -particleScale);
+                    ModelBuffer.submitGui(graphics, objParticle, transform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    return;
+                }
+            }
         }
         if (texture != null) {
             org.joml.Matrix3x2fStack matrixStack = graphics.pose();

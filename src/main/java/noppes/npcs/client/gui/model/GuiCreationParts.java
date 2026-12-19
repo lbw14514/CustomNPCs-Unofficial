@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.model;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -97,7 +97,6 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft + 123.0f, 3.0f);
         matrixStack.scale(bgScale, bgScale);
-        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         int maxRow = ValueUtil.correctInt((int) Math.ceil((float) h / 248.0f), 2, 10);
         int tileHeight = h / maxRow;
         int lastTileHeight = h - tileHeight * (maxRow - 1);
@@ -136,8 +135,6 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
     }
 
     private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
-        LegacyRenderCompat.noop(0, resource);
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft + 267, 7);
@@ -152,11 +149,10 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
 
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft + 268, 7 + (int) ((float) scrollY / (float) listHeight * (float)(h - 10)) + 1.0f);
-        LegacyRenderCompat.noop(color, color, color, 1.0F);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
+        int tint = GuiLegacyCompat.color(color, color, color, 1.0F);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256, tint);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256, tint);
         matrixStack.popMatrix();
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
     }
 
     @Override

@@ -1,6 +1,8 @@
 package noppes.npcs.client.gui;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
+import noppes.npcs.client.renderer.obj.ModelBuffer;
+import org.joml.Matrix4f;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -109,25 +111,18 @@ public class GuiBuilderTools extends GuiBasicContainer<ContainerBuilderSettings>
             float size = (float) builder.region[2] + (float) (builder.region[0] + builder.region[1]) / 2.0f;
             float scale = size <= 0.0f ? 7.0f : 36.0f / size;
 
-            matrixStack.pushMatrix();
-            LegacyRenderCompat.noop();
-            matrixStack.translate(guiLeft + 170, guiTop + 111);
-            matrixStack.scale(scale, scale);
-            noppes.npcs.util.LegacyRenderCompat.noop();
-            noppes.npcs.util.LegacyRenderCompat.noop();
-            noppes.npcs.util.LegacyRenderCompat.noop();
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
-                    new AABB(-0.5d, -0.5d, -0.5d, 0.5d, 0.5d, 0.5d),
-                    1.0f, 1.0f, 1.0f, 1.0f);
-            if (builder.facing == 0) { matrixStack.translate(0.0f, 0.0f); }
-            else if (builder.facing == 2) { matrixStack.translate(0.0f, 0.0f); }
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
-                    new AABB(-0.5d * (double) builder.region[0],
-                            -0.5d * (double) builder.region[1], -0.5d * (double) builder.region[2],
-                            0.5d * (double) builder.region[0], 0.5d * (double) builder.region[1],
-                            0.5d * (double) builder.region[2]),
-                    r, g, b, 1.0f);
-            matrixStack.popMatrix();
+            Matrix4f transform = ModelBuffer.guiMatrix(graphics);
+            transform.translate(guiLeft + 170.0F, guiTop + 111.0F, 100.0F);
+            transform.scale(scale, scale, scale);
+            transform.rotate(Axis.YP.rotationDegrees(45.0F));
+            transform.rotate(Axis.XP.rotationDegrees(30.0F));
+            transform.rotate(Axis.ZP.rotationDegrees(30.0F));
+            GuiLegacyCompat.drawLineBox(graphics, transform, new AABB(-0.5d, -0.5d, -0.5d, 0.5d, 0.5d, 0.5d), 1.0F, 1.0F, 1.0F, 1.0F);
+            if (builder.facing == 0) { transform.translate(0.0F, 0.0F, 1.01F); }
+            else if (builder.facing == 2) { transform.translate(0.0F, 0.0F, -1.1F); }
+            GuiLegacyCompat.drawLineBox(graphics, transform,
+                    new AABB(-0.5d * builder.region[0], -0.5d * builder.region[1], -0.5d * builder.region[2],
+                            0.5d * builder.region[0], 0.5d * builder.region[1], 0.5d * builder.region[2]), r, g, b, 1.0F);
         }
         matrixStack.popMatrix();
         super.renderBg(graphics, partialTicks, mouseX, mouseY);

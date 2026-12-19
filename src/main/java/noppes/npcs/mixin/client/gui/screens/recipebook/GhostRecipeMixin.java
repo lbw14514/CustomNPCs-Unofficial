@@ -1,6 +1,6 @@
 package noppes.npcs.mixin.client.gui.screens.recipebook;
 
-// 2026-12-19 原 GhostRecipe 材料幽灵图标注入适配自定义配方；26.1 配方书改 RecipeDisplayEntry 暂停用
-// 暂不挂 @Mixin 保留同名空类占位 避免指向已变化的目标方法或字段
+// 2026-12-19 26.1 已无 GhostRecipe 幽灵格由 GhostSlots 绘制 旧版给材料格画的是配方自带的堆叠数量
+// 现在配料模板数量固定为 1 且配方格式不再保存单格数量 旧的数量角标无法原样恢复 保留空类占位
 public class GhostRecipeMixin {
 }

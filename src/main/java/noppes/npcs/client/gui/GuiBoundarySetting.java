@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 

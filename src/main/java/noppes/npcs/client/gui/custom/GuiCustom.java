@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.custom;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -83,7 +82,6 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       if (!hoverText.isEmpty() && subgui == null) {
          GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX - getGuiLeft(), mouseY - getGuiTop());
       }
-      LegacyRenderCompat.noop();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (subgui == null) { renderTooltip(graphics, mouseX, mouseY); }
       matrixStack.popMatrix();
@@ -92,7 +90,6 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
          matrixStack.translate(0.0F, 0.0F);
          subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          matrixStack.popMatrix();
-         LegacyRenderCompat.noop();
       }
    }
 

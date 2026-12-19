@@ -193,20 +193,21 @@ public final class RecipeBookServerCompat {
         if (state == null) { return; }
 
         ServerRecipeBook book = player.getRecipeBook();
-        for (ResourceKey<Recipe<?>> key : state.keys) { book.add(key); }
         SentState previous = SENT.get(player.getUUID());
-        if (previous != null && previous.keys.equals(state.keys)) {
-            Set<RecipeDisplayId> currentIds = new HashSet<>();
-            for (CustomDisplay display : state.displays) { currentIds.add(display.entry.id()); }
-            if (previous.displayIds.equals(currentIds)) { return; }
+        if (previous != null) {
+            for (ResourceKey<Recipe<?>> oldKey : previous.keys) {
+                if (!state.keys.contains(oldKey)) { book.remove(oldKey); }
+            }
         }
-
+        for (ResourceKey<Recipe<?>> key : state.keys) { book.add(key); }
         Set<RecipeDisplayId> desiredIds = new HashSet<>();
         List<ClientboundRecipeBookAddPacket.Entry> additions = new ArrayList<>(state.displays.size());
         for (CustomDisplay display : state.displays) {
             desiredIds.add(display.entry.id());
             additions.add(new ClientboundRecipeBookAddPacket.Entry(display.entry, false, display.recipe.isKnown()));
         }
+        // 同一展示编号的配方结果或材料改了也要重发 客户端按编号覆盖旧条目
+        if (previous != null && previous.keys.equals(state.keys) && previous.entries.equals(additions)) { return; }
         if (previous != null) {
             List<RecipeDisplayId> removals = new ArrayList<>();
             for (RecipeDisplayId id : previous.displayIds) {
@@ -215,7 +216,7 @@ public final class RecipeBookServerCompat {
             if (!removals.isEmpty()) { player.connection.send(new ClientboundRecipeBookRemovePacket(removals)); }
         }
         if (!additions.isEmpty()) { player.connection.send(new ClientboundRecipeBookAddPacket(additions, false)); }
-        SENT.put(player.getUUID(), new SentState(Set.copyOf(state.keys), Set.copyOf(desiredIds)));
+        SENT.put(player.getUUID(), new SentState(Set.copyOf(state.keys), List.copyOf(additions), Set.copyOf(desiredIds)));
     }
 
     @SubscribeEvent
@@ -277,5 +278,6 @@ public final class RecipeBookServerCompat {
 
     private record CustomDisplay(RecipeDisplayEntry entry, RecipeCarpentry recipe) {}
 
-    private record SentState(Set<ResourceKey<Recipe<?>>> keys, Set<RecipeDisplayId> displayIds) {}
+    private record SentState(Set<ResourceKey<Recipe<?>>> keys, List<ClientboundRecipeBookAddPacket.Entry> entries,
+                             Set<RecipeDisplayId> displayIds) {}
 }

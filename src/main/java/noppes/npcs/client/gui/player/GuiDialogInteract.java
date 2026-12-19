@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -370,11 +370,9 @@ public class GuiDialogInteract
                  guiSettings.getNpcScale(), guiSettings.getType() == 2 || (guiSettings.getType() == 1 && !guiSettings.npcInLeft) ? 40 : -40,
                  -15, dialog.showWheel ? 0 : 3);
       }
-      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
       // Dialog text lines
-      LegacyRenderCompat.noop();
       matrixStack.pushMatrix();
       matrixStack.translate(0.0F, 0.5F);
       int time = 1 + (int) ((System.currentTimeMillis() - startTime) / (1000L / CustomNpcs.DialogShowFitsSpeed));
@@ -382,7 +380,6 @@ public class GuiDialogInteract
       showOptions = true;
       matrixStack.pushMatrix();
       graphics.enableScissor(guiLeft, 0, width - 13, dialogHeight - 3);
-      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       for (TextBlockClient textBlock : new ArrayList<>(lines)) {
          int left = ClientProxy.Font.width(textBlock.getName() + ": ");
          if (l >= lineStart) { drawString(graphics, textBlock.getName() + ": ", 0, textBlock.color, l); }
@@ -429,8 +426,6 @@ public class GuiDialogInteract
                   s += 1;
                }
                matrixStack.pushMatrix();
-               LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-               LegacyRenderCompat.noop();
                matrixStack.translate(dt.left, pH);
                float sc = (Math.max(dt.uS, dt.vS)) / 256.0f;
                matrixStack.scale(sc / 2.0f, sc / 2.0f);
@@ -724,11 +719,10 @@ public class GuiDialogInteract
                   matrixStack.pushMatrix();
                   matrixStack.translate(guiLeft + 0.5f + addX, dialogHeight + i * fontHeight + 1.0f);
                   int color = !tOpt.isEnable ? 0x808080 : option.optionColor;
-                  LegacyRenderCompat.noop((float) (color >> 16 & 255) / 255.0F, (float) (color >> 8 & 255) / 255.0F, (float) (color & 255) / 255.0F, 1.0F);
+                  int tint = GuiLegacyCompat.color((float) (color >> 16 & 255) / 255.0F, (float) (color >> 8 & 255) / 255.0F, (float) (color & 255) / 255.0F, 1.0F);
                   float s = 11.0f / 256.0f;
                   matrixStack.scale(s, s);
-                  graphics.blit(RenderPipelines.GUI_TEXTURED, icons.get(iconId), 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-                  LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, icons.get(iconId), 0, 0, (float)(0), (float)(0), 256, 256, 256, 256, tint);
                   matrixStack.popMatrix();
                }
             }
@@ -769,10 +763,8 @@ public class GuiDialogInteract
    protected void drawWheel(GuiGraphicsExtractor graphics) {
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop();
       int center = guiSettings.dialogWidth / 2;
       matrixStack.translate(guiLeft + center, guiTop + dialogHeight + 14);
-      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
 
       // background
       graphics.blit(RenderPipelines.GUI_TEXTURED, wheel, 0, 0, (float)(0), (float)(0), 63, 40, 256, 256);

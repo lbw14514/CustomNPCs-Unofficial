@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.player.moderngui;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -118,9 +117,7 @@ public class GuiDialogModern
             if ((double)mouseX >= 723.0 * wScale && (double)mouseX <= 946.0 * wScale && (double)mouseY >= (double)optionHeight * wScale && (double)mouseY <= (double)(optionHeight + 13) * wScale) {
                 selected = i;
             }
-            LegacyRenderCompat.noop();
             graphics.blit(RenderPipelines.GUI_TEXTURED, DECOMPOSED, 723, optionHeight, 0.0f, i == selected ? (float)optionBackHeight : 0.0f, 223, optionBackHeight, 256, (int)(256.0f * (float)optionBackHeight / 13.0f));
-            LegacyRenderCompat.noop();
             if (getQuestByOptionId(optionNum) != null) {
                 graphics.text(font, "!", 727, optionHeight + 3, 7792731);
             } else {

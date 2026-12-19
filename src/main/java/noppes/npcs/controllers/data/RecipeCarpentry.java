@@ -361,14 +361,11 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    public IItemStack[][] getRecipe() {
       IItemStack[][] array = new IItemStack[ingredients.size()][];
       for (int i = 0; i < ingredients.size(); i++) {
-         if (noppes.npcs.util.Util.getIngredientItems(ingredients.get(i)).length > 0) {
-            ItemStack[] items = noppes.npcs.util.Util.getIngredientItems(ingredients.get(i));
-            array[i] = new IItemStack[items.length];
-            for (int j = 0; j < items.length; j++) {
-               array[i][j] = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(items[j]);
-            }
+         ItemStack[] items = ingredientItems(ingredients.get(i));
+         array[i] = new IItemStack[items.length];
+         for (int j = 0; j < items.length; j++) {
+            array[i][j] = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(items[j]);
          }
-         else { array[i] = new IItemStack[0]; }
       }
       return array;
    }
@@ -401,10 +398,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    @Override
    public boolean isRecipeItemsEmpty() {
       for (Ingredient ingredient : ingredients) {
-         if (ingredient == null) { continue; }
-         for (ItemStack stack : noppes.npcs.util.Util.getIngredientItems(ingredient)) {
-            if (!stack.isEmpty()) { return false; }
-         }
+         if (ingredientItems(ingredient).length > 0) { return false; }
       }
       return true;
    }
@@ -498,10 +492,16 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    @Override
    public void setResult(IItemStack newResult) {
       ItemStack resultIn = newResult == null ? ItemStack.EMPTY : newResult.getMCItemStack();
-      if (!NoppesUtilPlayer.compareItems(result, resultIn, ignoreDamage, ignoreNBT) && CustomNpcs.Server != null) {
+      if (!sameResult(result, resultIn) && CustomNpcs.Server != null) {
          result = resultIn;
          RecipeController.getInstance().updateToAll();
       }
+   }
+
+   // 旧比较只看 CUSTOM_DATA 会漏掉附魔和自定义名结果变更 这里按配方忽略选项比较完整组件
+   private boolean sameResult(ItemStack left, ItemStack right) {
+      if (left.isEmpty() || right.isEmpty()) { return left.isEmpty() && right.isEmpty(); }
+      return left.getCount() == right.getCount() && templateMatches(left, right);
    }
 
    public CompoundTag saveTo() {
@@ -510,7 +510,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       compound.putString("Group", group);
       compound.putInt("Width", width);
       compound.putInt("Height", height);
-      compound.put("Materials", NBTTags.nbtIngredientList(ingredients));
+      compound.put("Materials", saveIngredientList(ingredients));
       compound.put("Item", StackNbt.save(result));
       compound.put("Availability", availability.save(new CompoundTag()));
       compound.putBoolean("IgnoreDamage", ignoreDamage);
@@ -559,6 +559,43 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
       return EMPTY_INGREDIENT;
    }
 
+   // 26.1 原版 Ingredient.items 只有物品 Holder 会丢掉组件模板 这里还原带组件的候选堆用于显示与落盘
+   private static ItemStack[] ingredientItems(@Nullable Ingredient ingredient) {
+      if (ingredient == null || ingredient.isEmpty()) { return new ItemStack[0]; }
+      ICustomIngredient custom = ingredient.getCustomIngredient();
+      if (custom instanceof CompoundIngredient compound) {
+         List<ItemStack> stacks = new ArrayList<>();
+         for (Ingredient child : compound.children()) {
+            Collections.addAll(stacks, ingredientItems(child));
+         }
+         return stacks.toArray(ItemStack[]::new);
+      }
+      if (custom instanceof DataComponentIngredient data) {
+         List<ItemStack> stacks = new ArrayList<>();
+         for (Holder<Item> holder : data.itemSet()) {
+            ItemStack stack = new ItemStackTemplate(holder, 1, data.components()).create();
+            if (!stack.isEmpty()) { stacks.add(stack); }
+         }
+         return stacks.toArray(ItemStack[]::new);
+      }
+      return ingredient.items().map(holder -> new ItemStack(holder.value())).toArray(ItemStack[]::new);
+   }
+
+   private static ListTag saveIngredientList(@Nullable NonNullList<Ingredient> list) {
+      ListTag nbtList = new ListTag();
+      if (list == null) { return nbtList; }
+      for (int slot = 0; slot < list.size(); slot++) {
+         Ingredient ingredient = list.get(slot);
+         CompoundTag compound = new CompoundTag();
+         compound.putByte("Slot", (byte) slot);
+         ListTag itemList = new ListTag();
+         for (ItemStack stack : ingredientItems(ingredient)) { itemList.add(StackNbt.save(stack)); }
+         compound.put("Ingredients", itemList);
+         nbtList.add(compound);
+      }
+      return nbtList;
+   }
+
    // 与 NBTTags.getIngredientList 同格式，只是空配料走占位而不是 Util.ingredientOf
    private static NonNullList<Ingredient> readIngredientList(ListTag tagList) {
       NonNullList<Ingredient> list = NonNullList.create();
@@ -572,7 +609,9 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
             ingredient = ingredientOf(ings);
          }
          else { ingredient = ingredientOf(StackNbt.load(compound)); }
-         list.add(compound.getByteOr("Slot", (byte) 0) & 0xFF, ingredient);
+         int slot = compound.getByteOr("Slot", (byte) 0) & 0xFF;
+         while (list.size() <= slot) { list.add(EMPTY_INGREDIENT); }
+         list.set(slot, ingredient);
       }
       return list;
    }
@@ -586,8 +625,10 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
             int v = j - y;
             Ingredient ingredient = EMPTY_INGREDIENT;
             if (u >= 0 && v >= 0 && u < width && v < height) {
-               if (isRevers) { ingredient = ingredients.get(width - u - 1 + v * width); }
-               else { ingredient = ingredients.get(u + v * width); }
+               int ingredientIndex = isRevers ? width - u - 1 + v * width : u + v * width;
+               if (ingredientIndex >= 0 && ingredientIndex < ingredients.size() && ingredients.get(ingredientIndex) != null) {
+                  ingredient = ingredients.get(ingredientIndex);
+               }
             }
             ItemStack stackInGrid = inventoryCrafting.getItem(i + j * inventoryCrafting.width());
             if (ingredient != null && !ingredient.isEmpty()) {
@@ -628,12 +669,12 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          if (isShaped) {
             if (x < width && y < height) {
                int ingredient = x + y * width;
-               if (ingredient < ingredients.size()) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ingredients.get(ingredient))); }
+               if (ingredient < ingredients.size()) { wrapper.ingredients.put(slotId, ingredientItems(ingredients.get(ingredient))); }
                else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }
             else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
          } else {
-            if (slotId < ingredients.size()) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ingredients.get(slotId))); }
+            if (slotId < ingredients.size()) { wrapper.ingredients.put(slotId, ingredientItems(ingredients.get(slotId))); }
             else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
          }
       }
@@ -644,14 +685,15 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    public void setItems(IItemStack[][] items) {
       if (CustomNpcs.Server != null && items != null && items.length > 0) {
          Map<Integer, List<IItemStack>> mapItems = new HashMap<>();
-         for (int slotId = 0; slotId < items.length && (!isShaped || slotId < width * height); slotId++) {
-            mapItems.put(slotId, new ArrayList<>());
-            for (IItemStack stack : items[slotId]) {
-               if (stack != null && stack.isEmpty()) { mapItems.get(slotId).add(stack); }
+         int limit = isShaped && width * height > 0 ? Math.min(items.length, width * height) : items.length;
+         for (int slotId = 0; slotId < limit; slotId++) {
+            List<IItemStack> stacks = new ArrayList<>();
+            if (items[slotId] != null) {
+               for (IItemStack stack : items[slotId]) {
+                  if (stack != null && !stack.isEmpty()) { stacks.add(stack); }
+               }
             }
-            if (items[slotId].length > 0 && mapItems.get(slotId).isEmpty()) {
-               mapItems.get(slotId).add(ItemStackWrapper.AIR);
-            }
+            mapItems.put(slotId, stacks);
          }
          setItems(mapItems);
       }
@@ -659,28 +701,33 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
 
    @Override
    public void setItems(Map<Integer, List<IItemStack>> mapItems) {
-      if (CustomNpcs.Server != null) {
+      if (CustomNpcs.Server != null && mapItems != null) {
+         NonNullList<Ingredient> updated = NonNullList.create();
          if (isShaped) {
             int size = width * height;
             for (int slotId = 0; slotId < size; slotId++) {
-               if (!mapItems.containsKey(slotId)) {
-                  mapItems.put(slotId, new ArrayList<>());
-                  mapItems.get(slotId).add(ItemStackWrapper.AIR);
-               }
+               updated.add(ingredientOf(toItemStacks(mapItems.get(slotId))));
             }
-            for (int slotId : new ArrayList<>(mapItems.keySet())) {
-               if (slotId > size) { mapItems.remove(slotId); }
+         } else {
+            for (Map.Entry<Integer, List<IItemStack>> entry : new TreeMap<>(mapItems).entrySet()) {
+               ItemStack[] stacks = toItemStacks(entry.getValue());
+               if (stacks.length > 0) { updated.add(ingredientOf(stacks)); }
             }
          }
-         ingredients = NonNullList.create();
-         for (List<IItemStack> list : new ArrayList<>(mapItems.values())) {
-            ItemStack[] items = new ItemStack[list.size()];
-            int i = 0;
-            for (IItemStack iStack : list) { items[i++] = iStack.getMCItemStack(); }
-            ingredients.add(ingredientOf(items));
-         }
+         ingredients = updated;
          RecipeController.getInstance().updateToAll();
       }
+   }
+
+   private static ItemStack[] toItemStacks(@Nullable List<IItemStack> list) {
+      if (list == null) { return new ItemStack[0]; }
+      List<ItemStack> stacks = new ArrayList<>();
+      for (IItemStack stack : list) {
+         if (stack == null || stack.isEmpty()) { continue; }
+         ItemStack mc = stack.getMCItemStack();
+         if (!mc.isEmpty()) { stacks.add(mc); }
+      }
+      return stacks.toArray(ItemStack[]::new);
    }
 
    public void setGroup(String newGroup) {
@@ -742,7 +789,8 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          int height = buf.readVarInt(); // height
          String group = buf.readUtf(); // group
          NonNullList<Ingredient> ingredients = NonNullList.create();
-         for (int i = 0; i < width * height; i++) { // ingredients，空槽位按可空配料编解码
+         int ingredientCount = buf.readVarInt(); // 无形状配方的宽高乘积不等于材料格数 单独传实际长度
+         for (int i = 0; i < ingredientCount; i++) { // ingredients，空槽位按可空配料编解码
             ingredients.add(Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.decode(buf).orElse(EMPTY_INGREDIENT));
          }
          ItemStack itemstack = noppes.npcs.util.PacketBufUtil.readItem(buf); // result
@@ -764,6 +812,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
          buf.writeVarInt(npcRecipe.width); // width
          buf.writeVarInt(npcRecipe.height); // height
          buf.writeUtf(npcRecipe.group); // group
+         buf.writeVarInt(npcRecipe.getIngredients().size()); // 实际材料格数
          for (Ingredient ingredient : npcRecipe.getIngredients()) { // ingredients
             Optional<Ingredient> optionalIngredient = ingredient.isEmpty() ? Optional.empty() : Optional.of(ingredient);
             Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.encode(buf, optionalIngredient);

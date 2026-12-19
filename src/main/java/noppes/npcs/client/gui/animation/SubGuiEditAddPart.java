@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.animation;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -279,7 +278,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             if (addPart.location != null) {
                 float scale = 84.0f / 256.0f;
                 matrixStack.pushMatrix();
-                LegacyRenderCompat.noop();
                 matrixStack.scale(scale, scale);
                 try { GuiNpcUtil.drawTexturedModalRect(graphics, addPart.location, 0, 0, 256, 256, 256); }
                 catch (Exception ignored) { }
@@ -318,7 +316,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
                     graphics.verticalLine(u3 + 1, v0, v2, color);
                     graphics.verticalLine(u4 + 1, v0, v2, color);
                 }
-                LegacyRenderCompat.noop();
                 matrixStack.popMatrix();
             }
             matrixStack.popMatrix();
@@ -368,7 +365,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         // draw model
         matrixStack.pushMatrix();
         postRender(matrixStack);
-        LegacyRenderCompat.noop();
         if (onlyPart) { // new part
             if (partRender != null) {
                 matrixStack.translate(-35.0f, -90.0f);
@@ -393,9 +389,6 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
     private void postRender(org.joml.Matrix3x2fStack matrixStack) {
         matrixStack.translate(workU + workS / 2.0f, workV + workS / 2.0f); // center
         matrixStack.translate(dispPos[0], dispPos[1]);
-        noppes.npcs.util.LegacyRenderCompat.noop();
-        noppes.npcs.util.LegacyRenderCompat.noop();
-        noppes.npcs.util.LegacyRenderCompat.noop();
         matrixStack.scale(dispScale, dispScale);
         matrixStack.translate(0.0f, 25.0f);
     }

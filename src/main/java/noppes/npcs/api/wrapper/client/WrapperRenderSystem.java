@@ -1,6 +1,5 @@
 package noppes.npcs.api.wrapper.client;
 
-import com.mojang.blaze3d.pipeline.ColorTargetState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -18,6 +17,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.api.client.IRenderSystem;
 import noppes.npcs.api.entity.IEntity;
+import noppes.npcs.client.compat.ScriptGuiRenderCompat;
 import noppes.npcs.shared.client.gui.components.custom.CustomGuiEntityDisplay;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
 import noppes.npcs.client.renderer.obj.ParameterizedModel;
@@ -33,12 +33,8 @@ import java.util.Map;
 @OnlyIn(Dist.CLIENT)
 public class WrapperRenderSystem implements IRenderSystem {
 
-    // 26.1 的 GUI 管线在提交时就固定混合状态 关闭混合要换无混合管线
-    private static final RenderPipeline FILL_NO_BLEND = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
-            .withLocation(Identifier.fromNamespaceAndPath("customnpcs", "pipeline/script_gui_opaque"))
-            .withColorTargetState(ColorTargetState.DEFAULT)
-            .build();
     private final Minecraft minecraft;
+    private final ScriptGuiRenderCompat scriptRender;
 
     // GUI 延迟渲染不再有全局着色器颜色和混合开关 这里按脚本调用记录状态再写进每个图元
     private float colorRed = 1.0F;
@@ -53,7 +49,10 @@ public class WrapperRenderSystem implements IRenderSystem {
     private Matrix3x2f poseBase;
     private final Deque<Matrix4f> scriptPoses = new ArrayDeque<>();
 
-    public WrapperRenderSystem(Minecraft mc) { this.minecraft = mc; }
+    public WrapperRenderSystem(Minecraft mc) {
+        this.minecraft = mc;
+        this.scriptRender = new ScriptGuiRenderCompat(mc);
+    }
 
     @Override
     public void enableBlend() { blend = true; }
@@ -122,28 +121,36 @@ public class WrapperRenderSystem implements IRenderSystem {
     @Override
     public void drawString(GuiGraphicsExtractor graphics, String text, float x, float y, int color, boolean dropShadow) {
         if (text == null || text.isEmpty()) { return; }
+        scriptRender.sealObj(graphics);
         // 旧版 x/y 就是按 int 像素绘制 这里不改变字体基线对齐
-        graphics.text(minecraft.font, text, (int)x, (int)y, modulateColor(color), dropShadow);
+        if (blend) {
+            graphics.text(minecraft.font, text, (int)x, (int)y, modulateColor(color), dropShadow);
+        } else {
+            scriptRender.drawText(graphics, minecraft.font, text, (int)x, (int)y, modulateColor(color), dropShadow);
+        }
     }
 
     @Override
     public void draw(GuiGraphicsExtractor graphics, int left, int top, int width, int height, int color) {
-        graphics.fill(blend ? RenderPipelines.GUI : FILL_NO_BLEND, left, top, left + width, top + height, modulateColor(color));
+        scriptRender.sealObj(graphics);
+        graphics.fill(blend ? RenderPipelines.GUI : ScriptGuiRenderCompat.noBlendFill(), left, top, left + width, top + height, modulateColor(color));
     }
 
     @Override
     public void draw(GuiGraphicsExtractor graphics, int left, int top, int width, int height, float red, float green, float blue, float alpha) {
         if (alpha <= 0.0f) { return; } else if (alpha > 1.0f) { alpha = 1.0f; }
+        scriptRender.sealObj(graphics);
         if (red < 0.0f) { red = 0.0f; } else if (red > 1.0f) { red = 1.0f; }
         if (green < 0.0f) { green = 0.0f; } else if (green > 1.0f) { green = 1.0f; }
         if (blue < 0.0f) { blue = 0.0f; } else if (blue > 1.0f) { blue = 1.0f; }
         int color = Mth.ceil(red * 255.0F) | Mth.ceil(green * 255.0F) << 8 | Mth.ceil(blue * 255.0F) << 16 | Mth.ceil(alpha * 255.0F) << 24;
-        graphics.fill(blend ? RenderPipelines.GUI : FILL_NO_BLEND, left, top, left + width, top + height, modulateColor(color));
+        graphics.fill(blend ? RenderPipelines.GUI : ScriptGuiRenderCompat.noBlendFill(), left, top, left + width, top + height, modulateColor(color));
     }
 
     @Override
     public void drawTexture(GuiGraphicsExtractor graphics, String Identifier, float x, float y, int u, int v, float width, float height, boolean revers) {
         if (Identifier == null || Identifier.isEmpty() || width == 0.0F || height == 0.0F) { return; }
+        scriptRender.sealObj(graphics);
         ensureScriptPose(graphics);
         net.minecraft.resources.Identifier location = net.minecraft.resources.Identifier.parse(Identifier);
         float u0 = (revers ? u + width : u) / 256.0F;
@@ -167,6 +174,7 @@ public class WrapperRenderSystem implements IRenderSystem {
         if (entity instanceof Entity) { e = entity; }
         if (entity instanceof IEntity<?> iEntity) { e = iEntity.getMCEntity(); }
         if (e == null) { return; }
+        scriptRender.sealObj(graphics);
         CustomGuiEntityDisplay.drawEntity(graphics, e, 0, 0, scale, yaw, pitch,
                 (int) minecraft.mouseHandler.xpos(), (int) minecraft.mouseHandler.ypos(),
                 x, y, followCursor, true);
@@ -178,7 +186,8 @@ public class WrapperRenderSystem implements IRenderSystem {
         ensureScriptPose(graphics);
         Matrix4f transform = guiBaseMatrix(graphics).mul(scriptPoses.peek());
         ParameterizedModel model = ModelBuffer.getParameterizedModel(net.minecraft.resources.Identifier.parse(Identifier), visibleMeshes, materialTextures, false, 0);
-        ModelBuffer.submitGui(graphics, model, transform,
+        // 不再直接提交 交给排序缓冲按整帧收集 同贴图同管线的所有模型四元组统一按视深排序后一次提交
+        scriptRender.submitObj(graphics, model, transform,
                 ValueUtil.correctInt(lightMap, 0, LightCoordsUtil.FULL_BRIGHT),
                 ValueUtil.correctInt(overlay, 0, OverlayTexture.NO_OVERLAY),
                 modulateColor(0xFFFFFFFF), blend);

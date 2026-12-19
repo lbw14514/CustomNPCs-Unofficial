@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.questtypes;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -67,8 +66,6 @@ public class SubGuiNpcQuestTypeManual
          int v = guiTop;
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(0, background);
          graphics.blit(RenderPipelines.GUI_TEXTURED, background, u, v, (float)(252), (float)(0), 4, imageHeight, 256, 256);
          matrixStack.popMatrix();
       }

@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -67,8 +66,6 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
 // 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-      LegacyRenderCompat.noop();
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
       graphics.horizontalLine(guiLeft + 4, guiLeft + 170, guiTop + 13, CustomNpcResourceListener.DefaultTextColor | 0xFF000000);
       drawQuestText(graphics);
@@ -81,7 +78,6 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
             matrixStack.pushMatrix();
             matrixStack.translate(guiLeft + 6, guiTop + imageHeight - 20);
             if (isMouseHover(mouseX, mouseY, guiLeft + 6, guiTop + imageHeight - 20, 18, 10)) { hover = 0; }
-            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bookGuiTextures, 0, 0, (float)(hover == 0 ? 26 : 3), (float)(207), 18, 10, 256, 256);
             matrixStack.popMatrix();
          }
@@ -89,7 +85,6 @@ public class GuiQuestCompletion extends GuiNPCInterface implements ITopButtonLis
             matrixStack.pushMatrix();
             matrixStack.translate(guiLeft + imageWidth - 24, guiTop + imageHeight - 20);
             if (isMouseHover(mouseX, mouseY, guiLeft + imageWidth - 24, guiTop + imageHeight - 20, 18, 10)) { hover = 1; }
-            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             graphics.blit(RenderPipelines.GUI_TEXTURED, bookGuiTextures, 0, 0, (float)(hover == 1 ? 26 : 3), (float)(194), 18, 10, 256, 256);
             matrixStack.popMatrix();
          }

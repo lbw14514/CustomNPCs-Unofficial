@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -186,7 +186,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    @Override
    public void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       super.renderBg(graphics, partialTicks, mouseX, mouseY);
-      LegacyRenderCompat.noop();
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       int w;
       int h = (250 - scrollHeight) / 2;
@@ -283,9 +282,8 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
                s = (int) (96.0d * f1);
                f0 = 1.0f - f1;
             }
-            LegacyRenderCompat.noop(f0, 1.0f, 0.0f, 1.0f);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, INV, imageWidth - 2 - s, imageHeight - 142, (float)(198 - s), (float)(118), s, 24, 256, 256);
-            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
+            int tint = GuiLegacyCompat.color(f0, 1.0f, 0.0f, 1.0f);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, INV, imageWidth - 2 - s, imageHeight - 142, (float)(198 - s), (float)(118), s, 24, 256, 256, tint);
          }
          String lv = "enchantment.level." + (md.level + 1);
          if (!Component.translatable(lv).getString().equals(lv)) { lv = Component.translatable(lv).getString(); }
@@ -384,7 +382,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          graphics.disableScissor();
          matrixStack.popMatrix();
       }
-      LegacyRenderCompat.noop();
       if (scrollMaxY != 0) {
          float f0 = (float) -scrollY / (float) scrollMaxY * (float) (imageHeight - 81);
          matrixStack.pushMatrix();
@@ -880,7 +877,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 @Override
   public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
-         LegacyRenderCompat.noop();
          GuiNPCTrader parent = (GuiNPCTrader) listener;
          int y = getY() + parent.scrollY;
          isHovered = mouseY > 14 && mouseY < parent.imageHeight - 47 && mouseX >= getX() && mouseY >= y && mouseX < getX() + width && mouseY < y + height;
@@ -962,9 +958,9 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          }
          if (renderStack != null && !renderStack.isEmpty()) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, ICONS, x + 6, y + 2, (float)(0), (float)(getState(true) * 24), 24, 24, 256, 256);
-            if (!inTrade) { LegacyRenderCompat.noop(0.4F, 0.4F, 0.4F, 1.0F); }
             GuiBasic.renderStackInGUI(graphics, renderStack, x + 10, y + 6, 0.0f, 1.0f, null);
-            if (!inTrade) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F); }
+            // 26.1 物品状态不受全局着色器染色 用同面积半透明黑遮罩还原禁售灰态
+            if (!inTrade) { graphics.fill(x + 10, y + 6, x + 26, y + 22, 0x99000000); }
             if (isHovered && isMouseHover(mouseX, mouseY, x + 6, y + parent.scrollY + 3, 22, 22)) {
                hoverText.clear();
                hoverText.addAll(renderStack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(mc.player.level()), mc.player, mc.options.advancedItemTooltips ? TooltipFlag.ADVANCED : TooltipFlag.NORMAL));
@@ -1180,7 +1176,6 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          int wr = width - 39 - wl;
 
          matrixStack.pushMatrix();
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          matrixStack.translate(getX(), getY());
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, 0, 0, (float)(0), (float)(txrY + stateL), 19, 20, 256, 256);
          graphics.blit(RenderPipelines.GUI_TEXTURED, BUTTONS, width - 20, 0, (float)(256 - 19), (float)(txrY + stateR), 19, 20, 256, 256);

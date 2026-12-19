@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.custom;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -55,7 +54,6 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       mouseY -= comps.y;
       matrixStack.pushMatrix();
       matrixStack.translate((float) comps.x, (float) comps.y);
-      LegacyRenderCompat.noop();
       if (canScroll()) {
          scrollbar.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          if (isScrolling) {
@@ -93,7 +91,6 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
       matrixStack.popMatrix();
-      LegacyRenderCompat.noop();
    }
 
    private void setScrollAmount(int amount) {

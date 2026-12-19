@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.global;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -44,7 +43,6 @@ public class SubGuiDataSend extends GuiNPCInterface implements ITextfieldListene
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft, guiTop);
         matrixStack.scale(bgScale, bgScale);
-        LegacyRenderCompat.noop(2.0F, 2.0F, 2.0F, 1.0F);
         graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 1, (float)(0), (float)(218), imageWidth, 4, 256, 256);
         matrixStack.popMatrix();
     }

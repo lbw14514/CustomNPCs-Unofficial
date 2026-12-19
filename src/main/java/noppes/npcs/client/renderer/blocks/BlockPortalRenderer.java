@@ -114,18 +114,18 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
         }
     }
 
-    // 自定义着色器读顶点透明度 原版末地管线顶点格式没有颜色位 setColor 会被静默忽略
+    // 旧模板顶点声明 Color/UV0/UV2 格式不包含的元素由 VertexConsumer 静默忽略
     public static void vertex(VertexConsumer consumer, Matrix4f matrix, float x, float y, float z,
                               float r, float g, float b, float a, int u, int v,
                               int light, int overlay) {
-        consumer.addVertex(matrix, x, y, z).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x, y, z).setColor(r, g, b, a).setUv(u, v).setUv2(light, overlay);
     }
 
     public static RenderType getRenderType(String name, Identifier sky, Identifier portal) {
         String key = name + "_" + sky + "_" + portal;
         return cash.computeIfAbsent(key, k -> {
             RenderPipeline pipeline = PortalShaderCompat.pipelineFor(name);
-            // 自定义管线要在启动时登记 没登记上时保留原版末地传送门管线配自定义贴图
+            // 正式管线在首次绘制时懒编译 单份旧着色器失败时保留原版末地传送门管线配自定义贴图
             if (pipeline == null) { pipeline = RenderPipelines.END_PORTAL; }
             return RenderType.create("custom_portal_" + name,
                     RenderSetup.builder(pipeline)

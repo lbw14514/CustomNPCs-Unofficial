@@ -2,8 +2,8 @@ package noppes.npcs.client;
 
 import noppes.npcs.util.NbtCompat;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.util.LightCoordsUtil;
@@ -82,6 +82,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent.Post;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent;
@@ -117,6 +118,8 @@ import noppes.npcs.client.gui.yellow_de.GuiYellowDialogEditor;
 import noppes.npcs.client.gui.yellow_de.data.UtilYDE;
 import noppes.npcs.client.model.animation.AnimationConfig;
 import noppes.npcs.client.renderer.MarkRenderer;
+import noppes.npcs.client.renderer.RecordedGeometry;
+import noppes.npcs.client.renderer.WorldOverlayRenderer;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
 import noppes.npcs.client.renderer.obj.ParameterizedModel;
 import noppes.npcs.client.util.CrashesData;
@@ -219,8 +222,8 @@ public class ClientEventHandler {
 
     public static void clearSchemes() { schemes.clear(); }
 
-    public static void renderSchem(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, float partialTick, SchematicWrapper schem, int rotation, double x, double y, double z) {
-        // 2026-12-19 26.1 移除了 BlockRenderDispatcher/BakedModel 立即渲染 方块预览需按 SubmitNodeCollector 重写 先停用
+    public static void renderSchem(PoseStack matrixStack, MultiBufferSource bufferSource, SubmitNodeCollector collector, float partialTick, SchematicWrapper schem, int rotation, double x, double y, double z) {
+        WorldOverlayRenderer.renderSchem(matrixStack, bufferSource, collector, partialTick, schem, rotation, x, y, z);
     }
 
     public static void renderSphere(Matrix4f matrix, VertexConsumer consumer,
@@ -310,7 +313,7 @@ public class ClientEventHandler {
 
     public static void renderBlock(Level level, BlockState state, BlockPos pos, PoseStack matrixStack,
                                    MultiBufferSource buffer, int light, int overlay, float partialTick) {
-        // 26.1 方块模型要先提取 BlockModelRenderState 再交给 SubmitNodeCollector 提交 旧立即渲染入口已无调用方 保持停用
+        WorldOverlayRenderer.renderPreviewBlock(level, state, pos, matrixStack, buffer, null, light, overlay);
     }
 
     private static EntityNPCInterface getClosestNPC(double[] p, List<EntityNPCInterface> ents, QuestData qData) {
@@ -366,81 +369,10 @@ public class ClientEventHandler {
                 (int) (x - 50.0f), (int) (y - 70.0f), (int) (x + 50.0f), (int) (y + 40.0f));
     }
 
-    // DebugRenderer.renderFilledBox(PoseStack, MultiBufferSource, aabb, red, green, blue, alpha);
     public void renderFilledBox(VertexConsumer consumer, Matrix4f matrix4f, AABB aabb,
                                 boolean addFromInside, float red, float green, float blue, float alpha) {
-        float minX = (float) aabb.minX;
-        float minY = (float) aabb.minY;
-        float minZ = (float) aabb.minZ;
-        float maxX = (float) aabb.maxX;
-        float maxY = (float) aabb.maxY;
-        float maxZ = (float) aabb.maxZ;
-
-        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-        consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-
-        if (addFromInside) {
-            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, minY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, minX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, maxZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-            consumer.addVertex(matrix4f, maxX, maxY, minZ).setColor(red, green, blue, alpha);
-        }
+        WorldOverlayRenderer.renderFilledBox(consumer, matrix4f, aabb, addFromInside, red, green, blue, alpha);
     }
-
     @OnlyIn(Dist.CLIENT)
     public static void entityClientEvent(PlayerInteractEvent.EntityInteract event) {
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
@@ -461,7 +393,7 @@ public class ClientEventHandler {
 
     @SubscribeEvent
     public <T extends LivingEntity, S extends LivingEntityRenderState, M extends EntityModel<? super S>> void cnpcPostLivingEvent(Post<T, S, M> event) {
-        // 2026-12-19 26.1 RenderLivingEvent.Post 只带 RenderState 不再暴露实体和顶点缓冲 标记与聊天气泡需改为提取阶段挂状态后重写 先停用
+        // 26.1 RenderLivingEvent.Post 只带 RenderState 标记与聊天气泡已改在提取阶段写进渲染状态 这里只保留调试计时
         CustomNpcs.debugData.start("Players");
         CustomNpcs.debugData.end("Players");
     }
@@ -658,176 +590,9 @@ public class ClientEventHandler {
         mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) { return; }
         CustomNpcs.debugData.start(mc.player);
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
         Camera camera = mc.gameRenderer.getMainCamera();
-        float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        // in game
-        if (!ClientTickHandler.inGame) {
-            CustomNpcs.debugData.started = System.currentTimeMillis();
-            CustomNpcs.debugData.startedTicks = ClientTickHandler.ticks;
-            ClientTickHandler.inGame = true;
-            PlayerData data = PlayerData.get(mc.player);
-            data.player = mc.player;
-            data.name = mc.player.getName().getString();
-            data.uuid = mc.player.getUUID().toString();
-            miniMapLoaded = false;
-            updateMiniMaps(true);
-            YDEController.getInstance().getLevelData(ScriptController.getLevelKey());
-            EventHooks.onEvent(ScriptController.Instance.clientScripts, EnumScriptType.LOGIN, new PlayerEvent.LoginEvent(data.getIPlayer()));
-            CustomNpcsLangPack.check();
-            LogWriter.debug("Client Player: Start game");
-        }
+        ensureInGame();
         if (event instanceof RenderLevelStageEvent.AfterTranslucentBlocks) {
-            // Schematics builder blocks
-            if (!schemes.isEmpty()) {
-                for (TileBuilder tile : new ArrayList<>(schemes)) {
-                    if (tile == null || !tile.hasLevel() ||
-                            !tile.hasSchematic() || !tile.getShow() ||
-                            !(Objects.requireNonNull(tile.getLevel()).getBlockEntity(tile.getBlockPos()) instanceof TileBuilder)) {
-                        schemes.remove(tile);
-                        continue;
-                    }
-                    SchematicWrapper wrapper = tile.getSchematic();
-                    if (tile.getBlockPos() != BlockPos.ZERO &&
-                            tile.getBlockPos().distSqr(mc.player.blockPosition()) <= 1000000.0D &&
-                            tile.getShow() &&
-                            mc.player.level() == tile.getLevel() &&
-                            wrapper != null) {
-                        renderSchem(event.getPoseStack(), bufferSource, partialTick, wrapper, tile.rotation,
-                                tile.getBlockPos().getX() - camera.position().x + 1.0f,
-                                tile.getBlockPos().getY() - camera.position().y + tile.yOffset,
-                                tile.getBlockPos().getZ() - camera.position().z + 1.0f);
-                    }
-                }
-            }
-            // Show builder data
-            BuilderData builder = ItemBuilder.getBuilder(mc.player.getMainHandItem(), mc.player);
-            if (builder != null && builder.getID() > -1) {
-                BlockPos pos = null;
-                if (builder.getType() == 4) { pos = BlockPos.ZERO; }
-                else if (mc.hitResult instanceof BlockHitResult blockHitResult && mc.hitResult.getType() == HitResult.Type.BLOCK) { pos = blockHitResult.getBlockPos(); }
-                if (pos != null) { renderZone(event.getPoseStack(), bufferSource, camera, builder, pos); }
-            }
-            // Show quest points
-            PlayerCompassData compassData = PlayerData.get(mc.player).compass;
-            if (CustomNpcs.TypeShowQuestCompass != 4 && compassData.getShowOfPlayer()) {
-                float red;
-                float green;
-                float blue;
-                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-                for (Quest quest : new ArrayList<>(QuestController.instance.quests.values())) {
-                    try {
-                        for (QuestObjective task : List.of(quest.questInterface.tasks)) {
-                            if (task != null && mc.player.level().dimension().identifier().equals(task.dimension) &&
-                                    Mth.sqrt((float) mc.player.distanceToSqr(task.pos.getCenter())) < 500.0) {
-                                int r = task.rangeCompass -1;
-                                AABB aabb = new AABB(-r, -r, -r, r, r, r);
-                                red = ARGB.red(task.colorCompass) / 255.0f;
-                                green = ARGB.green(task.colorCompass) / 255.0f;
-                                blue = ARGB.blue(task.colorCompass) / 255.0f;
-
-                                event.getPoseStack().pushPose();
-                                LegacyRenderCompat.noop();
-                                event.getPoseStack().translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
-                                event.getPoseStack().translate(-camera.position().x, -camera.position().y, -camera.position().z);
-                                noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), aabb,
-                                        red, green, blue, 0.75f);
-                                renderFilledBox(bufferSource.getBuffer(RenderTypes.debugFilledBox()),
-                                        event.getPoseStack().last().pose(),
-                                        aabb, true, red, green, blue, 0.15f);
-                                LegacyRenderCompat.noop();
-                                event.getPoseStack().popPose();
-                            }
-                        }
-                    }
-                    catch (Exception ignored) {}
-                }
-            }
-        }
-        if (event instanceof RenderLevelStageEvent.AfterTranslucentBlocks) { // 2026-12-19 26.1 没有 AFTER_TRIPWIRE_BLOCKS 阶段 并入半透明方块阶段
-            if (!schemes.isEmpty()) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F); }
-            // Show block tool hitboxes
-            ItemStack mainStack = mc.player.getMainHandItem();
-            ItemStack offStack = mc.player.getOffhandItem();
-            if (CustomNpcs.ShowHitboxWhenHoldTools && mainStack.getItem() instanceof INPCToolItem || offStack.getItem() instanceof INPCToolItem) {
-                AABB searchArea = new AABB(-5.0, -5.0, -5.0, 5.0, 5.0, 5.0).move(mc.player.blockPosition());
-                List<Entity> entities = new ArrayList<>(mc.level.getEntitiesOfClass(Entity.class, searchArea));
-                entities.remove(mc.player);
-                Entity highlightedEntity = null;
-                if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.ENTITY) { highlightedEntity = ((EntityHitResult) mc.hitResult).getEntity(); }
-                if (highlightedEntity != null && !entities.contains(highlightedEntity)) { entities.add(highlightedEntity); }
-                event.getPoseStack().pushPose();
-                LegacyRenderCompat.noop();
-                event.getPoseStack().translate(- camera.position().x, - camera.position().y, - camera.position().z);
-                for (Entity entity : entities) {
-                    AABB bounds = entity.getBoundingBox();
-                    float w = entity.getBbWidth() / 2;
-                    if (mc.player.distanceTo(entity) - w <= 5.0) {
-                        event.getPoseStack().pushPose();
-                        noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds,
-                                0.8f, 0.8f, 0.8f, 0.8f);
-                        if (entity.equals(highlightedEntity)) {
-                            noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), bounds.inflate(entity.getBbWidth() / 20.0),
-                                    0.8f, 0.3f, 0.6f, 1.0f);
-                        }
-                        if (entity instanceof EntityNPCInterface npc) {
-                            AnimationConfig anim = npc.animation.getAnimation();
-                            if (anim != null && anim.type == AnimationKind.ATTACKING) {
-                                List<AABB> hitBoxes = anim.getDamageHitboxes(npc, npc.animation.getAnimationCurrentFrameID());
-                                if (hitBoxes != null && !hitBoxes.isEmpty()) {
-                                    for (AABB hitBox : hitBoxes) {
-                                        noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()), hitBox,
-                                                1.0f, 0.0f, 0.0f, 0.5f);
-                                    }
-                                }
-                            }
-                        }
-                        event.getPoseStack().popPose();
-                    }
-                }
-                LegacyRenderCompat.noop();
-                event.getPoseStack().popPose();
-            }
-            // Show NPC moving path
-            if (mainStack.getItem() instanceof ItemNpcMovingPath || offStack.getItem() instanceof ItemNpcMovingPath) {
-                Entity entity = ItemNpcMovingPath.getNpc(mainStack.getItem() instanceof ItemNpcMovingPath ? mainStack : offStack, mc.level);
-                if (entity instanceof EntityCustomNpc npc) {
-                    renderNpcMovingPath(event.getPoseStack(), bufferSource, camera, npc);
-                }
-                else { movingPath.clear(); }
-            }
-            // Show rayTrace point
-            int id = -1;
-            if (mainStack.getItem() instanceof IItemBoundary) {
-                if (StackNbt.getTag(mainStack) != null && StackNbt.getTag(mainStack).contains("RegionID")) { id = StackNbt.getTag(mainStack).getIntOr("RegionID", 0); }
-                Zone3D reg = BorderController.getInstance().getRegion(id);
-                // choosing a central position to create a new region
-                if ((PlayerData.get(mc.player).overlay.isPressedShift() || reg == null) &&
-                        mc.hitResult instanceof BlockHitResult result && result.getType() != HitResult.Type.MISS) {
-                    final BlockPos pos = getPos(result);
-                    event.getPoseStack().pushPose();
-                    LegacyRenderCompat.noop();
-                    event.getPoseStack().translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
-                    event.getPoseStack().translate(-camera.position().x, -camera.position().y, -camera.position().z);
-                    event.getPoseStack().mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
-                    noppes.npcs.util.LegacyRenderCompat.noop(event.getPoseStack(), bufferSource.getBuffer(RenderTypes.lines()),
-                            new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d),
-                            1.0f, 0.50f, 1.0f, 1.0f);
-                    LegacyRenderCompat.noop();
-                    event.getPoseStack().popPose();
-                }
-            }
-            // Show Regions
-            LegacyRenderCompat.noop();
-            double dist = 250.0d;
-            for (Zone3D reg : BorderController.getInstance().getRegionsInWorld(mc.level.dimension().identifier())) {
-                if (mc.player.isCreative()) { dist = Math.max(250.0d, Math.max(Math.max(reg.getMaxX(), reg.getMaxY()), reg.getMaxZ()) * 2.0d); }
-                if (reg == null || !reg.dimension.equals(mc.level.dimension().identifier()) || reg.distanceTo(mc.player) > dist) { continue; }
-                if (mc.player.isCreative()) { renderRegion(event.getPoseStack(), bufferSource, camera, partialTick, reg, id); }
-                else if (reg.showInClient) { renderRegion(event.getPoseStack(), bufferSource, camera, reg, -1); }
-            }
-            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-            LegacyRenderCompat.noop();
             // minimaps
             if (mc.player.level().getGameTime() % 100 == 0 && secs != System.currentTimeMillis() / 1000) {
                 secs = System.currentTimeMillis() / 1000;
@@ -877,6 +642,171 @@ public class ClientEventHandler {
         CustomNpcs.debugData.end(mc.player);
     }
 
+    private void ensureInGame() {
+        // in game
+        if (!ClientTickHandler.inGame) {
+            CustomNpcs.debugData.started = System.currentTimeMillis();
+            CustomNpcs.debugData.startedTicks = ClientTickHandler.ticks;
+            ClientTickHandler.inGame = true;
+            PlayerData data = PlayerData.get(mc.player);
+            data.player = mc.player;
+            data.name = mc.player.getName().getString();
+            data.uuid = mc.player.getUUID().toString();
+            miniMapLoaded = false;
+            updateMiniMaps(true);
+            YDEController.getInstance().getLevelData(ScriptController.getLevelKey());
+            EventHooks.onEvent(ScriptController.Instance.clientScripts, EnumScriptType.LOGIN, new PlayerEvent.LoginEvent(data.getIPlayer()));
+            CustomNpcsLangPack.check();
+            LogWriter.debug("Client Player: Start game");
+        }
+    }
+
+    /** 26.1 世界叠加层必须在提交阶段写入 SubmitNodeCollector 渲染阶段只负责提交节点 */
+    @SubscribeEvent
+    public void cnpcSubmitCustomGeometry(SubmitCustomGeometryEvent event) {
+        mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) { return; }
+        CustomNpcs.debugData.start(mc.player);
+        ensureInGame();
+        PoseStack poseStack = event.getPoseStack();
+        SubmitNodeCollector collector = event.getSubmitNodeCollector();
+        RecordedGeometry geometry = new RecordedGeometry();
+        Camera camera = mc.gameRenderer.getMainCamera();
+        float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        // Schematics builder blocks
+        if (!schemes.isEmpty()) {
+            for (TileBuilder tile : new ArrayList<>(schemes)) {
+                if (tile == null || !tile.hasLevel() ||
+                        !tile.hasSchematic() || !tile.getShow() ||
+                        !(Objects.requireNonNull(tile.getLevel()).getBlockEntity(tile.getBlockPos()) instanceof TileBuilder)) {
+                    schemes.remove(tile);
+                    continue;
+                }
+                SchematicWrapper wrapper = tile.getSchematic();
+                if (tile.getBlockPos() != BlockPos.ZERO &&
+                        tile.getBlockPos().distSqr(mc.player.blockPosition()) <= 1000000.0D &&
+                        tile.getShow() &&
+                        mc.player.level() == tile.getLevel() &&
+                        wrapper != null) {
+                    renderSchem(poseStack, geometry, collector, partialTick, wrapper, tile.rotation,
+                            tile.getBlockPos().getX() - camera.position().x + 1.0f,
+                            tile.getBlockPos().getY() - camera.position().y + tile.yOffset,
+                            tile.getBlockPos().getZ() - camera.position().z + 1.0f);
+                }
+            }
+        }
+        // Show builder data
+        BuilderData builder = ItemBuilder.getBuilder(mc.player.getMainHandItem(), mc.player);
+        if (builder != null && builder.getID() > -1) {
+            BlockPos pos = null;
+            if (builder.getType() == 4) { pos = BlockPos.ZERO; }
+            else if (mc.hitResult instanceof BlockHitResult blockHitResult && mc.hitResult.getType() == HitResult.Type.BLOCK) { pos = blockHitResult.getBlockPos(); }
+            if (pos != null) { renderZone(poseStack, geometry, collector, camera, builder, pos); }
+        }
+        // Show quest points
+        PlayerCompassData compassData = PlayerData.get(mc.player).compass;
+        if (CustomNpcs.TypeShowQuestCompass != 4 && compassData.getShowOfPlayer()) {
+            for (Quest quest : new ArrayList<>(QuestController.instance.quests.values())) {
+                try {
+                    for (QuestObjective task : List.of(quest.questInterface.tasks)) {
+                        if (task != null && mc.player.level().dimension().identifier().equals(task.dimension) &&
+                                Mth.sqrt((float) mc.player.distanceToSqr(task.pos.getCenter())) < 500.0) {
+                            int r = task.rangeCompass - 1;
+                            AABB aabb = new AABB(-r, -r, -r, r, r, r);
+                            float red = ARGB.red(task.colorCompass) / 255.0f;
+                            float green = ARGB.green(task.colorCompass) / 255.0f;
+                            float blue = ARGB.blue(task.colorCompass) / 255.0f;
+                            poseStack.pushPose();
+                            poseStack.translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
+                            poseStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
+                            WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), aabb,
+                                    red, green, blue, 0.75f);
+                            WorldOverlayRenderer.renderFilledBox(geometry.getBuffer(RenderTypes.debugFilledBox()),
+                                    poseStack.last().pose(), aabb, true, red, green, blue, 0.15f);
+                            poseStack.popPose();
+                        }
+                    }
+                }
+                catch (Exception ignored) {}
+            }
+        }
+        ItemStack mainStack = mc.player.getMainHandItem();
+        ItemStack offStack = mc.player.getOffhandItem();
+        // Show block tool hitboxes
+        if (CustomNpcs.ShowHitboxWhenHoldTools && mainStack.getItem() instanceof INPCToolItem || offStack.getItem() instanceof INPCToolItem) {
+            AABB searchArea = new AABB(-5.0, -5.0, -5.0, 5.0, 5.0, 5.0).move(mc.player.blockPosition());
+            List<Entity> entities = new ArrayList<>(mc.level.getEntitiesOfClass(Entity.class, searchArea));
+            entities.remove(mc.player);
+            Entity highlightedEntity = null;
+            if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.ENTITY) { highlightedEntity = ((EntityHitResult) mc.hitResult).getEntity(); }
+            if (highlightedEntity != null && !entities.contains(highlightedEntity)) { entities.add(highlightedEntity); }
+            poseStack.pushPose();
+            poseStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
+            for (Entity entity : entities) {
+                AABB bounds = entity.getBoundingBox();
+                float w = entity.getBbWidth() / 2;
+                if (mc.player.distanceTo(entity) - w <= 5.0) {
+                    poseStack.pushPose();
+                    WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), bounds,
+                            0.8f, 0.8f, 0.8f, 0.8f);
+                    if (entity.equals(highlightedEntity)) {
+                        WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), bounds.inflate(entity.getBbWidth() / 20.0),
+                                0.8f, 0.3f, 0.6f, 1.0f);
+                    }
+                    if (entity instanceof EntityNPCInterface npc) {
+                        AnimationConfig anim = npc.animation.getAnimation();
+                        if (anim != null && anim.type == AnimationKind.ATTACKING) {
+                            List<AABB> hitBoxes = anim.getDamageHitboxes(npc, npc.animation.getAnimationCurrentFrameID());
+                            if (hitBoxes != null && !hitBoxes.isEmpty()) {
+                                for (AABB hitBox : hitBoxes) {
+                                    WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), hitBox,
+                                            1.0f, 0.0f, 0.0f, 0.5f);
+                                }
+                            }
+                        }
+                    }
+                    poseStack.popPose();
+                }
+            }
+            poseStack.popPose();
+        }
+        // Show NPC moving path
+        if (mainStack.getItem() instanceof ItemNpcMovingPath || offStack.getItem() instanceof ItemNpcMovingPath) {
+            Entity entity = ItemNpcMovingPath.getNpc(mainStack.getItem() instanceof ItemNpcMovingPath ? mainStack : offStack, mc.level);
+            if (entity instanceof EntityCustomNpc npc) {
+                renderNpcMovingPath(poseStack, geometry, camera, npc);
+            }
+            else { movingPath.clear(); }
+        }
+        // Show rayTrace point
+        int id = -1;
+        if (mainStack.getItem() instanceof IItemBoundary) {
+            if (StackNbt.getTag(mainStack) != null && StackNbt.getTag(mainStack).contains("RegionID")) { id = StackNbt.getTag(mainStack).getIntOr("RegionID", 0); }
+            Zone3D reg = BorderController.getInstance().getRegion(id);
+            // choosing a central position to create a new region
+            if ((PlayerData.get(mc.player).overlay.isPressedShift() || reg == null) &&
+                    mc.hitResult instanceof BlockHitResult result && result.getType() != HitResult.Type.MISS) {
+                final BlockPos pos = getPos(result);
+                poseStack.pushPose();
+                poseStack.translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
+                poseStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
+                poseStack.mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
+                WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(),
+                        new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d), 1.0f, 0.50f, 1.0f, 1.0f);
+                poseStack.popPose();
+            }
+        }
+        // Show Regions
+        double dist = 250.0d;
+        for (Zone3D reg : BorderController.getInstance().getRegionsInWorld(mc.level.dimension().identifier())) {
+            if (mc.player.isCreative()) { dist = Math.max(250.0d, Math.max(Math.max(reg.getMaxX(), reg.getMaxY()), reg.getMaxZ()) * 2.0d); }
+            if (reg == null || !reg.dimension.equals(mc.level.dimension().identifier()) || reg.distanceTo(mc.player) > dist) { continue; }
+            if (mc.player.isCreative()) { renderRegion(poseStack, geometry, camera, partialTick, reg, id); }
+            else if (reg.showInClient) { renderRegion(poseStack, geometry, camera, reg, -1); }
+        }
+        geometry.submit(collector);
+        CustomNpcs.debugData.end(mc.player);
+    }
     private void setRotation(Camera camera, float yaw, float pitch) {
         ICameraMixin ic = (ICameraMixin) camera;
         ic.setYRot(yaw);
@@ -923,7 +853,7 @@ public class ClientEventHandler {
         return new BlockPos(x, y, z);
     }
 
-    private void renderNpcMovingPath(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, EntityCustomNpc npc) {
+    private void renderNpcMovingPath(PoseStack matrixStack, MultiBufferSource bufferSource, Camera camera, EntityCustomNpc npc) {
         List<int[]> list = npc.ais.getMovingPath();
         if (list.size() < 2) { Packets.sendServerDelayed(new SPacketGetMovingPath(npc.getId()), npc, 5000); }
         if (list.isEmpty() || mc.level == null) {
@@ -1054,7 +984,7 @@ public class ClientEventHandler {
         matrixStack.pushPose();
         matrixStack.translate(npc.getX(), npc.getY(), npc.getZ());
         double w = npc.getBbWidth() / 2;
-        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, consumerLine,
+        WorldOverlayRenderer.lineBox(consumerLine, matrixStack.last().pose(),
                 new AABB(w * -1.0d, 0.0d, w * -1.0d, w, npc.getBbHeight(), w).move(dx, dy, dz), r, g, b, 1.0f);
         matrixStack.popPose();
         // Eyes + Head rotation
@@ -1380,16 +1310,16 @@ public class ClientEventHandler {
             matrixStack.pushPose();
             matrixStack.translate(pos[0] + dx + 0.5d, pos[1] + dy + 0.5d + yo, pos[2] + dz + 0.5d);
             double s = i == 0 ? 0.125d : 0.075d;
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, consumerLine, new AABB(-s, -s, -s, s, s, s), r, g, b, 1.0f);
+            WorldOverlayRenderer.lineBox(consumerLine, matrixStack.last().pose(), new AABB(-s, -s, -s, s, s, s), r, g, b, 1.0f);
             if (guiSelect == i) {
                 s *= 1.75d;
-                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, consumerLine, new AABB(-s, -s, -s, s, s, s), 0.0f, 1.0f, 1.0f, 0.8f);
+                WorldOverlayRenderer.lineBox(consumerLine, matrixStack.last().pose(), new AABB(-s, -s, -s, s, s, s), 0.0f, 1.0f, 1.0f, 0.8f);
             }
             matrixStack.popPose();
         }
     }
 
-    private void renderRegion(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, float partialTicks, Zone3D reg, int editID) {
+    private void renderRegion(PoseStack matrixStack, MultiBufferSource bufferSource, Camera camera, float partialTicks, Zone3D reg, int editID) {
         mc = Minecraft.getInstance();
         if (reg.size() == 0 || mc.player == null) { return; }
         double distMin = Double.MAX_VALUE;
@@ -1438,7 +1368,7 @@ public class ClientEventHandler {
             float blue = 255.0f - (float) (reg.color & 255) / 255.0f;
 
             matrixStack.pushPose();
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                     new AABB(nearestPoint.x + 0.35d, nt[0], nearestPoint.y + 0.35d,
                             nearestPoint.x + 0.65d, nt[1], nearestPoint.y + 0.65d)
                             .move(-camera.position().x, -camera.position().y, -camera.position().z),
@@ -1464,7 +1394,7 @@ public class ClientEventHandler {
         } // nearest vertex
     }
 
-    private void renderRegion(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, Zone3D reg, int editID) {
+    private void renderRegion(PoseStack matrixStack, MultiBufferSource bufferSource, Camera camera, Zone3D reg, int editID) {
         if (reg == null || reg.size() == 0) { return; }
         long time = mc.level != null ? mc.level.getGameTime() : 0L;
         float red = (float) (reg.color >> 16 & 255) / 255.0f;
@@ -1476,7 +1406,72 @@ public class ClientEventHandler {
         int zm = reg.getMinZ();
         int zs = reg.getMaxZ() - zm;
         float size = (float) (Math.max(xs, zs)) / 4.0f;
-        // 2026-12-19 26.1 移除了 RenderSystem 立即状态与 BufferUploader/Tesselator 旧接口 区域墙面和顶底面纹理需改走 SubmitNodeCollector 先停用
+        // eyes 管线关闭了面光照与叠加层 适合当成无光照的半透明贴图面 默认剔除背面所以正反各写一次
+        RenderType borderType = RenderTypes.eyes(BORDER[(int) (time % 16L)]);
+        // Walls
+        if (reg.size() > 1) {
+            matrixStack.pushPose();
+            matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
+            Matrix4f wallMatrix = matrixStack.last().pose();
+            VertexConsumer border = bufferSource.getBuffer(borderType);
+            float startU = 0.0f;
+            float distH = reg.getHeight() + 1.0f;
+            for (int pos : reg.points.keySet()) {
+                Point p0 = reg.points.get(pos);
+                boolean isEnd = pos == reg.points.size() - 1;
+                Point p1 = isEnd ? reg.points.get(0) : reg.points.get(pos + 1);
+                // seamless texture connection between walls
+                float distW = (float) p0.distance(p1);
+                if (isEnd) { distW = Math.round(distW + startU); }
+                float x0 = p0.x + 0.5f;
+                float z0 = p0.y + 0.5f;
+                float x1 = p1.x + 0.5f;
+                float z1 = p1.y + 0.5f;
+                float y0 = reg.y[0];
+                float y1 = reg.y[1] + 1.0f;
+                WorldOverlayRenderer.texturedQuad(border, wallMatrix,
+                        x0, y0, z0, startU, 0.0f, x1, y0, z1, startU + distW, 0.0f,
+                        x1, y1, z1, startU + distW, distH, x0, y1, z0, startU, distH, red, green, blue, 1.0f);
+                WorldOverlayRenderer.texturedQuad(border, wallMatrix,
+                        x0, y0, z0, startU, 0.0f, x0, y1, z0, startU, distH,
+                        x1, y1, z1, startU + distW, distH, x1, y0, z1, startU + distW, 0.0f, red, green, blue, 1.0f);
+                startU += distW % 1.0f;
+            }
+            matrixStack.popPose();
+        }
+        // Polygons up and down
+        if (reg.size() > 2) {
+            matrixStack.pushPose();
+            matrixStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
+            Matrix4f polygonMatrix = matrixStack.last().pose();
+            VertexConsumer border = bufferSource.getBuffer(borderType);
+            List<float[][]> triangleList = reg.getTriangleList();
+            for (int i = 0; i < 2; i++) {
+                float y = i == 0 ? (float) reg.y[1] + 0.98f : (float) reg.y[0] + 0.02f;
+                for (float[][] tri : triangleList) {
+                    float texU0 = 2.0f * size * (tri[0][0] - xm) / (float) xs;
+                    float texV0 = 2.0f * size * (tri[0][1] - zm) / (float) zs;
+                    float texU1 = 2.0f * size * (tri[1][0] - xm) / (float) xs;
+                    float texV1 = 2.0f * size * (tri[1][1] - zm) / (float) zs;
+                    float texU2 = 2.0f * size * (tri[2][0] - xm) / (float) xs;
+                    float texV2 = 2.0f * size * (tri[2][1] - zm) / (float) zs;
+                    float x0 = tri[0][0] + 0.5f;
+                    float z0 = tri[0][1] + 0.5f;
+                    float x1 = tri[1][0] + 0.5f;
+                    float z1 = tri[1][1] + 0.5f;
+                    float x2 = tri[2][0] + 0.5f;
+                    float z2 = tri[2][1] + 0.5f;
+                    // 管线只有四边形模式 三角形补一个重合顶点当退化四边形
+                    WorldOverlayRenderer.texturedQuad(border, polygonMatrix,
+                            x0, y, z0, texU0, texV0, x1, y, z1, texU1, texV1,
+                            x2, y, z2, texU2, texV2, x2, y, z2, texU2, texV2, red, green, blue, 1.0f);
+                    WorldOverlayRenderer.texturedQuad(border, polygonMatrix,
+                            x2, y, z2, texU2, texV2, x2, y, z2, texU2, texV2,
+                            x1, y, z1, texU1, texV1, x0, y, z0, texU0, texV0, red, green, blue, 1.0f);
+                }
+            }
+            matrixStack.popPose();
+        }
         if (reg.getId() == editID) {
             // all vertex
             for (int i = 0; i < reg.points.size(); i++) {
@@ -1543,7 +1538,7 @@ public class ClientEventHandler {
         }
     }
 
-    private void renderAddSegment(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, Point[] points, Point p1, float minY, float maxY) {
+    private void renderAddSegment(PoseStack matrixStack, MultiBufferSource bufferSource, Camera camera, Point[] points, Point p1, float minY, float maxY) {
         if (points == null || points.length != 2 || p1 == null) { return; }
         Matrix4f matrix4f = matrixStack.last().pose();
         Matrix3f matrix3f = matrixStack.last().normal();
@@ -1737,7 +1732,7 @@ public class ClientEventHandler {
         matrixStack.popPose();
     }
 
-    private void renderZone(PoseStack matrixStack, MultiBufferSource.BufferSource bufferSource, Camera camera, BuilderData builder, @Nonnull BlockPos pos) {
+    private void renderZone(PoseStack matrixStack, MultiBufferSource bufferSource, SubmitNodeCollector collector, Camera camera, BuilderData builder, @Nonnull BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) { return; }
         double dx = camera.position().x;
@@ -1761,17 +1756,16 @@ public class ClientEventHandler {
                 g = 0.0f;
                 b = 1.0f;
             }
-            LegacyRenderCompat.noop();
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() + s[0] - dx, pos.getY() + s[1] - dy, pos.getZ() + s[2] - dz);
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                     new AABB(0, 0, 0, e[0], e[1], e[2]),
                     r, g, b, 1.0f);
             matrixStack.popPose();
 
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() - dx + 0.5d, pos.getY() - dy, pos.getZ() - dz + 0.5d);
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                     new AABB(-0.5d, 0.0d, -0.5d, 0.5d, 1.0d, 0.5d),
                     1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.popPose();
@@ -1810,7 +1804,7 @@ public class ClientEventHandler {
                             break;
                         }// SOUTH
                     }
-                    renderSchem(matrixStack, bufferSource, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), builder.schema, rot,
+                    renderSchem(matrixStack, bufferSource, collector, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), builder.schema, rot,
                             pos.getX() - dx + 1.0f + trPos.getX(), pos.getY() - dy + 0.003f + trPos.getY(), pos.getZ() - dz + 1.0f + trPos.getZ());
                 }
             }
@@ -1824,7 +1818,7 @@ public class ClientEventHandler {
                 else if (builder.schMap.containsKey(0)) { r = 0.0f; b = 0.0f; }
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                         new AABB(-0.05d, -0.05d, -0.05d, 1.05d, 1.05d, 1.05d), r, g, b, 1.0f);
                 matrixStack.popPose();
             }
@@ -1832,7 +1826,7 @@ public class ClientEventHandler {
             pos = builder.schMap.get(0);
             matrixStack.pushPose();
             matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+            WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                     new AABB(0, 0, 0, 1, 1, 1),
                     1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.popPose();
@@ -1840,7 +1834,7 @@ public class ClientEventHandler {
                 pos = builder.schMap.get(1);
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                         new AABB(0, 0, 0, 1, 1, 1),
                         0.0f, 1.0f, 0.0f, 1.0f);
                 matrixStack.popPose();
@@ -1849,7 +1843,7 @@ public class ClientEventHandler {
                 pos = builder.schMap.get(2);
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                         new AABB(0, 0, 0, 1, 1, 1),
                         0.0f, 0.0f, 1.0f, 1.0f);
                 matrixStack.popPose();
@@ -1859,7 +1853,7 @@ public class ClientEventHandler {
                 pos = new BlockPos((int) Math.floor(aabb.minX), (int) Math.floor(aabb.minY), (int) Math.floor(aabb.minZ));
                 matrixStack.pushPose();
                 matrixStack.translate(pos.getX() - dx, pos.getY() - dy, pos.getZ() - dz);
-                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, bufferSource.getBuffer(RenderTypes.lines()),
+                WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), matrixStack.last().pose(),
                         new AABB(0, 0, 0,
                                 aabb.maxX - aabb.minX + 1, aabb.maxY - aabb.minY + 1, aabb.maxZ - aabb.minZ + 1),
                         1.0f, 0.0f, 0.0f, 1.0f);
@@ -2076,7 +2070,6 @@ public class ClientEventHandler {
                     hoverText.add(Component.literal("" + donat));
                 } // donat
                 if (!hoverText.isEmpty()) {
-                    LegacyRenderCompat.noop();
                     GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX, mouseY);
                 }
             }
@@ -2133,11 +2126,11 @@ public class ClientEventHandler {
                 }
             } // living
             time = System.currentTimeMillis() % 3000;
-            if (time < 1500) { LegacyRenderCompat.noop(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (float) time / 1500.f); }
-            else { LegacyRenderCompat.noop(0.85f, 0.85f, 0.85f, 0.5f + 0.45f * (3000.0f - (float) time) / 1500.f); }
+            float mailAlpha = time < 1500 ? 0.5f + 0.45f * (float) time / 1500.f : 0.5f + 0.45f * (3000.0f - (float) time) / 1500.f;
+            // 旧立即着色改走 GUI 顶点颜色 0.85 灰阶加呼吸透明度
+            int mailColor = ARGB.color(mailAlpha, 0xD9D9D9);
             matrixStack.scale(0.5f, 0.5f);
-            LegacyRenderCompat.noop();
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiMailbox.icons, -16, -16, (float)(0), (float)(0), 32, 32, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiMailbox.icons, -16, -16, (float)(0), (float)(0), 32, 32, 256, 256, mailColor);
             matrixStack.popMatrix();
         }
     }
@@ -2341,9 +2334,6 @@ public class ClientEventHandler {
                         if (qt < 40) { qt++; }
                         matrixStack.translate(uvPos[0], uvPos[1]);
                         // Named
-                        LegacyRenderCompat.noop();
-                        LegacyRenderCompat.noop();
-                        LegacyRenderCompat.noop();
                         if (compassData.showQuestName || compassData.showTaskProgress) {
                             matrixStack.pushMatrix();
                             float yOffset = compassData.isFlat ? 14.0f : 30.0f;
@@ -2396,7 +2386,6 @@ public class ClientEventHandler {
                             }
                             matrixStack.popMatrix();
                         }
-                        LegacyRenderCompat.noop();
                         // Model
                         matrixStack.pushMatrix();
                         matrixStack.translate(0.0f, compassData.isFlat ? 6.5f : -16.0f * compassData.scale + 29.0f);
@@ -2411,8 +2400,6 @@ public class ClientEventHandler {
                             } // right
                             matrixStack.translate(l, 0.0f);
                             // background
-                            LegacyRenderCompat.noop();
-                            LegacyRenderCompat.noop();
                             matrixStack.pushMatrix();
                             matrixStack.translate(-101.5f, -7.0f);
                             matrixStack.scale(0.5f, 0.5f);
@@ -2431,8 +2418,6 @@ public class ClientEventHandler {
                                 matrixStack.pushMatrix();
                                 matrixStack.translate(yaw * - 2.222222f, -6.0f);
                                 //divisions
-                                LegacyRenderCompat.noop();
-                                LegacyRenderCompat.noop();
                                 matrixStack.pushMatrix();
                                 matrixStack.translate(-0.5f, 1.0f);
                                 matrixStack.scale(0.5f, 0.5f);
@@ -2455,36 +2440,31 @@ public class ClientEventHandler {
                                 IRayTraceRotate angles = Util.instance.getAngles3D(mc.player.getX(), mc.player.getY() + mc.player.getEyeHeight(), mc.player.getZ(), point[0], point[1], point[2]);
                                 if (range == 1 || angles.getDistance() > range) {
                                     matrixStack.pushMatrix();
-                                    LegacyRenderCompat.noop();
-                                    LegacyRenderCompat.noop();
-                                    LegacyRenderCompat.noop(ARGB.red(taskColor) / 255.0f,
-                                            ARGB.green(taskColor) / 255.0f,
-                                            ARGB.blue(taskColor) / 255.0f,
-                                            ValueUtil.correctFloat(-0.0175f * (float) (angles.getDistance() - range) + 1.175f, 0.3f, 1.0f));
+                                    int arrowColor = ARGB.color(ValueUtil.correctFloat(-0.0175f * (float) (angles.getDistance() - range) + 1.175f, 0.3f, 1.0f), taskColor);
                                     float rot = (yaw - (float) angles.getYaw()) % 360;
                                     if (rot > 180) { rot -= 360.0f; }
                                     if (rot < -180) { rot += 360.0f; }
                                     if (rot > 44.0f) {
                                         matrixStack.translate(-99.0f, -3.5f);
                                         matrixStack.scale(0.5f, 0.5f);
-                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(34), 10, 14, 256, 256);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(34), 10, 14, 256, 256, arrowColor);
                                     }
                                     else if (rot < -42.9f) {
                                         matrixStack.translate(95.0f, -3.5f);
                                         matrixStack.scale(0.5f, 0.5f);
-                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(20), 10, 14, 256, 256);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(20), 10, 14, 256, 256, arrowColor);
                                     }
                                     else {
                                         matrixStack.translate(rot * - 2.222222f, -2.0f);
                                         matrixStack.scale(0.5f, 0.5f);
                                         if (mc.player.getY() < point[1] - range) {
-                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -2, -6, (float)(15), (float)(0), 14, 10, 256, 256);
+                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -2, -6, (float)(15), (float)(0), 14, 10, 256, 256, arrowColor);
                                         } // up
                                         else if (mc.player.getY() > point[1] + range) {
-                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -2, 4, (float)(15), (float)(10), 14, 10, 256, 256);
+                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -2, 4, (float)(15), (float)(10), 14, 10, 256, 256, arrowColor);
                                         } // dow
                                         else {
-                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(48), 10, 10, 256, 256);
+                                            graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(15), (float)(48), 10, 10, 256, 256, arrowColor);
                                         }
                                     }
                                 } // direction
@@ -2493,12 +2473,7 @@ public class ClientEventHandler {
                                     float a = 48.0f / (speed - (speed / 148.0f * 100.0f));
                                     float t = (System.currentTimeMillis() % (speed * 2L)) - speed;
                                     matrixStack.pushMatrix();
-                                    LegacyRenderCompat.noop();
-                                    LegacyRenderCompat.noop();
-                                    LegacyRenderCompat.noop(ARGB.red(taskColor) / 255.0f,
-                                            ARGB.green(taskColor) / 255.0f,
-                                            ARGB.blue(taskColor) / 255.0f,
-                                            0.5f);
+                                    int pulseColor = ARGB.color(0.5f, taskColor);
                                     int w;
                                     if (t < 0) {
                                         w = ValueUtil.correctInt((int) (a * (t + speed)), 0, 48);
@@ -2506,13 +2481,13 @@ public class ClientEventHandler {
                                         matrixStack.pushMatrix();
                                         matrixStack.translate(-a * t - 147.5f, 1.5f);
                                         matrixStack.scale(1.0f, 0.5f);
-                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(81), (float)(8), w, 8, 256, 256);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(81), (float)(8), w, 8, 256, 256, pulseColor);
                                         matrixStack.popMatrix();
                                         // right
                                         matrixStack.pushMatrix();
                                         matrixStack.translate(a * t + 147.5f, 1.5f);
                                         matrixStack.scale(1.0f, 0.5f);
-                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -w, 0, (float)(81 - w), (float)(8), w, 8, 256, 256);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, -w, 0, (float)(81 - w), (float)(8), w, 8, 256, 256, pulseColor);
                                         matrixStack.popMatrix();
                                     } // down
                                     else {
@@ -2521,24 +2496,119 @@ public class ClientEventHandler {
                                         matrixStack.pushMatrix();
                                         matrixStack.translate(a * t - 147.5f, -5.5f);
                                         matrixStack.scale(1.0f, 0.5f);
-                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(33), (float)(0), w, 8, 256, 256);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(33), (float)(0), w, 8, 256, 256, pulseColor);
                                         matrixStack.popMatrix();
                                         // right
                                         matrixStack.pushMatrix();
                                         matrixStack.translate(-a * t + 99.5f, -5.5f);
                                         matrixStack.scale(1.0f, 0.5f);
-                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 48 - w, 0, (float)(129 - w), (float)(0), w, 8, 256, 256);
+                                        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 48 - w, 0, (float)(129 - w), (float)(0), w, 8, 256, 256, pulseColor);
                                         matrixStack.popMatrix();
                                     } // up
                                 } // found
-                                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
                                 matrixStack.popMatrix();
                             }
                             matrixStack.popMatrix();
                             graphics.disableScissor();
                         }
                         else {
-                            // 2026-12-19 26.1 GUI 改为 2D 提取提交 旧的 3D 罗盘模型需改用新的 RenderState 提交 先停用
+                            // 3D 罗盘用 ParameterizedModel 的 GUI 提交状态 把旧 PoseStack 的旋转缩放合成进 4x4 矩阵
+                            Matrix4f root = ModelBuffer.guiMatrix(graphics);
+                            // 2D 矩阵栈只有 x/y 缩放 补回旧 PoseStack 的 z 缩放
+                            root.scale(1.0f, 1.0f, scale);
+                            root.rotateX((float) Math.toRadians(-45.0f + compassData.incline));
+                            if (compassData.rot != 0.0f) {
+                                root.rotateY((float) Math.toRadians(compassData.rot));
+                            }
+                            // Body
+                            if (COMPASS_BODY == null) {
+                                COMPASS_BODY = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                        Collections.singletonList("body"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                            }
+                            ModelBuffer.submitGui(graphics, COMPASS_BODY, root, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            // Dial
+                            if (compassData.isShowDial()) {
+                                if (COMPASS_DIAL == null) {
+                                    COMPASS_DIAL = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                            Collections.singletonList("dial"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                }
+                                ModelBuffer.submitGui(graphics, COMPASS_DIAL, new Matrix4f(root).rotateY((float) Math.toRadians(mc.player.getYRot())),
+                                        LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            }
+                            if (point != null) {
+                                IRayTraceRotate angles = Util.instance.getAngles3D(mc.player.getX(), mc.player.getY() + mc.player.getEyeHeight(), mc.player.getZ(), point[0], point[1], point[2]);
+                                if (range == 1 || angles.getDistance() > range) {
+                                    // Arrow_0
+                                    if (COMPASS_ARROW_0 == null) {
+                                        COMPASS_ARROW_0 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                                Collections.singletonList("arrow_0"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                    }
+                                    ModelBuffer.submitGui(graphics, COMPASS_ARROW_0,
+                                            new Matrix4f(root).rotateY((float) Math.toRadians(yaw - (float) angles.getYaw())),
+                                            LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    // Arrow_1 upper
+                                    double yP = -0.25d * (mc.player.getY() - point[1]) / (double) range;
+                                    Matrix4f arrow1 = new Matrix4f(root);
+                                    if (yP >= -0.25d && yP <= 0.25d) {
+                                        arrow1.translate(0.0f, (float) yP, 0.0f);
+                                    } else {
+                                        if (yP > 0.25d) {
+                                            arrow1.translate(0.0f, 0.275f, 0.0f);
+                                        } else if (yP < -0.25d) {
+                                            arrow1.translate(0.0f, -0.275f, 0.0f);
+                                        }
+                                        double t = System.currentTimeMillis() % 1000.0d;
+                                        double f0 = t < 500.0d ? -0.025d + 0.05d * (t % 500.0d) / 500.0d
+                                                : 0.025d - 0.05d * (t % 500.0d) / 500.0d;
+                                        arrow1.translate(0.0f, (float) f0, 0.0f);
+                                    }
+                                    if (COMPASS_ARROW_1 == null) {
+                                        COMPASS_ARROW_1 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                                Collections.singletonList("arrow_1"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                    }
+                                    ModelBuffer.submitGui(graphics, COMPASS_ARROW_1, arrow1, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    // Arrow_2
+                                    if (yP > 0.25d) {
+                                        if (COMPASS_ARROW_21 == null) {
+                                            COMPASS_ARROW_21 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                                    Collections.singletonList("arrow_21"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                        }
+                                        ModelBuffer.submitGui(graphics, COMPASS_ARROW_21, root, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    } else if (yP < -0.25d) {
+                                        if (COMPASS_ARROW_22 == null) {
+                                            COMPASS_ARROW_22 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                                    Collections.singletonList("arrow_22"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                        }
+                                        ModelBuffer.submitGui(graphics, COMPASS_ARROW_22, root, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    } else {
+                                        if (COMPASS_ARROW_20 == null) {
+                                            COMPASS_ARROW_20 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                                    Collections.singletonList("arrow_20"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                        }
+                                        ModelBuffer.submitGui(graphics, COMPASS_ARROW_20, root, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                    }
+                                } else {
+                                    // Arrow_3
+                                    float t = System.currentTimeMillis() % 4000L;
+                                    float f0 = t < 2000.0f ? -0.00033f * t + 1.0f : 0.00033f * t - 0.30033f;
+                                    if (COMPASS_ARROW_3 == null) {
+                                        COMPASS_ARROW_3 = ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                                Collections.singletonList("arrow_3"), GuiBasic.TEXTURES_COMPASS, false, 0);
+                                    }
+                                    ModelBuffer.submitGui(graphics, COMPASS_ARROW_3, new Matrix4f(root).scale(f0, f0, f0),
+                                            LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                                }
+                            }
+                            if (taskType >= 0 && taskType <= EnumQuestTask.values().length) {
+                                if (!COMPASS_FASE.containsKey(taskType)) {
+                                    Map<String, Identifier> m = new HashMap<>();
+                                    m.put("#material", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/compass"));
+                                    m.put("#task", Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "util/task_" + taskType));
+                                    COMPASS_FASE.put(taskType, ModelBuffer.getParameterizedModel(RESOURCE_COMPASS,
+                                            Collections.singletonList("fase"), m, false, 0));
+                                }
+                                ModelBuffer.submitGui(graphics, COMPASS_FASE.get(taskType), root, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            }
                         }
                         matrixStack.popMatrix();
                         matrixStack.popMatrix();

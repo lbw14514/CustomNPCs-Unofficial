@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import noppes.npcs.containers.ContainerEntityInventory;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.GuiBasicContainer;
 
@@ -43,7 +44,10 @@ public class GuiEntityInventory extends GuiBasicContainer<ContainerEntityInvento
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         if (menu.entity == null) { onClose(); }
-        else { drawNpc(graphics, menu.entity, 50, 72, 1.0f, 0, 0, 0); }
+        else {
+            GuiLegacyCompat.renderEntity(graphics, menu.entity, 50, 72, 1.0f, 0, 0,
+                    wrapper.mouseX, wrapper.mouseY, guiLeft, guiTop, 0, true);
+        }
     }
 
 }

@@ -2,7 +2,6 @@ package noppes.npcs.client.gui.animation;
 
 import noppes.npcs.util.NbtCompat;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -46,6 +45,8 @@ import noppes.npcs.client.gui.select.SubGuiSelectItemStack;
 import noppes.npcs.client.gui.select.SubGuiSoundSelection;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.client.model.ModelNpcAlt;
+import noppes.npcs.client.compat.GuiLegacyCompat;
+import noppes.npcs.client.renderer.obj.ModelBuffer;
 import noppes.npcs.client.model.animation.*;
 import noppes.npcs.controllers.AnimationController;
 import noppes.npcs.entity.EntityCustomNpc;
@@ -2393,33 +2394,162 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     @SuppressWarnings("unused")
     private void drawCRect(GuiGraphicsExtractor graphics, int left, int top, int right, int bottom, int color) {
-        LegacyRenderCompat.noop();
         graphics.fill(left, top, right, bottom, color);
     }
 
     /**
      * @param type 0:X; 1:Y; 2:Z
      */
-    private void drawLine(GuiGraphicsExtractor graphics, float x, float y, float z, double dist, int type, float red, float green, float blue) {
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，坐标轴辅助线不再绘制
+    private void drawLine(GuiGraphicsExtractor graphics, Matrix4f transform, float x, float y, float z, double dist, int type, float red, float green, float blue) {
+        float ex = x, ey = y, ez = z;
+        if (type == 0) { ex += dist; }
+        else if (type == 1) { ey += dist; }
+        else if (type == 2) { ez += dist; }
+        else { ex += dist; ey += dist; ez += dist; }
+        GuiLegacyCompat.drawLine(graphics, transform, x, y, z, ex, ey, ez, GuiLegacyCompat.color(red, green, blue, 1.0F));
     }
 
-    private void drawSizeLine(GuiGraphicsExtractor graphics, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，尺寸辅助线不再绘制
+    private void drawSizeLine(GuiGraphicsExtractor graphics, Matrix4f transform, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
+        GuiLegacyCompat.drawLine(graphics, transform, x0, 0.0F, z0, x1, y1, z1, GuiLegacyCompat.color(red, green, blue, 1.0F));
     }
 
-    private void drawCircle(GuiGraphicsExtractor graphics, double radius, float red, float green, float blue) {
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，圆形辅助线不再绘制
+    private void drawCircle(GuiGraphicsExtractor graphics, Matrix4f transform, double radius, float red, float green, float blue) {
+        int color = GuiLegacyCompat.color(red, green, blue, 1.0F);
+        for (int i = 0; i < 32; i++) {
+            double angle = i / 32.0D * Math.PI * 2.0D;
+            double next = (i + 1) / 32.0D * Math.PI * 2.0D;
+            GuiLegacyCompat.drawLine(graphics, transform,
+                    (float) (Math.cos(angle) * radius), 0.0F, (float) (Math.sin(angle) * radius),
+                    (float) (Math.cos(next) * radius), 0.0F, (float) (Math.sin(next) * radius), color);
+        }
     }
 
-    private void drawArrow(GuiGraphicsExtractor graphics, float radius, float red, float green, float blue) {
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，箭头辅助线不再绘制
+    private void drawArrow(GuiGraphicsExtractor graphics, Matrix4f transform, float radius, float red, float green, float blue) {
+        int color = GuiLegacyCompat.color(red, green, blue, 1.0F);
+        GuiLegacyCompat.drawLine(graphics, transform, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, radius, color);
+        GuiLegacyCompat.drawLine(graphics, transform, 0.0F, 0.0F, radius, radius * 0.05F, 0.0F, radius * 0.75F, color);
+        GuiLegacyCompat.drawLine(graphics, transform, 0.0F, 0.0F, radius, -radius * 0.05F, 0.0F, radius * 0.75F, color);
+        GuiLegacyCompat.drawLine(graphics, transform, 0.0F, 0.0F, radius, 0.0F, radius * 0.05F, radius * 0.75F, color);
+        GuiLegacyCompat.drawLine(graphics, transform, 0.0F, 0.0F, radius, 0.0F, -radius * 0.05F, radius * 0.75F, color);
     }
 
-    @SuppressWarnings("unused")
+    private Matrix4f workTransform(GuiGraphicsExtractor graphics) {
+        Matrix4f transform = ModelBuffer.guiMatrix(graphics);
+        transform.translate(workU + workS / 2.0F + dispPos[0], workV + workS / 2.0F + dispPos[1], 100.0F * dispScale);
+        transform.rotate(Axis.YP.rotationDegrees(dispRot[0]));
+        transform.rotate(Axis.XP.rotationDegrees(dispRot[1]));
+        transform.rotate(Axis.ZP.rotationDegrees(dispRot[2]));
+        transform.scale(dispScale, dispScale, dispScale);
+        transform.translate(0.0F, 25.0F, 0.0F);
+        return transform;
+    }
+
     private void drawWork(GuiGraphicsExtractor graphics, float partialTicks) {
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的 3D 部件/方块/实体预览无法提交，只保留工作区底色
         graphics.fill(workU + 1, workV + 1, workU + workS - 1, workV + workS - 1, GuiNpcAnimation.backColor);
+        Matrix4f transform = workTransform(graphics);
+        transform.translate(-8.0F * winScale, offsetY * winScale, 8.0F * winScale);
+        transform.rotate(Axis.YP.rotationDegrees(180.0F));
+        transform.scale(-16.0F * winScale, -16.0F * winScale, -16.0F * winScale);
+        Matrix4f mesh = new Matrix4f(transform).translate(0.0F, 0.0F, -1.0F);
+        if (meshType == 0) {
+            drawLine(graphics, mesh, 0.0F, 0.0F, 0.0F, 10.0D, 0, 1.0F, 0.0F, 0.0F);
+            drawLine(graphics, mesh, 0.0F, 0.0F, 0.0F, 10.0D, 1, 0.0F, 1.0F, 0.0F);
+            drawLine(graphics, mesh, 0.0F, 0.0F, 0.0F, 10.0D, 2, 0.0F, 0.0F, 1.0F);
+        } else if (meshType == 1) {
+            drawLine(graphics, mesh, 0.0F, 0.0F, -11.0F, 11.0D, 0, 1.0F, 1.0F, 1.0F);
+            drawLine(graphics, mesh, -11.0F, 0.0F, 0.0F, 11.0D, 2, 1.0F, 1.0F, 1.0F);
+            for (int i = -10; i <= 11; i++) {
+                drawLine(graphics, mesh, 0.0F, 0.0F, i, 11.0D, 0, 1.0F, 1.0F, 1.0F);
+                drawLine(graphics, mesh, i, 0.0F, 0.0F, 11.0D, 2, 1.0F, 1.0F, 1.0F);
+            }
+        } else if (meshType == 2) {
+            drawLine(graphics, mesh, 0.0F, -11.0F, 0.0F, 11.0F, 0, 1.0F, 1.0F, 1.0F);
+            drawLine(graphics, mesh, -11.0F, 0.0F, 0.0F, 11.0D, 1, 1.0F, 1.0F, 1.0F);
+            for (int i = -10; i <= 11; i++) {
+                drawLine(graphics, mesh, 0.0F, i, 0.0F, 11.0D, 0, 1.0F, 1.0F, 1.0F);
+                drawLine(graphics, mesh, i, 0.0F, 0.0F, 11.0D, 1, 1.0F, 1.0F, 1.0F);
+            }
+        } else if (meshType == 3) {
+            drawLine(graphics, mesh, 0.0F, 0.0F, -11.0F, 11.0D, 1, 1.0F, 1.0F, 1.0F);
+            drawLine(graphics, mesh, 0.0F, -11.0F, 0.0F, 11.0D, 2, 1.0F, 1.0F, 1.0F);
+            for (int i = -10; i <= 11; i++) {
+                drawLine(graphics, mesh, 0.0F, 0.0F, i, 11.0D, 1, 1.0F, 1.0F, 1.0F);
+                drawLine(graphics, mesh, 0.0F, i, 0.0F, 11.0D, 2, 1.0F, 1.0F, 1.0F);
+            }
+        }
+
+        Matrix4f actor = new Matrix4f(transform).translate(0.5F, 0.0F, -0.5F);
+        EntityNPCInterface showNPC = getDisplayNpc();
+        if (showHitBox && showNPC != null) {
+            GuiLegacyCompat.drawLineBox(graphics, actor, showNPC.getBoundingBox(), 1.0F, 1.0F, 1.0F, 1.0F);
+        }
+        if (anim != null && frame != null && anim.type == AnimationKind.ATTACKING && frame.isNowDamage()
+                && !frame.damageHitboxes.isEmpty() && scrollHitboxes != null && showNPC != null) {
+            int index = 0;
+            for (AABB aabb : anim.getDamageHitboxes(showNPC, frame.id)) {
+                float red = 0.75F, green = 0.5F, blue = 0.5F;
+                if (scrollHitboxes.getSelectedIndex() == index) {
+                    red = 0.875F;
+                    green = 0.0F;
+                    blue = 0.875F;
+                }
+                AABB local = aabb.move(-showNPC.getX(), -showNPC.getY(), -showNPC.getZ());
+                GuiLegacyCompat.drawLineBox(graphics, actor, local, red, green, blue, 1.0F);
+                Vec3 center = local.getCenter();
+                for (int axis = 0; axis < 3; axis++) {
+                    float length = 0.1F;
+                    if (index < frame.damageHitboxes.size() && frame.damageHitboxes.get(index) != null) {
+                        length *= frame.damageHitboxes.get(index).scale[axis];
+                    }
+                    drawLine(graphics, actor, (float) center.x, (float) center.y, (float) center.z,
+                            ValueUtil.correctDouble(length, 0.025D, 0.25D), axis, blue, red, green);
+                }
+                if (scrollHitboxes.getSelectedIndex() == index) {
+                    boolean distanceHot = tools != null && (tools.getSlider(0).isHovered()
+                            || tools.getTextField(5).isHovered() || tools.getTextField(5).isFocused() || tools.getButton(30).isHoveredOrFocused());
+                    drawSizeLine(graphics, actor, 0.0F, 0.0F, (float) center.x, 0.0F, (float) center.z,
+                            distanceHot ? 0.825F : 0.5F, distanceHot ? 0.625F : 0.5F, distanceHot ? 0.195F : 0.5F);
+                    boolean heightHot = tools != null && (tools.getSlider(1).isHovered()
+                            || tools.getTextField(6).isHovered() || tools.getTextField(6).isFocused() || tools.getButton(31).isHoveredOrFocused());
+                    drawSizeLine(graphics, actor, (float) center.x, (float) center.z, (float) center.x, (float) center.y, (float) center.z,
+                            heightHot ? 0.825F : 0.5F, heightHot ? 0.625F : 0.5F, heightHot ? 0.195F : 0.5F);
+                    boolean radiusHot = tools != null && (tools.getSlider(2).isHovered()
+                            || tools.getTextField(7).isHovered() || tools.getTextField(7).isFocused() || tools.getButton(32).isHoveredOrFocused());
+                    drawCircle(graphics, actor, Math.sqrt(center.x * center.x + center.z * center.z),
+                            radiusHot ? 0.825F : 0.5F, radiusHot ? 0.625F : 0.5F, radiusHot ? 0.195F : 0.5F);
+                }
+                index++;
+            }
+        }
+        if (frame != null && showNPC != null && (frame.motions[0] != 0.0F || frame.motions[1] != 0.0F || frame.motions[2] != 0.0F)) {
+            double yaw = Math.toRadians(showNPC.getYRot()) + frame.motions[2];
+            double x = Math.sin(yaw) * -frame.motions[0];
+            double y = frame.motions[1];
+            double z = Math.cos(yaw) * frame.motions[0];
+            float red = 0.5F, green = 0.5F, blue = 0.75F;
+            if (isMotion) {
+                boolean distanceHot = tools != null && (tools.getSlider(0).isHovered()
+                        || tools.getTextField(5).isHovered() || tools.getTextField(5).isFocused() || tools.getButton(30).isHoveredOrFocused());
+                drawSizeLine(graphics, actor, 0.0F, 0.0F, (float) x, 0.0F, (float) z,
+                        distanceHot ? 0.825F : 0.5F, distanceHot ? 0.625F : 0.5F, distanceHot ? 0.195F : 0.5F);
+                boolean heightHot = tools != null && (tools.getSlider(1).isHovered()
+                        || tools.getTextField(6).isHovered() || tools.getTextField(6).isFocused() || tools.getButton(31).isHoveredOrFocused());
+                drawSizeLine(graphics, actor, (float) x, (float) z, (float) x, (float) y, (float) z,
+                        heightHot ? 0.825F : 0.5F, heightHot ? 0.625F : 0.5F, heightHot ? 0.195F : 0.5F);
+                boolean radiusHot = tools != null && (tools.getSlider(2).isHovered()
+                        || tools.getTextField(7).isHovered() || tools.getTextField(7).isFocused() || tools.getButton(32).isHoveredOrFocused());
+                drawCircle(graphics, actor, Math.sqrt(x * x + z * z),
+                        radiusHot ? 0.825F : 0.5F, radiusHot ? 0.625F : 0.5F, radiusHot ? 0.195F : 0.5F);
+                red = 0.25F;
+                green = 0.25F;
+                blue = 0.875F;
+            }
+            float radius = (float) Math.sqrt(x * x + y * y + z * z);
+            Matrix4f arrow = new Matrix4f(actor)
+                    .rotate(Axis.YP.rotationDegrees((float) Math.toDegrees(-yaw)))
+                    .rotate(Axis.XP.rotationDegrees((float) Math.toDegrees(-Math.atan2(frame.motions[1], frame.motions[0]))));
+            drawArrow(graphics, arrow, radius, red, green, blue);
+        }
     }
 
     public EntityNPCInterface getDisplayNpc() { return onlyCurrentPart ? npcPart : npcAnim; }

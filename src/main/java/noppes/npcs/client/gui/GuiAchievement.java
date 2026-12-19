@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import noppes.npcs.util.LegacyRenderCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiAchievement implements Toast {
@@ -38,8 +37,6 @@ public class GuiAchievement implements Toast {
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, Font font, long fullyVisibleForMs) {
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-      LegacyRenderCompat.noop(0, TEXTURE);
       graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, (float) 0, (float) (32 * type), 160, 32, 256, 256);
       int color1 = new Color(0xFFFFFF00).getRGB();
       int color2 = new Color(0xFFFFFFFF).getRGB();

@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.custom;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -128,8 +127,6 @@ public class GuiCustomComponents {
    }
 
    public void renderSlot(GuiGraphicsExtractor graphics, IItemSlot slot) {
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-      LegacyRenderCompat.noop(0, resource);
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, slot.getPosX() - 1, slot.getPosY() - 1, 80.0F, (float)((slot.getGuiType() - 1) * 18), 18, 18, 256, 256);
    }
 

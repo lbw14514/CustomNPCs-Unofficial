@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -539,8 +539,6 @@ public class GuiLog
       matrixStack.popMatrix();
 
       // place
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
       matrixStack.pushMatrix();
       matrixStack.translate((float) (guiLeft), (float) (guiTopLog));
       matrixStack.scale((float) (scaleW), (float) (scaleH));
@@ -708,11 +706,10 @@ public class GuiLog
             matrixStack.popMatrix();
          }
          Color c = new Color(f.color);
-         LegacyRenderCompat.noop(c.getRed() / 255.0f, c.getGreen() / 255.0f, c.getBlue() / 255.0f, 1.0f);
 
          matrixStack.pushMatrix();
          matrixStack.scale((float) (scaleW), (float) (scaleH));
-         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(158), (float)(74), 98, 16, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(158), (float)(74), 98, 16, 256, 256, c.getRGB());
          matrixStack.popMatrix();
 
          float w;
@@ -740,17 +737,15 @@ public class GuiLog
          }
          int em = (int) (89.0f * w), ew = 89 - em;
          if (em > 0) {
-            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 0.65f);
             matrixStack.pushMatrix();
             matrixStack.scale((float) (scaleW), (float) (scaleH));
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 90 - em, 12, (float)(256 - em), (float)(71), em, 3, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 90 - em, 12, (float)(256 - em), (float)(71), em, 3, 256, 256, GuiLegacyCompat.color(1.0f, 1.0f, 1.0f, 0.65f));
             matrixStack.popMatrix();
          }
          if (ew > 0) {
-            LegacyRenderCompat.noop(h.getRed() / 255.0f, h.getGreen() / 255.0f, h.getBlue() / 255.0f, 0.65f);
             matrixStack.pushMatrix();
             matrixStack.scale((float) (scaleW), (float) (scaleH));
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 1, 12, (float)(167), (float)(71), ew, 3, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 1, 12, (float)(167), (float)(71), ew, 3, 256, 256, GuiLegacyCompat.alpha(h.getRGB(), 0.65f));
             matrixStack.popMatrix();
          }
          draw(graphics, f.getName(), (int) (3.0f * scaleW), (int) (2.0f * scaleH), questLogColor, (int) (87.0f * scaleW));
@@ -788,7 +783,6 @@ public class GuiLog
          matrixStack.translate((float) (90.0f * scaleW), (float) (scaleH));
          matrixStack.scale((float) (0.175f), (float) (0.11f));
          matrixStack.scale((float) (scaleW), (float) (scaleH));
-         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, f.flag, 0, 0, (float)(4), (float)(4), 40, 128, 256, 256);
          matrixStack.popMatrix();
          i++;
@@ -891,14 +885,10 @@ public class GuiLog
                graphics.disableScissor();
                matrixStack.popMatrix();
 
-               LegacyRenderCompat.noop();
-               LegacyRenderCompat.noop();
-               LegacyRenderCompat.noop();
                matrixStack.pushMatrix();
                matrixStack.translate((float) (guiLLeft + 16.5f * scaleW), (float) (guiLTop - 4.0f * scaleH));
                matrixStack.scale((float) (scaleW), (float) (scaleH));
                graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(193), (float)(0), 63, 52, 256, 256);
-               LegacyRenderCompat.noop();
                matrixStack.popMatrix();
             }
             first = (int) (44.0f * scaleH);
@@ -912,7 +902,6 @@ public class GuiLog
             if (page * 2 > mapText.size()) { page = (int) Math.floor(mapText.size() / 2.0f); }
             List<String> list = mapText.get(page * 2 + l);
             if (list != null) {
-               LegacyRenderCompat.noop();
                matrixStack.pushMatrix();
                matrixStack.translate((float) (guiLLeft), (float) (guiLTop));
                int h = 0;
@@ -972,7 +961,6 @@ public class GuiLog
                   h++;
                }
                matrixStack.popMatrix();
-               LegacyRenderCompat.noop();
             }
          }
          // buttons
@@ -1022,10 +1010,9 @@ public class GuiLog
                matrixStack.translate((float) (0.0f), (float) (31.0f * scaleH));
             }
 
-            LegacyRenderCompat.noop(color.getRed() / 255.0f, color.getGreen() / 255.0f, color.getBlue() / 255.0f, 1.0f);
             matrixStack.pushMatrix();
             matrixStack.scale((float) (scaleW), (float) (scaleH));
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(0), 98, 30, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, ql.get(4), 0, 0, (float)(0), (float)(0), 98, 30, 256, 256, color.getRGB());
             matrixStack.popMatrix();
             QuestData qd = quests.get(selectCat).get(id);
             Quest quest = qd.quest;
@@ -1034,7 +1021,6 @@ public class GuiLog
             matrixStack.translate((float) (3.0f * scaleW), (float) (3.0f * scaleH));
             matrixStack.scale((float) (0.09375f), (float) (0.09375f));
             matrixStack.scale((float) (scaleW), (float) (scaleH));
-            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, quest.icon, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
             matrixStack.popMatrix();
 
@@ -1171,7 +1157,6 @@ public class GuiLog
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      LegacyRenderCompat.noop();
       wrapper.graphics = graphics;
       wrapper.mouseX = mouseX;
       wrapper.mouseY = mouseY;
@@ -1187,8 +1172,6 @@ public class GuiLog
 
       // Animations
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
       if (tick >= 0) {
          if (tick == 0) { partialTicks = 0.0f; }
          float part = (float) tick + partialTicks;

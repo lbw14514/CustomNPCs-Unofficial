@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.player.companion;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -111,8 +110,6 @@ public class GuiNpcCompanionStats extends GuiNPCInterface implements IGuiData {
    }
 
    private void drawHealth(GuiGraphicsExtractor graphics, int y) {
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-      LegacyRenderCompat.noop(0, GUI_ICONS_LOCATION);
       int max = role.getTotalArmorValue();
       int k;
       if (role.talents.containsKey(EnumCompanionTalent.ARMOR) || max > 0) {

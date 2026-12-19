@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.model;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -68,8 +67,6 @@ public class GuiModelColor extends GuiCustom implements ITextfieldListener {
 
    public void extractRenderState(GuiGraphicsExtractor graphics, int par1, int limbSwingAmount, float par3) {
       super.extractRenderState(graphics, par1, limbSwingAmount, par3);
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-      LegacyRenderCompat.noop(0, colorPicker);
       graphics.blit(RenderPipelines.GUI_TEXTURED, colorPicker, this.colorX, this.colorY, (float)(0), (float)(0), 120, 120, 256, 256);
    }
 

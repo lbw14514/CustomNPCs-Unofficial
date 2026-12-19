@@ -1,6 +1,6 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -71,8 +71,6 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
         int top = (height - imageHeight) / 2;
         int h = menu.height + 107;
 
-        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-
         if (guiColorArr != null && guiColorArr.length > 1) {
             // Gradient background
             float r0 = (float) (guiColorArr[0] >> 16 & 255) / 255.0F;
@@ -88,29 +86,26 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
                 float r = r0 * (1.0f - sd) + r1 * sd;
                 float g = g0 * (1.0f - sd) + g1 * sd;
                 float b = b0 * (1.0f - sd) + b1 * sd;
-                LegacyRenderCompat.noop(r, g, b, 1.0f);
+                int tint = GuiLegacyCompat.color(r, g, b, 1.0f);
                 // Draw thin strips for gradient
                 int w = i <= h - 4 ? i : 222 + i - h;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + i, (float)(0), (float)(w), 176, 1, 256, 256);
-                if (isMany) { graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left + 172, top + i, (float)(156), (float)(w), 20, 1, 256, 256); }
+                graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + i, (float)(0), (float)(w), 176, 1, 256, 256, tint);
+                if (isMany) { graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left + 172, top + i, (float)(156), (float)(w), 20, 1, 256, 256, tint); }
             }
         } else {
             // Solid color or default
+            int tint = 0xFFFFFFFF;
             if (guiColor != -1) {
                 float r = (float) (guiColor >> 16 & 255) / 255.0F;
                 float g = (float) (guiColor >> 8 & 255) / 255.0F;
                 float b = (float) (guiColor & 255) / 255.0F;
-                LegacyRenderCompat.noop(r, g, b, 1.0F);
+                tint = GuiLegacyCompat.color(r, g, b, 1.0F);
             }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top, (float)(0), (float)(0), 176, h - 4, 256, 256);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + h - 4, (float)(0), (float)(218), 176, 4, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top, (float)(0), (float)(0), 176, h - 4, 256, 256, tint);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BACK_TEXTURE, left, top + h - 4, (float)(0), (float)(218), 176, 4, 256, 256, tint);
         }
 
-        // Reset color
-        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-
         // Draw slots
-        graphics.blit(RenderPipelines.GUI_TEXTURED, SLOT_TEXTURE, left, top, (float)(0), (float)(0), 0, 0, 256, 256); // Bind texture
         for (int s = 0; s < menu.slots.size(); s++) {
             Slot slot = menu.getSlot(s);
             if (slot.x >= 0 && slot.y >= 0) {

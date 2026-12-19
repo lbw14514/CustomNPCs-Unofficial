@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.select;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import java.awt.*;
 
@@ -13,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.util.GuiNpcUtil;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.shared.client.gui.components.*;
 import noppes.npcs.shared.common.util.LogWriter;
@@ -90,7 +90,6 @@ public class SubGuiTextureSelection extends ResourceSelection {
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       // background
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       int x = guiLeft + 266;
       int y = guiTop + 6;
       int w = 80;
@@ -119,10 +118,8 @@ public class SubGuiTextureSelection extends ResourceSelection {
       if (resource != null) {
          float scale = 80.0f / 256.0f;
          matrixStack.pushMatrix();
-         LegacyRenderCompat.noop();
          matrixStack.translate(x, y);
          matrixStack.scale(scale, scale);
-         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
          try {
             int tX = 0;
             int tY = 0;
@@ -139,7 +136,6 @@ public class SubGuiTextureSelection extends ResourceSelection {
             }
             GuiNpcUtil.drawTexturedModalRect(graphics, resource, tX, tY, tW, tH, tS);
          } catch (Exception e) { LogWriter.error("Error:", e); }
-         LegacyRenderCompat.noop();
          matrixStack.popMatrix();
       }
       if (npc != null && displayEntity != null && type >= 0 && type <= 2) {
@@ -153,7 +149,10 @@ public class SubGuiTextureSelection extends ResourceSelection {
          if (type == 0) { rot = minecraft.level == null ? 0 : (int) (3 * minecraft.level.getGameTime() % 360); }
          else if (type == 1) { rot = 215; }
          else { rot = 325; }
-         if (npc.textureLocation != null) { drawNpc(graphics, displayEntity, 312, 178, s, rot, 0, mouse); }
+         if (npc.textureLocation != null) {
+            GuiLegacyCompat.renderEntity(graphics, displayEntity, 312, 178, s, rot, 0,
+                    wrapper.mouseX, wrapper.mouseY, guiLeft, guiTop, mouse, true);
+         }
       }
    }
 

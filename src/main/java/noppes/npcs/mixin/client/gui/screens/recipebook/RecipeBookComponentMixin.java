@@ -3,9 +3,10 @@ package noppes.npcs.mixin.client.gui.screens.recipebook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.RecipeBookMenu;
-import net.minecraft.world.item.Items;
+import noppes.npcs.client.compat.RecipeBookCompat;
 import noppes.npcs.client.util.ClientRecipeRegister;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,8 +28,19 @@ public class RecipeBookComponentMixin {
     @Mutable
     private List<RecipeBookComponent.TabInfo> tabInfos;
 
+    @Final
+    @Shadow
+    @Mutable
+    private StackedItemContents stackedContents;
+
     @Shadow
     protected RecipeBookMenu menu;
+
+    // 原版汇总按物品种类记数并跳过损坏 附魔 改名物品 木工配方要按真实物品堆和配料模板判定
+    @Inject(method = "<init>", at = @At("RETURN"))
+    private void npcs$useExactStackedContents(RecipeBookMenu menu, List<RecipeBookComponent.TabInfo> tabInfos, CallbackInfo ci) {
+        this.stackedContents = new RecipeBookCompat.ExactStackedItemContents();
+    }
 
     @Inject(method = "init", at = @At("HEAD"))
     private void npcs$addCustomGlobalTab(int width, int height, Minecraft minecraft, boolean widthTooNarrow, CallbackInfo ci) {
@@ -38,7 +50,7 @@ public class RecipeBookComponentMixin {
             if (info.category() == ClientRecipeRegister.CRAFTING_CUSTOM_GLOBAL_CATEGORY) { return; }
         }
         List<RecipeBookComponent.TabInfo> tabs = new ArrayList<>(this.tabInfos);
-        tabs.add(new RecipeBookComponent.TabInfo(Items.CRAFTING_TABLE, ClientRecipeRegister.CRAFTING_CUSTOM_GLOBAL_CATEGORY));
+        tabs.add(RecipeBookCompat.globalCarpentryTab());
         this.tabInfos = tabs;
     }
 }

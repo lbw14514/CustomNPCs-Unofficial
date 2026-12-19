@@ -26,8 +26,8 @@ import org.joml.Vector4f;
 public class ChatMessages implements IChatMessages {
 
    protected static final Map<String, ChatMessages> users = new Hashtable<>();
-   protected static final RenderType type = RenderTypes.lines();
-   protected static final RenderType typeDepth = RenderTypes.linesTranslucent();
+   protected static final RenderType type = RenderTypes.textBackground();
+   protected static final RenderType typeDepth = RenderTypes.textBackgroundSeeThrough();
    protected Map<Long, TextBlockClient> messages = new TreeMap<>();
    protected final int boxLength = 46;
    protected String lastMessage = "";

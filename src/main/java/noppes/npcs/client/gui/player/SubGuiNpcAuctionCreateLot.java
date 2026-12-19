@@ -1,6 +1,5 @@
 package noppes.npcs.client.gui.player;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
@@ -310,7 +309,6 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             matrixStack.translate(prise.getX() + prise.getWidth() + 12, prise.getY() + 1);
             graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
             matrixStack.pushMatrix();
-            LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
             matrixStack.translate(4.5f, -1.5f);
             float scale = 12.0f / 256.0f;
             matrixStack.scale(scale, scale);
@@ -324,7 +322,6 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
         matrixStack.translate(guiLeft + 172.0f, guiTop + 132.0f);
         graphics.text(font, currency, 0, 0, CustomNpcs.MainColor.getRGB());
         matrixStack.pushMatrix();
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
         matrixStack.translate(font.width(currency), -1.5f);
         float scale = 12.0f / 256.0f;
         matrixStack.scale(scale, scale);
