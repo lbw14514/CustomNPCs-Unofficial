@@ -140,8 +140,8 @@ public class CustomServerPlaceRecipe<C extends Container> {
     }
 
     protected int findSlotMatchingUnusedItem(RecipeCarpentry npcRecipe, ItemStack stack) {
-        for(int slotId = 0; slotId < inventory.items.size(); ++slotId) {
-            ItemStack itemstack = inventory.items.get(slotId);
+        for(int slotId = 0; slotId < inventory.getNonEquipmentItems().size(); ++slotId) {
+            ItemStack itemstack = inventory.getNonEquipmentItems().get(slotId);
             if (NoppesUtilPlayer.compareItems(stack, itemstack, npcRecipe.getIgnoreDamage(), npcRecipe.getIgnoreNBT())) {
                 return slotId;
             }

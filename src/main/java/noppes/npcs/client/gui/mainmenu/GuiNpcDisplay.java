@@ -193,12 +193,12 @@ public class GuiNpcDisplay
       float[] displaySize = display.getDimensions();
       addTextField(12, x2 + 81, y, 30, 20, df.format(displaySize[0]))
               .setMinMaxDefault(-1.0d, 7.5d, displaySize[0])
-              .setHoverTexts("display.hover.hitbox.width", ("" + Math.round(baseSize.width * 1000.0) / 1000.0).replace(".", ","), ("" + Math.round(hitBoxWidth * 1000.0) / 1000.0).replace(".", ","));
+              .setHoverTexts("display.hover.hitbox.width", ("" + Math.round(baseSize.width() * 1000.0) / 1000.0).replace(".", ","), ("" + Math.round(hitBoxWidth * 1000.0) / 1000.0).replace(".", ","));
       addLabel(lID++, x2 + 115, y + 5, "H:")
               .setSize(12, 10);
       addTextField(13, x2 + 125, y, 30, 20, df.format(displaySize[1]))
               .setMinMaxDefault(-1.0d, 15.0d, displaySize[1])
-              .setHoverTexts("display.hover.hitbox.height", ("" + Math.round(baseSize.height * 1000.0) / 1000.0).replace(".", ","), ("" + Math.round(hitBoxHeight * 1000.0) / 1000.0).replace(".", ","));
+              .setHoverTexts("display.hover.hitbox.height", ("" + Math.round(baseSize.height() * 1000.0) / 1000.0).replace(".", ","), ("" + Math.round(hitBoxHeight * 1000.0) / 1000.0).replace(".", ","));
       // Next normal
       y += 23;
       addLabel(lID++, x0, y + 5, "display.bossbar")
@@ -292,7 +292,7 @@ public class GuiNpcDisplay
          case 12: {
             float f = textField.getFloat();
             float[] displaySize = display.getDimensions();
-            displaySize[0] = f < 0.0f ? baseSize.width : f;
+            displaySize[0] = f < 0.0f ? baseSize.width() : f;
             display.setDimensions(displaySize[0], displaySize[1]);
             if (f < 0.0f) { textField.setValue(df.format(displaySize[0])); }
             break;
@@ -300,7 +300,7 @@ public class GuiNpcDisplay
          case 13: {
             float f = textField.getFloat();
             float[] displaySize = display.getDimensions();
-            displaySize[1] = f < 0.0f ? baseSize.height : f;
+            displaySize[1] = f < 0.0f ? baseSize.height() : f;
             display.setDimensions(displaySize[0], displaySize[1]);
             if (f < 0.0f) { textField.setValue(df.format(displaySize[1])); }
             break;

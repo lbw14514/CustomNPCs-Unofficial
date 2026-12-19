@@ -287,7 +287,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    public void updatePlayerInventory() {
       entity.inventoryMenu.broadcastChanges();
       if (entity instanceof ServerPlayer player) {
-         player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
+         player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().getSelectedSlot(), player.getInventory().getItem(player.getInventory().getSelectedSlot())));
          PlayerQuestData questData = getData().questData;
          CustomNPCsScheduler.runTack(() -> {
             for (QuestData data : questData.activeQuests.values()) {

@@ -102,8 +102,8 @@ public class ContainerEntityInventory extends AbstractContainerMenu {
                 playerIn.inventoryMenu.broadcastChanges();
                 if (playerIn instanceof ServerPlayer player) {
                     player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0,
-                            player.getInventory().selected,
-                            player.getInventory().getItem(player.getInventory().selected)));
+                            player.getInventory().getSelectedSlot(),
+                            player.getInventory().getItem(player.getInventory().getSelectedSlot())));
                 }
             } // equipment
         }

@@ -168,7 +168,7 @@ public class ServerTickHandler {
                   continue;
                }
                ItemStack stack = null;
-               for (ItemStack s : bd.player.getInventory().items) {
+               for (ItemStack s : bd.player.getInventory().getNonEquipmentItems()) {
                   if (ItemBuilder.isBuilder(s, bd)) {
                      stack = s;
                      break;

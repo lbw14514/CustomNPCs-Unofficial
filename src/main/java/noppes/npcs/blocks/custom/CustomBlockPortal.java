@@ -93,7 +93,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
         return switch (state.getValue(TYPE)) {
             case 1 -> SHAPE_1;
             case 2 -> SHAPE_2;
-            default -> SHAPE;
+            default -> Block.column(16.0, 6.0, 12.0);
         };
     }
 

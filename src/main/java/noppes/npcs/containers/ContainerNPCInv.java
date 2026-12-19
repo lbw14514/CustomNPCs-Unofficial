@@ -84,7 +84,7 @@ public class ContainerNPCInv extends AbstractContainerMenu {
             slot.set(ItemStack.EMPTY);
             playerIn.inventoryMenu.broadcastChanges();
             if (playerIn instanceof ServerPlayer player) {
-               player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
+               player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().getSelectedSlot(), player.getInventory().getItem(player.getInventory().getSelectedSlot())));
             }
          }
       }

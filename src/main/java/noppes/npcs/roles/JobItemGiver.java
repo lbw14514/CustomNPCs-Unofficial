@@ -143,7 +143,7 @@ public class JobItemGiver extends JobInterface implements IJobItemGiver {
    }
 
    private boolean playerHasItem(Player player, Item item) {
-      for (ItemStack is : player.getInventory().items) {
+      for (ItemStack is : player.getInventory().getNonEquipmentItems()) {
          if (!is.isEmpty() && is.getItem() == item) { return true; }
       }
       for (ItemStack is : player.getInventory().armor) {
@@ -154,7 +154,7 @@ public class JobItemGiver extends JobInterface implements IJobItemGiver {
 
    private int freeInventorySlots(Player player) {
       int i = 0;
-      for (ItemStack is : player.getInventory().items) {
+      for (ItemStack is : player.getInventory().getNonEquipmentItems()) {
          if (NoppesUtilServer.isItemStackNull(is)) { ++i; }
       }
       return i;

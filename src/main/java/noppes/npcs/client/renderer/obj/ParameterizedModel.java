@@ -134,8 +134,8 @@ public class ParameterizedModel {
                 if (!path.endsWith(".png")) { path += ".png"; reset = true; }
                 if (reset) { location = Identifier.fromNamespaceAndPath(location.getNamespace(), path); }
 
-                AbstractTexture texture = mc.textureManager.getTexture(location);
-                AbstractTexture missing = mc.textureManager.getTexture(MISSING_TEXTURE_LOCATION);
+                AbstractTexture texture = mc.getTextureManager().getTexture(location);
+                AbstractTexture missing = mc.getTextureManager().getTexture(MISSING_TEXTURE_LOCATION);
                 if (texture != missing) {
                     if (!MATERIALS.containsKey(key)) {
                         if (spriteConstructor == null) {

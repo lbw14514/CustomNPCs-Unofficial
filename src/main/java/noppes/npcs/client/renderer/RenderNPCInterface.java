@@ -63,7 +63,7 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
 			if (auction != null) { title = Util.instance.getOldFormattedText(Component.translatable(auction.getName())); }
 		}
 		if (npc.messages != null) {
-			float height = npc.baseSize.height / 5.0F * npc.display.getSize();
+			float height = npc.baseSize.height() / 5.0F * npc.display.getSize();
 			float offset = npc.getBbHeight() * (1.2F + (npc.display.showName() ? (title.isEmpty() ? 0.15f : 0.25f) : 0.0f));
 			matrixStack.translate(0.0F, offset, 0.0F);
 			npc.messages.renderMessages(matrixStack, buffer, 0.666667F * height, npc.isInRange(entityRenderDispatcher.camera.getEntity(), 4.0D), light, false);
@@ -76,7 +76,7 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
 	}
 
 	protected void renderLivingLabel(T npc, PoseStack matrixStack, MultiBufferSource buffer, int light, String title) {
-		float scale = npc.baseSize.height / 5.0F * npc.display.getSize();
+		float scale = npc.baseSize.height() / 5.0F * npc.display.getSize();
 		float height = npc.getBbHeight() - 0.06F * scale;
 		matrixStack.pushPose();
 		Font font = getFont();

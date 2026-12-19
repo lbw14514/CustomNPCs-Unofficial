@@ -54,8 +54,8 @@ public class SubGuiSelectItemStack extends GuiBasic {
             renderStackInGUI(graphics, stack, x + 1.0f, y + 1.0f, 0.0f, 1.0f, null);
         }
 
-        for (int i = 0; i < player.getInventory().items.size(); i ++) {
-            ItemStack st = player.getInventory().items.get(i);
+        for (int i = 0; i < player.getInventory().getNonEquipmentItems().size(); i ++) {
+            ItemStack st = player.getInventory().getNonEquipmentItems().get(i);
             x = guiLeft + 7 + (i % 9) * 18;
             y = guiTop + 83 + (i / 9) * 18;
             if (i < 9) { y += 58; } else { y -= 18; }
@@ -81,7 +81,7 @@ public class SubGuiSelectItemStack extends GuiBasic {
         if (!hasSubGui()) {
             if (hoverPos == -1) { stack = ItemStack.EMPTY; }
             else if (hoverPos >= 0) {
-                stack = player.getInventory().items.get(hoverPos);
+                stack = player.getInventory().getNonEquipmentItems().get(hoverPos);
                 return true;
             }
         }

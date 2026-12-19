@@ -164,7 +164,7 @@ public class ScriptPlayerEventHandler {
             if (questObjective.isItemLeave()) {
                boolean ch = ItemStack.isSameItem(player.getInventory().getSelectedItem(), crafting);
                crafting.split(size);
-               player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().selected, player.getInventory().getItem(player.getInventory().selected)));
+               player.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, player.getInventory().getSelectedSlot(), player.getInventory().getItem(player.getInventory().getSelectedSlot())));
                if (ch) {
                   CompoundTag nbtStack = new CompoundTag();
                   StackNbt.save(player.getInventory().getSelectedItem(), nbtStack);
@@ -451,7 +451,7 @@ public class ScriptPlayerEventHandler {
       if (event.isCanceled()) {
          CompoundTag nbtStack = new CompoundTag();
          StackNbt.save(player.getMainHandItem(), nbtStack);
-         Packets.send(player, new PacketDetectHeldItem(player.getInventory().selected, nbtStack));
+         Packets.send(player, new PacketDetectHeldItem(player.getInventory().getSelectedSlot(), nbtStack));
       }
       CustomNpcs.debugData.end(event.getEntity());
    }
