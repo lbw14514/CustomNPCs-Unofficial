@@ -171,7 +171,7 @@ public class GuiTransportSelection extends GuiNPCInterface
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      extractBackground(graphics, mouseX, mouseY, partialTicks);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
       if (data.containsKey(scroll.getNormalSelected())) {
          TransportLocation select = TransportController.getInstance().getTransport(data.get(scroll.getNormalSelected()));
          if (select != null && !select.inventory.isEmpty()) {

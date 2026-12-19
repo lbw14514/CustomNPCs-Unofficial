@@ -535,7 +535,7 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       int x = hasSubGui() ? 0 : (int) (mouseX / bgScale);
       int y = hasSubGui() ? 0 : (int) (mouseY / bgScale);
       matrixStack.scale(bgScale, bgScale);
-      extractBackground(graphics, mouseX, mouseY, partialTicks);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
       if (title != null && !title.getString().isEmpty()) {
          GuiButtonNop.renderString(graphics, title, guiLeft + 4, guiTop + 5, guiLeft + imageWidth - 8, guiTop + 15,
                  CustomNpcs.LableColor.getRGB(), false, EnumAlignText.LEFT, true, null);

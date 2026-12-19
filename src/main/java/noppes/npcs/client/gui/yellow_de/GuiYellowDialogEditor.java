@@ -461,7 +461,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         float catScale = category != null ? category.getScale() : 1.0f;
         wrapper.mouseX = (int) (((hasSubGui() ? 0.0f : xMouse) - centerU) / catScale);
         wrapper.mouseY = (int) (((hasSubGui() ? 0.0f : yMouse) - centerV) / catScale);
-        if (drawDefaultBackground) { extractBackground(graphics, mouseX, mouseY, partialTicks); }
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
         // super
 
         hovered = null;

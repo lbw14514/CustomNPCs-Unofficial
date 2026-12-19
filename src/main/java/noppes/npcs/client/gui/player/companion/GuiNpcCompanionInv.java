@@ -45,7 +45,7 @@ public class GuiNpcCompanionInv extends GuiContainerNPCInterface<ContainerNPCCom
 
    @Override
    protected void renderBg(@NotNull GuiGraphicsExtractor graphics, float f, int xMouse, int yMouse) {
-      extractBackground(graphics, xMouse, yMouse, f);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
       graphics.blit(RenderPipelines.GUI_TEXTURED, resource, guiLeft, guiTop, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256);
       int size;
       if (role.getTalentLevel(EnumCompanionTalent.ARMOR) > 0) {

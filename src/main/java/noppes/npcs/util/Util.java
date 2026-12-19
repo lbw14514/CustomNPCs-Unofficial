@@ -1349,7 +1349,26 @@ public class Util implements IMethods {
     }
 
     public String getOldFormattedText(Component component) {
-        return parseJson(gson.fromJson(noppes.npcs.util.ComponentJson.toJson(component), JsonElement.class).getAsJsonObject());
+        if (component == null) { return ""; }
+        try {
+            JsonElement element = gson.fromJson(noppes.npcs.util.ComponentJson.toJson(component), JsonElement.class);
+            return oldFormattedElement(element);
+        } catch (Exception e) {
+            return component.getString();
+        }
+    }
+
+    // 2026-12-19 26.1 纯文本组件序列化为 JSON 字符串 数组也可能是根节点 不能直接 getAsJsonObject
+    private String oldFormattedElement(JsonElement element) {
+        if (element == null || element.isJsonNull()) { return ""; }
+        if (element.isJsonPrimitive()) { return element.getAsString(); }
+        if (element.isJsonArray()) {
+            StringBuilder sb = new StringBuilder();
+            for (JsonElement child : element.getAsJsonArray()) { sb.append(oldFormattedElement(child)); }
+            return sb.toString();
+        }
+        if (element.isJsonObject()) { return parseJson(element.getAsJsonObject()); }
+        return "";
     }
 
     private String parseJson(JsonObject js) {
@@ -1374,6 +1393,7 @@ public class Util implements IMethods {
         if (js.has("extra")) {
             for (JsonElement element : js.getAsJsonArray("extra").asList()) {
                 if (element.isJsonObject()) { temp.append(parseJson((JsonObject) element)); }
+                else if (element.isJsonPrimitive()) { temp.append(element.getAsString()); }
                 temp.append(ChatFormatting.RESET);
             }
         }

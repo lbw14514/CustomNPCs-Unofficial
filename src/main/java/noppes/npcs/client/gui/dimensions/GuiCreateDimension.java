@@ -125,7 +125,7 @@ public class GuiCreateDimension extends Screen {
 
     @Override
     public void extractRenderState(@Nonnull net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my, float pt) {
-        this.extractBackground(g, mx, my, pt);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
         g.centeredText(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
         g.text(this.font, Component.translatable("dimensions.enter.name"), nameField.getX(), nameField.getY() - 12, 0xA0A0A0);
         g.text(this.font, Component.translatable("selectWorld.enterSeed"), seedField.getX(), seedField.getY() - 12, 0xA0A0A0);

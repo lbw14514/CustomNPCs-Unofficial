@@ -75,7 +75,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       hoverText.clear();
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-      extractBackground(graphics, mouseX, mouseY, partialTicks);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
       matrixStack.pushMatrix();
       if (background != null) { background.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
       components.extractRenderState(graphics,  - getGuiLeft(), mouseY - getGuiTop(), partialTicks);

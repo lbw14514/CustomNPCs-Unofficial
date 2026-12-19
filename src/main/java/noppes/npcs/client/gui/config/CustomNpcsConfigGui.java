@@ -70,7 +70,7 @@ public class CustomNpcsConfigGui extends GuiBasic {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        extractBackground(graphics, mouseX, mouseY, partialTicks);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
         graphics.centeredText(font, titleLine, width / 2, 8, 0xFFFFFF);
         if (titleLine2 != null) { graphics.centeredText(font, titleLine2, width / 2, 20, 0xFFFFFF); }
 

@@ -372,7 +372,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      super.extractBackground(graphics, mouseX, mouseY, partialTicks);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (errTick != 0L && minecraft.level != null && errTick < minecraft.level.getGameTime()) {
          errTick = 0L;

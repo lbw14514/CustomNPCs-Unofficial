@@ -63,7 +63,7 @@ public abstract class GuiContainerNPCInterface2<T extends AbstractContainerMenu>
 
    @Override
    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int x, int y) {
-      extractBackground(graphics, x, y, partialTicks);
+// 2026-12-19 26.1 Screen 已统一调用 extractBackground 这里再调会二次模糊崩溃
       graphics.blit(RenderPipelines.GUI_TEXTURED, background != null ? background : rightBackground, guiLeft, guiTop, (float)(0), (float)(0), 256, 256, 256, 256);
       graphics.blit(RenderPipelines.GUI_TEXTURED, rightBackground, guiLeft + imageWidth - 200, guiTop, (float)(56), (float)(0), 200, 220, 256, 256);
       if (npc != null) { menuTabs.drawElements(graphics, x, y, partialTicks); }
