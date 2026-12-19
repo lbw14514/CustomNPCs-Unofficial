@@ -598,8 +598,23 @@ public class ClientProxy extends CommonProxy {
    public boolean hasConnection() { return Minecraft.getInstance().getConnection() != null; }
 
 
-   @SubscribeEvent
-   public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+@SubscribeEvent
+public static void onRegisterFluidModels(net.neoforged.neoforge.client.event.RegisterFluidModelsEvent event) {
+    for (ICustomElement element : noppes.npcs.CustomBlocks.customfluid.values()) {
+        if (!(element instanceof noppes.npcs.fluids.CustomFluid fluid) || fluid.getBlock() == null) { continue; }
+        String name = fluid.getCustomName();
+        Identifier still = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + name + "_still");
+        Identifier flowing = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + name + "_flow");
+        // 2026-12-19 26.1 自定义流体必须注册 FluidModel 否则缺失模型且不渲染 纹理由 createAllBlockFiles 着色生成
+        net.minecraft.client.renderer.block.FluidModel.Unbaked model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+            new net.minecraft.client.resources.model.sprite.Material(still),
+            new net.minecraft.client.resources.model.sprite.Material(flowing), null, null);
+        event.register(model, fluid.getSource(), fluid.getFlowing());
+    }
+}
+
+@SubscribeEvent
+public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
       event.register(CustomContainer.container_carpentrybench, GuiNpcCarpentryBench::new);
       event.register(CustomContainer.container_mail, GuiMailmanWrite::new);
       event.register(CustomContainer.container_managebanks, GuiNpcManageBanks::new);
