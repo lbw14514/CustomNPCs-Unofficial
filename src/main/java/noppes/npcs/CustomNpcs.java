@@ -309,7 +309,7 @@ public class CustomNpcs {
 
       NeoForge.EVENT_BUS.register(new ServerEventsHandler());
       NeoForge.EVENT_BUS.register(new ServerTickHandler());
-      if (proxy.getClass() != CommonProxy.class) { NeoForge.EVENT_BUS.register(proxy); }
+      // 2026-12-19 ClientProxy 的 mod 事件方法由 @EventBusSubscriber 自动注册 不再把实例挂到游戏总线
       NeoForge.EVENT_BUS.register(this);
       NeoForge.EVENT_BUS.register(new CustomNpcsPermissions());
 

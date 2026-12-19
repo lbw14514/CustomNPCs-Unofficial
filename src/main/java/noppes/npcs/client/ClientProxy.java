@@ -599,7 +599,7 @@ public class ClientProxy extends CommonProxy {
 
 
    @SubscribeEvent
-   public void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+   public static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
       event.register(CustomContainer.container_carpentrybench, GuiNpcCarpentryBench::new);
       event.register(CustomContainer.container_mail, GuiMailmanWrite::new);
       event.register(CustomContainer.container_managebanks, GuiNpcManageBanks::new);

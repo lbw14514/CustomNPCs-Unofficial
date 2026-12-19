@@ -285,7 +285,7 @@ public class ClientTickHandler {
    }
 
    @SubscribeEvent(priority = EventPriority.HIGHEST)
-   public void cnpcMouseInput(InputEvent.MouseButton event) {
+   public void cnpcMouseInput(InputEvent.MouseButton.Post event) {
       MouseHandler mh = Minecraft.getInstance().mouseHandler;
       cnpcMouseInput(event.getButton(), mh.xpos(), mh.ypos(),
               mh.getXVelocity(), mh.getYVelocity(),

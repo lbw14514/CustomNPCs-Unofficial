@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.VanillaPackResources;
 import net.minecraft.server.packs.repository.Pack;
@@ -21,7 +22,6 @@ import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.mixin.client.renderer.texture.ITextureAtlasMixin;
 import noppes.npcs.mixin.client.renderer.texture.ITextureManagerMixin;
-import noppes.npcs.mixin.server.packs.IFilePackResourcesMixin;
 import noppes.npcs.mixin.server.packs.IVanillaPackResourcesMixin;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.GuiBasicContainer;
@@ -35,6 +35,7 @@ import javax.annotation.Nonnull;
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.io.InputStream;
 import java.nio.file.FileVisitOption;
 import java.nio.file.Files;
@@ -439,10 +440,13 @@ public abstract class ResourceSelection
     private static void scanPackResources(Map<String, TreeMap<Identifier, Long>> map,
                                           String suffix,
                                           PackResources packResources) {
-        if (packResources instanceof IFilePackResourcesMixin filePack) {
-            progressFile(map, suffix, filePack.getFile());
+if (packResources instanceof FilePackResources filePack) {
+            // 2026-12-19 IFilePackResourcesMixin 已停用 不能再引用 mixin 包接口 改为反射读取
+            File packFile = getPackFile(filePack);
+            if (packFile != null) { progressFile(map, suffix, packFile); }
             try {
-                checkZipFile(map, suffix, filePack.getZipFile());
+                ZipFile packZip = getPackZip(filePack);
+                if (packZip != null) { checkZipFile(map, suffix, packZip); }
             } catch (Exception ignored) {
             }
         } else if (packResources instanceof VanillaPackResources vanillaPack) {
@@ -605,13 +609,42 @@ public abstract class ResourceSelection
     }
 
     protected void progressPackResources(PackResources packResources) {
-        if (packResources instanceof IFilePackResourcesMixin filePack) {
-            progressFile(filePack.getFile());
-            try { checkZipFile(filePack.getZipFile()); } catch (Exception ignored) { }
+if (packResources instanceof FilePackResources filePack) {
+            File packFile = getPackFile(filePack);
+            if (packFile != null) { progressFile(packFile); }
+            try {
+                ZipFile packZip = getPackZip(filePack);
+                if (packZip != null) { checkZipFile(packZip); }
+            } catch (Exception ignored) { }
         }
         else if (packResources instanceof VanillaPackResources vanillaPack) {
             for (Path path : ((IVanillaPackResourcesMixin) vanillaPack).getPathsForType().get(PackType.CLIENT_RESOURCES)) { progressPath(path); }
         }
+    }
+
+    private static File getPackFile(FilePackResources pack) {
+        Object access = getPrivateField(pack, "zipFileAccess");
+        return access == null ? null : (getPrivateField(access, "file") instanceof File file ? file : null);
+    }
+
+    private static ZipFile getPackZip(FilePackResources pack) {
+        Object access = getPrivateField(pack, "zipFileAccess");
+        return access == null ? null : (getPrivateField(access, "zipFile") instanceof ZipFile zip ? zip : null);
+    }
+
+    private static Object getPrivateField(Object owner, String name) {
+        for (Class<?> c = owner.getClass(); c != null; c = c.getSuperclass()) {
+            try {
+                Field f = c.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(owner);
+            } catch (NoSuchFieldException ignored) {
+            } catch (Exception e) {
+                LogWriter.error("Cannot read FilePackResources field " + name, e);
+                return null;
+            }
+        }
+        return null;
     }
 
     protected void progressPath(Path path) {
