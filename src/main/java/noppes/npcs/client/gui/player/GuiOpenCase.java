@@ -23,6 +23,7 @@ import noppes.npcs.controllers.MarcetController;
 import noppes.npcs.controllers.data.Deal;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.util.ValueUtil;
+import org.joml.Matrix4f;
 
 import java.util.*;
 
@@ -79,6 +80,7 @@ public class GuiOpenCase extends GuiBasic {
         float y = height * 0.5f - 19.0f;
         float caseScale = 36.0f;
         boolean isRotX = true;
+        Matrix4f spinPose = null;
         if (minecraft.level != null) {
             if (startTicks > 0) {
                 float tick = ValueUtil.correctFloat(partialTicks + (float) (startTicks - minecraft.level.getGameTime()), 0.0f , Float.MAX_VALUE);
@@ -101,10 +103,11 @@ public class GuiOpenCase extends GuiBasic {
                         caseScale = 72.0f;
                         float cos = ValueUtil.correctFloat((float) Math.cos(90.0d * tick / (double) maxTick * Math.PI / 180.0d), 0.0f, 1.0f);
                         matrixStack.translate(x, y);
-                        matrixStack.translate(8.0f, 18.0f);
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        matrixStack.translate(-8.0f, 0.0f);
+                        spinPose = ModelBuffer.guiMatrix(graphics);
+                        spinPose.translate(8.0f, 18.0f, 36.0f)
+                                .rotate(Axis.XP.rotationDegrees(-30.0f))
+                                .rotate(Axis.YP.rotationDegrees(cos * -360.0f))
+                                .translate(-8.0f, 0.0f, -36.0f);
                         if (tick <= 0.0f) {
                             maxTick = 10;
                             startTicks = minecraft.level.getGameTime() + maxTick;
@@ -213,15 +216,16 @@ public class GuiOpenCase extends GuiBasic {
                 matrixStack.translate(x, y);
             }
         }
-        if (isRotX) { noppes.npcs.util.LegacyRenderCompat.noop(); }
-        noppes.npcs.util.LegacyRenderCompat.noop();
-        matrixStack.scale(caseScale, -caseScale);
+        Matrix4f modelTransform = spinPose != null ? spinPose : ModelBuffer.guiMatrix(graphics);
+        if (spinPose == null && isRotX) { modelTransform.rotate(Axis.XP.rotationDegrees(-30.0f)); }
+        modelTransform.rotate(Axis.YP.rotationDegrees(-75.0f));
+        modelTransform.scale(caseScale, -caseScale, caseScale);
         if (rotTop != 0.0f) {
-            ModelBuffer.render(CHEST_BODY, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            noppes.npcs.util.LegacyRenderCompat.noop();
-            ModelBuffer.render(CHEST_TOP, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.submitGui(graphics, CHEST_BODY, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            modelTransform.rotate(Axis.ZP.rotationDegrees(rotTop));
+            ModelBuffer.submitGui(graphics, CHEST_TOP, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         }
-        else { ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+        else { ModelBuffer.submitGui(graphics, CHEST_FULL, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
         matrixStack.popMatrix();
         if (startTicks == 0 && step == 6) { super.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
     }

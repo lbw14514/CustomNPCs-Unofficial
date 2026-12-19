@@ -19,6 +19,7 @@ import noppes.npcs.api.client.IRenderSystem;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.shared.client.gui.components.custom.CustomGuiEntityDisplay;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
+import noppes.npcs.client.renderer.obj.ParameterizedModel;
 import noppes.npcs.util.ValueUtil;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -124,9 +125,11 @@ public class WrapperRenderSystem implements IRenderSystem {
     @Override
     public void drawOBJ(GuiGraphicsExtractor graphics, String Identifier, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay) {
         if (Identifier == null || Identifier.isEmpty()) { return; }
-        ModelBuffer.render(graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), net.minecraft.resources.Identifier.parse(Identifier), visibleMeshes, materialTextures,
+        Matrix4f transform = ModelBuffer.guiMatrix(graphics);
+        ParameterizedModel model = ModelBuffer.getParameterizedModel(net.minecraft.resources.Identifier.parse(Identifier), visibleMeshes, materialTextures, false, 0);
+        ModelBuffer.submitGui(graphics, model, transform,
                 ValueUtil.correctInt(lightMap, 0, LightCoordsUtil.FULL_BRIGHT),
-                ValueUtil.correctInt(overlay, 0, OverlayTexture.NO_OVERLAY), 0);
+                ValueUtil.correctInt(overlay, 0, OverlayTexture.NO_OVERLAY));
     }
 
 }

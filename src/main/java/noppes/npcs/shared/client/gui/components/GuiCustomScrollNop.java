@@ -39,6 +39,7 @@ import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import noppes.npcs.shared.common.util.ComponentOrderComparator;
 import noppes.npcs.util.Util;
 import noppes.npcs.util.ValueUtil;
+import org.joml.Matrix4f;
 
 import javax.annotation.Nonnull;
 
@@ -771,12 +772,13 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
          matrixStack.pushMatrix();
          if (rd.isOBJ()) {
             matrixStack.translate(x + 5.0f + rd.tW, y + k + 3.0f + rd.tH);
-            if (rd.rotateX != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
-            if (rd.rotateY != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
-            if (rd.rotateZ != 0.0f) { noppes.npcs.util.LegacyRenderCompat.noop(); }
-            matrixStack.scale(rd.scaleX, -rd.scaleY);
+            Matrix4f modelTransform = ModelBuffer.guiMatrix(graphics).translate(0.0f, 0.0f, rd.tD);
+            if (rd.rotateX != 0.0f) { modelTransform.rotate(Axis.XP.rotationDegrees(rd.rotateX)); }
+            if (rd.rotateY != 0.0f) { modelTransform.rotate(Axis.YP.rotationDegrees(rd.rotateY)); }
+            if (rd.rotateZ != 0.0f) { modelTransform.rotate(Axis.ZP.rotationDegrees(rd.rotateZ)); }
+            modelTransform.scale(rd.scaleX, -rd.scaleY, rd.scaleZ);
             if (rd.modelOBJ == null) { rd.modelOBJ = ModelBuffer.getParameterizedModel(rd.resource, rd.visibleMeshes, rd.materialTextures, true, 0); }
-            ModelBuffer.render(rd.modelOBJ, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.submitGui(graphics, rd.modelOBJ, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
          }
          else {
             boolean hasStack = stacks != null && !stacks.isEmpty() && i < stacks.size();

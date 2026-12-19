@@ -26,6 +26,7 @@ import noppes.npcs.controllers.data.RecipeCarpentry;
 import noppes.npcs.controllers.data.RecipesDefault;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.PacketSync;
+import noppes.npcs.server.compat.RecipeBookServerCompat;
 import noppes.npcs.shared.common.util.LogWriter;
 
 import javax.annotation.Nonnull;
@@ -106,7 +107,8 @@ public class RecipeController implements IRecipeHandler {
    public void load() {
       loadCategories();
       EventHooks.onGlobalRecipesLoaded(this);
-      CustomNpcs.proxy.syncRecipeManager();
+      RecipeBookServerCompat.rebuild(CustomNpcs.Server);
+      if (CustomNpcs.Server == null) { CustomNpcs.proxy.syncRecipeManager(); }
    }
 
    public void reloadGlobalRecipes() {
@@ -288,6 +290,7 @@ public class RecipeController implements IRecipeHandler {
    }
 
    public void sendTo(ServerPlayer player) {
+      RecipeBookServerCompat.syncToPlayer(player);
       // global recipes
       for (int i = 11; i < 13; i++) {
          for (List<RecipeCarpentry> group : new ArrayList<>((i == 11 ? globalRecipes : anvilRecipes).values())) {
@@ -301,8 +304,29 @@ public class RecipeController implements IRecipeHandler {
    }
 
    public List<Recipe<?>> getKnownRecipes() {
-      // 26.1 配方书改用 RecipeDisplay/RecipeCollection 自定义配方无法注入原版配方书，ClientProxy 已停用注入，这里返回空表
+      // 26.1 展示条目由 RecipeBookServerCompat 直接同步 旧接口没有调用方 保留空表
       return new ArrayList<>();
+   }
+
+   public List<RecipeCarpentry> getRecipeBookRecipes(boolean isGlobal) {
+      List<RecipeCarpentry> result = new ArrayList<>();
+      for (List<RecipeCarpentry> group : (isGlobal ? globalRecipes : anvilRecipes).values()) {
+         for (RecipeCarpentry recipe : group) {
+            if (recipe.isValid() && recipe.showInRecipeBook()) { result.add(recipe); }
+         }
+      }
+      result.sort(Comparator.comparing(recipe -> recipe.getId().toString()));
+      return result;
+   }
+
+   public List<RecipeCarpentry> getCraftingRecipes(boolean isGlobal) {
+      List<RecipeCarpentry> result = new ArrayList<>();
+      for (List<RecipeCarpentry> group : (isGlobal ? globalRecipes : anvilRecipes).values()) {
+         for (RecipeCarpentry recipe : group) {
+            if (recipe.isValid()) { result.add(recipe); }
+         }
+      }
+      return result;
    }
 
    public void deleteGroup(boolean isGlobal, String group) {
@@ -363,8 +387,8 @@ public class RecipeController implements IRecipeHandler {
 
    public void updateToAll() {
       if (CustomNpcs.Server != null) {
+         RecipeBookServerCompat.rebuild(CustomNpcs.Server);
          for (ServerPlayer pl : CustomNpcs.Server.getPlayerList().getPlayers()) {
-            CustomNpcs.proxy.syncRecipeManager();
             sendTo(pl);
          } // update all
       }

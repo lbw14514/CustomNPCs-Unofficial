@@ -1,16 +1,25 @@
 package noppes.npcs.client.renderer.obj;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.render.TextureSetup;
+import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.metadata.animation.FrameSize;
 import net.minecraft.client.resources.model.ModelBaker;
@@ -23,6 +32,8 @@ import net.minecraft.client.resources.model.sprite.MaterialBaker;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.util.context.ContextMap;
 import net.neoforged.neoforge.client.model.NeoForgeModelProperties;
@@ -34,6 +45,8 @@ import net.neoforged.neoforge.client.model.quad.BakedNormals;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.shared.client.model.util.CustomRenderStates;
 import noppes.npcs.shared.common.util.LogWriter;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -134,6 +147,30 @@ public class ParameterizedModel {
             collector.submitCustomGeometry(poseStack, renderType,
                     (pose, consumer) -> emitQuads(pose, consumer, quads, lightMap, overlay));
         }
+    }
+
+    public void submitGui(GuiGraphicsExtractor graphics, Matrix4f transform, int lightMap, int overlay) {
+        ScreenRectangle scissor = graphics.peekScissorStack();
+        for (Map.Entry<Identifier, List<BakedQuad>> entry : bakedQuads.entrySet()) {
+            RenderType renderType = CustomRenderStates.getObjRenderType(entry.getKey(), CustomRenderStates.BLEND.NORMAL.getValue(), false);
+            GuiObjRenderState state = new GuiObjRenderState(renderType.pipeline(), guiTextureSetup(entry.getKey()),
+                    new ArrayList<>(entry.getValue()), new Matrix4f(transform), lightMap, overlay, effectiveColorMask(), scissor);
+            if (state.bounds() != null) {
+                graphics.submitGuiElementRenderState(state);
+            }
+        }
+    }
+
+    private static TextureSetup guiTextureSetup(Identifier texture) {
+        Minecraft minecraft = Minecraft.getInstance();
+        AbstractTexture mainTexture = minecraft.getTextureManager().getTexture(texture);
+        return new TextureSetup(
+                mainTexture.getTextureView(),
+                minecraft.gameRenderer.overlayTexture().getTextureView(),
+                minecraft.gameRenderer.lightmap(),
+                mainTexture.getSampler(),
+                RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST),
+                RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
     }
 
     private void emitQuads(PoseStack.Pose pose, VertexConsumer consumer, List<BakedQuad> quads, int lightMap, int overlay) {
@@ -282,6 +319,121 @@ public class ParameterizedModel {
 
         @Override
         public BakedQuad.MaterialInfo materialInfo(BakedQuad.MaterialInfo material) { return material; }
+    }
+
+    private static final class GuiObjRenderState implements GuiElementRenderState {
+        // GuiRenderer 在正交投影外再沿 z 平移 -11000 2D 图元的 z=0 正好落在远面 模型要放到近处才能过深度比较
+        private static final float DEPTH_BASE = 9000.0F;
+        private static final float DEPTH_LIMIT = 1000.0F;
+
+        private final RenderPipeline pipeline;
+        private final TextureSetup textureSetup;
+        private final List<BakedQuad> quads;
+        private final Matrix4f transform;
+        private final Matrix3f normalMatrix;
+        private final int lightMap;
+        private final int overlay;
+        private final int colorMask;
+        private final ScreenRectangle scissor;
+        private final ScreenRectangle bounds;
+
+        GuiObjRenderState(RenderPipeline pipeline, TextureSetup textureSetup, List<BakedQuad> quads,
+                          Matrix4f transform, int lightMap, int overlay, int colorMask, ScreenRectangle scissor) {
+            this.pipeline = pipeline;
+            this.textureSetup = textureSetup;
+            this.quads = quads;
+            this.transform = transform;
+            this.normalMatrix = new Matrix3f(transform).invert().transpose();
+            this.lightMap = lightMap;
+            this.overlay = overlay;
+            this.colorMask = colorMask;
+            this.scissor = scissor;
+            this.bounds = calculateBounds(quads, transform, scissor);
+        }
+
+        private static ScreenRectangle calculateBounds(List<BakedQuad> quads, Matrix4f transform, ScreenRectangle scissor) {
+            float minX = Float.POSITIVE_INFINITY;
+            float minY = Float.POSITIVE_INFINITY;
+            float maxX = Float.NEGATIVE_INFINITY;
+            float maxY = Float.NEGATIVE_INFINITY;
+            Vector3f position = new Vector3f();
+            for (BakedQuad quad : quads) {
+                for (int vertex = 0; vertex < 4; vertex++) {
+                    transform.transformPosition(quad.position(vertex), position);
+                    minX = Math.min(minX, position.x());
+                    minY = Math.min(minY, position.y());
+                    maxX = Math.max(maxX, position.x());
+                    maxY = Math.max(maxY, position.y());
+                }
+            }
+            if (!(minX < maxX) || !(minY < maxY)) {
+                return null;
+            }
+            int left = Mth.floor(minX);
+            int top = Mth.floor(minY);
+            ScreenRectangle bounds = new ScreenRectangle(left, top, Mth.ceil(maxX) - left, Mth.ceil(maxY) - top);
+            return scissor != null ? scissor.intersection(bounds) : bounds;
+        }
+
+        @Override
+        public void buildVertices(VertexConsumer consumer) {
+            QuadInstance instance = new QuadInstance();
+            instance.setColor(colorMask);
+            instance.setLightCoords(lightMap);
+            instance.setOverlayCoords(overlay);
+            Vector3f position = new Vector3f();
+            Vector3f faceNormal = new Vector3f();
+            Vector3f normal = new Vector3f();
+            for (BakedQuad quad : quads) {
+                int lightEmission = quad.materialInfo().lightEmission();
+                Vector3fc baseNormal = quad.direction().getUnitVec3f();
+                normalMatrix.transform(baseNormal, faceNormal);
+                normalizeNormal(faceNormal, baseNormal);
+                for (int vertex = 0; vertex < 4; vertex++) {
+                    int packedNormal = quad.bakedNormals().normal(vertex);
+                    if (BakedNormals.isUnspecified(packedNormal)) {
+                        normal.set(faceNormal);
+                    } else {
+                        BakedNormals.unpack(packedNormal, normal);
+                        normalMatrix.transform(normal, normal);
+                        normalizeNormal(normal, baseNormal);
+                    }
+                    transform.transformPosition(quad.position(vertex), position);
+                    long packedUv = quad.packedUV(vertex);
+                    consumer.addVertex(position.x(), position.y(), guiDepth(position.z()));
+                    consumer.setColor(ARGB.multiply(instance.getColor(vertex), quad.bakedColors().color(vertex)));
+                    consumer.setUv(UVPair.unpackU(packedUv), UVPair.unpackV(packedUv));
+                    consumer.setOverlay(instance.overlayCoords());
+                    consumer.setLight(instance.getLightCoordsWithEmission(vertex, lightEmission));
+                    consumer.setNormal(normal.x(), normal.y(), normal.z());
+                }
+            }
+        }
+
+        private static void normalizeNormal(Vector3f normal, Vector3fc fallback) {
+            // 脚本允许 z 轴零缩放 这时法线矩阵退化 用面朝向兜底避免着色出现 NaN
+            if (!(normal.lengthSquared() > 1.0E-8F)) {
+                normal.set(fallback);
+            } else {
+                normal.normalize();
+            }
+        }
+
+        private static float guiDepth(float z) {
+            return DEPTH_BASE + Mth.clamp(z, -DEPTH_LIMIT, DEPTH_LIMIT - 1.0F);
+        }
+
+        @Override
+        public RenderPipeline pipeline() { return pipeline; }
+
+        @Override
+        public TextureSetup textureSetup() { return textureSetup; }
+
+        @Override
+        public ScreenRectangle scissorArea() { return scissor; }
+
+        @Override
+        public ScreenRectangle bounds() { return bounds; }
     }
 
 }

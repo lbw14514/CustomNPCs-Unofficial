@@ -18,10 +18,17 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -39,6 +46,7 @@ import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.api.wrapper.ItemStackWrapper;
 import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.api.wrapper.gui.WrapperRecipe;
+import noppes.npcs.client.util.ClientRecipeRegister;
 import noppes.npcs.controllers.RecipeController;
 import noppes.npcs.util.CustomRecipeMatcher;
 
@@ -326,6 +334,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    @Override
    public boolean isRecipeItemsEmpty() {
       for (Ingredient ingredient : ingredients) {
+         if (ingredient == null) { continue; }
          for (ItemStack stack : noppes.npcs.util.Util.getIngredientItems(ingredient)) {
             if (!stack.isEmpty()) { return false; }
          }
@@ -345,14 +354,67 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    public @Nonnull CraftingBookCategory category() { return CraftingBookCategory.MISC; }
 
    @Override
+   public @Nonnull RecipeBookCategory recipeBookCategory() {
+      // 原版工作台配方书没有自定义页签入口 全局配方借用杂项分类才能显示在普通合成界面
+      if (isGlobal) { return RecipeBookCategories.CRAFTING_MISC; }
+      return ClientRecipeRegister.CRAFTING_CUSTOM_ANVIL_CATEGORY;
+   }
+
+   @Override
    public @Nonnull String group() { return group; }
 
    public @Nonnull String getGroup() { return group; }
 
    @Override
    public @Nonnull PlacementInfo placementInfo() {
-      if (isShaped) { return PlacementInfo.create(ingredients); }
-      return PlacementInfo.create(ingredients.stream().filter(ing -> !ing.isEmpty()).toList());
+      int gridSize = isGlobal ? 3 : 4;
+      if (isShaped && (width <= 0 || height <= 0 || width > gridSize || height > gridSize)) { return PlacementInfo.NOT_PLACEABLE; }
+      List<Optional<Ingredient>> slots = new ArrayList<>(Collections.nCopies(gridSize * gridSize, Optional.empty()));
+      if (isShaped) {
+         // 摆料辅助把非 ShapedRecipe 按整个网格遍历 这里直接给出按原版居中规则铺满网格的映射
+         int startRow = height < gridSize / 2.0F ? Mth.floor(gridSize / 2.0F - height / 2.0F) : 0;
+         int startCol = width < gridSize / 2.0F ? Mth.floor(gridSize / 2.0F - width / 2.0F) : 0;
+         for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+               int ingredientIndex = row * width + col;
+               if (ingredientIndex >= ingredients.size()) { continue; }
+               Ingredient ingredient = ingredients.get(ingredientIndex);
+               if (ingredient != null && !ingredient.isEmpty()) {
+                  slots.set((startRow + row) * gridSize + startCol + col, Optional.of(ingredient));
+               }
+            }
+         }
+      } else {
+         int slot = 0;
+         for (Ingredient ingredient : ingredients) {
+            if (ingredient == null || ingredient.isEmpty()) { continue; }
+            if (slot >= slots.size()) { return PlacementInfo.NOT_PLACEABLE; }
+            slots.set(slot++, Optional.of(ingredient));
+         }
+      }
+      return PlacementInfo.createFromOptionals(slots);
+   }
+
+   @Override
+   public List<RecipeDisplay> display() {
+      if (!showInRecipeBook || result.isEmpty()) { return List.of(); }
+      SlotDisplay resultDisplay = new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromNonEmptyStack(result));
+      SlotDisplay station = new SlotDisplay.ItemSlotDisplay(Items.CRAFTING_TABLE);
+      if (isShaped) {
+         if (width <= 0 || height <= 0) { return List.of(); }
+         List<SlotDisplay> slots = new ArrayList<>(width * height);
+         for (int i = 0; i < width * height; i++) {
+            Ingredient ingredient = i < ingredients.size() ? ingredients.get(i) : null;
+            slots.add(ingredient == null || ingredient.isEmpty() ? SlotDisplay.Empty.INSTANCE : ingredient.display());
+         }
+         return List.of(new ShapedCraftingRecipeDisplay(width, height, slots, resultDisplay, station));
+      }
+      List<SlotDisplay> slots = new ArrayList<>();
+      for (Ingredient ingredient : ingredients) {
+         if (ingredient != null && !ingredient.isEmpty()) { slots.add(ingredient.display()); }
+      }
+      if (slots.isEmpty()) { return List.of(); }
+      return List.of(new ShapelessCraftingRecipeDisplay(slots, resultDisplay, station));
    }
 
    @Override
@@ -482,7 +544,7 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
 
    @Override
    public boolean isValid() {
-      return !name.isEmpty() && !getResult().isEmpty() && !isRecipeItemsEmpty();
+      return !name.isEmpty() && !result.isEmpty() && !isRecipeItemsEmpty();
    }
 
    @Override

@@ -76,6 +76,7 @@ import noppes.npcs.api.wrapper.client.WrapperMinecraft;
 import noppes.npcs.client.controllers.MusicController;
 import noppes.npcs.client.controllers.PresetController;
 import noppes.npcs.client.compat.ClientItemModelCompat;
+import noppes.npcs.client.compat.RecipeBookCompat;
 import noppes.npcs.client.gui.*;
 import noppes.npcs.client.gui.availability.SubGuiNpcAvailabilityItemStacks;
 import noppes.npcs.client.gui.custom.GuiCustom;
@@ -587,8 +588,15 @@ public class ClientProxy extends CommonProxy {
    @Override
    protected void syncRecipe(RecipeBook book) {
       super.syncRecipe(book);
-      // 26.1 配方书只认服务端同步的 RecipeDisplayEntry 自定义配方 display 为空且页签界面混入已停用
-      // 仅重建 RecipeCollection 没有可用展示和摆料链路 待服务端展示同步与界面一起恢复
+      if (book instanceof ClientRecipeBook clientBook) {
+         Minecraft minecraft = Minecraft.getInstance();
+         if (minecraft.isSameThread()) { RecipeBookCompat.rebuildClient(minecraft, clientBook); }
+         else {
+            minecraft.execute(() -> {
+               if (minecraft.player != null) { RecipeBookCompat.rebuildClient(minecraft, minecraft.player.getRecipeBook()); }
+            });
+         }
+      }
    }
 
    @Override

@@ -45,6 +45,7 @@ import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.components.*;
 import noppes.npcs.shared.client.gui.listeners.ICustomScrollListener;
 import noppes.npcs.shared.client.gui.listeners.ITextfieldListener;
+import org.joml.Matrix4f;
 
 import javax.annotation.Nonnull;
 
@@ -175,13 +176,15 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
             org.joml.Matrix3x2fStack matrixStack = graphics.pose();
             matrixStack.pushMatrix();
             matrixStack.translate(guiLeft + 30, guiTop + 21);
+            Matrix4f modelBase = ModelBuffer.guiMatrix(graphics);
             if ((System.currentTimeMillis()) % 10000 < 2000) {
                 float i = (float) ((System.currentTimeMillis()) % 2000);
                 if (!start) {
-                    noppes.npcs.util.LegacyRenderCompat.noop();
-                    noppes.npcs.util.LegacyRenderCompat.noop();
-                    matrixStack.scale(16.0f, -16.0f);
-                    ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                    Matrix4f modelTransform = new Matrix4f(modelBase)
+                            .rotate(Axis.XP.rotationDegrees(-15.0f))
+                            .rotate(Axis.YP.rotationDegrees(-75.0f))
+                            .scale(16.0f, -16.0f, 16.0f);
+                    ModelBuffer.submitGui(graphics, CHEST_FULL, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     if (i >= 1980) { start = true; }
                 }
                 else {
@@ -191,31 +194,32 @@ public class SubGuiNPCManageDeal extends GuiContainerNPCInterface<ContainerNPCTr
                         if (i < 600) { rot = 0.033333f * i; }
                         else if (i < 1700) { rot = - 0.027273f * i + 36.363636f; }
                         else { rot = 0.033333f * i - 66.666666f; }
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        matrixStack.scale(16.0f, -16.0f);
-                        ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        Matrix4f modelTransform = new Matrix4f(modelBase)
+                                .rotate(Axis.XP.rotationDegrees(-15.0f))
+                                .rotate(Axis.YP.rotationDegrees(-75.0f + rot))
+                                .scale(16.0f, -16.0f, 16.0f);
+                        ModelBuffer.submitGui(graphics, CHEST_FULL, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     }
                     else {
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        matrixStack.scale(16.0f, -16.0f);
-                        ModelBuffer.render(CHEST_BODY, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        Matrix4f modelTransform = new Matrix4f(modelBase)
+                                .rotate(Axis.XP.rotationDegrees(-15.0f))
+                                .rotate(Axis.YP.rotationDegrees(-75.0f))
+                                .scale(16.0f, -16.0f, 16.0f);
+                        ModelBuffer.submitGui(graphics, CHEST_BODY, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                         if (i < 1500) { rot = 0.016667f * i; }
                         else if (i < 1900) { rot = 25.0f; }
                         else { rot = -0.25f * i + 500.0f; }
-                        matrixStack.pushMatrix();
-                        noppes.npcs.util.LegacyRenderCompat.noop();
-                        ModelBuffer.render(CHEST_TOP, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-                        matrixStack.popMatrix();
+                        modelTransform.rotate(Axis.ZP.rotationDegrees(rot));
+                        ModelBuffer.submitGui(graphics, CHEST_TOP, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                     }
                 }
             }
             else {
-                noppes.npcs.util.LegacyRenderCompat.noop();
-                noppes.npcs.util.LegacyRenderCompat.noop();
-                matrixStack.scale(16.0f, -16.0f);
-                ModelBuffer.render(CHEST_FULL, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                Matrix4f modelTransform = new Matrix4f(modelBase)
+                        .rotate(Axis.XP.rotationDegrees(-15.0f))
+                        .rotate(Axis.YP.rotationDegrees(-75.0f))
+                        .scale(16.0f, -16.0f, 16.0f);
+                ModelBuffer.submitGui(graphics, CHEST_FULL, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
             matrixStack.popMatrix();
             graphics.horizontalLine(guiLeft + 170, guiLeft + imageWidth - 4, guiTop + 143, color);

@@ -2,29 +2,33 @@ package noppes.npcs.containers;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
-import net.minecraft.world.inventory.*;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.AbstractCraftingMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.RecipeBookType;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomContainer;
 import noppes.npcs.controllers.RecipeController;
 import noppes.npcs.controllers.data.RecipeCarpentry;
-import noppes.npcs.mixin.world.item.crafting.IRecipeManagerMixin;
 
 import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.Map;
+import javax.annotation.Nullable;
+import java.util.List;
 
 // net.minecraft.world.inventory.CraftingMenu
-public class ContainerCarpentryBench extends AbstractContainerMenu {
+public class ContainerCarpentryBench extends AbstractCraftingMenu {
 
    public static final int RESULT_SLOT = 0;
    public static final int CRAFT_SLOT_START = 1;
@@ -33,66 +37,76 @@ public class ContainerCarpentryBench extends AbstractContainerMenu {
    public static final int INV_SLOT_END = INV_SLOT_START + 27; // 44
    public static final int USE_ROW_SLOT_START = INV_SLOT_END; // 44
    public static final int USE_ROW_SLOT_END = USE_ROW_SLOT_START + 9; // 53
-   private final CraftingContainer craftSlots = new TransientCraftingContainer(this, 4, 4);
-   private final ResultContainer resultSlots = new ResultContainer();
    public final boolean active = true;
    private final Player player;
-
    private final ContainerLevelAccess access;
+   private boolean placingRecipe;
 
    public ContainerCarpentryBench(int id, Inventory inv, BlockPos pos) {
-      super(CustomContainer.container_carpentrybench, id);
+      super(CustomContainer.container_carpentrybench, id, 4, 4);
       access = ContainerLevelAccess.create(inv.player.level(), pos);
       player = inv.player;
-      addSlot(new ResultSlot(player, craftSlots, resultSlots, 0, 140, 41));
-      for(int y = 0; y < 4; ++y) {
-         for(int x = 0; x < 4; ++x) {
-            addSlot(new Slot(craftSlots, x + y * 4, 30 + x * 18, 14 + y * 18));
-         }
-      }
-      for(int y = 0; y < 3; ++y) {
-         for(int x = 0; x < 9; ++x) {
-            addSlot(new Slot(inv, x + y * 9 + 9, 8 + x * 18, 98 + y * 18));
-         }
-      }
-      for(int x = 0; x < 9; ++x) { addSlot(new Slot(inv, x, 8 + x * 18, 156)); }
+      addResultSlot(player, 140, 41);
+      addCraftingGridSlots(30, 14);
+      addStandardInventorySlots(inv, 8, 98);
    }
 
-   protected static void slotChangedCraftingGrid(AbstractContainerMenu menu, Level level, Player playerIn,
-                                                 CraftingContainer craftingContainer, ResultContainer resultContainer) {
-      MinecraftServer server = level.getServer();
-      if (!level.isClientSide() && server != null && playerIn instanceof ServerPlayer player) {
-         ItemStack itemstack = ItemStack.EMPTY;
-         Map<Identifier, Recipe<?>> byName = ((IRecipeManagerMixin) server.getRecipeManager()).getByName();
-         for (Recipe<?> recipe : new ArrayList<>(byName.values())) {
-            if (recipe instanceof RecipeCarpentry npcRecipe && !npcRecipe.isGlobal() &&
-                    npcRecipe.matches(craftingContainer, level)) {
-               ItemStack itemstack1 = npcRecipe.assemble(craftingContainer, level.registryAccess());
-               if (itemstack1.isItemEnabled(level.enabledFeatures())) {
-                  itemstack = itemstack1;
-               }
+   protected static void slotChangedCraftingGrid(AbstractContainerMenu menu, ServerLevel level, Player playerIn,
+                                                 CraftingContainer craftingContainer, ResultContainer resultContainer,
+                                                 @Nullable RecipeHolder<?> recipeHint) {
+      if (!(playerIn instanceof ServerPlayer serverPlayer)) { return; }
+      CraftingInput input = craftingContainer.asCraftInput();
+      RecipeCarpentry matched = null;
+      if (recipeHint != null && recipeHint.value() instanceof RecipeCarpentry hinted && hinted.matches(input, level)) {
+         matched = hinted;
+      }
+      if (matched == null) {
+         for (RecipeCarpentry recipe : RecipeController.getInstance().getCraftingRecipes(false)) {
+            if (recipe.matches(input, level)) {
+               matched = recipe;
                break;
             }
          }
-         resultContainer.setItem(0, itemstack);
-         menu.setRemoteSlot(0, itemstack);
-         player.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), 0, itemstack));
       }
+      ItemStack result = ItemStack.EMPTY;
+      if (matched != null) {
+         ItemStack assembled = matched.assemble(input);
+         if (assembled.isItemEnabled(level.enabledFeatures())) { result = assembled; }
+      }
+      resultContainer.setItem(RESULT_SLOT, result);
+      menu.setRemoteSlot(RESULT_SLOT, result);
+      serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), RESULT_SLOT, result));
    }
 
    @Override
    public void slotsChanged(@Nonnull Container container) {
-      access.execute((level, blockPos) -> slotChangedCraftingGrid(this, level, player, craftSlots, resultSlots));
+      if (placingRecipe) { return; }
+      access.execute((level, pos) -> {
+         if (level instanceof ServerLevel serverLevel) {
+            slotChangedCraftingGrid(this, serverLevel, player, craftSlots, resultSlots, null);
+         }
+      });
+   }
+
+   @Override
+   protected void beginPlacingRecipe() { placingRecipe = true; }
+
+   @Override
+   protected void finishPlacingRecipe(ServerLevel level, RecipeHolder<CraftingRecipe> recipe) {
+      placingRecipe = false;
+      slotChangedCraftingGrid(this, level, player, craftSlots, resultSlots, recipe);
    }
 
    @Override
    public void removed(@Nonnull Player playerIn) {
       super.removed(playerIn);
-      access.execute((level, blockPos) -> clearContainer(playerIn, craftSlots));
+      access.execute((level, pos) -> clearContainer(playerIn, craftSlots));
    }
 
    @Override
-   public boolean stillValid(@Nonnull Player playerIn) { return stillValid(access, playerIn, CustomBlocks.carpenty); }
+   public boolean stillValid(@Nonnull Player playerIn) {
+      return stillValid(access, playerIn, CustomBlocks.carpenty);
+   }
 
    @Override
    public @Nonnull ItemStack quickMoveStack(@Nonnull Player playerIn, int slotIn) {
@@ -113,7 +127,7 @@ public class ContainerCarpentryBench extends AbstractContainerMenu {
                }
                else if (!moveItemStackTo(itemstack1, INV_SLOT_START, USE_ROW_SLOT_START, false)) { return ItemStack.EMPTY; }
             }
-            if (!moveItemStackTo(itemstack1, USE_ROW_SLOT_START, USE_ROW_SLOT_END, false)) { return ItemStack.EMPTY; }
+            if (!moveItemStackTo(itemstack1, USE_ROW_SLOT_END - 9, USE_ROW_SLOT_END, false)) { return ItemStack.EMPTY; }
          }
          else if (!moveItemStackTo(itemstack1, INV_SLOT_START, USE_ROW_SLOT_END, false)) { return ItemStack.EMPTY; }
          if (itemstack1.isEmpty()) { slot.setByPlayer(ItemStack.EMPTY); }
@@ -130,4 +144,15 @@ public class ContainerCarpentryBench extends AbstractContainerMenu {
       return slotIn.container != resultSlots && super.canTakeItemForPickAll(stack, slotIn);
    }
 
+   @Override
+   public Slot getResultSlot() { return slots.get(RESULT_SLOT); }
+
+   @Override
+   public List<Slot> getInputGridSlots() { return slots.subList(CRAFT_SLOT_START, CRAFT_SLOT_END); }
+
+   @Override
+   public RecipeBookType getRecipeBookType() { return RecipeBookType.CRAFTING; }
+
+   @Override
+   protected Player owner() { return player; }
 }

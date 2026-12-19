@@ -2,11 +2,14 @@ package noppes.npcs.client.renderer.obj;
 
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.*;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.shared.common.util.LogWriter;
+import org.joml.Matrix3x2f;
+import org.joml.Matrix4f;
 
 import java.util.*;
 import java.util.List;
@@ -66,6 +69,25 @@ public class ModelBuffer {
         if (model != null) { model.submit(collector, matrixStack, lightMap, overlay); }
     }
 
+    public static Matrix4f guiMatrix(GuiGraphicsExtractor graphics) {
+        Matrix3x2f affine = new Matrix3x2f(graphics.pose());
+        return new Matrix4f()
+                .m00(affine.m00()).m01(affine.m01())
+                .m10(affine.m10()).m11(affine.m11())
+                .m20(affine.m20()).m21(affine.m21());
+    }
+
+    public static void submitGui(GuiGraphicsExtractor graphics, ParameterizedModel model, Matrix4f transform, int lightMap, int overlay) {
+        trimCache();
+        if (model == null) { return; }
+        try {
+            model.submitGui(graphics, transform, lightMap, overlay);
+        } catch (Exception e) {
+            LogWriter.error("Error render OBJ model \"" + model.modelLocation + "\"", e);
+            NOT_FOUND.add(model.modelLocation);
+        }
+    }
+
     /**
      * formation of the 3B model
      *
@@ -116,15 +138,4 @@ public class ModelBuffer {
         }
    }
 
-   // GUI 提取阶段只收 GuiElementRenderState 这里拿不到 GuiGraphicsExtractor 和提交器 仍保留占位给旧调用方
-   public static void render(Identifier modelLocation, org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay) {
-      noppes.npcs.util.LegacyRenderCompat.noop();
-   }
-
-   public static void render(org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, Identifier modelLocation, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay, int colorMask) {
-      noppes.npcs.util.LegacyRenderCompat.noop();
-   }
-
-   public static void render(Object model, org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay) {
-      noppes.npcs.util.LegacyRenderCompat.noop();
-   }}
+}

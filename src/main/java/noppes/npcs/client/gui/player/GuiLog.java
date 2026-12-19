@@ -58,6 +58,7 @@ import noppes.npcs.shared.client.gui.components.*;
 import noppes.npcs.shared.client.gui.listeners.*;
 import noppes.npcs.util.Util;
 import noppes.npcs.util.ValueUtil;
+import org.joml.Matrix4f;
 
 import javax.annotation.Nonnull;
 
@@ -590,32 +591,33 @@ public class GuiLog
             float incline = 45.0f + compassData.incline;
 
             matrixStack.translate((float) (0.0f), (float) ((-15.5f * compassData.scale - 18.75f) * scaleH));
-            matrixStack.scale((float) (scale * scaleW), (float) (-scale * scaleH));
+            Matrix4f modelTransform = ModelBuffer.guiMatrix(graphics)
+                    .scale(scale * scaleW, -scale * scaleH, scale)
+                    .rotate(Axis.XP.rotationDegrees(incline))
+                    .rotate(Axis.YP.rotationDegrees(180.0f + compassData.rot));
             // Body
-            ModelBuffer.render(ClientEventHandler.COMPASS_BODY, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            ModelBuffer.render(ClientEventHandler.COMPASS_FASE.get(0), matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_BODY, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_FASE.get(0), modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             long l0 = System.currentTimeMillis() % 7500L;
             // up|down left arrow
-            if (l0 <= 2750) { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_21, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
-            else if (l0 >= 4750) { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_22, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
-            else { ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_20, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+            if (l0 <= 2750) { ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_ARROW_21, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+            else if (l0 >= 4750) { ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_ARROW_22, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
+            else { ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_ARROW_20, modelTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY); }
             float f0;
             if (l0 > 3750) { f0 = (float) l0 * 0.000133f - 0.75f; }
             else { f0 = (float) l0 * -0.000133f + 0.25f; }
-            matrixStack.pushMatrix();
-            matrixStack.translate((float) (0.0f), (float) (f0));
-            ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_1, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            matrixStack.popMatrix();
+            Matrix4f arrowOneTransform = new Matrix4f(modelTransform).translate(0.0f, f0, 0.0f);
+            ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_ARROW_1, arrowOneTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 
-            matrixStack.pushMatrix();
             f0 = (float) l0 * 0.048f;
+            Matrix4f arrowZeroTransform = new Matrix4f(modelTransform).rotate(Axis.YP.rotationDegrees(f0));
             // up|down right arrow
-            ModelBuffer.render(ClientEventHandler.COMPASS_ARROW_0, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+            ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_ARROW_0, arrowZeroTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             // dial
             if (compassData.isShowDial()) {
-               ModelBuffer.render(ClientEventHandler.COMPASS_DIAL, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+               arrowZeroTransform.rotate(Axis.YP.rotationDegrees(-2.0f * f0));
+               ModelBuffer.submitGui(graphics, ClientEventHandler.COMPASS_DIAL, arrowZeroTransform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
             }
-            matrixStack.popMatrix();
          }
       matrixStack.popMatrix();
       if (compassData.isFlat && compassData.isShowDial()) {

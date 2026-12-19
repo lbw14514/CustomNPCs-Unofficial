@@ -769,6 +769,14 @@ public class NoppesUtilServer {
                     }
                     modelDatas.put(itemDefinition, json);
                 }
+            } else {
+                // 液体本身没有方块物品 但生成的桶与药水瓶是独立物品 26.1 需要各自的 items 定义
+                for (String part : new String[] {"bucket", "bottle"}) {
+                    File itemDefinition = new File(itemDefinitionsDir, fileName + "_" + part + ".json");
+                    if (!itemDefinition.exists()) {
+                        modelDatas.put(itemDefinition, "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"customnpcs:item/" + fileName + "_" + part + "\"}}");
+                    }
+                }
             }
             // Write
          for (Map.Entry<File, String> entry : stateDatas.entrySet()) {
