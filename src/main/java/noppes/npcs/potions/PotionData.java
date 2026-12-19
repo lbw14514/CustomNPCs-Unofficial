@@ -27,28 +27,24 @@ public class PotionData implements ICustomElement {
     public final @Nonnull CustomPotion LONG;
     public final @Nonnull CustomPotion STRONG;
 
-    public PotionData(@Nonnull Identifier locationIn, @Nonnull CompoundTag nbtPotionIn) {
+    // 2026-12-19 26.1 不允许在 RegisterEvent 中 createIntrusiveHolder 由 CustomPotions 先注册效果再传入真实 Holder
+    public static CustomMobEffect createEffect(@Nonnull Identifier locationIn, @Nonnull CompoundTag nbtPotionIn) {
+        return new CustomMobEffect(getMobEffectCategory(nbtPotionIn), locationIn, nbtPotionIn);
+    }
+
+    public PotionData(@Nonnull Identifier locationIn, @Nonnull CompoundTag nbtPotionIn, @Nonnull CustomMobEffect effectIn, @Nonnull Holder<MobEffect> effectHolderIn) {
         location = locationIn;
         nbtData = nbtPotionIn;
-        EFFECT = new CustomMobEffect(getMobEffectCategory(nbtData), location, nbtData);
-        // 效果实例在注册事件里才进注册表 先建侵入式 Holder 给效果实例引用
-        EFFECT_HOLDER = BuiltInRegistries.MOB_EFFECT.createIntrusiveHolder(EFFECT);
-
+        EFFECT = effectIn;
+        EFFECT_HOLDER = effectHolderIn;
         int delay = nbtData.getBooleanOr("IsInstant", false) ? 0 :
                 nbtData.contains("BaseDelay") ? nbtData.getIntOr("BaseDelay", 0) : 200;
         POTION = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT_HOLDER, ValueUtil.correctInt(delay, 20, Integer.MAX_VALUE), location, nbtData));
         LONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT_HOLDER, ValueUtil.correctInt(delay * 3, 60, Integer.MAX_VALUE), location, nbtData));
         STRONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT_HOLDER, ValueUtil.correctInt(delay / 2, 20, Integer.MAX_VALUE), location, nbtData));
-
-        /*
-        // PotionBrewing
-        addMix(Potions.AWKWARD, Items.BLAZE_POWDER, POTION);
-        addMix(POTION, Items.REDSTONE, LONG);
-        addMix(POTION, Items.GLOWSTONE_DUST, STRONG);
-        */
     }
 
-    private MobEffectCategory getMobEffectCategory(CompoundTag nbtPotion) {
+    private static MobEffectCategory getMobEffectCategory(CompoundTag nbtPotion) {
         return switch (nbtPotion.getStringOr("Category", "").toLowerCase()) {
             case "beneficial" -> MobEffectCategory.BENEFICIAL;
             case "harmful" -> MobEffectCategory.HARMFUL;

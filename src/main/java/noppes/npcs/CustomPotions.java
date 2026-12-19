@@ -1,12 +1,15 @@
 package noppes.npcs;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import noppes.npcs.potions.PotionData;
+import noppes.npcs.potions.CustomMobEffect;
 import noppes.npcs.shared.common.util.LogWriter;
 import noppes.npcs.util.Util;
 
@@ -41,7 +44,14 @@ public class CustomPotions {
                 }
                 Identifier location = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "custom_potion_" + name);
                 if (BuiltInRegistries.MOB_EFFECT.get(location).map(h -> h.value()).orElse(null) == null) {
-                    PotionData data = new PotionData(location, nbtPotion);
+                    CustomMobEffect effect = PotionData.createEffect(location, nbtPotion);
+                    registrate(event, location, effect);
+                    Holder<MobEffect> holder = BuiltInRegistries.MOB_EFFECT.get(location).orElse(null);
+                    if (holder == null) {
+                       LogWriter.error("Cannot find registered MobEffect holder for " + location);
+                       continue;
+                    }
+                    PotionData data = new PotionData(location, nbtPotion, effect, holder);
                     CUSTOMS.put(location.getPath(), data);
                     if (name.equals("potionexample") || nbtPotion.getBooleanOr("CreateAllFiles", false)) { CustomNpcs.proxy.createAllFiles(data); }
                     if (nbtPotion.contains("CreateAllFiles")) {
@@ -49,7 +59,6 @@ public class CustomPotions {
                         resave = true;
                     }
                     LogWriter.info("Load Custom Potion MobEffect \"" + location + "\"");
-                    registrate(event, data.location, data.EFFECT);
                 }
                 else { LogWriter.error("Attempt to load a registered potion \"" + location + "\""); }
             }

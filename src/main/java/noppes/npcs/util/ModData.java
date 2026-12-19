@@ -416,6 +416,14 @@ public class ModData {
         return compound;
     }
 
+    // 2026-12-19 示例物品数据在注册事件早期生成 ItemStack 会抛 Components not bound yet 这里直接拼 ItemStack.CODEC 接受的最小 NBT
+    private static CompoundTag exampleSavedStack(net.minecraft.world.level.ItemLike itemLike) {
+       CompoundTag tag = new CompoundTag();
+       tag.putString("id", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(itemLike.asItem()).toString());
+       tag.putInt("count", 1);
+       return tag;
+    }
+
     public static CompoundTag getExampleItems() {
         if (exampleItems == null) {
             exampleItems = new CompoundTag();
@@ -505,7 +513,7 @@ public class ModData {
         tier.putInt("Enchantability", 25);
         tier.putFloat("Efficiency", 6.0f);
         tier.putDouble("EntityDamage", 2.5d);
-        tier.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Blocks.GOLD_ORE)));
+        tier.put("RepairItem", exampleSavedStack(Blocks.GOLD_ORE));
         tier.putString("RepairItemTag", ItemTags.GOLD_ORES.location().toString());
         compound.put("Tier", tier);
 
@@ -563,7 +571,7 @@ public class ModData {
         tier.putInt("Enchantability", 25);
         tier.putFloat("Efficiency", 4.0f);
         tier.putDouble("EntityDamage", 0.0d);
-        tier.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.GOLD_NUGGET)));
+        tier.put("RepairItem", exampleSavedStack(Items.GOLD_NUGGET));
         tier.putString("RepairItemTag", "obsidian");
         compound.put("Tier", tier);
 
@@ -605,7 +613,7 @@ public class ModData {
         tier.putInt("Enchantability", 28);
         tier.putFloat("Efficiency", 4.25f);
         tier.putDouble("EntityDamage", 5.0d);
-        tier.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.GOLD_NUGGET)));
+        tier.put("RepairItem", exampleSavedStack(Items.GOLD_NUGGET));
         tier.putString("RepairItemTag", "obsidian");
         compound.put("Tier", tier);
 
@@ -631,7 +639,7 @@ public class ModData {
         compound.putByte("ItemType", (byte) 3);
         compound.putString("Material", "GOLD");
 
-        compound.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.GOLD_NUGGET)));
+        compound.put("RepairItem", exampleSavedStack(Items.GOLD_NUGGET));
 
         CompoundTag properties = new CompoundTag();
         properties.putInt("MaxStackSize", 1);
@@ -708,7 +716,7 @@ public class ModData {
         compound.putByte("ItemType", (byte) 3);
         compound.putString("Material", "IRON");
 
-        compound.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.IRON_INGOT)));
+        compound.put("RepairItem", exampleSavedStack(Items.IRON_INGOT));
 
         CompoundTag properties = new CompoundTag();
         properties.putInt("MaxStackSize", 1);
@@ -1167,7 +1175,7 @@ public class ModData {
         compound.putString("RegistryName", "shieldexample");
         compound.putByte("ItemType", (byte) 4);
         compound.putInt("Enchantability", 15);
-        compound.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.IRON_NUGGET)));
+        compound.put("RepairItem", exampleSavedStack(Items.IRON_NUGGET));
 
         CompoundTag properties = new CompoundTag();
         properties.putInt("MaxStackDamage", 6500);
@@ -1193,7 +1201,7 @@ public class ModData {
         compound.putBoolean("SetFlame", false);
         compound.putFloat("CritChance", 0.25f);
         compound.putFloat("DrawstringSpeed", 20.0f);
-        compound.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.OAK_PLANKS)));
+        compound.put("RepairItem", exampleSavedStack(Items.OAK_PLANKS));
 
         CompoundTag properties = new CompoundTag();
         properties.putInt("MaxStackDamage", 1250);
@@ -1272,7 +1280,7 @@ public class ModData {
         compound.putString("RegistryName", "fishingrodexample");
         compound.putByte("ItemType", (byte) 8);
         compound.putInt("Enchantability", 5);
-        compound.put("RepairItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.STICK)));
+        compound.put("RepairItem", exampleSavedStack(Items.STICK));
         compound.putInt("AddSpeedBonus", -1);
         compound.putInt("AddLuckBonus", 1);
         compound.putInt("FishingLineColor", 0xFF00EA);
@@ -1313,7 +1321,7 @@ public class ModData {
 
         compound.putInt("BaseDelay", 200);
         compound.putInt("Duration", 20);
-        compound.put("CureItem", noppes.npcs.util.StackNbt.save(new ItemStack(Items.CARROT)));
+        compound.put("CureItem", exampleSavedStack(Items.CARROT));
 
         ListTag potionModifiers = new ListTag();
         potionModifiers.add(getExamplePotionModifier());
