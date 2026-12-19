@@ -150,6 +150,11 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
       return handleScroll(mouseX, mouseY, scrollY);
    }
+   public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
+      handleDrag(mouseX, mouseY, mouseButton, dx, dy);
+      return isDrag;
+   }
+
    private void handleDrag(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
       if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)) && (isHovered || isDrag)) {
          isDrag = true;

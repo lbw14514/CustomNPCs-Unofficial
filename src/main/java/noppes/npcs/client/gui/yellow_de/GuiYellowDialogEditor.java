@@ -656,7 +656,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         if (!hasSubGui()) {
             boolean bo = false;
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
-                if (component instanceof GuiEventListener element && element.mouseScrolled(mouseX, mouseY, scrolled)) { bo = true; }
+                if (component instanceof GuiEventListener element && element.mouseScrolled(mouseX, mouseY, 0.0d, scrolled)) { bo = true; }
             }
             if (!bo) { bo = wrapper.mouseScrolled(xMouse, yMouse, scrolled); }
             if (!bo && category != null) {
@@ -697,7 +697,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                 return true;
             }
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
-                if (component instanceof GuiEventListener element && element.mouseClicked(mouseX, mouseY, mouseButton)) {
+                if (component instanceof GuiEventListener element && element.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
                     return true;
                 }
             }
@@ -712,7 +712,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             if (lmbIsSelect) { return true; }
             boolean bo = false;
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
-                if (component instanceof GuiEventListener element && element.mouseDragged(mouseX, mouseY, mouseButton, dx, dy)) { bo = true; }
+                if (component instanceof GuiEventListener element && element.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy)) { bo = true; }
             }
             if (!bo) { bo = wrapper.mouseDragged(xMouse, yMouse, mouseButton, dx, dy); }
             if (category != null && mouseOnGrid && !bo && mouseButton == 1) {
@@ -748,7 +748,7 @@ public class GuiYellowDialogEditor extends GuiBasic
     public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
         if (!hasSubGui()) {
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
-                if (component instanceof GuiEventListener element && element.mouseReleased(mouseX, mouseY, mouseButton)) { return true; }
+                if (component instanceof GuiEventListener element && element.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)))) { return true; }
             }
             if (hoverRight || rightTab.isHovered() || hoverLeft || leftTab.isHovered()) {
                 return true;
@@ -788,7 +788,7 @@ public class GuiYellowDialogEditor extends GuiBasic
                 } // remove node
             } // hot keys
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
-                if (component instanceof GuiEventListener element && element.keyPressed(keyCode, scanCode, modifiers)) { return true; }
+                if (component instanceof GuiEventListener element && element.keyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers))) { return true; }
             }
             for (IComponentGui component : wrapper.components) {
                 if (component instanceof YDEWindowNop window && window.keyPressed(keyCode, scanCode, modifiers)) {
@@ -802,7 +802,7 @@ public class GuiYellowDialogEditor extends GuiBasic
     @Override
     public boolean charTyped(char c, int keyId) {
         for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
-            if (component instanceof GuiEventListener element && element.charTyped(c, keyId)) { return true; }
+            if (component instanceof GuiEventListener element && element.charTyped(new net.minecraft.client.input.CharacterEvent((int) c))) { return true; }
         }
         for (IComponentGui component : wrapper.components) {
             if (component instanceof YDEWindowNop window && window.charTyped(c, keyId)) { return true; }

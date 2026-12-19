@@ -87,7 +87,7 @@ public abstract class AbstractTab extends AbstractButton {
    public void onClick(double mouseX, double mouseY) { onTabClicked(); }
 
    @Override
-   public void onPress() { }
+   public void onPress(net.minecraft.client.input.InputWithModifiers input) { }
 
    protected void drawHoveringText(@Nonnull GuiGraphicsExtractor graphics, @Nonnull Component message, int x, int y) {
       y -= 12;

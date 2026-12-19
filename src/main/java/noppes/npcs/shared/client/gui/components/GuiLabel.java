@@ -227,17 +227,17 @@ if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
 
    @Override
    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-      return mouseScrolled(mouseX, mouseY, scrollY);
+      return false;
    }
 
    @Override
    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
-      return keyPressed(event.key(), event.scancode(), event.modifiers());
+      return false;
    }
 
    @Override
    public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
-      return charTyped((char) event.codepoint(), 0);
+      return false;
    }
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {
       super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);

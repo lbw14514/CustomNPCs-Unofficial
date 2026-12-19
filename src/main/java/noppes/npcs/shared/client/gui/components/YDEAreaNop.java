@@ -39,6 +39,10 @@ if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
    }
 
     @Override
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        return mouseClicked(event.x(), event.y(), event.button());
+    }
+
     public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
         if (isHovered) {
             listener.setActive(area.id);
@@ -47,7 +51,7 @@ if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
             }
             else { lastClicked = System.currentTimeMillis(); }
         }
-        return super.mouseClicked(mouseX, mouseY, mouseButton);
+        return super.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
     }
 
     @Override

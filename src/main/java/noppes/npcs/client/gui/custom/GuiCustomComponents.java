@@ -142,14 +142,14 @@ public class GuiCustomComponents {
 
    public boolean charTyped(char typedChar, int keyCode) {
       for (IComponentGui comp : components.values()) {
-         if (comp instanceof GuiEventListener guiEvent && guiEvent.charTyped(typedChar, keyCode)) { return true; }
+         if (comp instanceof GuiEventListener guiEvent && guiEvent.charTyped(new net.minecraft.client.input.CharacterEvent((int) typedChar))) { return true; }
       }
       return false;
    }
 
    public boolean keyPressed(int key, int key_1, int key_2) {
       for (IComponentGui comp : components.values()) {
-         if (comp instanceof GuiEventListener guiEvent && guiEvent.keyPressed(key, key_1, key_2)) { return true; }
+         if (comp instanceof GuiEventListener guiEvent && guiEvent.keyPressed(new net.minecraft.client.input.KeyEvent(key, key_1, key_2))) { return true; }
       }
       return false;
    }
@@ -157,7 +157,7 @@ public class GuiCustomComponents {
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       boolean hasClickedAny = false;
       for (IComponentGui comp : components.values()) {
-         if (comp instanceof GuiEventListener guiEvent && guiEvent.mouseClicked(mouseX, mouseY, mouseButton)) {
+         if (comp instanceof GuiEventListener guiEvent && guiEvent.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
             if (mouseButton == 0) { draggingId = comp.getId(); }
             hasClickedAny = true;
          }
@@ -167,7 +167,7 @@ public class GuiCustomComponents {
 
    public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
       for (IComponentGui comp : components.values()) {
-         if (comp instanceof GuiEventListener guiEvent && comp.getId() == draggingId && guiEvent.mouseDragged(x, y, button, dx, dy)) {
+         if (comp instanceof GuiEventListener guiEvent && comp.getId() == draggingId && guiEvent.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(button, 0)), dx, dy)) {
             return true;
          }
       }
@@ -176,7 +176,7 @@ public class GuiCustomComponents {
 
    public boolean mouseReleased(double x, double y, int button) {
       for (IComponentGui comp : components.values()) {
-         if (comp.getId() == draggingId && comp instanceof GuiEventListener guiEvent && guiEvent.mouseReleased(x, y, button)) {
+         if (comp.getId() == draggingId && comp instanceof GuiEventListener guiEvent && guiEvent.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(button, 0)))) {
             draggingId = -1;
             return true;
          }

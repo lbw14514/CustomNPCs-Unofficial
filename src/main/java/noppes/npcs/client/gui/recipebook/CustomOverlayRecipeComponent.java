@@ -120,7 +120,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
     public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
         if (mouseButton == 0) {
             for(OverlayRecipeButton recipeButton : recipeButtons) {
-                if (recipeButton.mouseClicked(mouseX, mouseY, mouseButton)) {
+                if (recipeButton.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
                     lastRecipeClicked = recipeButton.recipe;
                     return true;
                 }

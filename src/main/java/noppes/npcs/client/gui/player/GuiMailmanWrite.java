@@ -1160,11 +1160,11 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
                yield true;
             } // left
             case InputConstants.KEY_PAGEUP -> {
-               buttonPreviousPage.onPress();
+               buttonPreviousPage.onPress(new net.minecraft.client.input.KeyEvent(InputConstants.KEY_PAGEUP, 0, 0));
                yield true;
             } // page up
             case InputConstants.KEY_PAGEDOWN -> {
-               buttonNextPage.onPress();
+               buttonNextPage.onPress(new net.minecraft.client.input.KeyEvent(InputConstants.KEY_PAGEDOWN, 0, 0));
                yield true;
             } // page down
             default -> false;

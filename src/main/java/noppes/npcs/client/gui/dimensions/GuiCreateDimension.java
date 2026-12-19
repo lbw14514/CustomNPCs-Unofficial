@@ -137,7 +137,7 @@ public class GuiCreateDimension extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         if (key == 257 || key == 335) { sendSettings(); return true; }
-        return super.keyPressed(key, scan, mods);
+        return super.keyPressed(new net.minecraft.client.input.KeyEvent(key, scan, mods));
     }
 
 }

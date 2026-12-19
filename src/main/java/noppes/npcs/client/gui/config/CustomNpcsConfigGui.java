@@ -120,7 +120,7 @@ public class CustomNpcsConfigGui extends GuiBasic {
     @Override
     public boolean keyPressed(int key_0, int key_1, int key_2) {
         if (hasSubGui()) {
-            getSubGui().keyPressed(key_0, key_1, key_2);
+            getSubGui().keyPressed(new net.minecraft.client.input.KeyEvent(key_0, key_1, key_2));
             return true;
         }
         if (entryList.keyPressed(key_0, key_1, key_2)) { return true; }
@@ -137,34 +137,34 @@ public class CustomNpcsConfigGui extends GuiBasic {
             else { onClose(); }
             return true;
         }
-        return super.keyPressed(key_0, key_1, key_2);
+        return super.keyPressed(new net.minecraft.client.input.KeyEvent(key_0, key_1, key_2));
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
         if (hasSubGui()) {
-            getSubGui().mouseClicked(mouseX, mouseY, mouseButton);
+            getSubGui().mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, mouseButton);
+        return super.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
         if (hasSubGui()) {
-            getSubGui().mouseReleased(mouseX, mouseY, mouseButton);
+            getSubGui().mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
             return true;
         }
-        return super.mouseReleased(mouseX, mouseY, mouseButton);
+        return super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));
     }
 
     @Override
     public boolean mouseDragged(double x, double y, int mouseButton, double dx, double dy) {
         if (hasSubGui()) {
-            getSubGui().mouseDragged(x, y, mouseButton, dx, dy);
+            getSubGui().mouseDragged(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
             return true;
         }
-        return super.mouseDragged(x, y, mouseButton, dx, dy);
+        return super.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy);
     }
 
     @Override

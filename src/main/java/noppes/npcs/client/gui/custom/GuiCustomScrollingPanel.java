@@ -118,7 +118,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       boolean clicked = false;
       for (ICustomGuiComponent component : comps.getComponents()) {
          if (comps.isVisible(component) && components.get(component.getId()) instanceof GuiEventListener guiEvent
-                 && guiEvent.mouseClicked(mouseX, mouseY + (double) comps.scrollAmount, mouseButton)) {
+                 && guiEvent.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY + (double) comps.scrollAmount, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
             if (mouseButton == 0) { draggingId = component.getId(); }
             clicked = true;
          }
@@ -133,7 +133,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
          if (!canScroll()) { return super.mouseDragged(mouseX, mouseY, mouseButton, dx, dy); }
          for (ICustomGuiComponent component : comps.getComponents()) {
             if (comps.isVisible(component) && components.get(component.getId()) instanceof GuiEventListener guiEvent
-                    && component.getId() == draggingId && guiEvent.mouseDragged(mouseX, mouseY + (double) comps.scrollAmount, mouseButton, dx, dy)) {
+                    && component.getId() == draggingId && guiEvent.mouseDragged(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY + (double) comps.scrollAmount, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), dx, dy)) {
                return true;
             }
          }
@@ -147,7 +147,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       if (!canScroll()) { return super.mouseReleased(mouseX, mouseY, mouseButton); }
       for (ICustomGuiComponent component : comps.getComponents()) {
          if (comps.isVisible(component) && components.get(component.getId()) instanceof GuiEventListener guiEvent
-                 && component.getId() == draggingId && guiEvent.mouseReleased(mouseX, mouseY + (double) comps.scrollAmount, mouseButton)) {
+                 && component.getId() == draggingId && guiEvent.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY + (double) comps.scrollAmount, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)))) {
             draggingId = -1;
             return true;
          }

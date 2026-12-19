@@ -262,7 +262,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
 
    @Override
    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
-      return mouseReleased(event.x(), event.y(), event.button());
+      return false;
    }
 
    @Override

@@ -82,11 +82,12 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    }
 
    @Override
-   public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      int keyCode = event.key();
       if (textfield != null && (keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER)) {
          closeTextfield();
       }
-      return textfield != null ? textfield.keyPressed(keyCode, scanCode, modifiers) : super.keyPressed(keyCode, scanCode, modifiers);
+      return textfield != null ? textfield.keyPressed(event) : super.keyPressed(event);
    }
 
    private void closeTextfield() {
@@ -95,8 +96,8 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
    }
 
    @Override
-   public boolean charTyped(char c, int i) {
-      return textfield != null ? textfield.charTyped(c, i) : super.charTyped(c, i);
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return textfield != null ? textfield.charTyped(event) : super.charTyped(event);
    }
 
    @Override
@@ -126,6 +127,8 @@ if (textfield != null) {
 }
 
    @Override
+   public void onClick(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) { onClick(event.x(), event.y()); }
+
    public void onClick(double x, double y) {
       if (!visible || !enabled) { return; }
       long time = System.currentTimeMillis();
@@ -143,8 +146,12 @@ if (textfield != null) {
    }
 
    @Override
+   public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      return textfield != null ? textfield.mouseClicked(event, doubleClick) : super.mouseClicked(event, doubleClick);
+   }
+
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-      return textfield != null ? textfield.mouseClicked(mouseX, mouseY, mouseButton) : super.mouseClicked(mouseX, mouseY, mouseButton);
+      return mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
    }
 
    @Override

@@ -86,7 +86,7 @@ public class GuiNpcCarpentryBench extends GuiContainerNPCInterface<ContainerCarp
 
    @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-      if (recipeBookComponent.mouseClicked(mouseX, mouseY, mouseButton)) {
+      if (recipeBookComponent.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false)) {
          setFocused(recipeBookComponent);
          return true;
       }
