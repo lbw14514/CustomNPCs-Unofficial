@@ -1,5 +1,11 @@
 package noppes.npcs.blocks.custom;
 
+import net.minecraft.world.entity.InsideBlockEffectApplier;
+
+import net.minecraft.core.cauldron.CauldronInteractions;
+
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.BlockPos;
@@ -39,7 +45,7 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
     private final @Nonnull CustomFluid fluid;
     private final @Nonnull CompoundTag nbtData;
 
-    public CustomCauldronBlock(@Nonnull Properties property, @Nonnull Map<Item, CauldronInteraction> interactions,
+    public CustomCauldronBlock(@Nonnull Properties property, @Nonnull CauldronInteraction.Dispatcher interactions,
                                @Nonnull CustomFluid fluidIn, @Nonnull CompoundTag nbtBlock) {
         super(property, interactions);
         nbtData = nbtBlock;
@@ -69,7 +75,7 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
                         level.playSound(null, pos, fillingSound, SoundSource.BLOCKS, 1.0F, 1.0F);
                         level.gameEvent(null, GameEvent.FLUID_PICKUP, pos);
                     }
-                    return InteractionResult.sidedSuccess(level.isClientSide());
+                    return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
                 });
         // 2. FILLING the boiler (bucket with liquid → empty bucket)
         CauldronInteraction fillingBucket = (state, level, pos, player, hand, stack) -> {
@@ -83,12 +89,12 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
                     level.playSound(null, pos, emptySound, SoundSource.BLOCKS, 1.0F, 1.0F);
                     level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide());
+                return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
             }
             return InteractionResult.PASS;
         };
         interactions.put(fluid.getBucket(), fillingBucket);
-        CauldronInteraction.EMPTY.put(fluid.getBucket(), fillingBucket);
+        CauldronInteractions.EMPTY.put(fluid.getBucket(), fillingBucket);
         // 3. Taking liquid from the boiler (empty bottle) → custom bottle
         interactions.put(Items.GLASS_BOTTLE, (state, level, pos, player, hand, stack) -> {
             if (!level.isClientSide()) {
@@ -104,7 +110,7 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
                 level.gameEvent(null, GameEvent.FLUID_PICKUP, pos);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide());
+            return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
         });
         // 4. FILLING the boiler (custom bottle → empty bottle)
         CauldronInteraction fillingBottle = (state, level, pos, player, hand, stack) -> {
@@ -119,15 +125,18 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
                     level.playSound(null, pos, emptySound, SoundSource.BLOCKS, 1.0F, 1.0F);
                     level.gameEvent(null, GameEvent.FLUID_PLACE, pos);
                 }
-                return InteractionResult.sidedSuccess(level.isClientSide());
+                return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
             }
             return InteractionResult.PASS;
         };
         interactions.put(fluid.getBottle(), fillingBottle);
-        CauldronInteraction.EMPTY.put(fluid.getBottle(), fillingBottle);
+        CauldronInteractions.EMPTY.put(fluid.getBottle(), fillingBottle);
 
         registerDefaultState(stateDefinition.any().setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MIN_FILL_LEVEL));
     }
+
+    @Override
+    protected MapCodec<? extends AbstractCauldronBlock> codec() { return MapCodec.unit(this); }
 
     @Override
     public boolean isFull(BlockState state) { return state.getValue(LayeredCauldronBlock.LEVEL) == LayeredCauldronBlock.MAX_FILL_LEVEL; }
@@ -141,14 +150,18 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
     }
 
     @Override
-    @SuppressWarnings("deprecation")
-    public void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn) {
-        if (!level.isClientSide() && entityIn.isOnFire() && isEntityInsideContent(state, pos, entityIn)) {
+    protected void entityInside(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn, @Nonnull InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel && entityIn.isOnFire() && isEntityInsideContent(state, pos, entityIn)) {
             entityIn.clearFire();
-            if (entityIn.mayInteract(level, pos)) {
+            if (entityIn.mayInteract(serverLevel, pos)) {
                 lowerFillLevel(state, level, pos);
             }
         }
+    }
+
+    // 2026-12-19 26.1 基类移除了 isEntityInsideContent 按旧的液面高度判断补回
+    protected boolean isEntityInsideContent(BlockState state, BlockPos pos, Entity entity) {
+        return entity.getY() < (double)pos.getY() + getContentHeight(state) && entity.getBoundingBox().maxY > (double)pos.getY();
     }
 
     public static void lowerFillLevel(BlockState state, Level level, BlockPos pos) {
@@ -160,7 +173,7 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
 
     @Override
     @SuppressWarnings("deprecation")
-    public int getAnalogOutputSignal(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos) { return state.getValue(LayeredCauldronBlock.LEVEL); }
+    protected int getAnalogOutputSignal(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull net.minecraft.core.Direction direction) { return state.getValue(LayeredCauldronBlock.LEVEL); }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> stateDefinition) { stateDefinition.add(LayeredCauldronBlock.LEVEL); }
@@ -176,7 +189,7 @@ public class CustomCauldronBlock extends AbstractCauldronBlock implements ICusto
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
         return new ItemStack(Items.CAULDRON);
     }
 
