@@ -1,12 +1,9 @@
 package noppes.npcs.client;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.io.IOException;
 
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -29,13 +26,7 @@ public class CustomNpcResourceListener implements ResourceManagerReloadListener 
 
       ResourceSelection.resourcesData.clear();
       MpmPartReader.reload();
-      LegacyRenderCompat.noop(() -> {
-         try {
-            CustomRenderStates.posTexNormalShader = new ShaderInstance(manager, Identifier.fromNamespaceAndPath("moreplayermodels", "position_tex_normal"), CustomRenderStates.POS_TEX_NORMAL);
-         } catch (IOException e) {
-            LogWriter.error(e);
-         }
-      });
+      // 2026-12-19 26.1 ShaderInstance 已移除 position_tex_normal 着色器装载暂缺
    }
 
 }

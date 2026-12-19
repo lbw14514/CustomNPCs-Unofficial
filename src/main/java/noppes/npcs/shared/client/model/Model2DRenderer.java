@@ -6,10 +6,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexBuffer;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.blaze3d.vertex.VertexBuffer.Usage;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.math.Axis;
 import java.awt.image.BufferedImage;
@@ -51,7 +49,6 @@ public class Model2DRenderer extends NopModelPart {
    private float scaleY = 1.0F;
    private float thickness = 1.0F;
    private final Map<Identifier, Polygon[]> compiled = new HashMap<>();
-   VertexBuffer cache;
 
    public Model2DRenderer(int texWidth, int texHeight, int x, int y, int widthIn, int heightIn, Identifier locationIn) {
       super(texWidth, texHeight, 0, 0);
@@ -79,7 +76,7 @@ public class Model2DRenderer extends NopModelPart {
                try {
                   image = ImageIO.read(resource.open());
                } catch (Exception var25) {
-                  AbstractTexture text = Minecraft.getInstance().getTextureManager().getTexture(location, null);
+                  AbstractTexture text = Minecraft.getInstance().getTextureManager().getTexture(location);
                   if (text instanceof ImageDownloadAlt) {
                      try {
                         FileInputStream input = new FileInputStream(((ImageDownloadAlt)text).cacheFile);
@@ -266,40 +263,7 @@ public class Model2DRenderer extends NopModelPart {
    }
 
    public void render(Identifier resource, PoseStack mstack, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
-      if (visible && resource != null) {
-         Minecraft.getInstance().getTextureManager().bindForSetup(resource);
-         CustomRenderStates.entityCutout(resource);
-         LegacyRenderCompat.noop(() -> CustomRenderStates.posTexNormalShader);
-         LegacyRenderCompat.noop(0, resource);
-         RenderSystem.setTextureMatrix(BatchRenderer.createTranslateMatrix((float)texPos.x, (float)texPos.y, 0.0F));
-         if (cache == null) {
-            cache = new VertexBuffer(Usage.STATIC);
-            PoseStack mmstack = new PoseStack();
-            mmstack.pushPose();
-            Tesselator t = Tesselator.getInstance();
-            BufferBuilder bufferbuilder = t.getBuilder();
-            bufferbuilder.begin(Mode.TRIANGLES, CustomRenderStates.POS_TEX_NORMAL);
-            renderModel(resource, mmstack.last().normal(), mmstack.last().pose(), bufferbuilder, lightMapUV, overlayUV, red, green, blue, alpha);
-            cache.upload(bufferbuilder.end());
-            mmstack.popPose();
-         }
-
-         mstack.pushPose();
-         translateAndRotate(mstack);
-         float f = 0.0625F;
-         mstack.translate(rotationOffsetX * f, rotationOffsetY * f, rotationOffsetZ * f);
-         mstack.scale(scaleX * (float)width / (float)height, scaleY, thickness);
-         mstack.mulPose(Axis.XP.rotationDegrees(180.0F));
-         if (mirror) {
-            mstack.translate(0.0F, 0.0F, -1.0F * f);
-            mstack.mulPose(Axis.YP.rotationDegrees(180.0F));
-         }
-
-         Pose entry = mstack.last();
-         Matrix4f matrix = entry.pose();
-         cache.drawWithShader(matrix, new Matrix4f(), Objects.requireNonNull(RenderSystem.getShader()));
-         mstack.popPose();
-      }
+      // 2026-12-19 26.1 旧 VertexBuffer 立即着色器路径已移除 该重载待按新渲染提交管线重写 暂不绘制
    }
 
    public void renderModel(Identifier resource, Matrix3f matrix3f, Matrix4f matrix4f, VertexConsumer builder, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
@@ -320,7 +284,7 @@ public class Model2DRenderer extends NopModelPart {
                builder.setColor(red, green, blue, alpha);
                builder.setUv(vec.texCoords.x, vec.texCoords.y);
                builder.setOverlay(overlayUV);
-               builder.setUv2(lightMapUV);
+               builder.setLight(lightMapUV);
                builder.setNormal(nX, nY, nZ);
             }
          }
@@ -334,7 +298,7 @@ public class Model2DRenderer extends NopModelPart {
       builder.setColor(red, green, blue, alpha);
       builder.setUv(texU, texV);
       builder.setOverlay(overlayUV);
-      builder.setUv2(lightMapUV);
+      builder.setLight(lightMapUV);
       builder.setNormal(normalX, normalY, normalZ);
    }
 
