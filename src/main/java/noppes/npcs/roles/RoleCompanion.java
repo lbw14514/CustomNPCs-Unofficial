@@ -14,16 +14,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlot.Type;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomNpcs;
@@ -160,13 +157,13 @@ public class RoleCompanion extends RoleInterface {
                vec31.yRot(-npc.yBodyRot * 3.1415927F / 180.0F);
                vec31 = vec31.add(npc.getX(), npc.getY() + (double)npc.getBbHeight() + 0.1D, npc.getZ());
                //String s = "iconcrack_" + Item.getId(eatingStack.getItem());
-               npc.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, eatingStack), vec31.x, vec31.y, vec31.z, vec3.x, vec3.y + 0.05D, vec3.z);
+               npc.level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, eatingStack.getItem()), vec31.x, vec31.y, vec31.z, vec3.x, vec3.y + 0.05D, vec3.z);
             }
          }
          else {
             --eatingTicks;
             if (eatingTicks <= 0) {
-               FoodProperties food = eatingStack.getItem().getFoodProperties(eatingStack, npc);
+               FoodProperties food = eatingStack.get(DataComponents.FOOD);
                if (inventory.removeItem(eatingStack, 1) && food != null) {
                   foodstats.onFoodEaten(food, eatingStack);
                   npc.playSound(SoundEvents.PLAYER_BURP, 0.5F, rand.nextFloat() * 0.1F + 0.9F);
@@ -176,7 +173,7 @@ public class RoleCompanion extends RoleInterface {
                eating = null;
             }
             else if (eatingTicks > 3 && eatingTicks % 2 == 0) {
-               npc.playSound(SoundEvents.GENERIC_EAT, 0.5F + 0.5F * (float) rand.nextInt(2), rand.nextFloat() * 0.2F + 1.0F);
+               npc.playSound(SoundEvents.GENERIC_EAT.value(), 0.5F + 0.5F * (float) rand.nextInt(2), rand.nextFloat() * 0.2F + 1.0F);
             }
          }
       }
@@ -361,13 +358,14 @@ public class RoleCompanion extends RoleInterface {
 
    public boolean isWeapon(ItemStack item) {
       if (item == null) { return false; }
-      return item.getItem() instanceof SwordItem || item.getItem() instanceof BowItem || item.getItem() == Item.byBlock(Blocks.COBBLESTONE);
+      return item.has(DataComponents.WEAPON) || item.getItem() instanceof BowItem || item.getItem() == Item.byBlock(Blocks.COBBLESTONE);
    }
 
    public boolean canWearWeapon(IItemStack stack) {
       if (stack != null) {
-         Item item = stack.getMCItemStack().getItem();
-         if (item instanceof SwordItem) { return canWearSword(stack); }
+         ItemStack mcStack = stack.getMCItemStack();
+         Item item = mcStack.getItem();
+         if (mcStack.has(DataComponents.WEAPON)) { return canWearSword(stack); }
          else if (item instanceof BowItem) { return getTalentLevel(EnumCompanionTalent.RANGED) > 2; }
          else if (item == Item.byBlock(Blocks.COBBLESTONE)) { return getTalentLevel(EnumCompanionTalent.RANGED) > 1; }
       }
@@ -386,7 +384,7 @@ public class RoleCompanion extends RoleInterface {
 
    public boolean canWearSword(IItemStack item) {
       int level = getTalentLevel(EnumCompanionTalent.SWORD);
-      if (item != null && item.getMCItemStack().getItem() instanceof SwordItem && level > 0) {
+      if (item != null && item.getMCItemStack().has(DataComponents.WEAPON) && level > 0) {
          if (level >= 5) { return true; }
          return getSwordDamage(item) - (double)level < 4.0D;
       }
@@ -453,6 +451,17 @@ public class RoleCompanion extends RoleInterface {
       return damage;
    }
 
+   private static EquipmentSlot armorSlot(int index) {
+      // 原 EquipmentSlot.byTypeAndIndex(Type.ARMOR, index) 的顺序 0 脚 1 腿 2 胸 3 头
+      return switch (index) {
+         case 0 -> EquipmentSlot.FEET;
+         case 1 -> EquipmentSlot.LEGS;
+         case 2 -> EquipmentSlot.CHEST;
+         case 3 -> EquipmentSlot.HEAD;
+         default -> EquipmentSlot.MAINHAND;
+      };
+   }
+
    private void damageArmor(float damage) {
       damage /= 4.0F;
       if (damage < 1.0F) { damage = 1.0F; }
@@ -464,7 +473,7 @@ public class RoleCompanion extends RoleInterface {
             IItemStack item = entry.getValue();
             if (item != null && noppes.npcs.util.ArmorCompat.isArmor(item.getMCItemStack())) {
                hasArmor = true;
-               item.getMCItemStack().hurtAndBreak((int)damage, npc, (entity) -> entity.broadcastBreakEvent(EquipmentSlot.byTypeAndIndex(Type.ARMOR, entry.getKey())));
+               item.getMCItemStack().hurtAndBreak((int)damage, npc, armorSlot(entry.getKey()));
                if (item.getStackSize() <= 0) { ita.remove(); }
             }
          }
@@ -501,7 +510,7 @@ public class RoleCompanion extends RoleInterface {
    private IItemStack getFood() {
       for (int i = 0; i < inventory.getContainerSize(); i++) {
          ItemStack stack = inventory.getItem(i);
-         if (!NoppesUtilServer.isItemStackNull(stack) && stack.getItem().getFoodProperties() != null) {
+         if (!NoppesUtilServer.isItemStackNull(stack) && stack.has(DataComponents.FOOD)) {
             return Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(stack);
          }
       }
@@ -519,7 +528,7 @@ public class RoleCompanion extends RoleInterface {
          IItemStack weapon = npc.inventory.getRightHand();
          gainExp(weapon == null ? 8 : 4);
          if (weapon != null) {
-            weapon.getMCItemStack().hurtAndBreak(1, npc, (e) -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+            weapon.getMCItemStack().hurtAndBreak(1, npc, EquipmentSlot.MAINHAND);
             if (weapon.getMCItemStack().getCount() <= 0) { npc.inventory.setRightHand(null); }
          }
       }
