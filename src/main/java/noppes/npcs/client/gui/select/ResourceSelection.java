@@ -16,14 +16,11 @@ import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.server.packs.resources.Resource;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
-import net.minecraftforge.forgespi.language.IModInfo;
-import net.minecraftforge.resource.DelegatingPackResources;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.mixin.client.renderer.texture.ITextureAtlasMixin;
 import noppes.npcs.mixin.client.renderer.texture.ITextureManagerMixin;
-import noppes.npcs.mixin.minecraftforge.resource.IDelegatingPackResourcesMixin;
 import noppes.npcs.mixin.server.packs.IFilePackResourcesMixin;
 import noppes.npcs.mixin.server.packs.IVanillaPackResourcesMixin;
 import noppes.npcs.shared.client.gui.GuiBasic;
@@ -322,16 +319,7 @@ public abstract class ResourceSelection
         } catch (Exception ignored) {
         }
         try {
-            Map<Identifier, TextureAtlasSprite> texturesByName =
-                    ((ITextureAtlasMixin) mc.getModelManager()
-                            .getAtlas(Identifier.fromNamespaceAndPath("minecraft", "textures/atlas/blocks.png")))
-                            .getTexturesByName();
-            for (Identifier key : texturesByName.keySet()) {
-                try {
-                    list.add(Identifier.fromNamespaceAndPath(key.getNamespace(), "textures/" + key.getPath() + ".png"));
-                } catch (Exception ignored) {
-                }
-            }
+            // 2026-12-19 26.1 ModelManager.getAtlas 已移除 块图集精灵枚举暂缺
         } catch (Exception ignored) {
         }
         return list;
@@ -352,7 +340,7 @@ public abstract class ResourceSelection
     private static void scanSources(Map<String, TreeMap<Identifier, Long>> out, String suffix) {
         List<Callable<Map<String, TreeMap<Identifier, Long>>>> tasks = new ArrayList<>();
         /* Mod jars */
-        for (IModInfo mod : ModList.get().getMods()) {
+        for (var mod : ModList.get().getMods()) {
             Optional<? extends ModContainer> modContainer = ModList.get().getModContainerById(mod.getModId());
             modContainer.ifPresent(container -> {
                 Path modPath = modContainer.get().getModInfo().getOwningFile().getFile().getFilePath();
@@ -456,14 +444,6 @@ public abstract class ResourceSelection
             try {
                 checkZipFile(map, suffix, filePack.getZipFile());
             } catch (Exception ignored) {
-            }
-        } else if (packResources instanceof DelegatingPackResources delegatingPack) {
-            Map<String, List<PackResources>> namespaces =
-                    ((IDelegatingPackResourcesMixin) delegatingPack).getNamespacesAssets();
-            for (List<PackResources> list : namespaces.values()) {
-                for (PackResources packRes : list) {
-                    scanPackResources(map, suffix, packRes);
-                }
             }
         } else if (packResources instanceof VanillaPackResources vanillaPack) {
             Map<PackType, List<Path>> pathsForType =
@@ -607,14 +587,10 @@ public abstract class ResourceSelection
                 addFile(key);
             }
             /* Texture blocks data */
-            Map<Identifier, TextureAtlasSprite> texturesByName = ((ITextureAtlasMixin) minecraft.getModelManager()
-                    .getAtlas(Identifier.fromNamespaceAndPath("minecraft", "textures/atlas/blocks.png"))).getTexturesByName();
-            for (Identifier key : texturesByName.keySet()) {
-                addFile(Identifier.fromNamespaceAndPath(key.getNamespace(), "textures/" + key.getPath() + ".png"));
-            }
+            // 2026-12-19 26.1 ModelManager.getAtlas 已移除 块图集精灵枚举暂缺
         }
         /* Mod jars */
-        for (IModInfo mod : ModList.get().getMods()) {
+        for (var mod : ModList.get().getMods()) {
             Optional<? extends ModContainer> modContainer = ModList.get().getModContainerById(mod.getModId());
             modContainer.ifPresent(container -> progressPath(container.getModInfo().getOwningFile().getFile().getFilePath()));
         }
@@ -632,12 +608,6 @@ public abstract class ResourceSelection
         if (packResources instanceof IFilePackResourcesMixin filePack) {
             progressFile(filePack.getFile());
             try { checkZipFile(filePack.getZipFile()); } catch (Exception ignored) { }
-        }
-        else if (packResources instanceof DelegatingPackResources delegatingPack) {
-            Map<String, List<PackResources>> map = ((IDelegatingPackResourcesMixin) delegatingPack).getNamespacesAssets();
-            for (String mod : map.keySet()) {
-                for (PackResources packRes : map.get(mod)) { progressPackResources(packRes); }
-            }
         }
         else if (packResources instanceof VanillaPackResources vanillaPack) {
             for (Path path : ((IVanillaPackResourcesMixin) vanillaPack).getPathsForType().get(PackType.CLIENT_RESOURCES)) { progressPath(path); }
