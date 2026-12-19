@@ -399,7 +399,10 @@ public class EntityProjectile extends ThrowableProjectile {
          inGround = true;
          arrowShake = 7;
          if (!hasGravity()) { entityData.set(Gravity, true); }
-         // 26.1 entityInside 需要 InsideBlockEffectApplier 这里暂不触发方块内部效果 待按新实体运动流程补回
+                  // 2026-12-19 26.1 entityInside 需要 InsideBlockEffectApplier 命中后收集并用 StepBasedCollector 应用方块内部效果
+         net.minecraft.world.entity.InsideBlockEffectApplier.StepBasedCollector insideEffects = new net.minecraft.world.entity.InsideBlockEffectApplier.StepBasedCollector();
+         inBlock.entityInside(level(), tilePos, this, insideEffects, true);
+         insideEffects.applyAndClear(this);
       }
       if (explosiveRadius > 0) {
          boolean terrainDamage = level() instanceof ServerLevel serverLevel && Boolean.TRUE.equals(serverLevel.getGameRules().get(GameRules.MOB_GRIEFING)) && explosiveDamage;
