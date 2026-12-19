@@ -625,9 +625,10 @@ public class CustomBlocks {
          }
       }
       if (nbtProperties.contains("hasPostProcess") && nbtProperties.getStringOr("hasPostProcess", "").equalsIgnoreCase("always")) {
-         // 2026-12-19 26.1 Properties.hasPostProcess 已移除 该方块后处理标记暂不生效
-      }
-      if (nbtProperties.contains("emissiveRendering")) {
+            // 2026-12-19 26.1 Properties.hasPostProcess 谓词改为 postProcess 返回需要后处理的位置 原 always 返回方块自身坐标
+            properties.postProcess((state, level, pos) -> pos);
+        }
+        if (nbtProperties.contains("emissiveRendering")) {
          switch (nbtProperties.getStringOr("emissiveRendering", "").toLowerCase()) {
             case "always" -> properties.emissiveRendering((state, level, pos) -> true);
             case "sculksensorblock" -> properties.emissiveRendering((state, level, pos) -> SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE);
