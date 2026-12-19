@@ -131,7 +131,7 @@ public class NoppesUtilServer {
    }
 
    public static String runCommand(final Level level, BlockPos pos, String name, String command, Player player, Entity executer) {
-      if (!Objects.requireNonNull(level.getServer()).isCommandBlockEnabled()) {
+      if (level instanceof ServerLevel serverLevelCheck && !serverLevelCheck.isCommandBlockEnabled()) {
          CommonUtil.NotifyOPs("Cant run commands if CommandBlocks are disabled");
          LogWriter.warn("Cant run commands if CommandBlocks are disabled");
          return "Cant run commands if CommandBlocks are disabled";
@@ -142,7 +142,8 @@ public class NoppesUtilServer {
       CommandSource iCommandSender = getCommandSource(level, output);
       int permLvl = CustomNpcs.NpcUseOpCommands ? 4 : 2;
       Vec3 point = new Vec3((double)pos.getX() + 0.5D, (double)pos.getY() + 0.5D, (double)pos.getZ() + 0.5D);
-      CommandSourceStack commandSource = new CommandSourceStack(iCommandSender, point, Vec2.ZERO, (ServerLevel)level, permLvl, "@CustomNPCs-" + name, Component.literal("@CustomNPCs-" + name), level.getServer(), executer) {
+      net.minecraft.server.permissions.PermissionSet permissionSet = permLvl >= 4 ? net.minecraft.server.permissions.PermissionSet.ALL_PERMISSIONS : permission -> net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER.equals(permission);
+      CommandSourceStack commandSource = new CommandSourceStack(iCommandSender, point, Vec2.ZERO, (ServerLevel)level, permissionSet, "@CustomNPCs-" + name, Component.literal("@CustomNPCs-" + name), level.getServer(), executer) {
          @Override
          public void sendFailure(@Nonnull Component text) {
             super.sendFailure(text);
@@ -161,7 +162,7 @@ public class NoppesUtilServer {
 
             public void sendSystemMessage(@Nonnull Component component) { output.append(component); }
 
-            public boolean shouldInformAdmins() { return Boolean.TRUE.equals(level.getGameRules().get(GameRules.COMMAND_BLOCK_OUTPUT)); }
+            public boolean shouldInformAdmins() { return Boolean.TRUE.equals(((ServerLevel) level).getGameRules().get(GameRules.COMMAND_BLOCK_OUTPUT)); }
 
          };
       }
@@ -172,7 +173,7 @@ public class NoppesUtilServer {
 
             public boolean acceptsSuccess() { return true; }
 
-            public boolean shouldInformAdmins() { return Boolean.TRUE.equals(level.getGameRules().get(GameRules.COMMAND_BLOCK_OUTPUT)); }
+            public boolean shouldInformAdmins() { return Boolean.TRUE.equals(((ServerLevel) level).getGameRules().get(GameRules.COMMAND_BLOCK_OUTPUT)); }
 
             public boolean acceptsFailure() { return true; }
 
@@ -432,8 +433,7 @@ public class NoppesUtilServer {
               gui == EnumGuiType.MainMenuInv ||
               gui == EnumGuiType.MainMenuAdvanced ||
               gui == EnumGuiType.MainMenuGlobal) {
-         CompoundTag full = new CompoundTag();
-         npc.save(full);
+         CompoundTag full = noppes.npcs.util.NbtCompat.saveEntity(npc);
          Packets.send(player, new PacketNpcInitData(npc.getId(), full));
       }
       else if (npc.role.getEnumType() != RoleType.NONE &&
@@ -462,7 +462,7 @@ public class NoppesUtilServer {
           // Models
          File itemModel = new File(modelsDir, fileName + ".json");
          Map<File, String> modelDatas = new HashMap<>();
-         if (customitem.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
+         if (customitem.getCustomNbt().getBoolean("IsOBJModel")) {
             File objFile = new File(modelsObjDir, name + ".obj");
             File mtlFile = new File(modelsObjDir, name + ".mtl");
             if (!itemModel.exists() || !objFile.exists() || !mtlFile.exists()) {
@@ -598,7 +598,7 @@ public class NoppesUtilServer {
          File itemFile = new File(itemModelsDir, fileName + ".json"); // item model
          Map<File, String> stateDatas = new HashMap<>();
          Map<File, String> modelDatas = new HashMap<>();
-         if (customblock.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
+         if (customblock.getCustomNbt().getBoolean("IsOBJModel")) {
             File objFile = new File(blockObjModelsDir, fileName + ".obj");
             File mtlFile = new File(blockObjModelsDir, fileName + ".mtl");
             if (!blockstate.exists() || !itemFile.exists() || !blockModel.exists() || !objFile.exists() || !mtlFile.exists()) {
@@ -623,7 +623,7 @@ public class NoppesUtilServer {
                      modelDatas.put(bucketFile, fileData.replace("{part}", "bucket"));
                      modelDatas.put(bottleFile, fileData.replace("{part}", "bottle"));
                   }
-                  if (customblock.getCustomNbt().getBooleanOr("AddCauldron", false)) {
+                  if (customblock.getCustomNbt().getBoolean("AddCauldron")) {
                      File cauldronStateFile = new File(blockStatesDir, fileName + "_cauldron.json");
                      File fullFile = new File(blockModelsDir, fileName + "_cauldron_full.json");
                      File level1File = new File(blockModelsDir, fileName + "_cauldron_level1.json");
