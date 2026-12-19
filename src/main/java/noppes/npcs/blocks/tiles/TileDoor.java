@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.BlockPos;
@@ -28,9 +30,10 @@ public class TileDoor extends TileNpcEntity {
       this.needsClientUpdate = false;
    }
 
-   public void load(@NotNull CompoundTag compound) {
-      super.load(compound);
-      this.setDoorNBT(compound);
+   @Override
+   protected void loadAdditional(@NotNull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      this.setDoorNBT(NbtCompat.toCompound(input));
    }
 
    public void setDoorNBT(CompoundTag compound) {
@@ -38,9 +41,12 @@ public class TileDoor extends TileNpcEntity {
       if (this.blockModel == null || !(this.blockModel instanceof DoorBlock)) { blockModel = CustomBlocks.scripted_door; }
    }
 
-   public void saveAdditional(@NotNull CompoundTag compound) {
+   @Override
+   protected void saveAdditional(@NotNull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       this.getDoorNBT(compound);
-      super.saveAdditional(compound);
+      output.store(compound);
    }
 
    public void getDoorNBT(CompoundTag compound) {
@@ -72,25 +78,13 @@ public class TileDoor extends TileNpcEntity {
 
    }
 
-   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
-      this.handleUpdateTag(pkt.getTag());
-   }
-
-   public void handleUpdateTag(CompoundTag compound) {
-      this.setDoorNBT(compound);
-   }
-
    public ClientboundBlockEntityDataPacket getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
    }
 
-   public @NotNull CompoundTag getUpdateTag() {
-      CompoundTag compound = new CompoundTag();
-      compound.putInt("x", this.worldPosition.getX());
-      compound.putInt("y", this.worldPosition.getY());
-      compound.putInt("z", this.worldPosition.getZ());
-      this.getDoorNBT(compound);
-      return compound;
+   @Override
+   public @NotNull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+      return saveCustomOnly(registries);
    }
 
 }

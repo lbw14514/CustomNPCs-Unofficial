@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -18,15 +20,19 @@ public class TileNpcEntity extends BlockEntity {
       super(type, pos, state);
    }
 
-   public void load(@Nonnull CompoundTag compound) {
-      super.load(compound);
-      CompoundTag extraData = compound.getCompoundOrEmpty("CustomNPCsData");
+   @Override
+   protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag extraData = NbtCompat.toCompound(input).getCompoundOrEmpty("CustomNPCsData");
       if (!extraData.isEmpty()) { storedData.setNbt(extraData); }
    }
 
-   public void saveAdditional(@Nonnull CompoundTag compound) {
-      super.saveAdditional(compound);
+   @Override
+   protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       compound.put("CustomNPCsData", storedData.getNbt().getMCNBT());
+      output.store(compound);
    }
 
 }

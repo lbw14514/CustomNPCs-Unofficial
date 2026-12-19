@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.custom.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.client.renderer.blockentity.TheEndPortalRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -43,8 +45,8 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
         if (state.getBlock() instanceof CustomBlockPortal portal) {
             SKY_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/environment/" + portal.getCustomName() + "_sky.png");
             PORTAL_TEXTURE = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/entity/" + portal.getCustomName() + "_portal.png");
-            if (portal.getCustomNbt().has("RenderData", 10) && portal.getCustomNbt().getCompoundOrEmpty("RenderData").has("Transparency", 5)) {
-                alpha = ValueUtil.correctFloat(portal.getCustomNbt().getCompoundOrEmpty("RenderData").getFloatOr("Transparency", 0.0f), 0.15f, 1.0f);
+            if (portal.getCustomNbt().has("RenderData", 10) && portal.getCustomNbt().getCompound("RenderData").has("Transparency", 5)) {
+                alpha = ValueUtil.correctFloat(portal.getCustomNbt().getCompound("RenderData").getFloat("Transparency"), 0.15f, 1.0f);
             }
         }
     }
@@ -94,8 +96,8 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
             BlockState state = level.getBlockState(worldPosition);
             if (state.getBlock() instanceof CustomBlockPortal portal &&
                     portal.getCustomNbt().has("RenderData", 10) &&
-                    portal.getCustomNbt().getCompoundOrEmpty("RenderData").has("Transparency", 5)) {
-                setAlpha(portal.getCustomNbt().getCompoundOrEmpty("RenderData").getFloatOr("Transparency", 0.0f));
+                    portal.getCustomNbt().getCompound("RenderData").has("Transparency", 5)) {
+                setAlpha(portal.getCustomNbt().getCompound("RenderData").getFloat("Transparency"));
             }
         }
         if (alpha == 0.0f) { setAlpha(0.75f); }
@@ -140,37 +142,30 @@ public class CustomTileEntityPortal extends TheEndPortalBlockEntity {
     }
 
     @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) { handleUpdateTag(Objects.requireNonNull(pkt.getTag())); }
-
-    @Override
-    public void handleUpdateTag(CompoundTag compound) { readDisplay(compound); }
-
-    @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
     @Override
-    public @Nonnull CompoundTag getUpdateTag() {
-        CompoundTag compound = writeDisplay(new CompoundTag());
-        compound.putInt("x", worldPosition.getX());
-        compound.putInt("y", worldPosition.getY());
-        compound.putInt("z", worldPosition.getZ());
-        return compound;
+    public @Nonnull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveCustomOnly(registries);
     }
 
     @Override
-    public void load(@Nonnull CompoundTag compound) {
-        super.load(compound);
+    protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        CompoundTag compound = NbtCompat.toCompound(input);
         readDisplay(compound);
         posHomeTp = BlockPos.of(compound.getLongOr("HomePosition", 0L));
         posTp = BlockPos.of(compound.getLongOr("TpPosition", 0L));
     }
 
     @Override
-    public void saveAdditional(@Nonnull CompoundTag compound) {
-        super.saveAdditional(compound);
+    protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        CompoundTag compound = new CompoundTag();
         writeDisplay(compound);
         compound.putLong("HomePosition", posHomeTp.asLong());
         compound.putLong("TpPosition", posTp.asLong());
+        output.store(compound);
     }
 
     public void readDisplay(CompoundTag compound) {

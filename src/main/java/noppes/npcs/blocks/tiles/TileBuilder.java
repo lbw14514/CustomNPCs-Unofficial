@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.util.*;
 
 import net.minecraft.core.BlockPos;
@@ -48,8 +50,9 @@ public class TileBuilder extends BlockEntity {
    }
 
    @Override
-   public void load(@Nonnull CompoundTag compound) {
-      super.load(compound);
+   protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag compound = NbtCompat.toCompound(input);
       positions.clear();
       positions.addAll(NBTTags.getIntegerList(compound.getListOrEmpty("Positions")));
       positionsSecond.clear();
@@ -72,11 +75,13 @@ public class TileBuilder extends BlockEntity {
    }
 
    @Override
-   public void saveAdditional(@Nonnull CompoundTag compound) {
-      super.saveAdditional(compound);
+   protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       compound.put("Positions", NBTTags.nbtIntegerCollection(new ArrayList<>(positions)));
       compound.put("PositionsSecond", NBTTags.nbtIntegerCollection(new ArrayList<>(positionsSecond)));
       savePartNBT(compound);
+      output.store(compound);
    }
 
    public CompoundTag savePartNBT(CompoundTag compound) {
@@ -91,16 +96,10 @@ public class TileBuilder extends BlockEntity {
       return compound;
    }
 
-   @Override
-   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) { handleUpdateTag(Objects.requireNonNull(pkt.getTag())); }
-
-   @Override
-   public void handleUpdateTag(CompoundTag compound) { loadPartNBT(compound); }
-
-   @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
-   public @Nonnull CompoundTag getUpdateTag() { return savePartNBT(new CompoundTag()); }
+   @Override
+   public @Nonnull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) { return saveCustomOnly(registries); }
 
    @OnlyIn(Dist.CLIENT)
    public void setDrawSchematic(SchematicWrapper schematics, boolean showIn) {
@@ -161,7 +160,7 @@ public class TileBuilder extends BlockEntity {
                   }
                   if (!tile.started) { return; }
                }
-               List<EntityNPCInterface> list = level.getEntitiesOfClass(EntityNPCInterface.class, (new AABB(pos, pos)).inflate(32.0D, 32.0D, 32.0D));
+               List<EntityNPCInterface> list = level.getEntitiesOfClass(EntityNPCInterface.class, (new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ())).inflate(32.0D, 32.0D, 32.0D));
                for (EntityNPCInterface npc : list) {
                   if (npc.job.getType() == 10) {
                      JobBuilder job = (JobBuilder) npc.job;
@@ -214,9 +213,8 @@ public class TileBuilder extends BlockEntity {
       return null;
    }
 
-   @Override
    public @Nonnull AABB getRenderBoundingBox() {
-      return schematic == null ? super.getRenderBoundingBox() : new AABB(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), worldPosition.getX() + schematic.schema.getWidth() + 1, worldPosition.getY() + schematic.schema.getHeight() + 1, worldPosition.getZ() + schematic.schema.getLength() + 1);
+      return schematic == null ? new AABB(worldPosition) : new AABB(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), worldPosition.getX() + schematic.schema.getWidth() + 1, worldPosition.getY() + schematic.schema.getHeight() + 1, worldPosition.getZ() + schematic.schema.getLength() + 1);
    }
 
    public boolean getShow() { return show; }

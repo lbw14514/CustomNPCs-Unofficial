@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -164,14 +166,14 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
 
       @Override
       public void setNbt(INbt nbt) {
-         setText(nbt.getStringOr("Text", ""));
+         setText(nbt.getString("Text"));
          rotationX = nbt.getInteger("RotationX");
          rotationY = nbt.getInteger("RotationY");
          rotationZ = nbt.getInteger("RotationZ");
-         offsetX = nbt.getFloatOr("OffsetX", 0.0f);
-         offsetY = nbt.getFloatOr("OffsetY", 0.0f);
-         offsetZ = nbt.getFloatOr("OffsetZ", 0.0f);
-         scale = nbt.getFloatOr("Scale", 0.0f);
+         offsetX = nbt.getFloat("OffsetX");
+         offsetY = nbt.getFloat("OffsetY");
+         offsetZ = nbt.getFloat("OffsetZ");
+         scale = nbt.getFloat("Scale");
       }
 
    }
@@ -227,8 +229,9 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    }
 
    @Override
-   public void load(@Nonnull CompoundTag compound) {
-      super.load(compound);
+   protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag compound = NbtCompat.toCompound(input);
       setNBT(compound);
       setDisplayNBT(compound);
       timers.load(compound);
@@ -283,11 +286,13 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    }
 
    @Override
-   public void saveAdditional(@Nonnull CompoundTag compound) {
+   protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       save(compound);
       saveDisplayNBT(compound);
       timers.save(compound);
-      super.saveAdditional(compound);
+      output.store(compound);
    }
 
    public CompoundTag save(CompoundTag compound) {
@@ -352,28 +357,11 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    }
 
    @Override
-   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) { handleUpdateTag(pkt.getTag()); }
-
-   @Override
-   public void handleUpdateTag(CompoundTag tag) {
-      int light = lightValue;
-      setDisplayNBT(tag);
-      if (light != lightValue && level != null) {
-         level.getLightEngine().checkBlock(worldPosition);
-      }
-   }
-
-   @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
    @Override
-   public @Nonnull CompoundTag getUpdateTag() {
-      CompoundTag compound = new CompoundTag();
-      compound.putInt("x", worldPosition.getX());
-      compound.putInt("y", worldPosition.getY());
-      compound.putInt("z", worldPosition.getZ());
-      saveDisplayNBT(compound);
-      return compound;
+   public @Nonnull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+      return saveCustomOnly(registries);
    }
 
    public void setLightValue(int value) {
@@ -460,8 +448,8 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
       MutableComponent posClick = Component.literal("dimension ID:" + dimID + "; X:" + x + "; Y:" + y + "; Z:" + z);
       Style style = posClick.getStyle().withColor(ChatFormatting.BLUE);
       style = style.withUnderlined(true);
-      style = style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " + dimID + " " + x + " " + y + " "+z));
-      style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("script.hover.error.pos.tp")));
+      style = style.withClickEvent(new ClickEvent.RunCommand("/noppes world tp @p " + dimID + " " + x + " " + y + " "+z));
+      style = style.withHoverEvent(new HoverEvent.ShowText(Component.translatable("script.hover.error.pos.tp")));
       posClick.setStyle(style);
       message.append(Component.literal("in ").withStyle(ChatFormatting.DARK_GRAY))
               .append(posClick);
@@ -500,7 +488,6 @@ public class TileScripted extends TileNpcEntity implements IScriptBlockHandler {
    public void clearConsole() { for (ScriptContainer script : getScripts()) { script.console.clear(); } }
 
    @OnlyIn(Dist.CLIENT)
-   @Override
    public AABB getRenderBoundingBox() {
       double minX = 0.0f;
       double minY = 0.0f;

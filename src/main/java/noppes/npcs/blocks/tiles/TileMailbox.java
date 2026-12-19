@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,15 +23,17 @@ public class TileMailbox extends TileNpcEntity {
    public int getModel() { return type; }
 
    @Override
-   public void load(@Nonnull CompoundTag compound) {
-      super.load(compound);
-      type = compound.getIntOr("Type", 0);
+   protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      type = NbtCompat.toCompound(input).getIntOr("Type", 0);
    }
 
    @Override
-   public void saveAdditional(@Nonnull CompoundTag compound) {
+   protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       compound.putInt("Type", type);
-      super.saveAdditional(compound);
+      output.store(compound);
    }
 
 }

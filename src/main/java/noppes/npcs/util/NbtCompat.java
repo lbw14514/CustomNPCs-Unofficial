@@ -65,6 +65,12 @@ public final class NbtCompat {
       entity.load(input(tag, entity.level().registryAccess()));
    }
 
+   // 26.1 方块实体读写改 ValueInput 旧 CompoundTag 逻辑整层转换复用
+   @SuppressWarnings("deprecation")
+   public static CompoundTag toCompound(ValueInput input) {
+      return input.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
+   }
+
    public static CompoundTag saveBlockEntity(BlockEntity tile) {
       if (tile == null || tile.getLevel() == null) { return new CompoundTag(); }
       return saveBlockEntity(tile, tile.getLevel().registryAccess());

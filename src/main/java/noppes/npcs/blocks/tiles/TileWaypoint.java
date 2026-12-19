@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -41,23 +43,10 @@ public class TileWaypoint extends TileNpcEntity {
    }
 
    @Override
-   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) { handleUpdateTag(Objects.requireNonNull(pkt.getTag())); }
-
-   @Override
-   public void handleUpdateTag(CompoundTag compound) { range = compound.getIntOr("range", 0); }
-
-   @Override
    public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
    @Override
-   public @Nonnull CompoundTag getUpdateTag() {
-      CompoundTag compound = new CompoundTag();
-      compound.putInt("x", worldPosition.getX());
-      compound.putInt("y", worldPosition.getY());
-      compound.putInt("z", worldPosition.getZ());
-      compound.putInt("range", range);
-      return compound;
-   }
+   public @Nonnull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) { return saveCustomOnly(registries); }
 
    public static void tick(Level level, BlockPos ignoredPos, BlockState ignoredState, TileWaypoint tile) {
       if (level.isClientSide() || tile.name.isEmpty()) { return; }
@@ -111,21 +100,24 @@ public class TileWaypoint extends TileNpcEntity {
 
    private List<Player> getPlayerList(int x, int y, int z) {
       if (level == null) { return Collections.emptyList(); }
-      return level.getEntitiesOfClass(Player.class, (new AABB(this.worldPosition, this.worldPosition.offset(1, 1, 1))).inflate(x, y, z));
+      return level.getEntitiesOfClass(Player.class, (new AABB(this.worldPosition)).inflate(x, y, z));
    }
 
    @Override
-   public void load(@Nonnull CompoundTag compound) {
-      super.load(compound);
+   protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag compound = NbtCompat.toCompound(input);
       name = compound.getStringOr("LocationName", "");
       range = Math.max(2, compound.getIntOr("LocationRange", 0));
    }
 
    @Override
-   public void saveAdditional(@Nonnull CompoundTag compound) {
+   protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       if (!name.isEmpty()) { compound.putString("LocationName", name); }
       compound.putInt("LocationRange", range);
-      super.saveAdditional(compound);
+      output.store(compound);
    }
 
 }

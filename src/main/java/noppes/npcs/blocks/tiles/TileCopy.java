@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -23,45 +25,34 @@ public class TileCopy extends BlockEntity {
       super(CustomBlocks.tile_copy, pos, state);
    }
 
-   public void load(@NotNull CompoundTag compound) {
-      super.load(compound);
+   @Override
+   protected void loadAdditional(@NotNull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag compound = NbtCompat.toCompound(input);
       this.length = compound.getShortOr("Length", (short) 0);
       this.width = compound.getShortOr("Width", (short) 0);
       this.height = compound.getShortOr("Height", (short) 0);
       this.name = compound.getStringOr("Name", "");
    }
 
-   public void saveAdditional(CompoundTag compound) {
+   @Override
+   protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       compound.putShort("Length", this.length);
       compound.putShort("Width", this.width);
       compound.putShort("Height", this.height);
       compound.putString("Name", this.name);
-      super.saveAdditional(compound);
-   }
-
-   public void handleUpdateTag(CompoundTag compound) {
-      this.length = compound.getShortOr("Length", (short) 0);
-      this.width = compound.getShortOr("Width", (short) 0);
-      this.height = compound.getShortOr("Height", (short) 0);
-   }
-
-   public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
-      this.handleUpdateTag(Objects.requireNonNull(pkt.getTag()));
+      output.store(compound);
    }
 
    public ClientboundBlockEntityDataPacket getUpdatePacket() {
       return ClientboundBlockEntityDataPacket.create(this);
    }
 
-   public @NotNull CompoundTag getUpdateTag() {
-      CompoundTag compound = new CompoundTag();
-      compound.putInt("x", this.worldPosition.getX());
-      compound.putInt("y", this.worldPosition.getY());
-      compound.putInt("z", this.worldPosition.getZ());
-      compound.putShort("Length", this.length);
-      compound.putShort("Width", this.width);
-      compound.putShort("Height", this.height);
-      return compound;
+   @Override
+   public @NotNull CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+      return saveCustomOnly(registries);
    }
 
    public AABB getRenderBoundingBox() {

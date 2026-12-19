@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -49,8 +51,9 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
    }
 
    @Override
-   public void load(@NotNull CompoundTag compound) {
-      super.load(compound);
+   protected void loadAdditional(@NotNull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag compound = NbtCompat.toCompound(input);
       setNBT(compound);
       timers.load(compound);
    }
@@ -68,10 +71,12 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
    }
 
    @Override
-   public void saveAdditional(@NotNull CompoundTag compound) {
+   protected void saveAdditional(@NotNull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       getNBT(compound);
       timers.save(compound);
-      super.saveAdditional(compound);
+      output.store(compound);
    }
 
    public CompoundTag getNBT(CompoundTag compound) {
@@ -156,8 +161,8 @@ public class TileScriptedDoor extends TileDoor implements IScriptBlockHandler {
       MutableComponent posClick = Component.literal("dimension ID:" + dimID + "; X:" + x + "; Y:" + y + "; Z:" + z);
       Style style = posClick.getStyle().withColor(ChatFormatting.BLUE);
       style = style.withUnderlined(true);
-      style = style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " + dimID + " " + x + " " + y + " "+z));
-      style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("script.hover.error.pos.tp")));
+      style = style.withClickEvent(new ClickEvent.RunCommand("/noppes world tp @p " + dimID + " " + x + " " + y + " "+z));
+      style = style.withHoverEvent(new HoverEvent.ShowText(Component.translatable("script.hover.error.pos.tp")));
       posClick.setStyle(style);
       message.append(Component.literal("in ").withStyle(ChatFormatting.DARK_GRAY))
               .append(posClick);

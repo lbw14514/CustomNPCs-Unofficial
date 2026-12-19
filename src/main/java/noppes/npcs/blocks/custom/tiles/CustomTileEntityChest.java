@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.custom.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.BlockPos;
@@ -65,7 +67,7 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
         }
 
         @Override
-        protected boolean isOwnContainer(Player player) {
+        public boolean isOwnContainer(Player player) {
             if (player.containerMenu instanceof ContainerChestCustom container) {
                 return container.getTileEntity() == CustomTileEntityChest.this;
             }
@@ -198,8 +200,9 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
     }
 
     @Override
-    public void load(@Nonnull CompoundTag compound) {
-        super.load(compound);
+    protected void loadAdditional(@Nonnull net.minecraft.world.level.storage.ValueInput input) {
+        super.loadAdditional(input);
+        CompoundTag compound = NbtCompat.toCompound(input);
         if (!compound.contains("Items")) { return; }
         this.isChest = compound.getBooleanOr("IsChest", false);
         this.guiColor = -1;
@@ -229,12 +232,13 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
             items = NonNullList.withSize(size, ItemStack.EMPTY);
         }
         items.clear();
-        ContainerHelper.loadAllItems(compound, items);
+        ContainerHelper.loadAllItems(input, items);
     }
 
     @Override
-    protected void saveAdditional(@Nonnull CompoundTag compound) {
-        super.saveAdditional(compound);
+    protected void saveAdditional(@Nonnull net.minecraft.world.level.storage.ValueOutput output) {
+        super.saveAdditional(output);
+        CompoundTag compound = new CompoundTag();
         compound.putBoolean("IsChest", this.isChest);
         compound.putInt("Size", this.items.size());
         compound.putString("CustomName", this.name.isEmpty() ? "custom.chest.chestexample" : this.name);
@@ -247,9 +251,10 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
         if (this.guiColorArr != null) {
             compound.putIntArray("GUIColor", this.guiColorArr);
         }
-        compound.putString("SoundOpen", this.sound_open.getLocation().toString());
-        compound.putString("SoundClose", this.sound_close.getLocation().toString());
-        ContainerHelper.saveAllItems(compound, this.items);
+        compound.putString("SoundOpen", this.sound_open.location().toString());
+        compound.putString("SoundClose", this.sound_close.location().toString());
+        output.store(compound);
+        ContainerHelper.saveAllItems(output, this.items);
     }
 
     @Override
@@ -262,16 +267,16 @@ public class CustomTileEntityChest extends BlockEntity implements net.minecraft.
     }
 
     @Override
-    public void startOpen(@Nonnull Player player) {
-        if (!remove && !player.isSpectator() && level != null) {
-            openersCounter.incrementOpeners(player, level, getBlockPos(), getBlockState());
+    public void startOpen(@Nonnull net.minecraft.world.entity.ContainerUser user) {
+        if (!remove && !user.getLivingEntity().isSpectator() && level != null) {
+            openersCounter.incrementOpeners(user.getLivingEntity(), level, getBlockPos(), getBlockState(), user.getContainerInteractionRange());
         }
     }
 
     @Override
-    public void stopOpen(@Nonnull Player player) {
-        if (!remove && !player.isSpectator() && level != null) {
-            openersCounter.decrementOpeners(player, level, getBlockPos(), getBlockState());
+    public void stopOpen(@Nonnull net.minecraft.world.entity.ContainerUser user) {
+        if (!remove && !user.getLivingEntity().isSpectator() && level != null) {
+            openersCounter.decrementOpeners(user.getLivingEntity(), level, getBlockPos(), getBlockState());
         }
     }
 

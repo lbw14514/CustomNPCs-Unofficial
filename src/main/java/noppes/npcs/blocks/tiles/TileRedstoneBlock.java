@@ -1,5 +1,7 @@
 package noppes.npcs.blocks.tiles;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
@@ -93,7 +95,13 @@ public class TileRedstoneBlock extends TileNpcEntity {
       this.setChanged();
       if (level != null) {
          level.sendBlockUpdated(this.worldPosition, state, state, 3);
-         block.onPlace(state, level, this.worldPosition, state, false);
+         level.updateNeighborsAt(this.worldPosition, block);
+         level.updateNeighborsAt(this.worldPosition.below(), block);
+         level.updateNeighborsAt(this.worldPosition.above(), block);
+         level.updateNeighborsAt(this.worldPosition.west(), block);
+         level.updateNeighborsAt(this.worldPosition.east(), block);
+         level.updateNeighborsAt(this.worldPosition.south(), block);
+         level.updateNeighborsAt(this.worldPosition.north(), block);
       }
    }
 
@@ -102,8 +110,10 @@ public class TileRedstoneBlock extends TileNpcEntity {
       return level.getEntitiesOfClass(Player.class, (new AABB(this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(), this.worldPosition.getX() + 1, this.worldPosition.getY() + 1, this.worldPosition.getZ() + 1)).inflate(x, y, z));
    }
 
-   public void load(@NotNull CompoundTag compound) {
-      super.load(compound);
+   @Override
+   protected void loadAdditional(@NotNull net.minecraft.world.level.storage.ValueInput input) {
+      super.loadAdditional(input);
+      CompoundTag compound = NbtCompat.toCompound(input);
       this.onRange = compound.getIntOr("BlockOnRange", 0);
       this.offRange = compound.getIntOr("BlockOffRange", 0);
       this.isDetailed = compound.getBooleanOr("BlockIsDetailed", false);
@@ -124,7 +134,10 @@ public class TileRedstoneBlock extends TileNpcEntity {
       this.availability.load(compound);
    }
 
-   public void saveAdditional(@NotNull CompoundTag compound) {
+   @Override
+   protected void saveAdditional(@NotNull net.minecraft.world.level.storage.ValueOutput output) {
+      super.saveAdditional(output);
+      CompoundTag compound = new CompoundTag();
       compound.putInt("BlockOnRange", this.onRange);
       compound.putInt("BlockOffRange", this.offRange);
       compound.putBoolean("BlockActivated", this.isActivated);
@@ -139,7 +152,7 @@ public class TileRedstoneBlock extends TileNpcEntity {
       }
 
       this.availability.save(compound);
-      super.saveAdditional(compound);
+      output.store(compound);
    }
 
 }
