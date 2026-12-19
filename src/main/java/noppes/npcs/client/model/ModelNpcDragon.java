@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * 26.1 龙模型仍然靠多次叠画脖子与翅膀 无法用单次 ModelPart 树表达
- * 这里只提供空根占位 真正绘制由 LayerDragonModel 通过自定义几何提交调用旧 renderToBuffer 有坑
+ * 空根避免 submitModel 重复画一份 网格由 RenderNpcDragon 挂的 LayerDragonModel 提交绘制
  */
 public class ModelNpcDragon<T extends EntityNpcDragon> extends EntityModel<HumanoidRenderState> {
 

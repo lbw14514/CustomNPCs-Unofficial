@@ -16,7 +16,11 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Marker;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -29,6 +33,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.WritableBookItem;
 import net.minecraft.world.item.WrittenBookItem;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import noppes.npcs.CustomNpcs;
@@ -256,8 +261,11 @@ public class ItemStackWrapper implements IItemStack {
       for (ItemAttributeModifiers.Entry entry : item.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
          if (entry.attribute().value() == Attributes.ATTACK_DAMAGE.value()) { damage += entry.modifier().amount(); }
       }
-      // 26.1 附魔增伤改为数据驱动附魔 这里暂只算属性基础值 附魔加成待按 EnchantmentHelper.modifyDamage 补回
-      return damage;
+      ServerLevel level = CustomNpcs.Server == null ? null : CustomNpcs.Server.overworld();
+      if (item.isEmpty() || level == null) { return damage; }
+      // 脚本接口没有受击目标 用不加入世界的中性标记实体取目标无关的基准增伤 避免把亡灵或节肢特攻误算进面板
+      DamageSource damageSource = level.damageSources().generic();
+      return EnchantmentHelper.modifyDamage(level, item, new Marker(EntityType.MARKER, level), damageSource, (float)damage);
    }
 
    @Override

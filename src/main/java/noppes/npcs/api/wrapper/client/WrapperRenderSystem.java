@@ -95,7 +95,19 @@ public class WrapperRenderSystem implements IRenderSystem {
     @Override
     public void drawTexture(GuiGraphicsExtractor graphics, String Identifier, float x, float y, int u, int v, float width, float height, boolean revers) {
         if (Identifier == null || Identifier.isEmpty()) { return; }
-        // 2026-12-19 26.1 Tesselator/BufferUploader 旧立即绘制已移除 贴图绘制待按 GuiGraphicsExtractor.blit 新签名重写 暂不绘制
+        net.minecraft.resources.Identifier location = net.minecraft.resources.Identifier.parse(Identifier);
+        float u0 = (revers ? u + width : u) / 256.0F;
+        float u1 = (revers ? u : u + width) / 256.0F;
+        float v0 = v / 256.0F;
+        float v1 = (v + height) / 256.0F;
+        // 26.1 的 blit 目标尺寸只收整数 半像素位置用矩阵保留 分数尺寸取最近整数像素
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        try {
+            graphics.blit(location, 0, 0, Math.round(width), Math.round(height), u0, u1, v0, v1);
+        } finally {
+            graphics.pose().popMatrix();
+        }
     }
 
     @Override

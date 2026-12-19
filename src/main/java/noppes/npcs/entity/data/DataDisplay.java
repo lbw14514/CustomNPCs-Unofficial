@@ -1,5 +1,6 @@
 package noppes.npcs.entity.data;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 import net.minecraft.nbt.NbtOps;
@@ -187,12 +188,29 @@ public class DataDisplay implements INPCDisplay {
    }
 
    public void loadProfile() {
-      if (playerProfile != null && !StringUtil.isNullOrEmpty(playerProfile.name())) {
-         if (npc.level().getServer() != null) {
-            // 2026-12-19 26.1 骷髅方块实体不再提供 updateGameprofile 客户端档案补全暂缺
-            playerProfile = getGameprofile(npc.level().getServer(), playerProfile);
-         }
+      if (playerProfile == null || StringUtil.isNullOrEmpty(playerProfile.name())) { return; }
+      MinecraftServer server = npc.level().getServer();
+      if (server != null) {
+         playerProfile = getGameprofile(server, playerProfile);
+         return;
       }
+      GameProfile requested = playerProfile;
+      if (requested.id() != null && requested.properties().containsKey("textures")) { return; }
+      // 2026-12-19 26.1 SkullBlockEntity 不再代查档案 客户端改用玩家头颅同款 ResolvableProfile 加客户端档案解析器补全
+      Minecraft minecraft = Minecraft.getInstance();
+      ResolvableProfile.createUnresolved(requested.name())
+              .resolveProfile(minecraft.services().profileResolver())
+              .whenComplete((resolved, error) -> {
+                 if (error != null || resolved == null) { return; }
+                 // resolveProfile 在后台线程完成 写回字段必须切回客户端主线程
+                 minecraft.execute(() -> {
+                    if (skinType == 1 && playerProfile != null && requested.name().equals(playerProfile.name())) {
+                       playerProfile = resolved;
+                       // 解析回来前可能已按默认皮肤缓存贴图 清掉让下次渲染重新取
+                       npc.textureLocation = null;
+                    }
+                 });
+              });
    }
 
    private static GameProfile getGameprofile(MinecraftServer server, @Nullable GameProfile profile) {

@@ -33,6 +33,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.texture.CubeMapTexture;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -133,7 +134,6 @@ import noppes.npcs.items.ItemNbtBook;
 import noppes.npcs.items.ItemNpcMovingPath;
 import noppes.npcs.mixin.client.ICameraMixin;
 import noppes.npcs.mixin.client.gui.screens.inventory.IAbstractContainerScreenMixin;
-import noppes.npcs.mixin.client.renderer.ICubeMapMixin;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.*;
 import noppes.npcs.schematics.Schematic;
@@ -195,6 +195,9 @@ public class ClientEventHandler {
     public static long secs;
     // main
     private static Minecraft mc;
+    // Integer.MIN_VALUE 为尚未挑过 -1 为原版 0..3 对应模组自带的四套背景目录
+    private static int panoramaVariant = Integer.MIN_VALUE;
+    private static final Identifier VANILLA_PANORAMA = Identifier.withDefaultNamespace("textures/gui/title/background/panorama");
     // any
     private boolean miniMapLoaded;
 
@@ -307,7 +310,7 @@ public class ClientEventHandler {
 
     public static void renderBlock(Level level, BlockState state, BlockPos pos, PoseStack matrixStack,
                                    MultiBufferSource buffer, int light, int overlay, float partialTick) {
-        // 2026-12-19 26.1 旧方块模型立即渲染链路已移除 待按新提取提交体系重写 先停用
+        // 26.1 方块模型要先提取 BlockModelRenderState 再交给 SubmitNodeCollector 提交 旧立即渲染入口已无调用方 保持停用
     }
 
     private static EntityNPCInterface getClosestNPC(double[] p, List<EntityNPCInterface> ents, QuestData qData) {
@@ -477,6 +480,14 @@ public class ClientEventHandler {
         CustomNpcs.debugData.end("Players");
     }
 
+    // GuiRenderer 的 CubeMap 固定用原版槽位取贴图 换槽位里的 CubeMapTexture 就能保留原版旋转和叠加层
+    private static void applyPanoramaVariant(int variant) {
+        panoramaVariant = variant;
+        Identifier source = variant < 0 ? VANILLA_PANORAMA
+                : Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/title/background/" + variant + "/panorama");
+        Minecraft.getInstance().getTextureManager().registerAndLoad(VANILLA_PANORAMA, new CubeMapTexture(source));
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void cnpcScreenPostInit(ScreenEvent.Init.Post event) {
         CustomNpcs.debugData.start("Players");
@@ -487,7 +498,22 @@ public class ClientEventHandler {
         }
         else if (event.getScreen() instanceof TitleScreen) {
             CustomNpcs.resetChars();
-            // 2026-12-19 26.1 TitleScreen.CUBE_MAP 已移除 CubeMap 改为按基础路径注册贴图 自定义全景切换按钮待按新接口重做 先停用
+            if (CustomNpcs.ReplaceCustomBackground) {
+                if (panoramaVariant == Integer.MIN_VALUE) {
+                    int variant = new Random().nextInt(CustomNpcs.PanoramaNumbers);
+                    applyPanoramaVariant(variant);
+                }
+                if (CustomNpcs.ShowButtonsInGuiMenu) {
+                    try {
+                        GuiButtonNop button = new GuiButtonNop(null, 150, 3, 3,
+                                (b) -> applyPanoramaVariant(((GuiButtonNop) b).getValue() - 1),
+                                panoramaVariant + 1, Component.literal("MC"), Component.literal("1"),
+                                Component.literal("2"), Component.literal("3"), Component.literal("4"))
+                                .withSize(20, 16);
+                        event.addListener(button);
+                    } catch (Exception ignored) { }
+                }
+            }
         }
         else if (event.getScreen() instanceof CreativeModeInventoryScreen screen && CustomNpcs.InventoryGuiEnabled) {
             try {

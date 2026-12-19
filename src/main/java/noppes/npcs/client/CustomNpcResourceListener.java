@@ -1,9 +1,5 @@
 package noppes.npcs.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-
-import java.io.IOException;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -11,8 +7,6 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.select.ResourceSelection;
 import noppes.npcs.client.parts.MpmPartReader;
-import noppes.npcs.shared.client.model.util.CustomRenderStates;
-import noppes.npcs.shared.common.util.LogWriter;
 import org.jetbrains.annotations.NotNull;
 
 public class CustomNpcResourceListener implements ResourceManagerReloadListener {
@@ -26,7 +20,7 @@ public class CustomNpcResourceListener implements ResourceManagerReloadListener 
 
       ResourceSelection.resourcesData.clear();
       MpmPartReader.reload();
-      // 2026-12-19 26.1 ShaderInstance 已移除 position_tex_normal 着色器装载暂缺
+      // 26.1 的 ShaderManager 只为 RenderPipeline 预编译着色器源码 已无 ShaderInstance 可注册 且 CustomRenderStates.posTexNormalShader 已删除 这里不再装载旧 position_tex_normal 核心着色器 否则只会多出一份无人使用的源码
    }
 
 }

@@ -39,6 +39,9 @@ import javax.annotation.Nonnull;
 public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctionCreateLot>
         implements ISliderListener, ITextfieldListener {
 
+    // 9999 为单次手输上限 服务端只按库存校验 防止误输入一次创建过多拍卖项拖死服务端
+    private static final int MAX_MANUAL_COUNT = 9999;
+
     public static GuiNpcAuction parent;
     protected final Identifier slots;
     protected ItemStack lastStack = ItemStack.EMPTY;
@@ -139,7 +142,14 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 .setColor(color)
                 .setIsVisible(!menu.lot.getStack().isEmpty())
                 .setHoverTexts(Component.translatable("auction.hover.create.max", count));
-        /* TODO: addTextField Count */
+        // 数量输入放右侧佣金下方空隙 不挤占底部按钮行
+        addLabel(++lId, guiLeft + 176, guiTop + 154, Component.translatable("quest.itemamount").append(":"))
+                .withSize(75, 10)
+                .setColor(color);
+        addTextField(3, guiLeft + 176, guiTop + 166, 60, 12, count)
+                .setMinMaxDefault(1, MAX_MANUAL_COUNT, 1)
+                .setMaxStringLength(9)
+                .setHoverTexts(Component.translatable("auction.hover.create.max", count));
         // done
         Identifier bt = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/auctions/buttons_" + menu.auction.getTextureType() + ".png");
         addButton(2, x, y, "gui.done")
@@ -397,6 +407,57 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
                 break;
             } // duration
             case 2: menu.lot.setDescription(textField.getValue()); break;
+            case 3: {
+                int newCount = Math.min(getMaxCount(), textField.getInteger());
+                if (newCount != count) {
+                    count = newCount;
+                    // 手动改数量后取消自动取最大 否则库存变动会把手输值覆盖
+                    GuiButtonNop maxButton = getButton(3);
+                    if (maxButton instanceof GuiCheckBoxNop checkBox) { checkBox.setSelected(false); }
+                }
+                updateCountDisplay();
+                break;
+            } // count
+        }
+    }
+
+    private int getMaxCount() {
+        ItemStack select = menu.lot.getStack();
+        if (select.isEmpty()) { return 1; }
+        // stack size
+        int size = Util.instance.inventoryItemCount(player, select, null, true, true);
+        if (NoppesUtilPlayer.compareItems(select, player.inventoryMenu.getCarried(), true, true)) {
+            size += player.inventoryMenu.getCarried().getCount();
+        }
+        int countIn = (int) Math.floor((float) size / (float) select.getCount());
+        if (!player.isCreative()) {
+            // currency
+            if (countIn > 1) {
+                PlayerGameData gameData = PlayerData.get(player).game;
+                double currency = (menu.lot.getCurrencyType() ? gameData.getMoney() : gameData.getDonat());
+                countIn = Math.min(countIn, (int) Math.floor(currency / (double) (menu.lot.getBuyoutPrice() + commission)));
+            }
+            // lots
+            if (countIn > 1 && menu.auction.getMaxLotsInPlayer() > 0) {
+                countIn = Math.min(countIn, menu.auction.getMaxLotsInPlayer() - menu.auction.getCountPlayerLots(player.getName().getString()));
+            }
+        }
+        return Math.max(1, Math.min(MAX_MANUAL_COUNT, countIn));
+    }
+
+    private void updateCountDisplay() {
+        GuiTextFieldNop field = getTextField(3);
+        if (field != null) {
+            String value = String.valueOf(count);
+            if (!field.getValue().equals(value)) { field.setValue(value); }
+            field.setHoverTexts(Component.translatable("auction.hover.create.max", count));
+        }
+        GuiButtonNop button = getButton(3);
+        if (button != null) { button.setHoverTexts(Component.translatable("auction.hover.create.max", count)); }
+        button = getButton(2);
+        if (button != null) {
+            if (count > 1) { button.setMessage(Component.translatable("gui.done").append(" x" + count)); }
+            else { button.setMessage(Component.translatable("gui.done")); }
         }
     }
 
@@ -407,33 +468,10 @@ public class SubGuiNpcAuctionCreateLot extends GuiBasicContainer<ContainerAuctio
             ItemStack select = menu.lot.getStack();
             button.setIsVisible(!select.isEmpty());
             if (button.isVisible() && ((GuiCheckBoxNop) button).selected() && !select.isEmpty()) {
-                // stack size
-                int size = Util.instance.inventoryItemCount(player, select, null, true, true);
-                if (NoppesUtilPlayer.compareItems(select, player.inventoryMenu.getCarried(), true, true)) {
-                    size += player.inventoryMenu.getCarried().getCount();
-                }
-                int countIn = (int) Math.floor((float) size / (float) select.getCount());
-                if (!player.isCreative()) {
-                    // currency
-                    if (countIn > 1) {
-                        PlayerGameData gameData = PlayerData.get(player).game;
-                        double currency = (menu.lot.getCurrencyType() ? gameData.getMoney() : gameData.getDonat());
-                        countIn = Math.min(countIn, (int) Math.floor(currency / (double) (menu.lot.getBuyoutPrice() + commission)));
-                    }
-                    // lots
-                    if (countIn > 1 && menu.auction.getMaxLotsInPlayer() > 0) {
-                        countIn = Math.min(countIn, menu.auction.getMaxLotsInPlayer() - menu.auction.getCountPlayerLots(player.getName().getString()));
-                    }
-                }
-                count = Math.max(1, countIn);
+                count = getMaxCount();
             }
-            button.setHoverTexts(Component.translatable("auction.hover.create.max", count));
         }
-        button = getButton(2);
-        if (button != null) {
-            if (count > 1) { button.setMessage(Component.translatable("gui.done").append(" x" + count)); }
-            else { button.setMessage(Component.translatable("gui.done")); }
-        }
+        updateCountDisplay();
     }
 
 }

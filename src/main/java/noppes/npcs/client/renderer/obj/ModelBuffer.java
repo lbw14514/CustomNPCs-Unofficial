@@ -61,6 +61,11 @@ public class ModelBuffer {
         }
     }
 
+    public static void submit(ParameterizedModel model, PoseStack matrixStack, SubmitNodeCollector collector, int lightMap, int overlay) {
+        trimCache();
+        if (model != null) { model.submit(collector, matrixStack, lightMap, overlay); }
+    }
+
     /**
      * formation of the 3B model
      *
@@ -79,8 +84,8 @@ public class ModelBuffer {
         String key = getKey(modelLocation, visibleMeshes, materialTextures, reverseNormals, colorMask);
         ParameterizedModel model = MODELS.get(key);
         if (model == null) { MODELS.put(key, model = new ParameterizedModel(modelLocation, visibleMeshes, materialTextures, reverseNormals, colorMask)); }
-        if (model.objModel == null) { model.load(); }
-        if (model.objModel == null) { NOT_FOUND.add(modelLocation); return null; }
+        if (!model.isLoaded()) { model.load(); }
+        if (!model.isLoaded()) { NOT_FOUND.add(modelLocation); return null; }
         return model;
     }
 
@@ -109,8 +114,9 @@ public class ModelBuffer {
             if (MODELS.size() <= 500) { break; }
             MODELS.remove(key);
         }
-    }
-   // GUI 2D 矩阵只做占位 不计入 OBJ 模型渲染
+   }
+
+   // GUI 提取阶段只收 GuiElementRenderState 这里拿不到 GuiGraphicsExtractor 和提交器 仍保留占位给旧调用方
    public static void render(Identifier modelLocation, org.joml.Matrix3x2fStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay) {
       noppes.npcs.util.LegacyRenderCompat.noop();
    }

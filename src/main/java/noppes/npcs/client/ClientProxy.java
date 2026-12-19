@@ -75,6 +75,7 @@ import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.api.wrapper.client.WrapperMinecraft;
 import noppes.npcs.client.controllers.MusicController;
 import noppes.npcs.client.controllers.PresetController;
+import noppes.npcs.client.compat.ClientItemModelCompat;
 import noppes.npcs.client.gui.*;
 import noppes.npcs.client.gui.availability.SubGuiNpcAvailabilityItemStacks;
 import noppes.npcs.client.gui.custom.GuiCustom;
@@ -171,6 +172,8 @@ public class ClientProxy extends CommonProxy {
 
    @Override
    public void load() {
+      // 26.1 物品定义须在首次资源重载前写入配置资源包 才能被 ClientItemInfoLoader 扫描
+      ClientItemModelCompat.restore(CustomNpcs.Dir);
       enqueueWork(() -> {
          Font = new FontContainer(CustomNpcs.FontType, CustomNpcs.FontSize);
          LogFont = new FontContainer(CustomNpcs.LogFontType, CustomNpcs.LogFontSize);
@@ -183,7 +186,6 @@ public class ClientProxy extends CommonProxy {
          Optional<? extends ModContainer> cont = ModList.get().getModContainerById(CustomNpcs.MODID);
          cont.ifPresent(modContainer -> modContainer.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class, CustomNpcsGuiFactory.FACTORY));
 
-         // 26.1 ItemProperties 已移除 弓与盾的拉弓/格挡模型属性待按 26.1 物品模型体系重写
          CustomNpcsLangPack.load();
       });
    }
@@ -204,7 +206,6 @@ public class ClientProxy extends CommonProxy {
    public void postload() {
       NeoForge.EVENT_BUS.register(new ClientEventHandler());
       Minecraft mc = Minecraft.getInstance();
-      // 2026-12-19 26.1 Minecraft.getItemColors 已移除 挂载物品与脚本物品着色注册暂缺
       mcWrapper = new WrapperMinecraft(mc);
       ArmorersWorkshopHelper.register();
 
@@ -586,7 +587,8 @@ public class ClientProxy extends CommonProxy {
    @Override
    protected void syncRecipe(RecipeBook book) {
       super.syncRecipe(book);
-      // 2026-12-19 26.1 配方书改 RecipeDisplayEntry RecipeCollection 旧构造与 updateKnownRecipes 已不存在 自定义配方书注入暂缺
+      // 26.1 配方书只认服务端同步的 RecipeDisplayEntry 自定义配方 display 为空且页签界面混入已停用
+      // 仅重建 RecipeCollection 没有可用展示和摆料链路 待服务端展示同步与界面一起恢复
    }
 
    @Override
@@ -605,10 +607,12 @@ public static void onRegisterFluidModels(net.neoforged.neoforge.client.event.Reg
         String name = fluid.getCustomName();
         Identifier still = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + name + "_still");
         Identifier flowing = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "block/" + name + "_flow");
-        // 2026-12-19 26.1 自定义流体必须注册 FluidModel 否则缺失模型且不渲染 纹理由 createAllBlockFiles 着色生成
+        // 26.1 自定义流体必须注册 FluidModel 否则缺失模型且不渲染
         net.minecraft.client.renderer.block.FluidModel.Unbaked model = new net.minecraft.client.renderer.block.FluidModel.Unbaked(
             new net.minecraft.client.resources.model.sprite.Material(still),
-            new net.minecraft.client.resources.model.sprite.Material(flowing), null, null);
+            new net.minecraft.client.resources.model.sprite.Material(flowing),
+            new net.minecraft.client.resources.model.sprite.Material(fluid.getFluidType().getOverlayTexture()),
+            net.neoforged.neoforge.client.fluid.FluidTintSources.constant(fluid.getFluidType().getTintColor()));
         event.register(model, fluid.getSource(), fluid.getFlowing());
     }
 }

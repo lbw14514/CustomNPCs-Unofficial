@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * 26.1 小马盔甲模型仍是 NopModelPart 自绘
- * 这里只提供空根占位 真正绘制由 LayerPonyModel 通过自定义几何提交调用旧 renderToBuffer 有坑
+ * 旧版与当前 RenderNPCPony 都只创建并改旗标 从未把盔甲模型接入任意渲染层 这里保留空根不假装已绘制
  */
 public class ModelPonyArmor<T extends EntityNpcPony> extends EntityModel<HumanoidRenderState> {
    // 26.1 EntityModel 移除了 riding 字段 这里保留兼容标记 模型渲染状态重写时改为 render state 字段

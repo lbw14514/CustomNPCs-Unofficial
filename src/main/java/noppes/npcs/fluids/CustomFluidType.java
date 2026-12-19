@@ -63,5 +63,5 @@ public class CustomFluidType extends FluidType implements ICustomElement {
     public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
 
-    // 2026-12-19 26.1 FluidType.initializeClient 已移除 客户端扩展改走 RegisterClientExtensionsEvent 尚未接入
+    // 2026-12-19 26.1 FluidType.initializeClient 已移除 客户端扩展改由 FluidClientCompat 监听 RegisterClientExtensionsEvent 注册
 }

@@ -45,6 +45,12 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
 
    public ItemScriptedWrapper(ItemStack item) {
       super(item);
+      // 26.1 的包装器不再缓存进物品能力 每次取包装器都要从物品数据恢复颜色
+      itemColor = readItemColor(item);
+   }
+
+   public static int readItemColor(ItemStack stack) {
+      return StackNbt.getTag(stack).getIntOr("ItemColor", -1);
    }
 
    @Override
@@ -119,6 +125,7 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
 
       itemColor = compound.getIntOr("ItemColor", 0);
       stackSize = compound.getIntOr("MaxStackSize", 0);
+      persistItemColor();
    }
 
    @Override
@@ -315,6 +322,12 @@ public class ItemScriptedWrapper extends ItemStackWrapper implements IItemScript
       }
 
       itemColor = color;
+      persistItemColor();
+   }
+
+   private void persistItemColor() {
+      // 发包和客户端更新只改包装器字段 不回写物品数据的话着色器下一帧就读回旧色
+      StackNbt.updateTag(item, compound -> compound.putInt("ItemColor", itemColor));
    }
 
    public void saveScriptData() {

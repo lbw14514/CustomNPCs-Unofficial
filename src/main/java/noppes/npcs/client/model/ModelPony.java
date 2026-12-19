@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * 26.1 小马模型仍用 NopModelPart 直接自绘 且依赖大量部件数组动画
- * 这里只提供空根占位 真正绘制由 LayerPonyModel 通过自定义几何提交调用旧 renderToBuffer 有坑
+ * 空根避免 submitModel 重复画一份 网格由 RenderNPCPony 挂的 LayerPonyModel 提交绘制
  */
 public class ModelPony<T extends EntityNpcPony> extends EntityModel<HumanoidRenderState> {
    // 26.1 EntityModel 移除了 riding 字段 这里保留兼容标记 模型渲染状态重写时改为 render state 字段

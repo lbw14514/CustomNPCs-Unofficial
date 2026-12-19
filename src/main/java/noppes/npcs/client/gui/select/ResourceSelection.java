@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -20,7 +20,6 @@ import net.neoforged.fml.ModList;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.client.renderer.texture.ITextureAtlasMixin;
 import noppes.npcs.mixin.client.renderer.texture.ITextureManagerMixin;
 import noppes.npcs.mixin.server.packs.IVanillaPackResourcesMixin;
 import noppes.npcs.shared.client.gui.GuiBasic;
@@ -320,7 +319,10 @@ public abstract class ResourceSelection
         } catch (Exception ignored) {
         }
         try {
-            // 2026-12-19 26.1 ModelManager.getAtlas 已移除 块图集精灵枚举暂缺
+            // 图集键是 block/xxx 精灵名 资源管理器要 textures/xxx.png 路径 保持旧版从 blocks 图集补纹理的行为
+            for (Identifier key : mc.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getTextures().keySet()) {
+                list.add(Identifier.fromNamespaceAndPath(key.getNamespace(), "textures/" + key.getPath() + ".png"));
+            }
         } catch (Exception ignored) {
         }
         return list;
@@ -591,7 +593,10 @@ if (packResources instanceof FilePackResources filePack) {
                 addFile(key);
             }
             /* Texture blocks data */
-            // 2026-12-19 26.1 ModelManager.getAtlas 已移除 块图集精灵枚举暂缺
+            // 26.1 改从 AtlasManager 取 blocks 图集 精灵键同样要还原成纹理资源路径才能加入列表
+            for (Identifier key : minecraft.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getTextures().keySet()) {
+                addFile(Identifier.fromNamespaceAndPath(key.getNamespace(), "textures/" + key.getPath() + ".png"));
+            }
         }
         /* Mod jars */
         for (var mod : ModList.get().getMods()) {

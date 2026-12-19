@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -32,9 +33,13 @@ import noppes.npcs.api.wrapper.BlockWrapper;
 import noppes.npcs.blocks.tiles.TileScripted;
 import noppes.npcs.blocks.tiles.TileScripted.TextPlane;
 import noppes.npcs.client.TextBlockClient;
+import noppes.npcs.client.renderer.obj.ModelBuffer;
+import noppes.npcs.client.renderer.obj.ParameterizedModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class BlockScriptedRenderer<T extends TileScripted> extends BlockRendererInterface<T, BlockScriptedRenderer.ScriptedRenderState> {
 
@@ -56,6 +61,9 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
         public float offsetX, offsetY, offsetZ;
         public float angleX, angleY, angleZ;
         public float scaleX, scaleY, scaleZ;
+        public Identifier objModel;
+        public final List<String> visibleMeshes = new ArrayList<>();
+        public final Map<String, Identifier> materialTextures = new HashMap<>();
         public final ItemStackRenderState itemState = new ItemStackRenderState();
         public final BlockModelRenderState blockState = new BlockModelRenderState();
     }
@@ -93,12 +101,11 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
         for (ILayerBlockModel layer : new ArrayList<>(tile.getLayers())) {
             IItemStack itemModel = layer.getItemModel();
             BlockWrapper blockModel = (BlockWrapper) layer.getBlockModel();
+            String objModel = layer.getOBJModel();
             boolean hasItem = !itemModel.isEmpty();
             boolean hasBlock = !blockModel.isEmpty();
-            if (!hasItem && !hasBlock) {
-                // 26.1 的 OBJ 烘焙链路仍在外层占位 ModelBuffer 中迁移 这里不再提交旧立即绘制
-                continue;
-            }
+            boolean hasObj = objModel != null && !objModel.isEmpty();
+            if (!hasItem && !hasBlock && !hasObj) { continue; }
             LayerState layerState = new LayerState();
             layerState.offsetX = layer.getOffset(0);
             layerState.offsetY = layer.getOffset(1);
@@ -113,13 +120,17 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
                 layerState.item = true;
                 itemModelResolver.updateForTopItem(layerState.itemState, itemModel.getMCItemStack(),
                         ItemDisplayContext.NONE, tile.getLevel(), null, layer.getId());
-            } else {
+            } else if (hasBlock) {
                 BlockState blockState = blockModel.getState();
                 blockModelResolver.update(layerState.blockState, blockState, BLOCK_DISPLAY_CONTEXT);
                 Level level = tile.getLevel();
                 if (level != null && random.nextInt(12) == 1) {
                     blockState.getBlock().animateTick(blockState, level, tile.getBlockPos(), random);
                 }
+            } else {
+                layerState.objModel = Identifier.parse(objModel);
+                if (layer.getOBJVisibleMeshes() != null) { layerState.visibleMeshes.addAll(layer.getOBJVisibleMeshes()); }
+                if (layer.getOBJMaterialsReplase() != null) { layerState.materialTextures.putAll(layer.getOBJMaterialsReplase()); }
             }
             state.layers.add(layerState);
         }
@@ -165,6 +176,10 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
             if (layer.item) {
                 poseStack.translate(0.5F, 0.5F, 0.5F);
                 layer.itemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            } else if (layer.objModel != null) {
+                ParameterizedModel model = ModelBuffer.getParameterizedModel(layer.objModel, layer.visibleMeshes,
+                        layer.materialTextures, false, 0);
+                ModelBuffer.submit(model, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY);
             } else {
                 layer.blockState.submitMultiLayer(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             }
