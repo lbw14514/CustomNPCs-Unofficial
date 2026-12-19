@@ -1,15 +1,5 @@
 package noppes.npcs.mixin.world.level.levelgen;
 
-import net.minecraft.world.level.levelgen.WorldOptions;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
-import org.spongepowered.asm.mixin.gen.Accessor;
-
-@Mixin(value = WorldOptions.class, priority = 502)
-public interface IWorldOptionsMixin {
-
-    @Mutable @Accessor void setSeed(long newSeed);
-
-    @Mutable @Accessor void setGenerateStructures(boolean newGenerateStructures);
-
+// 2026-12-19 26.1 起 WorldOptions 不可变且不再有 setter，旧字段 accessor 目标已不存在，保留空类防止旧引用断链
+public class IWorldOptionsMixin {
 }

@@ -1,24 +1,6 @@
 package noppes.npcs.mixin.client.gui.components;
 
-import net.minecraft.SharedConstants;
-import net.minecraft.client.gui.components.EditBox;
-import noppes.npcs.shared.client.gui.components.GuiTextFieldNop;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
-
-@Mixin(value = EditBox.class, priority = 498)
+// 2026-12-19 原 EditBox 输入过滤注入适配 Unicode 文本；26.1 SharedConstants.filterText 已移除 暂停用
+// 暂不挂 @Mixin 保留同名空类占位 已从 mixins.customnpcs.json 移除对应条目
 public class MixinEditBox {
-
-   @Redirect(
-      method = {"insertText"},
-      at = @At(
-              value = "INVOKE",
-              target = "Lnet/minecraft/SharedConstants;filterText(Ljava/lang/String;)Ljava/lang/String;"
-      )
-   )
-   public String filterTextProxy(String insertText) {
-      return (Object) this instanceof GuiTextFieldNop ? insertText : SharedConstants.filterText(insertText);
-   }
-
 }

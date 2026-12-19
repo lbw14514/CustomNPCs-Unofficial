@@ -5,13 +5,22 @@ import java.util.List;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.random.Weight;
-import net.minecraft.util.random.WeightedEntry;
 import noppes.npcs.NBTTags;
 
 import javax.annotation.Nonnull;
 
-public class SpawnData implements WeightedEntry {
+public class SpawnData {
+
+   // 26.1 移除了 Weight 保留 asInt 兼容现有界面调用
+   public static final class Weight {
+      private final int value;
+
+      private Weight(int value) { this.value = value; }
+
+      public static Weight of(int value) { return new Weight(value); }
+
+      public int asInt() { return value; }
+   }
 
    public List<Identifier> biomes = new ArrayList<>();
    protected Weight weight = Weight.of(10);
@@ -69,7 +78,6 @@ public class SpawnData implements WeightedEntry {
 
    public void setCompound(@Nonnull CompoundTag compound) { compoundEntity = compound; }
 
-   @Override
    public @Nonnull Weight getWeight() { return weight; }
 
 }

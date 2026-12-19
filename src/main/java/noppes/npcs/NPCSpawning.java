@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,10 +18,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.AbortableIterationConsumer.Continuation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnPlacements.Type;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -35,7 +35,7 @@ import net.minecraft.world.level.entity.EntitySectionStorage;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.ForgeEventFactory;
+import net.neoforged.neoforge.event.EventHooks;
 import noppes.npcs.controllers.SpawnController;
 import noppes.npcs.controllers.data.SpawnData;
 import noppes.npcs.entity.EntityCustomNpc;
@@ -143,7 +143,7 @@ public class NPCSpawning {
       try {
          CompoundTag nbt = data.getCompound();
          if (!nbt.isEmpty()) {
-            Entity entity = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, level.getLevel(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e)).orElse(null);
+            Entity entity = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, level.getLevel(), EntitySpawnReason.COMMAND, e -> e)).orElse(null);
             if (entity instanceof Mob entityLiving) {
                if (entity instanceof EntityCustomNpc npc) {
                   npc.stats.spawnCycle = 4;
@@ -152,7 +152,7 @@ public class NPCSpawning {
                   npc.ais.setStartPos(pos);
                }
                entity.snapTo((double)pos.getX() + 0.5D, pos.getY(), (double)pos.getZ() + 0.5D, level.getRandom().nextFloat() * 360.0F, 0.0F);
-               if (!ForgeEventFactory.checkSpawnPosition(entityLiving, level, MobSpawnType.NATURAL)) { return false; }
+               if (!EventHooks.checkSpawnPosition(entityLiving, level, EntitySpawnReason.NATURAL)) { return false; }
                CustomNPCsScheduler.runTack(() -> level.addFreshEntity(entityLiving));
                return true;
             }
@@ -173,7 +173,7 @@ public class NPCSpawning {
 
    @SuppressWarnings("deprecation")
    public static boolean canCreatureTypeSpawnAtLocation(SpawnData data, LevelReader level, BlockPos pos) {
-      if (level.getWorldBorder().isWithinBounds(pos) && level.noCollision(CustomEntities.entityCustomNpc.getAABB(pos.getX(), pos.getY(), pos.getZ()))) {
+      if (level.getWorldBorder().isWithinBounds(pos) && level.noCollision(CustomEntities.entityCustomNpc.getSpawnAABB(pos.getX(), pos.getY(), pos.getZ()))) {
          if (data.type == 1 && getLightLevel(level, pos) > 8.0F || data.type == 2 && getLightLevel(level, pos) <= 8.0F) {
             return false;
          } else {
@@ -187,7 +187,7 @@ public class NPCSpawning {
                block = state1.getBlock();
                boolean flag = block != Blocks.BEDROCK && block != Blocks.BARRIER;
                BlockPos down = blockpos1.below();
-               flag |= level.getBlockState(down).getBlock().isValidSpawn(level.getBlockState(down), level, down, Type.ON_GROUND, CustomEntities.entityCustomNpc);
+               flag |= level.getBlockState(down).isValidSpawn(level, down, CustomEntities.entityCustomNpc);
                return flag && !state.isSignalSource() && !state.liquid() && !level.getBlockState(pos.above()).isSignalSource();
             }
          }
@@ -208,7 +208,7 @@ public class NPCSpawning {
          } while(levelReader.getBlockState(blockpos$mutable).isAir() && blockpos$mutable.getY() > 0);
       }
       BlockPos blockpos = blockpos$mutable.below();
-      return levelReader.getBlockState(blockpos).isPathfindable(levelReader, blockpos, PathComputationType.LAND) ? blockpos : blockpos$mutable.immutable();
+      return levelReader.getBlockState(blockpos).isPathfindable(PathComputationType.LAND) ? blockpos : blockpos$mutable.immutable();
    }
 
 }

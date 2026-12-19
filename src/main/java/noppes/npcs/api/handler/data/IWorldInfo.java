@@ -5,7 +5,6 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.border.WorldBorder;
-import net.minecraft.world.level.dimension.end.EndDragonFight;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.interfaces.ParamName;
 
@@ -38,9 +37,10 @@ public interface IWorldInfo {
 
     void setMCCustomBossEvents(INbt nbt);
 
-    EndDragonFight.Data getMCEndDragonFightData();
+    // 26.1 龙战数据变成 SavedData 的 EnderDragonFight.CODEC，这里改为原样收发 NBT
+    INbt getMCEndDragonFightData();
 
-    void setMCEndDragonFightData(EndDragonFight.Data data);
+    void setMCEndDragonFightData(INbt data);
 
     WorldBorder.Settings getMCWorldBorder();
 

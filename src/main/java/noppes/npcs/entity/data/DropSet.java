@@ -5,13 +5,14 @@ import noppes.npcs.util.StackNbt;
 import java.util.*;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -102,6 +103,10 @@ public class DropSet implements Container, ICustomDrop {
         return null;
     }
 
+    public IEnchantSet addEnchant(ResourceKey<Enchantment> enchant) {
+        return addEnchant(EnchantSet.byKey(enchant));
+    }
+
     @SuppressWarnings("unused")
     public IEnchantSet addEnchant(IEnchantSet enchant) {
         if (enchant != null) {
@@ -112,12 +117,12 @@ public class DropSet implements Container, ICustomDrop {
     }
 
     @Override
-    public IEnchantSet addEnchant(int enchantId) { return addEnchant(Enchantment.byId(enchantId)); }
+    public IEnchantSet addEnchant(int enchantId) { return addEnchant(EnchantSet.byId(enchantId)); }
 
     @Override
     @SuppressWarnings("deprecation")
     public IEnchantSet addEnchant(String enchantName) {
-        return addEnchant(BuiltInRegistries.ENCHANTMENT.get(Identifier.parse(enchantName)));
+        return addEnchant(EnchantSet.byName(enchantName));
     }
 
     public void clear() { item = ItemStack.EMPTY; }
@@ -154,7 +159,9 @@ public class DropSet implements Container, ICustomDrop {
                         }
                         else { lvl = (int) Math.round((double) lvlM + (double) (lvlN - lvlM) * Math.random()); }
                     }
-                    dItem.enchant(es.ench, lvl);
+                    Holder<Enchantment> holder = EnchantSet.holderFor(es.ench);
+                    // 注册表尚未可用时跳过 避免写入无效 Holder
+                    if (holder != null) { dItem.enchant(holder, lvl); }
                 }
             }
 
@@ -182,7 +189,7 @@ public class DropSet implements Container, ICustomDrop {
         // Tags
         if (!tags.isEmpty()) {
             for (DropNbtSet dns : tags) {
-                if (dns.stream().length > 0 && (dns.getChance() >= 1.0d || dns.getChance() * addChance / 100.0d < Math.random())) {
+                if (dns.getValues().length > 0 && (dns.getChance() >= 1.0d || dns.getChance() * addChance / 100.0d < Math.random())) {
                     ItemStackWrapper iStack = ItemStackWrapper.createNew(dItem);
                     if (iStack != ItemStackWrapper.AIR) { dns.createAndPut(iStack); }
                 }
@@ -476,7 +483,7 @@ public class DropSet implements Container, ICustomDrop {
                 if (es.ench == null) { enchKey.append(Component.literal("null").withStyle(ChatFormatting.GRAY)); }
                 else {
                     enchKey.append(Component.literal("id: ").withStyle(ChatFormatting.GRAY))
-                            .append(Component.literal("" + BuiltInRegistries.ENCHANTMENT.getId(es.ench)).withStyle(ChatFormatting.AQUA));
+                            .append(Component.literal("" + EnchantSet.enchantmentId(es.ench)).withStyle(ChatFormatting.AQUA));
                 }
                 start = true;
             }
@@ -579,12 +586,6 @@ public class DropSet implements Container, ICustomDrop {
 
     @Override
     public boolean canPlaceItem(int slotId, @NotNull ItemStack itemstack) { return true; }
-
-    @Override
-    public void startOpen(@NotNull Player player) { }
-
-    @Override
-    public void stopOpen(@NotNull Player player) { }
 
     @Override
     public void clearContent() { }

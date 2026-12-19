@@ -1,16 +1,6 @@
 package noppes.npcs.mixin.client.renderer.entity.layers;
 
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.world.entity.LivingEntity;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.gen.Accessor;
-
-@Mixin(value = HumanoidArmorLayer.class, priority = 499)
-public interface IHumanoidArmorLayerMixin<T extends LivingEntity, A extends HumanoidModel<T>> {
-
-   @Accessor A getInnerModel();
-
-   @Accessor A getOuterModel();
-
+// 2026-12-19 原盔甲层渲染访问器注入；26.1 HumanoidArmorLayer 泛型改渲染状态 暂不保留访问器 暂停用
+// 暂不挂 @Mixin 保留同名空类占位 已从 mixins.customnpcs.json 移除对应条目
+public class IHumanoidArmorLayerMixin {
 }

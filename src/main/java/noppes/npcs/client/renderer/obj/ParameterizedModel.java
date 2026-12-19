@@ -1,60 +1,21 @@
 package noppes.npcs.client.renderer.obj;
 
-import net.minecraft.util.LightCoordsUtil;
-
-import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexFormat;
-import com.mojang.math.Transformation;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.*;
-import net.minecraft.client.resources.model.cuboid.ItemTransforms;
-import net.minecraft.client.renderer.texture.*;
-import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
-import net.minecraft.client.resources.metadata.animation.FrameSize;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.resources.Resource;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.obj.ObjLoader;
 import net.neoforged.neoforge.client.model.obj.ObjModel;
-import net.neoforged.neoforge.client.model.renderable.CompositeRenderable;
-import net.neoforged.neoforge.client.textures.ForgeTextureMetadata;
-import noppes.npcs.CustomNpcs;
-import noppes.npcs.api.mixin.client.model.obj.IObjModelMixin;
-import noppes.npcs.shared.common.util.LogWriter;
-import noppes.npcs.util.ValueUtil;
-import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.lang.reflect.Constructor;
-import java.util.*;
-import java.util.function.Function;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+/**
+ * 2026-12-19 有坑 26.1 的 OBJ 渲染接口已换掉 这里降级成占位 只保留类型和调用方需要的入口
+ * 旧的 IGeometryBakingContext CompositeRenderable ForgeTextureMetadata IObjModelMixin 配套实现都已不可用
+ * load 不再加载模型 render 不再绘制 等渲染体系按 26.1 的 ObjGeometry/QuadCollection 管线重做后再恢复
+ */
 public class ParameterizedModel {
-
-    /** textures */
-    private static final Identifier MISSING_TEXTURE_LOCATION = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/missingno.png");
-    private static Constructor<TextureAtlasSprite> spriteConstructor;
-    private static final Map<Identifier, Material> MATERIALS = new HashMap<>();
-    /** RenderType as entities */
-    private static final Function<Identifier, RenderType> OBJ_SOLID = net.minecraft.Util.memoize((location) -> {
-        if (location.getNamespace().equals("minecraft") && location.getPath().equals("textures/missingno.png")) { location = MISSING_TEXTURE_LOCATION; }
-        RenderType.CompositeState rendertype$compositestate = RenderType.CompositeState.builder()
-                .setShaderState(new RenderStateShard.ShaderStateShard(GameRenderer::getRendertypeEntitySolidShader))
-                .setTextureState(new RenderStateShard.TextureStateShard(location, false, false))
-                .setTransparencyState(new RenderStateShard.TransparencyStateShard("has_transparency", RenderSystem::enableBlend, RenderSystem::disableBlend))
-                .setLightmapState(new RenderStateShard.LightmapStateShard(true))
-                .setOverlayState(new RenderStateShard.OverlayStateShard(true))
-                .createCompositeState(true);
-        return RenderType.create("obj_solid", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, true, false, rendertype$compositestate);
-    });
-
-    protected CompositeRenderable compositeRenderable;
 
     public Identifier modelLocation;
     public final List<String> visibleMeshes = new ArrayList<>();
@@ -88,144 +49,20 @@ public class ParameterizedModel {
         return true;
     }
 
+    /**
+     * 2026-12-19 有坑 这里故意不加载 objModel 保持 null
+     * ModelBuffer 看到 objModel 为 null 会按模型缺失缓存并返回 null 不会进入绘制 也不会在渲染线程抛异常
+     */
     public void load() {
-        objModel = ObjLoader.INSTANCE.loadModel(new ObjModel.ModelSettings(
-                modelLocation,  // location of .obj file
-                true,           // automatically remove invisible edges
-                true,           // enable polygon darkening
-                true,           // flip texture
-                false,          // use radiant light for illumination (not recommended)
-                null            // redefine material manually
-        ));
-        ((IObjModelMixin) objModel).cnpcs$setColorMask(colorMask);
-        List<Vector3f> baseNormals = ((IObjModelMixin) objModel).cnpcs$getNormals();
-        if (reverseNormals) {
-            List<Vector3f> invertNormals = new ArrayList<>();
-            for (Vector3f v : baseNormals) { invertNormals.add(new Vector3f(v).mul(-1.0f)); }
-            ((IObjModelMixin) objModel).cnpcs$setNormals(invertNormals);
-        }
-        IGeometryBakingContext configuration = new IGeometryBakingContext() {
-
-            @Override
-            public String getModelName() { return modelLocation.toString(); }
-
-            @Override
-            public boolean hasMaterial(String name) { return materialTextures.containsKey(name); }
-
-            @Override
-            public Material getMaterial(String name) {
-                Minecraft mc = Minecraft.getInstance();
-                if (!materialTextures.containsKey(name)) {
-                    try {
-                        if (name.startsWith("#")) { materialTextures.put(name, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name.replace("#", ""))); }
-                        else if (!name.contains(":")) { materialTextures.put(name, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name)); }
-                        else { materialTextures.put(name, Identifier.parse(name)); }
-                    }
-                    catch (Throwable ignored) {
-                        LogWriter.warn("Location \"" + name + "\" is not suitable for creating a Identifier!");
-                        materialTextures.put(name, MISSING_TEXTURE_LOCATION);
-                    }
-                }
-                Identifier key = materialTextures.get(name);
-                Identifier location = key;
-                String path = location.getPath();
-                boolean reset= false;
-                if (!path.startsWith("textures/")) { path = "textures/" + path; reset = true; }
-                if (!path.endsWith(".png")) { path += ".png"; reset = true; }
-                if (reset) { location = Identifier.fromNamespaceAndPath(location.getNamespace(), path); }
-
-                AbstractTexture texture = mc.getTextureManager().getTexture(location);
-                AbstractTexture missing = mc.getTextureManager().getTexture(MISSING_TEXTURE_LOCATION);
-                if (texture != missing) {
-                    if (!MATERIALS.containsKey(key)) {
-                        if (spriteConstructor == null) {
-                            try { spriteConstructor = TextureAtlasSprite.class.getDeclaredConstructor(Identifier.class, SpriteContents.class, int.class, int.class, int.class, int.class); } catch (Exception ignored) { }
-                        }
-                        if (spriteConstructor != null) {
-                            NativeImage image = null;
-                            AnimationMetadataSection animation = AnimationMetadataSection.EMPTY;
-                            ForgeTextureMetadata forge = ForgeTextureMetadata.EMPTY;
-                            try {
-                                Resource resource = mc.getResourceManager().getResourceOrThrow(location);
-                                InputStream inputStream = resource.open();
-                                try { image = NativeImage.read(inputStream); }
-                                catch (Throwable t) {
-                                    try { inputStream.close(); }
-                                    catch (Throwable tc) { t.addSuppressed(tc); }
-                                    throw t;
-                                }
-                                inputStream.close();
-                                try {
-                                    if (resource.metadata().getSection(ForgeTextureMetadata.SERIALIZER).isPresent()) { forge = resource.metadata().getSection(ForgeTextureMetadata.SERIALIZER).get(); }
-                                    if (resource.metadata().getSection(AnimationMetadataSection.SERIALIZER).isPresent()) { animation = resource.metadata().getSection(AnimationMetadataSection.SERIALIZER).get(); }
-                                }
-                                catch (RuntimeException e) { LogWriter.error("Failed reading metadata of: " + location, e); }
-                            }
-                            catch (IOException e) { LogWriter.error("Failed load texture of: " + location, e); }
-                            if (image != null) {
-                                FrameSize frameSize = new FrameSize(image.getWidth(), image.getHeight());
-                                SpriteContents spriteContents = new SpriteContents(key, frameSize, image, animation, forge);
-                                try {
-                                    spriteConstructor.setAccessible(true);
-                                    Identifier atlasLocation = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "objs");
-                                    MATERIALS.put(key, new CustomMaterial(atlasLocation, key, spriteConstructor.newInstance(atlasLocation, spriteContents, image.getWidth(), image.getHeight(), 0, 0)));
-                                }
-                                catch (Exception ignored) { }
-                            }
-                        }
-                    }
-                    if (MATERIALS.containsKey(key)) { return MATERIALS.get(key); }
-                }
-                try {
-                    return new Material(Identifier.fromNamespaceAndPath("minecraft", "textures/atlas/blocks.png"), location);
-                } catch (Exception e) {
-                    LogWriter.info("Error create Material: \""+name+"\"");
-                    throw new RuntimeException(e);
-                }
-            }
-
-            @Override
-            public boolean isGui3d() { return true; }
-
-            @Override
-            public boolean useBlockLight() { return true; }
-
-            @Override
-            public boolean useAmbientOcclusion() { return true; }
-
-            @Override
-            public ItemTransforms getTransforms() { return ItemTransforms.NO_TRANSFORMS; }
-
-            @Override
-            public Transformation getRootTransform() { return Transformation.identity(); }
-
-            @Override
-            public @Nullable Identifier getRenderTypeHint() { return null; }
-
-            @Override
-            public boolean isComponentVisible(String meshName, boolean def) {
-                return (visibleMeshes.isEmpty() || visibleMeshes.contains(meshName)) && def;
-            }
-
-        };
-        var builder = CompositeRenderable.builder();
-        for (Map.Entry<String, ObjModel.ModelGroup> entry : ((IObjModelMixin) objModel).cnpcs$getParts().entrySet()) {
-            if (configuration.isComponentVisible(entry.getKey(), true)) {
-                entry.getValue().bake(builder.child(entry.getKey()), configuration);
-            }
-        }
-        compositeRenderable = builder.get();
-        if (reverseNormals) { ((IObjModelMixin) objModel).cnpcs$setNormals(baseNormals); }
-        //compositeRenderable = objModel.bakeRenderable(configuration);
+        // 26.1 的 OBJ 烘焙改走 ObjGeometry + QuadCollection 旧 mixin 取面片法线的路子走不通 先留空
     }
 
-    // overlay <- OverlayTexture
-    public void render(PoseStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay, float partialTick, CompositeRenderable.Transforms transforms) {
-        if (compositeRenderable != null) {
-            compositeRenderable.render(matrixStack, bufferSource, OBJ_SOLID::apply,
-                    Math.max(0, ValueUtil.correctInt(lightMap, 0, LightCoordsUtil.FULL_BRIGHT)),
-                    overlay, partialTick, transforms != null ? transforms : CompositeRenderable.Transforms.EMPTY);
-        }
+    /**
+     * 2026-12-19 有坑 原第 6 个参数类型 CompositeRenderable.Transforms 在 26.1 已移除
+     * 改用 Object 占位 只为让 ModelBuffer 的现有调用继续编译 传什么都忽略 这里不绘制
+     */
+    public void render(PoseStack matrixStack, MultiBufferSource bufferSource, int lightMap, int overlay, float partialTick, Object transforms) {
+        // 26.1 本项目渲染体系整体降级 暂不实现 OBJ 绘制
     }
 
 }

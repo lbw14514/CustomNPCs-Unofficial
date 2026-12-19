@@ -6,8 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionUtils;
-import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.fluids.CustomFluid;
@@ -103,13 +102,9 @@ public class CustomTabs {
     }
 
     private static void addPotion(CreativeModeTab.Output output, HolderLookup<Potion> holderLookup, Item item) {
-        holderLookup.listElements().filter(holder -> {
-            if (!holder.is(Potions.EMPTY_ID)) {
-                return holder.value() instanceof CustomPotion && CustomPotions.CUSTOMS.containsKey(holder.value().getName(""));
-            }
-            return false;
-        })
-                .map((holder) -> PotionUtils.setPotion(new ItemStack(item), holder.value()))
+        holderLookup.listElements().filter(holder -> holder.value() instanceof CustomPotion
+                        && CustomPotions.CUSTOMS.containsKey(holder.value().name()))
+                .map((holder) -> PotionContents.createItemStack(item, holder))
                 .forEach((stack) -> output.accept(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
     }
 

@@ -58,9 +58,9 @@ public class CustomFluidTypes {
         }
         if (nbtType.contains("drinkSound")) {
             property.sound(SoundAction.get("drink"), Objects.requireNonNullElse(BuiltInRegistries.SOUND_EVENT
-                    .getValue(Identifier.parse(nbtType.getStringOr("drinkSound", ""))), SoundEvents.GENERIC_DRINK));
+                    .getValue(Identifier.parse(nbtType.getStringOr("drinkSound", ""))), SoundEvents.GENERIC_DRINK.value()));
         }
-        else { property.sound(SoundAction.get("drink"), SoundEvents.GENERIC_DRINK); }
+        else { property.sound(SoundAction.get("drink"), SoundEvents.GENERIC_DRINK.value()); }
         if (nbtType.contains("bucket_fill")) {
             @Nullable SoundEvent se = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.parse(nbtType.getStringOr("bucket_fill", "")));
             if (se != null) { property.sound(SoundActions.BUCKET_FILL, se); }
@@ -85,16 +85,18 @@ public class CustomFluidTypes {
             case "walkable_door" -> PathType.WALKABLE_DOOR;
             case "trapdoor" -> PathType.TRAPDOOR;
             case "powder_snow" -> PathType.POWDER_SNOW;
-            case "danger_powder_snow" -> PathType.DANGER_POWDER_SNOW;
+            // 2026-12-19 26.1 枚举改名，按旧语义映射：站上粉雪为 ON_TOP_OF_POWDER_SNOW
+            case "danger_powder_snow" -> PathType.ON_TOP_OF_POWDER_SNOW;
             case "fence" -> PathType.FENCE;
             case "lava" -> PathType.LAVA;
             case "water_border" -> PathType.WATER_BORDER;
             case "rail" -> PathType.RAIL;
             case "unpassable_rail" -> PathType.UNPASSABLE_RAIL;
-            case "danger_fire" -> PathType.DANGER_FIRE;
-            case "damage_fire" -> PathType.DAMAGE_FIRE;
-            case "danger_other" -> PathType.DANGER_OTHER;
-            case "damage_other" -> PathType.DAMAGE_OTHER;
+            // 旧 DANGER_* 是邻格危险（代价 8），DAMAGE_* 是本体伤害（火 16、其他 -1）
+            case "danger_fire" -> PathType.FIRE_IN_NEIGHBOR;
+            case "damage_fire" -> PathType.FIRE;
+            case "danger_other" -> PathType.DAMAGING_IN_NEIGHBOR;
+            case "damage_other" -> PathType.DAMAGING;
             case "door_open" -> PathType.DOOR_OPEN;
             case "door_wood_closed" -> PathType.DOOR_WOOD_CLOSED;
             case "door_iron_closed" -> PathType.DOOR_IRON_CLOSED;
@@ -174,7 +176,7 @@ public class CustomFluidTypes {
                             new Vector3f((float) c.getRed() / 255.0F, (float) c.getGreen() / 255.0F, (float) c.getBlue() / 255.0F),
                             getFluidTypeProperty(nbtBlock), nbtBlock);
                     LogWriter.debug("Load Custom FluidType: " + location);
-                    event.register(NeoForgeRegistries.FLUID_TYPES, location, () -> fluidType);
+                    event.register(NeoForgeRegistries.Keys.FLUID_TYPES, location, () -> fluidType);
                     fluidTypes.put(location.getPath(), fluidType);
                 }
             } // Liquid

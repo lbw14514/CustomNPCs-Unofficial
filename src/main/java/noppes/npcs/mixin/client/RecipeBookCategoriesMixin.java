@@ -1,20 +1,6 @@
 package noppes.npcs.mixin.client;
 
-import com.google.common.collect.ImmutableList;
-import net.minecraft.world.item.crafting.RecipeBookCategories;
-import noppes.npcs.client.util.ClientRecipeRegister;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-
-import java.util.List;
-
-@Mixin(value = RecipeBookCategories.class, priority = 498)
+// 2026-12-19 原配方书分类枚举注入加自定义分类；26.1 CRAFTING_SEARCH 移除且自定义配方集合已停用 暂停用
+// 暂不挂 @Mixin 保留同名空类占位 已从 mixins.customnpcs.json 移除对应条目
 public class RecipeBookCategoriesMixin {
-
-    @Final @Shadow public static List<RecipeBookCategories> CRAFTING_CATEGORIES = ImmutableList.of(RecipeBookCategories.CRAFTING_SEARCH,
-            RecipeBookCategories.CRAFTING_EQUIPMENT, RecipeBookCategories.CRAFTING_BUILDING_BLOCKS,
-            RecipeBookCategories.CRAFTING_MISC, RecipeBookCategories.CRAFTING_REDSTONE,
-            ClientRecipeRegister.CRAFTING_CUSTOM_GLOBAL_CATEGORY);
-
 }

@@ -1,30 +1,32 @@
 package noppes.npcs.dimensions;
 
 import com.mojang.logging.LogUtils;
-import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.Lifecycle;
-import net.minecraft.util.Util;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.*;
-import net.minecraft.world.level.border.WorldBorder;
-import net.minecraft.world.level.dimension.end.EndDragonFight;
-import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.storage.PrimaryLevelData;
+import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.level.timers.TimerCallbacks;
+import net.minecraft.world.level.DataPackConfig;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.border.WorldBorder;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.storage.LevelData;
+import net.minecraft.world.level.storage.PrimaryLevelData;
 import net.minecraft.world.level.timers.TimerQueue;
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.handler.data.IWorldInfo;
 import noppes.npcs.api.wrapper.NBTWrapper;
-import noppes.npcs.mixin.world.level.ILevelSettingsMixin;
-import noppes.npcs.mixin.world.level.levelgen.IWorldOptionsMixin;
-import noppes.npcs.mixin.world.level.storage.IPrimaryLevelDataMixin;
 import noppes.npcs.util.ValueUtil;
 import org.slf4j.Logger;
 
@@ -35,29 +37,90 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     private static final Logger LOGGER = LogUtils.getLogger();
     private String dimensionId = "";
 
+    // 26.1 的 LevelSettings 是不可变记录，改设置只能整体替换，不再走旧 mixin accessor
+    private LevelSettings settings;
+    private WorldOptions worldOptions;
+    private PrimaryLevelData.SpecialWorldProperty specialWorldProperty;
+    private Lifecycle worldGenSettingsLifecycle;
+    private LevelData.RespawnData respawnData = LevelData.RespawnData.DEFAULT;
+    private long gameTime;
+    private int versionId;
+    private boolean initialized;
+    private final Set<String> knownServerBrands = new LinkedHashSet<>();
+    private boolean wasModded;
+    private final Set<String> removedFeatureFlags = new LinkedHashSet<>();
+    private boolean confirmedExperimentalWarning;
+    private GameRules gameRules;
+    // 以下数据 26.1 已迁出 level.dat 各自改为 SavedData，保留字段只为旧自定义维度 NBT 不丢
+    private int playerDataVersion;
+    private CompoundTag loadedPlayerTag;
+    private UUID wanderingTraderId;
+    private int wanderingTraderSpawnDelay;
+    private int wanderingTraderSpawnChance;
+    private CompoundTag customBossEvents;
+    private CompoundTag endDragonFightData;
+    private WorldBorder.Settings worldBorder = WorldBorder.Settings.DEFAULT;
+    private int clearWeatherTime;
+    private boolean raining;
+    private int rainTime;
+    private boolean thundering;
+    private int thunderTime;
+    private long dayTime;
+    private TimerQueue<MinecraftServer> scheduledEvents;
+    private Tag scheduledEventsLegacy;
+
     @SuppressWarnings("deprecation")
     public CustomWorldInfo(CompoundTag nbt) {
-        super(buildLevelSettings(nbt), buildWorldOptions(nbt), SpecialWorldProperty.NONE, Lifecycle.stable());
+        super(buildLevelSettings(nbt), parseSpecialWorldProperty(nbt), parseWorldGenSettingsLifecycle(nbt));
         load(nbt);
     }
 
     private static LevelSettings buildLevelSettings(CompoundTag nbt) {
         GameType gameType = nbt.contains("GameType") ? GameType.byId(nbt.getIntOr("GameType", 0)) : GameType.SURVIVAL;
-        GameRules rules;
-        if (nbt.contains("GameRules")) { rules = new GameRules(new Dynamic<>(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("GameRules"))); }
-        else { rules = new GameRules(); }
-        return new LevelSettings(
-                nbt.contains("LevelName") ? nbt.getStringOr("LevelName", "") : "custom_dimension",
-                gameType,
-                nbt.getBooleanOr("hardcore", false),
-                nbt.contains("Difficulty") ? Difficulty.byId(nbt.getByteOr("Difficulty", (byte) 0)) : Difficulty.NORMAL,
-                nbt.contains("allowCommands") ? nbt.getBooleanOr("allowCommands", false) : (gameType == GameType.CREATIVE),
-                rules,
-                new WorldDataConfiguration(
-                        new DataPackConfig(List.of(), List.of()),
-                        FeatureFlags.DEFAULT_FLAGS
-                )
-        );
+        LevelSettings.DifficultySettings difficultySettings;
+        if (nbt.contains("difficulty_settings")) {
+            difficultySettings = LevelSettings.DifficultySettings.CODEC
+                    .parse(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("difficulty_settings"))
+                    .resultOrPartial(error -> LOGGER.warn("Failed to decode DifficultySettings: {}", error))
+                    .orElse(LevelSettings.DifficultySettings.DEFAULT);
+        } else {
+            difficultySettings = new LevelSettings.DifficultySettings(
+                    nbt.contains("Difficulty") ? Difficulty.byId(nbt.getByteOr("Difficulty", (byte) 0)) : Difficulty.NORMAL,
+                    nbt.getBooleanOr("hardcore", false),
+                    nbt.getBooleanOr("difficultyLocked", false)
+            );
+        }
+        WorldDataConfiguration dataConfiguration = parseDataConfiguration(nbt);
+        Lifecycle lifecycle = CommonHooks.parseLifecycle(nbt.getStringOr("forgeLifecycle", "stable"));
+        String levelName = nbt.contains("LevelName") ? nbt.getStringOr("LevelName", "") : "custom_dimension";
+        boolean allowCommands = nbt.contains("allowCommands") ? nbt.getBooleanOr("allowCommands", false) : (gameType == GameType.CREATIVE);
+        return new LevelSettings(levelName, gameType, difficultySettings, allowCommands, dataConfiguration, lifecycle);
+    }
+
+    private static WorldDataConfiguration parseDataConfiguration(CompoundTag nbt) {
+        if (nbt.contains("DataConfiguration")) {
+            return WorldDataConfiguration.CODEC.parse(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("DataConfiguration"))
+                    .resultOrPartial(error -> LOGGER.warn("Failed to decode WorldDataConfiguration: {}", error))
+                    .orElseGet(CustomWorldInfo::defaultDataConfiguration);
+        }
+        return defaultDataConfiguration();
+    }
+
+    private static WorldDataConfiguration defaultDataConfiguration() {
+        return new WorldDataConfiguration(new DataPackConfig(List.of(), List.of()), FeatureFlags.DEFAULT_FLAGS);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static PrimaryLevelData.SpecialWorldProperty parseSpecialWorldProperty(CompoundTag nbt) {
+        PrimaryLevelData.SpecialWorldProperty[] values = PrimaryLevelData.SpecialWorldProperty.values();
+        return nbt.contains("specialWorldProperty")
+                ? values[Math.floorMod(nbt.getIntOr("specialWorldProperty", 0), values.length)]
+                : PrimaryLevelData.SpecialWorldProperty.NONE;
+    }
+
+    private static Lifecycle parseWorldGenSettingsLifecycle(CompoundTag nbt) {
+        return !nbt.contains("worldGenSettingsLifecycle") || nbt.getBooleanOr("worldGenSettingsLifecycle", true)
+                ? Lifecycle.stable() : Lifecycle.experimental();
     }
 
     private static WorldOptions buildWorldOptions(CompoundTag nbt) {
@@ -66,193 +129,286 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
                 false); // generateBonusChest
     }
 
-    public void load(CompoundTag nbt) {
-        dimensionId = nbt.getStringOr("DimensionId", "");
-        if (nbt.contains("playerDataVersion")) { setMCPlayerDataVersion(nbt.getIntOr("playerDataVersion", 0)); }
-        // LevelSettings
-        LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
-        nbt.putInt("GameType", settings.gameType().getId());
-        nbt.putString("LevelName", settings.levelName());
-        nbt.putBoolean("hardcore", settings.hardcore());
-        nbt.putBoolean("allowCommands", settings.allowCommands());
-        nbt.putByte("Difficulty", (byte) settings.difficulty().getId());
-        nbt.put("GameRules", settings.gameRules().createTag());
-        nbt.putString("forgeLifecycle", ForgeHooks.encodeLifecycle(settings.getLifecycle()));
-        WorldDataConfiguration.CODEC.encodeStart(NbtOps.INSTANCE, settings.getDataConfiguration())
-                .resultOrPartial((error) -> LOGGER.warn("Failed to decode WorldDataConfiguration: {}", error))
-                .ifPresent((encodedTag) -> nbt.put("DataConfiguration", encodedTag));
-        // WorldOptions
-        nbt.putLong("RandomSeed", worldGenOptions().seed());
-        nbt.putBoolean("MapFeatures", worldGenOptions().generateStructures());
-        // Lifecycle
-        nbt.putBoolean("worldGenSettingsLifecycle", worldGenSettingsLifecycle() == Lifecycle.stable());
-        // SpecialWorldProperty
-        nbt.putInt("specialWorldProperty", getMCSpecialWorldProperty());
-        // WorldBorder.Settings
+    // 26.1 规则表按注册名编码，旧驼峰命名和已改名的规则解不出来时退回默认规则
+    private static GameRules parseGameRules(CompoundTag nbt, FeatureFlagSet enabledFeatures) {
+        if (nbt.contains("GameRules")) {
+            return GameRules.codec(enabledFeatures)
+                    .parse(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("GameRules"))
+                    .resultOrPartial(error -> LOGGER.warn("Failed to decode GameRules: {}", error))
+                    .orElseGet(() -> new GameRules(enabledFeatures));
+        }
+        return new GameRules(enabledFeatures);
+    }
 
-        if (nbt.contains("WorldBorderSettings")) {
-            setMCWorldBorder(WorldBorder.Settings.read(new Dynamic<>(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("WorldBorderSettings")),
-                    getMCWorldBorder()));
+    private static WorldBorder.Settings parseWorldBorder(CompoundTag tag) {
+        if (tag.contains("center_x")) {
+            return WorldBorder.Settings.CODEC.parse(NbtOps.INSTANCE, tag)
+                    .resultOrPartial(error -> LOGGER.warn("Failed to decode WorldBorder.Settings: {}", error))
+                    .orElse(WorldBorder.Settings.DEFAULT);
         }
-        // EndDragonFightData
-        if (nbt.contains("WorldBorderSettings")) {
-            setMCEndDragonFightData(Util.getOrThrow(
-                    EndDragonFight.Data.CODEC.parse(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("DragonFight")),
-                    IllegalStateException::new
-            ));
-        }
-        // knownServerBrands
-        if (nbt.contains("ServerBrands") && noppes.npcs.util.TagUtil.elementType((ListTag) Objects.requireNonNull(nbt.get("ServerBrands"))) == Tag.TAG_STRING) {
-            ListTag known = nbt.getListOrEmpty("ServerBrands");
-            String[] knownIn = new String[known.size()];
-            for (int i = 0; i < known.size(); i++) { knownIn[i] = known.getStringOr(i, ""); }
-            setMCKnownServerBrands(knownIn);
-        }
-        // removedFeatureFlags
-        if (nbt.contains("removed_features") && noppes.npcs.util.TagUtil.elementType((ListTag) Objects.requireNonNull(nbt.get("removed_features"))) == Tag.TAG_STRING) {
-            ListTag flags = nbt.getListOrEmpty("removed_features");
-            String[] flagIn = new String[flags.size()];
-            for (int i = 0; i < flags.size(); i++) { flagIn[i] = flags.getStringOr(i, ""); }
-            setMCRemovedFeatureFlags(flagIn);
-        }
-        // any
-        if (nbt.contains("SpawnX")) { setXSpawn(nbt.getIntOr("SpawnX", 0)); }
-        if (nbt.contains("SpawnY")) { setYSpawn(nbt.getIntOr("SpawnY", 0)); }
-        if (nbt.contains("SpawnZ")) { setZSpawn(nbt.getIntOr("SpawnZ", 0)); }
-        if (nbt.contains("spawnAngle")) { setSpawnAngle(nbt.getFloatOr("SpawnAngle", 0.0f)); }
-        if (nbt.contains("Time")) { setGameTime(nbt.getLongOr("Time", 0L)); }
-        if (nbt.contains("DayTime")) { setDayTime(nbt.getLongOr("DayTime", 0L)); }
-        if (nbt.contains("Player")) {
-            ((IPrimaryLevelDataMixin) this).setLoadedPlayerTag(nbt.getCompoundOrEmpty("Player"));
-        }
-        if (nbt.contains("version")) { setMCVersionId(nbt.getIntOr("version", 0)); }
-        setMCClearWeatherTime(nbt.getIntOr("clearWeatherTime", 0));
-        setMCRaining(nbt.getBooleanOr("raining", false));
-        setMCRainTime(nbt.getIntOr("rainTime", 0));
-        setMCThundering(nbt.getBooleanOr("thundering", false));
-        setMCThunderTime(nbt.getIntOr("thunderTime", 0));
-        setMCInitialized(!nbt.contains("initialized") || nbt.getBooleanOr("initialized", false));
-        if (nbt.contains("difficultyLocked")) { setMCDifficultyLocked(nbt.getBooleanOr("difficultyLocked", false)); }
-        if (nbt.contains("customBossEvents")) {
-            setMCCustomBossEvents(new NBTWrapper(nbt.getCompoundOrEmpty("customBossEvents")));
-        }
-        if (nbt.contains("WanderingTraderSpawnDelay")) { setMCWanderingTraderSpawnDelay(nbt.getIntOr("WanderingTraderSpawnDelay", 0)); }
-        if (nbt.contains("WanderingTraderSpawnChance")) { setMCWanderingTraderSpawnChance(nbt.getIntOr("WanderingTraderSpawnChance", 0)); }
-        setMCWanderingTraderId(nbt.contains("WanderingTraderId") ? noppes.npcs.util.NbtCompat.getUUID(nbt, "WanderingTraderId") : null);
-        setMCWasModded(nbt.getBooleanOr("WasModded", false));
-        Tag scheduledTag = nbt.get("ScheduledEvents");
-        if (scheduledTag != null) {
-            ((IPrimaryLevelDataMixin) this).setScheduledEvents(
-                    new TimerQueue<>(TimerCallbacks.SERVER_CALLBACKS,
-                            new Dynamic<>(NbtOps.INSTANCE, scheduledTag).asStream())
+        // 旧 BorderCenterX 等键按 1.21 字段含义迁移
+        if (tag.contains("BorderCenterX")) {
+            return new WorldBorder.Settings(
+                    tag.getDoubleOr("BorderCenterX", 0.0D),
+                    tag.getDoubleOr("BorderCenterZ", 0.0D),
+                    tag.getDoubleOr("BorderDamagePerBlock", 0.2D),
+                    tag.getDoubleOr("BorderSafeZone", 5.0D),
+                    (int) tag.getDoubleOr("BorderWarningBlocks", 5.0D),
+                    (int) tag.getDoubleOr("BorderWarningTime", 300.0D),
+                    tag.getDoubleOr("BorderSize", 5.999997E7F),
+                    tag.getLongOr("BorderSizeLerpTime", 0L),
+                    tag.getDoubleOr("BorderSizeLerpTarget", 0.0D)
             );
         }
-        setMCConfirmedExperimentalWarning(nbt.getBooleanOr("confirmedExperimentalSettings", false));
+        return WorldBorder.Settings.DEFAULT;
+    }
+
+    public void load(CompoundTag nbt) {
+        dimensionId = nbt.getStringOr("DimensionId", "");
+        settings = buildLevelSettings(nbt);
+        worldOptions = buildWorldOptions(nbt);
+        specialWorldProperty = parseSpecialWorldProperty(nbt);
+        worldGenSettingsLifecycle = parseWorldGenSettingsLifecycle(nbt);
+        gameRules = parseGameRules(nbt, settings.dataConfiguration().enabledFeatures());
+        playerDataVersion = ValueUtil.correctInt(nbt.getIntOr("playerDataVersion", 0), 0, Integer.MAX_VALUE);
+        if (nbt.contains("spawn")) {
+            respawnData = LevelData.RespawnData.CODEC.parse(NbtOps.INSTANCE, nbt.getCompoundOrEmpty("spawn"))
+                    .resultOrPartial(error -> LOGGER.warn("Failed to decode spawn: {}", error))
+                    .orElse(LevelData.RespawnData.DEFAULT);
+        } else if (nbt.contains("SpawnX") || nbt.contains("SpawnY") || nbt.contains("SpawnZ")) {
+            // 旧数据只有坐标和角度没有维度字段，按主世界坐标迁移
+            respawnData = LevelData.RespawnData.of(Level.OVERWORLD,
+                    new BlockPos(nbt.getIntOr("SpawnX", 0), nbt.getIntOr("SpawnY", 0), nbt.getIntOr("SpawnZ", 0)),
+                    nbt.getFloatOr("spawnAngle", nbt.getFloatOr("SpawnAngle", 0.0f)), 0.0f);
+        } else {
+            respawnData = LevelData.RespawnData.DEFAULT;
+        }
+        gameTime = nbt.getLongOr("Time", 0L);
+        versionId = nbt.contains("version") ? nbt.getIntOr("version", 0) : super.getVersion();
+        dayTime = nbt.getLongOr("DayTime", 0L);
+        loadedPlayerTag = nbt.contains("Player") ? nbt.getCompoundOrEmpty("Player").copy() : null;
+        initialized = !nbt.contains("initialized") || nbt.getBooleanOr("initialized", false);
+        clearWeatherTime = nbt.getIntOr("clearWeatherTime", 0);
+        raining = nbt.getBooleanOr("raining", false);
+        rainTime = nbt.getIntOr("rainTime", 0);
+        thundering = nbt.getBooleanOr("thundering", false);
+        thunderTime = nbt.getIntOr("thunderTime", 0);
+        customBossEvents = nbt.contains("customBossEvents") ? nbt.getCompoundOrEmpty("customBossEvents").copy() : null;
+        wanderingTraderSpawnDelay = nbt.getIntOr("WanderingTraderSpawnDelay", 0);
+        wanderingTraderSpawnChance = nbt.getIntOr("WanderingTraderSpawnChance", 0);
+        wanderingTraderId = nbt.contains("WanderingTraderId") ? noppes.npcs.util.NbtCompat.getUUID(nbt, "WanderingTraderId") : null;
+        wasModded = nbt.getBooleanOr("WasModded", false);
+        scheduledEvents = null;
+        scheduledEventsLegacy = null;
+        Tag scheduledTag = nbt.get("ScheduledEvents");
+        if (scheduledTag != null) {
+            scheduledEvents = TimerQueue.CODEC.parse(NbtOps.INSTANCE, scheduledTag)
+                    .resultOrPartial(error -> LOGGER.warn("Failed to decode ScheduledEvents: {}", error))
+                    .orElse(null);
+            // 新编解码器解不了旧回调格式时原样留存，避免丢数据
+            if (scheduledEvents == null) { scheduledEventsLegacy = scheduledTag.copy(); }
+        }
+        confirmedExperimentalWarning = nbt.getBooleanOr("confirmedExperimentalSettings", false);
+        knownServerBrands.clear();
+        ListTag known = nbt.getListOrEmpty("ServerBrands");
+        for (int i = 0; i < known.size(); i++) { known.getString(i).ifPresent(knownServerBrands::add); }
+        removedFeatureFlags.clear();
+        ListTag flags = nbt.getListOrEmpty("removed_features");
+        for (int i = 0; i < flags.size(); i++) { flags.getString(i).ifPresent(removedFeatureFlags::add); }
+        worldBorder = nbt.contains("WorldBorderSettings") ? parseWorldBorder(nbt.getCompoundOrEmpty("WorldBorderSettings")) : WorldBorder.Settings.DEFAULT;
+        endDragonFightData = nbt.contains("DragonFight") ? nbt.getCompoundOrEmpty("DragonFight").copy() : null;
     }
 
     public CompoundTag save() {
         CompoundTag nbt = new CompoundTag();
         nbt.putString("DimensionId", dimensionId);
-        nbt.putInt("playerDataVersion", getMCPlayerDataVersion());
+        nbt.putInt("playerDataVersion", playerDataVersion);
+
         // --- LevelSettings ---
-        LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
-        nbt.putInt("GameType", getGameType().getId());
-        nbt.putString("LevelName", getLevelName());
-        nbt.putBoolean("hardcore", isHardcore());
-        nbt.putBoolean("allowCommands", getAllowCommands());
-        nbt.putByte("Difficulty", (byte) getDifficulty().getId());
-        nbt.put("GameRules", getGameRules().createTag());
-        nbt.putString("forgeLifecycle", ForgeHooks.encodeLifecycle(settings.getLifecycle()));
-        WorldDataConfiguration.CODEC.encodeStart(NbtOps.INSTANCE, settings.getDataConfiguration())
+        nbt.putInt("GameType", settings.gameType().getId());
+        nbt.putString("LevelName", settings.levelName());
+        LevelSettings.DifficultySettings difficultySettings = settings.difficultySettings();
+        nbt.putBoolean("hardcore", difficultySettings.hardcore());
+        nbt.putBoolean("allowCommands", settings.allowCommands());
+        nbt.putByte("Difficulty", (byte) difficultySettings.difficulty().getId());
+        nbt.putString("forgeLifecycle", CommonHooks.encodeLifecycle(settings.getLifecycle()));
+        WorldDataConfiguration.CODEC.encodeStart(NbtOps.INSTANCE, settings.dataConfiguration())
                 .resultOrPartial((error) -> LOGGER.warn("Failed to encode WorldDataConfiguration: {}", error))
                 .ifPresent((encodedTag) -> nbt.put("DataConfiguration", encodedTag));
-        // --- WorldOptions ---
-        nbt.putLong("RandomSeed", worldGenOptions().seed());
-        nbt.putBoolean("MapFeatures", worldGenOptions().generateStructures());
-        // --- Lifecycle ---
-        nbt.putBoolean("worldGenSettingsLifecycle", worldGenSettingsLifecycle() == Lifecycle.stable());
-        // --- SpecialWorldProperty ---
-        nbt.putInt("specialWorldProperty", getMCSpecialWorldProperty());
-        // --- WorldBorder.Settings ---
-        WorldBorder.Settings border = getMCWorldBorder();
-        if (border != null) {
-            CompoundTag borderTag = new CompoundTag();
-            borderTag.putDouble("BorderCenterX", border.getCenterX());
-            borderTag.putDouble("BorderCenterZ", border.getCenterZ());
-            borderTag.putDouble("BorderSize", border.getSize());
-            borderTag.putDouble("BorderSizeLerpTarget", border.getSizeLerpTarget());
-            borderTag.putLong("BorderSizeLerpTime", border.getSizeLerpTime());
-            borderTag.putDouble("BorderSafeZone", border.getSafeZone());
-            borderTag.putDouble("BorderDamagePerBlock", border.getDamagePerBlock());
-            borderTag.putDouble("BorderWarningBlocks", border.getWarningBlocks());
-            borderTag.putDouble("BorderWarningTime", border.getWarningTime());
-            nbt.put("WorldBorderSettings", borderTag);
+        // 26.1 每条规则按注册名编码
+        GameRules.codec(settings.dataConfiguration().enabledFeatures()).encodeStart(NbtOps.INSTANCE, gameRules)
+                .resultOrPartial((error) -> LOGGER.warn("Failed to encode GameRules: {}", error))
+                .ifPresent((encodedTag) -> nbt.put("GameRules", encodedTag));
+
+        // --- WorldOptions（26.1 已迁到 WorldGenSettings SavedData，这里仍写入自定义维度自己的 NBT） ---
+        nbt.putLong("RandomSeed", worldOptions.seed());
+        nbt.putBoolean("MapFeatures", worldOptions.generateStructures());
+
+        // --- Lifecycle / SpecialWorldProperty ---
+        nbt.putBoolean("worldGenSettingsLifecycle", worldGenSettingsLifecycle == Lifecycle.stable());
+        nbt.putInt("specialWorldProperty", specialWorldProperty.ordinal());
+
+        // --- WorldBorder.Settings（26.1 迁到 world_border SavedData，键名换成新记录字段名） ---
+        if (worldBorder != null) {
+            WorldBorder.Settings.CODEC.encodeStart(NbtOps.INSTANCE, worldBorder)
+                    .resultOrPartial((error) -> LOGGER.warn("Failed to encode WorldBorder.Settings: {}", error))
+                    .ifPresent((tag) -> nbt.put("WorldBorderSettings", tag));
         }
-        // --- EndDragonFight.Data ---
-        EndDragonFight.Data dragonData = getMCEndDragonFightData();
-        if (dragonData != null) {
-            EndDragonFight.Data.CODEC.encodeStart(NbtOps.INSTANCE, dragonData)
-                    .resultOrPartial((error) -> LOGGER.warn("Failed to encode EndDragonFight.Data: {}", error))
-                    .ifPresent((tag) -> nbt.put("DragonFight", tag));
-        }
-        // --- knownServerBrands ---
-        String[] brands = getMCKnownServerBrands();
-        if (brands != null && brands.length > 0) {
+
+        // --- EnderDragonFight（26.1 迁到 ender_dragon_fight SavedData，这里原样存取） ---
+        if (endDragonFightData != null) { nbt.put("DragonFight", endDragonFightData.copy()); }
+
+        // --- knownServerBrands / removedFeatureFlags ---
+        if (!knownServerBrands.isEmpty()) {
             ListTag list = new ListTag();
-            for (String brand : brands) { list.add(net.minecraft.nbt.StringTag.valueOf(brand)); }
+            for (String brand : knownServerBrands) { list.add(StringTag.valueOf(brand)); }
             nbt.put("ServerBrands", list);
         }
-        // --- removedFeatureFlags ---
-        String[] flags = getMCRemovedFeatureFlags();
-        if (flags != null && flags.length > 0) {
+        if (!removedFeatureFlags.isEmpty()) {
             ListTag list = new ListTag();
-            for (String flag : flags) { list.add(net.minecraft.nbt.StringTag.valueOf(flag)); }
+            for (String flag : removedFeatureFlags) { list.add(StringTag.valueOf(flag)); }
             nbt.put("removed_features", list);
         }
-        // --- Spawn ---
-        nbt.putInt("SpawnX", getXSpawn());
-        nbt.putInt("SpawnY", getYSpawn());
-        nbt.putInt("SpawnZ", getZSpawn());
-        nbt.putFloat("spawnAngle", getSpawnAngle());
+
+        // --- Spawn（26.1 用 RespawnData 记录坐标、角度和维度） ---
+        nbt.store("spawn", LevelData.RespawnData.CODEC, respawnData);
+
         // --- Time ---
-        nbt.putLong("Time", getGameTime());
-        nbt.putLong("DayTime", getOverworldClockTime());
-        // --- Player (loadedPlayerTag) ---
-        CompoundTag playerTag = ((IPrimaryLevelDataMixin) this).getLoadedPlayerTag();
-        if (playerTag != null) { nbt.put("Player", playerTag); }
+        nbt.putLong("Time", gameTime);
+        nbt.putLong("DayTime", dayTime);
+
+        // --- Player ---
+        if (loadedPlayerTag != null) { nbt.put("Player", loadedPlayerTag.copy()); }
+
         // --- Version ---
-        nbt.putInt("version", getMCVersionId());
-        // --- Weather ---
-        nbt.putInt("clearWeatherTime", getMCClearWeatherTime());
-        nbt.putBoolean("raining", isMCRaining());
-        nbt.putInt("rainTime", getMCRainTime());
-        nbt.putBoolean("thundering", getMCThundering());
-        nbt.putInt("thunderTime", getMCThunderTime());
+        nbt.putInt("version", versionId);
+
+        // --- Weather（26.1 迁到 WeatherData SavedData） ---
+        nbt.putInt("clearWeatherTime", clearWeatherTime);
+        nbt.putBoolean("raining", raining);
+        nbt.putInt("rainTime", rainTime);
+        nbt.putBoolean("thundering", thundering);
+        nbt.putInt("thunderTime", thunderTime);
+
         // --- Init / difficultyLocked ---
-        nbt.putBoolean("initialized", isMCInitialized());
-        nbt.putBoolean("difficultyLocked", isMCDifficultyLocked());
-        // --- customBossEvents ---
-        INbt bossEvents = getMCCustomBossEvents();
-        if (bossEvents != null) {
-            nbt.put("customBossEvents", bossEvents.getMCNBT());
-        }
+        nbt.putBoolean("initialized", initialized);
+        nbt.putBoolean("difficultyLocked", difficultySettings.locked());
+
+        // --- customBossEvents（26.1 迁到世界级 CustomBossEvents） ---
+        if (customBossEvents != null) { nbt.put("customBossEvents", customBossEvents.copy()); }
+
         // --- WanderingTrader ---
-        nbt.putInt("WanderingTraderSpawnDelay", getMCWanderingTraderSpawnDelay());
-        nbt.putInt("WanderingTraderSpawnChance", getMCWanderingTraderSpawnChance());
-        UUID traderId = getMCWanderingTraderId();
-        if (traderId != null) {
-            noppes.npcs.util.NbtCompat.putUUID(nbt, "WanderingTraderId", traderId);
+        nbt.putInt("WanderingTraderSpawnDelay", wanderingTraderSpawnDelay);
+        nbt.putInt("WanderingTraderSpawnChance", wanderingTraderSpawnChance);
+        if (wanderingTraderId != null) {
+            noppes.npcs.util.NbtCompat.putUUID(nbt, "WanderingTraderId", wanderingTraderId);
         }
+
         // --- WasModded ---
-        nbt.putBoolean("WasModded", getMCWasModded());
-        // --- ScheduledEvents ---
-        TimerQueue<MinecraftServer> scheduledEvents = ((IPrimaryLevelDataMixin) this).getScheduledEvents();
+        nbt.putBoolean("WasModded", wasModded);
+
+        // --- ScheduledEvents（26.1 迁到 scheduled_events SavedData，改用 TimerQueue.CODEC） ---
         if (scheduledEvents != null) {
-            nbt.put("ScheduledEvents", scheduledEvents.store());
+            TimerQueue.CODEC.encodeStart(NbtOps.INSTANCE, scheduledEvents)
+                    .resultOrPartial((error) -> LOGGER.warn("Failed to encode ScheduledEvents: {}", error))
+                    .ifPresent((tag) -> nbt.put("ScheduledEvents", tag));
+        } else if (scheduledEventsLegacy != null) {
+            nbt.put("ScheduledEvents", scheduledEventsLegacy.copy());
         }
+
         // --- Experimental warning ---
-        nbt.putBoolean("confirmedExperimentalSettings", getMCConfirmedExperimentalWarning());
+        nbt.putBoolean("confirmedExperimentalSettings", confirmedExperimentalWarning);
         return nbt;
+    }
+
+    @Override
+    public LevelData.RespawnData getRespawnData() { return respawnData; }
+
+    @Override
+    public void setSpawn(LevelData.RespawnData respawnData) { this.respawnData = respawnData; }
+
+    @Override
+    public long getGameTime() { return gameTime; }
+
+    @Override
+    public void setGameTime(long time) { gameTime = time; }
+
+    @Override
+    public String getLevelName() { return settings.levelName(); }
+
+    @Override
+    public int getVersion() { return versionId; }
+
+    @Override
+    public GameType getGameType() { return settings.gameType(); }
+
+    @Override
+    public void setGameType(GameType gameType) { settings = settings.withGameType(gameType); }
+
+    @Override
+    public boolean isHardcore() { return settings.difficultySettings().hardcore(); }
+
+    @Override
+    public boolean isAllowCommands() { return settings.allowCommands(); }
+
+    @Override
+    public boolean isInitialized() { return initialized; }
+
+    @Override
+    public void setInitialized(boolean initialized) { this.initialized = initialized; }
+
+    @Override
+    public Difficulty getDifficulty() { return settings.difficultySettings().difficulty(); }
+
+    @Override
+    public void setDifficulty(Difficulty difficulty) { settings = settings.withDifficulty(difficulty); }
+
+    @Override
+    public boolean isDifficultyLocked() { return settings.difficultySettings().locked(); }
+
+    @Override
+    public void setDifficultyLocked(boolean difficultyLocked) { settings = settings.withDifficultyLock(difficultyLocked); }
+
+    @Override
+    public boolean isFlatWorld() { return specialWorldProperty == PrimaryLevelData.SpecialWorldProperty.FLAT; }
+
+    @Override
+    public boolean isDebugWorld() { return specialWorldProperty == PrimaryLevelData.SpecialWorldProperty.DEBUG; }
+
+    @Override
+    public Lifecycle worldGenSettingsLifecycle() { return worldGenSettingsLifecycle; }
+
+    @Override
+    public WorldDataConfiguration getDataConfiguration() { return settings.dataConfiguration(); }
+
+    @Override
+    public void setDataConfiguration(WorldDataConfiguration dataConfiguration) { settings = settings.withDataConfiguration(dataConfiguration); }
+
+    @Override
+    public void setModdedInfo(String serverBrand, boolean isModded) {
+        knownServerBrands.add(serverBrand);
+        wasModded |= isModded;
+    }
+
+    @Override
+    public boolean wasModded() { return wasModded; }
+
+    @Override
+    public Set<String> getKnownServerBrands() { return Collections.unmodifiableSet(new LinkedHashSet<>(knownServerBrands)); }
+
+    @Override
+    public Set<String> getRemovedFeatureFlags() { return Collections.unmodifiableSet(new LinkedHashSet<>(removedFeatureFlags)); }
+
+    @Override
+    public LevelSettings getLevelSettings() { return settings.copy(); }
+
+    @Override
+    public boolean hasConfirmedExperimentalWarning() { return confirmedExperimentalWarning; }
+
+    @Override
+    public PrimaryLevelData withConfirmedWarning(boolean confirmedWarning) {
+        confirmedExperimentalWarning = confirmedWarning;
+        return this;
     }
 
     @Override
@@ -265,138 +421,148 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     public void setNbt(INbt inbt) { if (inbt != null) load(inbt.getMCNBT()); }
 
     @Override
-    public boolean getMCConfirmedExperimentalWarning() { return hasConfirmedExperimentalWarning(); }
+    public boolean getMCConfirmedExperimentalWarning() { return confirmedExperimentalWarning; }
     @Override
-    public void setMCConfirmedExperimentalWarning(boolean settings) { withConfirmedWarning(settings); }
+    public void setMCConfirmedExperimentalWarning(boolean confirmed) { withConfirmedWarning(confirmed); }
 
     @Override
-    public boolean getMCWasModded() { return wasModded(); }
+    public boolean getMCWasModded() { return wasModded; }
     @Override
-    public void setMCWasModded(boolean wasModded) { ((IPrimaryLevelDataMixin) this).setWasModded(wasModded); }
+    public void setMCWasModded(boolean wasModded) { this.wasModded = wasModded; }
 
     @Override
-    public String[] getMCKnownServerBrands() { return ((IPrimaryLevelDataMixin) this).getKnownServerBrands().toArray(new String[0]); }
+    public String[] getMCKnownServerBrands() { return knownServerBrands.toArray(new String[0]); }
     @Override
     public void setMCKnownServerBrands(String[] known) {
-        Set<String> knownServerBrands = ((IPrimaryLevelDataMixin) this).getKnownServerBrands();
         knownServerBrands.clear();
         knownServerBrands.addAll(List.of(known));
     }
 
     @Override
-    public String[] getMCRemovedFeatureFlags() { return ((IPrimaryLevelDataMixin) this).getRemovedFeatureFlags().toArray(new String[0]); }
+    public String[] getMCRemovedFeatureFlags() { return removedFeatureFlags.toArray(new String[0]); }
     @Override
     public void setMCRemovedFeatureFlags(String[] flags) {
-        Set<String> knownServerBrands = ((IPrimaryLevelDataMixin) this).getRemovedFeatureFlags();
-        knownServerBrands.clear();
-        knownServerBrands.addAll(List.of(flags));
+        removedFeatureFlags.clear();
+        removedFeatureFlags.addAll(List.of(flags));
     }
 
     @Override
-    public UUID getMCWanderingTraderId() { return getWanderingTraderId(); }
+    public UUID getMCWanderingTraderId() { return wanderingTraderId; }
     @Override
-    public void setMCWanderingTraderId(UUID uuid) { setWanderingTraderId(uuid); }
+    public void setMCWanderingTraderId(UUID uuid) { wanderingTraderId = uuid; }
 
     @Override
     public INbt getMCCustomBossEvents() {
-        CompoundTag nbt = getCustomBossEvents();
-        return nbt == null ? null : new NBTWrapper(nbt);
+        return customBossEvents == null ? null : new NBTWrapper(customBossEvents);
     }
     @Override
-    public void setMCCustomBossEvents(INbt nbt) { setCustomBossEvents(nbt == null ? null : nbt.getMCNBT()); }
+    public void setMCCustomBossEvents(INbt nbt) { customBossEvents = nbt == null ? null : nbt.getMCNBT(); }
 
     @Override
-    public EndDragonFight.Data getMCEndDragonFightData() { return endDragonFightData(); }
+    public INbt getMCEndDragonFightData() {
+        return endDragonFightData == null ? null : new NBTWrapper(endDragonFightData);
+    }
     @Override
-    public void setMCEndDragonFightData(EndDragonFight.Data data) { setEndDragonFightData(data); }
+    public void setMCEndDragonFightData(INbt data) { endDragonFightData = data == null ? null : data.getMCNBT(); }
 
     @Override
-    public WorldBorder.Settings getMCWorldBorder() { return getWorldBorder(); }
+    public WorldBorder.Settings getMCWorldBorder() { return worldBorder; }
     @Override
     public void setMCWorldBorder(WorldBorder.Settings worldBorder) {
-        if (worldBorder != null) { setWorldBorder(worldBorder); }
+        if (worldBorder != null) { this.worldBorder = worldBorder; }
     }
 
     @Override
-    public int getMCClearWeatherTime() { return getClearWeatherTime(); }
+    public int getMCClearWeatherTime() { return clearWeatherTime; }
     @Override
-    public void setMCClearWeatherTime(int time) { setClearWeatherTime(ValueUtil.correctInt(time, 0, Integer.MAX_VALUE)); }
+    public void setMCClearWeatherTime(int time) { clearWeatherTime = ValueUtil.correctInt(time, 0, Integer.MAX_VALUE); }
 
     @Override
-    public Lifecycle getMCWorldGenSettingsLifecycle() { return worldGenSettingsLifecycle(); }
+    public Lifecycle getMCWorldGenSettingsLifecycle() { return worldGenSettingsLifecycle; }
     @Override
     public void setMCWorldGenSettingsLifecycle(boolean isStable) {
-        ((IPrimaryLevelDataMixin) this).setWorldGenSettingsLifecycle(isStable ? Lifecycle.stable() : Lifecycle.experimental());
+        worldGenSettingsLifecycle = isStable ? Lifecycle.stable() : Lifecycle.experimental();
     }
 
     @Override
-    public Lifecycle getMCLifecycle() { return ((IPrimaryLevelDataMixin) this).getSettings().getLifecycle(); }
+    public Lifecycle getMCLifecycle() { return settings.getLifecycle(); }
     @Override
-    public void setMCLifecycle(String lifecycle) {
-        LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
-        ((ILevelSettingsMixin) (Object) settings).setLifecycle(ForgeHooks.parseLifecycle(lifecycle));
-    }
+    public void setMCLifecycle(String lifecycle) { settings = settings.withLifecycle(CommonHooks.parseLifecycle(lifecycle)); }
 
     @Override
-    public int getMCSpecialWorldProperty() { return ((IPrimaryLevelDataMixin) this).getSpecialWorldProperty().ordinal();  }
+    public int getMCSpecialWorldProperty() { return specialWorldProperty.ordinal(); }
     @Override
     @SuppressWarnings("deprecation")
     public void setMCSpecialWorldProperty(int type) {
-        ((IPrimaryLevelDataMixin) this).setSpecialWorldProperty(SpecialWorldProperty.values()[type % SpecialWorldProperty.values().length]);
+        PrimaryLevelData.SpecialWorldProperty[] values = PrimaryLevelData.SpecialWorldProperty.values();
+        specialWorldProperty = values[Math.floorMod(type, values.length)];
     }
 
     @Override
-    public int getMCPlayerDataVersion() { return ((IPrimaryLevelDataMixin) this).getPlayerDataVersion(); }
+    public int getMCPlayerDataVersion() { return playerDataVersion; }
     @Override
-    public void setMCPlayerDataVersion(int id) { ((IPrimaryLevelDataMixin) this).setPlayerDataVersion(ValueUtil.correctInt(id, 0, Integer.MAX_VALUE));}
+    public void setMCPlayerDataVersion(int id) { playerDataVersion = ValueUtil.correctInt(id, 0, Integer.MAX_VALUE); }
 
     @Override
-    public int getMCWanderingTraderSpawnDelay() { return getWanderingTraderSpawnDelay(); }
+    public int getMCWanderingTraderSpawnDelay() { return wanderingTraderSpawnDelay; }
     @Override
-    public void setMCWanderingTraderSpawnDelay(int delay) { setWanderingTraderSpawnDelay(ValueUtil.correctInt(delay, 0, Integer.MAX_VALUE)); }
+    public void setMCWanderingTraderSpawnDelay(int delay) { wanderingTraderSpawnDelay = ValueUtil.correctInt(delay, 0, Integer.MAX_VALUE); }
 
     @Override
-    public int getMCWanderingTraderSpawnChance() { return getWanderingTraderSpawnChance(); }
+    public int getMCWanderingTraderSpawnChance() { return wanderingTraderSpawnChance; }
     @Override
-    public void setMCWanderingTraderSpawnChance(int chance) { setWanderingTraderSpawnChance(ValueUtil.correctInt(chance, 0, Integer.MAX_VALUE)); }
+    public void setMCWanderingTraderSpawnChance(int chance) { wanderingTraderSpawnChance = ValueUtil.correctInt(chance, 0, Integer.MAX_VALUE); }
 
     @Override
-    public GameRules getMCGameRules() { return getGameRules(); }
+    public GameRules getMCGameRules() { return gameRules; }
 
     @Override
-    public long getMCSeed() { return worldGenOptions().seed(); }
+    public long getMCSeed() { return worldOptions.seed(); }
     @Override
-    public void setMCSeed(long seed) { ((IWorldOptionsMixin) worldGenOptions()).setSeed(seed); }
+    public void setMCSeed(long seed) {
+        worldOptions = new WorldOptions(seed, worldOptions.generateStructures(), worldOptions.generateBonusChest());
+    }
 
     @Override
-    public String getMCLevelName() { return getLevelName(); }
+    public String getMCLevelName() { return settings.levelName(); }
     @Override
     public void setMCLevelName(String name) {
         if (name != null && !name.isEmpty()) {
-            LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
-            ((ILevelSettingsMixin) (Object) settings).setLevelName(name);
+            settings = new LevelSettings(name, settings.gameType(), settings.difficultySettings(),
+                    settings.allowCommands(), settings.dataConfiguration(), settings.getLifecycle());
         }
     }
 
     @Override
-    public int getMCSpawnX() { return getXSpawn(); }
+    public int getMCSpawnX() { return respawnData.pos().getX(); }
     @Override
-    public void setMCSpawnX(int x) { setXSpawn(x); }
+    public void setMCSpawnX(int x) {
+        BlockPos pos = respawnData.pos();
+        respawnData = LevelData.RespawnData.of(respawnData.dimension(), new BlockPos(x, pos.getY(), pos.getZ()), respawnData.yaw(), respawnData.pitch());
+    }
 
     @Override
-    public int getMCSpawnY() { return getYSpawn(); }
+    public int getMCSpawnY() { return respawnData.pos().getY(); }
     @Override
-    public void setMCSpawnY(int y) { setYSpawn(y); }
+    public void setMCSpawnY(int y) {
+        BlockPos pos = respawnData.pos();
+        respawnData = LevelData.RespawnData.of(respawnData.dimension(), new BlockPos(pos.getX(), y, pos.getZ()), respawnData.yaw(), respawnData.pitch());
+    }
 
     @Override
-    public int getMCSpawnZ() { return getZSpawn(); }
+    public int getMCSpawnZ() { return respawnData.pos().getZ(); }
     @Override
-    public void setMCSpawnZ(int z) { setZSpawn(z); }
+    public void setMCSpawnZ(int z) {
+        BlockPos pos = respawnData.pos();
+        respawnData = LevelData.RespawnData.of(respawnData.dimension(), new BlockPos(pos.getX(), pos.getY(), z), respawnData.yaw(), respawnData.pitch());
+    }
 
     @Override
-    public float getMCSpawnAngle() { return getSpawnAngle(); }
+    public float getMCSpawnAngle() { return respawnData.yaw(); }
     @Override
-    public void setMCSpawnAngle(float angle) { setSpawnAngle(angle); }
+    public void setMCSpawnAngle(float angle) {
+        respawnData = LevelData.RespawnData.of(respawnData.dimension(), respawnData.pos(), angle, respawnData.pitch());
+    }
 
     @Override
     public GameType getMCGameType() { return getGameType(); }
@@ -406,39 +572,39 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     public void setMCGameType(int type) { setGameType(GameType.byId(type)); }
 
     @Override
-    public boolean isMCMapFeaturesEnabled() { return worldGenOptions().generateStructures(); }
+    public boolean isMCMapFeaturesEnabled() { return worldOptions.generateStructures(); }
     @Override
-    public void setMCMapFeaturesEnabled(boolean enabled) {
-        ((IWorldOptionsMixin) worldGenOptions()).setGenerateStructures(enabled);
-    }
+    public void setMCMapFeaturesEnabled(boolean enabled) { worldOptions = worldOptions.withStructures(enabled); }
 
     @Override
     public boolean isMCHardcore() { return isHardcore(); }
     @Override
     public void setMCHardcore(boolean hardcore) {
-        LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
-        ((ILevelSettingsMixin) (Object) settings).setHardcore(hardcore);
+        LevelSettings.DifficultySettings ds = settings.difficultySettings();
+        settings = new LevelSettings(settings.levelName(), settings.gameType(),
+                new LevelSettings.DifficultySettings(ds.difficulty(), hardcore, ds.locked()),
+                settings.allowCommands(), settings.dataConfiguration(), settings.getLifecycle());
     }
 
     @Override
-    public boolean isMCAllowCommands() { return getAllowCommands(); }
+    public boolean isMCAllowCommands() { return isAllowCommands(); }
     @Override
     public void setMCAllowCommands(boolean allow) {
-        LevelSettings settings = ((IPrimaryLevelDataMixin) this).getSettings();
-        ((ILevelSettingsMixin) (Object) settings).setAllowCommands(allow);
+        settings = new LevelSettings(settings.levelName(), settings.gameType(), settings.difficultySettings(),
+                allow, settings.dataConfiguration(), settings.getLifecycle());
     }
 
     @Override
-    public boolean isMCInitialized() { return isInitialized(); }
+    public boolean isMCInitialized() { return initialized; }
     @Override
-    public void setMCInitialized(boolean init) { setInitialized(init); }
+    public void setMCInitialized(boolean init) { initialized = init; }
 
     @Override
     public Difficulty getMCDifficulty() { return getDifficulty(); }
     @Override
     public void setMCDifficulty(Difficulty diff) { setDifficulty(diff); }
     @Override
-    public void setDifficulty(int diff) { setDifficulty(Difficulty.values()[diff % Difficulty.values().length]); }
+    public void setDifficulty(int diff) { setDifficulty(Difficulty.byId(Math.floorMod(diff, Difficulty.values().length))); }
 
     @Override
     public boolean isMCDifficultyLocked() { return isDifficultyLocked(); }
@@ -446,39 +612,39 @@ public class CustomWorldInfo extends PrimaryLevelData implements IWorldInfo {
     public void setMCDifficultyLocked(boolean locked) { setDifficultyLocked(locked); }
 
     @Override
-    public boolean isMCRaining() { return isRaining(); }
+    public boolean isMCRaining() { return raining; }
     @Override
-    public void setMCRaining(boolean raining) { setRaining(raining); }
+    public void setMCRaining(boolean raining) { this.raining = raining; }
 
     @Override
-    public int getMCRainTime() { return getRainTime(); }
+    public int getMCRainTime() { return rainTime; }
     @Override
-    public void setMCRainTime(int time) { setRainTime(time); }
+    public void setMCRainTime(int time) { rainTime = time; }
 
     @Override
-    public boolean getMCThundering() { return isThundering(); }
+    public boolean getMCThundering() { return thundering; }
     @Override
-    public void setMCThundering(boolean thundering) { setThundering(thundering); }
+    public void setMCThundering(boolean thundering) { this.thundering = thundering; }
 
     @Override
-    public int getMCThunderTime() { return getThunderTime(); }
+    public int getMCThunderTime() { return thunderTime; }
     @Override
-    public void setMCThunderTime(int time) { setThunderTime(time); }
+    public void setMCThunderTime(int time) { thunderTime = time; }
 
     @Override
-    public long getMCGameTime() { return getGameTime(); }
+    public long getMCGameTime() { return gameTime; }
     @Override
-    public void setMCGameTime(long time) { setGameTime(time); }
+    public void setMCGameTime(long time) { gameTime = time; }
 
     @Override
-    public long getMCDayTime() { return getOverworldClockTime(); }
+    public long getMCDayTime() { return dayTime; }
     @Override
-    public void setMCDayTime(long time) { setDayTime(time); }
+    public void setMCDayTime(long time) { dayTime = time; }
 
     @Override
-    public int getMCVersionId() { return getVersion(); }
+    public int getMCVersionId() { return versionId; }
     @Override
-    public void setMCVersionId(int versionId) { ((IPrimaryLevelDataMixin) this).setVersion(versionId); }
+    public void setMCVersionId(int versionId) { this.versionId = versionId; }
 
     @Override
     public void update() {

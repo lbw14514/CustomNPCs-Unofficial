@@ -1,26 +1,5 @@
 package noppes.npcs.mixin.world.level;
 
-import com.mojang.serialization.Lifecycle;
-import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
-import org.spongepowered.asm.mixin.gen.Accessor;
-
-@Mixin(value = LevelSettings.class, priority = 502)
-public interface ILevelSettingsMixin {
-
-    @Mutable @Accessor void setLevelName(String newLevelName);
-
-    @Mutable @Accessor void setHardcore(boolean newHardcore);
-
-    @Mutable @Accessor void setAllowCommands(boolean newAllowCommands);
-
-    @Mutable @Accessor void setGameRules(GameRules newGameRules);
-
-    @Mutable @Accessor(remap = false) void setLifecycle(Lifecycle newLifecycle);
-
-    @Mutable @Accessor void setDataConfiguration(WorldDataConfiguration newDataConfiguration);
-
+// 2026-12-19 26.1 起 LevelSettings 是不可变记录，旧字段 accessor 目标已不存在，保留空类防止旧引用断链
+public class ILevelSettingsMixin {
 }

@@ -14,14 +14,13 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.StemBlock;
-import net.minecraft.world.level.block.StemGrownBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -73,7 +72,7 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
    public CompoundTag save(CompoundTag compound) {
       super.save(compound);
       compound.putInt("JobChestMode", chestMode);
-      if (!holding.isEmpty()) { compound.put("JobHolding", holdStackNbt.save(ing)); }
+      if (!holding.isEmpty()) { compound.put("JobHolding", StackNbt.save(holding)); }
       // New from Unofficial (BetaZavr)
       compound.putInt("Range", range);
       return compound;
@@ -131,8 +130,8 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
             BlockPos pos = ite.next();
             BlockState state = npc.level().getBlockState(pos);
             Block b = state.getBlock();
-            if ((b instanceof CropBlock && ((CropBlock)b).isMaxAge(state) || b instanceof StemGrownBlock) &&
-                    b.getLootTable() != BuiltInLootTables.EMPTY) { ripe = pos; }
+            if ((b instanceof CropBlock && ((CropBlock)b).isMaxAge(state) || isStemFruit(b)) &&
+                    b.getLootTable().isPresent()) { ripe = pos; }
             else { ite.remove(); }
          }
          npc.ais.returnToStart = ripe == null;
@@ -250,9 +249,11 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
             BlockState state = npc.level().getBlockState(pos);
             Block b = state.getBlock();
             if (b instanceof CropBlock crop && crop.isMaxAge(state)) {
-               Item item = crop.getCloneItemStack(npc.level(), pos, state).getItem();
+               Item item = state.getCloneItemStack(npc.level(), pos, false).getItem();
                Builder builder = (new Builder((ServerLevel)npc.level())).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos)).withParameter(LootContextParams.TOOL, npc.getMainHandItem()).withParameter(LootContextParams.BLOCK_STATE, state).withOptionalParameter(LootContextParams.BLOCK_ENTITY, npc.level().getBlockEntity(pos));
-               LootTable loottable = Objects.requireNonNull(npc.level().getServer()).getLootData().getLootTable(b.getLootTable());
+               LootTable loottable = b.getLootTable()
+                       .map(key -> Objects.requireNonNull(npc.level().getServer()).reloadableRegistries().getLootTable(key))
+                       .orElse(LootTable.EMPTY);
                List<ItemStack> l = loottable.getRandomItems(builder.create(LootContextParamSets.BLOCK));
                npc.level().setBlock(pos, crop.getStateForAge(0), 2);
                if (l.isEmpty()) { holding = ItemStack.EMPTY; }
@@ -264,7 +265,7 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
                }
                holding.setCount(1);
             }
-            if (b instanceof StemGrownBlock) {
+            if (isStemFruit(b)) {
                b = npc.level().getBlockState(pos).getBlock();
                npc.level().removeBlock(pos, false);
                holding = new ItemStack(b);
@@ -272,6 +273,11 @@ public class JobFarmer extends JobInterface implements MassBlockController.IMass
             setHolding(holding);
          }
       }
+   }
+
+   private static boolean isStemFruit(Block block) {
+      // 26.1 移除 StemGrownBlock 这里只识别原版南瓜和西瓜
+      return block == Blocks.PUMPKIN || block == Blocks.MELON;
    }
 
    // New from Unofficial (BetaZavr)
