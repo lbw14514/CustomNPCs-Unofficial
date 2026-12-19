@@ -1,13 +1,7 @@
 package noppes.npcs.fluids;
 
-import com.mojang.blaze3d.shaders.FogShape;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.Camera;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidType;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
@@ -15,7 +9,6 @@ import noppes.npcs.api.wrapper.NBTWrapper;
 import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
-import java.util.function.Consumer;
 
 public class CustomFluidType extends FluidType implements ICustomElement {
 
@@ -69,32 +62,6 @@ public class CustomFluidType extends FluidType implements ICustomElement {
     @Override
     public boolean showInCreative() { return !nbtData.contains("ShowInCreative") || nbtData.getBooleanOr("ShowInCreative", false); }
 
-    @Override
-    public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
-        consumer.accept(new IClientFluidTypeExtensions() {
-            @Override
-            public Identifier getStillTexture() { return stillTexture; }
 
-            @Override
-            public Identifier getFlowingTexture() { return flowingTexture; }
-
-            @Override
-            public @Nonnull Identifier getOverlayTexture() { return overlayTexture; }
-
-            @Override
-            public int getTintColor() { return tintColor; }
-
-            @Override
-            public @Nonnull Vector3f modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector3f fluidFogColor) {
-                return fogColor;
-            }
-
-            @Override
-            public void modifyFogRender(Camera camera, FogRenderer.FogMode mode, float renderDistance, float partialTick,
-                                        float nearDistance, float farDistance, FogShape shape) {
-                RenderSystem.setShaderFogStart(1f);
-                RenderSystem.setShaderFogEnd(6f); // distance when the fog starts
-            }
-        });
-    }
+    // 2026-12-19 26.1 FluidType.initializeClient 已移除 客户端扩展改走 RegisterClientExtensionsEvent 尚未接入
 }
