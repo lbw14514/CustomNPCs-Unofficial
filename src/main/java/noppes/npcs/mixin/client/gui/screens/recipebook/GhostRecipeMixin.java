@@ -1,39 +1,6 @@
 package noppes.npcs.mixin.client.gui.screens.recipebook;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.recipebook.GhostRecipe;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
-import noppes.npcs.controllers.data.RecipeCarpentry;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.List;
-
-@Mixin(value = GhostRecipe.class, priority = 498)
+// 2026-12-19 原 GhostRecipe 材料幽灵图标注入适配自定义配方；26.1 配方书改 RecipeDisplayEntry 暂停用
+// 暂不挂 @Mixin 保留同名空类占位 避免指向已变化的目标方法或字段
 public class GhostRecipeMixin {
-
-    @Shadow private Recipe<?> recipe;
-    @Final @Shadow private List<GhostRecipe.GhostIngredient> ingredients;
-
-    @Inject(at = {@At("TAIL")}, method = {"render"})
-    public void render(GuiGraphicsExtractor graphics, Minecraft mc, int leftPos, int topPos, boolean hasRedMark, float partialTicks, CallbackInfo ci) {
-        if (recipe instanceof RecipeCarpentry) {
-            for(int i = 1; i < ingredients.size(); ++i) {
-                GhostRecipe.GhostIngredient ingredient = ingredients.get(i);
-                ItemStack itemstack = ingredient.getItem();
-                if (!itemstack.isEmpty()) {
-                    graphics.itemDecorations(mc.font, itemstack,
-                            ingredient.getX() + leftPos, ingredient.getY() + topPos,
-                            String.valueOf(itemstack.getCount()));
-                }
-            }
-        }
-    }
-
 }
