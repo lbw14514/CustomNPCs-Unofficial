@@ -93,6 +93,7 @@ public class QuestController implements IQuestHandler {
             }
          }
       }
+      LogWriter.info("Loaded " + categories.size() + " quest categories and " + quests.size() + " quests");
       CustomNpcs.debugData.end(null);
    }
 

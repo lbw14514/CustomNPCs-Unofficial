@@ -51,7 +51,7 @@ public class DialogController implements IDialogHandler {
          else { saveSettings(); }
       } catch (Exception e) { LogWriter.except(e); }
       YDEController.getInstance().onDialogsLoaded();
-      LogWriter.info("Done loading Dialogs");
+      LogWriter.info("Done loading Dialogs: " + categories.size() + " categories, " + dialogs.size() + " dialogs");
       CustomNpcs.debugData.end(null);
    }
 
