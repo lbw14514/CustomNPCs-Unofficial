@@ -27,7 +27,7 @@ import noppes.npcs.controllers.data.DialogOption;
 import noppes.npcs.controllers.data.Quest;
 import noppes.npcs.entity.EntityDialogNpc;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.SPacketDialogSelected;
 import noppes.npcs.packets.server.SPacketQuestCompletionCheckAll;
@@ -231,7 +231,7 @@ public class GuiDialogModern
 
     public void grabMouse(boolean grab) {
         if (grab && !isGrabbed) {
-            IMouseHandlerMixin mouse = (IMouseHandlerMixin) minecraft.mouseHandler;
+            MouseCompat mouse = MouseCompat.of(minecraft.mouseHandler);
             mouse.setGrabbed(false);
             mouse.setX(0.0D);
             mouse.setY(0.0D);

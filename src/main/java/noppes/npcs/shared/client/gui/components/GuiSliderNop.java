@@ -17,7 +17,7 @@ import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.listeners.IComponentGui;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import noppes.npcs.shared.client.gui.listeners.ISliderListener;
@@ -123,7 +123,7 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       GuiButtonNop.renderString(graphics, getMessage(), getX(), getY(), getX() + getWidth(), getY() + getHeight(),
               getFGColor() | Mth.ceil(alpha * 255.0F) << 24, showShadow, EnumAlignText.CENTER, false, customFont);
       if (isHovered && !hoverText.isEmpty() && listener != null) { listener.setHoverText(hoverText); }
-      if (!isHovered && isDrag && ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() != 0) { isDrag = false; }
+      if (!isHovered && isDrag && MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) != 0) { isDrag = false; }
    }
 
    @Override

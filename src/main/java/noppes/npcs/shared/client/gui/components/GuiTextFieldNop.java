@@ -18,7 +18,7 @@ import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
-import noppes.npcs.mixin.client.gui.components.IEditBoxMixin;
+import noppes.npcs.client.util.EditBoxCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.listeners.IComponentGui;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
@@ -246,19 +246,19 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       if (isFocused() && activeTextfield != this) { setFocused(false); }
       setTextColor(getTextColor());
 
-      boolean bordered = ((IEditBoxMixin) this).getBordered();
-      boolean isEditable = ((IEditBoxMixin) this).getIsEditable();
-      int cursorPos = ((IEditBoxMixin) this).getCursorPos();
-      int textColor = ((IEditBoxMixin) this).getTextColor();
-      int textColorUneditable = ((IEditBoxMixin) this).getTextColorUneditable();
-      int displayPos = ((IEditBoxMixin) this).getDisplayPos();
-      int highlightPos = ((IEditBoxMixin) this).getHighlightPos();
-      int frame = ((IEditBoxMixin) this).getFrame();
+      boolean bordered = EditBoxCompat.getBordered(this);
+      boolean isEditable = EditBoxCompat.getIsEditable(this);
+      int cursorPos = EditBoxCompat.getCursorPos(this);
+      int textColor = EditBoxCompat.getTextColor(this);
+      int textColorUneditable = EditBoxCompat.getTextColorUneditable(this);
+      int displayPos = EditBoxCompat.getDisplayPos(this);
+      int highlightPos = EditBoxCompat.getHighlightPos(this);
+      int frame = EditBoxCompat.getFrame(this);
       int alpha = 0xFF000000;
-      Font font = ((IEditBoxMixin) this).getFont();
-      BiFunction<String, Integer, FormattedCharSequence> formatter = ((IEditBoxMixin) this).getFormatter();
-      Component hint = ((IEditBoxMixin) this).getHint();
-      String suggestion = ((IEditBoxMixin) this).getSuggestion();
+      Font font = EditBoxCompat.getFont(this);
+      BiFunction<String, Integer, FormattedCharSequence> formatter = EditBoxCompat.getFormatter(this);
+      Component hint = EditBoxCompat.getHint(this);
+      String suggestion = EditBoxCompat.getSuggestion(this);
       String value = getValue();
       int color;
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
@@ -301,7 +301,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
             j1 = l + font.width(seq) + 1;
          }
       }
-      boolean isMaxEndPos = cursorPos < getValue().length() || value.length() >= ((IEditBoxMixin) this).invokeGetMaxLength();
+      boolean isMaxEndPos = cursorPos < getValue().length() || value.length() >= EditBoxCompat.invokeGetMaxLength(this);
       int k1 = j1;
       if (!flag) { k1 = j > 0 ? l + width : l; }
       else if (isMaxEndPos) {
@@ -374,8 +374,8 @@ if (visible && isHovered && listener != null) {
       String value = getValue();
       int size = value.length();
       int highlightPos = Mth.clamp(pos, 0, size);
-      int displayPos = ((IEditBoxMixin) this).getDisplayPos();
-      Font font = ((IEditBoxMixin) this).getFont();
+      int displayPos = EditBoxCompat.getDisplayPos(this);
+      Font font = EditBoxCompat.getFont(this);
       if (customFont != null || font != null) {
          if (displayPos > size) { displayPos = size; }
          int j = getInnerWidth();
@@ -388,16 +388,16 @@ if (visible && isHovered && listener != null) {
          }
          if (highlightPos > k) { displayPos += highlightPos - k; }
          else if (highlightPos <= displayPos) { displayPos -= displayPos - highlightPos; }
-         ((IEditBoxMixin) this).setDisplayPos(Mth.clamp(displayPos, 0, size));
+         EditBoxCompat.setDisplayPos(this, Mth.clamp(displayPos, 0, size));
       }
-      ((IEditBoxMixin) this).setHighLPos(highlightPos);
+      EditBoxCompat.setHighLPos(this, highlightPos);
    }
 
    public void onClick(double mouseX, double mouseY) {
       int i = Mth.floor(mouseX) - getX();
-      if (((IEditBoxMixin) this).getBordered()) { i -= (customFont != null ? 2 : 4); }
-      Font font = ((IEditBoxMixin) this).getFont();
-      int displayPos = ((IEditBoxMixin) this).getDisplayPos();
+      if (EditBoxCompat.getBordered(this)) { i -= (customFont != null ? 2 : 4); }
+      Font font = EditBoxCompat.getFont(this);
+      int displayPos = EditBoxCompat.getDisplayPos(this);
       String value = getValue();
       String s = customFont != null ? customFont.getFont().plainSubstrByWidth(value.substring(displayPos), getInnerWidth()) :
               font.plainSubstrByWidth(value.substring(displayPos), getInnerWidth());
@@ -415,7 +415,7 @@ if (visible && isHovered && listener != null) {
    public int getScreenX(int pos) {
       String value = getValue();
       return pos > value.length() ? getX() : getX() + (customFont != null ? customFont.width(value.substring(0, pos)) :
-              ((IEditBoxMixin) this).getFont().width(value.substring(0, pos)));
+              EditBoxCompat.getFont(this).width(value.substring(0, pos)));
    }
 
    public GuiTextFieldNop setMinMaxDefault(double minValue, double maxValue, double defaultValue) {

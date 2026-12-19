@@ -39,7 +39,7 @@ import noppes.npcs.controllers.PlayerSkinController;
 import noppes.npcs.controllers.data.*;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.SPacketDialogSelected;
 import noppes.npcs.packets.server.SPacketSyncUpdate;
@@ -640,7 +640,7 @@ public class GuiDialogInteract
                     !options.get(selected).isEnable) { selected--; }
          } // > max
       }
-      boolean lbm = ((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() == 0;
+      boolean lbm = MouseCompat.activeButton(minecraft.mouseHandler) == 0;
       if (lbm) {
          if (scrollD != null && scrollD[7] > -1) {
             double offsetLine = (scrollD[7] - mouseY) / scrollD[6];

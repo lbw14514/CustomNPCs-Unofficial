@@ -12,7 +12,7 @@ import noppes.npcs.api.gui.ICustomGuiComponent;
 import noppes.npcs.api.gui.IItemSlot;
 import noppes.npcs.api.wrapper.gui.CustomGuiTexturedRectWrapper;
 import noppes.npcs.api.wrapper.gui.GuiComponentsScrollableWrapper;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.components.custom.CustomGuiTexturedRect;
 import noppes.npcs.shared.client.gui.listeners.PostRenderable;
 import noppes.npcs.util.ValueUtil;
@@ -59,7 +59,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       if (canScroll()) {
          scrollbar.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          if (isScrolling) {
-            if (((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0) {
+            if (MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0) {
                scrollPercentage = ValueUtil.correctInt((mouseY - 7) * 100 / scrollMaxHeight, 0, 100);
             }
             else { isScrolling = false; }

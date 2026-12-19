@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.api.client.IClientMouse;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class WrapperMouse implements IClientMouse {
@@ -26,6 +26,6 @@ public class WrapperMouse implements IClientMouse {
     public boolean isRightPressed() { return minecraft.mouseHandler.isRightPressed(); }
 
     @Override
-    public boolean isPressed(int buttonId) { return ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == buttonId; }
+    public boolean isPressed(int buttonId) { return MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == buttonId; }
 
 }

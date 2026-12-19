@@ -11,7 +11,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import noppes.npcs.mixin.client.resources.ISkinManagerMixin;
 import noppes.npcs.shared.SharedReferences;
 
 public class ResourceDownloader {
@@ -43,7 +42,7 @@ public class ResourceDownloader {
    }
 
    public static File getUrlFile(String url, boolean fixSkin) {
-      return new File(((ISkinManagerMixin) Minecraft.getInstance().getSkinManager()).getSkinsDirectory(), "" + (url + fixSkin).hashCode());
+      return new File(Minecraft.getInstance().gameDirectory, "assets/skins/" + (url + fixSkin).hashCode());
    }
 
    public static boolean contains(Identifier location) {

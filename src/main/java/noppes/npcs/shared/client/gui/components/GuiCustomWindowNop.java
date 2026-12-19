@@ -21,7 +21,7 @@ import noppes.npcs.client.ClientProxy;
 import noppes.npcs.client.controllers.YDEController;
 import noppes.npcs.client.gui.GuiBoundarySetting;
 import noppes.npcs.client.gui.util.GuiTooltipUtils;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.listeners.*;
 import noppes.npcs.shared.client.gui.util.EnumAlignText;
@@ -248,7 +248,7 @@ public class GuiCustomWindowNop extends GuiBasic
                 }
             }
             if (!isLock && mouseMovedPos[0] > 0.0d && mouseMovedPos[1] > 0.0d) {
-                if (((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0) {
+                if (MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0) {
                     x = (int) (mouseX - mouseMovedPos[0]);
                     y = (int) (mouseY - mouseMovedPos[1]);
                     if (Math.abs(x) > 0 || Math.abs(y) > 0) {

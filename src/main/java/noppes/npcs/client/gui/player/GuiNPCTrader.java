@@ -36,7 +36,7 @@ import noppes.npcs.client.renderer.obj.ParameterizedModel;
 import noppes.npcs.containers.ContainerNPCTrader;
 import noppes.npcs.controllers.MarcetController;
 import noppes.npcs.controllers.data.*;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.*;
 import noppes.npcs.shared.client.gui.GuiBasic;
@@ -753,7 +753,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
 
    @Override
    public boolean mouseDragged(double x, double y, int mouseButton, double dx, double dy) {
-      if (((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0) {
+      if (MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0) {
          if (isScrolled) {
             double yPos = ValueUtil.correctDouble(y, 20.0d, imageHeight - 71.0d) - 20.0d;
             scrollY = ValueUtil.correctInt((int) (yPos / (imageHeight - 91.0d) * -scrollMaxY), -scrollMaxY, 0);
@@ -1079,7 +1079,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
             }
             catch (Exception ignored) { }
             if (isHovered && !listener.hasSubGui()) {
-               return ((IMouseHandlerMixin) mc.mouseHandler).getActiveButton() == 0 ? 2 : 1;
+               return MouseCompat.activeButton(mc.mouseHandler) == 0 ? 2 : 1;
             }
          }
          return 0;
@@ -1124,7 +1124,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          if (!visible) { return; }
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          int state = 0;
-         boolean lbm = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+         boolean lbm = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
          if (isHoveredOrFocused() && !listener.hasSubGui()) { state = (lbm ? 2 : 1) * height; }
          else if (active) { state = height; }
          graphics.blit(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), (float)(txrX), (float)(txrY + state), width, height, 256, 256);
@@ -1169,7 +1169,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
          hoverR = !hoverL && mouseX >= getX() + width - 19 && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
-         boolean lmb = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+         boolean lmb = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
          int stateL = !active ? 40 : hoverL ? (display.length > 1 ? lmb ? 40 : 20 : 0) : 0;
          int stateR = !active ? 40 : hoverR ? (display.length > 1 ? lmb ? 40 : 20 : 0) : 0;
          int state = !active ? 40 : isHovered && display.length > 1 ? 20 : 0;

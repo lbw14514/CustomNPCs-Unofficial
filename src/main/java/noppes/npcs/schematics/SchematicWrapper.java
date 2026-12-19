@@ -33,7 +33,6 @@ import noppes.npcs.controllers.SchematicController;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.items.ItemBuilder;
 import noppes.npcs.items.ItemPlacer;
-import noppes.npcs.mixin.world.entity.decoration.IHangingEntityMixin;
 import noppes.npcs.util.BuilderData;
 import noppes.npcs.util.ValueUtil;
 import org.apache.commons.lang3.Validate;
@@ -136,7 +135,7 @@ public class SchematicWrapper {
       Validate.notNull(direction);
       Validate.isTrue(direction.getAxis().isHorizontal());
       // 26.1 的 HangingEntity.setDirection 自己会重算朝向、旋转与包围盒，不再需要旧版按 getWidth/getHeight 手算
-      ((IHangingEntityMixin) parent).setDirection(direction);
+      noppes.npcs.util.HangingEntityCompat.setDirection(parent, direction);
    }
 
    protected final TreeMap<Integer, HashMap<ChunkPos, CompoundTag>> tileEntities = new TreeMap<>();

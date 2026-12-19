@@ -7,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
-import noppes.npcs.mixin.world.item.trading.IMerchantOfferMixin;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -63,9 +62,9 @@ public class MerchantAddContainer implements Container {
 
     public void updateItems() {
         if (activeOffer != null) {
-            ((IMerchantOfferMixin) activeOffer).setBaseCostA(itemStacks.get(0));
-            ((IMerchantOfferMixin) activeOffer).setCostB(itemStacks.get(1));
-            ((IMerchantOfferMixin) activeOffer).setResult(itemStacks.get(2));
+            noppes.npcs.util.MerchantOfferCompat.setBaseCostA(activeOffer, itemStacks.get(0));
+            noppes.npcs.util.MerchantOfferCompat.setCostB(activeOffer, itemStacks.get(1));
+            noppes.npcs.util.MerchantOfferCompat.setResult(activeOffer, itemStacks.get(2));
         }
     }
 

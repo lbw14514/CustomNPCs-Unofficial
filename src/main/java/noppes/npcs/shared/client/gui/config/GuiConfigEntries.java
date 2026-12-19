@@ -21,7 +21,7 @@ import noppes.npcs.client.ClientProxy;
 import noppes.npcs.client.gui.select.SubGuiColorSelector;
 import noppes.npcs.client.gui.config.CustomNpcsConfigGui;
 import noppes.npcs.config.ConfigElement;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.components.*;
 import noppes.npcs.shared.client.gui.listeners.IComponentGui;
@@ -400,7 +400,7 @@ public class GuiConfigEntries extends GuiBasic
                 if (scrollHeight < height - 2) {
                     mouseY -= guiTop;
                     if (isScrolling) {
-                        isScrolling = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+                        isScrolling = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
                         if (isScrolling) {
                             int moved = (int) ((float) mouseY / (float) height * (float) -listSize);
                             if (lastY != moved) { moveY(moved - lastY); }

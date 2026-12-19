@@ -29,7 +29,7 @@ import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.util.EnumAlignText;
 import noppes.npcs.shared.client.gui.util.ResourceData;
@@ -232,7 +232,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       if (scrollHeight < height - 2) {
          mouseY -= y;
          if (isScrolling) {
-            isScrolling = ((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() == 0;
+            isScrolling = MouseCompat.activeButton(minecraft.mouseHandler) == 0;
             if (isScrolling) {
                scrollY = ValueUtil.correctInt((mouseY - 2) * listHeight / (height - 2) - scrollHeight, 0, maxScrollY);
             }

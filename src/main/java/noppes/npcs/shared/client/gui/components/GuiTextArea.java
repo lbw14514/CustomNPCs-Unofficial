@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import noppes.npcs.shared.client.gui.util.AreaUndoData;
@@ -112,7 +112,7 @@ public class GuiTextArea
       container.visibleLines = height / container.lineHeight;
       int startBracket;
       if (clicked) {
-         clicked = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+         clicked = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
          startBracket = getSelectionPos(mouseX, mouseY);
          if (startBracket != cursorPosition) {
             if (doubleClicked) {
@@ -124,7 +124,7 @@ public class GuiTextArea
       }
       else if (doubleClicked) { doubleClicked = false; }
       if (clickScrolling) {
-         clickScrolling = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+         clickScrolling = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
          startBracket = container.linesCount - container.visibleLines;
          scrolledLine = Math.min(Math.max((int)(1.0F * (float)startBracket * (float)(mouseY - getY()) / (float)height), 0), startBracket);
       }

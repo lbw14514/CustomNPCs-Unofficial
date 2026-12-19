@@ -98,7 +98,8 @@ public class EntityCustomNpc extends EntityNPCFlying {
             if (baseSize.height() != height) {
                baseSize = EntityDimensions.scalable(baseSize.width(), height);
             }
-            return super.getDimensions(pos);
+            // 2026-12-19 getDefaultDimensions 里调 super.getDimensions 会虚派发回本方法无限递归 直接返回已经算好的 baseSize
+            return baseSize;
          } else {
             EntityDimensions size = entity.getDimensions(pos);
             if (entity instanceof EntityNPCInterface) {

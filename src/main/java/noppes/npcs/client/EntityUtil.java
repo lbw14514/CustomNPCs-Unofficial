@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.mixin.world.entity.IEntityMixin;
-import noppes.npcs.mixin.world.entity.ILivingEntityMixin;
+import noppes.npcs.util.LivingEntityCompat;
 import noppes.npcs.mixin.world.entity.IWalkAnimationStateMixin;
 import noppes.npcs.shared.common.util.LogWriter;
 
@@ -33,7 +33,7 @@ public class EntityUtil {
       entity.xxa = copied.xxa;
       entity.setOnGround(copied.onGround());
       entity.fallDistance = copied.fallDistance;
-      entity.setJumping(((ILivingEntityMixin) copied).getJumping());
+      entity.setJumping(LivingEntityCompat.getJumping(copied));
       List<DataItem<Object>> copiedData = ((ISynchedEntityData) copied.getEntityData()).cnpcs$getAll();
       List<DataItem<Object>> data = ((ISynchedEntityData) entity.getEntityData()).cnpcs$getAll();
 
@@ -59,12 +59,12 @@ public class EntityUtil {
       entity.yHeadRotO = copied.yHeadRotO;
       entity.yBodyRot = copied.yBodyRot;
       entity.yBodyRotO = copied.yBodyRotO;
-      ((ILivingEntityMixin) entity).setUseItemRemaining(copied.getUseItemRemainingTicks());
+      LivingEntityCompat.setUseItemRemaining(entity, copied.getUseItemRemainingTicks());
       ((IWalkAnimationStateMixin) entity.walkAnimation).setSpeedOld(copied.walkAnimation.position());
-      ((ILivingEntityMixin) entity).setAnimStep(((ILivingEntityMixin) copied).getAnimStep());
-      ((ILivingEntityMixin) entity).setAnimStepO(((ILivingEntityMixin) copied).getAnimStepO());
-      ((ILivingEntityMixin) entity).setSwimAmount(((ILivingEntityMixin) copied).getSwimAmount());
-      ((ILivingEntityMixin) entity).setSwimAmountO(((ILivingEntityMixin) copied).getSwimAmountO());
+      LivingEntityCompat.setAnimStep(entity, LivingEntityCompat.getAnimStep(copied));
+      LivingEntityCompat.setAnimStepO(entity, LivingEntityCompat.getAnimStepO(copied));
+      LivingEntityCompat.setSwimAmount(entity, LivingEntityCompat.getSwimAmount(copied));
+      LivingEntityCompat.setSwimAmountO(entity, LivingEntityCompat.getSwimAmountO(copied));
       entity.swinging = copied.swinging;
       entity.swingTime = copied.swingTime;
       entity.walkAnimation.setSpeed(copied.walkAnimation.speed());

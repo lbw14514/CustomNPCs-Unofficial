@@ -21,7 +21,7 @@ import noppes.npcs.client.controllers.YDEController;
 import noppes.npcs.client.gui.yellow_de.GuiYellowDialogEditor;
 import noppes.npcs.client.gui.yellow_de.data.UtilYDE;
 import noppes.npcs.controllers.data.Availability;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.GuiBasic;
 import noppes.npcs.shared.client.gui.listeners.IComponentGui;
 import noppes.npcs.shared.client.gui.listeners.ICustomScrollListener;
@@ -192,8 +192,8 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.popMatrix();
 
             // scrolling pos
-            if (maxScrollX != 0 && isScrollingX && ((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() != 0) { isScrollingX = false; }
-            if (maxScrollY != 0 && isScrollingY && ((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() != 0) { isScrollingY = false; }
+            if (maxScrollX != 0 && isScrollingX && MouseCompat.activeButton(minecraft.mouseHandler) != 0) { isScrollingX = false; }
+            if (maxScrollY != 0 && isScrollingY && MouseCompat.activeButton(minecraft.mouseHandler) != 0) { isScrollingY = false; }
             if (!hoverText.isEmpty()) {
                 listener.setHoverText(hoverText);
                 hoverText.clear();

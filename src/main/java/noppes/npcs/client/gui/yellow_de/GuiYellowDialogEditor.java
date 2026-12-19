@@ -43,7 +43,7 @@ import noppes.npcs.controllers.data.Availability;
 import noppes.npcs.controllers.data.Dialog;
 import noppes.npcs.controllers.data.DialogCategory;
 import noppes.npcs.controllers.data.DialogOption;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.*;
 import noppes.npcs.shared.client.gui.GuiBasic;
@@ -389,7 +389,7 @@ public class GuiYellowDialogEditor extends GuiBasic
             matrixStack.popMatrix();
         }
         if (selectLink != null) {
-            if (((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() == 0) {
+            if (MouseCompat.activeButton(minecraft.mouseHandler) == 0) {
                 matrixStack.pushMatrix();
 
                 matrixStack.popMatrix();
@@ -613,7 +613,7 @@ public class GuiYellowDialogEditor extends GuiBasic
         }
         // LMB select
         if (lmbIsSelect) {
-            if (((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() != 0) {
+            if (MouseCompat.activeButton(minecraft.mouseHandler) != 0) {
                 lmbIsSelect = false;
                 List<YDEWindowNop> tempSelect = getAreaSelect(pos[0], pos[1], lmbSelect[0], lmbSelect[1]);
                 if (!tempSelect.isEmpty()) {

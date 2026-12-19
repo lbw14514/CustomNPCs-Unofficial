@@ -27,7 +27,7 @@ import noppes.npcs.api.constants.GuiComponentType;
 import noppes.npcs.client.ClientProxy;
 import noppes.npcs.client.gui.player.GuiLog;
 import noppes.npcs.client.gui.util.GuiTooltipUtils;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.listeners.IComponentGui;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import noppes.npcs.shared.client.gui.util.EnumAlignText;
@@ -530,7 +530,7 @@ public class GuiButtonNop extends Button implements IComponentGui {
    }
 
    public int getState() {
-      boolean lbm = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+      boolean lbm = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
       if (texture == null) {
          int i = 1;
          if (!active) { i = 0; }

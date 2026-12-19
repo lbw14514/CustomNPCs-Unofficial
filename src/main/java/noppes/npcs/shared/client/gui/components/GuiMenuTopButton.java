@@ -15,7 +15,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.GuiComponentType;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import noppes.npcs.shared.client.gui.util.EnumAlignText;
 
@@ -98,7 +98,7 @@ public class GuiMenuTopButton extends GuiButtonNop {
 
    @Override
    public int getState() {
-      boolean lbm = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+      boolean lbm = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
       if (texture == null) {
          return isFocused() ? 0 : (isHovered && active ? 2 : 1);
       }

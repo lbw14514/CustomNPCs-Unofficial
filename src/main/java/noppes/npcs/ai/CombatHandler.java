@@ -11,7 +11,7 @@ import net.minecraft.world.item.ShieldItem;
 import noppes.npcs.NoppesUtilServer;
 import noppes.npcs.ability.AbstractAbility;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.world.entity.ILivingEntityMixin;
+import noppes.npcs.util.LivingEntityCompat;
 import noppes.npcs.util.Util;
 
 public class CombatHandler {
@@ -160,7 +160,7 @@ public class CombatHandler {
       int maxHurtTime = npc.ais.getMaxHurtResistantTime();
       if (!(entity instanceof LivingEntity)) {
          if (maxHurtTime != 0 && npc.hurtTime > maxHurtTime / 2.0F) {
-            return damage > ((ILivingEntityMixin) npc).getLastHurt();
+            return damage > LivingEntityCompat.getLastHurt(npc);
          }
          return true;
       }

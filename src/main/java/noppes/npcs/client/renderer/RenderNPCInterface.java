@@ -31,7 +31,7 @@ import noppes.npcs.controllers.AuctionController;
 import noppes.npcs.controllers.data.AuctionHouse;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.mojang.blaze3d.vertex.IPoseStackMixin;
+import noppes.npcs.client.util.PoseStackCompat;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.SPacketNpcRarityTitleGet;
 import noppes.npcs.roles.RoleAuctioneer;
@@ -279,12 +279,12 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         if (npc == null || state.hideDeadBody || state.hiddenForPlayer) {
             return;
         }
-        int stackSize = ((IPoseStackMixin) matrixStack).getPoseStack().size();
+        int stackSize = PoseStackCompat.depth(matrixStack);
         try {
             currentNpc = npc;
             super.submit(state, matrixStack, submitNodeCollector, camera);
         } catch (Throwable throwable) {
-            while (((IPoseStackMixin) matrixStack).getPoseStack().size() > stackSize) {
+            while (PoseStackCompat.depth(matrixStack) > stackSize) {
                 matrixStack.popPose();
             }
             LogWriter.except(throwable);

@@ -135,9 +135,8 @@ import noppes.npcs.controllers.data.*;
 import noppes.npcs.entity.data.*;
 import noppes.npcs.items.ItemNpcMovingPath;
 import noppes.npcs.items.ItemSoulstoneFilled;
-import noppes.npcs.mixin.world.entity.ILivingEntityMixin;
+import noppes.npcs.util.LivingEntityCompat;
 import noppes.npcs.mixin.world.entity.IEntityMixin;
-import noppes.npcs.mixin.world.entity.ai.goal.IGoalSelectorMixin;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.client.*;
 import noppes.npcs.packets.server.SPacketNpcInitData;
@@ -403,7 +402,7 @@ public abstract class EntityNPCInterface
          }
          entity.hurt(damageSource, amount); attackEntity = true;
          if (attackEntity) {
-            if (getOwner() instanceof Player && entity instanceof LivingEntity) { ((ILivingEntityMixin) entity).setLastHurtByPlayerTime(100); }
+            if (getOwner() instanceof Player && entity instanceof LivingEntity) { LivingEntityCompat.setLastHurtByPlayerTime((LivingEntity) entity, 100); }
             if (stats.melee.getKnockback() > 0) {
                entity.push(-Mth.sin(getYRot() * 3.1415927F / 180.0F) * (float)stats.melee.getKnockback() * 0.5F,
                        0.1D,
@@ -505,7 +504,7 @@ public abstract class EntityNPCInterface
          }
          else {
             // New from Unofficial (BetaZavr)
-            EntityDataAccessor<Byte> hand_states = ILivingEntityMixin.getHandStates();
+            EntityDataAccessor<Byte> hand_states = LivingEntityCompat.getHandStates();
             ItemStack stack = getMainHandItem();
             // imitation of using items
             if (hand_states != null &&
@@ -777,7 +776,7 @@ public abstract class EntityNPCInterface
          }
       }
       if (isDeadOrDying()) {
-         if (!((ILivingEntityMixin) this).invokeCheckTotemDeathProtection(source)) {
+         if (!LivingEntityCompat.invokeCheckTotemDeathProtection(this, source)) {
             SoundEvent soundevent = getDeathSound();
             if (damageCanBeDone && soundevent != null) { playSound(soundevent, getSoundVolume(), getVoicePitch()); }
             die(source);
@@ -787,8 +786,8 @@ public abstract class EntityNPCInterface
       }
       boolean isDamaged = !isBlockedDamage || amount > 0.0F;
       if (isDamaged) {
-         ((ILivingEntityMixin) this).setLastDamageSource(source);
-         ((ILivingEntityMixin) this).setLastDamageStamp(level().getGameTime());
+         LivingEntityCompat.setLastDamageSource(this, source);
+         LivingEntityCompat.setLastDamageStamp(this, level().getGameTime());
       }
       if (entity1 instanceof ServerPlayer) {
          CriteriaTriggers.PLAYER_HURT_ENTITY.trigger((ServerPlayer)entity1, this, source, f, amount, isBlockedDamage);
@@ -898,8 +897,7 @@ public abstract class EntityNPCInterface
       List<WrappedGoal> list = new ArrayList<>(tasks.getAvailableGoals());
       for (WrappedGoal entityAiTaskEntry : list) { tasks.removeGoal(entityAiTaskEntry); }
       tasks.getAvailableGoals().clear();
-      ((IGoalSelectorMixin) tasks).getLockedFlags().clear();
-      ((IGoalSelectorMixin) tasks).getDisabledFlags().clear();
+      noppes.npcs.util.GoalSelectorCompat.clearLockedAndDisabled(tasks);
    }
 
    private void updateTasks() {

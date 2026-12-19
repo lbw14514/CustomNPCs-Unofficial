@@ -33,7 +33,7 @@ import noppes.npcs.constants.EnumPlayerData;
 import noppes.npcs.containers.ContainerNPCBank;
 import noppes.npcs.controllers.data.Bank;
 import noppes.npcs.controllers.data.PlayerData;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.mixin.client.gui.screens.inventory.IAbstractContainerScreenMixin;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.*;
@@ -789,7 +789,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          if (isCeil) { drawDoor(graphics, listener.menu.ceil == ceil || isHovered); }
          else {
             if (isHovered) {
-               float f = ((IMouseHandlerMixin) mc.mouseHandler).getActiveButton() == 0 ? 0.5f : 0.75f;
+               float f = MouseCompat.activeButton(mc.mouseHandler) == 0 ? 0.5f : 0.75f;
                LegacyRenderCompat.noop(f, f, f, alpha);
             }
             graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(txrX), (float)(txrY), txrW, txrH, 256, 256);

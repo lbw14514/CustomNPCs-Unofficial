@@ -12,7 +12,7 @@ import noppes.npcs.api.handler.data.IKeySetting;
 import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.client.ClientProxy;
 import noppes.npcs.controllers.KeyController;
-import noppes.npcs.mixin.client.IKeyMappingMixin;
+import noppes.npcs.client.util.KeyMappingCompat;
 
 public class KeyConfig implements IKeySetting {
 
@@ -64,22 +64,22 @@ public class KeyConfig implements IKeySetting {
             catch (Exception ignored) { }
         }
         if (parent != null) {
-            String oldName = ((IKeyMappingMixin) parent).getName();
-            InputConstants.Key oldKey = ((IKeyMappingMixin) parent).getKey();
+            String oldName = KeyMappingCompat.getName(parent);
+            InputConstants.Key oldKey = KeyMappingCompat.getKey(parent);
             if (oldKey.getValue() != keyId) {
                 ClientProxy.removeKeyFromMAP(parent);
                 InputConstants.Key key = InputConstants.Type.KEYSYM.getOrCreate(keyId);
-                ((IKeyMappingMixin) parent).setKey(key);
-                ((IKeyMappingMixin) parent).setDefaultKey(key);
+                KeyMappingCompat.setKey(parent, key);
+                KeyMappingCompat.setDefaultKey(parent, key);
             }
-            ((IKeyMappingMixin) parent).setName(name);
-            ((IKeyMappingMixin) parent).setCategory(category);
+            KeyMappingCompat.setName(parent, name);
+            KeyMappingCompat.setCategory(parent, category);
             if (!oldName.equals(name)) {
-                IKeyMappingMixin.getAll().remove(oldName);
+                KeyMappingCompat.getAll().remove(oldName);
                 ClientProxy.addKeyToAll(name, parent);
             }
             ClientProxy.tryAddKeyToMap(parent);
-            IKeyMappingMixin.getCategories().add(category);
+            KeyMappingCompat.getCategories().add(category);
         }
         return parent;
     }

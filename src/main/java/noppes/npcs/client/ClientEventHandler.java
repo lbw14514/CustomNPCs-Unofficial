@@ -134,7 +134,6 @@ import noppes.npcs.items.ItemNpcMovingPath;
 import noppes.npcs.mixin.client.ICameraMixin;
 import noppes.npcs.mixin.client.gui.screens.inventory.IAbstractContainerScreenMixin;
 import noppes.npcs.mixin.client.renderer.ICubeMapMixin;
-import noppes.npcs.mixin.world.level.pathfinder.IPathMixin;
 import noppes.npcs.packets.Packets;
 import noppes.npcs.packets.server.*;
 import noppes.npcs.schematics.Schematic;

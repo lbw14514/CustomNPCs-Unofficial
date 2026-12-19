@@ -37,7 +37,7 @@ import noppes.npcs.client.layer.LayerParts;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.mojang.blaze3d.vertex.IPoseStackMixin;
+import noppes.npcs.client.util.PoseStackCompat;
 import noppes.npcs.shared.common.util.LogWriter;
 
 import javax.annotation.Nullable;
@@ -144,7 +144,7 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 		if (npcIn == null || state.hideDeadBody || state.hiddenForPlayer) {
 			return;
 		}
-		int stackSize = ((IPoseStackMixin) poseStack).getPoseStack().size();
+		int stackSize = PoseStackCompat.depth(poseStack);
 		try {
 			currentNpc = npcIn;
 			poseStack.pushPose();
@@ -159,7 +159,7 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 			poseStack.popPose();
 			submitNameDisplay(state, poseStack, submitNodeCollector, camera);
 		} catch (Throwable throwable) {
-			while (((IPoseStackMixin) poseStack).getPoseStack().size() > stackSize) {
+			while (PoseStackCompat.depth(poseStack) > stackSize) {
 				poseStack.popPose();
 			}
 			LogWriter.except(throwable);

@@ -8,7 +8,6 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.AnimationKind;
 import noppes.npcs.entity.EntityNPCInterface;
-import noppes.npcs.mixin.world.entity.ai.goal.IGoalSelectorMixin;
 
 import java.util.EnumSet;
 
@@ -39,7 +38,7 @@ public abstract class EntityAICustom extends Goal {
 			throw new IllegalArgumentException("ArrowAttackGoal requires Mob implements RangedAttackMob");
 		}
 		npc = (EntityNPCInterface) npcIn;
-		newGoalRate = ((IGoalSelectorMixin) npc.goalSelector).getNewGoalRate();
+		newGoalRate = 1; // 26.1 IGoalSelectorMixin 停用 旧实现默认每 tick 选目标
 		distance = -1.0d;
 		setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}

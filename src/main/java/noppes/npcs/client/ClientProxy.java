@@ -115,7 +115,7 @@ import noppes.npcs.items.custom.CustomBow;
 import noppes.npcs.items.custom.CustomFishingRod;
 import noppes.npcs.items.custom.CustomShield;
 import noppes.npcs.mixin.client.IClientRecipeBookMixin;
-import noppes.npcs.mixin.client.IKeyMappingMixin;
+import noppes.npcs.client.util.KeyMappingCompat;
 import noppes.npcs.potions.PotionData;
 import noppes.npcs.shared.client.gui.listeners.IGuiInterface;
 import noppes.npcs.shared.client.gui.util.TrueTypeFont;
@@ -148,19 +148,19 @@ public class ClientProxy extends CommonProxy {
 
    public static void removeKeyFromMAP(Object parent) {
       if (parent instanceof KeyMapping keyMapping) {
-         IKeyMappingMixin.getMap().remove(keyMapping);
+         KeyMappingCompat.getMap().remove(keyMapping);
       }
    }
 
    public static void addKeyToAll(String name, Object parent) {
       if (parent instanceof KeyMapping keyMapping) {
-         IKeyMappingMixin.getAll().put(name, keyMapping);
+         KeyMappingCompat.getAll().put(name, keyMapping);
       }
    }
 
    public static void tryAddKeyToMap(Object parent) {
       if (parent instanceof KeyMapping keyMapping) {
-         KeyMappingLookup map = IKeyMappingMixin.getMap();
+         KeyMappingLookup map = KeyMappingCompat.getMap();
          if (!map.getAll(keyMapping.getKey()).contains(keyMapping)) { map.put(keyMapping.getKey(), keyMapping); }
       }
    }

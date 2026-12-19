@@ -16,7 +16,7 @@ import noppes.npcs.api.wrapper.gui.CustomGuiEntityDisplayWrapper;
 import noppes.npcs.client.parts.MpmPart;
 import noppes.npcs.client.parts.MpmPartReader;
 import noppes.npcs.entity.EntityCustomNpc;
-import noppes.npcs.mixin.client.IMouseHandlerMixin;
+import noppes.npcs.client.util.MouseCompat;
 import noppes.npcs.shared.client.gui.GuiModelPart;
 import noppes.npcs.shared.client.gui.components.*;
 import noppes.npcs.shared.client.gui.listeners.ICustomScrollListener;
@@ -114,7 +114,7 @@ public class GuiCreationParts extends GuiCreationScreenInterface implements ICus
         hover = getMouseOver(mouseX, mouseY);
         if (scrollHeight < h - 2) {
             if (isScrolling) {
-                isScrolling = ((IMouseHandlerMixin) Minecraft.getInstance().mouseHandler).getActiveButton() == 0;
+                isScrolling = MouseCompat.activeButton(Minecraft.getInstance().mouseHandler) == 0;
                 if (isScrolling) {
                     scrollY = (mouseY - 5) * listHeight / (height - 2) - scrollHeight;
                     if (scrollY < 0) { scrollY = 0; }

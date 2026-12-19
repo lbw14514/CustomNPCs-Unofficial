@@ -54,7 +54,6 @@ import noppes.npcs.fluids.CustomFluid;
 import noppes.npcs.fluids.CustomFluidType;
 import noppes.npcs.items.ItemNpcBlock;
 import noppes.npcs.items.custom.CustomBottleItem;
-import noppes.npcs.mixin.world.level.block.state.IBlockBehaviourPropertiesMixin;
 import noppes.npcs.shared.common.util.LogWriter;
 import noppes.npcs.util.ModData;
 import noppes.npcs.util.NBTJsonUtil;
@@ -670,7 +669,7 @@ public class CustomBlocks {
       }
       // 2026-12-19 26.1 Properties.lootFrom 已移除 沿用战利品表来源方块选项暂不生效
       if (nbtProperties.contains("lootTable")) {
-         ((IBlockBehaviourPropertiesMixin) properties).setDrops(Identifier.parse(nbtProperties.getStringOr("lootTable", "")));
+         properties.overrideLootTable(Optional.of(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Identifier.parse(nbtProperties.getStringOr("lootTable", "")))));
       }
 
       if (nbtProperties.contains("requiredFeatures")) {
