@@ -605,10 +605,10 @@ public class Quest implements ICompatibilty, IQuest, Predicate<EntityNPCInterfac
             dimension = ResourceKey.create(Registries.DIMENSION, Identifier.parse(compound.getStringOr("CompleterPosDimension", "")));
          }
          if (compound.contains("CompleterPos")) {
-            int[] pos = compound.getIntArray("CompleterPos").orElse(new int[0]);
-            npcPos = new BlockPos(pos[0], pos[1], pos[2]);
+            int[] pos = compound.getIntArray("CompleterPos").orElse(null);
+            if (pos != null && pos.length >= 3) { npcPos = new BlockPos(pos[0], pos[1], pos[2]); }
+            else { npcPos = BlockPos.of(compound.getLongOr("CompleterPos", 0L)); }
          }
-         else if (compound.contains("CompleterPos")) { npcPos = BlockPos.of(compound.getLongOr("CompleterPos", 0L)); }
          try { uuid = noppes.npcs.util.NbtCompat.getUUID(compound, "CompleterUUID"); } catch (Exception ignored) {}
          if (compound.contains("CompleterIsStrict")) { strict = compound.getBooleanOr("CompleterIsStrict", false); }
          if (compound.contains("CompleterNpc")) { spawnData = compound.getCompoundOrEmpty("CompleterNpc"); }
