@@ -1,39 +1,27 @@
 package noppes.npcs.client.particles;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-
-import com.mojang.brigadier.StringReader;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.wrapper.NBTWrapper;
-import org.jetbrains.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
 public class CustomParticleType extends ParticleType<CustomParticleType> implements ParticleOptions, ICustomElement {
 
-    @SuppressWarnings("deprecation")
-    private static final ParticleOptions.Deserializer<CustomParticleType> DESERIALIZER = new ParticleOptions.Deserializer<>() {
-        public @Nonnull CustomParticleType fromCommand(@Nonnull ParticleType<CustomParticleType> p_123846_, @Nonnull StringReader p_123847_) {
-            return (CustomParticleType) p_123846_;
-        }
-
-        public @Nonnull CustomParticleType fromNetwork(@Nonnull ParticleType<CustomParticleType> p_123849_, @Nonnull FriendlyByteBuf buf) {
-            return (CustomParticleType) p_123849_;
-        }
-    };
-    private final Codec<CustomParticleType> codec = Codec.unit(this::getType);
+    // 2026-12-19 26.1 粒子类型改 MapCodec 与 StreamCodec 无参数单例
+    private final MapCodec<CustomParticleType> codec = MapCodec.unit(this);
+    private final StreamCodec<RegistryFriendlyByteBuf, CustomParticleType> streamCodec = StreamCodec.unit(this);
 
     public final @Nonnull CompoundTag nbtData;
 
     public CustomParticleType(boolean overrideLimiter, @Nonnull CompoundTag nbtParticle) {
-        super(overrideLimiter, DESERIALIZER);
+        super(overrideLimiter);
         nbtData = nbtParticle;
     }
 
@@ -41,16 +29,10 @@ public class CustomParticleType extends ParticleType<CustomParticleType> impleme
     public @Nonnull CustomParticleType getType() { return this; }
 
     @Override
-    public @Nonnull Codec<CustomParticleType> codec() { return codec; }
+    public @Nonnull MapCodec<CustomParticleType> codec() { return codec; }
 
     @Override
-    public void writeToNetwork(@Nonnull FriendlyByteBuf buf) {}
-
-    @Override
-    public @Nonnull String writeToString() {
-        @Nullable Identifier location = BuiltInRegistries.PARTICLE_TYPE.getKey(this);
-        return location != null ? location.toString() : "custom_particle";
-    }
+    public @Nonnull StreamCodec<? super RegistryFriendlyByteBuf, CustomParticleType> streamCodec() { return streamCodec; }
 
     @Override
     public String getCustomName() { return nbtData.getStringOr("RegistryName", "").toLowerCase(); }
