@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import net.minecraft.core.Holder;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.resources.Identifier;
@@ -85,17 +87,18 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
 
    @SuppressWarnings("unused")
    public void addPotionEffect(String effect, int duration, int strength, boolean hideParticles) {
-      addPotionEffect(BuiltInRegistries.MOB_EFFECT.getValue(Identifier.parse(effect)), duration, strength, hideParticles);
+      MobEffect mcEffect = BuiltInRegistries.MOB_EFFECT.getValue(Identifier.parse(effect));
+      if (mcEffect != null) { addPotionEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(mcEffect), duration, strength, hideParticles); }
    }
 
    @Override
    public void addPotionEffect(int effect, int duration, int strength, boolean hideParticles) {
-      addPotionEffect(MobEffect.byId(effect), duration, strength, hideParticles);
+      BuiltInRegistries.MOB_EFFECT.get(effect).ifPresent(h -> addPotionEffect(h, duration, strength, hideParticles));
    }
 
-   public void addPotionEffect(MobEffect p, int duration, int strength, boolean hideParticles) {
+   public void addPotionEffect(Holder<MobEffect> p, int duration, int strength, boolean hideParticles) {
       if (p != null) {
-         if (!p.isInstantenous()) { duration *= 20; }
+         if (!p.value().isInstantenous()) { duration *= 20; }
          strength = ValueUtil.correctInt(strength, 0, 255);
          duration = ValueUtil.correctInt(duration, 0, 1000000);
          if (duration == 0) { entity.removeEffect(p); }
@@ -110,7 +113,9 @@ public class EntityLivingBaseWrapper<T extends LivingEntity>
 
    @Override
    public int getPotionEffect(int effect) {
-      MobEffectInstance pf = entity.getEffect(Objects.requireNonNull(MobEffect.byId(effect)));
+      Holder<MobEffect> holder = BuiltInRegistries.MOB_EFFECT.get(effect).orElse(null);
+      if (holder == null) { return -1; }
+      MobEffectInstance pf = entity.getEffect(holder);
       return pf == null ? -1 : pf.getAmplifier();
    }
 

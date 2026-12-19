@@ -1,5 +1,9 @@
 package noppes.npcs.roles;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.minecraft.core.Holder;
+
 import java.util.*;
 
 import net.minecraft.nbt.CompoundTag;
@@ -89,7 +93,7 @@ public class JobHealer extends JobInterface implements IJobHealer {
    public void aiStartExecuting() {
       boolean activated = false;
       for (Integer id : affected.keySet()) {
-         MobEffect potion = MobEffect.byId(id);
+         Holder<MobEffect> potion = BuiltInRegistries.MOB_EFFECT.get(id).orElse(null);
          if (potion == null) { continue; }
          HealerSettings hs = effects.get(id);
          if (!hs.isMassive) {
@@ -148,7 +152,7 @@ public class JobHealer extends JobInterface implements IJobHealer {
 
    @Override
    public IHealerEffect addEffect(int effectId, int range, int speed, int amplifier, int type) {
-      if (MobEffect.byId(effectId) == null) { return null; }
+      if (BuiltInRegistries.MOB_EFFECT.byId(effectId) == null) { return null; }
       if (!effects.containsKey(effectId)) { effects.put(effectId, new HealerSettings(effectId, range, speed, amplifier, (byte) type)); }
       return effects.get(effectId);
    }

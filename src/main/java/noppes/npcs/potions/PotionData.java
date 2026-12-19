@@ -1,5 +1,11 @@
 package noppes.npcs.potions;
 
+import net.minecraft.world.effect.MobEffect;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.minecraft.core.Holder;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -16,6 +22,7 @@ public class PotionData implements ICustomElement {
     public final @Nonnull CompoundTag nbtData;
 
     public final @Nonnull CustomMobEffect EFFECT;
+    public final @Nonnull Holder<MobEffect> EFFECT_HOLDER;
     public final @Nonnull CustomPotion POTION;
     public final @Nonnull CustomPotion LONG;
     public final @Nonnull CustomPotion STRONG;
@@ -24,12 +31,14 @@ public class PotionData implements ICustomElement {
         location = locationIn;
         nbtData = nbtPotionIn;
         EFFECT = new CustomMobEffect(getMobEffectCategory(nbtData), location, nbtData);
+        // 效果实例在注册事件里才进注册表 先建侵入式 Holder 给效果实例引用
+        EFFECT_HOLDER = BuiltInRegistries.MOB_EFFECT.createIntrusiveHolder(EFFECT);
 
         int delay = nbtData.getBooleanOr("IsInstant", false) ? 0 :
                 nbtData.contains("BaseDelay") ? nbtData.getIntOr("BaseDelay", 0) : 200;
-        POTION = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT, ValueUtil.correctInt(delay, 20, Integer.MAX_VALUE), location, nbtData));
-        LONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT, ValueUtil.correctInt(delay * 3, 60, Integer.MAX_VALUE), location, nbtData));
-        STRONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT, ValueUtil.correctInt(delay / 2, 20, Integer.MAX_VALUE), location, nbtData));
+        POTION = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT_HOLDER, ValueUtil.correctInt(delay, 20, Integer.MAX_VALUE), location, nbtData));
+        LONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT_HOLDER, ValueUtil.correctInt(delay * 3, 60, Integer.MAX_VALUE), location, nbtData));
+        STRONG = new CustomPotion(location.getPath(), nbtData, new CustomMobEffectInstance(EFFECT_HOLDER, ValueUtil.correctInt(delay / 2, 20, Integer.MAX_VALUE), location, nbtData));
 
         /*
         // PotionBrewing

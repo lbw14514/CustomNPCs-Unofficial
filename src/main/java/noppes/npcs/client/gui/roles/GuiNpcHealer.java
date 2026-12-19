@@ -78,7 +78,7 @@ public class GuiNpcHealer
       Component j = Component.translatable("gui.type").withStyle(ChatFormatting.GRAY);
       Component u = Component.translatable("script.target").withStyle(ChatFormatting.GRAY);
       for (Component name : potions.keySet()) {
-         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(name));
+         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(name)).map(h -> h.value()).orElse(null);
          int id = BuiltInRegistries.MOB_EFFECT.getId(potion);
          if (!job.effects.containsKey(id)) { // has potion ID
             htsO.put(htsO.size(), getHover(id, potions.get(name).toString()));
@@ -187,7 +187,7 @@ public class GuiNpcHealer
       switch (button.id) {
          case 0: {
             if (displays.containsKey(configured.getNormalSelected())) {
-               MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(configured.getNormalSelected())));
+               MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(configured.getNormalSelected()))).map(h -> h.value()).orElse(null);
                int id = BuiltInRegistries.MOB_EFFECT.getId(potion);
                if (job.effects.containsKey(id)) {
                   setSubGui(new SubGuiNpcJobHealerSettings(job.effects.get(id)));
@@ -199,7 +199,7 @@ public class GuiNpcHealer
          case 11: {
             if (potions.containsKey(options.getNormalSelected())) {
                GuiTextFieldNop.unfocus();
-               MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(options.getNormalSelected()));
+               MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(options.getNormalSelected())).map(h -> h.value()).orElse(null);
                int id = BuiltInRegistries.MOB_EFFECT.getId(potion);
                HealerSettings hs = new HealerSettings(id, range, speed, amplifier, type);
                job.effects.put(id, hs);
@@ -211,7 +211,7 @@ public class GuiNpcHealer
          } // >
          case 12: {
             if (displays.containsKey(configured.getNormalSelected())) {
-               MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(configured.getNormalSelected())));
+               MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(configured.getNormalSelected()))).map(h -> h.value()).orElse(null);
                job.effects.remove(BuiltInRegistries.MOB_EFFECT.getId(potion));
                options.setSelected(-1);
                configured.setSelected(-1);
@@ -224,7 +224,7 @@ public class GuiNpcHealer
             job.effects.clear();
             Registry<MobEffect> r = BuiltInRegistries.MOB_EFFECT;
             for (Identifier rl : r.keySet()) {
-               int id = r.getId(r.get(rl));
+               int id = r.getId(r.get(rl).map(h -> h.value()).orElse(null));
                HealerSettings hs = new HealerSettings(id, range, speed, amplifier, type);
                job.effects.put(id, hs);
             }
@@ -251,7 +251,7 @@ public class GuiNpcHealer
    @Override
    public void subGuiClosed(Screen subgui) {
       if (subgui instanceof SubGuiNpcJobHealerSettings gui && configured.hasSelected()) {
-         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(configured.getNormalSelected())));
+         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(configured.getNormalSelected()))).map(h -> h.value()).orElse(null);
          job.effects.put(BuiltInRegistries.MOB_EFFECT.getId(potion), gui.healerSettings);
          init();
       }
@@ -266,7 +266,7 @@ public class GuiNpcHealer
       if (scroll.id == 0) {
          if (!scroll.hasSelected() || !potions.containsKey(scroll.getNormalSelected())) { return; }
          GuiTextFieldNop.unfocus();
-         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(scroll.getNormalSelected()));
+         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(scroll.getNormalSelected())).map(h -> h.value()).orElse(null);
          HealerSettings hs = new HealerSettings(BuiltInRegistries.MOB_EFFECT.getId(potion), range, speed, amplifier, type);
          job.effects.put(hs.id, hs);
          options.setSelected(-1);
@@ -275,7 +275,7 @@ public class GuiNpcHealer
       }
       else {
          if (!scroll.hasSelected() || !displays.containsKey(scroll.getNormalSelected())) { return; }
-         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(scroll.getNormalSelected())));
+         MobEffect potion = BuiltInRegistries.MOB_EFFECT.get(potions.get(displays.get(scroll.getNormalSelected()))).map(h -> h.value()).orElse(null);
          int id = BuiltInRegistries.MOB_EFFECT.getId(potion);
          if (!job.effects.containsKey(id)) { return; }
          setSubGui(new SubGuiNpcJobHealerSettings(job.effects.get(id)));
