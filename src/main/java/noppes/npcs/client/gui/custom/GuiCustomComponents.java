@@ -3,7 +3,6 @@ package noppes.npcs.client.gui.custom;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

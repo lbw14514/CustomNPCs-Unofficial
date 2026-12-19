@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import noppes.npcs.blocks.tiles.TileBuilder;
 import noppes.npcs.client.ClientEventHandler;
 import noppes.npcs.client.NoppesUtil;
+import noppes.npcs.client.compat.RemainingRenderCompat;
 import noppes.npcs.client.gui.availability.SubGuiNpcAvailability;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.controllers.SchematicController;
@@ -70,8 +71,10 @@ public class GuiBlockBuilder extends GuiNPCInterface
       float scale;
       if (sW > sH) { scale = 84.0f / sW; } else { scale = 84.0f / sH; }
 
-      // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的等轴测蓝图预览已停用，只保留面板底图
       matrixStack.popMatrix();
+      graphics.enableScissor(guiLeft + imageWidth + 2, guiTop + 30, guiLeft + imageWidth + 78, guiTop + 106);
+      RemainingRenderCompat.renderSchematic(graphics, wrapper, guiLeft, guiTop, imageWidth, partialTicks);
+      graphics.disableScissor();
    }
 
    @Override

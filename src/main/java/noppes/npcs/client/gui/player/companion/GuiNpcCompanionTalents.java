@@ -3,7 +3,6 @@ package noppes.npcs.client.gui.player.companion;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import java.awt.*;

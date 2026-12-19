@@ -1,7 +1,5 @@
 package noppes.npcs.client.model;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -190,9 +188,7 @@ public class ModelRendererAlt {
         float finalB = b;
         float finalA = al > 0.0f ? al : 1.0f;
 
-        if (textureLocation != null) {
-            LegacyRenderCompat.noop(0, textureLocation);
-        }
+        // 贴图绑定已由调用方通过 RenderType 指定
 
         // Render the box
         if (!notOBJModel()) {

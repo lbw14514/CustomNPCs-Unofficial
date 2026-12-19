@@ -1,18 +1,14 @@
 package noppes.npcs.shared.client.gui.util;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.textures.AddressMode;
+import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.textures.GpuSampler;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
-import java.nio.IntBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -22,16 +18,19 @@ import java.util.Locale;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.render.TextureSetup;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.state.gui.BlitRenderState;
+import net.minecraft.client.renderer.state.gui.ColoredRectangleRenderState;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.RandomSource;
 import noppes.npcs.shared.common.util.LRUHashMap;
 import noppes.npcs.shared.common.util.LogWriter;
-import org.joml.Matrix4f;
 import org.joml.Matrix3x2fStack;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
+import org.joml.Matrix3x2f;
 
 public class TrueTypeFont {
 
@@ -80,36 +79,31 @@ public class TrueTypeFont {
 
     public void setSpecial(char c) { specialChar = c; }
 
-    public int draw(PoseStack posestack, String text, float x, float y, int color) {
-        TrueTypeFont.GlyphCache cache = getOrCreateCache(text);
+    public int draw(GuiGraphicsExtractor graphics, String text, float x, float y, int color) {
+        GlyphCache cache = getOrCreateCache(text);
         int a = color >> 24 & 255;
         int r = color >> 16 & 255;
         int g = color >> 8 & 255;
         int b = color & 255;
         if (a == 0) { a = 255; }
 
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop(r / 255.0f, g / 255.0f, b / 255.0f, a / 255.0f);
-
-        posestack.pushPose();
-        posestack.translate(x, y, 0.0F);
-        posestack.scale(scale, scale, scale);
+        // 旧版用全局着色颜色乘字形顶点色 26.1 每个延迟图元各自带最终颜色
+        org.joml.Matrix3x2fStack pose = graphics.pose();
+        pose.pushMatrix();
+        pose.translate(x, y);
+        pose.scale(scale, scale);
 
         int rr = r;
         int gg = g;
-        int  bb = b;
+        int bb = b;
         boolean bold = false;
         boolean italic = false;
         boolean underline = false;
         boolean strikethrough = false;
         boolean obfuscated = false;
-
         float currentX = 0.0F;
-        float maxLineHeight = 0.0F;
 
-        List<Glyph> glyphs = cache.glyphs;
-        for (Glyph gl : glyphs) {
+        for (Glyph gl : cache.glyphs) {
             switch (gl.type) {
                 case RESET -> {
                     rr = r;
@@ -130,87 +124,103 @@ public class TrueTypeFont {
                 case NORMAL -> {
                     float glWidth = (float) gl.width * textureScale();
                     float glHeight = (float) gl.height * textureScale();
-                    maxLineHeight = Math.max(maxLineHeight, glHeight);
-                    // Obfuscated: Replace with a random character of the same width
                     Glyph renderGlyph = obfuscated ? getObfuscatedGlyph(gl.originalChar, gl) : gl;
-                    // ITALIC: Move the top of the character to the right
-                    float italicOffset = italic ? glHeight * -0.3f : 0f;
-                    LegacyRenderCompat.noop(0, renderGlyph.texture);
-                    posestack.pushPose();
-                    // Apply italic transformation to ONE character
-                    if (italic) {
-                        Matrix4f matrix = posestack.last().pose();
-                        matrix.m10(matrix.m11() * -0.3f);
-                    }
+                    float italicOffset = italic ? glHeight * -0.3f : 0.0F;
+                    int tint = tint(a, rr, gg, bb, r, g, b);
                     if (gl.originalChar != (char) 9) {
-                        fillGradient(posestack.last().pose(),
-                                currentX + (italic ? -italicOffset : 0), 0.0F,
-                                (float) renderGlyph.x * textureScale(),
-                                (float) renderGlyph.y * textureScale(),
-                                glWidth, glHeight, rr, gg, bb);
+                        syncTexture(renderGlyph.cache);
+                        pose.pushMatrix();
+                        pose.translate(currentX + (italic ? -italicOffset : 0.0F), 0.0F);
+                        pose.scale(glWidth, glHeight);
+                        if (italic) { pose.m10 = pose.m11 * -0.3F; }
+                        submitGlyph(graphics, pose, renderGlyph, gl.width, gl.height, tint);
+                        pose.popMatrix();
                     }
-
-                    posestack.popPose();
-                    // BOLD: draw a second time with an offset of 0.5pxl
                     if (bold) {
-                        posestack.pushPose();
-                        if (italic) {
-                            Matrix4f matrix = posestack.last().pose();
-                            matrix.m01(matrix.m00() * 0.3f);
+                        // 制表符没有字形图集条目 旧版拿纹理 0 画了个空图 这里只保留宽度补偿
+                        if (gl.originalChar != (char) 9) {
+                            syncTexture(renderGlyph.cache);
+                            pose.pushMatrix();
+                            pose.translate(currentX + 0.5F + (italic ? -italicOffset : 0.0F), 0.0F);
+                            pose.scale(glWidth, glHeight);
+                            // 旧版粗斜体改错矩阵分量 字越靠右越往下飘 这里按普通斜体的右倾方向剪同样一份
+                            if (italic) { pose.m10 = pose.m11 * -0.3F; }
+                            submitGlyph(graphics, pose, renderGlyph, gl.width, gl.height, tint);
+                            pose.popMatrix();
                         }
-                        fillGradient(posestack.last().pose(),
-                                currentX + 0.5F + (italic ? -italicOffset : 0), 0.0F,
-                                (float) renderGlyph.x * textureScale(),
-                                (float) renderGlyph.y * textureScale(),
-                                glWidth, glHeight, rr, gg, bb);
-                        posestack.popPose();
                         currentX += 0.5F;
                     }
-                    float f0 = 0.5f;
-                    if (strikethrough) {
-                        float lineY = glHeight * 0.5f;
-                        fillColor(posestack, currentX, lineY, glWidth, f0, rr, gg, bb);
-                    }
-                    if (underline) {
-                        float lineY = glHeight - 1.0f;
-                        fillColor(posestack, currentX, lineY, glWidth, f0, rr, gg, bb);
-                    }
+                    if (strikethrough) { submitLine(graphics, pose, currentX, glHeight * 0.5F, glWidth, tint); }
+                    if (underline) { submitLine(graphics, pose, currentX, glHeight - 1.0F, glWidth, tint); }
                     currentX += glWidth;
                 }
             }
         }
-        posestack.popPose();
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
+        pose.popMatrix();
         return (int) (x + currentX * scale) + 1;
     }
 
-    // 26.1 GUI 改用 Matrix3x2fStack，当前立即绘制占位，先补同签名的 2D 入口保持宽度计算
-    public int draw(Matrix3x2fStack posestack, String text, float x, float y, int color) {
-        GlyphCache cache = getOrCreateCache(text);
-        float currentX = 0.0F;
-        boolean bold = false;
-        for (Glyph gl : cache.glyphs) {
-            switch (gl.type) {
-                case RESET -> bold = false;
-                case BOLD -> bold = true;
-                case NORMAL -> {
-                    currentX += (float) gl.width * textureScale();
-                    if (bold) { currentX += 0.5F; }
-                }
-                default -> { }
+    private static int tint(int alpha, int rr, int gg, int bb, int r, int g, int b) {
+        int cr = Math.round(rr * r / 255.0F);
+        int cg = Math.round(gg * g / 255.0F);
+        int cb = Math.round(bb * b / 255.0F);
+        return alpha << 24 | cr << 16 | cg << 8 | cb;
+    }
+
+    private void submitGlyph(GuiGraphicsExtractor graphics, org.joml.Matrix3x2fStack pose, Glyph glyph, int srcWidth, int srcHeight, int color) {
+        float unit = 1.0F / TEXTURE_SIZE;
+        float u0 = glyph.x * unit;
+        float u1 = (glyph.x + srcWidth) * unit;
+        float v0 = glyph.y * unit;
+        float v1 = (glyph.y + srcHeight) * unit;
+        DynamicTexture texture = glyph.cache.texture;
+        graphics.submitGuiElementRenderState(new BlitRenderState(RenderPipelines.GUI_TEXTURED,
+                TextureSetup.singleTexture(texture.getTextureView(), texture.getSampler()),
+                new Matrix3x2f(pose), 0, 0, 1, 1, u0, u1, v0, v1, color, graphics.peekScissorStack()));
+    }
+
+    private void submitLine(GuiGraphicsExtractor graphics, org.joml.Matrix3x2fStack pose, float x, float y, float width, int color) {
+        if (width <= 0.0F) { return; }
+        pose.pushMatrix();
+        pose.translate(x, y);
+        pose.scale(width, 0.5F);
+        graphics.submitGuiElementRenderState(new ColoredRectangleRenderState(RenderPipelines.GUI, TextureSetup.noTexture(),
+                new Matrix3x2f(pose), 0, 0, 1, 1, color, color, graphics.peekScissorStack()));
+        pose.popMatrix();
+    }
+
+    // 字形位图仍用 AWT 画 26.1 需把整张图集作为 GPU 动态纹理上传后才能写进延迟渲染状态
+    private void syncTexture(TextureCache cache) {
+        if (!cache.dirty && cache.texture != null) { return; }
+        NativeImage image = new NativeImage(TEXTURE_SIZE, TEXTURE_SIZE, true);
+        int[] pixels = new int[TEXTURE_SIZE * TEXTURE_SIZE];
+        cache.bufferedImage.getRGB(0, 0, TEXTURE_SIZE, TEXTURE_SIZE, pixels, 0, TEXTURE_SIZE);
+        for (int y = 0; y < TEXTURE_SIZE; ++y) {
+            int row = y * TEXTURE_SIZE;
+            for (int x = 0; x < TEXTURE_SIZE; ++x) {
+                int pixel = pixels[row + x];
+                if (pixel != 0) { image.setPixel(x, y, pixel); }
             }
         }
-        return (int) (x + currentX * scale) + 1;
+        if (cache.texture == null) { cache.texture = new FontAtlasTexture(image); }
+        else {
+            cache.texture.setPixels(image);
+            cache.texture.upload();
+        }
+        cache.dirty = false;
     }
 
-    public void fillGradient(Matrix4f m, float x, float y, float textureX, float textureY, float width, float height, int r, int g, int b) {
-        // 2026-12-19 26.1 Tesselator/BufferUploader 立即绘制已移除 阴影与下划线旧填充暂缺 待新绘制管线重写
-    }
+    private static final class FontAtlasTexture extends DynamicTexture {
+        FontAtlasTexture(NativeImage image) {
+            super(() -> "CustomNPCs TrueType font atlas", image);
+        }
 
-    private void fillColor(PoseStack posestack, float x, float y, float w, float h, int r, int g, int b) {
-        // 2026-12-19 26.1 Tesselator/BufferUploader 立即绘制已移除 阴影与下划线旧填充暂缺 待新绘制管线重写
+        @Override
+        public GpuSampler getSampler() {
+            // 旧代码给图集设 LINEAR 过滤与 CLAMP_TO_EDGE 边缘 默认采样器是 NEAREST 会糊字
+            return RenderSystem.getSamplerCache().getSampler(AddressMode.CLAMP_TO_EDGE, AddressMode.CLAMP_TO_EDGE, FilterMode.LINEAR, FilterMode.LINEAR, false);
+        }
     }
-
     private Glyph getObfuscatedGlyph(char originalChar, Glyph original) {
         char[] randomChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789".toCharArray();
         char randomChar = randomChars[random.nextInt(randomChars.length)];
@@ -304,23 +314,9 @@ public class TrueTypeFont {
             cache.g.setFont(font);
             cache.g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             cache.g.drawString("" + c, g.x, g.y + metrics.getAscent());
-            g.texture = cache.textureId;
-            /**/
-            // load texture
-            int[] pixels = new int[TEXTURE_SIZE * TEXTURE_SIZE];
-            cache.bufferedImage.getRGB(0, 0, TEXTURE_SIZE, TEXTURE_SIZE, pixels, 0, TEXTURE_SIZE);
-            IntBuffer intbuffer = BufferUtils.createIntBuffer(pixels.length).put(pixels).flip();
-            LegacyRenderCompat.noop(cache.textureId);
-            GL11.glPixelStorei(GL11.GL_UNPACK_ROW_LENGTH, 0);
-            GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_ROWS, 0);
-            GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_PIXELS, 0);
-            GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT, 4);
-            GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA, TEXTURE_SIZE, TEXTURE_SIZE, 0, 32993, 33639, intbuffer);
-            GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);  // LINEAR — better anti-aliasing
-            GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);  // and for minification also LINEAR
-            GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, 33071);  // GL_CLAMP_TO_EDGE
-            GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, 33071);  // GL_CLAMP_TO_EDGE
-            /**/
+            g.cache = cache;
+            // 真正上传推迟到绘制线程 宽度测量可能在别处调用
+            cache.dirty = true;
             glyphCache.put(c, g);
         }
         return g;
@@ -371,7 +367,12 @@ public class TrueTypeFont {
     private float textureScale() { return 0.5F; }
 
     public void dispose() {
-        for (TextureCache cache : textures) { LegacyRenderCompat.noop(cache.textureId); }
+        for (TextureCache cache : textures) {
+            if (cache.texture != null) { cache.texture.close(); cache.texture = null; }
+            cache.dirty = true;
+        }
+        textures.clear();
+        glyphCache.clear();
         textCache.clear();
     }
 
@@ -426,7 +427,7 @@ public class TrueTypeFont {
         int y;
         int height;
         int width;
-        int texture;
+        TextureCache cache;
         char originalChar;
 
         Glyph(char originalCharIn) {
@@ -444,7 +445,8 @@ public class TrueTypeFont {
     static class TextureCache {
         int x;
         int y;
-        int textureId = GL11.glGenTextures();
+        boolean dirty = true;
+        DynamicTexture texture;
         BufferedImage bufferedImage = new BufferedImage(TEXTURE_SIZE, TEXTURE_SIZE, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g;
         boolean full;

@@ -57,6 +57,7 @@
     "client.gui.screens.recipebook.RecipeBookComponentMixin",
       "client.gui.screens.recipebook.RecipeBookPageMixin",
       "client.gui.screens.recipebook.RecipeButtonMixin",
+      "client.gui.screens.recipebook.GhostRecipeMixin",
     "client.gui.screens.IConfirmScreenMixin",
     "client.gui.screens.inventory.AbstractContainerScreenMixin",
     "client.gui.screens.inventory.IAbstractContainerScreenMixin",

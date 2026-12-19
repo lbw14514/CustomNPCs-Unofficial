@@ -5,6 +5,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -20,6 +21,7 @@ import noppes.npcs.packets.client.PacketGuiUpdate;
 import noppes.npcs.shared.common.util.LogWriter;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
@@ -29,13 +31,32 @@ public class BorderController implements IBorderHandler {
 
     protected static BorderController instance;
     public final TreeMap<Integer, Zone3D> regions = new TreeMap<>();
+    // 记录数据是从哪个服务端实例的存档读的 存档目录变了就重读
+    private MinecraftServer loadedServer;
 
     public static BorderController getInstance() {
         if (instance == null) { instance = new BorderController(); }
+        instance.ensureLoaded();
         return instance;
     }
 
-    public BorderController() { loadRegions(); }
+    // 构造时可能 CustomNpcs.Server 还没赋值 读盘必须延后到真正拿到世界目录
+    public BorderController() { }
+
+    // 服务端世界加载完成后显式调用 与 DialogController 的加载时机一致
+    public void load() {
+        loadedServer = null;
+        ensureLoaded();
+    }
+
+    private void ensureLoaded() {
+        MinecraftServer server = CustomNpcs.Server;
+        if (server == null || server == loadedServer) { return; }
+        File saveDir = CustomNpcs.getLevelSaveDirectory();
+        if (saveDir == null) { return; }
+        loadedServer = server;
+        loadRegions(saveDir);
+    }
 
     public Zone3D createNew(String dimensionID, BlockPos pos) {
         Zone3D reg = new Zone3D(getUnusedId(), dimensionID, pos.getX(), pos.getY(), pos.getZ());
@@ -134,31 +155,41 @@ public class BorderController implements IBorderHandler {
         return null;
     }
 
-    private void loadRegions() {
+    private void loadRegions(File saveDir) {
         CustomNpcs.debugData.start(null);
-        File saveDir = CustomNpcs.getLevelSaveDirectory();
-        if (saveDir == null) {
-            return;
-        }
         try {
+            regions.clear();
             File file = new File(saveDir, "borders.dat");
-            if (file.exists()) {
-                loadRegions(file);
+            if (!file.exists()) { return; }
+            try {
+                loadRegionsFile(file);
+            } catch (Exception e) {
+                regions.clear();
+                File backup = new File(saveDir, "borders.dat_old");
+                if (!backup.exists()) {
+                    LogWriter.error("Error loading " + file.getName(), e);
+                    return;
+                }
+                LogWriter.error("Error loading " + file.getName() + ", trying " + backup.getName(), e);
+                loadRegionsFile(backup);
             }
         } catch (Exception e) {
-            try {
-                File file2 = new File(saveDir, "borders.dat_old");
-                if (file2.exists()) { loadRegions(file2); }
-            } catch (Exception ex) { LogWriter.error("Error:", ex); }
+            // 主文件与备份都读不出来时保留空数据 但要留下原因 不能静默
+            regions.clear();
+            LogWriter.error("Error:", e);
+        } finally {
+            CustomNpcs.debugData.end(null);
         }
-        CustomNpcs.debugData.end(null);
     }
 
-    private void loadRegions(File file) throws IOException {
-        DataInputStream stream = new DataInputStream(new BufferedInputStream(new GZIPInputStream(new FileInputStream(file))));
-        try { loadRegions(NbtIo.read(stream)); }
-        catch (Exception e) { loadRegions(NbtIo.readCompressed(stream,  net.minecraft.nbt.NbtAccounter.unlimitedHeap())); }
-        stream.close();
+    private void loadRegionsFile(File file) throws IOException {
+        byte[] bytes = Files.readAllBytes(file.toPath());
+        // 正常存档是 gzip 手工放的可能是未压缩 NBT 两种都接受
+        boolean gzip = bytes.length >= 2 && (bytes[0] & 0xFF) == 0x1F && (bytes[1] & 0xFF) == 0x8B;
+        InputStream in = gzip ? new GZIPInputStream(new ByteArrayInputStream(bytes)) : new ByteArrayInputStream(bytes);
+        try (DataInputStream stream = new DataInputStream(new BufferedInputStream(in))) {
+            loadRegions(NbtIo.read(stream));
+        }
     }
 
     public void loadRegions(CompoundTag compound) {
@@ -181,9 +212,14 @@ public class BorderController implements IBorderHandler {
     }
 
     public void save() {
+        ensureLoaded();
         CustomNpcs.debugData.start(null);
         try {
             File saveDir = CustomNpcs.getLevelSaveDirectory();
+            if (saveDir == null) {
+                LogWriter.error("Error: borders save directory unavailable");
+                return;
+            }
             File file = new File(saveDir, "borders.dat_new");
             File file1 = new File(saveDir, "borders.dat_old");
             File file2 = new File(saveDir, "borders.dat");
@@ -192,7 +228,7 @@ public class BorderController implements IBorderHandler {
             if (!file2.renameTo(file1) || (file2.exists() && !file2.delete())) { LogWriter.debug("Error delete or rename \"" + file2.getName() + "\" file"); }
             if (!file.renameTo(file2) || (file.exists() && !file.delete())) { LogWriter.debug("Error delete or rename \"" + file.getName() + "\" file"); }
         } catch (Exception e) { LogWriter.error("Error:", e); }
-        CustomNpcs.debugData.end(null);
+        finally { CustomNpcs.debugData.end(null); }
     }
 
     public void sendTo(ServerPlayer player) {

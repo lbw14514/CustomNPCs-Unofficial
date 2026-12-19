@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.recipebook.OverlayRecipeComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
+import net.minecraft.client.gui.screens.recipebook.SlotSelectTime;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -20,21 +21,29 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
+import noppes.npcs.client.compat.RecipeBookCompat;
+import noppes.npcs.controllers.data.RecipeCarpentry;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// 旧版 CustomOverlayRecipeComponent 的等价实现 4x4 木工配方沿用 32 像素按钮与自定义贴图 超出原版 3x3 预差的条目才接管
+// 旧版 CustomOverlayRecipeComponent 的等价实现 非全局木工配方沿用 32 像素自定义按钮 其余配方交给父类保持原生表现
 @OnlyIn(Dist.CLIENT)
 public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
 
     private static final Identifier CUSTOM_RECIPE_BOOK_LOCATION = Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "textures/gui/recipe_book.png");
+    // 26.1 把这个九宫格挪成独立 sprite 逐像素比对过与旧 1.20.1 面板源区域一致
+    private static final Identifier OVERLAY_RECIPE_SPRITE = Identifier.withDefaultNamespace("recipe_book/overlay_recipe");
     private static final int CUSTOM_BUTTON_SIZE = 32;
+    private static final int VANILLA_BUTTON_SIZE = 25;
+    private static final int VANILLA_HIT_SIZE = 24;
     private static final float ITEM_RENDER_SCALE = 0.375F;
 
     private final List<OverlayButton> recipeButtons = new ArrayList<>();
+    private final List<HoverLabel> hoverLabels = new ArrayList<>();
+    private final boolean isFurnaceMenu;
     private RecipeCollection collection = RecipeCollection.EMPTY;
     @Nullable
     private RecipeDisplayId lastRecipeClicked;
@@ -46,8 +55,9 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
     private int columns;
     private float time;
 
-    public CustomOverlayRecipeComponent() {
-        super(() -> 0, false);
+    public CustomOverlayRecipeComponent(SlotSelectTime slotSelectTime, boolean isFurnaceMenu) {
+        super(slotSelectTime, isFurnaceMenu);
+        this.isFurnaceMenu = isFurnaceMenu;
     }
 
     @Override
@@ -58,17 +68,28 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
                 ? Collections.emptyList()
                 : collectionIn.getSelectedRecipes(RecipeCollection.CraftableStatus.NOT_CRAFTABLE);
         int total = craftable.size() + notCraftable.size();
-        usingCustomLayout = false;
+        boolean wide = false;
         for (int i = 0; i < total; i++) {
             RecipeDisplayEntry entry = i < craftable.size() ? craftable.get(i) : notCraftable.get(i - craftable.size());
-            if (needsWidePreview(entry.display())) { usingCustomLayout = true; break; }
+            if (needsWidePreview(entry.display())) { wide = true; break; }
         }
+        // 旧版非全局木工配方不分格数都用 32 像素自定义按钮 3x3 小配方也保持同一外观
+        boolean carpentryButtons = false;
+        RecipeDisplayEntry first = !craftable.isEmpty() ? craftable.get(0) : (notCraftable.isEmpty() ? null : notCraftable.get(0));
+        if (first != null) {
+            RecipeCarpentry recipe = RecipeBookCompat.findCarpentry(first);
+            carpentryButtons = recipe != null && !recipe.isGlobal;
+        }
+        usingCustomLayout = wide || carpentryButtons;
         if (!usingCustomLayout) {
             // 原版 3x3 与熔炉配方交给父类 保持原生表现
             super.init(collectionIn, context, isFiltering, buttonX, buttonY, centerX, centerY, buttonWidth);
             recipeButtons.clear();
+            hoverLabels.clear();
+            if (!isFurnaceMenu) { buildHoverLabels(craftable, notCraftable, total, buttonX, buttonY, centerX, centerY, buttonWidth); }
             return;
         }
+        hoverLabels.clear();
         super.setVisible(false);
         customVisible = true;
         buttonSize = CUSTOM_BUTTON_SIZE;
@@ -94,6 +115,34 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             recipeButtons.add(new OverlayButton(entry, buttonXPos, buttonYPos, canCraft, layout(entry.display(), context)));
         }
         lastRecipeClicked = null;
+    }
+
+    // 父类按钮位置是私有字段 这里按原版同一套回退规则重算 只为了悬停时补回类型文字
+    private void buildHoverLabels(List<RecipeDisplayEntry> craftable, List<RecipeDisplayEntry> notCraftable, int total,
+                                  int buttonX, int buttonY, int centerX, int centerY, float buttonWidth) {
+        hoverLabels.clear();
+        if (total <= 0) { return; }
+        int maxRow = total <= 16 ? 4 : 5;
+        int rows = (int) Math.ceil((float) total / maxRow);
+        int labelX = buttonX;
+        int labelY = buttonY;
+        float rightPos = labelX + Math.min(total, maxRow) * VANILLA_BUTTON_SIZE;
+        float maxLeftPos = centerX + 50;
+        if (rightPos > maxLeftPos) { labelX = (int) (labelX - buttonWidth * (int) ((rightPos - maxLeftPos) / buttonWidth)); }
+        float bottomPos = labelY + rows * VANILLA_BUTTON_SIZE;
+        float maxBottomPos = centerY + 50;
+        if (bottomPos > maxBottomPos) { labelY = (int) (labelY - buttonWidth * Mth.ceil((bottomPos - maxBottomPos) / buttonWidth)); }
+        float topPos = labelY;
+        float maxTopPos = centerY - 100;
+        if (topPos < maxTopPos) { labelY = (int) (labelY - buttonWidth * Mth.ceil((topPos - maxTopPos) / buttonWidth)); }
+        for (int i = 0; i < total; i++) {
+            boolean canCraft = i < craftable.size();
+            RecipeDisplayEntry entry = canCraft ? craftable.get(i) : notCraftable.get(i - craftable.size());
+            hoverLabels.add(new HoverLabel(
+                    labelX + 4 + VANILLA_BUTTON_SIZE * (i % maxRow),
+                    labelY + 5 + VANILLA_BUTTON_SIZE * (i / maxRow),
+                    entry.display() instanceof ShapedCraftingRecipeDisplay));
+        }
     }
 
     private static boolean needsWidePreview(RecipeDisplay display) {
@@ -157,6 +206,7 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (!usingCustomLayout) {
             super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            extractVanillaHoverType(graphics, mouseX, mouseY);
             return;
         }
         if (!customVisible) { return; }
@@ -164,8 +214,8 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
         int rows = (int) Math.ceil((float) recipeButtons.size() / columns);
         int panelWidth = Math.min(recipeButtons.size(), columns) * buttonSize + 8;
         int panelHeight = rows * buttonSize + 8;
-        graphics.fill(x - 1, y - 1, x + panelWidth + 1, y + panelHeight + 1, 0xFF2B2118);
-        graphics.fill(x, y, x + panelWidth, y + panelHeight, 0xFFC6B798);
+        // 26.1 原版九宫格 sprite 与旧 1.20.1 面板源区域像素一致 交给 blitSprite 自己拉伸
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, OVERLAY_RECIPE_SPRITE, x, y, panelWidth, panelHeight);
         OverlayButton hovered = null;
         for (OverlayButton button : recipeButtons) {
             boolean hover = button.contains(mouseX, mouseY);
@@ -186,10 +236,22 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
             }
         }
         if (hovered != null) {
-            boolean shaped = hovered.entry().display() instanceof ShapedCraftingRecipeDisplay;
-            Component type = Component.translatable("item.craft.type." + shaped);
+            Component type = Component.translatable("item.craft.type." + (hovered.entry().display() instanceof ShapedCraftingRecipeDisplay));
             graphics.centeredText(Minecraft.getInstance().font, type,
                     hovered.x() + buttonSize / 2, hovered.y() - 12, 0xFFFFFFFF);
+        }
+    }
+
+    // 旧版弹层每个配方按钮悬停都会在上方显示类型 父类只画按钮没有这段文字
+    private void extractVanillaHoverType(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        if (isFurnaceMenu || !super.isVisible()) { return; }
+        for (HoverLabel label : hoverLabels) {
+            if (mouseX >= label.x() && mouseX < label.x() + VANILLA_HIT_SIZE && mouseY >= label.y() && mouseY < label.y() + VANILLA_HIT_SIZE) {
+                Component type = Component.translatable("item.craft.type." + label.shaped());
+                graphics.centeredText(Minecraft.getInstance().font, type,
+                        label.x() + VANILLA_HIT_SIZE / 2, label.y() - 12, 0xFFFFFFFF);
+                return;
+            }
         }
     }
 
@@ -209,6 +271,8 @@ public class CustomOverlayRecipeComponent extends OverlayRecipeComponent {
     }
 
     private record IngredientPos(int x, int y, List<ItemStack> items) {}
+
+    private record HoverLabel(int x, int y, boolean shaped) {}
 
     private record OverlayButton(RecipeDisplayEntry entry, int x, int y, boolean craftable, List<IngredientPos> ingredients) {
         public boolean contains(double mouseX, double mouseY) {

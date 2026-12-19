@@ -43,6 +43,7 @@ public class SubGuiDataSend extends GuiNPCInterface implements ITextfieldListene
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft, guiTop);
         matrixStack.scale(bgScale, bgScale);
+        // 旧版把着色器颜色乘 2 提亮底边 26.1 顶点色上限 1 用白色染色近似
         graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 1, (float)(0), (float)(218), imageWidth, 4, 256, 256);
         matrixStack.popMatrix();
     }

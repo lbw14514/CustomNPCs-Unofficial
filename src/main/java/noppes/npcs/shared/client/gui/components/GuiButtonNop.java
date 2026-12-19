@@ -1,11 +1,10 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
@@ -187,8 +186,8 @@ public class GuiButtonNop extends Button implements IComponentGui {
       isHovered = visible && mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
       if (!visible) { return; }
       Minecraft mc = Minecraft.getInstance();
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
-      LegacyRenderCompat.noop();
+      // 旧版用全局着色颜色同时压按钮底图透明度与 layerColor 染色 26.1 改为随每次 blit 传
+      int bgTint = layerColor != 0 ? layerColor : GuiLegacyCompat.color(1.0F, 1.0F, 1.0F, alpha);
 
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       if (render != null) { render.onRender(this, graphics, mouseX, mouseY, partialTicks); }
@@ -200,28 +199,22 @@ public class GuiButtonNop extends Button implements IComponentGui {
             graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xFF202020);
             graphics.fill(x, y, x + width, y + height, 0xFFA0A0A0);
          }
-         if (layerColor != 0) {
-            LegacyRenderCompat.noop((float) ARGB.red(layerColor) / 255.0f,
-                    (float) ARGB.green(layerColor) / 255.0f,
-                    (float) ARGB.blue(layerColor) / 255.0f,
-                    (float) ARGB.alpha(layerColor) / 255.0f);
-         }
          if (texture == null) {
             try {
-               graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, 0.0F, (float) (state * 20), width, height, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, 0.0F, (float) (state * 20), width, height, 256, 256, bgTint);
             }
             catch (Exception ignored) { }
          }
          else {
             matrixStack.pushMatrix();
             if (bookTextureType != 0) {
-               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(3 + state * 23), (float)(194 + (bookTextureType - 1) * 13), width, height, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(3 + state * 23), (float)(194 + (bookTextureType - 1) * 13), width, height, 256, 256, bgTint);
             }
             else if (isSimple) {
                int w0 = width / 2;
                int w1 = width - w0;
-               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(txrX), (float)(txrY + state * height), w0, height, 256, 256);
-               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + w0, y, (float)(txrX + txrW - w0), (float)(txrY + state * height), w1, height, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(txrX), (float)(txrY + state * height), w0, height, 256, 256, bgTint);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + w0, y, (float)(txrX + txrW - w0), (float)(txrY + state * height), w1, height, 256, 256, bgTint);
             }
             else {
                boolean isPrefabricated = txrW == 0;
@@ -233,17 +226,15 @@ public class GuiButtonNop extends Button implements IComponentGui {
                matrixStack.scale(scaleW, scaleH);
                if (isPrefabricated) {
                   tw = (int) (((float) width / 2.0f) / scaleH);
-                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
-                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, tw, 0, (float)(txrX + 200 - tw), (float)(txrY + state * th), tw, th, 256, 256);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256, bgTint);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, tw, 0, (float)(txrX + 200 - tw), (float)(txrY + state * th), tw, th, 256, 256, bgTint);
                } else {
-                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256, bgTint);
                }
             }
             matrixStack.popMatrix();
          }
       }
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-
       matrixStack.pushMatrix();
       @Nonnull Component label = getMessage();
       boolean isMoved = active &&
@@ -256,8 +247,9 @@ public class GuiButtonNop extends Button implements IComponentGui {
          if (label.getString().contains("<")) { matrixStack.translate(width + w - 2 - ox, 0.0f); }
          else { matrixStack.translate(- w + 2 + ox, 0.0f); }
       }
-      if (!active) { LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 0.5F); }
-      int color = getFGColor() | Mth.ceil(alpha * 255.0F) << 24;
+      int textAlpha = Mth.ceil(alpha * 255.0F);
+      if (!active) { textAlpha = Math.round(textAlpha * 0.5F); }
+      int color = getFGColor() | textAlpha << 24;
       if (isScissor) {
          renderString(graphics, label, getX() + 2, getY(), getX() + getWidth() - 2, getY() + getHeight(),
                  color, showShadow, alignText, isMoved, customFont);
@@ -265,7 +257,6 @@ public class GuiButtonNop extends Button implements IComponentGui {
          if (customFont != null) { customFont.draw(graphics, label, getX() + 2, getY(), color); }
          else { graphics.text(mc.font, label, getX() + 2 - mc.font.width(label) / 2, getY(), color, showShadow); }
       }
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       matrixStack.popMatrix();
 
       if (renderStacks != null && renderStacks.length != 0 && (listener == null || !listener.hasSubGui())) {

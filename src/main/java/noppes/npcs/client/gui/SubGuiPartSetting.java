@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.subgui.IPartSetting;
+import noppes.npcs.client.compat.GuiPreview3DCompat;
 import noppes.npcs.client.gui.model.GuiCreationParts;
 import noppes.npcs.client.gui.select.SubGuiColorSelector;
 import noppes.npcs.client.gui.select.SubGuiTextureSelection;
@@ -142,8 +143,9 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，眼睛的旧 3D 模型预览无法提交，跳过并保留下方贴图预览
-        if (part instanceof MpmPartEyes) {
+        if (part instanceof MpmPartEyes eyePart && data instanceof ModelEyeData eyeData && parent.npc instanceof EntityCustomNpc npc) {
+            GuiPreview3DCompat.renderEyesHeadPreview(graphics, npc, eyeData, eyePart, GuiModelPart.biped, part,
+                    partGui.renderData, guiLeft, guiTop);
             super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
         }

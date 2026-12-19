@@ -1,6 +1,5 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
-import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
@@ -46,6 +45,7 @@ import noppes.npcs.api.wrapper.gui.CustomGuiTexturedRectWrapper;
 import noppes.npcs.api.wrapper.gui.CustomGuiWrapper;
 import noppes.npcs.api.wrapper.gui.GuiComponentsScrollableWrapper;
 import noppes.npcs.client.gui.custom.GuiCustom;
+import noppes.npcs.client.compat.GuiPreview3DCompat;
 import noppes.npcs.client.gui.model.GuiModelColor;
 import noppes.npcs.client.layer.LayerParts;
 import noppes.npcs.client.parts.*;
@@ -352,112 +352,10 @@ public class GuiCreationNewParts
          int y1 = getY();
          int y2 = getY() + SIZE - 1;
          graphics.fill(x1, y1, x2, y2, -3750202);
-         /* 2026-12-19 26.1 已移除立即 3D 提交，部件预览待改 EntityRenderState 管线，暂占位
-         renderData.mpmParts = GuiCreationNewParts.this.data.mpmParts;
-         PoseStack posestack = RenderSystem.getModelViewStack();
-         posestack.pushPose();
-         posestack.translate(0.0D, 0.0D, 100.0D + (double) zPos);
-         posestack.scale(1.0F, 1.0F, -1.0F);
-         LegacyRenderCompat.noop();
-         PoseStack matrixStack = new PoseStack();
-         matrixStack.translate((float) getX(), (float)(getY() - listener.scrollingPanel.comps.scrollAmount), 1.0F);
-         matrixStack.pushPose();
-         EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-         noppes.npcs.util.LegacyRenderCompat.noop();
-         BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
-         Lighting.setupForEntityInInventory();
-         LegacyRenderCompat.noop(() -> {
-            GuiCreationNewParts.biped.leftLeg.visible = !part.hiddenParts.contains(BodyPart.LEFT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
-            GuiCreationNewParts.biped.leftPants.visible = GuiCreationNewParts.biped.leftPants.visible && GuiCreationNewParts.biped.leftLeg.visible;
-            GuiCreationNewParts.biped.rightLeg.visible = !part.hiddenParts.contains(BodyPart.RIGHT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
-            GuiCreationNewParts.biped.rightPants.visible = GuiCreationNewParts.biped.rightPants.visible && GuiCreationNewParts.biped.rightLeg.visible;
-            GuiCreationNewParts.biped.leftArm.visible = !part.hiddenParts.contains(BodyPart.LEFT_ARM) && !part.hiddenParts.contains(BodyPart.ARMS);
-            GuiCreationNewParts.biped.leftSleeve.visible = GuiCreationNewParts.biped.leftSleeve.visible && GuiCreationNewParts.biped.leftArm.visible;
-            GuiCreationNewParts.biped.rightArm.visible = !part.hiddenParts.contains(BodyPart.RIGHT_ARM) && !part.hiddenParts.contains(BodyPart.ARMS);
-            GuiCreationNewParts.biped.rightSleeve.visible = GuiCreationNewParts.biped.rightSleeve.visible && GuiCreationNewParts.biped.rightArm.visible;
-            GuiCreationNewParts.biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);
-            GuiCreationNewParts.biped.jacket.visible = GuiCreationNewParts.biped.jacket.visible && GuiCreationNewParts.biped.body.visible;
-            GuiCreationNewParts.biped.head.visible = !part.hiddenParts.contains(BodyPart.HEAD);
-            GuiCreationNewParts.biped.hat.visible = GuiCreationNewParts.biped.hat.visible && GuiCreationNewParts.biped.head.visible;
-            if (part.bodyPart == BodyPart.HEAD) {
-               matrixStack.translate(32.0F, 46.0F, 25.0F);
-               matrixStack.scale(36.0F, 36.0F, 36.0F);
-               matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-               matrixStack.mulPose(Axis.YP.rotation((float) part.previewRotation * 0.017453292F));
-               GuiCreationNewParts.biped.head.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-            }
-            ModelPartWrapper modelPart;
-            if (part.bodyPart == BodyPart.LEGS) {
-               matrixStack.translate(18.0F, 12.0F, 25.0F);
-               matrixStack.scale(36.0F, 36.0F, 36.0F);
-               matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-               matrixStack.mulPose(Axis.YP.rotation((float) part.previewRotation * 0.017453292F));
-               GuiCreationNewParts.biped.body.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-               if (part.animationType == PartBehaviorType.LEGS) {
-                  modelPart = part.getPart("right_leg");
-                  if (modelPart != null) {
-                     modelPart.setRot(new NopVector3f(GuiCreationNewParts.biped.rightLeg.xRot, GuiCreationNewParts.biped.rightLeg.yRot, GuiCreationNewParts.biped.rightLeg.zRot));
-                     modelPart.setPos(new NopVector3f(GuiCreationNewParts.biped.rightLeg.x, GuiCreationNewParts.biped.rightLeg.y, GuiCreationNewParts.biped.rightLeg.z));
-                  }
-
-                  modelPart = part.getPart("left_leg");
-                  if (modelPart != null) {
-                     modelPart.setRot(new NopVector3f(GuiCreationNewParts.biped.leftLeg.xRot, GuiCreationNewParts.biped.leftLeg.yRot, GuiCreationNewParts.biped.leftLeg.zRot));
-                     modelPart.setPos(new NopVector3f(GuiCreationNewParts.biped.leftLeg.x, GuiCreationNewParts.biped.leftLeg.y, GuiCreationNewParts.biped.leftLeg.z));
-                  }
-               }
-
-               GuiCreationNewParts.biped.rightLeg.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-               GuiCreationNewParts.biped.leftLeg.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-            }
-
-            if (part.bodyPart == BodyPart.ARMS) {
-               matrixStack.translate(18.0F, 12.0F, 25.0F);
-               matrixStack.scale(36.0F, 36.0F, 36.0F);
-               matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-               matrixStack.mulPose(Axis.YP.rotation((float) part.previewRotation * 0.017453292F));
-               GuiCreationNewParts.biped.body.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-               if (part.animationType == PartBehaviorType.ARMS) {
-                  modelPart = part.getPart("right_arm");
-                  if (modelPart != null) {
-                     modelPart.setRot(new NopVector3f(GuiCreationNewParts.biped.rightArm.xRot, GuiCreationNewParts.biped.rightArm.yRot, GuiCreationNewParts.biped.rightArm.zRot));
-                     modelPart.setPos(new NopVector3f(GuiCreationNewParts.biped.rightArm.x, GuiCreationNewParts.biped.rightArm.y, GuiCreationNewParts.biped.rightArm.z));
-                  }
-
-                  modelPart = part.getPart("left_arm");
-                  if (modelPart != null) {
-                     modelPart.setRot(new NopVector3f(GuiCreationNewParts.biped.leftArm.xRot, GuiCreationNewParts.biped.leftArm.yRot, GuiCreationNewParts.biped.leftArm.zRot));
-                     modelPart.setPos(new NopVector3f(GuiCreationNewParts.biped.leftArm.x, GuiCreationNewParts.biped.leftArm.y, GuiCreationNewParts.biped.leftArm.z));
-                  }
-               }
-
-               GuiCreationNewParts.biped.leftArm.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-               GuiCreationNewParts.biped.rightArm.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-            }
-
-            if (part.bodyPart == BodyPart.BODY) {
-               matrixStack.translate(18.0F, 18.0F, 25.0F);
-               matrixStack.scale(36.0F, 36.0F, 36.0F);
-               matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-               matrixStack.mulPose(Axis.YP.rotation((float) part.previewRotation * 0.017453292F));
-               GuiCreationNewParts.biped.body.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-            }
-
-            if (part.renderType != PartRenderType.NONE) {
-               MpmPartAbstractClient partC = (MpmPartAbstractClient) part;
-               partC.pos = NopVector3f.ZERO;
-               partC.rot = NopVector3f.ZERO;
-               LayerParts.renderPart(data, partC, matrixStack, iRenderTypeBuffer, 15728880, npc, GuiCreationNewParts.biped, renderData);
-            }
-
-         });
-         iRenderTypeBuffer.endBatch();
-         matrixStack.popPose();
-         posestack.popPose();
-         noppes.npcs.util.LegacyRenderCompat.noop();
-         LegacyRenderCompat.noop();
-         */
+         if (GuiCreationNewParts.biped == null) { return; }
+         // 外层滚动面板已平移到列表位置，helper 还会补 +1，这里先抵消保持与旧版起点一致
+         GuiPreview3DCompat.renderModelPartPreview(graphics, npc, GuiCreationNewParts.biped, GuiCreationNewParts.this.data,
+                 renderData, part, data, getX() - 1.0F, getY() - 1.0F, zPos);
       }
 
       public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int xMouse, int yMouse, float tick) {
@@ -502,8 +400,6 @@ public class GuiCreationNewParts
             }
          }
          guiY = getY() + 16;
-         LegacyRenderCompat.noop(0, GuiCreationNewParts.colorWheel);
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          int size = 14;
          x1 = getX() + SIZE - 15;
          x2x = x1 + size;
@@ -517,20 +413,14 @@ public class GuiCreationNewParts
          }
          graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.colorWheel, x1, y1, 0.0F, 0.0F, size, size, size, size);
          guiY += 15;
-         LegacyRenderCompat.noop(0, GuiCreationNewParts.buttonsResource);
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          if (all.size() > 1) {
             x1 = getX() + SIZE - 17;
             x2x = x1 + 6;
             y2 = guiY + 8;
-            LegacyRenderCompat.noop(0, GuiCreationNewParts.buttonsResource);
-            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             hoverL = xMouse >= x1 && yMouse >= guiY && xMouse < x2x && yMouse < y2;
             graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCreationNewParts.buttonsResource, x1, guiY, (float)(0), (float)(hoverL ? 76 : 60), 6, 8, 256, 256);
             String s = "" + all.indexOf(part);
             graphics.text(minecraft.font, s, (int)((float)x1 + 9.5F - (float) minecraft.font.width(s) / 2.0F), (int)((float)guiY + 0.5F), 0);
-            LegacyRenderCompat.noop(0, GuiCreationNewParts.buttonsResource);
-            LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
             x1 = getX() + SIZE - 5;
             x2x = x1 + 6;
             y2 = guiY + 8;
@@ -742,38 +632,8 @@ public class GuiCreationNewParts
       @SuppressWarnings("deprecation")
       public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-
-         /* 2026-12-19 26.1 已移除立即 3D 提交，眼睛预览待改 EntityRenderState 管线，暂占位
-         PoseStack posestack = RenderSystem.getModelViewStack();
-         posestack.pushPose();
-         posestack.translate(leftPos + 10, topPos + 10, 150.0D);
-         posestack.scale(1.0F, 1.0F, -1.0F);
-         LegacyRenderCompat.noop();
-         PoseStack matrixStack = new PoseStack();
-         matrixStack.pushPose();
-         EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-         noppes.npcs.util.LegacyRenderCompat.noop();
-         BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-         VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(npc.textureLocation));
-         Lighting.setupForEntityInInventory();
-         LegacyRenderCompat.noop(() -> {
-            GuiCreationNewParts.biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);
-            GuiCreationNewParts.biped.jacket.visible = GuiCreationNewParts.biped.jacket.visible && GuiCreationNewParts.biped.body.visible;
-            GuiCreationNewParts.biped.head.visible = !part.hiddenParts.contains(BodyPart.HEAD);
-            GuiCreationNewParts.biped.hat.visible = GuiCreationNewParts.biped.hat.visible && GuiCreationNewParts.biped.head.visible;
-            matrixStack.translate(19.0F, 43.0F, 25.0F);
-            matrixStack.scale(100.0F, 100.0F, 100.0F);
-            GuiCreationNewParts.biped.head.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-            part.pos = NopVector3f.ZERO;
-            part.rot = NopVector3f.ZERO;
-            LayerParts.renderPart(data, part, matrixStack, iRenderTypeBuffer, 15728880, npc, biped, renderData);
-         });
-         iRenderTypeBuffer.endBatch();
-         matrixStack.popPose();
-         posestack.popPose();
-         noppes.npcs.util.LegacyRenderCompat.noop();
-         LegacyRenderCompat.noop();
-         */
+         if (GuiCreationNewParts.biped == null) { return; }
+         GuiPreview3DCompat.renderEyesHeadPreview(graphics, npc, data, part, GuiCreationNewParts.biped, part, renderData, guiLeft, guiTop);
       }
 
       @Override

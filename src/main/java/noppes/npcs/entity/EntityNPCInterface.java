@@ -77,6 +77,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.ServerChatEvent;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -797,8 +798,14 @@ public abstract class EntityNPCInterface
 
    @Override
    protected void actuallyHurt(@Nonnull ServerLevel level, @Nonnull DamageSource damageSrc, float damageAmount) {
-      super.actuallyHurt(level, damageSrc, damageAmount);
-      combatHandler.damage(damageSrc, damageAmount);
+      // 自定义伤害流程绕过了原版 hurtServer 的容器管理，缺栈会让原版 actuallyHurt 抛空栈异常
+      this.damageContainers.push(new DamageContainer(damageSrc, damageAmount));
+      try {
+         super.actuallyHurt(level, damageSrc, damageAmount);
+         combatHandler.damage(damageSrc, damageAmount);
+      } finally {
+         this.damageContainers.pop();
+      }
    }
 
    public void onAttack(LivingEntity entity) {

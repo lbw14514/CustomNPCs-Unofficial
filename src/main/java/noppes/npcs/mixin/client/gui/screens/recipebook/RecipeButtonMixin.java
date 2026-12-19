@@ -79,6 +79,19 @@ public class RecipeButtonMixin {
         return recipe != null && player != null && recipe.availability.hasOptions() && !recipe.availability.isAvailable(player);
     }
 
+    // 同一物品的多个木工配方一份都不能用时提示全部缺条件 有的能用有的不能用时提示部分缺条件
+    @Unique
+    private int npcs$availabilityType(Player player) {
+        boolean available = false;
+        boolean unavailable = false;
+        for (RecipeCarpentry recipe : this.npcs$carpentry.values()) {
+            if (!recipe.availability.hasOptions()) { continue; }
+            if (recipe.availability.isAvailable(player)) { available = true; } else { unavailable = true; }
+        }
+        if (available && unavailable) { return 2; }
+        return unavailable ? 1 : 0;
+    }
+
     @Inject(method = "getTooltipText", at = @At("RETURN"), cancellable = true)
     private void npcs$appendCarpentryInfo(ItemStack displayStack, CallbackInfoReturnable<List<Component>> cir) {
         RecipeCarpentry recipe = this.npcs$currentRecipe();
@@ -99,9 +112,8 @@ public class RecipeButtonMixin {
         if (this.npcs$multiple && !lines.isEmpty()) { moreRecipes = lines.remove(lines.size() - 1); }
         lines.add(Component.empty());
         lines.add(Component.translatable("gui.type").append(": ").append(Component.translatable("item.craft.type." + recipe.isShaped())));
-        if (hasOptions && !recipe.availability.isAvailable(player)) {
-            lines.add(Component.translatable("gui.recipebook.availability.1"));
-        }
+        int availabilityType = npcs$availabilityType(player);
+        if (availabilityType != 0) { lines.add(Component.translatable("gui.recipebook.availability." + availabilityType)); }
         if (conditions != null && !conditions.isEmpty()) {
             lines.add(Component.translatable("gui.recipebook.availability.3"));
         }

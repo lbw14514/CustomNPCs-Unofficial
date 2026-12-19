@@ -26,6 +26,10 @@ public class GuiNpcUtil {
     private static final List<Identifier> notAnimated = new ArrayList<>();
 
     public static void drawTexturedModalRect(GuiGraphicsExtractor graphics, Identifier textureLocation, int textureU, int textureV, int textureWidth, int textureHeight, float scaleSize) {
+        drawTexturedModalRect(graphics, textureLocation, textureU, textureV, textureWidth, textureHeight, scaleSize, -1);
+    }
+
+    public static void drawTexturedModalRect(GuiGraphicsExtractor graphics, Identifier textureLocation, int textureU, int textureV, int textureWidth, int textureHeight, float scaleSize, int color) {
         Minecraft.getInstance().getTextureManager().getTexture(textureLocation);
         int addV = 0;
         int drawHeight = textureHeight;
@@ -42,7 +46,8 @@ public class GuiNpcUtil {
                 graphics.pose().scale(1.0f, scale);
             }
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, textureLocation, 0, 0, (float)(textureU), (float)(textureV + addV), textureWidth, drawHeight, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, textureLocation, 0, 0, (float)(textureU), (float)(textureV + addV), textureWidth, drawHeight,
+                textureWidth, drawHeight, 256, 256, color);
     }
 
     public static void load(Identifier textureLocation, boolean isItem) {

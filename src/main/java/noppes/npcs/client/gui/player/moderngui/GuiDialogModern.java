@@ -2,7 +2,6 @@ package noppes.npcs.client.gui.player.moderngui;
 
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayList;
 import java.util.List;
 

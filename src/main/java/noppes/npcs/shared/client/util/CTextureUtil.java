@@ -22,29 +22,6 @@ public class CTextureUtil {
       return nativeImage;
    }
 
-   // 26.1 纹理由 TextureManager 按 Identifier 管理 GpuTexture，旧整数纹理 ID 的立即上传接口没有对应物，保留占位避免外部调用编译失败
-   @Deprecated
-   public static void deleteTexture(int textureId) {
-   }
-
-   @Deprecated
-   public static int uploadTextureImage(int textureId, BufferedImage texture) {
-      return textureId;
-   }
-
-   @Deprecated
-   public static void allocateTexture(int textureId, int width, int height) {
-   }
-
-   @Deprecated
-   public static void allocateTextureImpl(int glTextureId, int mipmapLevels, int width, int height) {
-   }
-
-   @Deprecated
-   public static int uploadTextureImageSub(int textureId, BufferedImage bufferedimage, int width, int height) {
-      return textureId;
-   }
-
    public static int[] updateAnaglyph(int[] colors) {
       int[] aint = new int[colors.length];
       for(int i = 0; i < colors.length; ++i) { aint[i] = anaglyphColor(colors[i]); }

@@ -115,18 +115,18 @@ public class OverlayTexturedRectWrapper extends OverlayComponentWrapper implemen
 
    @Override
    public IOverlayTexturedRect setColor(float red, float green, float blue, float alpha) {
-      setColor((int) (ValueUtil.correctFloat(alpha, 0.0f, 1.0f) * 255.0f) << 24,
-              (int) (ValueUtil.correctFloat(red, 0.0f, 1.0f) * 255.0f) << 16,
-              (int) (ValueUtil.correctFloat(green, 0.0f, 1.0f) * 255.0f) << 8,
-              (int) (ValueUtil.correctFloat(blue, 0.0f, 1.0f) * 255.0f));
+      setColor((int) (ValueUtil.correctFloat(red, 0.0f, 1.0f) * 255.0f),
+              (int) (ValueUtil.correctFloat(green, 0.0f, 1.0f) * 255.0f),
+              (int) (ValueUtil.correctFloat(blue, 0.0f, 1.0f) * 255.0f),
+              (int) (ValueUtil.correctFloat(alpha, 0.0f, 1.0f) * 255.0f));
       return this;
    }
 
    @Override
    public IOverlayTexturedRect setColor(int red, int green, int blue, int alpha) {
-      color = ValueUtil.correctInt(alpha, 0, 255) |
-              ValueUtil.correctInt(red, 0, 255) |
-              ValueUtil.correctInt(green, 0, 255) |
+      color = ValueUtil.correctInt(alpha, 0, 255) << 24 |
+              ValueUtil.correctInt(red, 0, 255) << 16 |
+              ValueUtil.correctInt(green, 0, 255) << 8 |
               ValueUtil.correctInt(blue, 0, 255);
       return this;
    }
@@ -138,7 +138,7 @@ public class OverlayTexturedRectWrapper extends OverlayComponentWrapper implemen
    }
 
    @Override
-   public float[] getRGB() { return new float[] { ARGB.red(color), ARGB.green(color), ARGB.blue(color), ARGB.alpha(color) }; }
+   public float[] getRGB() { return new float[] { ARGB.red(color) / 255.0F, ARGB.green(color) / 255.0F, ARGB.blue(color) / 255.0F, ARGB.alpha(color) / 255.0F }; }
 
    @Override
    public int getColor() { return color; }

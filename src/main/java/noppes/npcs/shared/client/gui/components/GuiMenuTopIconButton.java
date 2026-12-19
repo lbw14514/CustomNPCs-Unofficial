@@ -1,10 +1,9 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.util.Collections;
 import java.util.Iterator;
@@ -39,12 +38,9 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
    public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + height;
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
-         LegacyRenderCompat.noop(0, resource);
          graphics.pose().pushMatrix();
-         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + (active ? 2 : 0), (float)(0), (float)(active ? 32 : 0), 28, 28, 256, 256);
+         graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY() + (active ? 2 : 0), (float)(0), (float)(active ? 32 : 0), 28, 28, 256, 256, GuiLegacyCompat.color(1.0F, 1.0F, 1.0F, alpha));
          GuiBasic.renderStackInGUI(graphics, item, getX() + 6, getY() + 10, 100.0f, 1.0f, null);
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.pose().popMatrix();
       }
    
@@ -58,7 +54,6 @@ if (isHovered) {
 
    protected void drawHoveringText(GuiGraphicsExtractor graphics, List<Component> list, int x, int y, Font font) {
       if (!list.isEmpty()) {
-         LegacyRenderCompat.noop();
          int k = 0;
          Iterator<Component> var7 = list.iterator();
 
@@ -96,7 +91,6 @@ if (isHovered) {
          }
 
          graphics.pose().popMatrix();
-         LegacyRenderCompat.noop();
       }
    }
 

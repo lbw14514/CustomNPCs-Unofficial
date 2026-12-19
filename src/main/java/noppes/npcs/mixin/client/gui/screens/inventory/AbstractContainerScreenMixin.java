@@ -1,10 +1,7 @@
 package noppes.npcs.mixin.client.gui.screens.inventory;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import noppes.npcs.util.StackNbt;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -15,6 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Rarity;
 import noppes.npcs.CustomNpcs;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 import noppes.npcs.client.gui.util.GuiNpcUtil;
 import noppes.npcs.shared.client.gui.GuiBasicContainer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -117,13 +115,10 @@ public class AbstractContainerScreenMixin {
             if (color != null) {
                 org.joml.Matrix3x2fStack matrixStack = graphics.pose();
                 matrixStack.pushMatrix();
-                LegacyRenderCompat.noop();
                 matrixStack.translate(slotIn.x, slotIn.y);
                 matrixStack.scale(0.0625f, 0.0625f);
-                LegacyRenderCompat.noop(color[0], color[1], color[2], color[3]);
-                GuiNpcUtil.drawTexturedModalRect(graphics, NPCS$RARITY_LOCATIONS[type], 0, 0, 256, 256, 256.0f);
-                LegacyRenderCompat.noop();
-                LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
+                GuiNpcUtil.drawTexturedModalRect(graphics, NPCS$RARITY_LOCATIONS[type], 0, 0, 256, 256, 256.0f,
+                        GuiLegacyCompat.color(color[0], color[1], color[2], color[3]));
                 matrixStack.popMatrix();
             }
         }

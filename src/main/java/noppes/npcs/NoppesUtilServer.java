@@ -455,10 +455,12 @@ public class NoppesUtilServer {
       File modelsObjDir = new File(modelsDir, "obj");
       File armorDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/armor");
       File armorObjDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/armor");
+      File itemDefinitionsDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/items");
       if ((modelsDir.exists() || modelsDir.mkdirs()) &&
               (armorDir.exists() || armorDir.mkdirs()) &&
               (armorObjDir.exists() || armorObjDir.mkdirs()) &&
-              (modelsObjDir.exists() || modelsObjDir.mkdirs())) {
+              (modelsObjDir.exists() || modelsObjDir.mkdirs()) &&
+              (itemDefinitionsDir.exists() || itemDefinitionsDir.mkdirs())) {
           // Models
          File itemModel = new File(modelsDir, fileName + ".json");
          Map<File, String> modelDatas = new HashMap<>();
@@ -561,7 +563,16 @@ public class NoppesUtilServer {
                } // 0: Simple
             }
          }
-         // Write
+          int itemType = customitem.getElementType();
+          // 26.1 模型加载先读 items 定义 旧 models/item 不再自动作为物品入口
+          // 弓 盾 鱼竿的切换定义由 ClientItemModelCompat 生成 这里先写普通定义会占掉它的补写位置
+          if (itemType == 0 || itemType == 1 || itemType == 2 || itemType == 3 || itemType == 6) {
+             File itemDefinition = new File(itemDefinitionsDir, fileName + ".json");
+             if (!itemDefinition.exists()) {
+                modelDatas.put(itemDefinition, "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + CustomNpcs.MODID + ":item/" + fileName + "\"}}");
+             }
+          }
+          // Write
          for (Map.Entry<File, String> entry: modelDatas.entrySet()) {
             if (Util.instance.saveFile(entry.getKey(), entry.getValue())) {
                LogWriter.debug("Create Default Item Model for \"" + name + "\" item. File: " + entry.getKey().getName());

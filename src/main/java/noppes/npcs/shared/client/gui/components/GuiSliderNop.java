@@ -2,11 +2,10 @@ package noppes.npcs.shared.client.gui.components;
 
 import net.minecraft.resources.Identifier;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -103,21 +102,18 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    @Override
    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
+      Identifier widgets = Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png");
+      int tint = GuiLegacyCompat.color(1.0F, 1.0F, 1.0F, alpha);
       int h0 = height / 2;
       int h1 = height - h0;
       int x = getX();
       int y = getY();
       int wp = width / 2;
       // background
-      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y, (float)(0), (float)(46), wp, h0, 256, 256); // left up
-      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x, y + h0, (float)(0), (float)(66 - h1), wp, h1, 256, 256); // left down
-      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x + wp, y, (float)(200 - wp), (float)(46), wp, h0, 256, 256); // right up
-      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), x + wp, y + h0, (float)(200 - wp), (float)(66 - h1), wp, h1, 256, 256); // right down
+      graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, x, y, (float)(0), (float)(46), wp, h0, 256, 256, tint); // left up
+      graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, x, y + h0, (float)(0), (float)(66 - h1), wp, h1, 256, 256, tint); // left down
+      graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, x + wp, y, (float)(200 - wp), (float)(46), wp, h0, 256, 256, tint); // right up
+      graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, x + wp, y + h0, (float)(200 - wp), (float)(66 - h1), wp, h1, 256, 256, tint); // right down
       // scroll
       renderBg(graphics);
       GuiButtonNop.renderString(graphics, getMessage(), getX(), getY(), getX() + getWidth(), getY() + getHeight(),
@@ -179,8 +175,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
 
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
          int lvt_4_1_ = (isHovered || isFocused() ? 2 : 1) * 20;
          int x = getX() + (int)((double)sliderValue * (double)(getWidth() - 8));
          int y = getY();

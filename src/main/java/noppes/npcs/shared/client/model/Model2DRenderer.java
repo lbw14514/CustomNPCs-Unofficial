@@ -1,14 +1,7 @@
 package noppes.npcs.shared.client.model;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.PoseStack.Pose;
-import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.math.Axis;
 import java.awt.image.BufferedImage;
 import java.io.FileInputStream;
@@ -18,7 +11,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
-import noppes.npcs.shared.client.model.util.BatchRenderer;
 import noppes.npcs.shared.client.model.util.CustomRenderStates;
 import noppes.npcs.shared.client.model.util.Polygon;
 import noppes.npcs.shared.client.model.util.Vertex;
@@ -260,10 +252,6 @@ public class Model2DRenderer extends NopModelPart {
          renderModel(location, mstack.last().normal(), mstack.last().pose(), builder, lightMapUV, overlayUV, red, green, blue, alpha);
          mstack.popPose();
       }
-   }
-
-   public void render(Identifier resource, PoseStack mstack, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {
-      // 2026-12-19 26.1 旧 VertexBuffer 立即着色器路径已移除 该重载待按新渲染提交管线重写 暂不绘制
    }
 
    public void renderModel(Identifier resource, Matrix3f matrix3f, Matrix4f matrix4f, VertexConsumer builder, int lightMapUV, int overlayUV, float red, float green, float blue, float alpha) {

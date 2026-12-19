@@ -24,6 +24,7 @@ public class RecipeBookPageMixin {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void npcs$useCustomOverlay(RecipeBookComponent<?> parent, SlotSelectTime slotSelectTime, boolean isFurnaceMenu, CallbackInfo ci) {
-        this.overlay = new CustomOverlayRecipeComponent();
+        // 父类路径仍要按共享计时轮播材料 熔炉菜单也要保留熔炉按钮贴图
+        this.overlay = new CustomOverlayRecipeComponent(slotSelectTime, isFurnaceMenu);
     }
 }

@@ -3,7 +3,6 @@ package noppes.npcs.client.gui.model;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

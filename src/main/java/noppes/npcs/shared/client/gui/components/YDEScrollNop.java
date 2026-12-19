@@ -1,10 +1,9 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -414,11 +413,9 @@ public class YDEScrollNop extends GuiBasic
     }
 
     private void drawHorizontalScrollBar(GuiGraphicsExtractor graphics, float gray) {
-        LegacyRenderCompat.noop(0, resource);
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
         matrixStack.pushMatrix();
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         matrixStack.translate(guiLeft + 1.0f, guiTop + height - 10.0f);
         matrixStack.scale(0.5f, 0.5f);
 
@@ -445,21 +442,19 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.pushMatrix();
             matrixStack.translate(guiLeft + 2.0f + thumbX, guiTop + height - 9.0f);
             matrixStack.scale(0.5f, 0.5f);
-            LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
+            int tint = GuiLegacyCompat.color(gray, gray, gray, 1.0F);
 
-            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(240), thumbWidth, 16, 256, 256);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, thumbWidth, 0, (float)(220 - thumbWidth), (float)(240), thumbWidth, 16, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(240), thumbWidth, 16, 256, 256, tint);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, thumbWidth, 0, (float)(220 - thumbWidth), (float)(240), thumbWidth, 16, 256, 256, tint);
 
             matrixStack.popMatrix();
         }
     }
 
     private void drawVerticalScrollBar(GuiGraphicsExtractor graphics, float gray) {
-        LegacyRenderCompat.noop(0, resource);
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
         matrixStack.pushMatrix();
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         matrixStack.translate(guiLeft + width - 10.0f, guiTop + tabHeight);
         matrixStack.scale(0.5f, 0.5f);
 
@@ -488,10 +483,10 @@ public class YDEScrollNop extends GuiBasic
             matrixStack.pushMatrix();
             matrixStack.translate(guiLeft + width - 9.0f, guiTop + tabHeight + 1.0f + thumbY);
             matrixStack.scale(0.5f, 0.5f);
-            LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
+            int tint = GuiLegacyCompat.color(gray, gray, gray, 1.0F);
 
-            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(240), (float)(0), 16, thumbHeight, 256, 256);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, thumbHeight, (float)(240), (float)(256 - thumbHeight), 16, thumbHeight, 256, 256);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(240), (float)(0), 16, thumbHeight, 256, 256, tint);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, thumbHeight, (float)(240), (float)(256 - thumbHeight), 16, thumbHeight, 256, 256, tint);
 
             matrixStack.popMatrix();
         }

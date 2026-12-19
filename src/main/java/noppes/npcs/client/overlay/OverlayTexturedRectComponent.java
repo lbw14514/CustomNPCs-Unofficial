@@ -1,9 +1,5 @@
 package noppes.npcs.client.overlay;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -24,7 +20,7 @@ public class OverlayTexturedRectComponent implements IOverlayRenderComponent {
    protected final int textureMaxX;
    protected final int textureMaxY;
    protected final int id;
-   protected final float[] layerColor;
+   protected final int layerColor;
    protected final float scale;
    protected final String texture;
    protected AlignmentType alignment;
@@ -43,7 +39,7 @@ public class OverlayTexturedRectComponent implements IOverlayRenderComponent {
       textureMaxY = component.getTextureMaxY();
       alignment = AlignmentType.get(component.getAlignment());
       scale = component.getScale();
-      layerColor = component.getRGB();
+      layerColor = component.getColor();
       minecraft = Minecraft.getInstance();
    }
 
@@ -61,10 +57,10 @@ public class OverlayTexturedRectComponent implements IOverlayRenderComponent {
       matrixStack.pushMatrix();
       matrixStack.translate(xPos, yPos);
       matrixStack.scale(scale, scale);
-      if (layerColor[3] != 0) { LegacyRenderCompat.noop(layerColor[0], layerColor[1], layerColor[2], layerColor[3]); }
       Identifier resLoc = Identifier.tryParse(texture);
       if (texture.isEmpty() || resLoc == null) { graphics.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010); } // no texture
-      else { graphics.blit(RenderPipelines.GUI_TEXTURED, resLoc, 0, 0, textureX, textureY, width, height, textureMaxX, textureMaxY); }
+      // 旧版用着色器颜色给贴图染色 26.1 把颜色乘进提交图元
+      else { graphics.blit(RenderPipelines.GUI_TEXTURED, resLoc, 0, 0, textureX, textureY, width, height, width, height, textureMaxX, textureMaxY, layerColor); }
       matrixStack.popMatrix();
    }
 

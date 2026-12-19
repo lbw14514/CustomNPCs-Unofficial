@@ -460,21 +460,10 @@ public class ClientProxy extends CommonProxy {
          return font;
       }
 
-      public int draw(PoseStack posestack, MultiBufferSource.BufferSource bufferSource, Object obj, float x, float y, int color) {
-         String text = obj instanceof Component component ? Util.instance.getOldFormattedText(component) : String.valueOf(obj);
-         if (useCustomFont && textFont.hasFont()) { return textFont.draw(posestack, text, x, y, color); }
-         else {
-            net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
-            font.drawInBatch(text, x, y, color, true, posestack.last().pose(), bufferSource,
-                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT);
-            return (int)(x + font.width(text));
-         }
-      }
-
       public int draw(@Nonnull GuiGraphicsExtractor graphics, Object obj, float x, float y, int color) {
          String text = obj instanceof Component component ? Util.instance.getOldFormattedText(component) : String.valueOf(obj);
          if (useCustomFont && textFont.hasFont()) {
-            return textFont.draw(new PoseStack(), text, x, y, color);
+            return textFont.draw(graphics, text, x, y, color);
          }
          net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
          graphics.text(font, text, (int)x, (int)y, color, true);

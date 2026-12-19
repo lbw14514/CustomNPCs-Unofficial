@@ -1,10 +1,7 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -39,13 +36,11 @@ public class GuiMenuTopButton extends GuiButtonNop {
       if (visible) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(0, texture != null ? texture : resource);
+         int tint = layerColor != 0 ? layerColor : 0xFFFFFFFF;
          int h = height - (isFocused() ? 0 : 2);
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + h;
          if (render != null) { render.onRender(this, graphics, mouseX, mouseY, partialTicks); }
          else {
-            if (rotated) { noppes.npcs.util.LegacyRenderCompat.noop(); }
             int x = getX();
             int y = getY();
             int state = getState();
@@ -53,23 +48,17 @@ public class GuiMenuTopButton extends GuiButtonNop {
                graphics.fill(x - 1, y - 1, x + width + 1, y + h + 1, 0xFF202020);
                graphics.fill(x, y, x + width, y + h, 0xFFA0A0A0);
             }
-            if (layerColor != 0) {
-               LegacyRenderCompat.noop((float) ARGB.red(layerColor) / 255.0f,
-                       (float) ARGB.green(layerColor) / 255.0f,
-                       (float) ARGB.blue(layerColor) / 255.0f,
-                       (float) ARGB.alpha(layerColor) / 255.0f);
-            }
             if (texture == null) {
-               graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY(), (float)(0), (float)(state * 20), getWidth() / 2, h, 256, 256);
-               graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() + getWidth() / 2, getY(), (float)(200 - getWidth() / 2), (float)(state * 20), getWidth() / 2, h, 256, 256);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX(), getY(), (float)(0), (float)(state * 20), getWidth() / 2, h, 256, 256, tint);
+               graphics.blit(RenderPipelines.GUI_TEXTURED, resource, getX() + getWidth() / 2, getY(), (float)(200 - getWidth() / 2), (float)(state * 20), getWidth() / 2, h, 256, 256, tint);
             }
             else {
                matrixStack.pushMatrix();
                if (isSimple) {
                   int w0 = width / 2;
                   int w1 = width - w0;
-                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(txrX), (float)(txrY + state * h), w0, h, 256, 256);
-                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + w0, y, (float)(txrX + txrW - w0), (float)(txrY + state * h), w1, h, 256, 256);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float)(txrX), (float)(txrY + state * h), w0, h, 256, 256, tint);
+                  graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + w0, y, (float)(txrX + txrW - w0), (float)(txrY + state * h), w1, h, 256, 256, tint);
                }
                else {
                   boolean isPrefabricated = txrW == 0;
@@ -81,10 +70,10 @@ public class GuiMenuTopButton extends GuiButtonNop {
                   matrixStack.scale(scaleW, scaleH);
                   if (isPrefabricated) {
                      tw = (int) (((float) width / 2.0f) / scaleH);
-                     graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
-                     graphics.blit(RenderPipelines.GUI_TEXTURED, texture, tw, 0, (float)(txrX + 200 - tw), (float)(txrY + state * th), tw, th, 256, 256);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256, tint);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, texture, tw, 0, (float)(txrX + 200 - tw), (float)(txrY + state * th), tw, th, 256, 256, tint);
                   } else {
-                     graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256);
+                     graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(txrX), (float)(txrY + state * th), tw, th, 256, 256, tint);
                   }
                }
                matrixStack.popMatrix();

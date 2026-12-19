@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -22,6 +23,7 @@ import noppes.npcs.*;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.blocks.custom.CustomCauldronBlock;
 import noppes.npcs.client.ClientEventHandler;
+import noppes.npcs.client.compat.GuiPreview3DCompat;
 import noppes.npcs.client.particles.CustomParticleType;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
 import noppes.npcs.client.renderer.obj.ParameterizedModel;
@@ -228,9 +230,22 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
      * Renders a block inside the preview field using the same matrix setup as SubGuiEditAnimation.
      */
     private void renderBlockInSlot(GuiGraphicsExtractor graphics, Block block, int centerX, int centerY, float partialTicks) {
-        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的 3D 方块预览改为物品图标
-        ItemStack stack = new ItemStack(block.asItem());
-        if (!stack.isEmpty()) { graphics.item(stack, centerX - 8, centerY - 8); }
+        BlockState state = block.defaultBlockState();
+        // 沿用旧版旋转方块预览的矩阵 26.1 改为提交方块模型状态
+        long time = 5000L;
+        float angle = (System.currentTimeMillis() % time) * 360.0F / time;
+        Matrix4f transform = ModelBuffer.guiMatrix(graphics)
+                .translate(centerX - 1.25F, centerY - 1.0F, 50.0F)
+                .rotate(Axis.XP.rotationDegrees(-30.0F))
+                .rotate(Axis.YP.rotationDegrees(angle))
+                .scale(-16.0F, -16.0F, -16.0F)
+                .translate(-0.5F, -0.5F, -0.5F);
+        if (block instanceof DoorBlock) { transform.translate(0.0F, -0.5F, -0.4F); }
+        BlockPos pos = minecraft.level != null && player != null ? player.blockPosition() : BlockPos.ZERO;
+        if (!GuiPreview3DCompat.renderBlockPreview(graphics, state, pos, transform, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)) {
+            ItemStack stack = new ItemStack(block.asItem());
+            if (!stack.isEmpty()) { graphics.item(stack, centerX - 8, centerY - 8); }
+        }
     }
 
     /**

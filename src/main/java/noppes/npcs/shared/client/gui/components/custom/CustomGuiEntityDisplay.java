@@ -1,9 +1,8 @@
 package noppes.npcs.shared.client.gui.components.custom;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -40,7 +39,9 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
 
    @SuppressWarnings("deprecation")
    public static void renderEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, double z, float yaw, float pitch) {
-      // 2026-12-19 26.1 已移除 EntityRenderDispatcher.render 立即 3D 提交，实体预览暂占位待改渲染状态管线
+      // 旧入口靠外层 3D 矩阵摆位置 26.1 GUI 只有二维姿态 改成在 GUI 坐标 (x,y) 固定朝向出预览
+      if (entity == null) { return; }
+      GuiLegacyCompat.renderEntity(graphics, entity, x, y, 1.0F, Math.round(yaw), Math.round(pitch), 0.0D, 0.0D, 0.0F, 0.0F, 1, false);
    }
 
    @Override
@@ -94,7 +95,8 @@ if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener !=
    public static void drawEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, float zoomed, int rotation, int vertical,
                                  double xMouse, double yMouse, float guiLeft, float guiTop,
                                  int followCursor, boolean showRiders) {
-      // 2026-12-19 26.1 已移除 EntityRenderDispatcher.render 与旧光照立即提交，实体预览暂占位待改渲染状态管线
+      if (entity == null) { return; }
+      GuiLegacyCompat.renderEntity(graphics, entity, x, y, zoomed, rotation, vertical, xMouse, yMouse, guiLeft, guiTop, followCursor, showRiders);
    }
 
    @Override

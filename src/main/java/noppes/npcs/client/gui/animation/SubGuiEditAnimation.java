@@ -25,10 +25,12 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,6 +38,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.constants.AnimationKind;
+import noppes.npcs.constants.EnumAnimationStages;
 import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.client.ClientEventHandler;
 import noppes.npcs.client.NoppesUtil;
@@ -46,6 +49,7 @@ import noppes.npcs.client.gui.select.SubGuiSoundSelection;
 import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.client.model.ModelNpcAlt;
 import noppes.npcs.client.compat.GuiLegacyCompat;
+import noppes.npcs.client.compat.GuiPreview3DCompat;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
 import noppes.npcs.client.model.animation.*;
 import noppes.npcs.controllers.AnimationController;
@@ -62,6 +66,7 @@ import noppes.npcs.shared.common.util.LogWriter;
 import noppes.npcs.util.Util;
 import noppes.npcs.util.ValueUtil;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import javax.annotation.Nonnull;
 import java.awt.*;
@@ -719,7 +724,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        /*
         if (hasSubGui()) {
             getSubGui().extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
@@ -904,7 +908,6 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         if (!hasSubGui()) {
             matrixStack.pushMatrix();
             graphics.enableScissor(workU + 1, workV + 1, workU + workS - 2, workV + workS - 2);
-            graphics.enableScissor(guiLeft + imageWidth + 2, guiTop + 30, guiLeft + imageWidth + 78, guiTop + 106);
             drawWork(graphics, partialTicks);
             graphics.disableScissor();
             matrixStack.popMatrix();
@@ -2451,6 +2454,34 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         transform.rotate(Axis.YP.rotationDegrees(180.0F));
         transform.scale(-16.0F * winScale, -16.0F * winScale, -16.0F * winScale);
         Matrix4f mesh = new Matrix4f(transform).translate(0.0F, 0.0F, -1.0F);
+        // 方块沿用旧网格姿态 26.1 改为逐个提交模型状态
+        BlockState baseState = switch (blockType) {
+            case 1 -> Blocks.AIR.defaultBlockState();
+            case 3 -> Blocks.STONE_STAIRS.defaultBlockState();
+            case 4 -> Blocks.STONE_SLAB.defaultBlockState();
+            case 5 -> Blocks.WHITE_CARPET.defaultBlockState();
+            default -> Blocks.STONE.defaultBlockState();
+        };
+        int yH = blockType == 0 ? blockSize : 0;
+        for (int by = -yH; by <= yH; by++) {
+            for (int bx = -blockSize; bx <= blockSize; bx++) {
+                for (int bz = -blockSize; bz <= blockSize; bz++) {
+                    BlockPos pos = new BlockPos(bx, by + (blockSize == 0 ? 0 : 1), bz);
+                    BlockState state = baseState;
+                    if (blockType == 0) {
+                        BlockState envState = environmentStates.get(pos);
+                        if (envState != null) { state = envState; }
+                    }
+                    if (state.isAir()) { continue; }
+                    Matrix4f blockTransform = new Matrix4f(transform)
+                            .translate(bx, by - (blockSize == 0 || blockType > 1 ? 1 : 0), bz);
+                    if (blockType == 4) { blockTransform.translate(0.0F, 0.5F, 0.0F); }
+                    else if (blockType == 5) { blockTransform.translate(0.0F, 0.9375F, 0.0F); }
+                    GuiPreview3DCompat.renderBlockPreview(graphics, state, pos, blockTransform,
+                            LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                }
+            }
+        }
         if (meshType == 0) {
             drawLine(graphics, mesh, 0.0F, 0.0F, 0.0F, 10.0D, 0, 1.0F, 0.0F, 0.0F);
             drawLine(graphics, mesh, 0.0F, 0.0F, 0.0F, 10.0D, 1, 0.0F, 1.0F, 0.0F);
@@ -2549,6 +2580,27 @@ public class SubGuiEditAnimation extends GuiNPCInterface
                     .rotate(Axis.YP.rotationDegrees((float) Math.toDegrees(-yaw)))
                     .rotate(Axis.XP.rotationDegrees((float) Math.toDegrees(-Math.atan2(frame.motions[1], frame.motions[0]))));
             drawArrow(graphics, arrow, radius, red, green, blue);
+        }
+        if (showNPC != null) {
+            GuiPreview3DCompat.prepareAnimationEntity(showNPC, npc);
+            float centerX = workU + workS / 2.0F + dispPos[0];
+            float pixels = 16.0F * winScale * dispScale;
+            // 旧矩阵把脚底放在工作区中心下方 25 像素处 这里按身体中心回算锚点让角色站在方块层上
+            float centerY = workV + workS / 2.0F + dispPos[1] + (25.0F - 14.4F * winScale) * dispScale;
+            GuiPreview3DCompat.renderEntityPreview(graphics, showNPC, centerX, centerY, pixels,
+                    dispRot[0], dispRot[1], dispRot[2]);
+            if (blockType == 0) {
+                Matrix4f envTransform = new Matrix4f(transform).translate(0.5F, 0.0F, -0.5F);
+                for (Entity e : environmentEntitys) {
+                    int ex = Math.abs((int) Math.round(e.getX()));
+                    int ey = Math.abs((int) Math.round(e.getY()));
+                    int ez = Math.abs((int) Math.round(e.getZ()));
+                    if (Math.max(ex, Math.max(ey, ez)) > blockSize) { continue; }
+                    Vector3f screen = envTransform.transformPosition(
+                            new Vector3f((float) e.getX(), (float) e.getY(), (float) e.getZ()), new Vector3f());
+                    GuiPreview3DCompat.renderEntityPreview(graphics, e, screen.x, screen.y, pixels, 0.0F, 0.0F, 0.0F);
+                }
+            }
         }
     }
 

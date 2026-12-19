@@ -1,7 +1,5 @@
 package noppes.npcs.shared.client.gui;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import com.mojang.blaze3d.platform.Lighting;
@@ -25,6 +23,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.gui.subgui.IPartSetting;
+import noppes.npcs.client.compat.GuiPreview3DCompat;
 import noppes.npcs.client.gui.select.SubGuiColorSelector;
 import noppes.npcs.client.gui.SubGuiPartSetting;
 import noppes.npcs.client.gui.model.GuiCreationParts;
@@ -160,7 +159,8 @@ public class GuiModelPart extends GuiBasic {
         graphics.fill(0, 0, 68, 68, 0x80000000);
         graphics.fill(1, 1, 67, 67, 0xFFC0C0C0);
         matrixStack.pushMatrix();
-        graphics.enableScissor((int) xPos + 1, (int) y + 1, (int) xPos + 67, (int) y + 67);
+        // 26.1 的裁剪坐标会再过一遍当前姿态，这里用格内相对坐标避免缩略图被剪到屏幕外
+        graphics.enableScissor(1, 1, 67, 67);
         if (!parent.hasSubGui()) { renderModel(graphics); }
         else if (parent.getSubGui() instanceof IPartSetting && disableButtons) { renderModel(graphics); }
         int x = 54;
@@ -231,7 +231,9 @@ public class GuiModelPart extends GuiBasic {
     }
 
     private void renderModel(GuiGraphicsExtractor graphics) {
-        // 2026-12-19 26.1 已移除立即 3D 提交，部件预览待改 EntityRenderState 管线，这里暂占位
+        if (biped == null || !(parent.npc instanceof EntityCustomNpc npc)) { return; }
+        // 外层姿态已平移到格子左上角，helper 会补旧版的 +1 和模型偏移
+        GuiPreview3DCompat.renderModelPartPreview(graphics, npc, biped, modelData, renderData, part, data, 0.0F, 0.0F, zPos);
     }
 
 }

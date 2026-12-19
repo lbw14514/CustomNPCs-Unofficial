@@ -36,6 +36,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.CubeMapTexture;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -118,7 +119,6 @@ import noppes.npcs.client.gui.yellow_de.GuiYellowDialogEditor;
 import noppes.npcs.client.gui.yellow_de.data.UtilYDE;
 import noppes.npcs.client.model.animation.AnimationConfig;
 import noppes.npcs.client.renderer.MarkRenderer;
-import noppes.npcs.client.renderer.RecordedGeometry;
 import noppes.npcs.client.renderer.WorldOverlayRenderer;
 import noppes.npcs.client.renderer.obj.ModelBuffer;
 import noppes.npcs.client.renderer.obj.ParameterizedModel;
@@ -222,8 +222,12 @@ public class ClientEventHandler {
 
     public static void clearSchemes() { schemes.clear(); }
 
-    public static void renderSchem(PoseStack matrixStack, MultiBufferSource bufferSource, SubmitNodeCollector collector, float partialTick, SchematicWrapper schem, int rotation, double x, double y, double z) {
-        WorldOverlayRenderer.renderSchem(matrixStack, bufferSource, collector, partialTick, schem, rotation, x, y, z);
+    public static void renderSchem(PoseStack matrixStack, MultiBufferSource bufferSource, float partialTick, SchematicWrapper schem, int rotation, double x, double y, double z, BlockPos anchor) {
+        WorldOverlayRenderer.renderSchem(matrixStack, bufferSource, partialTick, schem, rotation, x, y, z, anchor);
+    }
+
+    public static void submitSchemExtras(PoseStack matrixStack, SubmitNodeCollector collector, CameraRenderState camera, float partialTick, SchematicWrapper schem, int rotation, double x, double y, double z, BlockPos anchor) {
+        WorldOverlayRenderer.submitSchemExtras(matrixStack, collector, camera, partialTick, schem, rotation, x, y, z, anchor);
     }
 
     public static void renderSphere(Matrix4f matrix, VertexConsumer consumer,
@@ -661,7 +665,7 @@ public class ClientEventHandler {
         }
     }
 
-    /** 26.1 世界叠加层必须在提交阶段写入 SubmitNodeCollector 渲染阶段只负责提交节点 */
+    /** 26.1 方块实体附加外观与特殊模型只能走提交节点 在进入渲染阶段前交给对应渲染器 */
     @SubscribeEvent
     public void cnpcSubmitCustomGeometry(SubmitCustomGeometryEvent event) {
         mc = Minecraft.getInstance();
@@ -670,7 +674,7 @@ public class ClientEventHandler {
         ensureInGame();
         PoseStack poseStack = event.getPoseStack();
         SubmitNodeCollector collector = event.getSubmitNodeCollector();
-        RecordedGeometry geometry = new RecordedGeometry();
+        CameraRenderState cameraState = event.getLevelRenderState().cameraRenderState;
         Camera camera = mc.gameRenderer.getMainCamera();
         float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         // Schematics builder blocks
@@ -688,10 +692,62 @@ public class ClientEventHandler {
                         tile.getShow() &&
                         mc.player.level() == tile.getLevel() &&
                         wrapper != null) {
-                    renderSchem(poseStack, geometry, collector, partialTick, wrapper, tile.rotation,
+                    submitSchemExtras(poseStack, collector, cameraState, partialTick, wrapper, tile.rotation,
                             tile.getBlockPos().getX() - camera.position().x + 1.0f,
                             tile.getBlockPos().getY() - camera.position().y + tile.yOffset,
-                            tile.getBlockPos().getZ() - camera.position().z + 1.0f);
+                            tile.getBlockPos().getZ() - camera.position().z + 1.0f,
+                            tile.getBlockPos().offset(1, 0, 1));
+                }
+            }
+        }
+        // 手持建造方块时的蓝图预览 只补交方块实体附加
+        BuilderData builder = ItemBuilder.getBuilder(mc.player.getMainHandItem(), mc.player);
+        if (builder != null && builder.getID() > -1) {
+            BlockPos pos = null;
+            if (builder.getType() == 4) { pos = BlockPos.ZERO; }
+            else if (mc.hitResult instanceof BlockHitResult blockHitResult && mc.hitResult.getType() == HitResult.Type.BLOCK) { pos = blockHitResult.getBlockPos(); }
+            SchematicPlacement placement = pos == null ? null : resolveBuilderSchematic(builder, pos, camera);
+            if (placement != null) {
+                submitSchemExtras(poseStack, collector, cameraState, partialTick, placement.schema, placement.rotation,
+                        placement.x, placement.y, placement.z, placement.anchor);
+            }
+        }
+        CustomNpcs.debugData.end(mc.player);
+    }
+
+    /** 26.1 提交节点里半透明阶段排在半透明地形前 叠加层改到 AfterLevel 直接写主缓冲 接近旧版 AfterTranslucentBlocks 时机 */
+    @SubscribeEvent
+    public void cnpcRenderWorldOverlay(RenderLevelStageEvent.AfterLevel event) {
+        mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) { return; }
+        CustomNpcs.debugData.start(mc.player);
+        ensureInGame();
+        PoseStack poseStack = event.getPoseStack();
+        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
+        // AfterLevel 时关卡矩阵已弹栈 这里补压相机旋转 顶点仍是相机相对坐标
+        RenderSystem.getModelViewStack().pushMatrix().mul(event.getModelViewMatrix());
+        Camera camera = mc.gameRenderer.getMainCamera();
+        float partialTick = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        // Schematics builder blocks
+        if (!schemes.isEmpty()) {
+            for (TileBuilder tile : new ArrayList<>(schemes)) {
+                if (tile == null || !tile.hasLevel() ||
+                        !tile.hasSchematic() || !tile.getShow() ||
+                        !(Objects.requireNonNull(tile.getLevel()).getBlockEntity(tile.getBlockPos()) instanceof TileBuilder)) {
+                    schemes.remove(tile);
+                    continue;
+                }
+                SchematicWrapper wrapper = tile.getSchematic();
+                if (tile.getBlockPos() != BlockPos.ZERO &&
+                        tile.getBlockPos().distSqr(mc.player.blockPosition()) <= 1000000.0D &&
+                        tile.getShow() &&
+                        mc.player.level() == tile.getLevel() &&
+                        wrapper != null) {
+                    renderSchem(poseStack, bufferSource, partialTick, wrapper, tile.rotation,
+                            tile.getBlockPos().getX() - camera.position().x + 1.0f,
+                            tile.getBlockPos().getY() - camera.position().y + tile.yOffset,
+                            tile.getBlockPos().getZ() - camera.position().z + 1.0f,
+                            tile.getBlockPos().offset(1, 0, 1));
                 }
             }
         }
@@ -701,7 +757,7 @@ public class ClientEventHandler {
             BlockPos pos = null;
             if (builder.getType() == 4) { pos = BlockPos.ZERO; }
             else if (mc.hitResult instanceof BlockHitResult blockHitResult && mc.hitResult.getType() == HitResult.Type.BLOCK) { pos = blockHitResult.getBlockPos(); }
-            if (pos != null) { renderZone(poseStack, geometry, collector, camera, builder, pos); }
+            if (pos != null) { renderZone(poseStack, bufferSource, null, camera, builder, pos); }
         }
         // Show quest points
         PlayerCompassData compassData = PlayerData.get(mc.player).compass;
@@ -719,9 +775,9 @@ public class ClientEventHandler {
                             poseStack.pushPose();
                             poseStack.translate(task.pos.getX() + 0.5d, task.pos.getY() + 0.5d, task.pos.getZ() + 0.5d);
                             poseStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
-                            WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), aabb,
+                            WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), poseStack.last().pose(), aabb,
                                     red, green, blue, 0.75f);
-                            WorldOverlayRenderer.renderFilledBox(geometry.getBuffer(RenderTypes.debugFilledBox()),
+                            WorldOverlayRenderer.renderFilledBox(bufferSource.getBuffer(RenderTypes.debugFilledBox()),
                                     poseStack.last().pose(), aabb, true, red, green, blue, 0.15f);
                             poseStack.popPose();
                         }
@@ -747,10 +803,10 @@ public class ClientEventHandler {
                 float w = entity.getBbWidth() / 2;
                 if (mc.player.distanceTo(entity) - w <= 5.0) {
                     poseStack.pushPose();
-                    WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), bounds,
+                    WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), poseStack.last().pose(), bounds,
                             0.8f, 0.8f, 0.8f, 0.8f);
                     if (entity.equals(highlightedEntity)) {
-                        WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), bounds.inflate(entity.getBbWidth() / 20.0),
+                        WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), poseStack.last().pose(), bounds.inflate(entity.getBbWidth() / 20.0),
                                 0.8f, 0.3f, 0.6f, 1.0f);
                     }
                     if (entity instanceof EntityNPCInterface npc) {
@@ -759,7 +815,7 @@ public class ClientEventHandler {
                             List<AABB> hitBoxes = anim.getDamageHitboxes(npc, npc.animation.getAnimationCurrentFrameID());
                             if (hitBoxes != null && !hitBoxes.isEmpty()) {
                                 for (AABB hitBox : hitBoxes) {
-                                    WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(), hitBox,
+                                    WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), poseStack.last().pose(), hitBox,
                                             1.0f, 0.0f, 0.0f, 0.5f);
                                 }
                             }
@@ -774,7 +830,7 @@ public class ClientEventHandler {
         if (mainStack.getItem() instanceof ItemNpcMovingPath || offStack.getItem() instanceof ItemNpcMovingPath) {
             Entity entity = ItemNpcMovingPath.getNpc(mainStack.getItem() instanceof ItemNpcMovingPath ? mainStack : offStack, mc.level);
             if (entity instanceof EntityCustomNpc npc) {
-                renderNpcMovingPath(poseStack, geometry, camera, npc);
+                renderNpcMovingPath(poseStack, bufferSource, camera, npc);
             }
             else { movingPath.clear(); }
         }
@@ -791,7 +847,7 @@ public class ClientEventHandler {
                 poseStack.translate(pos.getX() + 0.5d, pos.getY(), pos.getZ() + 0.5d);
                 poseStack.translate(-camera.position().x, -camera.position().y, -camera.position().z);
                 poseStack.mulPose(Axis.YP.rotationDegrees((float) ((System.currentTimeMillis() / 7) % 360)));
-                WorldOverlayRenderer.lineBox(geometry.getBuffer(RenderTypes.lines()), poseStack.last().pose(),
+                WorldOverlayRenderer.lineBox(bufferSource.getBuffer(RenderTypes.lines()), poseStack.last().pose(),
                         new AABB(-0.35d, 0.15d, -0.35d, 0.35d, 0.85d, 0.35d), 1.0f, 0.50f, 1.0f, 1.0f);
                 poseStack.popPose();
             }
@@ -801,10 +857,11 @@ public class ClientEventHandler {
         for (Zone3D reg : BorderController.getInstance().getRegionsInWorld(mc.level.dimension().identifier())) {
             if (mc.player.isCreative()) { dist = Math.max(250.0d, Math.max(Math.max(reg.getMaxX(), reg.getMaxY()), reg.getMaxZ()) * 2.0d); }
             if (reg == null || !reg.dimension.equals(mc.level.dimension().identifier()) || reg.distanceTo(mc.player) > dist) { continue; }
-            if (mc.player.isCreative()) { renderRegion(poseStack, geometry, camera, partialTick, reg, id); }
-            else if (reg.showInClient) { renderRegion(poseStack, geometry, camera, reg, -1); }
+            if (mc.player.isCreative()) { renderRegion(poseStack, bufferSource, camera, partialTick, reg, id); }
+            else if (reg.showInClient) { renderRegion(poseStack, bufferSource, camera, reg, -1); }
         }
-        geometry.submit(collector);
+        bufferSource.endBatch();
+        RenderSystem.getModelViewStack().popMatrix();
         CustomNpcs.debugData.end(mc.player);
     }
     private void setRotation(Camera camera, float yaw, float pitch) {
@@ -1109,7 +1166,7 @@ public class ClientEventHandler {
         if (npc.getTarget() != null) {
             LivingEntity target = npc.getTarget();
             matrixStack.pushPose();
-            matrixStack.translate(dx, dy, dz);
+            // 顶点已经减过相机位置 这里再平移一次会偏到两倍相机偏移处
             r = 0.8f;
             g = 0.0f;
             b = 0.8f;
@@ -1129,7 +1186,7 @@ public class ClientEventHandler {
                 for (int ni = 0; ni < npc.navigating.getNodeCount(); ni++) { nodes.add(npc.navigating.getNode(ni)); } // 26.1 Path 改为 final 不能再用 mixin 强转 改走公开的节点访问器
             if (nodes != null) {
                 matrixStack.pushPose();
-                matrixStack.translate(dx, dy, dz);
+                // 顶点坐标已含相机偏移 不能再叠加
                 r = 0.156862f;
                 g = 0.705882f;
                 b = 0.352941f;
@@ -1170,7 +1227,7 @@ public class ClientEventHandler {
         // Can Way
         if (movingPath.size() > 1) {
             matrixStack.pushPose();
-            matrixStack.translate(dx, dy, dz);
+            // 顶点坐标已含相机偏移 不能再叠加
             r = 0.8f;
             g = 0.8f;
             b = 0.8f;
@@ -1771,42 +1828,10 @@ public class ClientEventHandler {
             matrixStack.popPose();
         }
         else if (builder.getType() == 3) {
-            if (!builder.schematicName.isEmpty()) {
-                String name = builder.schematicName + ".schematic";
-                if (builder.schema == null) {
-                    builder.schema = SchematicController.Instance.load(name);
-                    if (builder.schema == null && !builder.schMap.isEmpty()) {
-                        builder.schema = new SchematicWrapper(Schematic.create(mc.level, mc.player.getDirection(), name, builder.schMap));
-                    }
-                }
-                if (builder.schema != null) {
-                    IPos trPos = ((BlockPosWrapper) builder.schema.schema.getOffset()).rotate(mc.player.getDirection());
-                    int rot;
-                    switch (mc.player.getDirection()) {
-                        case NORTH: {
-                            trPos = trPos.offset(-builder.schema.schema.getWidth(), 0, -builder.schema.schema.getLength());
-                            rot = 2;
-                            break;
-                        }
-                        case WEST: {
-                            trPos = trPos.offset(-builder.schema.schema.getLength(), 0, -1 * (builder.schema.schema.getWidth() - 1));
-                            rot = 1;
-                            break;
-                        }
-                        case EAST: {
-                            trPos = trPos.offset(-1, 0, -builder.schema.schema.getWidth());
-                            rot = 3;
-                            break;
-                        }
-                        default: {
-                            trPos = trPos.offset(-1, 0, -1);
-                            rot = 0;
-                            break;
-                        }// SOUTH
-                    }
-                    renderSchem(matrixStack, bufferSource, collector, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), builder.schema, rot,
-                            pos.getX() - dx + 1.0f + trPos.getX(), pos.getY() - dy + 0.003f + trPos.getY(), pos.getZ() - dz + 1.0f + trPos.getZ());
-                }
+            SchematicPlacement placement = resolveBuilderSchematic(builder, pos, camera);
+            if (placement != null) {
+                renderSchem(matrixStack, bufferSource, mc.getDeltaTracker().getGameTimeDeltaPartialTick(false), placement.schema, placement.rotation,
+                        placement.x, placement.y, placement.z, placement.anchor);
             }
         }
         else if (builder.getType() == 4) {
@@ -1860,6 +1885,72 @@ public class ClientEventHandler {
                 matrixStack.popPose();
             }
         }
+    }
+
+    private static final class SchematicPlacement {
+        private final SchematicWrapper schema;
+        private final int rotation;
+        private final double x;
+        private final double y;
+        private final double z;
+        private final BlockPos anchor;
+
+        private SchematicPlacement(SchematicWrapper schema, int rotation, double x, double y, double z, BlockPos anchor) {
+            this.schema = schema;
+            this.rotation = rotation;
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.anchor = anchor;
+        }
+    }
+
+    /** 蓝图跟随玩家朝向摆到准星方块上 基础方块和附加外观两处共用同一套位置换算 */
+    private static SchematicPlacement resolveBuilderSchematic(BuilderData builder, BlockPos pos, Camera camera) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.level == null || client.player == null || builder.getType() != 3 || builder.schematicName.isEmpty()) {
+            return null;
+        }
+        double dx = camera.position().x;
+        double dy = camera.position().y;
+        double dz = camera.position().z;
+        String name = builder.schematicName + ".schematic";
+        if (builder.schema == null) {
+            builder.schema = SchematicController.Instance.load(name);
+            if (builder.schema == null && !builder.schMap.isEmpty()) {
+                builder.schema = new SchematicWrapper(Schematic.create(client.level, client.player.getDirection(), name, builder.schMap));
+            }
+        }
+        if (builder.schema == null) {
+            return null;
+        }
+        IPos trPos = ((BlockPosWrapper) builder.schema.schema.getOffset()).rotate(client.player.getDirection());
+        int rot;
+        switch (client.player.getDirection()) {
+            case NORTH: {
+                trPos = trPos.offset(-builder.schema.schema.getWidth(), 0, -builder.schema.schema.getLength());
+                rot = 2;
+                break;
+            }
+            case WEST: {
+                trPos = trPos.offset(-builder.schema.schema.getLength(), 0, -1 * (builder.schema.schema.getWidth() - 1));
+                rot = 1;
+                break;
+            }
+            case EAST: {
+                trPos = trPos.offset(-1, 0, -builder.schema.schema.getWidth());
+                rot = 3;
+                break;
+            }
+            default: {
+                trPos = trPos.offset(-1, 0, -1);
+                rot = 0;
+                break;
+            }// SOUTH
+        }
+        return new SchematicPlacement(builder.schema, rot,
+                pos.getX() - dx + 1.0f + trPos.getX(), pos.getY() - dy + 0.003f + trPos.getY(), pos.getZ() - dz + 1.0f + trPos.getZ(),
+                pos.offset(1 + (int) trPos.getX(), (int) trPos.getY(), 1 + (int) trPos.getZ()));
     }
 
     @SuppressWarnings("unchecked")

@@ -1,10 +1,9 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -44,16 +43,15 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
 
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
-      LegacyRenderCompat.noop(0, resource);
+      int tint = GuiLegacyCompat.color(1.0F, 1.0F, 1.0F, alpha);
       matrixStack.translate(getX(), getY());
       float scale = (float) height / 20.0f;
       matrixStack.scale(1.0f, scale);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(hoverL ? 40 : 20), 11, 20, 256, 256);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, width - 11, 0, (float)(11), (float)((!isHovered || hoverL) && !hoverR ? 20 : 40), 11, 20, 256, 256);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(hoverL ? 40 : 20), 11, 20, 256, 256, tint);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, width - 11, 0, (float)(11), (float)((!isHovered || hoverL) && !hoverR ? 20 : 40), 11, 20, 256, 256, tint);
       matrixStack.popMatrix();
 
-      int color = 0xFF000000;
+      int color = Mth.ceil(alpha * 255.0F) << 24;
       graphics.horizontalLine(getX() + 11, getX() + width - 12, getY(), color);
       graphics.horizontalLine(getX() + 11, getX() + width - 12, getY() + getHeight() - 1, color);
       Component mes = getMessage();
@@ -68,7 +66,6 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
          if (listener != null) { listener.setHoverText(hoverText); }
          else { GuiTooltipUtils.renderTooltip(graphics, Minecraft.getInstance().font, hoverText, Optional.empty(), mouseX, mouseY); }
       }
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
    }
 
    @Override

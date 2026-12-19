@@ -1,11 +1,8 @@
 package noppes.npcs.shared.client.gui;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import java.net.URI;
@@ -122,7 +119,6 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       if (NoppesUtilServer.isItemStackNull(stack)) { return; }
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop();
       matrixStack.translate((float) x, (float) y);
       matrixStack.scale(scale, scale);
       graphics.item(stack, 0, 0);
@@ -494,7 +490,6 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
          matrixStack.pushMatrix();
          matrixStack.translate((float)guiLeft, (float) guiTop);
-         LegacyRenderCompat.noop();
 
          //LogWriter.info("TEST: ["+imageWidth+"; "+imageHeight+"]; "+width+"; "+height+"] "+background);
 
@@ -551,7 +546,6 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       }
       else if ((hoverIsGame || (CustomNpcs.ShowDescriptions && GuiBasic.showHoverText)) && !hoverText.isEmpty()) {
          if (!hoverIsGame) { hoverText.add(Component.translatable("hover.alt.h")); }
-         LegacyRenderCompat.noop();
          if (hoverFont == null) { GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX, ValueUtil.correctInt(mouseY, 16, height)); }
          else { renderTooltipInternal(graphics, mouseX, ValueUtil.correctInt(mouseY, 16, height), hoverFont, hoverText, bgScale); }
          hoverText.clear();
@@ -743,7 +737,6 @@ public abstract class GuiBasic extends Screen implements IGuiInterface {
       graphics.centeredText(minecraft.font, Component.translatable("gui.wait", ""), width / 2, height / 2, CustomNpcs.MainColor.getRGB());
       int pos_0 = (int) Math.floor((double) (minecraft.level.getGameTime() % 16) / 2.0d);
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
       graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, x + getPosX.apply(pos_0) - 1, y + getPosY.apply(pos_0) - 1, (float)(0), (float)(12), 6, 6, 256, 256);
       int pos_1 = pos_0 - 1;
       if (pos_1 < 0) { pos_1 += 8; }

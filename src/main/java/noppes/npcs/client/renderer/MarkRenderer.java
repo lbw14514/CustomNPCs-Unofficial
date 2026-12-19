@@ -36,31 +36,46 @@ public class MarkRenderer {
 
 	public static void submit(SubmitNodeCollector collector, PoseStack poseStack, MarkDisplay mark, float boundingBoxHeight, int lightCoords) {
 		if (mark.type() == MarkType.NONE) { return; }
-		// 旧版 3D 分支把标记贴图 png 当成 OBJ 路径传给 ModelBuffer 原本就加载不出模型 不冒充已恢复
-		if (mark.is3d()) { return; }
 		Identifier texture = textureCash.get(mark.type());
 		if (texture == null) { return; }
 		poseStack.pushPose();
-		poseStack.translate(0.0F, boundingBoxHeight + 0.6F, 0.0F);
-		poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
-		poseStack.mulPose(Axis.YP.rotationDegrees(mark.yaw()));
-		poseStack.scale(mark.scale(), mark.scale(), mark.scale());
-		if (mark.rotate()) { poseStack.mulPose(Axis.YP.rotationDegrees(mark.rotation())); }
-		poseStack.translate(-0.5F, 0.0F, 0.0F);
-		RenderType renderType;
-		if (!mark.invisible()) {
-			renderType = RenderTypes.entityCutout(texture);
-		} else {
-			renderType = mark.glowing() ? RenderTypes.outline(texture) : RenderTypes.entityTranslucent(texture);
+		try {
+			poseStack.translate(0.0F, boundingBoxHeight + 0.6F, 0.0F);
+			poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
+			poseStack.mulPose(Axis.YP.rotationDegrees(mark.yaw()));
+			poseStack.scale(mark.scale(), mark.scale(), mark.scale());
+			if (mark.rotate()) { poseStack.mulPose(Axis.YP.rotationDegrees(mark.rotation())); }
+			if (mark.is3d()) {
+				poseStack.pushPose();
+				// 旧三维分支在基础翻转后再翻 X 一次 模型才正立且朝向和自转方向与原版一致
+				poseStack.mulPose(Axis.XP.rotationDegrees(180.0F));
+				boolean rendered;
+				try {
+					rendered = MarkModelCompat.submit(collector, poseStack, mark.type(), modelCash.get(mark.type()),
+							texture, mark.color(), mark.alpha(), lightCoords);
+				} finally {
+					poseStack.popPose();
+				}
+				if (rendered) { return; }
+			}
+			// 模型缺失或烘焙失败仍画二维图标 不让整枚标记消失
+			poseStack.translate(-0.5F, 0.0F, 0.0F);
+			RenderType renderType;
+			if (!mark.invisible()) {
+				renderType = RenderTypes.entityCutout(texture);
+			} else {
+				renderType = mark.glowing() ? RenderTypes.outline(texture) : RenderTypes.entityTranslucent(texture);
+			}
+			float red = (mark.color() >> 16 & 255) / 255.0F;
+			float green = (mark.color() >> 8 & 255) / 255.0F;
+			float blue = (mark.color() & 255) / 255.0F;
+			RecordedGeometry geometry = new RecordedGeometry();
+			renderer.render(texture, poseStack, geometry.getBuffer(renderType), lightCoords, OverlayTexture.NO_OVERLAY,
+					red, green, blue, mark.alpha());
+			geometry.submit(collector);
+		} finally {
+			poseStack.popPose();
 		}
-		float red = (mark.color() >> 16 & 255) / 255.0F;
-		float green = (mark.color() >> 8 & 255) / 255.0F;
-		float blue = (mark.color() & 255) / 255.0F;
-		RecordedGeometry geometry = new RecordedGeometry();
-		renderer.render(texture, poseStack, geometry.getBuffer(renderType), lightCoords, OverlayTexture.NO_OVERLAY,
-				red, green, blue, mark.alpha());
-		geometry.submit(collector);
-		poseStack.popPose();
 	}
 
 	public record MarkDisplay(MarkType type, int color, float alpha, float scale, float yaw, float rotation,

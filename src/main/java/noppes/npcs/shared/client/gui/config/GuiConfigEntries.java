@@ -1,13 +1,12 @@
 package noppes.npcs.shared.client.gui.config;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -358,8 +357,6 @@ public class GuiConfigEntries extends GuiBasic
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop();
         graphics.enableScissor(guiLeft, guiTop, guiRight, guiBottom);
         // background
         graphics.fillGradient(guiLeft, guiTop, guiRight, guiTop + 4, 0xFF000000, 0x60000000);
@@ -497,8 +494,6 @@ public class GuiConfigEntries extends GuiBasic
     }
 
     private void drawScrollBar(GuiGraphicsExtractor graphics, float color) {
-        LegacyRenderCompat.noop(0, GuiCustomScrollNop.resource);
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft + width - 10, guiTop);
@@ -512,11 +507,10 @@ public class GuiConfigEntries extends GuiBasic
         h1 = scrollHeight - h0;
         matrixStack.pushMatrix();
         matrixStack.translate(guiLeft + width - 9.0f, guiTop + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f);
-        LegacyRenderCompat.noop(color, color, color, 1.0F);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
+        int tint = GuiLegacyCompat.color(color, color, color, 1.0F);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256, tint);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, GuiCustomScrollNop.resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256, tint);
         matrixStack.popMatrix();
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
     }
 
 }

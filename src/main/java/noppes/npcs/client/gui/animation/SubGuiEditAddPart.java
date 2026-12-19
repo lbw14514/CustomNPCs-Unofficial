@@ -18,6 +18,7 @@ import noppes.npcs.client.gui.util.GuiNPCInterface;
 import noppes.npcs.client.gui.util.GuiNpcUtil;
 import noppes.npcs.client.model.ModelNpcAlt;
 import noppes.npcs.client.model.ModelRendererAlt;
+import noppes.npcs.client.compat.GuiPreview3DCompat;
 import noppes.npcs.client.model.animation.AddedPartConfig;
 import noppes.npcs.client.model.animation.AnimationConfig;
 import noppes.npcs.client.model.animation.AnimationFrameConfig;
@@ -376,12 +377,13 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
             }
         }
         else { // npc
-            matrixStack.translate(0.5f, 12.0f);
             ModelNpcAlt.editAnimDataSelect.displayNpc = npcPart;
             ModelNpcAlt.editAnimDataSelect.isNPC = true;
             ModelNpcAlt.editAnimDataSelect.part = part.id;
-            matrixStack.scale(40.0f, -40.0f);
-            CustomGuiEntityDisplay.renderEntity(graphics, npcPart, 0.0, 0.0, 0.0, 0.0f, npcPart.getYRot() != 0.0f ? 1.0f : 0.0f);
+            // 旧代码在 2D 矩阵里缩放实体 26.1 改为离屏预览 位置按旧 postRender 的锚点换算
+            float centerX = workU + workS / 2.0F + dispPos[0] + 0.5F;
+            float centerY = workV + workS / 2.0F + dispPos[1] + 12.0F - 11.0F * dispScale;
+            GuiPreview3DCompat.renderEntityPreview(graphics, npcPart, centerX, centerY, 40.0F * dispScale, 0.0F, 0.0F, 0.0F);
         }
         matrixStack.popMatrix();
     }

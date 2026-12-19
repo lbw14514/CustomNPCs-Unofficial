@@ -1,11 +1,10 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import java.util.*;
@@ -307,7 +306,6 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    }
 
    protected void drawItems(GuiGraphicsExtractor graphics) {
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       int xOffset = listHeight < height - 2 ? 0 : 10;
       int displayIndex = 0;
       int alpha = 255 << 24;
@@ -513,10 +511,8 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    }
 
    private void drawScrollBar(GuiGraphicsExtractor graphics, float gray) {
-      LegacyRenderCompat.noop(0, resource);
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
-      LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0F);
       matrixStack.translate(x + width - 10, y);
       int h0 = height / 2;
       int h1 = height - h0;
@@ -528,9 +524,9 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
       h1 = scrollHeight - h0;
       matrixStack.pushMatrix();
       matrixStack.translate(x + width - 9.0f, y + (int) ((float) scrollY / (float) listHeight * (float)(height - 2)) + 1.0f);
-      LegacyRenderCompat.noop(gray, gray, gray, 1.0F);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256);
+      int tint = GuiLegacyCompat.color(gray, gray, gray, 1.0F);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(10), (float)(0), 8, h0, 256, 256, tint);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, h0, (float)(10), (float)(256 - h1), 8, h1, 256, 256, tint);
       matrixStack.popMatrix();
    }
 

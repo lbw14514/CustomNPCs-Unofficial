@@ -1,7 +1,5 @@
 package noppes.npcs.client;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
@@ -50,7 +48,6 @@ public class ChatMessages implements IChatMessages {
    public void renderMessages(PoseStack poseStack, MultiBufferSource typeBuffer, float textscale, boolean inRange, int lightMapUV, boolean isPlayer) {
       Map<Long, TextBlockClient> messages = getMessages();
       if (!messages.isEmpty()) {
-         LegacyRenderCompat.noop();
          if (inRange) { render(poseStack, typeBuffer, typeBuffer.getBuffer(typeDepth), textscale, false, lightMapUV, isPlayer); }
          render(poseStack, typeBuffer, typeBuffer.getBuffer(type), textscale, true, lightMapUV, isPlayer);
       }

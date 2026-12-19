@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -13,12 +14,14 @@ import net.minecraft.client.renderer.block.FluidRenderer;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.ColorResolver;
@@ -45,11 +48,13 @@ import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * 26.1 世界叠加层统一走延迟提交：旧代码在渲染线程直接往 MultiBufferSource 写顶点，
- * 现在先录成相机相对的顶点再由 SubmitCustomGeometryEvent 交给 SubmitNodeCollector。
+ * 26.1 方块模型预览走即时缓冲 叠加层在 AfterLevel 后直接提交 与旧版 AfterTranslucentBlocks 时机接近
+ * 只有必须由 SubmitNodeCollector 处理的特殊模型 方块实体附加外观留在提交阶段。
  */
 public final class WorldOverlayRenderer {
 
@@ -164,8 +169,12 @@ public final class WorldOverlayRenderer {
         }
     }
 
-    public static void renderSchem(PoseStack matrixStack, MultiBufferSource bufferSource, SubmitNodeCollector collector, float partialTick,
-                                   SchematicWrapper schem, int rotation, double x, double y, double z) {
+    /**
+     * 在 AfterLevel 用即时缓冲绘制蓝图基础方块 流体与边框。
+     * anchor 是蓝图原点在世界里的实际位置 用来取所在群系色和方块实体坐标。
+     */
+    public static void renderSchem(PoseStack matrixStack, MultiBufferSource bufferSource, float partialTick,
+                                   SchematicWrapper schem, int rotation, double x, double y, double z, BlockPos anchor) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || schem == null) {
             return;
@@ -189,12 +198,16 @@ public final class WorldOverlayRenderer {
                     matrixStack.translate(pos.getX(), pos.getY(), pos.getZ());
                     state = SchematicWrapper.rotationState(state, rotation);
                     try {
-                        renderPreviewBlock(mc.level, state, pos, matrixStack, bufferSource, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                        renderPreviewBlockBaseAndHalf(mc.level, state, pos, matrixStack, bufferSource, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, anchor.offset(pos));
                     } catch (Exception e) {
                         LogWriter.error(e);
                     }
                     matrixStack.popPose();
                     j++;
+                    // 共享即时缓冲只有 768KB 大蓝图写满会抛异常 分批提交
+                    if (bufferSource instanceof MultiBufferSource.BufferSource immediateSource && (j & 31) == 0) {
+                        immediateSource.endBatch();
+                    }
                 }
             }
         } catch (Exception e) {
@@ -203,12 +216,80 @@ public final class WorldOverlayRenderer {
         matrixStack.popPose();
     }
 
+    /**
+     * 只提交必须走 SubmitNodeCollector 的预览附加外观：告示牌文字 箱子 床 横幅等方块实体渲染器 以及拿不到渲染器时的特殊模型兜底。
+     */
+    public static void submitSchemExtras(PoseStack matrixStack, SubmitNodeCollector collector, CameraRenderState camera, float partialTick,
+                                         SchematicWrapper schem, int rotation, double x, double y, double z, BlockPos anchor) {
+        Minecraft mc = Minecraft.getInstance();
+        if (collector == null || camera == null || mc.level == null || schem == null) {
+            return;
+        }
+        Map<BlockPos, CompoundTag> tiles = collectTiles(schem);
+        matrixStack.pushPose();
+        matrixStack.translate(x, y, z);
+        boolean pressedCtrl = mc.player != null && PlayerData.get(mc.player).overlay.isPressedCtrl();
+        try {
+            for (int i = 0, j = 0; i < schem.size && (pressedCtrl || j < 25000); ++i) {
+                BlockState state = schem.schema.getBlockState(i);
+                if (state.getRenderShape() != RenderShape.INVISIBLE) {
+                    // 特殊模型只挂在方块实体方块上 普通方块没必要再解析一遍模型
+                    if (state.hasBlockEntity()) {
+                        int posX = i % schem.schema.getWidth();
+                        int posZ = (i - posX) / schem.schema.getWidth() % schem.schema.getLength();
+                        int posY = ((i - posX) / schem.schema.getWidth() - posZ) / schem.schema.getLength();
+                        BlockPos pos = schem.rotatePos(posX, posY, posZ, rotation);
+                        matrixStack.pushPose();
+                        matrixStack.translate(pos.getX(), pos.getY(), pos.getZ());
+                        state = SchematicWrapper.rotationState(state, rotation);
+                        try {
+                            CompoundTag tag = tiles.get(new BlockPos(posX, posY, posZ));
+                            boolean rendered = PreviewBlockEntityRenderer.submit(mc.level, tag, state, anchor.offset(pos), matrixStack, collector, camera, partialTick, LightCoordsUtil.FULL_BRIGHT);
+                            if (!rendered) {
+                                submitSpecialModel(state, matrixStack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+                            }
+                        } catch (Exception e) {
+                            LogWriter.error(e);
+                        }
+                        matrixStack.popPose();
+                    }
+                    j++;
+                }
+            }
+        } catch (Exception e) {
+            LogWriter.error("Error preview builder block entity", e);
+        }
+        matrixStack.popPose();
+    }
+
+    private static Map<BlockPos, CompoundTag> collectTiles(SchematicWrapper schem) {
+        Map<BlockPos, CompoundTag> tiles = new HashMap<>();
+        int count = schem.schema.getBlockEntityDimensions();
+        for (int i = 0; i < count; i++) {
+            CompoundTag tag = schem.schema.getBlockEntity(i);
+            if (tag == null || tag.isEmpty()) {
+                continue;
+            }
+            // 不经过 SchematicWrapper.getBlockEntity 它在只有高层有方块实体时会按层数误判查不到
+            tiles.put(new BlockPos(tag.getIntOr("x", 0), tag.getIntOr("y", 0), tag.getIntOr("z", 0)), tag);
+        }
+        return tiles;
+    }
+
     public static void renderPreviewBlock(Level level, BlockState state, BlockPos pos, PoseStack poseStack, MultiBufferSource buffer,
                                           SubmitNodeCollector collector, int light, int overlay) {
         if (level == null) {
             return;
         }
-        renderPreviewBlockPart(level, state, pos, poseStack, buffer, collector, light, overlay);
+        renderPreviewBlockBaseAndHalf(level, state, pos, poseStack, buffer, light, overlay, pos);
+        if (collector != null) {
+            submitSpecialModel(state, poseStack, collector, light, overlay);
+        }
+    }
+
+    private static void renderPreviewBlockBaseAndHalf(Level level, BlockState state, BlockPos pos, PoseStack poseStack, MultiBufferSource buffer,
+                                                      int light, int overlay, BlockPos anchor) {
+        renderPreviewBlockBase(level, state, poseStack, buffer, light, overlay, anchor);
         if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
             DoubleBlockHalf half = state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF);
             BlockPos otherPos = half == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
@@ -220,7 +301,7 @@ public final class WorldOverlayRenderer {
             Vec3 offset = Vec3.atLowerCornerOf(otherPos.subtract(pos));
             poseStack.pushPose();
             poseStack.translate(offset.x, offset.y, offset.z);
-            renderPreviewBlockPart(level, otherState, otherPos, poseStack, buffer, collector, light, overlay);
+            renderPreviewBlockBase(level, otherState, poseStack, buffer, light, overlay, anchor.offset(otherPos.subtract(pos)));
             poseStack.popPose();
         } else if (state.getBlock() instanceof BedBlock && state.hasProperty(BedBlock.PART)) {
             BedPart part = state.getValue(BedBlock.PART);
@@ -233,15 +314,15 @@ public final class WorldOverlayRenderer {
             Vec3 offset = Vec3.atLowerCornerOf(otherPos.subtract(pos));
             poseStack.pushPose();
             poseStack.translate(offset.x, offset.y, offset.z);
-            renderPreviewBlockPart(level, otherState, otherPos, poseStack, buffer, collector, light, overlay);
+            renderPreviewBlockBase(level, otherState, poseStack, buffer, light, overlay, anchor.offset(otherPos.subtract(pos)));
             poseStack.popPose();
         }
     }
 
-    private static void renderPreviewBlockPart(Level level, BlockState state, BlockPos pos, PoseStack poseStack, MultiBufferSource buffer,
-                                               SubmitNodeCollector collector, int light, int overlay) {
+    private static void renderPreviewBlockBase(Level level, BlockState state, PoseStack poseStack, MultiBufferSource buffer,
+                                               int light, int overlay, BlockPos anchor) {
         if (!state.getFluidState().isEmpty()) {
-            recordFluid(level, state, poseStack, buffer);
+            recordFluid(level, state, poseStack, buffer, anchor);
             return;
         }
         PreviewModelState modelState = new PreviewModelState();
@@ -254,7 +335,7 @@ public final class WorldOverlayRenderer {
                 poseStack.mulPose(modelState.transformation);
                 pushed = true;
             }
-            int[] tints = modelState.tintLayers().toIntArray();
+            int[] tints = previewTints(level, state, modelState, anchor);
             VertexConsumer consumer = buffer.getBuffer(Sheets.translucentBlockSheet());
             QuadInstance instance = new QuadInstance();
             instance.setLightCoords(light);
@@ -274,7 +355,24 @@ public final class WorldOverlayRenderer {
                 poseStack.popPose();
             }
         }
-        submitSpecial(modelState, poseStack, collector, light, overlay);
+    }
+
+    private static int[] previewTints(Level level, BlockState state, PreviewModelState modelState, BlockPos anchor) {
+        int[] tints = modelState.tintLayers().toIntArray();
+        List<BlockTintSource> sources = Minecraft.getInstance().getBlockColors().getTintSources(state);
+        if (sources.isEmpty() || sources.size() != tints.length) {
+            // 自定义模型的染色层和方块染色源对不上时保留解析器给的默认值
+            return tints;
+        }
+        PreviewFluidGetter getter = new PreviewFluidGetter(state, state.getFluidState(), level, anchor);
+        for (int i = 0; i < tints.length; i++) {
+            try {
+                tints[i] = sources.get(i).colorInWorld(state, getter, anchor);
+            } catch (Exception ignored) {
+                // 模组染色源可能引用没注册的解析器 取不到就保留解析器给的默认色
+            }
+        }
+        return tints;
     }
 
     private static void putPreviewQuad(VertexConsumer consumer, PoseStack.Pose pose, BakedQuad quad, QuadInstance instance, int[] tints) {
@@ -283,6 +381,12 @@ public final class WorldOverlayRenderer {
         // 只给预览加透明度 方块自身染色保留原 alpha 以外的 RGB
         instance.setColor((tint & 0x00FFFFFF) | (PREVIEW_ALPHA << 24));
         consumer.putBakedQuad(pose, quad, instance);
+    }
+
+    private static void submitSpecialModel(BlockState state, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay) {
+        PreviewModelState modelState = new PreviewModelState();
+        Minecraft.getInstance().getBlockModelResolver().update(modelState, state, BLOCK_DISPLAY_CONTEXT);
+        submitSpecial(modelState, poseStack, collector, light, overlay);
     }
 
     private static void submitSpecial(PreviewModelState state, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay) {
@@ -297,10 +401,10 @@ public final class WorldOverlayRenderer {
         poseStack.popPose();
     }
 
-    private static void recordFluid(Level level, BlockState state, PoseStack poseStack, MultiBufferSource buffer) {
+    private static void recordFluid(Level level, BlockState state, PoseStack poseStack, MultiBufferSource buffer, BlockPos anchor) {
         FluidState fluidState = state.getFluidState();
         FluidRenderer renderer = new FluidRenderer(Minecraft.getInstance().getModelManager().getFluidStateModelSet());
-        PreviewFluidGetter getter = new PreviewFluidGetter(state, fluidState, level);
+        PreviewFluidGetter getter = new PreviewFluidGetter(state, fluidState, level, anchor);
         Matrix4fc pose = poseStack.last().pose();
         FluidRenderer.Output output = layer -> new PoseConsumer(buffer.getBuffer(Sheets.translucentBlockSheet()), pose);
         renderer.tesselate(getter, BlockPos.ZERO, output, state, fluidState);
@@ -348,11 +452,15 @@ public final class WorldOverlayRenderer {
         private final BlockState centerState;
         private final FluidState centerFluid;
         private final Level level;
+        private final BlockPos tintPos;
 
-        private PreviewFluidGetter(BlockState centerState, FluidState centerFluid, Level level) {
+        private PreviewFluidGetter(BlockState centerState, FluidState centerFluid, Level level, BlockPos anchor) {
             this.centerState = centerState;
             this.centerFluid = centerFluid;
             this.level = level;
+            // 旧版拿蓝图局部坐标去真实世界取群系 常常落到世界原点附近 这里改成预览实际摆放位置
+            int y = Math.max(level.getMinY(), Math.min(level.getMaxY(), anchor.getY()));
+            this.tintPos = new BlockPos(anchor.getX(), y, anchor.getZ());
         }
 
         @Override
@@ -367,7 +475,8 @@ public final class WorldOverlayRenderer {
 
         @Override
         public int getBlockTint(BlockPos pos, ColorResolver color) {
-            return level instanceof ClientLevel clientLevel ? clientLevel.getBlockTint(pos, color) : -1;
+            // 流体渲染固定传 BlockPos.ZERO 方块染色传预览格坐标 统一用预览位置
+            return level instanceof ClientLevel clientLevel ? clientLevel.getBlockTint(tintPos, color) : -1;
         }
 
         @Override

@@ -1,9 +1,6 @@
 package noppes.npcs.shared.client.gui.components;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Font;
 import java.util.ArrayList;
 import java.util.List;
@@ -188,7 +185,7 @@ public class GuiTextArea
                graphics.fill(getX() + 1 + yPos, e + 1, getX() + 1 + posX, e + container.lineHeight + 1, 0x990000FF);
             }
             yPos = getY() + (i - scrolledLine) * container.lineHeight + 1;
-            font.draw(graphics.pose(), data.getFormattedString(container.makeup), (float)(getX() + 1), (float) yPos, getFGColor());
+            font.draw(graphics, data.getFormattedString(container.makeup), (float)(getX() + 1), (float) yPos, getFGColor());
             if (activeArea == this && isEnabled() && cursorCounter / 8 % 2 == 0 && cursorPosition >= data.start && cursorPosition < data.end) {
                posX = getX() + font.width(line.substring(0, cursorPosition - data.start));
                graphics.fill(posX + 1, yPos + 1, posX + 2, yPos + 1 + container.lineHeight, 0xFFD0D0D0);
@@ -196,8 +193,6 @@ public class GuiTextArea
          }
       }
       if (hasVerticalScrollbar()) {
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(0, GuiCustomScrollNop.resource);
          int sbSize = (int) Math.max((1.0f * container.visibleLines / container.linesCount * height), 2);
          int posX2 = getX() + width - 6;
          int posY3 = (int) ((getY() + 1.0f * scrolledLine / container.linesCount * (height - 4)) + 1);

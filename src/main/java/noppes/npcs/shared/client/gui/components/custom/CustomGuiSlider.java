@@ -2,12 +2,11 @@ package noppes.npcs.shared.client.gui.components.custom;
 
 import net.minecraft.resources.Identifier;
 
-import noppes.npcs.util.LegacyRenderCompat;
+import noppes.npcs.client.compat.GuiLegacyCompat;
 
 import net.minecraft.client.renderer.RenderPipelines;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -105,13 +104,10 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       if (!visible) { return; }
       Minecraft minecraft = Minecraft.getInstance();
       Font font = minecraft.font;
-      LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
-      LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop();
-      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX(), getY(), (float)(0), (float)(46), width / 2, height, 256, 256);
-      graphics.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"), getX() + width / 2, getY(), (float)(200 - width / 2), (float)(46), width / 2, height, 256, 256);
+      Identifier widgets = Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png");
+      int tint = GuiLegacyCompat.color(1.0F, 1.0F, 1.0F, alpha);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, getX(), getY(), (float)(0), (float)(46), width / 2, height, 256, 256, tint);
+      graphics.blit(RenderPipelines.GUI_TEXTURED, widgets, getX() + width / 2, getY(), (float)(200 - width / 2), (float)(46), width / 2, height, 256, 256, tint);
       renderBg(graphics);
       int j = getFGColor();
       graphics.centeredText(font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, j | Mth.ceil(alpha * 255.0F) << 24);
@@ -173,8 +169,6 @@ if (textfield != null) {
    @Override
    public void renderBg(GuiGraphicsExtractor graphics) {
       if (visible) {
-         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-         LegacyRenderCompat.noop(0, Identifier.fromNamespaceAndPath("minecraft", "textures/gui/widgets.png"));
          int lvt_4_1_ = (isHovered ? 2 : 1) * 20;
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);

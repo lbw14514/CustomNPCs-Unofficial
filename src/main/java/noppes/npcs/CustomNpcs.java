@@ -366,6 +366,7 @@ public class CustomNpcs {
       new MarcetController();
       DialogController.instance.load();
       QuestController.instance.load();
+      BorderController.getInstance().load();
       ScriptController.HasStart = true;
       ServerCloneController.Instance = new ServerCloneController();
       debugData.end("Mod");
