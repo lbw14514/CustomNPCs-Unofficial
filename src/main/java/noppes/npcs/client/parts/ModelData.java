@@ -1,5 +1,7 @@
 package noppes.npcs.client.parts;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.lang.reflect.Method;
@@ -37,13 +39,13 @@ public class ModelData extends ModelDataShared {
             entity = (LivingEntity) Objects.requireNonNull(BuiltInRegistries.ENTITY_TYPE.getValue(getEntityName())).create(npc.level());
             if (entity == null) { return null; }
             CompoundTag comp = new CompoundTag();
-            entity.addAdditionalSaveData(comp);
+            NbtCompat.saveWithoutId(entity, comp);
             if (PixelmonHelper.isPixelmon(entity) && !extra.contains("Name")) {
                extra.putString("Name", "abra");
             }
             comp = comp.merge(extra);
             try {
-               entity.readAdditionalSaveData(comp);
+               NbtCompat.load(entity, comp);
                if (PixelmonHelper.isPixelmon(entity)) {
                   PixelmonHelper.initEntity(entity, extra.getStringOr("Name", ""));
                }
@@ -93,7 +95,6 @@ public class ModelData extends ModelDataShared {
             method = entity.getClass().getMethod("setBreedID", breed.getClass());
             method.invoke(entity, ((Enum<?>[])breed.getClass().getEnumConstants())[Integer.parseInt(value)]);
             CompoundTag comp = new CompoundTag();
-            entity.readAdditionalSaveData(comp);
             extra.putString("EntityData21", comp.getStringOr("EntityData21", ""));
          } catch (Exception var7) {
             LogWriter.error(var7);

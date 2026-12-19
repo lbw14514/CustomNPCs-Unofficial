@@ -578,7 +578,7 @@ public class BuilderData {
                     uuid = null;
                 }
                 CompoundTag tag = new CompoundTag();
-                entity.save(tag);
+                NbtCompat.save(entity, tag);
                 Entity newEntity = EntityType.loadEntityRecursive(tag, level, (e) -> {
                     e.snapTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                     return e;
@@ -847,7 +847,7 @@ public class BuilderData {
                     uuid = null;
                 }
                 CompoundTag tag = new CompoundTag();
-                entity.save(tag);
+                NbtCompat.save(entity, tag);
                 Entity newEntity = EntityType.loadEntityRecursive(tag, level, (e) -> {
                     e.snapTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
                     return e;

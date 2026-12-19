@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.model;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.lang.reflect.Method;
 import java.util.*;
 
@@ -123,9 +125,9 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
 
    private CompoundTag getExtras(LivingEntity entity) {
       CompoundTag fake = new CompoundTag();
-      (new EntityFakeLiving(entity.level())).addAdditionalSaveData(fake);
+      NbtCompat.saveWithoutId(new EntityFakeLiving(entity.level()), fake);
       CompoundTag compound = new CompoundTag();
-      try { entity.addAdditionalSaveData(compound); } catch (Throwable ignored) {}
+      try { NbtCompat.saveWithoutId(entity, compound); } catch (Throwable ignored) {}
       Set<String> keys = fake.keySet();
       for (String name : keys) { compound.remove(name); }
       return compound;

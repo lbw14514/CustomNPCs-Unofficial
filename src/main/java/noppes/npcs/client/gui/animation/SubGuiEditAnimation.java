@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.animation;
 
+import noppes.npcs.util.NbtCompat;
+
 import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -2036,7 +2038,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             Entity le = null;
             if (e instanceof EntityNPCInterface) { le = Util.instance.copyToGUI((EntityNPCInterface) e, player.level(), true); }
             else {
-                e.save(nbt);
+                NbtCompat.save(e, nbt);
                 Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, npc.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
                 if (entityO.isPresent()) { le = entityO.get(); }
             }

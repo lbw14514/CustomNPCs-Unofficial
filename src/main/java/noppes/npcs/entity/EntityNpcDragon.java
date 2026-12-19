@@ -1,5 +1,7 @@
 package noppes.npcs.entity;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.particles.ParticleTypes;
@@ -57,9 +59,9 @@ public class EntityNpcDragon extends EntityNPCInterface {
       setNoAi(true);
       if (!level().isClientSide()) {
          CompoundTag compound = new CompoundTag();
-         addAdditionalSaveData(compound);
+         NbtCompat.saveWithoutId(this, compound);
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level());
-         npc.readAdditionalSaveData(compound);
+         npc.readAdditionalSaveData(NbtCompat.input(compound, npc.level().registryAccess()));
          npc.modelData.setEntity(BuiltInRegistries.ENTITY_TYPE.getKey(CustomEntities.entityNpcDragon));
          level().addFreshEntity(npc);
       }

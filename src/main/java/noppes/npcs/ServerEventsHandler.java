@@ -1,5 +1,7 @@
 package noppes.npcs;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.google.common.util.concurrent.ListenableFutureTask;
@@ -171,7 +173,7 @@ public class ServerEventsHandler {
             else if (item.getItem() == CustomItems.cloner && !(event.getTarget() instanceof Player)) {
                if (CustomNpcsPermissions.hasPermission(player, CustomNpcsPermissions.NPC_CLONE)) {
                   CompoundTag compound = new CompoundTag();
-                  if (event.getTarget().saveAsPassenger(compound)) {
+                  if (NbtCompat.saveAsPassenger(event.getTarget(), compound)) {
                      event.setCanceled(true);
                      PlayerData data = PlayerData.get(player);
                      ServerCloneController.Instance.cleanTags(compound);

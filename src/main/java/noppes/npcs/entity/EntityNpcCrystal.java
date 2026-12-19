@@ -1,5 +1,7 @@
 package noppes.npcs.entity;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.nbt.CompoundTag;
@@ -23,9 +25,9 @@ public class EntityNpcCrystal extends EntityNPCInterface {
       this.setNoAi(true);
       if (!this.level().isClientSide()) {
          CompoundTag compound = new CompoundTag();
-         this.addAdditionalSaveData(compound);
+         NbtCompat.saveWithoutId(this, compound);
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, this.level());
-         npc.readAdditionalSaveData(compound);
+         npc.readAdditionalSaveData(NbtCompat.input(compound, npc.level().registryAccess()));
          npc.modelData.setEntity(BuiltInRegistries.ENTITY_TYPE.getKey(CustomEntities.entityNpcCrystal));
          this.level().addFreshEntity(npc);
       }

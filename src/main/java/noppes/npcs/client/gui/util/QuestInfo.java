@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui.util;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.ChatFormatting;
@@ -93,7 +95,7 @@ public class QuestInfo {
                                     if (en.getName().getString().equals(target) ||
                                             en.getClass().getSimpleName().equals(allObj[i].entityClass)) {
                                         CompoundTag compound = new CompoundTag();
-                                        en.save(compound);
+                                        NbtCompat.save(en, compound);
                                         Optional<Entity> type = Optional.ofNullable(EntityType.loadEntityRecursive(compound, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
                                         if (type.isPresent() && type.get() instanceof EntityNPCInterface npcEntity) {
                                             entity = Util.instance.copyToGUI(npcEntity, level, false);

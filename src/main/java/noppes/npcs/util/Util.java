@@ -1148,7 +1148,7 @@ public class Util implements IMethods {
         CompoundTag npcNbt = new CompoundTag();
         if (npcParent == null) { npcParent = CustomEntities.entityCustomNpc.create(level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel : null, null); }
         if (npcParent == null) { return null; }
-        npcParent.saveAsPassenger(npcNbt);
+        NbtCompat.saveAsPassenger(npcParent, npcNbt);
         Optional<Entity> type = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
         EntityNPCInterface npc = null;
         if (type.isPresent()) { npc = (EntityNPCInterface) type.get(); }

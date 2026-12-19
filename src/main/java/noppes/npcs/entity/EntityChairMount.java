@@ -50,17 +50,12 @@ public class EntityChairMount extends Entity {
    public void move(@NotNull MoverType type, @NotNull Vec3 vec) {
    }
 
-   public void load(@NotNull CompoundTag tagCompound) {
+   @Override
+   protected void readAdditionalSaveData(@NotNull net.minecraft.world.level.storage.ValueInput input) {
    }
 
-   protected void readAdditionalSaveData(@NotNull CompoundTag compound) {
-   }
-
-   protected void addAdditionalSaveData(@NotNull CompoundTag compound) {
-   }
-
-   public @NotNull CompoundTag saveWithoutId(@NotNull CompoundTag compound) {
-      return compound;
+   @Override
+   protected void addAdditionalSaveData(@NotNull net.minecraft.world.level.storage.ValueOutput output) {
    }
 
    public boolean canBeCollidedWith() {

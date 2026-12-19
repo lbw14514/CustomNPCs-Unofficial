@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.awt.*;
 import java.util.*;
 import java.util.List;
@@ -186,7 +188,7 @@ public class GuiNpcRemoteEditor
       if (entity != null) {
          GuiNbtBook gui = new GuiNbtBook(entity.blockPosition());
          CompoundTag data = new CompoundTag();
-         entity.save(data);
+         NbtCompat.save(entity, data);
          CompoundTag compound = new CompoundTag();
          compound.putInt("EntityId", entity.getId());
          compound.put("Data", data);

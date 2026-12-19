@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.NbtCompat;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.core.BlockPos;
@@ -43,7 +45,7 @@ public class ItemNbtBook extends Item implements INPCToolItem {
       if (player == null || target == null) { return; }
       Packets.send(player, new PacketGuiOpen(EnumGuiType.NbtBook, BlockPos.ZERO));
       CompoundTag data = new CompoundTag();
-      target.saveAsPassenger(data);
+      NbtCompat.saveAsPassenger(target, data);
       CompoundTag compound = new CompoundTag();
       compound.putInt("EntityId", target.getId());
       compound.put("Data", data);

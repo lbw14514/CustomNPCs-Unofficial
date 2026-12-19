@@ -40,6 +40,31 @@ public final class NbtCompat {
       return output.buildResult();
    }
 
+   // 26.1 实体存档改走 ValueOutput 旧调用点需要写回 CompoundTag
+   public static boolean save(Entity entity, CompoundTag tag) {
+      TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.level().registryAccess());
+      boolean saved = entity.save(output);
+      if (saved) { tag.merge(output.buildResult()); }
+      return saved;
+   }
+
+   public static boolean saveAsPassenger(Entity entity, CompoundTag tag) {
+      TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.level().registryAccess());
+      boolean saved = entity.saveAsPassenger(output);
+      if (saved) { tag.merge(output.buildResult()); }
+      return saved;
+   }
+
+   public static void saveWithoutId(Entity entity, CompoundTag tag) {
+      TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.level().registryAccess());
+      entity.saveWithoutId(output);
+      tag.merge(output.buildResult());
+   }
+
+   public static void load(Entity entity, CompoundTag tag) {
+      entity.load(input(tag, entity.level().registryAccess()));
+   }
+
    public static CompoundTag saveBlockEntity(BlockEntity tile) {
       if (tile == null || tile.getLevel() == null) { return new CompoundTag(); }
       return saveBlockEntity(tile, tile.getLevel().registryAccess());

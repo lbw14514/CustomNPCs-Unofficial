@@ -1,5 +1,7 @@
 package noppes.npcs.command;
 
+import noppes.npcs.util.NbtCompat;
+
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -168,7 +170,7 @@ public class CmdClone {
       if (!list.isEmpty()) {
          EntityNPCInterface npc = list.get(0);
          CompoundTag compound = new CompoundTag();
-         if (npc.saveAsPassenger(compound)) {
+         if (NbtCompat.saveAsPassenger(npc, compound)) {
             ServerCloneController.Instance.addClone(compound, newName, tab);
          }
       }

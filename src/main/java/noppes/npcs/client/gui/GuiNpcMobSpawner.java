@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.NbtCompat;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.awt.*;
@@ -191,7 +193,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
             Entity entity = type.create(minecraft.level);
             if (entity == null) { return null; }
             CompoundTag compound = new CompoundTag();
-            entity.saveAsPassenger(compound);
+            NbtCompat.saveAsPassenger(entity, compound);
             return compound;
          }
       }

@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.NbtCompat;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.nbt.CompoundTag;
@@ -63,7 +65,7 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
             Entity rayTraceEntity = Util.instance.getLookEntity(player, 4.0d, false);
             if (rayTraceEntity instanceof EntityNPCInterface) {
                CompoundTag compound = new CompoundTag();
-               if (!rayTraceEntity.save(compound)) { return InteractionResult.FAIL; }
+               if (!NbtCompat.save(rayTraceEntity, compound)) { return InteractionResult.FAIL; }
                ServerCloneController.Instance.cleanTags(compound);
                try {
                   Packets.sendServer(new SPacketCloneSet(compound));

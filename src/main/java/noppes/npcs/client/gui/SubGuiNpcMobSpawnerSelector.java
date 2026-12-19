@@ -1,5 +1,7 @@
 package noppes.npcs.client.gui;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.awt.*;
 import java.lang.reflect.Modifier;
 import java.util.*;
@@ -215,7 +217,7 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
          for (Map.Entry<EntityType<? extends Entity>, Class<? extends Entity>> entry : EntityUtil.getAllEntitiesClasses(player.level()).entrySet()) {
             if (entry.getKey().getDescriptionId().equals(sel)) {
                Entity entity = entry.getKey().create(player.level());
-               if (entity instanceof LivingEntity) { entity.saveAsPassenger(nbtEntity = new CompoundTag()); }
+               if (entity instanceof LivingEntity) { NbtCompat.saveAsPassenger(entity, nbtEntity = new CompoundTag()); }
             }
          }
       }
@@ -248,7 +250,7 @@ public class SubGuiNpcMobSpawnerSelector extends GuiBasic
                if (entity instanceof LivingEntity) {
                   select = (LivingEntity) entity;
                   CompoundTag npcNbt = new CompoundTag();
-                  entity.saveAsPassenger(npcNbt);
+                  NbtCompat.saveAsPassenger(entity, npcNbt);
                   npcNbt.remove("ClientClone");
                   if (spawnData instanceof JobSpawnerNbtData jobData) {
                      jobData.load(npcNbt);

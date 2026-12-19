@@ -421,24 +421,28 @@ public class EntityProjectile extends ThrowableProjectile {
       if (!level().isClientSide() && !isArrow() && !sticksToWalls()) { remove(RemovalReason.DISCARDED); }
    }
 
-   public void addAdditionalSaveData(CompoundTag compound) {
+   @Override
+   public void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput compound) {
       compound.putShort("xTile", (short)tilePos.getX());
       compound.putShort("yTile", (short)tilePos.getY());
       compound.putShort("zTile", (short)tilePos.getZ());
       if (inBlock != null) {
-         compound.put("inBlockState", NbtUtils.writeBlockState(inBlock));
+         compound.store("inBlockState", CompoundTag.CODEC, NbtUtils.writeBlockState(inBlock));
       }
       compound.putByte("shake", (byte)throwableShake);
       compound.putBoolean("inGround", inGround);
       compound.putBoolean("isArrow", isArrow());
       Vec3 m = getDeltaMovement();
-      net.minecraft.nbt.ListTag directionList = new net.minecraft.nbt.ListTag(); directionList.add(net.minecraft.nbt.DoubleTag.valueOf(m.x)); directionList.add(net.minecraft.nbt.DoubleTag.valueOf(m.y)); directionList.add(net.minecraft.nbt.DoubleTag.valueOf(m.z)); compound.put("direction", directionList);
+      net.minecraft.world.level.storage.ValueOutput.TypedOutputList<Double> directionList = compound.list("direction", com.mojang.serialization.Codec.DOUBLE);
+      directionList.add(m.x);
+      directionList.add(m.y);
+      directionList.add(m.z);
       compound.putBoolean("canBePickedUp", canBePickedUp);
       if ((throwerName == null || throwerName.isEmpty()) && thrower != null && thrower instanceof Player) {
          throwerName = thrower.getUUID().toString();
       }
       compound.putString("ownerName", throwerName == null ? "" : throwerName);
-      compound.put("Item", noppes.npcs.util.StackNbt.save(getItemDisplay()));
+      compound.store("Item", CompoundTag.CODEC, noppes.npcs.util.StackNbt.save(getItemDisplay()));
       compound.putFloat("damagev2", damage);
       compound.putInt("punch", punch);
       compound.putInt("size", entityData.get(Size));
@@ -456,11 +460,10 @@ public class EntityProjectile extends ThrowableProjectile {
       compound.putInt("accuracy", accuracy);
    }
 
-   public void readAdditionalSaveData(CompoundTag compound) {
+   @Override
+   protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput compound) {
       tilePos = new BlockPos(compound.getShortOr("xTile", (short) 0), compound.getShortOr("yTile", (short) 0), compound.getShortOr("zTile", (short) 0));
-      if (compound.contains("inBlockState")) {
-         inBlock = NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), compound.getCompoundOrEmpty("inBlockState"));
-      }
+      compound.read("inBlockState", CompoundTag.CODEC).ifPresent(tag -> inBlock = NbtUtils.readBlockState(level().holderLookup(Registries.BLOCK), tag));
       throwableShake = compound.getByteOr("shake", (byte) 0) & 255;
       inGround = compound.getByteOr("inGround", (byte) 0) == 1;
       entityData.set(Arrow, compound.getBooleanOr("isArrow", false));
@@ -482,12 +485,16 @@ public class EntityProjectile extends ThrowableProjectile {
       entityData.set(Rotating, compound.getBooleanOr("Spins", false));
       entityData.set(Sticks, compound.getBooleanOr("Sticks", false));
       if (throwerName != null && throwerName.isEmpty()) { throwerName = null; }
-      if (compound.contains("direction")) {
-         ListTag tagList = compound.getListOrEmpty("direction");
-         setDeltaMovement(new Vec3(tagList.getDoubleOr(0, 0.0d), tagList.getDoubleOr(1, 0.0d), tagList.getDoubleOr(2, 0.0d)));
+      java.util.Optional<java.util.List<Double>> direction = compound.list("direction", com.mojang.serialization.Codec.DOUBLE).map(list -> {
+         java.util.List<Double> values = new java.util.ArrayList<>();
+         list.forEach(values::add);
+         return values;
+      });
+      if (direction.isPresent() && direction.get().size() >= 3) {
+         java.util.List<Double> v = direction.get();
+         setDeltaMovement(new Vec3(v.get(0), v.get(1), v.get(2)));
       }
-      CompoundTag var2 = compound.getCompoundOrEmpty("Item");
-      ItemStack item = StackNbt.load(var2);
+      ItemStack item = compound.read("Item", CompoundTag.CODEC).map(StackNbt::load).orElse(ItemStack.EMPTY);
       if (item.isEmpty()) { discard(); }
       else { entityData.set(ItemStackThrown, item); }
    }

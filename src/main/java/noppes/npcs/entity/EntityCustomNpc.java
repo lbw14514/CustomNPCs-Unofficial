@@ -9,6 +9,9 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomItems;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.client.EntityUtil;
@@ -40,12 +43,13 @@ public class EntityCustomNpc extends EntityNPCFlying {
    }
 
    @Override
-   public void saveAsPassenger(@Nonnull ValueOutput output) {
-      super.saveAsPassenger(output);
+   public boolean saveAsPassenger(@Nonnull ValueOutput output) {
+      boolean saved = super.saveAsPassenger(output);
       String s = getEncodeId();
       if (s != null && s.equals("minecraft:" + CustomNpcs.MODID + ".customnpc")) {
          output.putString("id", CustomNpcs.MODID + ":customnpc");
       }
+      return saved;
    }
 
    @Override

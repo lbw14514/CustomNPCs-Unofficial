@@ -1,5 +1,7 @@
 package noppes.npcs.items;
 
+import noppes.npcs.util.NbtCompat;
+
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.nbt.CompoundTag;
@@ -38,7 +40,7 @@ public class ItemSoulstoneEmpty extends Item {
       if (hasPermission(entity, player) && !(entity instanceof Player)) {
          ItemStack stone = new ItemStack(CustomItems.soulstoneFull);
          CompoundTag compound = new CompoundTag();
-         if (entity.saveAsPassenger(compound)) {
+         if (NbtCompat.saveAsPassenger(entity, compound)) {
             ServerCloneController.Instance.cleanTags(compound);
             stone.addTagElement("Entity", compound);
             String name = entity.getEncodeId();

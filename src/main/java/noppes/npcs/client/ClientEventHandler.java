@@ -1,5 +1,7 @@
 package noppes.npcs.client;
 
+import noppes.npcs.util.NbtCompat;
+
 import noppes.npcs.util.LegacyRenderCompat;
 
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -570,7 +572,7 @@ public class ClientEventHandler {
                 nbtBook.entityId = event.getTarget().getId();
                 nbtBook.entity = event.getTarget();
                 nbtBook.originalCompound = new CompoundTag();
-                event.getTarget().save(nbtBook.originalCompound);
+                NbtCompat.save(event.getTarget(), nbtBook.originalCompound);
                 nbtBook.compound = nbtBook.originalCompound;
                 nbtBook.init();
             }
@@ -1063,7 +1065,7 @@ public class ClientEventHandler {
         // create path
         if (npc.ais.getMovingType() == 2 && (movingPath.isEmpty() || mc.level.getGameTime() % 100L == 0L)) {
             CompoundTag npcNbt = new CompoundTag();
-            npc.saveAsPassenger(npcNbt);
+            NbtCompat.saveAsPassenger(npc, npcNbt);
             Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, mc.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
             if (entityO.isPresent()) {
                 Entity entity = entityO.get();

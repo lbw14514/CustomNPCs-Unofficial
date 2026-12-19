@@ -1,5 +1,7 @@
 package noppes.npcs.api.wrapper;
 
+import noppes.npcs.util.NbtCompat;
+
 import com.google.common.collect.ImmutableList;
 
 import java.lang.invoke.MethodHandle;
@@ -379,7 +381,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
 
    public void storeAsClone(int tab, String name) {
       CompoundTag compound = new CompoundTag();
-      if (!this.entity.saveAsPassenger(compound)) {
+      if (!NbtCompat.saveAsPassenger(this.entity, compound)) {
          throw new CustomNPCsException("Cannot store dead entities");
       } else {
          ServerCloneController.Instance.addClone(compound, name, tab);
@@ -388,7 +390,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
 
    public INbt getEntityNbt() {
       CompoundTag compound = new CompoundTag();
-      this.entity.saveWithoutId(compound);
+      NbtCompat.saveWithoutId(this.entity, compound);
       Identifier Identifier = EntityType.getKey(entity.getType());
       if (getType() == 1) {
          Identifier = Identifier.fromNamespaceAndPath("minecraft", "player");
@@ -398,7 +400,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
    }
 
    public void setEntityNbt(INbt nbt) {
-      this.entity.load(nbt.getMCNBT());
+      NbtCompat.load(this.entity, nbt.getMCNBT());
    }
 
    public void playAnimation(int type) {

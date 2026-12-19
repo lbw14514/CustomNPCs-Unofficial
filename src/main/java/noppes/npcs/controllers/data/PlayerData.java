@@ -1,5 +1,7 @@
 package noppes.npcs.controllers.data;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
@@ -153,7 +155,7 @@ implements ICustomPlayerData {
       if (player != null) { compound.put("ScriptStoreddata", ((IEntityIMixin) player).npcs$getStoredData().getNbt().getMCNBT()); }
       if (hasCompanion()) {
          CompoundTag nbt = new CompoundTag();
-         if (activeCompanion.saveAsPassenger(nbt)) { compound.put("PlayerCompanion", nbt); }
+         if (NbtCompat.saveAsPassenger(activeCompanion, nbt)) { compound.put("PlayerCompanion", nbt); }
       }
 
       return compound;
@@ -176,10 +178,10 @@ implements ICustomPlayerData {
          role.owner = player;
          if (role.isFollowing()) {
             CompoundTag nbt = new CompoundTag();
-            activeCompanion.saveAsPassenger(nbt);
+            NbtCompat.saveAsPassenger(activeCompanion, nbt);
             activeCompanion.discard();
             EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level);
-            npc.readAdditionalSaveData(nbt);
+            npc.readAdditionalSaveData(NbtCompat.input(nbt, npc.level().registryAccess()));
             npc.setPos(player.getX(), player.getY(), player.getZ());
             setCompanion(npc);
             ((RoleCompanion) npc.role).setSitting(false);

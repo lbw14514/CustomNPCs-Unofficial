@@ -1,5 +1,7 @@
 package noppes.npcs.controllers;
 
+import noppes.npcs.util.NbtCompat;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.util.*;
@@ -218,7 +220,7 @@ public class ServerCloneController implements ICloneHandler {
    @Override
    public void set(int tab, String name, IEntity<?> entity) {
       CompoundTag compound = new CompoundTag();
-      if (!entity.getMCEntity().saveAsPassenger(compound)) { throw new CustomNPCsException("Cannot save dead entities"); }
+      if (!NbtCompat.saveAsPassenger(entity.getMCEntity(), compound)) { throw new CustomNPCsException("Cannot save dead entities"); }
       cleanTags(compound);
       saveClone(tab, name, compound);
    }
