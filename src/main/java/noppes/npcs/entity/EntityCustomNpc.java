@@ -67,8 +67,8 @@ public class EntityCustomNpc extends EntityNPCFlying {
    }
 
    @Override
-   public boolean forceStartRiding(@Nonnull Entity entityIn, boolean force) {
-      boolean b = super.forceStartRiding(entityIn, force);
+   public boolean startRiding(@Nonnull Entity entityIn, boolean force, boolean sendEventAndTriggers) {
+      boolean b = super.startRiding(entityIn, force, sendEventAndTriggers);
       refreshDimensions();
       return b;
    }
@@ -121,9 +121,10 @@ public class EntityCustomNpc extends EntityNPCFlying {
    }
 
    @Override
-   public double getPassengersRidingOffset() {
+   protected Vec3 getPassengerAttachmentPoint(@Nonnull Entity passenger, @Nonnull EntityDimensions dimensions, float scale) {
       Entity entity = modelData.getEntity(this);
-      return entity != null ? entity.getPassengersRidingOffset() / 5.0D * (double)display.getSize() : super.getPassengersRidingOffset();
+      if (entity != null) { return new Vec3(0.0D, entity.getBbHeight() / 5.0D * display.getSize() * scale, 0.0D); }
+      return super.getPassengerAttachmentPoint(passenger, dimensions, scale);
    }
 
    // New Unofficial (Goodbird)
