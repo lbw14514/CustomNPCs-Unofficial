@@ -462,10 +462,10 @@ public class CustomItems {
       if (soulstoneFull == null) { return; }
       DispenserBlock.registerBehavior(soulstoneFull, new DefaultDispenseItemBehavior() {
          public @NotNull ItemStack execute(@NotNull BlockSource source, @NotNull ItemStack item) {
-            Direction enumFacing = source.getBlockState().getValue(DispenserBlock.FACING);
-            double x = source.x() + (double) enumFacing.getStepX();
-            double z = source.z() + (double) enumFacing.getStepZ();
-            ItemSoulstoneFilled.Spawn(null, item, source.getLevel(), new BlockPos((int)x, (int)source.y(), (int)z));
+            Direction enumFacing = source.state().getValue(DispenserBlock.FACING);
+            double x = source.pos().getX() + (double) enumFacing.getStepX();
+            double z = source.pos().getZ() + (double) enumFacing.getStepZ();
+            ItemSoulstoneFilled.Spawn(null, item, source.level(), new BlockPos((int)x, source.pos().getY(), (int)z));
             item.split(1);
             return item;
          }

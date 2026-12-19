@@ -221,7 +221,7 @@ public class CustomBlocks {
                           slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
                   CustomFluid flowing = new CustomFluid.Flowing(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "flowing_" + location.getPath()), nbtBlock,
                           fluidType, slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
-                  BucketItem bucket = new BucketItem(() -> source, (new Item.Properties()).craftRemainder(Items.BUCKET).stacksTo(1));
+                  BucketItem bucket = new BucketItem(source, (new Item.Properties()).craftRemainder(Items.BUCKET).stacksTo(1));
                   CustomBottleItem bottle = new CustomBottleItem(source, (new Item.Properties()).craftRemainder(Items.GLASS_BOTTLE).stacksTo(LayeredCauldronBlock.MAX_FILL_LEVEL));
                   CustomBlockLiquid block = new CustomBlockLiquid(location, () -> source, getProperty(nbtBlock), nbtBlock);
                   flowing.setLinks(source, flowing, block, bucket, bottle);
@@ -522,7 +522,7 @@ public class CustomBlocks {
       BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
       CompoundTag nbtProperties = nbtBlock.getCompoundOrEmpty("Properties");
 
-      if (nbtProperties.contains("noCollission") && nbtProperties.getBooleanOr("noCollission", false)) { properties.noCollission(); }
+      if (nbtProperties.contains("noCollission") && nbtProperties.getBooleanOr("noCollission", false)) { properties.noCollision(); }
       if (nbtProperties.contains("noOcclusion") && nbtProperties.getBooleanOr("noOcclusion", false)) { properties.noOcclusion(); }
       if (nbtProperties.contains("randomTicks") && nbtProperties.getBooleanOr("randomTicks", false)) { properties.randomTicks(); }
       if (nbtProperties.contains("dynamicShape") && nbtProperties.getBooleanOr("dynamicShape", false)) { properties.dynamicShape(); }
@@ -531,7 +531,7 @@ public class CustomBlocks {
       if (nbtProperties.contains("forceSolidOn") && nbtProperties.getBooleanOr("forceSolidOn", false)) { properties.forceSolidOn(); }
       if (nbtProperties.contains("forceSolidOff") && nbtProperties.getBooleanOr("forceSolidOff", false)) { properties.forceSolidOff(); }
       if (nbtProperties.contains("isAir") && nbtProperties.getBooleanOr("isAir", false)) { properties.air(); }
-      if (nbtProperties.contains("noParticlesOnBreak") && nbtProperties.getBooleanOr("noParticlesOnBreak", false)) { properties.noParticlesOnBreak(); }
+      // 2026-12-19 26.1 noParticlesOnBreak 已移除 关闭破坏粒子选项暂不生效
       if (nbtProperties.contains("replaceable") && nbtProperties.getBooleanOr("replaceable", false)) { properties.replaceable(); }
       if (nbtProperties.contains("noLootTable") && nbtProperties.getBooleanOr("noLootTable", false)) { properties.noLootTable(); }
       if (nbtProperties.contains("requiresCorrectToolForDrops") && nbtProperties.getBooleanOr("requiresCorrectToolForDrops", false)) { properties.requiresCorrectToolForDrops(); }
@@ -624,7 +624,7 @@ public class CustomBlocks {
          }
       }
       if (nbtProperties.contains("hasPostProcess") && nbtProperties.getStringOr("hasPostProcess", "").equalsIgnoreCase("always")) {
-         properties.hasPostProcess((state, level, pos) -> true);
+         // 2026-12-19 26.1 Properties.hasPostProcess 已移除 该方块后处理标记暂不生效
       }
       if (nbtProperties.contains("emissiveRendering")) {
          switch (nbtProperties.getStringOr("emissiveRendering", "").toLowerCase()) {
@@ -666,12 +666,7 @@ public class CustomBlocks {
             case "custom_head" -> properties.instrument(NoteBlockInstrument.CUSTOM_HEAD);
          }
       }
-      if (nbtProperties.contains("lootFrom")) {
-         properties.lootFrom(() -> {
-            @Nullable Block block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtProperties.getStringOr("lootFrom", "")));
-            return block != null ? block : Blocks.AIR;
-         });
-      }
+      // 2026-12-19 26.1 Properties.lootFrom 已移除 沿用战利品表来源方块选项暂不生效
       if (nbtProperties.contains("lootTable")) {
          ((IBlockBehaviourPropertiesMixin) properties).setDrops(Identifier.parse(nbtProperties.getStringOr("lootTable", "")));
       }
@@ -719,6 +714,9 @@ public class CustomBlocks {
          if (buttonClickOn == null) { buttonClickOn = SoundEvents.WOODEN_BUTTON_CLICK_ON; }
          return new BlockSetType(name,
                  !blockSetType.contains("CanOpenByHand") || blockSetType.getBooleanOr("CanOpenByHand", false),
+                 blockSetType.getBooleanOr("CanOpenByWindCharge", false),
+                 blockSetType.getBooleanOr("CanButtonBeActivatedByArrows", false),
+                 BlockSetType.PressurePlateSensitivity.EVERYTHING,
                  soundType, doorClose, doorOpen, trapDoorClose, trapDoorOpen, plateClickOff, plateClickOn, buttonClickOff, buttonClickOn);
       }
       return BlockSetType.OAK;
