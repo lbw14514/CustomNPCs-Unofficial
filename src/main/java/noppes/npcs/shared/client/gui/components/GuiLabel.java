@@ -112,13 +112,6 @@ public class GuiLabel extends AbstractWidget implements GuiEventListener, ICompo
 
    public boolean isFocused() { return false; }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (!enabled || !visible) { return; }
-      if (height <= 0) { setHeight(Minecraft.getInstance().font.lineHeight + 1); }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
-   }
 
    @Override
    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -131,7 +124,11 @@ public class GuiLabel extends AbstractWidget implements GuiEventListener, ICompo
 
       GuiButtonNop.renderString(graphics, getMessage(), getX(), getY(), getX() + width, getY() + height,
               textColor, showShadow, alignText, false, customFont);
-   }
+   
+      if (!enabled || !visible) { return; }
+      if (height <= 0) { setHeight(Minecraft.getInstance().font.lineHeight + 1); }
+if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
+}
 
    @Override
    public int[] getCenter() { return new int[] { getX() + width / 2, getY() + height / 2}; }

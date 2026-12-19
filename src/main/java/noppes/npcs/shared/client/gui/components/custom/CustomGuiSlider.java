@@ -67,19 +67,6 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       return this;
    }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      isHovered = false;
-      if (!visible) { return; }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (textfield != null) {
-         textfield.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         if (!textfield.isFocused()) { closeTextfield(); }
-      }
-      if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-         listener.setHoverText(component.getHoverTextList());
-      }
-   }
 
    @Override
    public void setValue(float value) {
@@ -127,7 +114,16 @@ public class CustomGuiSlider extends GuiSliderNop implements IComponentCustomGui
       renderBg(graphics);
       int j = getFGColor();
       graphics.centeredText(font, getMessage(), getX() + width / 2, getY() + (height - 8) / 2, j | Mth.ceil(alpha * 255.0F) << 24);
-   }
+   
+if (!visible) { return; }
+if (textfield != null) {
+         textfield.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+         if (!textfield.isFocused()) { closeTextfield(); }
+      }
+      if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+         listener.setHoverText(component.getHoverTextList());
+      }
+}
 
    @Override
    public void onClick(double x, double y) {

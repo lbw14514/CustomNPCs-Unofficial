@@ -106,13 +106,6 @@ public class GuiLineNop extends AbstractWidget implements IComponentGui {
     @Override
     public GuiComponentType getElementType() { return GuiComponentType.EXTRA; }
 
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (visible) {
-            super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-            if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
-        }
-    }
 
     @Override
     protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -131,7 +124,11 @@ public class GuiLineNop extends AbstractWidget implements IComponentGui {
             matrixStack.popMatrix();
 
         }
-    }
+    
+        if (visible) {
+if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
+        }
+}
 
     @Override
     protected void updateWidgetNarration(@Nonnull NarrationElementOutput narrationElementOutput) { }

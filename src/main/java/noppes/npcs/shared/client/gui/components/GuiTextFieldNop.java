@@ -239,24 +239,6 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       return enabled ? enabledColor : CustomNpcs.NotEnableColor.getRGB();
    }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      isHovered = false;
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (visible && isHovered && listener != null) {
-         if (resourceLocationType != 0) {
-            List<Component> hovers = new ArrayList<>(hoverText);
-            hovers.add(Component.translatable("text.field.is.resource.location"));
-            listener.setHoverText(hovers);
-         }
-         else if (Arrays.equals(prohibitedSpecialChars, filePath)) {
-            List<Component> hovers = new ArrayList<>(hoverText);
-            hovers.add(Component.translatable("text.field.is.fine.name"));
-            listener.setHoverText(hovers);
-         }
-         else if (!hoverText.isEmpty()) { listener.setHoverText(hoverText); }
-      }
-   }
 
    @Override
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -350,7 +332,21 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
          if (customFont != null) { l1 = l + customFont.width(str); } else { l1 = l + font.width(str); }
          renderHighlight(graphics, k1, i1 - 1, l1 - 1, i1 + 1 + 9);
       }
-   }
+   
+if (visible && isHovered && listener != null) {
+         if (resourceLocationType != 0) {
+            List<Component> hovers = new ArrayList<>(hoverText);
+            hovers.add(Component.translatable("text.field.is.resource.location"));
+            listener.setHoverText(hovers);
+         }
+         else if (Arrays.equals(prohibitedSpecialChars, filePath)) {
+            List<Component> hovers = new ArrayList<>(hoverText);
+            hovers.add(Component.translatable("text.field.is.fine.name"));
+            listener.setHoverText(hovers);
+         }
+         else if (!hoverText.isEmpty()) { listener.setHoverText(hoverText); }
+      }
+}
 
    protected void renderHighlight(GuiGraphicsExtractor graphics, int left, int top, int right, int bottom) {
       if (left < right) {

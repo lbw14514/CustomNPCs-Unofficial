@@ -66,14 +66,6 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
 
    public void setEntity(Entity entityIn) { entity = entityIn; }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (!enabled || !visible) { return; }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-         listener.setHoverText(component.getHoverTextList());
-      }
-   }
 
    @Override
    protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -90,7 +82,12 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       int r = (int) ((getX() + width) / component.getScale());
       int b = (int) ((getY() + height)  / component.getScale());
       isHovered = mouseX >= x && mouseY >= y && mouseX < r && mouseY < b;
-   }
+   
+      if (!enabled || !visible) { return; }
+if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+         listener.setHoverText(component.getHoverTextList());
+      }
+}
 
    @Override
    public boolean mouseDragged(double mouseX, double mouseY, int mouseButton, double dx, double dy) {

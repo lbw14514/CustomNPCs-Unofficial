@@ -160,14 +160,6 @@ public class CustomGuiAssetsSelector
       }
    }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (!enabled || !visible) { return; }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-         listener.setHoverText(component.getHoverTextList());
-      }
-   }
 
    @Override
    protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -176,7 +168,12 @@ public class CustomGuiAssetsSelector
       label.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       folders.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       items.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-   }
+   
+      if (!enabled || !visible) { return; }
+if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+         listener.setHoverText(component.getHoverTextList());
+      }
+}
 
    public boolean mouseScrolled(double mouseX, double mouseY, double mouseScrolled) {
       return folders.mouseScrolled(mouseX, mouseY, mouseScrolled) || items.mouseScrolled(mouseX, mouseY, mouseScrolled);

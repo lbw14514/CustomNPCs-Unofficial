@@ -44,16 +44,6 @@ public class CustomGuiTextField extends GuiTextFieldNop implements IComponentCus
    @Override
    public ICustomGuiComponent component() { return component; }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      isHovered = false;
-      if (visible) {
-         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-            listener.setHoverText(component.getHoverTextList());
-         }
-      }
-   }
 
    @Override
    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -63,9 +53,15 @@ public class CustomGuiTextField extends GuiTextFieldNop implements IComponentCus
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       matrixStack.pushMatrix();
       matrixStack.translate(0.0F, 0.0F);
-      super.renderWidget(graphics, mouseX, mouseY, partialTicks);
+      super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
       matrixStack.popMatrix();
-   }
+   
+if (visible) {
+if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+            listener.setHoverText(component.getHoverTextList());
+         }
+      }
+}
 
    @Override
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {

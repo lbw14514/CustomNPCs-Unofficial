@@ -34,20 +34,9 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
       setSize(28, 28);
    }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      isHovered = false;
-      if (visible) {
-         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-         if (isHovered) {
-            if (listener != null && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
-            else { drawHoveringText(graphics, Collections.singletonList(getMessage()), mouseX, mouseY, Minecraft.getInstance().font); }
-         }
-      }
-   }
 
    @Override
-   public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (visible) {
          isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + getWidth() && mouseY < getY() + height;
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, alpha);
@@ -58,7 +47,14 @@ public class GuiMenuTopIconButton extends GuiMenuTopButton {
          LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
          graphics.pose().popMatrix();
       }
-   }
+   
+if (visible) {
+if (isHovered) {
+            if (listener != null && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
+            else { drawHoveringText(graphics, Collections.singletonList(getMessage()), mouseX, mouseY, Minecraft.getInstance().font); }
+         }
+      }
+}
 
    protected void drawHoveringText(GuiGraphicsExtractor graphics, List<Component> list, int x, int y, Font font) {
       if (!list.isEmpty()) {

@@ -44,14 +44,6 @@ public class CustomGuiTimer extends GuiLabel implements IComponentCustomGui {
         setMessage(Component.translatable(component.getText()));
     }
 
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (!enabled || !visible) { return; }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-        if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-            listener.setHoverText(component.getHoverTextList());
-        }
-    }
 
     @Override
     protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -68,7 +60,12 @@ public class CustomGuiTimer extends GuiLabel implements IComponentCustomGui {
         isHovered = mouseX >= x && mouseY >= y && mouseX < r && mouseY < b;
         GuiButtonNop.renderString(graphics, getMessage(), x, y, r, b, textColor, showShadow, EnumAlignText.LEFT, false, null);
         matrixStack.popMatrix();
-    }
+    
+        if (!enabled || !visible) { return; }
+if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+            listener.setHoverText(component.getHoverTextList());
+        }
+}
 
     @Override
     public ICustomGuiComponent component() { return component; }

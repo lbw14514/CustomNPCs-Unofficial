@@ -91,7 +91,7 @@ public class GuiTextArea
    public static GuiTextArea getActive() { return activeArea; }
 
    @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       isHovered = false;
       if (!visible) { return; }
       isHovered = mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
@@ -511,8 +511,6 @@ public class GuiTextArea
       return text;
    }
 
-   @Override
-   protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) { }
    public boolean mouseClicked(double xMouse, double yMouse, int mouseButton) {
       isHovered = xMouse >= (double)getX() && xMouse < (double)(getX() + width) && yMouse >= (double)getY() && yMouse < (double)(getY() + height);
       setFocused(isHovered);

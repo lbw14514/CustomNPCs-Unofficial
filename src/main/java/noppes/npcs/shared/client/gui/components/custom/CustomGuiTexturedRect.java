@@ -73,14 +73,6 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       return this;
    }
 
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-      if (!visible) { return; }
-      super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-      if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
-         listener.setHoverText(component.getHoverTextList());
-      }
-   }
 
    @Override
    protected void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -125,7 +117,12 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
          }
       }
       matrixStack.popMatrix();
-   }
+   
+      if (!visible) { return; }
+if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener != null) {
+         listener.setHoverText(component.getHoverTextList());
+      }
+}
 
    private void draw(Matrix4f m, float x, float y, float texX, float texY, float width, float height) {
       BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();

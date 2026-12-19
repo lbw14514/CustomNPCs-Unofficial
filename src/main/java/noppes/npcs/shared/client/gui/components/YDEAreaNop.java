@@ -30,19 +30,13 @@ public class YDEAreaNop extends AbstractWidget implements IComponentGui {
         font = new ClientProxy.FontContainer("JetBrainsMono", area.height / 6);
     }
 
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        isHovered = false;
-        if (visible) {
-            super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-            if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
-        }
-    }
 
     @Override
     public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-
-    }
+if (visible) {
+if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
+        }
+   }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {

@@ -32,15 +32,9 @@ public class GuiCheckBoxNop extends GuiButtonNop {
         setText(trueLabel, falseLabel);
     }
 
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        if (!visible) { return; }
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-        if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
-    }
 
     @Override
-    public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (offsetHoverX != 0 || offsetHoverY != 0) {
             mouseX -= offsetHoverX;
             mouseY -= offsetHoverY;
@@ -60,7 +54,10 @@ public class GuiCheckBoxNop extends GuiButtonNop {
         LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
         renderString(graphics, getMessage(), getX() + height + 1, getY(), getX() + width - 1, getY() + height,
                 getFGColor() | Mth.ceil(alpha * 255.0F) << 24, showShadow, alignText, false, customFont);
-    }
+    
+        if (!visible) { return; }
+if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
+}
 
     @Override
     public int getFGColor() {
