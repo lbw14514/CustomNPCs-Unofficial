@@ -4,7 +4,6 @@ import noppes.npcs.util.LegacyRenderCompat;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.Tesselator;
@@ -185,38 +184,11 @@ public class TrueTypeFont {
     }
 
     public void fillGradient(Matrix4f m, float x, float y, float textureX, float textureY, float width, float height, int r, int g, int b) {
-        float f = 0.00390625F;
-        float zLevel = 0.0f;
-        BufferBuilder builder = Tesselator.getInstance().getBuilder();
-        builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-        builder.addVertex(m, x, y + height, zLevel)
-                .setUv(textureX * f, (textureY + height) * f)
-                .setColor(r, g, b, 255);
-        builder.addVertex(m, x + width, y + height, zLevel)
-                .setUv((textureX + width) * f, (textureY + height) * f)
-                .setColor(r, g, b, 255);
-        builder.addVertex(m, x + width, y, zLevel)
-                .setUv((textureX + width) * f, textureY * f)
-                .setColor(r, g, b, 255);
-        builder.addVertex(m, x, y, zLevel)
-                .setUv(textureX * f, textureY * f)
-                .setColor(r, g, b, 255);
-        BufferUploader.drawWithShader(builder.end());
+        // 2026-12-19 26.1 Tesselator/BufferUploader 立即绘制已移除 阴影与下划线旧填充暂缺 待新绘制管线重写
     }
 
     private void fillColor(PoseStack posestack, float x, float y, float w, float h, int r, int g, int b) {
-        Matrix4f m = posestack.last().pose();
-        float zLevel = 0.0f;
-
-        BufferBuilder builder = Tesselator.getInstance().getBuilder();
-        builder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-
-        builder.addVertex(m, x, y + h, zLevel).setColor(r, g, b, 255);
-        builder.addVertex(m, x + w, y + h, zLevel).setColor(r, g, b, 255);
-        builder.addVertex(m, x + w, y, zLevel).setColor(r, g, b, 255);
-        builder.addVertex(m, x, y, zLevel).setColor(r, g, b, 255);
-
-        BufferUploader.drawWithShader(builder.end());
+        // 2026-12-19 26.1 Tesselator/BufferUploader 立即绘制已移除 阴影与下划线旧填充暂缺 待新绘制管线重写
     }
 
     private Glyph getObfuscatedGlyph(char originalChar, Glyph original) {
