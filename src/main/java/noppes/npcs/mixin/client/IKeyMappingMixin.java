@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.HashSet;
 
-@Mixin(value = KeyMapping.class, priority = 502)
 public interface IKeyMappingMixin {
 
     final class Categories {

@@ -12,7 +12,6 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
 
-@Mixin(value = Path.class, priority = 502)
 public interface IPathMixin {
 
     @Accessor List<Node> getNodes();

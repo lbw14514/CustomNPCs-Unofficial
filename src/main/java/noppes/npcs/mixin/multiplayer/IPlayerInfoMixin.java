@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import java.util.HashMap;
 import java.util.Map;
 
-@Mixin(value = PlayerInfo.class, priority = 502)
 public interface IPlayerInfoMixin {
 
     // 26.1 PlayerInfo 改存 PlayerSkin 不再有纹理位置表 返回临时表避免旧皮肤重置路径写入崩溃

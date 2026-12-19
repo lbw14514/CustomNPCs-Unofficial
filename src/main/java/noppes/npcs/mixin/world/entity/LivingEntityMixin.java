@@ -25,7 +25,7 @@ public class LivingEntityMixin implements ILivingEntityMixin {
             at = {@At("HEAD")},
             method = {"addAdditionalSaveData"}
     )
-    private void cnpcs$renderToBuffer(CompoundTag compound, CallbackInfo callbackInfo) {
+    private void cnpcs$renderToBuffer(net.minecraft.world.level.storage.ValueOutput compound, CallbackInfo callbackInfo) {
         LivingEntity e = (LivingEntity) (Object) this;
         if (!e.level().isClientSide()) { MarkData.get(e).save(); }
     }

@@ -8,7 +8,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
 
-@Mixin(value = PoseStack.class, priority = 502)
 public interface IPoseStackMixin {
 
     @Accessor("poses") List<PoseStack.Pose> cnpcs$getPoses();

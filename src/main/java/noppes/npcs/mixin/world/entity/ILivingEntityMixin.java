@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.throwables.MixinException;
 
 import javax.annotation.Nonnull;
 
-@Mixin(value = LivingEntity.class, priority = 502)
 public interface ILivingEntityMixin {
 
    @Accessor("DATA_LIVING_ENTITY_FLAGS") static EntityDataAccessor<Byte> getHandStates() { throw new MixinException("Mixin did not initialize properly."); }

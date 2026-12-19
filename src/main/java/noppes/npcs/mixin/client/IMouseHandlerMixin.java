@@ -5,7 +5,6 @@ import net.minecraft.client.input.MouseButtonInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(value = MouseHandler.class, priority = 502)
 public interface IMouseHandlerMixin {
 
     @Accessor("activeButton") MouseButtonInfo cnpcs$getActiveButtonInfo();

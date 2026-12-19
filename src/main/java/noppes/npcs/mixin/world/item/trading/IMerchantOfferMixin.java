@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.Optional;
 
-@Mixin(value = MerchantOffer.class, priority = 499)
 public interface IMerchantOfferMixin {
 
     @Mutable @Accessor("baseCostA") void cnpcs$setBaseCost(ItemCost newBaseCostA);

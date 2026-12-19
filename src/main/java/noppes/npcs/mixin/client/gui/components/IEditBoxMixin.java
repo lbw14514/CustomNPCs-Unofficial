@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 import java.util.function.BiFunction;
 
-@Mixin(value = EditBox.class, priority = 502)
 public interface IEditBoxMixin {
 
     @Accessor boolean getBordered();

@@ -8,7 +8,6 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.util.zip.ZipFile;
 
-@Mixin(value = FilePackResources.class, priority = 502)
 public interface IFilePackResourcesMixin {
 
     @Accessor("zipFileAccess") FilePackResources.SharedZipFileAccess cnpcs$getZipFileAccess();

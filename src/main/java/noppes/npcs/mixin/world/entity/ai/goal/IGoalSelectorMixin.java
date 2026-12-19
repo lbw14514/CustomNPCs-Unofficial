@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import java.util.EnumSet;
 import java.util.Map;
 
-@Mixin(value = GoalSelector.class, priority = 502)
 public interface IGoalSelectorMixin {
 
     // 26.1 每 tick 都会选目标 旧节奏改成 1 兼容扫描间隔
