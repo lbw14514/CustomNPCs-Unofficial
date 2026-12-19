@@ -297,13 +297,7 @@ public class CustomItems {
 
    public static CompoundTag getItemsNbt(File file) {
       CompoundTag nbtInFile = new CompoundTag();
-      CompoundTag compound;
-      try { compound = ModData.getExampleItems().copy(); }
-      catch (Throwable t) {
-         // 26.1 注册阶段物品组件尚未绑定 示例数据构造 ItemStack 会抛错 跳过默认示例文件内容
-         LogWriter.error("Skip default example items", t);
-         compound = new CompoundTag();
-      }
+      CompoundTag compound = ModData.getExampleItems().copy();
       try {
          if (file.exists()) { nbtInFile = NBTJsonUtil.LoadFile(file); }
       }

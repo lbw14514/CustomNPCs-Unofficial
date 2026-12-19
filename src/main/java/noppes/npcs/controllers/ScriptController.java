@@ -768,7 +768,7 @@ public class ScriptController {
 
    private void loadAgreements() {
       agreements.clear();
-      LogWriter.error("Load player script agreements");
+      LogWriter.debug("Load player script agreements");
       File file = new File(CustomNpcs.Dir, "agreements.dat");
       boolean err = false;
       if (file.exists()) {
@@ -794,7 +794,7 @@ public class ScriptController {
    }
 
    private void saveAgreements() {
-      LogWriter.error("Save player script agreements");
+      LogWriter.debug("Save player script agreements");
       File file = new File(CustomNpcs.Dir, "agreements.dat");
       try {
          CompoundTag compound = new CompoundTag();
