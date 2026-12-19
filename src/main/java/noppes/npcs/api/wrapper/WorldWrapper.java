@@ -32,7 +32,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -216,8 +216,12 @@ public class WorldWrapper implements IWorld {
    }
 
    public void setTime(long time) {
-      if (level instanceof ServerLevel) {
-         ((ServerLevel) level).setDayTime(time);
+      if (level instanceof ServerLevel serverLevel) {
+         if (serverLevel.getServer() != null) {
+            // 26.1 时间改由服务端时钟管理器统一推进
+            serverLevel.getServer().clockManager().setTotalTicks(
+                    serverLevel.getServer().registryAccess().getOrThrow(net.minecraft.world.clock.WorldClocks.OVERWORLD), time);
+         }
       }
       else if (level != null) { // ClientLevel
          Method setDayTime = null;
@@ -283,7 +287,8 @@ public class WorldWrapper implements IWorld {
 
    public void setSpawnPoint(IBlock block) {
       ServerLevelData info = (ServerLevelData)level.getLevelData();
-      info.setSpawn(new BlockPos(block.getX(), block.getY(), block.getZ()), 0.0F);
+      BlockPos pos = new BlockPos(block.getX(), block.getY(), block.getZ());
+      info.setSpawn(net.minecraft.world.level.storage.LevelData.RespawnData.of(level.dimension(), pos, 0.0F, 0.0F));
    }
 
    public boolean isDay() {
@@ -291,17 +296,19 @@ public class WorldWrapper implements IWorld {
    }
 
    public boolean isRaining() {
-      return level.getLevelData().isRaining();
+      return level.isRaining();
    }
 
    public void setRaining(boolean bo) {
-      ServerLevelData data = (ServerLevelData)level.getLevelData();
+      if (!(level instanceof ServerLevel) || level.getServer() == null) { return; }
+      net.minecraft.server.MinecraftServer server = level.getServer();
+      net.minecraft.world.level.saveddata.WeatherData weather = server.getWeatherData();
+      // 26.1 天气只能经服务端统一设置 保留原晴天倒计时与雷暴标记
+      int clearTime = weather.getClearWeatherTime();
       if (bo) {
-         data.setRaining(true);
-         data.setRainTime(120000000);
+         server.setWeatherParameters(clearTime, 120000000, true, weather.isThundering());
       } else {
-         data.setRaining(false);
-         data.setRainTime(0);
+         server.setWeatherParameters(clearTime, 0, false, weather.isThundering());
       }
 
    }
@@ -329,7 +336,7 @@ public class WorldWrapper implements IWorld {
                double d2 = speed * dy;
                double d4 = speed * dz;
                try {
-                  level.addParticle((ParticleOptions) type, false, x, y, z, d0, d2, d4);
+                  level.addParticle((ParticleOptions) type, false, false, x, y, z, d0, d2, d4);
                }
                catch (Throwable t) { LogWriter.warn("Could not spawn particle effect " + type); }
             } else {
@@ -341,7 +348,7 @@ public class WorldWrapper implements IWorld {
                   double d7 = rnd.nextGaussian() * speed;
                   double d8 = rnd.nextGaussian() * speed;
                   try {
-                     level.addParticle((ParticleOptions) type, false, x + d1, y + d3, z + d5, d6, d7, d8);
+                     level.addParticle((ParticleOptions) type, false, false, x + d1, y + d3, z + d5, d6, d7, d8);
                   }
                   catch (Throwable t) { LogWriter.warn("Could not spawn particle effect " + type); }
                }
