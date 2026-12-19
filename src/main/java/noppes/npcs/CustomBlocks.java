@@ -221,8 +221,10 @@ public class CustomBlocks {
                           slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
                   CustomFluid flowing = new CustomFluid.Flowing(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "flowing_" + location.getPath()), nbtBlock,
                           fluidType, slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
-                  BucketItem bucket = new BucketItem(source, (new Item.Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(location.getNamespace(), location.getPath() + "_bucket"))).craftRemainder(Items.BUCKET).stacksTo(1));
-                  CustomBottleItem bottle = new CustomBottleItem(source, (new Item.Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(location.getNamespace(), location.getPath() + "_bottle"))).craftRemainder(Items.GLASS_BOTTLE).stacksTo(LayeredCauldronBlock.MAX_FILL_LEVEL));
+                  source.setLinks(source, flowing, null, null, null);
+                  flowing.setLinks(source, flowing, null, null, null);
+                  BucketItem bucket = new BucketItem(source, (new Item.Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(location.getNamespace(), location.getPath().replace("fluid_", "") + "_bucket"))).craftRemainder(Items.BUCKET).stacksTo(1));
+                  CustomBottleItem bottle = new CustomBottleItem(source, (new Item.Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(location.getNamespace(), location.getPath().replace("fluid_", "") + "_bottle"))).craftRemainder(Items.GLASS_BOTTLE).stacksTo(LayeredCauldronBlock.MAX_FILL_LEVEL));
                   CustomBlockLiquid block = new CustomBlockLiquid(location, () -> source, getProperty(nbtBlock).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, location)), nbtBlock);
                   flowing.setLinks(source, flowing, block, bucket, bottle);
                   source.setLinks(source, flowing, block, bucket, bottle);
@@ -304,7 +306,7 @@ public class CustomBlocks {
                   if (element instanceof CustomFluid fluid && fluid.getBlock() != null) {
                      registryBlock(location, fluid.getBlock(), names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
                      registryBlock(location + "_cauldron",
-                             new CustomCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON),
+                             new CustomCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.parse(location + "_cauldron"))),
                                      new CauldronInteraction.Dispatcher(), fluid, nbtBlock),
                              names, nbtBlock.getBooleanOr("CreateDefaultFiles", false), event);
 

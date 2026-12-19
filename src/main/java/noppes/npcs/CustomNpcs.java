@@ -309,7 +309,7 @@ public class CustomNpcs {
 
       NeoForge.EVENT_BUS.register(new ServerEventsHandler());
       NeoForge.EVENT_BUS.register(new ServerTickHandler());
-      NeoForge.EVENT_BUS.register(proxy);
+      if (proxy.getClass() != CommonProxy.class) { NeoForge.EVENT_BUS.register(proxy); }
       NeoForge.EVENT_BUS.register(this);
       NeoForge.EVENT_BUS.register(new CustomNpcsPermissions());
 
@@ -324,7 +324,7 @@ public class CustomNpcs {
          NeoForge.EVENT_BUS.register(new ScriptItemEventHandler());
       }
 
-      setPrivateValue(RangedAttribute.class, (RangedAttribute)Attributes.MAX_HEALTH, Double.MAX_VALUE, 1);
+      setPrivateValue(RangedAttribute.class, (RangedAttribute)Attributes.MAX_HEALTH.value(), Double.MAX_VALUE, 1);
       RecipeController.getInstance();
       DataObject.load();
    }
