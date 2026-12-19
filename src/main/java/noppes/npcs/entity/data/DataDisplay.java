@@ -1,5 +1,9 @@
 package noppes.npcs.entity.data;
 
+import net.minecraft.world.item.component.ResolvableProfile;
+
+import net.minecraft.nbt.NbtOps;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.google.common.collect.Iterables;
@@ -102,9 +106,8 @@ public class DataDisplay implements INPCDisplay {
       compound.putBoolean("OverlayGlowing", overlayGlowing);
       compound.putByte("UsingSkinUrl", skinType);
       if (playerProfile != null) {
-         CompoundTag nbt = new CompoundTag();
-         NbtUtils.writeGameProfile(nbt, playerProfile);
-         compound.put("SkinUsername", nbt);
+         ResolvableProfile.CODEC.encodeStart(NbtOps.INSTANCE, ResolvableProfile.createResolved(playerProfile))
+                 .result().ifPresent(tag -> compound.put("SkinUsername", tag));
       }
       compound.putInt("ShowName", showName);
       compound.putInt("SkinColor", skinColor);
@@ -145,7 +148,7 @@ public class DataDisplay implements INPCDisplay {
       playerProfile = null;
       if (skinType == 1) {
          if (compound.contains("SkinUsername")) {
-            playerProfile = NbtUtils.readGameProfile(compound.getCompoundOrEmpty("SkinUsername"));
+            playerProfile = ResolvableProfile.CODEC.parse(NbtOps.INSTANCE, compound.getCompoundOrEmpty("SkinUsername")).result().map(ResolvableProfile::partialProfile).orElse(null);
          } else if (compound.contains("SkinUsername") && !StringUtil.isNullOrEmpty(compound.getStringOr("SkinUsername", ""))) {
             playerProfile = new GameProfile(null, compound.getStringOr("SkinUsername", ""));
          }
@@ -178,28 +181,31 @@ public class DataDisplay implements INPCDisplay {
       if (compound.contains("HitBoxWidth")) { width = ValueUtil.correctFloat(compound.getFloatOr("HitBoxWidth", 0.0f), 0.0f, 5.0f); }
       if (compound.contains("HitBoxHeight")) { height = ValueUtil.correctFloat(compound.getFloatOr("HitBoxHeight", 0.0f), 0.0f, 10.0f); }
       if (hitboxState != (byte) 1 && (width != 0.0f || height != 0.0f)) {
-         boolean fixed = ((IEntityMixin) npc).getDimensions().fixed;
-         ((IEntityMixin) npc).setDimensions(new EntityDimensions(width, height, fixed));
+         boolean fixed = ((IEntityMixin) npc).getDimensions().fixed();
+         ((IEntityMixin) npc).setDimensions(fixed ? EntityDimensions.fixed(width, height) : EntityDimensions.scalable(width, height));
       }
    }
 
    public void loadProfile() {
       if (playerProfile != null && !StringUtil.isNullOrEmpty(playerProfile.name())) {
-         if (npc.level().getServer() == null) { SkullBlockEntity.updateGameprofile(playerProfile, (profile) -> playerProfile = profile); }
-         else { playerProfile = getGameprofile(npc.level().getServer(), playerProfile); }
+         if (npc.level().getServer() != null) {
+            // 2026-12-19 26.1 骷髅方块实体不再提供 updateGameprofile 客户端档案补全暂缺
+            playerProfile = getGameprofile(npc.level().getServer(), playerProfile);
+         }
       }
    }
 
    private static GameProfile getGameprofile(MinecraftServer server, @Nullable GameProfile profile) {
       try {
-         if (profile != null && !StringUtil.isNullOrEmpty(profile.name()) && (!profile.isComplete() || !profile.properties().containsKey("textures")) && server.getProfileCache() != null) {
-            GameProfile gameprofile = server.getProfileCache().get(profile.name()).orElse(null);
+         if (profile != null && !StringUtil.isNullOrEmpty(profile.name()) && (profile.id() == null || !profile.properties().containsKey("textures"))) {
+            GameProfile gameprofile = server.services().profileResolver().fetchByName(profile.name()).orElse(null);
             if (gameprofile == null) {
                return profile;
             } else {
                Property property = Iterables.getFirst(gameprofile.properties().get("textures"), null);
                if (property == null) {
-                  gameprofile = server.getSessionService().fillProfileProperties(gameprofile, true);
+                  com.mojang.authlib.yggdrasil.ProfileResult result = gameprofile.id() != null ? server.services().sessionService().fetchProfile(gameprofile.id(), true) : null;
+                  if (result != null) { gameprofile = result.profile(); }
                }
                return gameprofile;
             }
@@ -532,8 +538,8 @@ public class DataDisplay implements INPCDisplay {
       width = widthIn;
       height = heightIn;
       if (hitboxState != (byte) 1 && (width != 0.0f || height != 0.0f)) {
-         boolean fixed = ((IEntityMixin) npc).getDimensions().fixed;
-         ((IEntityMixin) npc).setDimensions(new EntityDimensions(width, height, fixed));
+         boolean fixed = ((IEntityMixin) npc).getDimensions().fixed();
+         ((IEntityMixin) npc).setDimensions(fixed ? EntityDimensions.fixed(width, height) : EntityDimensions.scalable(width, height));
       }
    }
 
