@@ -759,13 +759,16 @@ public class NoppesUtilServer {
             if (customblock.getElementType() != 1) {
                 File itemDefinition = new File(itemDefinitionsDir, fileName + ".json");
                 if (!itemDefinition.exists()) {
+                    String model = CustomNpcs.MODID + ":item/" + fileName;
                     String json;
                     if (customblock.getElementType() == 5) {
-                        json = "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"minecraft:item/chest\",\"model\":{\"type\":\"customnpcs:portal_item\"}}}";
+                        // special 的 display 与粒子贴图只从 base 模型取 用回 imp.dat 生成的物品模型才能保留旧姿态
+                        json = "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"" + model + "\",\"model\":{\"type\":\"customnpcs:portal_item\"}}}";
                     } else if (customblock instanceof CustomChest chest && chest.isChest) {
-                        json = "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"minecraft:item/chest\",\"model\":{\"type\":\"customnpcs:npc_block_item\"}}}";
+                        // special 的 display 与粒子贴图只从 base 模型取 用回 imh.dat 生成的物品模型才能保留旧姿态
+                        json = "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"" + model + "\",\"model\":{\"type\":\"customnpcs:npc_block_item\"}}}";
                     } else {
-                        json = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"customnpcs:item/" + fileName + "\"}}";
+                        json = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"" + model + "\"}}";
                     }
                     modelDatas.put(itemDefinition, json);
                 }

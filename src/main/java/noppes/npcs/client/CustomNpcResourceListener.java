@@ -20,7 +20,7 @@ public class CustomNpcResourceListener implements ResourceManagerReloadListener 
 
       ResourceSelection.resourcesData.clear();
       MpmPartReader.reload();
-      // 26.1 的 ShaderManager 只为 RenderPipeline 预编译着色器源码 已无 ShaderInstance 可注册 且 CustomRenderStates.posTexNormalShader 已删除 这里不再装载旧 position_tex_normal 核心着色器 否则只会多出一份无人使用的源码
+      // 26.1 已无 ShaderInstance 可注册 自定义传送门着色器改由 PortalShaderCompat 登记 RenderPipeline 并在资源重载时预编译 这里不再装载旧核心着色器
    }
 
 }

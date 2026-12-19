@@ -2,6 +2,7 @@ package noppes.npcs.api.item;
 
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.INbt;
+import noppes.npcs.api.IDamageSource;
 import noppes.npcs.api.interfaces.ParamName;
 import noppes.npcs.api.entity.IEntity;
 import noppes.npcs.api.entity.IMob;
@@ -25,6 +26,14 @@ public interface IItemStack {
    int getMaxDamage();
 
    double getAttackDamage();
+
+   default double getAttackDamage(@ParamName("target") IEntity<?> target) {
+      return getAttackDamage();
+   }
+
+   default double getAttackDamage(@ParamName("target") IEntity<?> target, @ParamName("damageSource") IDamageSource damageSource) {
+      return getAttackDamage();
+   }
 
    void damageItem(@ParamName("damage") int damage, @ParamName("living") IMob<?> living);
 

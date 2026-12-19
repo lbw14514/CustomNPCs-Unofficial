@@ -33,6 +33,6 @@ public class LayerGlow<T extends EntityCustomNpc, M extends HumanoidModel<? supe
             ? RenderTypes.entityTranslucentEmissive(npc.textureGlowLocation)
             : RenderTypes.entityTranslucent(npc.textureGlowLocation);
       submitNodeCollector.order(1).submitModel(getParentModel(), state, poseStack, type, lightCoords,
-            LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.outlineColor, null);
+            LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.modelTint, null, state.outlineColor, null);
    }
 }

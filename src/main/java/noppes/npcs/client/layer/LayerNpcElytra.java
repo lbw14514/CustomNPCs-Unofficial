@@ -43,10 +43,10 @@ public class LayerNpcElytra<T extends EntityNPCInterface, M extends HumanoidMode
         poseStack.translate(0.0F, 0.0F, 0.125F);
         // 26.1 鞘翅旋转由 HumanoidRenderState.elytraRot* 提供 模型与渲染状态一并提交
         submitNodeCollector.submitModel(this.elytraModel, state, poseStack, RenderTypes.armorCutoutNoCull(texture),
-                lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+                lightCoords, OverlayTexture.NO_OVERLAY, state.modelTint, null, state.outlineColor, null);
         if (itemstack.hasFoil()) {
             submitNodeCollector.order(1).submitModel(this.elytraModel, state, poseStack, RenderTypes.armorEntityGlint(),
-                    lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+                    lightCoords, OverlayTexture.NO_OVERLAY, state.modelTint, null, state.outlineColor, null);
         }
         poseStack.popPose();
     }

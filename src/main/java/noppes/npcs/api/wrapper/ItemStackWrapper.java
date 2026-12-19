@@ -18,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Marker;
@@ -39,6 +40,7 @@ import net.minecraft.world.level.block.Blocks;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilPlayer;
 import noppes.npcs.api.CustomNPCsException;
+import noppes.npcs.api.IDamageSource;
 import noppes.npcs.api.INbt;
 import noppes.npcs.api.constants.ItemType;
 import noppes.npcs.api.entity.IEntity;
@@ -257,15 +259,44 @@ public class ItemStackWrapper implements IItemStack {
 
    @Override
    public double getAttackDamage() {
+      ServerLevel level = CustomNpcs.Server == null ? null : CustomNpcs.Server.overworld();
+      if (item.isEmpty() || level == null) { return getBaseAttackDamage(); }
+      // 脚本接口没有受击目标 用不加入世界的中性标记实体取目标无关的基准增伤 避免把亡灵或节肢特攻误算进面板
+      DamageSource damageSource = level.damageSources().generic();
+      return modifyAttackDamage(level, new Marker(EntityType.MARKER, level), damageSource);
+   }
+
+   // 条件附魔要按受击目标判定 客户端没有服务端上下文时退回无目标值
+   @Override
+   public double getAttackDamage(IEntity<?> target) {
+      if (target == null || target.getMCEntity() == null) { return getAttackDamage(); }
+      Entity victim = target.getMCEntity();
+      if (!(victim.level() instanceof ServerLevel level)) { return getAttackDamage(); }
+      return modifyAttackDamage(level, victim, level.damageSources().generic());
+   }
+
+   // 战斗事件自带伤害源 让依赖伤害来源的附魔条件也能命中
+   @Override
+   public double getAttackDamage(IEntity<?> target, IDamageSource damageSource) {
+      if (target == null || target.getMCEntity() == null) { return getAttackDamage(); }
+      Entity victim = target.getMCEntity();
+      if (!(victim.level() instanceof ServerLevel level)) { return getAttackDamage(); }
+      DamageSource source = damageSource == null ? level.damageSources().generic() : damageSource.getMCDamageSource();
+      return modifyAttackDamage(level, victim, source);
+   }
+
+   private double getBaseAttackDamage() {
       double damage = 0.0D;
       for (ItemAttributeModifiers.Entry entry : item.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY).modifiers()) {
          if (entry.attribute().value() == Attributes.ATTACK_DAMAGE.value()) { damage += entry.modifier().amount(); }
       }
-      ServerLevel level = CustomNpcs.Server == null ? null : CustomNpcs.Server.overworld();
-      if (item.isEmpty() || level == null) { return damage; }
-      // 脚本接口没有受击目标 用不加入世界的中性标记实体取目标无关的基准增伤 避免把亡灵或节肢特攻误算进面板
-      DamageSource damageSource = level.damageSources().generic();
-      return EnchantmentHelper.modifyDamage(level, item, new Marker(EntityType.MARKER, level), damageSource, (float)damage);
+      return damage;
+   }
+
+   private double modifyAttackDamage(ServerLevel level, Entity target, DamageSource damageSource) {
+      double damage = getBaseAttackDamage();
+      if (item.isEmpty()) { return damage; }
+      return EnchantmentHelper.modifyDamage(level, item, target, damageSource, (float)damage);
    }
 
    @Override

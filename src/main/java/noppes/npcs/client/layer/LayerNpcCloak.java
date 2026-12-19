@@ -40,7 +40,7 @@ public class LayerNpcCloak<T extends EntityNPCInterface, M extends HumanoidModel
       poseStack.pushPose();
       poseStack.translate(0.0F, 0.0F, 0.125F);
       submitNodeCollector.submitModel(this.capeModel, state, poseStack, RenderTypes.entityTranslucent(npc.textureCloakLocation),
-            lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
+            lightCoords, OverlayTexture.NO_OVERLAY, state.modelTint, null, state.outlineColor, null);
       poseStack.popPose();
    }
 

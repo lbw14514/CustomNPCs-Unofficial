@@ -3,7 +3,6 @@ package noppes.npcs.client.renderer.blocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.object.chest.ChestModel;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -28,9 +27,6 @@ import noppes.npcs.blocks.custom.tiles.CustomTileEntityChest;
 // ChestRenderer
 public class BlockChestRenderer<T extends CustomTileEntityChest> extends BlockRendererInterface<T, BlockChestRenderer.ChestState> {
 
-    private final ModelPart lid;
-    private final ModelPart bottom;
-    private final ModelPart lock;
     private final ChestModel chestModel;
     private final SpriteGetter sprites;
 
@@ -43,11 +39,7 @@ public class BlockChestRenderer<T extends CustomTileEntityChest> extends BlockRe
 
     public BlockChestRenderer(BlockEntityRendererProvider.Context dispatcher) {
         super(dispatcher);
-        ModelPart root = dispatcher.bakeLayer(ModelLayers.CHEST);
-        bottom = root.getChild("bottom");
-        lid = root.getChild("lid");
-        lock = root.getChild("lock");
-        chestModel = new ChestModel(root);
+        chestModel = new ChestModel(dispatcher.bakeLayer(ModelLayers.CHEST));
         sprites = dispatcher.sprites();
     }
 
@@ -78,18 +70,14 @@ public class BlockChestRenderer<T extends CustomTileEntityChest> extends BlockRe
         poseStack.mulPose(Axis.YP.rotationDegrees(-state.facing.toYRot()));
         poseStack.translate(-0.5F, -0.5F, -0.5F);
         if (state.chestTexture == null) {
-            chestModel.setupAnim(state.open);
             collector.submitModel(chestModel, state.open, poseStack, state.lightCoords, OverlayTexture.NO_OVERLAY, -1,
                     Sheets.chooseSprite(ChestRenderState.ChestMaterialType.REGULAR, ChestType.SINGLE),
                     sprites, 0, state.breakProgress);
         } else {
-            // 自定义箱子贴图是独立资源 不走原版 chest 图集 直接按实体裁切管线提交
-            lid.xRot = -(state.open * ((float) Math.PI / 2F));
-            lock.xRot = lid.xRot;
+            // 模型部件由延迟提交共用 姿态必须留给 submitModel 在绘制前按当前开合角设置
             RenderType renderType = RenderTypes.entityCutout(state.chestTexture);
-            collector.submitModelPart(lid, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null);
-            collector.submitModelPart(lock, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null);
-            collector.submitModelPart(bottom, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, null);
+            collector.submitModel(chestModel, state.open, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY,
+                    -1, null, 0, state.breakProgress);
         }
         poseStack.popPose();
     }

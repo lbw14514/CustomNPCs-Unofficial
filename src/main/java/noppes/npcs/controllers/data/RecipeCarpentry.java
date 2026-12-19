@@ -32,6 +32,8 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
+import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 import noppes.npcs.CustomNpcs;
@@ -48,7 +50,6 @@ import noppes.npcs.api.wrapper.NBTWrapper;
 import noppes.npcs.api.wrapper.gui.WrapperRecipe;
 import noppes.npcs.client.util.ClientRecipeRegister;
 import noppes.npcs.controllers.RecipeController;
-import noppes.npcs.util.CustomRecipeMatcher;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -182,8 +183,74 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
             inputs.add(stackInGrid);
          }
       }
-      return CustomRecipeMatcher.findMatches(inputs, ingredients.stream().filter(ing -> !ing.isEmpty()).toList(),
-              ignoreDamage, ignoreNBT) != null;
+      List<Ingredient> needed = ingredients.stream().filter(ing -> ing != null && !ing.isEmpty()).toList();
+      return matchShapeless(needed, inputs);
+   }
+
+   // 26.1 的 Ingredient 不保存物品堆数量与旧 NBT 模板 这里直接用配料真实的物品与组件判定
+   private boolean matchShapeless(List<Ingredient> needed, List<ItemStack> inputs) {
+      int size = needed.size();
+      if (inputs.size() != size) { return false; }
+      int[] stackOwner = new int[size];
+      Arrays.fill(stackOwner, -1);
+      for (int ingredientIndex = 0; ingredientIndex < size; ingredientIndex++) {
+         if (!assignShapeless(ingredientIndex, needed, inputs, stackOwner, new boolean[size])) { return false; }
+      }
+      return true;
+   }
+
+   private boolean assignShapeless(int ingredientIndex, List<Ingredient> needed, List<ItemStack> inputs,
+                                   int[] stackOwner, boolean[] seen) {
+      Ingredient ingredient = needed.get(ingredientIndex);
+      for (int stackIndex = 0; stackIndex < inputs.size(); stackIndex++) {
+         if (seen[stackIndex] || !matchesIngredient(ingredient, inputs.get(stackIndex))) { continue; }
+         seen[stackIndex] = true;
+         if (stackOwner[stackIndex] == -1 ||
+                 assignShapeless(stackOwner[stackIndex], needed, inputs, stackOwner, seen)) {
+            stackOwner[stackIndex] = ingredientIndex;
+            return true;
+         }
+      }
+      return false;
+   }
+
+   // 关闭忽略选项时要求物品与全部组件一致 放宽时按旧设置只忽略耐久或其余数据
+   public boolean matchesIngredient(@Nullable Ingredient ingredient, @Nonnull ItemStack stack) {
+      if (ingredient == null || ingredient.isEmpty() || stack.isEmpty()) { return false; }
+      if (!ignoreDamage && !ignoreNBT) { return ingredient.test(stack); }
+      return matchesIngredientLoose(ingredient, stack);
+   }
+
+   private boolean matchesIngredientLoose(Ingredient ingredient, ItemStack stack) {
+      ICustomIngredient custom = ingredient.getCustomIngredient();
+      if (custom instanceof CompoundIngredient compound) {
+         for (Ingredient child : compound.children()) {
+            if (matchesIngredientLoose(child, stack)) { return true; }
+         }
+         return false;
+      }
+      if (custom instanceof DataComponentIngredient data) {
+         for (Holder<Item> holder : data.itemSet()) {
+            ItemStack template = new ItemStackTemplate(holder, 1, data.components()).create();
+            if (templateMatches(template, stack)) { return true; }
+         }
+         return false;
+      }
+      return ingredient.test(stack);
+   }
+
+   private boolean templateMatches(ItemStack template, ItemStack stack) {
+      if (template.isEmpty() || !ItemStack.isSameItem(template, stack)) { return false; }
+      if (ignoreNBT) { return ignoreDamage || template.getDamageValue() == stack.getDamageValue(); }
+      if (ignoreDamage) {
+         if (!template.isDamageableItem()) { return ItemStack.isSameItemSameComponents(template, stack); }
+         ItemStack left = template.copy();
+         ItemStack right = stack.copy();
+         left.setDamageValue(0);
+         right.setDamageValue(0);
+         return ItemStack.isSameItemSameComponents(left, right);
+      }
+      return ItemStack.isSameItemSameComponents(template, stack);
    }
 
    // 工作台仍在调旧的 CraftingContainer 签名，保留兼容重载
@@ -355,8 +422,8 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
 
    @Override
    public @Nonnull RecipeBookCategory recipeBookCategory() {
-      // 原版工作台配方书没有自定义页签入口 全局配方借用杂项分类才能显示在普通合成界面
-      if (isGlobal) { return RecipeBookCategories.CRAFTING_MISC; }
+      // 恢复旧版分页 全局配方走自己的页签 工作台的页签入口由 RecipeBookComponentMixin 补回
+      if (isGlobal) { return ClientRecipeRegister.CRAFTING_CUSTOM_GLOBAL_CATEGORY; }
       return ClientRecipeRegister.CRAFTING_CUSTOM_ANVIL_CATEGORY;
    }
 
@@ -523,18 +590,8 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
                else { ingredient = ingredients.get(u + v * width); }
             }
             ItemStack stackInGrid = inventoryCrafting.getItem(i + j * inventoryCrafting.width());
-            if (noppes.npcs.util.Util.getIngredientItems(ingredient).length != 0) {
-               if (stackInGrid.isEmpty()) { return false; }
-               ItemStack[] items = noppes.npcs.util.Util.getIngredientItems(ingredient);
-               boolean found = false;
-               for (int k = 0; k < items.length; k++) {
-                  if (NoppesUtilPlayer.compareItems(items[0], stackInGrid, ignoreDamage, ignoreNBT) &&
-                          items[0].getCount() <= stackInGrid.getCount()) {
-                     found = true;
-                     break;
-                  }
-               }
-               if (!found) { return false; }
+            if (ingredient != null && !ingredient.isEmpty()) {
+               if (stackInGrid.isEmpty() || !matchesIngredient(ingredient, stackInGrid)) { return false; }
             }
             else if (!stackInGrid.isEmpty()) { return false; }
          }

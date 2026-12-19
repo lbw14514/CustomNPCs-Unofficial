@@ -158,6 +158,7 @@ public class RenderCustomNpc<T extends EntityCustomNpc, M extends HumanoidModel<
 			state.morphRenderer.submit(state.morphState, poseStack, submitNodeCollector, camera);
 			poseStack.popPose();
 			submitNameDisplay(state, poseStack, submitNodeCollector, camera);
+			MarkRenderer.submit(submitNodeCollector, poseStack, state);
 		} catch (Throwable throwable) {
 			while (PoseStackCompat.depth(poseStack) > stackSize) {
 				poseStack.popPose();

@@ -3,19 +3,18 @@ package noppes.npcs.client.layer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.function.Function;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.client.model.ModelPony;
 import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.entity.EntityNpcPony;
 
 /**
- * 26.1 小马模型用 NopModelPart 自绘且依赖大量部件数组 无法直接走 submitModel
- * 这里用自定义几何提交在缓冲阶段调用模型旧的立即绘制 需要 RenderNPCPony 构造时 addLayer 本层 有坑
- * 写法 RenderNPCPony: addLayer(new LayerPonyModel<>(this, this::getTextureLocation))
+ * 小马模型用 NopModelPart 自绘且依赖大量部件数组 无法直接走 submitModel
+ * 这里用自定义几何提交在缓冲阶段调用模型旧的立即绘制。
  */
 public class LayerPonyModel<M extends ModelPony<?>> extends RenderLayer<RenderNPCInterface.NpcRenderState, M> {
    private final Function<RenderNPCInterface.NpcRenderState, Identifier> texture;
@@ -34,7 +33,12 @@ public class LayerPonyModel<M extends ModelPony<?>> extends RenderLayer<RenderNP
          M model = this.getParentModel();
          // 渲染器共享同一模型实例 回放前按捕获的状态重算部件姿态
          model.setupAnim(state);
-         model.renderToBuffer(local, vertexConsumer, lightCoords, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+         int tint = state.modelTint;
+         float red = tint == -1 ? 1.0F : (tint >> 16 & 255) / 255.0F;
+         float green = tint == -1 ? 1.0F : (tint >> 8 & 255) / 255.0F;
+         float blue = tint == -1 ? 1.0F : (tint & 255) / 255.0F;
+         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
+         model.renderToBuffer(local, vertexConsumer, lightCoords, overlay, red, green, blue, 1.0F);
       });
    }
 }

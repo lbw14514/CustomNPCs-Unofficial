@@ -16,13 +16,19 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomItems;
@@ -65,7 +71,12 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
         public final List<String> visibleMeshes = new ArrayList<>();
         public final Map<String, Identifier> materialTextures = new HashMap<>();
         public final ItemStackRenderState itemState = new ItemStackRenderState();
-        public final BlockModelRenderState blockState = new BlockModelRenderState();
+        public final List<BlockLayerState> blockParts = new ArrayList<>();
+    }
+
+    public static class BlockLayerState {
+        public final BlockModelRenderState model = new BlockModelRenderState();
+        public double offsetX, offsetY, offsetZ;
     }
 
     public static class TextState {
@@ -119,11 +130,11 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
             if (hasItem) {
                 layerState.item = true;
                 itemModelResolver.updateForTopItem(layerState.itemState, itemModel.getMCItemStack(),
-                        ItemDisplayContext.NONE, tile.getLevel(), null, layer.getId());
+                        ItemDisplayContext.NONE, tile.getLevel(), null, 0);
             } else if (hasBlock) {
                 BlockState blockState = blockModel.getState();
-                blockModelResolver.update(layerState.blockState, blockState, BLOCK_DISPLAY_CONTEXT);
                 Level level = tile.getLevel();
+                extractBlockParts(tile, level, blockState, layerState);
                 if (level != null && random.nextInt(12) == 1) {
                     blockState.getBlock().animateTick(blockState, level, tile.getBlockPos(), random);
                 }
@@ -151,6 +162,43 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
             textState.scale = textPlane.scale;
             state.texts.add(textState);
         }
+    }
+
+    private void extractBlockParts(T tile, Level level, BlockState blockState, LayerState layerState) {
+        layerState.blockParts.clear();
+        addBlockPart(layerState, blockState, 0.0D, 0.0D, 0.0D);
+        if (level == null) { return; }
+        BlockPos pos = tile.getBlockPos();
+        if (blockState.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+            DoubleBlockHalf half = blockState.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF);
+            BlockPos otherPos = half == DoubleBlockHalf.LOWER ? pos.above() : pos.below();
+            BlockState otherState = level.getBlockState(otherPos);
+            if (!otherState.is(blockState.getBlock()) || !otherState.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF)) {
+                otherState = blockState.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,
+                        half == DoubleBlockHalf.LOWER ? DoubleBlockHalf.UPPER : DoubleBlockHalf.LOWER);
+            }
+            Vec3 offset = Vec3.atLowerCornerOf(otherPos.subtract(pos));
+            addBlockPart(layerState, otherState, offset.x, offset.y, offset.z);
+        } else if (blockState.getBlock() instanceof BedBlock && blockState.hasProperty(BedBlock.PART)) {
+            BedPart part = blockState.getValue(BedBlock.PART);
+            Direction facing = blockState.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            BlockPos otherPos = part == BedPart.FOOT ? pos.relative(facing) : pos.relative(facing.getOpposite());
+            BlockState otherState = level.getBlockState(otherPos);
+            if (!otherState.is(blockState.getBlock()) || !otherState.hasProperty(BedBlock.PART)) {
+                otherState = blockState.setValue(BedBlock.PART, part == BedPart.FOOT ? BedPart.HEAD : BedPart.FOOT);
+            }
+            Vec3 offset = Vec3.atLowerCornerOf(otherPos.subtract(pos));
+            addBlockPart(layerState, otherState, offset.x, offset.y, offset.z);
+        }
+    }
+
+    private void addBlockPart(LayerState layerState, BlockState state, double offsetX, double offsetY, double offsetZ) {
+        BlockLayerState part = new BlockLayerState();
+        part.offsetX = offsetX;
+        part.offsetY = offsetY;
+        part.offsetZ = offsetZ;
+        blockModelResolver.update(part.model, state, BLOCK_DISPLAY_CONTEXT);
+        layerState.blockParts.add(part);
     }
 
     private static float axisAngle(ILayerBlockModel layer, int axis, long now) {
@@ -181,7 +229,12 @@ public class BlockScriptedRenderer<T extends TileScripted> extends BlockRenderer
                         layer.materialTextures, false, 0);
                 ModelBuffer.submit(model, poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY);
             } else {
-                layer.blockState.submitMultiLayer(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+                for (BlockLayerState part : layer.blockParts) {
+                    poseStack.pushPose();
+                    poseStack.translate(part.offsetX, part.offsetY, part.offsetZ);
+                    part.model.submitMultiLayer(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+                    poseStack.popPose();
+                }
             }
             poseStack.popPose();
         }

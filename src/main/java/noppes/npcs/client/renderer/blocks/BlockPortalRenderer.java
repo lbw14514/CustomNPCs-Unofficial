@@ -1,5 +1,6 @@
 package noppes.npcs.client.renderer.blocks;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -18,6 +19,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.blocks.custom.CustomBlockPortal;
 import noppes.npcs.blocks.custom.tiles.CustomTileEntityPortal;
+import noppes.npcs.client.compat.PortalShaderCompat;
 import org.joml.Matrix4f;
 
 import javax.annotation.Nonnull;
@@ -33,6 +35,7 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
 
     public static class PortalRenderState extends BlockEntityRenderState {
         public RenderType renderType;
+        public float alpha;
         public final Set<Direction> facesToShow = EnumSet.noneOf(Direction.class);
     }
 
@@ -49,8 +52,10 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
         BlockEntityRenderState.extractBase(te, state, breakProgress);
         state.facesToShow.clear();
         state.renderType = null;
+        state.alpha = 1.0f;
         if (te.getBlockState().getBlock() instanceof CustomBlockPortal portal) {
             state.renderType = getRenderType(portal.getCustomName(), te.getSkyTexture(), te.getPortalTexture());
+            state.alpha = te.getAlpha();
             for (Direction direction : Direction.values()) {
                 if (te.shouldRenderFace(direction)) { state.facesToShow.add(direction); }
             }
@@ -63,65 +68,67 @@ public class BlockPortalRenderer<T extends CustomTileEntityPortal> extends Block
         collector.submitCustomGeometry(pose, state.renderType, (submittedPose, consumer) -> {
             Matrix4f matrix = submittedPose.pose();
             for (Direction direction : state.facesToShow) {
-                renderFace(matrix, consumer, direction, state.lightCoords, OverlayTexture.NO_OVERLAY);
+                renderFace(matrix, consumer, direction, state.alpha, state.lightCoords, OverlayTexture.NO_OVERLAY);
             }
         });
     }
 
-    protected void renderFace(Matrix4f matrix, VertexConsumer consumer, Direction face, int light, int overlay) {
+    protected void renderFace(Matrix4f matrix, VertexConsumer consumer, Direction face, float alpha, int light, int overlay) {
         switch (face) {
             case SOUTH -> {
-                vertex(consumer, matrix, 0.0f, 0.0f, 0.75F, 1.0f, 1.0f, 1.0f, 1.0f, 0, 0, light, overlay);
-                vertex(consumer, matrix, 1.0F, 0.0f, 0.75F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 0, light, overlay);
-                vertex(consumer, matrix, 1.0F, 1.0F, 0.75F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 1, light, overlay);
-                vertex(consumer, matrix, 0.0f, 1.0F, 0.75F, 1.0f, 1.0f, 1.0f, 1.0f, 0, 1, light, overlay);
+                vertex(consumer, matrix, 0.0f, 0.0f, 0.75F, 1.0f, 1.0f, 1.0f, alpha, 0, 0, light, overlay);
+                vertex(consumer, matrix, 1.0F, 0.0f, 0.75F, 1.0f, 1.0f, 1.0f, alpha, 1, 0, light, overlay);
+                vertex(consumer, matrix, 1.0F, 1.0F, 0.75F, 1.0f, 1.0f, 1.0f, alpha, 1, 1, light, overlay);
+                vertex(consumer, matrix, 0.0f, 1.0F, 0.75F, 1.0f, 1.0f, 1.0f, alpha, 0, 1, light, overlay);
             }
             case NORTH -> {
-                vertex(consumer, matrix, 0.0f, 1.0F, 0.375F, 1.0f, 1.0f, 1.0f, 1.0f, 0, 1, light, overlay);
-                vertex(consumer, matrix, 1.0F, 1.0F, 0.375F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 1, light, overlay);
-                vertex(consumer, matrix, 1.0F, 0.0f, 0.375F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 0, light, overlay);
-                vertex(consumer, matrix, 0.0f, 0.0f, 0.375F, 1.0f, 1.0f, 1.0f, 1.0f, 0, 0, light, overlay);
+                vertex(consumer, matrix, 0.0f, 1.0F, 0.375F, 1.0f, 1.0f, 1.0f, alpha, 0, 1, light, overlay);
+                vertex(consumer, matrix, 1.0F, 1.0F, 0.375F, 1.0f, 1.0f, 1.0f, alpha, 1, 1, light, overlay);
+                vertex(consumer, matrix, 1.0F, 0.0f, 0.375F, 1.0f, 1.0f, 1.0f, alpha, 1, 0, light, overlay);
+                vertex(consumer, matrix, 0.0f, 0.0f, 0.375F, 1.0f, 1.0f, 1.0f, alpha, 0, 0, light, overlay);
             }
             case EAST -> {
-                vertex(consumer, matrix, 0.75F, 1.0F, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0, 0, light, overlay);
-                vertex(consumer, matrix, 0.75F, 1.0F, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 0, light, overlay);
-                vertex(consumer, matrix, 0.75F, 0.0f, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 1, light, overlay);
-                vertex(consumer, matrix, 0.75F, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0, 1, light, overlay);
+                vertex(consumer, matrix, 0.75F, 1.0F, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 0, 0, light, overlay);
+                vertex(consumer, matrix, 0.75F, 1.0F, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 1, 0, light, overlay);
+                vertex(consumer, matrix, 0.75F, 0.0f, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 1, 1, light, overlay);
+                vertex(consumer, matrix, 0.75F, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 0, 1, light, overlay);
             }
             case WEST -> {
-                vertex(consumer, matrix, 0.375F, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0, 1, light, overlay);
-                vertex(consumer, matrix, 0.375F, 0.0f, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 1, light, overlay);
-                vertex(consumer, matrix, 0.375F, 1.0F, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 0, light, overlay);
-                vertex(consumer, matrix, 0.375F, 1.0F, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0, 0, light, overlay);
+                vertex(consumer, matrix, 0.375F, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 0, 1, light, overlay);
+                vertex(consumer, matrix, 0.375F, 0.0f, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 1, 1, light, overlay);
+                vertex(consumer, matrix, 0.375F, 1.0F, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 1, 0, light, overlay);
+                vertex(consumer, matrix, 0.375F, 1.0F, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 0, 0, light, overlay);
             }
             case UP -> {
-                vertex(consumer, matrix, 0.0f, 0.75F, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 0, 1, light, overlay);
-                vertex(consumer, matrix, 1.0F, 0.75F, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 1, light, overlay);
-                vertex(consumer, matrix, 1.0F, 0.75F, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1, 0, light, overlay);
-                vertex(consumer, matrix, 0.0f, 0.75F, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0, 0, light, overlay);
+                vertex(consumer, matrix, 0.0f, 0.75F, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 0, 1, light, overlay);
+                vertex(consumer, matrix, 1.0F, 0.75F, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 1, 1, light, overlay);
+                vertex(consumer, matrix, 1.0F, 0.75F, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 1, 0, light, overlay);
+                vertex(consumer, matrix, 0.0f, 0.75F, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 0, 0, light, overlay);
             }
             case DOWN -> {
-                vertex(consumer, matrix, 0.0f, 0.375F, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0, 0, light, overlay);
-                vertex(consumer, matrix, 1.0F, 0.375F, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1, 0, light, overlay);
-                vertex(consumer, matrix, 1.0F, 0.375F, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 1, 1, light, overlay);
-                vertex(consumer, matrix, 0.0f, 0.375F, 1.0F, 1.0f, 1.0f, 1.0f, 1.0f, 0, 1, light, overlay);
+                vertex(consumer, matrix, 0.0f, 0.375F, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 0, 0, light, overlay);
+                vertex(consumer, matrix, 1.0F, 0.375F, 0.0f, 1.0f, 1.0f, 1.0f, alpha, 1, 0, light, overlay);
+                vertex(consumer, matrix, 1.0F, 0.375F, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 1, 1, light, overlay);
+                vertex(consumer, matrix, 0.0f, 0.375F, 1.0F, 1.0f, 1.0f, 1.0f, alpha, 0, 1, light, overlay);
             }
         }
     }
 
-    // 26.1 的末地传送门管线只接受位置顶点 颜色 UV 与亮度参数保留签名以兼容物品渲染调用
+    // 自定义着色器读顶点透明度 原版末地管线顶点格式没有颜色位 setColor 会被静默忽略
     public static void vertex(VertexConsumer consumer, Matrix4f matrix, float x, float y, float z,
                               float r, float g, float b, float a, int u, int v,
                               int light, int overlay) {
-        consumer.addVertex(matrix, x, y, z);
+        consumer.addVertex(matrix, x, y, z).setColor(r, g, b, a);
     }
 
     public static RenderType getRenderType(String name, Identifier sky, Identifier portal) {
         String key = name + "_" + sky + "_" + portal;
         return cash.computeIfAbsent(key, k -> {
-            // 26.1 移除了 ShaderInstance 不能再挂旧自定义着色器 JSON 这里降级用原版末地传送门管线配自定义贴图
+            RenderPipeline pipeline = PortalShaderCompat.pipelineFor(name);
+            // 自定义管线要在启动时登记 没登记上时保留原版末地传送门管线配自定义贴图
+            if (pipeline == null) { pipeline = RenderPipelines.END_PORTAL; }
             return RenderType.create("custom_portal_" + name,
-                    RenderSetup.builder(RenderPipelines.END_PORTAL)
+                    RenderSetup.builder(pipeline)
                             .withTexture("Sampler0", sky)
                             .withTexture("Sampler1", portal)
                             .createRenderSetup());

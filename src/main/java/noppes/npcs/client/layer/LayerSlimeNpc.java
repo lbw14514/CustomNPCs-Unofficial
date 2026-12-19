@@ -25,9 +25,10 @@ public class LayerSlimeNpc<T extends EntityNpcSlime, M extends EntityModel<? sup
    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, RenderNPCInterface.NpcRenderState state, float yRot, float xRot) {
       if (!state.isInvisible) {
          // 26.1 外层粘液模型改走 submitModel 模型状态由 NpcRenderState 驱动
-         submitNodeCollector.order(1).submitModel(this.slimeModel, state, poseStack,
-               RenderTypes.entityTranslucent(this.renderer.getTextureLocation(state)),
-               lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.outlineColor, null);
+          submitNodeCollector.order(1).submitModel(this.slimeModel, state, poseStack,
+                RenderTypes.entityTranslucent(this.renderer.getTextureLocation(state)),
+                lightCoords, LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.modelTint, null,
+                state.outlineColor, null);
       }
    }
 }

@@ -1,7 +1,5 @@
 package noppes.npcs.client.renderer;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.io.File;
@@ -11,7 +9,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
@@ -29,6 +26,8 @@ import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.AuctionController;
 import noppes.npcs.controllers.data.AuctionHouse;
+import noppes.npcs.controllers.data.MarkData;
+import noppes.npcs.api.constants.MarkType;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.client.util.PoseStackCompat;
@@ -69,6 +68,16 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         public Component labelName = Component.empty();
         public String labelTitle = "";
         public String rarityTitle = "";
+        public int modelTint = -1;
+        public boolean bubbleNearby;
+        public MarkType markType = MarkType.NONE;
+        public int markColor = 0xFFED51;
+        public float markAlpha = 1.0F;
+        public float markScale = 0.2F;
+        public float markYaw;
+        public float markRotation;
+        public boolean markRotate;
+        public boolean mark3D;
         // 仅 RenderCustomNpc 变形渲染使用；由目标渲染器提取，提交时不再访问活实体状态
         @SuppressWarnings("rawtypes")
         public EntityRenderer morphRenderer;
@@ -109,6 +118,9 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
 
         Entity cameraEntity = entityRenderDispatcher.camera == null ? null : entityRenderDispatcher.camera.entity();
         state.labelNearby = cameraEntity != null && entity.isInRange(cameraEntity, 8.0D);
+        state.bubbleNearby = cameraEntity != null && entity.isInRange(cameraEntity, 4.0D);
+        state.modelTint = getCharacterTint(entity);
+        extractMark(entity, state);
 
         int color = entity.getFaction().color;
         float background = Minecraft.getInstance().options.getBackgroundOpacity(0.25F);
@@ -120,6 +132,27 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         state.labelBackgroundAlpha = (int) (background * 255.0F) << 24;
         state.npcId = entity.getId();
         state.hideDeadBody = entity.isKilled() && entity.stats.hideKilledBody && entity.deathTime > 20;
+    }
+
+    private int getCharacterTint(EntityNPCInterface npc) {
+        if (npc.hurtTime > 0 || npc.deathTime > 0) { return -1; }
+        return 0xFF000000 | (npc.display.getTint() & 0x00FFFFFF);
+    }
+
+    private void extractMark(EntityNPCInterface npc, NpcRenderState state) {
+        if (!npc.isAlive() || !MarkData.hasMarksInGame()) { return; }
+        for (MarkData.Mark mark : MarkData.get(npc).marks) {
+            if (mark.type == MarkType.NONE || !mark.availability.isAvailable(Minecraft.getInstance().player)) { continue; }
+            state.markType = mark.type;
+            state.markColor = mark.color;
+            state.markAlpha = npc.isInvisible() ? 0.333333F : 1.0F;
+            state.markScale = 0.2F * npc.display.getSize();
+            state.markYaw = npc.yHeadRot;
+            state.markRotate = mark.rotate;
+            state.mark3D = mark.is3d;
+            state.markRotation = (float) (npc.level().getGameTime() % 360L) / 0.25F;
+            break;
+        }
     }
 
     private String resolveTitle(EntityNPCInterface npc) {
@@ -141,7 +174,16 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         poseStack.pushPose();
         Vec3 offset = state.npcRenderOffset;
         poseStack.translate(-offset.x, -offset.y, -offset.z);
-        // 26.1 不再有立即 MultiBufferSource 气泡绘制；ChatMessages 迁移为提交节点前这里先不绘制 有坑
+        if (state.npc.messages != null) {
+            float titleExtra = state.showLabel ? (state.labelTitle.isEmpty() ? 0.15F : 0.25F) : 0.0F;
+            float bubbleOffset = state.boundingBoxHeight * (1.2F + titleExtra);
+            poseStack.translate(0.0F, bubbleOffset, 0.0F);
+            RecordedGeometry geometry = new RecordedGeometry();
+            state.npc.messages.renderMessages(poseStack, geometry, 0.666667F * state.labelScale,
+                    state.bubbleNearby, state.lightCoords, false);
+            geometry.submit(submitNodeCollector);
+            poseStack.translate(0.0F, -bubbleOffset, 0.0F);
+        }
         if (state.showLabel) {
             submitLivingLabel(state, poseStack, submitNodeCollector, state.lightCoords, camera);
         }
@@ -197,26 +239,6 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         matrixStack.popPose();
     }
 
-    @Deprecated
-    public void renderNameTag(@Nonnull T npc, @Nonnull Component text, @Nonnull PoseStack matrixStack,
-                              @Nonnull MultiBufferSource buffer, int light) {
-        // 26.1 改为状态提取后由 submitNameDisplay 提交，旧立即入口保留空实现 有坑
-    }
-
-    @Deprecated
-    protected void renderLivingLabel(T npc, PoseStack matrixStack, MultiBufferSource buffer, int light, String title) {
-        // 26.1 文本通过 SubmitNodeCollector.submitText 提交，旧立即绘制入口保留空实现 有坑
-    }
-
-    protected void renderColor(EntityNPCInterface npc) {
-        if (npc.hurtTime <= 0 && npc.deathTime <= 0) {
-            float red = (float) (npc.display.getTint() >> 16 & 255) / 255.0F;
-            float green = (float) (npc.display.getTint() >> 8 & 255) / 255.0F;
-            float blue = (float) (npc.display.getTint() & 255) / 255.0F;
-            LegacyRenderCompat.noop(red, green, blue, 1.0F);
-        }
-    }
-
     @Override
     protected void setupRotations(NpcRenderState state, @Nonnull PoseStack matrixScale, float bodyRot, float entityScale) {
         EntityNPCInterface npc = state.npc;
@@ -250,18 +272,13 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
     }
 
     protected void scale(@Nonnull T npc, PoseStack matrixScale, float f) {
-        renderColor(npc);
         float size = npc.display.getSize();
         matrixScale.scale(npc.scaleX / 5.0F * size, npc.scaleY / 5.0F * size, npc.scaleZ / 5.0F * size);
     }
 
     @Override
     protected int getModelTint(NpcRenderState state) {
-        EntityNPCInterface npc = state.npc;
-        if (npc == null || npc.hurtTime > 0 || npc.deathTime > 0) {
-            return -1;
-        }
-        return 0xFF000000 | (npc.display.getTint() & 0x00FFFFFF);
+        return state.modelTint;
     }
 
     @Override
@@ -283,6 +300,7 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         try {
             currentNpc = npc;
             super.submit(state, matrixStack, submitNodeCollector, camera);
+            MarkRenderer.submit(submitNodeCollector, matrixStack, state);
         } catch (Throwable throwable) {
             while (PoseStackCompat.depth(matrixStack) > stackSize) {
                 matrixStack.popPose();
@@ -291,11 +309,6 @@ public class RenderNPCInterface<T extends EntityNPCInterface, M extends EntityMo
         } finally {
             currentNpc = null;
         }
-    }
-
-    @Deprecated
-    public void render(T npc, float entityYaw, float partialTicks, @Nonnull PoseStack matrixStack, @Nonnull MultiBufferSource buffer, int packedLight) {
-        // 26.1 渲染改为 extractRenderState + submit，旧立即入口保留给旧子类编译但不绘制 有坑
     }
 
     @Override

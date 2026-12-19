@@ -11,13 +11,16 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.AbstractCraftingMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.util.Mth;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomContainer;
 import noppes.npcs.controllers.RecipeController;
@@ -25,6 +28,8 @@ import noppes.npcs.controllers.data.RecipeCarpentry;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 // net.minecraft.world.inventory.CraftingMenu
@@ -96,6 +101,203 @@ public class ContainerCarpentryBench extends AbstractCraftingMenu {
       placingRecipe = false;
       slotChangedCraftingGrid(this, level, player, craftSlots, resultSlots, recipe);
    }
+
+   // 26.1 原版摆料按物品种类取材料 会把耐久或组件不同的物品抓来凑数 木工配方改按实际物品堆配对
+   @Override
+   public RecipeBookMenu.PostPlaceAction handlePlacement(boolean useMaxItems, boolean allowDroppingItemsToClear,
+                                                         RecipeHolder<?> recipe, ServerLevel level, Inventory inventory) {
+      if (!(recipe.value() instanceof RecipeCarpentry custom) || custom.isGlobal()) {
+         return super.handlePlacement(useMaxItems, allowDroppingItemsToClear, recipe, level, inventory);
+      }
+      beginPlacingRecipe();
+      try {
+         List<Slot> inputSlots = getInputGridSlots();
+         boolean gridEmpty = true;
+         for (Slot slot : inputSlots) {
+            if (slot.hasItem()) { gridEmpty = false; break; }
+         }
+         if (!gridEmpty) {
+            if (!allowDroppingItemsToClear && !canReturnGrid(inventory, inputSlots)) {
+               return RecipeBookMenu.PostPlaceAction.NOTHING;
+            }
+            returnGrid(inventory, inputSlots);
+         }
+         PlacementPlan plan = planPlacement(custom, inventory, inputSlots.size(), useMaxItems);
+         if (plan == null) {
+            inventory.setChanged();
+            return RecipeBookMenu.PostPlaceAction.PLACE_GHOST_RECIPE;
+         }
+         applyPlacement(plan, inventory, inputSlots);
+         inventory.setChanged();
+         return RecipeBookMenu.PostPlaceAction.NOTHING;
+      } finally {
+         @SuppressWarnings("unchecked")
+         RecipeHolder<CraftingRecipe> typed = (RecipeHolder<CraftingRecipe>) (RecipeHolder<?>) recipe;
+         finishPlacingRecipe(level, typed);
+      }
+   }
+
+   private static boolean canReturnGrid(Inventory inventory, List<Slot> inputSlots) {
+      List<ItemStack> items = inventory.getNonEquipmentItems();
+      int[] counts = new int[items.size()];
+      for (int i = 0; i < items.size(); i++) { counts[i] = items.get(i).getCount(); }
+      for (Slot slot : inputSlots) {
+         ItemStack stack = slot.getItem();
+         if (stack.isEmpty()) { continue; }
+         int remaining = stack.getCount();
+         for (int i = 0; i < items.size() && remaining > 0; i++) {
+            ItemStack inv = items.get(i);
+            if (inv.isEmpty()) { continue; }
+            int limit = inv.getMaxStackSize();
+            if (counts[i] < limit && ItemStack.isSameItemSameComponents(inv, stack)) {
+               int moved = Math.min(remaining, limit - counts[i]);
+               counts[i] += moved;
+               remaining -= moved;
+            }
+         }
+         for (int i = 0; i < items.size() && remaining > 0; i++) {
+            if (counts[i] == 0) {
+               int moved = Math.min(remaining, stack.getMaxStackSize());
+               counts[i] = moved;
+               remaining -= moved;
+            }
+         }
+         if (remaining > 0) { return false; }
+      }
+      return true;
+   }
+
+   private static void returnGrid(Inventory inventory, List<Slot> inputSlots) {
+      for (Slot slot : inputSlots) {
+         ItemStack stack = slot.getItem();
+         if (stack.isEmpty()) { continue; }
+         ItemStack copy = stack.copy();
+         slot.set(ItemStack.EMPTY);
+         inventory.placeItemBackInInventory(copy, false);
+      }
+   }
+
+   private PlacementPlan planPlacement(RecipeCarpentry recipe, Inventory inventory, int inputSlotCount, boolean useMaxItems) {
+      // 有形状配方先试原方向 摆不下再试水平镜像 旧版匹配两种方向都认
+      int orientations = recipe.isShaped() ? 2 : 1;
+      for (int flip = 0; flip < orientations; flip++) {
+         List<Cell> cells = collectCells(recipe, flip == 1, inputSlotCount);
+         if (cells == null || cells.isEmpty()) { continue; }
+         int[] sources = matchCells(recipe, cells, inventory);
+         if (sources == null) { continue; }
+         int amount = useMaxItems ? maxCraftAmount(sources, inventory) : 1;
+         int[] targets = new int[cells.size()];
+         for (int i = 0; i < cells.size(); i++) { targets[i] = cells.get(i).gridIndex(); }
+         return new PlacementPlan(targets, sources, amount);
+      }
+      return null;
+   }
+
+   private List<Cell> collectCells(RecipeCarpentry recipe, boolean mirror, int inputSlotCount) {
+      List<Ingredient> ingredients = recipe.getIngredients();
+      List<Cell> cells = new ArrayList<>();
+      if (recipe.isShaped()) {
+         int width = recipe.getWidth();
+         int height = recipe.getHeight();
+         int gridWidth = getGridWidth();
+         int gridHeight = getGridHeight();
+         if (width <= 0 || height <= 0 || width > gridWidth || height > gridHeight) { return null; }
+         int startRow = height < gridHeight / 2.0F ? Mth.floor(gridHeight / 2.0F - height / 2.0F) : 0;
+         int startCol = width < gridWidth / 2.0F ? Mth.floor(gridWidth / 2.0F - width / 2.0F) : 0;
+         for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+               int index = row * width + col;
+               if (index >= ingredients.size()) { continue; }
+               Ingredient ingredient = ingredients.get(index);
+               if (ingredient == null || ingredient.isEmpty()) { continue; }
+               int targetCol = startCol + (mirror ? width - 1 - col : col);
+               int gridIndex = (startRow + row) * gridWidth + targetCol;
+               if (gridIndex < 0 || gridIndex >= inputSlotCount) { return null; }
+               cells.add(new Cell(gridIndex, ingredient));
+            }
+         }
+      } else {
+         for (Ingredient ingredient : ingredients) {
+            if (ingredient == null || ingredient.isEmpty()) { continue; }
+            if (cells.size() >= inputSlotCount) { return null; }
+            cells.add(new Cell(cells.size(), ingredient));
+         }
+      }
+      return cells;
+   }
+
+   private static int[] matchCells(RecipeCarpentry recipe, List<Cell> cells, Inventory inventory) {
+      List<ItemStack> items = inventory.getNonEquipmentItems();
+      List<Integer> tokenSlots = new ArrayList<>();
+      for (int slot = 0; slot < items.size(); slot++) {
+         ItemStack stack = items.get(slot);
+         if (stack.isEmpty()) { continue; }
+         int units = Math.min(stack.getCount(), cells.size());
+         for (int unit = 0; unit < units; unit++) { tokenSlots.add(slot); }
+      }
+      int tokenCount = tokenSlots.size();
+      if (tokenCount < cells.size()) { return null; }
+      List<List<Integer>> acceptable = new ArrayList<>(cells.size());
+      for (Cell cell : cells) {
+         List<Integer> candidates = new ArrayList<>();
+         for (int token = 0; token < tokenCount; token++) {
+            if (recipe.matchesIngredient(cell.ingredient(), items.get(tokenSlots.get(token)))) { candidates.add(token); }
+         }
+         if (candidates.isEmpty()) { return null; }
+         acceptable.add(candidates);
+      }
+      int[] tokenMatch = new int[tokenCount];
+      Arrays.fill(tokenMatch, -1);
+      int[] cellToken = new int[cells.size()];
+      Arrays.fill(cellToken, -1);
+      for (int cell = 0; cell < cells.size(); cell++) {
+         if (!augment(cell, acceptable, tokenMatch, cellToken, new boolean[tokenCount])) { return null; }
+      }
+      int[] sources = new int[cells.size()];
+      for (int cell = 0; cell < cells.size(); cell++) { sources[cell] = tokenSlots.get(cellToken[cell]); }
+      return sources;
+   }
+
+   // 同一种物品可能同时满足多个格子的材料 用增广路分配 避免先到先得抢走别的格子唯一能用的物品
+   private static boolean augment(int cell, List<List<Integer>> acceptable, int[] tokenMatch, int[] cellToken, boolean[] seen) {
+      for (int token : acceptable.get(cell)) {
+         if (seen[token]) { continue; }
+         seen[token] = true;
+         int owner = tokenMatch[token];
+         if (owner == -1 || augment(owner, acceptable, tokenMatch, cellToken, seen)) {
+            tokenMatch[token] = cell;
+            cellToken[cell] = token;
+            return true;
+         }
+      }
+      return false;
+   }
+
+   private static int maxCraftAmount(int[] sources, Inventory inventory) {
+      List<ItemStack> items = inventory.getNonEquipmentItems();
+      int[] used = new int[items.size()];
+      for (int source : sources) { used[source]++; }
+      int amount = Integer.MAX_VALUE;
+      for (int slot = 0; slot < items.size(); slot++) {
+         if (used[slot] == 0) { continue; }
+         ItemStack stack = items.get(slot);
+         amount = Math.min(amount, stack.getCount() / used[slot]);
+         amount = Math.min(amount, stack.getMaxStackSize());
+      }
+      return amount == Integer.MAX_VALUE ? 1 : Math.max(1, amount);
+   }
+
+   private static void applyPlacement(PlacementPlan plan, Inventory inventory, List<Slot> inputSlots) {
+      for (int i = 0; i < plan.targets().length; i++) {
+         ItemStack taken = inventory.removeItem(plan.sources()[i], plan.amount());
+         if (taken.isEmpty()) { continue; }
+         inputSlots.get(plan.targets()[i]).set(taken);
+      }
+   }
+
+   private record Cell(int gridIndex, Ingredient ingredient) {}
+
+   private record PlacementPlan(int[] targets, int[] sources, int amount) {}
 
    @Override
    public void removed(@Nonnull Player playerIn) {

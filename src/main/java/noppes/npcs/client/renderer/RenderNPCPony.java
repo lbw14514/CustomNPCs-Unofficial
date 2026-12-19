@@ -1,12 +1,10 @@
 package noppes.npcs.client.renderer;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -64,20 +62,6 @@ public class RenderNPCPony<T extends EntityNpcPony, M extends ModelPony<T>> exte
 		}
 
 		return loc;
-	}
-
-	public void render(T pony, float entityYaw, float partialTicks, @NotNull PoseStack matrixStack, @NotNull MultiBufferSource buffer, int packedLight) {
-		this.modelArmorChestPlate.heldItemRight = this.modelArmor.heldItemRight = this.modelBipedMain.heldItemRight = 1;
-		this.modelArmorChestPlate.isSneak = this.modelArmor.isSneak = this.modelBipedMain.isSneak = pony.isCrouching();
-		this.modelArmorChestPlate.riding = this.modelArmor.riding = this.modelBipedMain.riding = false;
-		this.modelArmorChestPlate.isSleeping = this.modelArmor.isSleeping = this.modelBipedMain.isSleeping = pony.isSleeping();
-		this.modelArmorChestPlate.isUnicorn = this.modelArmor.isUnicorn = this.modelBipedMain.isUnicorn = pony.isUnicorn;
-		this.modelArmorChestPlate.isPegasus = this.modelArmor.isPegasus = this.modelBipedMain.isPegasus = pony.isPegasus;
-		super.render(pony, entityYaw, partialTicks, matrixStack, buffer, packedLight);
-		this.modelArmorChestPlate.aimedBow = this.modelArmor.aimedBow = this.modelBipedMain.aimedBow = false;
-		this.modelArmorChestPlate.riding = this.modelArmor.riding = this.modelBipedMain.riding = false;
-		this.modelArmorChestPlate.isSneak = this.modelArmor.isSneak = this.modelBipedMain.isSneak = false;
-		this.modelArmorChestPlate.heldItemRight = this.modelArmor.heldItemRight = this.modelBipedMain.heldItemRight = 0;
 	}
 
 }

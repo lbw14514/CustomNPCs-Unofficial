@@ -3,6 +3,7 @@ package noppes.npcs.client.compat;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.File;
@@ -52,6 +53,7 @@ public final class ClientItemModelCompat {
       }
       restoreMount(definitions);
       restoreScriptedItem(assets, definitions);
+      restoreSpecialBases(assets, definitions);
    }
 
    private static String modelPath(Identifier id) {
@@ -122,17 +124,18 @@ public final class ClientItemModelCompat {
    }
 
    private static void restoreScriptedItem(Path assets, Path definitions) {
-      if (Files.exists(definitions.resolve("scripted_item.json"))) { return; }
       String sourceModel = readSource("assets/customnpcs/models/item/scripted_item.json");
       String sourceMaterials = readSource("assets/customnpcs/models/item/obj/npcitem.mtl");
       if (sourceModel == null || sourceMaterials == null) {
-         LogWriter.error("Missing scripted item OBJ resources; cannot create 26.1 item definition");
+         if (!Files.exists(definitions.resolve("scripted_item.json"))) {
+            LogWriter.error("Missing scripted item OBJ resources; cannot create 26.1 item definition");
+         }
          return;
       }
       JsonObject tintedModel = JsonParser.parseString(sourceModel).getAsJsonObject();
       tintedModel.addProperty("mtl_override", CustomNpcs.MODID + ":models/item/obj/npcitem_tinted.mtl");
       try {
-         // 旧 OBJ 材质 tintIndex 全为 -1 无法直接接着色层 旧处理器对可染色面统一返回物品颜色 这里全材质补 0 还原整件染色
+         // 旧版本生成的辅助文件可能还留在运行目录 每次刷新才能让已有存档用上新的材质索引
          write(assets.resolve("models/item/obj/npcitem_tinted.mtl"), tintObjMaterials(sourceMaterials));
          write(assets.resolve("models/item/scripted_item_tinted.json"), GSON.toJson(tintedModel));
       }
@@ -147,11 +150,118 @@ public final class ClientItemModelCompat {
       writeDefinitionIfAbsent(definitions, "scripted_item", root);
    }
 
+   private static void restoreSpecialBases(Path assets, Path definitions) {
+      File[] files = definitions.toFile().listFiles((dir, name) -> name.endsWith(".json"));
+      if (files == null) { return; }
+      for (File file : files) {
+         String id = file.getName().substring(0, file.getName().length() - 5);
+         JsonObject root = readObject(file.toPath());
+         if (root == null) { continue; }
+         JsonObject model = childObject(root, "model");
+         if (model == null || !"minecraft:special".equals(string(model, "type"))) { continue; }
+         JsonObject special = childObject(model, "model");
+         if (special == null) { continue; }
+         String specialType = string(special, "type");
+         String portalType = CustomNpcs.MODID + ":portal_item";
+         String blockType = CustomNpcs.MODID + ":npc_block_item";
+         if (!portalType.equals(specialType) && !blockType.equals(specialType)) { continue; }
+         String base = string(model, "base");
+         if ("minecraft:item/chest".equals(base)) {
+            // 旧生成定义把 special 的 base 固定成原版箱子 丢掉了 imp.dat imh.dat 的 display 这里改回自己的物品模型
+            base = CustomNpcs.MODID + ":item/" + id;
+            model.addProperty("base", base);
+            try {
+               write(file.toPath(), GSON.toJson(root));
+            }
+            catch (IOException e) {
+               LogWriter.error("Failed to restore special item definition " + file, e);
+               continue;
+            }
+         }
+         String itemPrefix = CustomNpcs.MODID + ":item/";
+         if (base == null || !base.startsWith(itemPrefix)) { continue; }
+         String modelId = base.substring(itemPrefix.length());
+         if (modelId.contains("..")) { continue; }
+         Path baseModel = assets.resolve("models/item").resolve(modelId + ".json");
+         if (!Files.isRegularFile(baseModel)) {
+            // 旧运行目录可能只剩物品定义 用新版模板补回可烘焙的 base
+            String template = readSource("assets/customnpcs/data/" + (portalType.equals(specialType) ? "imp.dat" : "imh.dat"));
+            if (template == null) { continue; }
+            try {
+               write(baseModel, template);
+            }
+            catch (IOException e) {
+               LogWriter.error("Failed to restore special item base model " + baseModel, e);
+               continue;
+            }
+         }
+         migrateSpecialBaseModel(baseModel);
+      }
+   }
+
+   private static void migrateSpecialBaseModel(Path modelFile) {
+      JsonObject model = readObject(modelFile);
+      if (model == null) { return; }
+      boolean changed = false;
+      String parent = string(model, "parent");
+      if ("minecraft:builtin/entity".equals(parent) || "builtin/entity".equals(parent)) {
+         // 26.1 没有 builtin/entity 这个模型 去掉失效父模型 其余字段含旧 display 原样保留
+         model.remove("parent");
+         changed = true;
+      }
+      JsonObject textures = childObject(model, "textures");
+      if (textures == null) {
+         textures = new JsonObject();
+         model.add("textures", textures);
+         changed = true;
+      }
+      if (!textures.has("particle")) {
+         // special 读取 base 的粒子贴图槽 缺了会在烘焙时拖累整个物品模型
+         textures.addProperty("particle", "minecraft:block/oak_planks");
+         changed = true;
+      }
+      if (!changed) { return; }
+      try {
+         write(modelFile, GSON.toJson(model));
+      }
+      catch (IOException e) {
+         LogWriter.error("Failed to migrate special item base model " + modelFile, e);
+      }
+   }
+
+   private static JsonObject readObject(Path file) {
+      try {
+         JsonElement parsed = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8));
+         return parsed.isJsonObject() ? parsed.getAsJsonObject() : null;
+      }
+      catch (Exception e) {
+         LogWriter.error("Failed to read item model JSON " + file, e);
+         return null;
+      }
+   }
+
+   private static JsonObject childObject(JsonObject owner, String key) {
+      JsonElement element = owner.get(key);
+      return element != null && element.isJsonObject() ? element.getAsJsonObject() : null;
+   }
+
+   private static String string(JsonObject owner, String key) {
+      JsonElement element = owner.get(key);
+      if (element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) { return null; }
+      return element.getAsString();
+   }
+
    private static String tintObjMaterials(String source) {
-      StringBuilder result = new StringBuilder(source.length() + 128);
+      StringBuilder result = new StringBuilder(source.length() + 160);
       for (String line : source.split("\\R")) {
+         String trimmed = line.trim();
+         if (trimmed.startsWith("neoforge_TintIndex ") || trimmed.startsWith("forge_TintIndex ")) { continue; }
          result.append(line).append('\n');
-         if (line.trim().startsWith("newmtl ")) { result.append("neoforge_TintIndex 0\n"); }
+         if (trimmed.startsWith("newmtl ")) {
+            String material = trimmed.substring("newmtl ".length()).trim();
+            // 只有屏幕的 block 材质靠染色表现颜色 木柄底色 彩色芯片和未使用的 portal 都应保持原色
+            result.append("neoforge_TintIndex ").append("block".equals(material) ? 0 : -1).append('\n');
+         }
       }
       return result.toString();
    }

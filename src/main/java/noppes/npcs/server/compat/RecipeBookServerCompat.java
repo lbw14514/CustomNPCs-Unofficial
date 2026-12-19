@@ -26,9 +26,13 @@ import noppes.npcs.controllers.RecipeController;
 import noppes.npcs.controllers.data.RecipeCarpentry;
 import noppes.npcs.shared.common.util.LogWriter;
 
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.VarHandle;
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -44,33 +48,39 @@ import java.util.WeakHashMap;
 public final class RecipeBookServerCompat {
 
     // 26.1 的展示表是 RecipeManager 的私有快照 没有公开的动态注册口 只能在服务端线程替换这三项
-    private static final Field RECIPES_FIELD = findField("recipes");
-    private static final Field ALL_DISPLAYS_FIELD = findField("allDisplays");
-    private static final Field RECIPE_TO_DISPLAY_FIELD = findField("recipeToDisplay");
+    // 用私有查找的 MethodHandle 替代 Field.setAccessible 并先核对字段类型与修饰符
+    private static final VarHandle RECIPES = findHandle("recipes", RecipeMap.class);
+    private static final VarHandle ALL_DISPLAYS = findHandle("allDisplays", List.class);
+    private static final VarHandle RECIPE_TO_DISPLAY = findHandle("recipeToDisplay", Map.class);
     private static final Map<RecipeManager, InjectionState> STATES = new WeakHashMap<>();
     private static final Map<UUID, SentState> SENT = new HashMap<>();
 
     private RecipeBookServerCompat() {}
 
-    private static Field findField(String name) {
+    private static VarHandle findHandle(String name, Class<?> expectedType) {
         try {
             Field field = RecipeManager.class.getDeclaredField(name);
-            field.setAccessible(true);
-            return field;
-        } catch (ReflectiveOperationException e) {
-            LogWriter.error("RecipeManager 缺少配方书展示字段 " + name + " 自定义木工配方书同步停用", e);
+            int modifiers = field.getModifiers();
+            if (Modifier.isStatic(modifiers) || Modifier.isFinal(modifiers) || !expectedType.isAssignableFrom(field.getType())) {
+                throw new IllegalStateException("字段类型或修饰符不符合预期 实际为 " + field.getType().getName());
+            }
+            return MethodHandles.privateLookupIn(RecipeManager.class, MethodHandles.lookup()).unreflectVarHandle(field);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            LogWriter.error("RecipeManager 缺少可写的字段 " + name + " 只停用依赖它的配方注入 其余配方功能照旧", e);
             return null;
         }
     }
 
     public static void rebuild(MinecraftServer server) {
-        if (server == null || RECIPES_FIELD == null || ALL_DISPLAYS_FIELD == null || RECIPE_TO_DISPLAY_FIELD == null) { return; }
+        if (server == null) { return; }
+        boolean canRecipes = RECIPES != null;
+        boolean canDisplays = ALL_DISPLAYS != null && RECIPE_TO_DISPLAY != null;
+        if (!canRecipes && !canDisplays) { return; }
         RecipeManager manager = server.getRecipeManager();
         try {
-            RecipeMap currentMap = (RecipeMap) RECIPES_FIELD.get(manager);
             InjectionState old = STATES.get(manager);
             List<RecipeHolder<?>> baseline = new ArrayList<>();
-            for (RecipeHolder<?> holder : currentMap.values()) {
+            for (RecipeHolder<?> holder : manager.getRecipes()) {
                 if (old == null || !old.injectedGameplayHolders.contains(holder)) { baseline.add(holder); }
             }
             Set<ResourceKey<?>> usedKeys = new HashSet<>();
@@ -78,66 +88,118 @@ public final class RecipeBookServerCompat {
 
             RecipeController controller = RecipeController.getInstance();
             List<RecipeHolder<?>> combined = new ArrayList<>(baseline);
-            List<RecipeHolder<?>> displayHolders = new ArrayList<>();
+            List<RecipeHolder<?>> displayHolders = new ArrayList<>(baseline);
             Map<ResourceKey<Recipe<?>>, RecipeCarpentry> customByKey = new IdentityHashMap<>();
             List<RecipeHolder<?>> globalHolders = new ArrayList<>();
-            for (RecipeCarpentry recipe : controller.getRecipeBookRecipes(true)) {
-                ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, recipe.getId());
-                if (!usedKeys.add(key)) {
-                    LogWriter.warn("木工配方 " + recipe.getId() + " 与已有配方标识冲突 跳过配方书注入");
-                    continue;
+            // 全局配方不论是否在配方书展示都要进合成表 否则隐藏展示的配方连普通工作台手动合成都失效
+            if (canRecipes) {
+                List<RecipeCarpentry> globalRecipes = new ArrayList<>(controller.getCraftingRecipes(true));
+                globalRecipes.sort(Comparator.comparing(recipe -> recipe.getId().toString()));
+                for (RecipeCarpentry recipe : globalRecipes) {
+                    ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, recipe.getId());
+                    if (!usedKeys.add(key)) {
+                        LogWriter.warn("木工配方 " + recipe.getId() + " 与已有配方标识冲突 跳过配方书注入");
+                        continue;
+                    }
+                    RecipeHolder<?> holder = new RecipeHolder<>(key, recipe);
+                    globalHolders.add(holder);
+                    combined.add(holder);
+                    if (canDisplays && recipe.showInRecipeBook()) {
+                        displayHolders.add(holder);
+                        customByKey.put(key, recipe);
+                    }
                 }
-                RecipeHolder<?> holder = new RecipeHolder<>(key, recipe);
-                globalHolders.add(holder);
-                combined.add(holder);
-                customByKey.put(key, recipe);
             }
-            displayHolders.addAll(combined);
-            for (RecipeCarpentry recipe : controller.getRecipeBookRecipes(false)) {
-                ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, recipe.getId());
-                if (!usedKeys.add(key)) { continue; }
-                RecipeHolder<?> holder = new RecipeHolder<>(key, recipe);
-                displayHolders.add(holder);
-                customByKey.put(key, recipe);
+            if (canDisplays) {
+                for (RecipeCarpentry recipe : controller.getRecipeBookRecipes(false)) {
+                    ResourceKey<Recipe<?>> key = ResourceKey.create(Registries.RECIPE, recipe.getId());
+                    if (!usedKeys.add(key)) { continue; }
+                    RecipeHolder<?> holder = new RecipeHolder<>(key, recipe);
+                    displayHolders.add(holder);
+                    customByKey.put(key, recipe);
+                }
             }
 
-            RecipeMap gameplayMap = RecipeMap.create(combined);
+            RecipeMap gameplayMap = canRecipes ? RecipeMap.create(combined) : null;
             FeatureFlagSet flags = server.getWorldData().enabledFeatures();
-            List<RecipeManager.ServerDisplayInfo> allDisplays = unpackDisplays(displayHolders, flags);
+            List<RecipeManager.ServerDisplayInfo> allDisplays = canDisplays ? unpackDisplays(displayHolders, flags) : List.of();
             Map<ResourceKey<Recipe<?>>, List<RecipeManager.ServerDisplayInfo>> recipeToDisplay = new IdentityHashMap<>();
             InjectionState next = new InjectionState();
             next.injectedGameplayHolders.addAll(globalHolders);
             next.keys.addAll(customByKey.keySet());
-            for (RecipeManager.ServerDisplayInfo info : allDisplays) {
-                RecipeCarpentry custom = customByKey.get(info.parent().id());
-                if (custom != null) { next.displays.add(new CustomDisplay(info.display(), custom)); }
-                recipeToDisplay.computeIfAbsent(info.parent().id(), key -> new ArrayList<>()).add(info);
+            if (canDisplays) {
+                for (RecipeManager.ServerDisplayInfo info : allDisplays) {
+                    RecipeCarpentry custom = customByKey.get(info.parent().id());
+                    if (custom != null) { next.displays.add(new CustomDisplay(info.display(), custom)); }
+                    recipeToDisplay.computeIfAbsent(info.parent().id(), key -> new ArrayList<>()).add(info);
+                }
             }
 
-            RECIPES_FIELD.set(manager, gameplayMap);
-            ALL_DISPLAYS_FIELD.set(manager, allDisplays);
-            RECIPE_TO_DISPLAY_FIELD.set(manager, recipeToDisplay);
-            STATES.put(manager, next);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            LogWriter.error("注入自定义木工配方书展示失败", e);
+            Object oldRecipes = canRecipes ? RECIPES.get(manager) : null;
+            Object oldDisplays = canDisplays ? ALL_DISPLAYS.get(manager) : null;
+            Object oldRecipeToDisplay = canDisplays ? RECIPE_TO_DISPLAY.get(manager) : null;
+            boolean recipesWritten = false;
+            boolean displaysWritten = false;
+            boolean mappingWritten = false;
+            try {
+                if (canRecipes) {
+                    RECIPES.set(manager, gameplayMap);
+                    recipesWritten = true;
+                }
+                if (canDisplays) {
+                    ALL_DISPLAYS.set(manager, allDisplays);
+                    displaysWritten = true;
+                    RECIPE_TO_DISPLAY.set(manager, recipeToDisplay);
+                    mappingWritten = true;
+                }
+                if (canRecipes && (RECIPES.get(manager) != gameplayMap || manager.recipeMap() != gameplayMap)) {
+                    throw new IllegalStateException("配方管理器回读的配方表与写入不一致");
+                }
+                if (canDisplays) {
+                    if (ALL_DISPLAYS.get(manager) != allDisplays || RECIPE_TO_DISPLAY.get(manager) != recipeToDisplay) {
+                        throw new IllegalStateException("配方管理器回读的展示表与写入不一致");
+                    }
+                    if (!allDisplays.isEmpty()) {
+                        int lastIndex = allDisplays.size() - 1;
+                        RecipeManager.ServerDisplayInfo tail = manager.getRecipeFromDisplay(new RecipeDisplayId(lastIndex));
+                        if (tail == null || tail.parent() != allDisplays.get(lastIndex).parent()) {
+                            throw new IllegalStateException("展示编号无法解析回末尾配方");
+                        }
+                    }
+                }
+                STATES.put(manager, next);
+            } catch (RuntimeException e) {
+                // 三个字段要么一起生效要么恢复原样 不留半注入的展示表
+                try {
+                    if (recipesWritten) { RECIPES.set(manager, oldRecipes); }
+                    if (displaysWritten) { ALL_DISPLAYS.set(manager, oldDisplays); }
+                    if (mappingWritten) { RECIPE_TO_DISPLAY.set(manager, oldRecipeToDisplay); }
+                } catch (RuntimeException restoreError) {
+                    e.addSuppressed(restoreError);
+                }
+                throw e;
+            }
+        } catch (RuntimeException e) {
+            LogWriter.error("注入自定义木工配方失败 已恢复原配方状态 木工台手动合成不受影响", e);
         }
     }
 
     public static void syncToPlayer(ServerPlayer player) {
         MinecraftServer server = player.level().getServer();
         if (server == null) { return; }
-        rebuild(server);
-        InjectionState state = STATES.get(server.getRecipeManager());
+        RecipeManager manager = server.getRecipeManager();
+        if (!STATES.containsKey(manager)) { rebuild(server); }
+        InjectionState state = STATES.get(manager);
         if (state == null) { return; }
 
         ServerRecipeBook book = player.getRecipeBook();
-        SentState previous = SENT.get(player.getUUID());
-        if (previous != null) {
-            for (ResourceKey<Recipe<?>> key : previous.keys) {
-                if (!state.keys.contains(key)) { book.remove(key); }
-            }
-        }
         for (ResourceKey<Recipe<?>> key : state.keys) { book.add(key); }
+        SentState previous = SENT.get(player.getUUID());
+        if (previous != null && previous.keys.equals(state.keys)) {
+            Set<RecipeDisplayId> currentIds = new HashSet<>();
+            for (CustomDisplay display : state.displays) { currentIds.add(display.entry.id()); }
+            if (previous.displayIds.equals(currentIds)) { return; }
+        }
 
         Set<RecipeDisplayId> desiredIds = new HashSet<>();
         List<ClientboundRecipeBookAddPacket.Entry> additions = new ArrayList<>(state.displays.size());
@@ -161,6 +223,7 @@ public final class RecipeBookServerCompat {
         MinecraftServer server = event.getPlayerList().getServer();
         rebuild(server);
         List<ServerPlayer> players = event.getRelevantPlayers().toList();
+        for (ServerPlayer player : players) { SENT.remove(player.getUUID()); }
         // 原版随后会用 replace=true 重发自身配方书 必须等它清完再补发自定义条目
         server.execute(() -> {
             for (ServerPlayer player : players) {

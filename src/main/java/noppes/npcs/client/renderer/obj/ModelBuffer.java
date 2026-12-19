@@ -71,17 +71,22 @@ public class ModelBuffer {
 
     public static Matrix4f guiMatrix(GuiGraphicsExtractor graphics) {
         Matrix3x2f affine = new Matrix3x2f(graphics.pose());
+        // JOML 2D 平移在第三列 m20/m21 4x4 平移在第四列 m30/m31 映射错会把平移写进 z 轴
         return new Matrix4f()
                 .m00(affine.m00()).m01(affine.m01())
                 .m10(affine.m10()).m11(affine.m11())
-                .m20(affine.m20()).m21(affine.m21());
+                .m30(affine.m20()).m31(affine.m21());
     }
 
     public static void submitGui(GuiGraphicsExtractor graphics, ParameterizedModel model, Matrix4f transform, int lightMap, int overlay) {
+        submitGui(graphics, model, transform, lightMap, overlay, 0xFFFFFFFF, true);
+    }
+
+    public static void submitGui(GuiGraphicsExtractor graphics, ParameterizedModel model, Matrix4f transform, int lightMap, int overlay, int argbColor, boolean blend) {
         trimCache();
         if (model == null) { return; }
         try {
-            model.submitGui(graphics, transform, lightMap, overlay);
+            model.submitGui(graphics, transform, lightMap, overlay, argbColor, blend);
         } catch (Exception e) {
             LogWriter.error("Error render OBJ model \"" + model.modelLocation + "\"", e);
             NOT_FOUND.add(model.modelLocation);
