@@ -668,8 +668,14 @@ public class CustomBlocks {
             case "custom_head" -> properties.instrument(NoteBlockInstrument.CUSTOM_HEAD);
          }
       }
-      // 2026-12-19 26.1 Properties.lootFrom 已移除 沿用战利品表来源方块选项暂不生效
-      if (nbtProperties.contains("lootTable")) {
+        if (nbtProperties.contains("lootFrom")) {
+            Block source = BuiltInRegistries.BLOCK.getValue(Identifier.parse(nbtProperties.getStringOr("lootFrom", "")));
+            if (source != null) {
+                // 2026-12-19 26.1 Properties.lootFrom 已移除 直接继承来源方块的战利品表键
+                properties.overrideLootTable(source.getLootTable());
+            }
+        }
+        if (nbtProperties.contains("lootTable")) {
          properties.overrideLootTable(Optional.of(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Identifier.parse(nbtProperties.getStringOr("lootTable", "")))));
       }
 
