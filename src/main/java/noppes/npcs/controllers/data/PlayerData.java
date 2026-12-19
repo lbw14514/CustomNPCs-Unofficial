@@ -103,7 +103,7 @@ implements ICustomPlayerData {
       companionID = data.getIntOr("PlayerCompanionId", 0);
       if (data.contains("PlayerCompanion") && !hasCompanion() && player != null) {
          EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, player.level());
-         npc.readAdditionalSaveData(data.getCompoundOrEmpty("PlayerCompanion"));
+         npc.readAdditionalSaveData(NbtCompat.input(data.getCompoundOrEmpty("PlayerCompanion"), npc.level().registryAccess()));
          npc.setPos(player.getX(), player.getY(), player.getZ());
          if (npc.role.getEnumType() != RoleType.COMPANION) {
             ((RoleCompanion)npc.role).setSitting(false);

@@ -56,7 +56,7 @@ public class GuiNpcWaypoint extends GuiNPCInterface implements IGuiData, ITextfi
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      tile.load(compound);
+      noppes.npcs.util.NbtCompat.loadBlockEntity(tile, compound);
       init();
    }
 

@@ -110,7 +110,7 @@ public class GuiNpcRedstoneBlock extends GuiNPCInterface implements IGuiData, IT
 
    @Override
    public void setGuiData(CompoundTag compound) {
-      tile.load(compound);
+      noppes.npcs.util.NbtCompat.loadBlockEntity(tile, compound);
       init();
    }
 

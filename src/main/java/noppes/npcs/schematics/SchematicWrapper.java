@@ -342,7 +342,7 @@ public class SchematicWrapper {
                   d %= (byte) 16;
                   comp.putByte("Rot", d);
                }
-               tile.load(comp);
+               noppes.npcs.util.NbtCompat.loadBlockEntity(tile, comp);
             }
          }
       }

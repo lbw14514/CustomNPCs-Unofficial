@@ -61,7 +61,7 @@ public class SchematicBlockData {
                 BlockEntity tile = level.getBlockEntity(pos);
                 if (tile == null && state.getBlock() instanceof EntityBlock entityBlock) { tile = entityBlock.newBlockEntity(pos, state); }
                 if (tile != null) {
-                    tile.load(nbtTile);
+                    noppes.npcs.util.NbtCompat.loadBlockEntity(tile, nbtTile);
                     nbtTile.putInt("x", pos.getX());
                     nbtTile.putInt("y", pos.getY());
                     nbtTile.putInt("z", pos.getZ());

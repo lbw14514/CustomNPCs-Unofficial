@@ -108,12 +108,11 @@ public class BlockBorder extends BlockInterface {
          }
          borderTile.rotation = state.getValue(ROTATION);
 
-         CompoundTag nbt = new CompoundTag();
-         borderTile.saveAdditional(nbt);
+         CompoundTag nbt = noppes.npcs.util.NbtCompat.saveBlockEntity(borderTile);
          level.setBlock(pos, state.setValue(ROTATION, borderTile.rotation), 3);
          BlockEntity newTile = level.getBlockEntity(pos);
          if (newTile instanceof TileBorder) {
-            newTile.load(nbt);
+            noppes.npcs.util.NbtCompat.loadBlockEntity(newTile, nbt);
             newTile.setChanged();
          }
 

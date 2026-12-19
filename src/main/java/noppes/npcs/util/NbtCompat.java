@@ -71,6 +71,12 @@ public final class NbtCompat {
       return input.read(com.mojang.serialization.MapCodec.assumeMapUnsafe(CompoundTag.CODEC)).orElseGet(CompoundTag::new);
    }
 
+   // 26.1 旧 tile.load(CompoundTag) 调用点改走公开入口 loadWithComponents
+   public static void loadBlockEntity(BlockEntity tile, CompoundTag tag) {
+      HolderLookup.Provider registries = tile.getLevel() != null ? tile.getLevel().registryAccess() : net.minecraft.core.RegistryAccess.EMPTY;
+      tile.loadWithComponents(input(tag, registries));
+   }
+
    public static CompoundTag saveBlockEntity(BlockEntity tile) {
       if (tile == null || tile.getLevel() == null) { return new CompoundTag(); }
       return saveBlockEntity(tile, tile.getLevel().registryAccess());

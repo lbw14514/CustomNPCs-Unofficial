@@ -257,7 +257,7 @@ public class BlockWrapper implements IBlock {
    @Override
    public void setTileEntityNBT(INbt nbt) {
       if (tile == null) { throw new CustomNPCsException("This block is not a entity"); }
-      tile.load(nbt.getMCNBT());
+      noppes.npcs.util.NbtCompat.loadBlockEntity(tile, nbt.getMCNBT());
       tile.setChanged();
       if (level != null) {
          BlockState st = getMCBlockState();

@@ -160,7 +160,7 @@ public class JobBuilder extends JobInterface implements IJobBuilder {
          if (placing.state.getBlock() instanceof EntityBlock && placing.tile != null) {
             BlockEntity tile = npc.level().getBlockEntity(placing.pos);
             if (tile != null) {
-               try { tile.load(placing.tile); } catch (Exception e) { LogWriter.error(e); }
+               try { noppes.npcs.util.NbtCompat.loadBlockEntity(tile, placing.tile); } catch (Exception e) { LogWriter.error(e); }
             }
          }
          placing = null;

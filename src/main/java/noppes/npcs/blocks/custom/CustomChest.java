@@ -115,7 +115,7 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof CustomTileEntityChest tile) {
             if (StackNbt.hasTag(item) && StackNbt.getTag(item) != null && StackNbt.getTag(item).contains("BlockEntityTag")) {
-                tile.load(StackNbt.getTag(item).getCompoundOrEmpty("BlockEntityTag"));
+                noppes.npcs.util.NbtCompat.loadBlockEntity(tile, StackNbt.getTag(item).getCompoundOrEmpty("BlockEntityTag"));
             }
         }
     }

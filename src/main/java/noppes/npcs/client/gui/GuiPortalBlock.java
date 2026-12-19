@@ -162,7 +162,7 @@ public class GuiPortalBlock extends GuiNPCInterface
     @Override
     public void setGuiData(CompoundTag compound) {
         if (tile != null) {
-            tile.load(compound);
+            noppes.npcs.util.NbtCompat.loadBlockEntity(tile, compound);
             if (tile.homeDimensionId.equals(player.level().dimension())) {
                 dimension = tile.dimensionId;
                 position = tile.posTp;
