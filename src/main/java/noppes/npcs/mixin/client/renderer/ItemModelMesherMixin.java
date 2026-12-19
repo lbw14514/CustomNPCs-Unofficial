@@ -1,45 +1,6 @@
 package noppes.npcs.mixin.client.renderer;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemModelShaper;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import noppes.npcs.CustomItems;
-import noppes.npcs.api.wrapper.ItemScriptedWrapper;
-import noppes.npcs.api.wrapper.ItemStackWrapper;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-@Mixin(value = ItemModelShaper.class, priority = 498)
+// 2026-12-19 原物品模型烘焙缓存注入让自定义物品走自定义模型；26.1 物品模型体系变化 暂停用
+// 暂不挂 @Mixin 保留同名空类占位 已从 mixins.customnpcs.json 移除对应条目
 public class ItemModelMesherMixin {
-
-   @Inject(
-      at = {@At("HEAD")},
-      method = {"getItemModel*"},
-      cancellable = true
-   )
-   public void getModel(ItemStack itemStack, CallbackInfoReturnable<BakedModel> cir) {
-      if (itemStack.getItem() == CustomItems.scripted_item) {
-         ItemScriptedWrapper scriptedWrapper = (ItemScriptedWrapper) ItemStackWrapper.createNew(itemStack);
-         if (scriptedWrapper == ItemStackWrapper.AIR) { return; }
-         Item item = null;
-         if (scriptedWrapper.texture != null) {
-            item = BuiltInRegistries.ITEM.getValue(scriptedWrapper.texture);
-         }
-         if (item == null) {
-            item = CustomItems.scripted_item;
-         }
-         BakedModel model = Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(item);
-         if (model != null) {
-            cir.setReturnValue(model);
-            cir.cancel();
-         }
-      }
-   }
-
 }

@@ -1,32 +1,6 @@
 package noppes.npcs.mixin.client.player;
 
-import com.google.common.base.MoreObjects;
-import com.mojang.authlib.GameProfile;
-import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import noppes.npcs.client.controllers.ClientSkinController;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-@Mixin(value = AbstractClientPlayer.class, priority = 498)
-public abstract class AbstractClientPlayerEntityMixin extends Player {
-
-   public AbstractClientPlayerEntityMixin(Level level, BlockPos blockPos, float yRot, GameProfile gameProfile) {
-      super(level, blockPos, yRot, gameProfile);
-   }
-
-   @Inject(
-      at = {@At("RETURN")},
-      method = {"getSkinTextureLocation"},
-      cancellable = true
-   )
-   public void getSkinLocation(CallbackInfoReturnable<Identifier> cir) {
-      cir.setReturnValue(MoreObjects.firstNonNull(ClientSkinController.getSkinForPlayer(this.getDisplayName().getString()), cir.getReturnValue()));
-   }
-
+// 2026-12-19 原玩家皮肤/模型相关注入；26.1 玩家皮肤与渲染状态存取变化 暂停用
+// 暂不挂 @Mixin 保留同名空类占位 已从 mixins.customnpcs.json 移除对应条目
+public class AbstractClientPlayerEntityMixin {
 }
