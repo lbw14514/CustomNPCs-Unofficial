@@ -22,8 +22,8 @@ public abstract class BlockNpcDoorInterface extends DoorBlock implements EntityB
 
    @Override
    @SuppressWarnings("deprecation")
-   public void onRemove(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState newState, boolean isMoving) {
-      super.onRemove(state, level, pos, newState, isMoving);
+   protected void affectNeighborsAfterRemoval(@Nonnull BlockState state, @Nonnull net.minecraft.server.level.ServerLevel level, @Nonnull BlockPos pos, boolean isMoving) {
+      super.affectNeighborsAfterRemoval(state, level, pos, isMoving);
       level.removeBlockEntity(pos);
    }
 
