@@ -41,16 +41,15 @@ public class WrapperRenderSystem implements IRenderSystem {
 
     @Override
     public PoseStack pushPose(GuiGraphicsExtractor graphics) {
-        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-        matrixStack.pushMatrix();
-        return matrixStack;
+        graphics.pose().pushMatrix();
+        // 2026-12-19 26.1 GUI 只有 2D 矩阵栈 保留旧 API 返回类型给调用方兼容
+        return new PoseStack();
     }
 
     @Override
     public PoseStack popPose(GuiGraphicsExtractor graphics) {
-        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
-        matrixStack.popMatrix();
-        return matrixStack;
+        graphics.pose().popMatrix();
+        return new PoseStack();
     }
 
     @Override
@@ -74,8 +73,8 @@ public class WrapperRenderSystem implements IRenderSystem {
 
     @Override
     public void drawString(GuiGraphicsExtractor graphics, String text, float x, float y, int color, boolean dropShadow) {
-        if (text == null || !text.isEmpty()) { return; }
-        graphics.text(minecraft.font, text, x, y, color, dropShadow);
+        if (text == null || text.isEmpty()) { return; }
+        graphics.text(minecraft.font, text, (int)x, (int)y, color, dropShadow);
     }
 
     @Override
@@ -96,33 +95,7 @@ public class WrapperRenderSystem implements IRenderSystem {
     @Override
     public void drawTexture(GuiGraphicsExtractor graphics, String Identifier, float x, float y, int u, int v, float width, float height, boolean revers) {
         if (Identifier == null || Identifier.isEmpty()) { return; }
-        Identifier location = Identifier.parse(Identifier);
-
-        LegacyRenderCompat.noop(0, location);
-
-        float w = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_WIDTH);
-        float h = GL11.glGetTexLevelParameteri(GL11.GL_TEXTURE_2D, 0, GL11.GL_TEXTURE_HEIGHT);
-        if (w > 256.0f) {
-            w = 256.0f;
-            width *= 256.0f / w;
-        }
-        if (h > 256.0f) {
-            h = 256.0f;
-            height *= 256.0f / h;
-        }
-        float us = (revers ? u + width : u) / 256.0f;
-        float ue = (revers ? u : u + width) / 256.0f;
-
-        graphics.pose().translate(x , y);
-        Matrix4f matrix4f = graphics.pose().last().pose();
-        BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
-        bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-        bufferbuilder.addVertex(matrix4f, 0.0f, 0.0f, 0.0f).setUv(us, v / 256.0f);
-        bufferbuilder.addVertex(matrix4f, 0.0f, height, 0.0f).setUv(us, (v +height) / 256.0f);
-        bufferbuilder.addVertex(matrix4f, width, height, 0.0f).setUv(ue, (v +height) / 256.0f);
-        bufferbuilder.addVertex(matrix4f, width, 0.0f, 0.0f).setUv(ue, v / 256.0f);
-        BufferUploader.drawWithShader(bufferbuilder.end());
-
+        // 2026-12-19 26.1 Tesselator/BufferUploader 旧立即绘制已移除 贴图绘制待按 GuiGraphicsExtractor.blit 新签名重写 暂不绘制
     }
 
     @Override
@@ -138,8 +111,8 @@ public class WrapperRenderSystem implements IRenderSystem {
 
     @Override
     public void drawOBJ(GuiGraphicsExtractor graphics, String Identifier, List<String> visibleMeshes, Map<String, Identifier> materialTextures, int lightMap, int overlay) {
-        if (Identifier == null || !Identifier.isEmpty()) { return; }
-        ModelBuffer.render(graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), Identifier.parse(Identifier), visibleMeshes, materialTextures,
+        if (Identifier == null || Identifier.isEmpty()) { return; }
+        ModelBuffer.render(graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), net.minecraft.resources.Identifier.parse(Identifier), visibleMeshes, materialTextures,
                 ValueUtil.correctInt(lightMap, 0, LightCoordsUtil.FULL_BRIGHT),
                 ValueUtil.correctInt(overlay, 0, OverlayTexture.NO_OVERLAY), 0);
     }
