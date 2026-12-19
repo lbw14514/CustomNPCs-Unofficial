@@ -7,10 +7,10 @@ import net.minecraft.world.entity.LivingEntity;
 
 public class AniYes implements AnimationBase {
 
-   public void animatePre(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Entity entity, HumanoidModel<? extends LivingEntity> model, int animationStart) {
+   public void animatePre(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Entity entity, HumanoidModel<?> model, int animationStart) {
    }
 
-   public void animatePost(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Entity entity, HumanoidModel<? extends LivingEntity> model, int animationStart) {
+   public void animatePost(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, Entity entity, HumanoidModel<?> model, int animationStart) {
       float ticks = (float)(entity.tickCount - animationStart) / 8.0F;
       float ticks2 = (float)(entity.tickCount + 1 - animationStart) / 8.0F;
       ticks += (ticks2 - ticks) * Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);

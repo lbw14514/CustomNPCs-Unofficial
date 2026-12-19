@@ -29,8 +29,8 @@ public class SlotNPCArmor extends Slot {
 
    @Override
    @OnlyIn(Dist.CLIENT)
-   public Pair<Identifier, Identifier> getNoItemIcon() {
-      return Pair.of(InventoryMenu.BLOCK_ATLAS, SlotCompanionArmor.ARMOR_SLOT_TEXTURES[armorType.getIndex()]);
+   public Identifier getNoItemIcon() {
+      return SlotCompanionArmor.ARMOR_SLOT_TEXTURES[armorType.getIndex()];
    }
 
    @Override
@@ -38,7 +38,7 @@ public class SlotNPCArmor extends Slot {
       net.minecraft.world.entity.EquipmentSlot slot = ArmorCompat.armorSlot(itemstack);
       if (slot != null) { return slot == armorType; }
       if (itemstack.getItem() instanceof BlockItem ||
-              itemstack.getItem() instanceof SwordItem ||
+              itemstack.is(net.minecraft.tags.ItemTags.SWORDS) ||
               itemstack.getItem() instanceof BowItem) { return armorType == EquipmentSlot.HEAD; }
       if (ArmourersWorkshopApi.isAvailable()) {
          ISkinDescriptor skinDescriptor = ArmourersWorkshopApi.getSkinDescriptor(itemstack);

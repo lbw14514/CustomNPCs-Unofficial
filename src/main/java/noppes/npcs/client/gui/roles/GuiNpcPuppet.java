@@ -133,26 +133,26 @@ public class GuiNpcPuppet extends GuiNPCInterface
       int w = 120;
       int x2 = x1 + w + 3;
       addButton(29, x1, y, false, config.disabled ? 1 : 0, "gui.enabled", "gui.disabled")
-              .setSize(80, 16);
+              .withSize(80, 16);
       addLabel(10, x0, (y += 18) + 3, "X:")
               .withSize(12, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       GuiSliderNop slider = addSlider(10, x1, y, (config.rotationX + 1.0F) / 2.0F)
-              .setSize(120, 16);
+              .withSize(120, 16);
       float percent = slider.getValue() * 360.0F;
       addTextField(10, x2, y + 1, 35, 14, Math.round(percent * 10.0f) / 10.0f);
       addLabel(11, x0, (y += 18) + 3, "Y:")
               .withSize(12, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       slider = addSlider(11, x1, y, (config.rotationY + 1.0F) / 2.0F)
-              .setSize(120, 16);
+              .withSize(120, 16);
       percent = slider.getValue() * 360.0F;
       addTextField(11, x2, y + 1, 35, 14, Math.round(percent * 10.0f) / 10.0f);
       addLabel(12, x0, (y += 18) + 3, "Z:")
               .withSize(12, 10)
               .setColor(CustomNpcs.MainColor.getRGB());
       slider = addSlider(12, x1, y, (config.rotationZ + 1.0F) / 2.0F)
-              .setSize(120, 16);
+              .withSize(120, 16);
       percent = slider.getValue() * 360.0F;
       addTextField(12, x2, y + 1, 35, 14, Math.round(percent * 10.0f) / 10.0f);
    }

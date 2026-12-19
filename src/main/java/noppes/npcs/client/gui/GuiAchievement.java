@@ -7,12 +7,15 @@ import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import noppes.npcs.util.LegacyRenderCompat;
 
 @OnlyIn(Dist.CLIENT)
 public class GuiAchievement implements Toast {
+
+   private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/gui/toasts.png");
 
    protected final String title;
    protected final String subtitle;

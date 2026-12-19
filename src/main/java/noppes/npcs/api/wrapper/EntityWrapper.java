@@ -192,7 +192,12 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
    }
 
    public void kill() {
-      this.entity.kill();
+      if (this.entity.level() instanceof ServerLevel serverLevel) {
+         this.entity.kill(serverLevel);
+      }
+      else {
+         this.entity.remove(Entity.RemovalReason.KILLED);
+      }
    }
 
    public boolean inWater() {
@@ -224,7 +229,9 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
    }
 
    public IEntityItem<?> dropItem(IItemStack item) {
-      return (IEntityItem<?>) Objects.requireNonNull(NpcAPI.Instance()).getIEntity(this.entity.spawnAtLocation(item.getMCItemStack(), 0.0F));
+      // 26.1 掉落物生成必须显式指定服务端世界
+      if (!(this.entity.level() instanceof ServerLevel serverLevel)) { return null; }
+      return (IEntityItem<?>) Objects.requireNonNull(NpcAPI.Instance()).getIEntity(this.entity.spawnAtLocation(serverLevel, item.getMCItemStack(), 0.0F));
    }
 
    public IEntity<?>[] getRiders() {
@@ -302,7 +309,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
 
    public void addRider(IEntity<?> entity) {
       if (entity != null) {
-         entity.getMCEntity().startRiding(this.entity, true);
+         entity.getMCEntity().startRiding(this.entity, true, true);
       }
    }
 
@@ -318,7 +325,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
       if (entity == null) {
          this.entity.stopRiding();
       } else {
-         this.entity.startRiding(entity.getMCEntity(), true);
+         this.entity.startRiding(entity.getMCEntity(), true, true);
       }
 
    }
@@ -410,7 +417,7 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
          else if (type == 2) { ((Player) entity).stopSleepInBed(false, false); }
          else if (type == 3) { ((LivingEntity) entity).swing(InteractionHand.OFF_HAND); }
       }
-      else { ((ServerLevel) levelWrapper.getMCLevel()).getChunkSource().broadcastAndSend(entity, new ClientboundAnimatePacket(entity, type)); }
+      else { ((ServerLevel) levelWrapper.getMCLevel()).getChunkSource().sendToTrackingPlayersAndSelf(entity, new ClientboundAnimatePacket(entity, type)); }
    }
 
    public float getHeight() { return entity.getBbHeight(); }
@@ -423,12 +430,12 @@ public class EntityWrapper<T extends Entity> implements IEntity<T> {
 
    public void setPos(IPos pos) { this.entity.setPos((float)pos.getX() + 0.5F, pos.getY(), (float)pos.getZ() + 0.5F); }
 
-   public String[] getTags() { return this.entity.getTags().toArray(new String[0]); }
+   public String[] getTags() { return this.entity.entityTags().toArray(new String[0]); }
 
    public void addTag(String tag) { this.entity.addTag(tag); }
 
    public boolean hasTag(String tag) {
-      return this.entity.getTags().contains(tag);
+      return this.entity.entityTags().contains(tag);
    }
 
    public void removeTag(String tag) {

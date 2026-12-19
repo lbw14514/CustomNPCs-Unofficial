@@ -96,7 +96,7 @@ public class GuiDialogModern
 
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        matrixStack.translate(0.0, 0.5);
+        matrixStack.translate(0.0f, 0.5f);
         graphics.fillGradient(0, height - textPartHeight, width, height, 0x99000000, 0x99000000);
         drawLine(graphics, 23, height - textPartHeight + 23, width - 23);
 
@@ -118,7 +118,7 @@ public class GuiDialogModern
                 selected = i;
             }
             LegacyRenderCompat.noop();
-            graphics.blit(DECOMPOSED, 723, optionHeight, 0.0f, i == selected ? (float)optionBackHeight : 0.0f, 223, optionBackHeight, 256, (int)(256.0f * (float)optionBackHeight / 13.0f));
+            graphics.blit(RenderPipelines.GUI_TEXTURED, DECOMPOSED, 723, optionHeight, 0.0f, i == selected ? (float)optionBackHeight : 0.0f, 223, optionBackHeight, 256, (int)(256.0f * (float)optionBackHeight / 13.0f));
             LegacyRenderCompat.noop();
             if (getQuestByOptionId(optionNum) != null) {
                 graphics.text(font, "!", 727, optionHeight + 3, 7792731);
@@ -234,7 +234,7 @@ public class GuiDialogModern
             mouse.setGrabbed(false);
             mouse.setX(0.0D);
             mouse.setY(0.0D);
-            InputConstants.grabOrReleaseMouse(minecraft.getWindow().handle(), 212995, 0.0D, 0.0D);
+            InputConstants.grabOrReleaseMouse(minecraft.getWindow(), 212995, 0.0D, 0.0D);
             isGrabbed = true;
         }
         else if (!grab && isGrabbed) {
@@ -244,4 +244,3 @@ public class GuiDialogModern
     }
 
 }
-

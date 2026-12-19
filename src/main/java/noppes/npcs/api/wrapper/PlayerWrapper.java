@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Objects;
 
 import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.storage.LevelData;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.CustomNpcsPermissions;
 import noppes.npcs.EventHooks;
@@ -303,7 +305,9 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    @Override
    public IBlock getSpawnPoint() {
       if (entity instanceof ServerPlayer player) {
-         return Objects.requireNonNull(NpcAPI.Instance()).getIBlock(player.level(), player.getRespawnPosition());
+         ServerPlayer.RespawnConfig config = player.getRespawnConfig();
+         if (config == null) { return null; }
+         return Objects.requireNonNull(NpcAPI.Instance()).getIBlock(player.level(), config.respawnData().pos());
       }
       return null;
    }
@@ -311,7 +315,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    @Override
    public void setSpawnPoint(IBlock block) {
       if (entity instanceof ServerPlayer player) {
-         player.setRespawnPosition(getWorld().getMCLevel().dimension(), block.getPos().getMCBlockPos(), 0.0F, true, false);
+         player.setRespawnPosition(new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(getWorld().getMCLevel().dimension(), block.getPos().getMCBlockPos(), 0.0F, 0.0F), true), false);
       }
    }
 
@@ -321,18 +325,17 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
          x = ValueUtil.correctInt(x, -30000000, 30000000);
          z = ValueUtil.correctInt(z, -30000000, 30000000);
          y = ValueUtil.correctInt(y, 0, 256);
-         player.setRespawnPosition(getWorld().getMCLevel().dimension(),
-                 new BlockPos(ValueUtil.correctInt(x, -30000000, 30000000),
-                         ValueUtil.correctInt(y, player.level().getMinY(), (player.level().getMaxY() + 1)),
-                         ValueUtil.correctInt(z, -30000000, 30000000)),
-                 0.0F, true, false);
+         BlockPos pos = new BlockPos(ValueUtil.correctInt(x, -30000000, 30000000),
+                 ValueUtil.correctInt(y, player.level().getMinY(), (player.level().getMaxY() + 1)),
+                 ValueUtil.correctInt(z, -30000000, 30000000));
+         player.setRespawnPosition(new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(getWorld().getMCLevel().dimension(), pos, 0.0F, 0.0F), true), false);
       }
    }
 
    @Override
    public void resetSpawnpoint() {
       if (entity instanceof ServerPlayer player) {
-         player.setRespawnPosition(getWorld().getMCLevel().dimension(), null, 0.0F, true, false);
+         player.setRespawnPosition(null, false);
       }
    }
 
@@ -347,7 +350,7 @@ public class PlayerWrapper<T extends Player> extends EntityLivingBaseWrapper<T> 
    @Override
    public boolean hasAdvancement(String achievement) {
       if (entity instanceof ServerPlayer player) {
-         Advancement advancement = Objects.requireNonNull(player.level().getServer()).getAdvancements().getAdvancement(Objects.requireNonNull(Identifier.tryParse(achievement)));
+         AdvancementHolder advancement = Objects.requireNonNull(player.level().getServer()).getAdvancements().get(Objects.requireNonNull(Identifier.tryParse(achievement)));
          if (advancement == null) { throw new CustomNPCsException("Advancement doesnt exist"); }
          AdvancementProgress progress = player.level().getServer().getPlayerList().getPlayerAdvancements(player).getOrStartProgress(advancement);
          return progress.isDone();

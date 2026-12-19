@@ -3,6 +3,7 @@ package noppes.npcs.api.wrapper.gui;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.*;
+import net.minecraft.util.CompilableString;
 import noppes.npcs.api.gui.IComponent;
 import noppes.npcs.api.gui.IComponentStyle;
 import noppes.npcs.util.Util;
@@ -32,11 +33,11 @@ public class ComponentWrapper implements IComponent {
     @Override
     public String getKey() {
         if (component.getContents() instanceof TranslatableContents tr) { return tr.getKey(); }
-        else if (component.getContents() instanceof LiteralContents lc) { return lc.text(); }
+        else if (component.getContents() instanceof PlainTextContents lc) { return lc.text(); }
         else if (component.getContents() instanceof KeybindContents kc) { return kc.getName(); }
-        else if (component.getContents() instanceof NbtContents nc) { return nc.getNbtPath(); }
-        else if (component.getContents() instanceof ScoreContents sc) { return sc.getName(); }
-        else if (component.getContents() instanceof SelectorContents pc) { return pc.getPattern(); }
+        else if (component.getContents() instanceof NbtContents nc) { return nc.nbtPath().source(); }
+        else if (component.getContents() instanceof ScoreContents sc) { return sc.name().map(CompilableString::source, s -> s); }
+        else if (component.getContents() instanceof SelectorContents pc) { return pc.selector().source(); }
         return getString();
     }
 

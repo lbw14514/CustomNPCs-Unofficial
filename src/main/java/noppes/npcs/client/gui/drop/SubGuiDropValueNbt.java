@@ -73,7 +73,7 @@ public class SubGuiDropValueNbt  extends GuiNPCInterface implements ITextfieldLi
                 .setHoverTexts("drop.hover.tag.path");
         // value
         addLabel(lId++, x, (y += 26) - 10, "type.value");
-        String[] textArr = tag.stream();
+        String[] textArr = tag.getValues();
         StringBuilder text = new StringBuilder();
         if (textArr.length > 0) { text = new StringBuilder(textArr[0]); }
         if (textArr.length > 1) {

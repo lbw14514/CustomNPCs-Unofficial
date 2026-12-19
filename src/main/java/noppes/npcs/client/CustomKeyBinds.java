@@ -23,12 +23,12 @@ public class CustomKeyBinds {
    @SuppressWarnings("all")
    public static void registerKeys(RegisterKeyMappingsEvent event) {
       CustomNpcs.debugData.start("Mod");
-      ClientProxy.QuestLog = new KeyMapping("Quest Log", 76, "key.categories.gameplay");
+      ClientProxy.QuestLog = new KeyMapping("Quest Log", 76, KeyMapping.Category.GAMEPLAY);
       if (CustomNpcs.SceneButtonsEnabled) {
-         ClientProxy.Scene1 = new KeyMapping("Scene1 start/pause", 321, "key.categories.gameplay");
-         ClientProxy.Scene2 = new KeyMapping("Scene2 start/pause", 322, "key.categories.gameplay");
-         ClientProxy.Scene3 = new KeyMapping("Scene3 start/pause", 323, "key.categories.gameplay");
-         ClientProxy.SceneReset = new KeyMapping("Scene reset", 320, "key.categories.gameplay");
+         ClientProxy.Scene1 = new KeyMapping("Scene1 start/pause", 321, KeyMapping.Category.GAMEPLAY);
+         ClientProxy.Scene2 = new KeyMapping("Scene2 start/pause", 322, KeyMapping.Category.GAMEPLAY);
+         ClientProxy.Scene3 = new KeyMapping("Scene3 start/pause", 323, KeyMapping.Category.GAMEPLAY);
+         ClientProxy.SceneReset = new KeyMapping("Scene reset", 320, KeyMapping.Category.GAMEPLAY);
          event.register(ClientProxy.Scene1);
          event.register(ClientProxy.Scene2);
          event.register(ClientProxy.Scene3);

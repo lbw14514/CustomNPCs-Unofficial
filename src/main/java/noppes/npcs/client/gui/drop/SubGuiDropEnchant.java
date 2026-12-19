@@ -1,6 +1,8 @@
 package noppes.npcs.client.gui.drop;
 
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -20,7 +22,16 @@ public class SubGuiDropEnchant extends GuiNPCInterface implements ITextfieldList
     protected int[] levels;
     public EnchantSet enchant;
 
-    @SuppressWarnings("deprecation")
+    // 26.1 附魔改为数据驱动注册表，只能从服务端或客户端关卡拿 RegistryAccess
+    private static Registry<Enchantment> registry() {
+        RegistryAccess access = noppes.npcs.CustomNpcs.Server != null ? noppes.npcs.CustomNpcs.Server.registryAccess() : null;
+        if (access == null) {
+            net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
+            if (minecraft.level != null) { access = minecraft.level.registryAccess(); }
+        }
+        return access == null ? null : access.lookupOrThrow(Registries.ENCHANTMENT);
+    }
+
     public SubGuiDropEnchant(EnchantSet enchantIn) {
         super();
         setBackground("companion_empty.png");
@@ -29,9 +40,9 @@ public class SubGuiDropEnchant extends GuiNPCInterface implements ITextfieldList
         imageHeight = 167;
 
         enchant = enchantIn;
-        for (Map.Entry<ResourceKey<Enchantment>, Enchantment> entry : BuiltInRegistries.ENCHANTMENT.entrySet()) {
-            enchIds.put(Component.translatable(entry.getValue().getDescriptionId()),
-                    BuiltInRegistries.ENCHANTMENT.getId(entry.getValue()));
+        Registry<Enchantment> registry = registry();
+        if (registry != null) for (Map.Entry<ResourceKey<Enchantment>, Enchantment> entry : registry.entrySet()) {
+            enchIds.put(entry.getValue().description().copy(), registry.getId(entry.getValue()));
         }
     }
 
@@ -50,7 +61,6 @@ public class SubGuiDropEnchant extends GuiNPCInterface implements ITextfieldList
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void init() {
         super.init();
         int lId = 60;
@@ -58,7 +68,8 @@ public class SubGuiDropEnchant extends GuiNPCInterface implements ITextfieldList
         int y = guiTop + 5;
         // select
         int posId = 0;
-        int enchantmentId = BuiltInRegistries.ENCHANTMENT.getId(enchant.ench);
+        Registry<Enchantment> registry = registry();
+        int enchantmentId = registry == null || enchant.ench == null ? -1 : registry.getId(enchant.ench);
         Object[] es = enchIds.keySet().toArray();
         for (int i = 0; i < es.length; i++) {
             if (enchIds.get((Component) es[i]) == enchantmentId) {

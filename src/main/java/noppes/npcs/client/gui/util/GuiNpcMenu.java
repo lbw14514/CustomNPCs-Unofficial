@@ -255,7 +255,7 @@ public class GuiNpcMenu {
 
    public void drawElements(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
       for (GuiMenuTopButton button : topButtons) {
-         button.extractRenderState(graphics,  y, partialTicks);
+         button.extractRenderState(graphics, x, y, partialTicks);
       }
    }
 

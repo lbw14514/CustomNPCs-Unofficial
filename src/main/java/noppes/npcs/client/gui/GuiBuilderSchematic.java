@@ -114,9 +114,9 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
             graphics.verticalLine(guiLeft + 117, guiTop + 3, guiTop + 212, lineColor);
             if (files.containsKey(schematics.getSelected())) {
                 SchematicWrapper schem = files.get(schematics.getSelected());
-                PoseStack matrixStack = graphics.pose();
-                matrixStack.pushPose();
-                matrixStack.translate(guiLeft + imageWidth, guiTop + 26.0f, 0.0f);
+                org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+                matrixStack.pushMatrix();
+                matrixStack.translate((float) (guiLeft + imageWidth), (float) guiTop + 26.0f);
                 // background
                 graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(172), (float)(0), 84, 80, 256, 256);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 80, (float)(172), (float)(213), 84, 4, 256, 256);
@@ -129,22 +129,8 @@ public class GuiBuilderSchematic extends GuiBasic implements ICustomScrollListen
                 float scale;
                 if (sW > sH) { scale = 84.0f / sW; } else { scale = 84.0f / sH; }
 
-                graphics.enableScissor(guiLeft + imageWidth + 2, guiTop + 30, guiLeft + imageWidth + 78, guiTop + 106);
-                matrixStack.translate(42.0f - (w / 2.0f) * scale, 41.0f + (h / 2.0f) * scale, 150.0f);
-                matrixStack.scale(scale, -scale, -scale);
-
-                matrixStack.pushPose();
-                matrixStack.translate(w / 2.0f, h / 2.0f, l / 2.0f);
-                float f0 = ((minecraft.level != null ? minecraft.level.getGameTime() : 0) % 360.0f) * 2.0f;
-                matrixStack.mulPose(Axis.XP.rotationDegrees(30));
-                matrixStack.mulPose(Axis.YP.rotationDegrees(f0));
-                matrixStack.translate(-w / 2.0f, -h / 2.0f, -l / 2.0f);
-
-                ClientEventHandler.renderSchem(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), partialTicks, schem, 0, 0, 0, 0);
-                matrixStack.popPose();
-
-                graphics.disableScissor();
-                matrixStack.popPose();
+                // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的等轴测蓝图预览已停用，只保留面板底图
+                matrixStack.popMatrix();
             }
         }
     }

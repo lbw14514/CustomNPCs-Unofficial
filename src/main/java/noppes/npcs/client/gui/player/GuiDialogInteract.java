@@ -124,7 +124,7 @@ public class GuiDialogInteract
 
       if (npc.display.skinType == 0) { npcSkin = Identifier.parse(npc.display.getSkinTexture()); }
       else {
-         Identifier skin = DefaultPlayerSkin.getDefaultSkin();
+         Identifier skin = DefaultPlayerSkin.getDefaultTexture();
          if (npc.display.skinType == 1) {
             if (npc.display.playerProfile == null) { npc.display.loadProfile(); }
             if (npc.display.playerProfile != null) {
@@ -132,10 +132,8 @@ public class GuiDialogInteract
                   skin = pData.getData(npc.display.playerProfile.id(), MinecraftProfileTexture.Type.SKIN).getLocation();
                }
                else {
-                  Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> mapMC = minecraft.getSkinManager().getInsecureSkinInformation(npc.display.playerProfile);
-                  if (mapMC.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                     skin = minecraft.getSkinManager().registerTexture(mapMC.get(MinecraftProfileTexture.Type.SKIN), MinecraftProfileTexture.Type.SKIN);
-                  }
+                   // 26.1 皮肤改为 PlayerSkin 记录，createLookup 异步取缓存，未加载完时先落到默认皮肤
+                   skin = minecraft.getSkinManager().createLookup(npc.display.playerProfile, false).get().body().texturePath();
                }
             }
          }
@@ -951,7 +949,7 @@ public class GuiDialogInteract
          if (closeOnEsc) { onClose(); }
          return;
       }
-      lines.add(new TextBlockClient(player, option.title, guiSettings.dialogWidth, option.optionColor, dialogNpc, player, npc));
+      lines.add(new TextBlockClient(null, option.title, guiSettings.dialogWidth, option.optionColor, dialogNpc, player, npc));
       NoppesUtil.clickSound();
    }
 
@@ -1048,7 +1046,7 @@ public class GuiDialogInteract
       }
 
       // Lines
-      lines.add(new TextBlockClient(dialogNpc, dText.toString(), guiSettings.dialogWidth - 13,
+      lines.add(new TextBlockClient(null, dText.toString(), guiSettings.dialogWidth - 13,
               0xE0E0E0, dialogNpc, player, npc));
       if (!d.showFits) { setStartLine(); }
 

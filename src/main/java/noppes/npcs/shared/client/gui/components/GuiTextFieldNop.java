@@ -295,7 +295,11 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       if (!subStrByWidth.isEmpty()) {
          String s1 = flag ? subStrByWidth.substring(0, j) : subStrByWidth;
          if (customFont != null) { j1 = customFont.draw(graphics, s1, l, i1, color); }
-         else { j1 = graphics.text(font, formatter.apply(s1, displayPos), l, i1, color); }
+         else {
+            FormattedCharSequence seq = formatter.apply(s1, displayPos);
+            graphics.text(font, seq, l, i1, color);
+            j1 = l + font.width(seq) + 1;
+         }
       }
       boolean isMaxEndPos = cursorPos < getValue().length() || value.length() >= ((IEditBoxMixin) this).invokeGetMaxLength();
       int k1 = j1;
@@ -319,7 +323,7 @@ public class GuiTextFieldNop extends EditBox implements IComponentGui {
       }
       if (showLine) {
          if (isMaxEndPos) {
-            graphics.fill(RenderTypes.guiOverlay(), k1, i1 - 1, k1 + 1, i1 + 1 + 9,
+            graphics.fill(k1, i1 - 1, k1 + 1, i1 + 1 + 9,
                     (new Color(0xD0D0D0).getRGB() & 0xFFFFFF)  | alpha);
          } else {
             if (customFont != null) { customFont.draw(graphics, "_", k1, i1, color); }
@@ -361,7 +365,7 @@ if (visible && isHovered && listener != null) {
       }
       if (right > getX() + width) { right = getX() + width; }
       if (left > getX() + width) { left = getX() + width; }
-      graphics.fill(RenderType.guiTextHighlight(), left, top, right, bottom,
+      graphics.fill(left, top, right, bottom,
               (new Color(0x0000FF).getRGB() & 0xFFFFFF) | 0xFF000000);
    }
 
@@ -389,7 +393,6 @@ if (visible && isHovered && listener != null) {
       ((IEditBoxMixin) this).setHighLPos(highlightPos);
    }
 
-   @Override
    public void onClick(double mouseX, double mouseY) {
       int i = Mth.floor(mouseX) - getX();
       if (((IEditBoxMixin) this).getBordered()) { i -= (customFont != null ? 2 : 4); }
@@ -400,7 +403,12 @@ if (visible && isHovered && listener != null) {
               font.plainSubstrByWidth(value.substring(displayPos), getInnerWidth());
 
       moveCursorTo((customFont != null ? customFont.getFont().plainSubstrByWidth(s, i) :
-              font.plainSubstrByWidth(s, i)).length() + displayPos);
+              font.plainSubstrByWidth(s, i)).length() + displayPos, false);
+   }
+
+   @Override
+   public void onClick(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+      onClick(event.x(), event.y());
    }
 
    @Override
@@ -572,7 +580,6 @@ if (visible && isHovered && listener != null) {
       return this;
    }
 
-   @Override
    public GuiTextFieldNop withSize(int widthIn, int heightIn) {
       setSize(widthIn, heightIn);
       return this;

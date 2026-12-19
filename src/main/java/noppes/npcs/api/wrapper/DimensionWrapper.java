@@ -21,7 +21,8 @@ public class DimensionWrapper implements IDimension {
 
    @Override
    public String getEffectsLocation() {
-      return type.effectsLocation().toString();
+      // 26.1 维度类型去掉了 effects 标识符 只剩 skybox 枚举 这里退化为返回其序列化名
+      return type.skybox().getSerializedName();
    }
 
 }

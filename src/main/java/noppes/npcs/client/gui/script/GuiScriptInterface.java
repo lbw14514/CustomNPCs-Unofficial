@@ -95,7 +95,7 @@ public class GuiScriptInterface
          add(new GuiButtonNop(this, 99, showFunctions ? "script.hideFunctions" : "script.show.functions", x, y, (button) -> {
             showFunctions = !showFunctions;
             init();
-         }).setSize(121, 20));
+         }).withSize(121, 20));
          if (!showFunctions) {
             boolean hasCode = container != null && !container.script.isEmpty();
             addButton(102, x, y += 22, "gui.clear")
@@ -178,7 +178,7 @@ public class GuiScriptInterface
          Object[] codeNames = languages.keySet().toArray(new Object[0]);
          GuiButtonNop button = addButton(103, x + 60, guiTop + 10, languages.size() > 1, getScriptIndex(), codeNames)
                  .setIsEnabled(languages.size() > 1)
-                 .setSize(80, 20);
+                 .withSize(80, 20);
          String[] data = getLanguageData(noppes.npcs.util.Util.instance.deleteColor(button.getMessage().getString()));
          button.setHoverTexts(Component.translatable("script.hover.info." + data[0]).
                  append(Component.translatable("script.hover.info.dir", data[1], data[2])));

@@ -122,7 +122,7 @@ public class GuiNpcManageQuest
               .setIsEnabled(copyQuest != null)
               .setHoverTexts("manager.hover.quest.paste." + (copyQuest != null), copyQuest != null ? copyQuest.getLineKey() : "");
       GuiButtonNop checkBox = addCheckBox(14, x, y + 17, "gui.name", "ID", GuiNpcManageQuest.sortByName)
-              .setSize(64, 15);
+              .withSize(64, 15);
       checkBox.setHoverTexts(Component.translatable("hover.sort", Component.translatable("dialog.dialogs").getString(), checkBox.getMessage().getString()));
 
       // category buttons

@@ -224,12 +224,12 @@ public class YDEWindowNop extends GuiCustomWindowNop {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft, guiTop, -1.0f);
-        matrixStack.pushPose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(guiLeft, guiTop);
+        matrixStack.pushMatrix();
         // background
-        matrixStack.scale(0.5f * bgScale, 0.5f * bgScale, 0.5f * bgScale);
+        matrixStack.scale(0.5f * bgScale, 0.5f * bgScale);
         int w = imageWidth * 2;
         int h = imageHeight * 2;
         int color = isEnabled() && (isHovered || focused) ? YDEController.backHoverColor : YDEController.backColor;
@@ -258,23 +258,12 @@ public class YDEWindowNop extends GuiCustomWindowNop {
         }
         // head
         color = !isEnabled() ? node.type.disableColor : isHovered || focused ? node.type.hoverColor : node.type.color;
-        matrixStack.translate(3.0f, 3.0f, 0.0f);
-        float r = (color >> 16) / 255.0f;
-        float g = (color >> 8) / 255.0f;
-        float b = (color & 0xFF) / 255.0f;
+        matrixStack.translate(3.0f, 3.0f);
         float right = w - 6;
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-        Matrix4f matrix = graphics.pose().last().pose();
-        consumer.addVertex(matrix, 6.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
-        consumer.addVertex(matrix, 0.0f, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
-        consumer.addVertex(matrix, right, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
-        consumer.addVertex(matrix, right - 6.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
-        consumer.addVertex(matrix, 0.0f, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
-        consumer.addVertex(matrix, 0.0f, 19.0f, 0.0f).setColor(r, g, b, 0.25f);
-        consumer.addVertex(matrix, right, 19.0f, 0.0f).setColor(r, g, b, 0.25f);
-        consumer.addVertex(matrix, right, 6.0f, 0.0f).setColor(r, g, b, 0.75f);
-        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
-        matrixStack.popPose();
+        // 26.1 移除 lines 立即提交，改用 2D 渐变占位；原梯形斜边略去
+        graphics.fillGradient(0, 0, (int) right, 6, 0xFF000000 | color, 0xBF000000 | color);
+        graphics.fillGradient(0, 6, (int) right, 19, 0xBF000000 | color, 0x40000000 | color);
+        matrixStack.popMatrix();
         // title
         if (title != null && !title.getString().isEmpty()) { UtilYDE.FONT.draw(graphics, title, 3, 2, YDEController.textColor); }
         int h0 = UtilYDE.FONT.getHeight() + 2;
@@ -308,19 +297,19 @@ public class YDEWindowNop extends GuiCustomWindowNop {
                 }
             }
         }
-        matrixStack.translate(-2, -2, 0.0f);
-        matrixStack.popPose();
+        matrixStack.translate(-2, -2);
+        matrixStack.popMatrix();
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, (float) id / 10000.0f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        // 26.1 2D 栈没有 z 层级，窗口前后关系依赖组件顺序，待确认
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         isHeadHovered = isHovered && isMouseHover(mouseX, mouseY, getX(), guiTop, imageWidth, 11);
         if (isHovered) { listener.hovered = this; }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
     @Override
    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
@@ -360,7 +349,7 @@ public class YDEWindowNop extends GuiCustomWindowNop {
     }
     public boolean mouseReleased(double mouseX, double mouseY, int mouseButton) {
         if (focused) {
-            if (isHovered || !hasShiftDown()) { focused = false; }
+            if (isHovered || !Minecraft.getInstance().hasShiftDown()) { focused = false; }
         }
         else { focused = isHovered; }
         boolean bo = super.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)));

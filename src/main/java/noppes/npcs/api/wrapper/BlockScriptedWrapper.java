@@ -190,7 +190,8 @@ public class BlockScriptedWrapper
       if (tile.getLevel() == null || tile.getLevel().getServer() == null) {
          throw new CustomNPCsException("There is no world or server to execute the command!");
       }
-      if (!tile.getLevel().getServer().isCommandBlockEnabled()) {
+      // 26.1 起命令方块开关在服务端世界 gamerule 上 直接问 ServerLevel
+      if (!(tile.getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel) || !serverLevel.isCommandBlockEnabled()) {
          throw new CustomNPCsException("Command blocks need to be enabled to executeCommands");
       }
       FakePlayer player = EntityNPCInterface.CommandPlayer;

@@ -2,7 +2,7 @@ package noppes.npcs.items.custom;
 
 import noppes.npcs.util.StackNbt;
 
-import net.minecraft.client.renderer.block.model.ItemTransform;
+import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;

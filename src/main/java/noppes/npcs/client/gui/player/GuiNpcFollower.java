@@ -65,7 +65,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
          if (!role.rates.containsKey(3) || role.rentalMoney == 0) { i += 1; }
       }
       index = i;
-      imageHeight -= 16 * index;
+      setImageSize(imageWidth, imageHeight - 16 * index);
       Packets.sendServer(new SPacketNpcRoleGet());
       displayNPC = Util.instance.copyToGUI(npc, player.level(), false);
    }
@@ -132,7 +132,7 @@ public class GuiNpcFollower extends GuiContainerNPCInterface<ContainerNPCFollowe
    }
 
    @Override
-   protected void renderLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+   protected void extractLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       if (healthL != null) {
          healthL.setMessage(Component.translatable("follower.health")
                  .append(": " + (int) Math.ceil(npc.getHealth() / npc.getMaxHealth() * 100) + "%"));

@@ -37,18 +37,18 @@ public class ItemReplacer extends Item implements INPCToolItem, ISpecBuilder {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
+    public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
         BuilderData builder = ItemBuilder.getBuilder(stack, null);
-        list.add(Component.translatable("info.item.builder.main.0"));
-        list.add(Component.translatable("info.item.builder.main.1"));
+        list.accept(Component.translatable("info.item.builder.main.0"));
+        list.accept(Component.translatable("info.item.builder.main.1"));
         if (builder != null) {
-            list.add(Component.translatable("info.item.replacer"));
+            list.accept(Component.translatable("info.item.replacer"));
             for (int i = 3; i <= 5; i++) {
-                list.add(Component.translatable("info.item.builder.main." + i));
+                list.accept(Component.translatable("info.item.builder.main." + i));
             }
-            list.add(Component.translatable("info.item.builder.range.0", "" + builder.region[0], "" + builder.region[1], "" + builder.region[2]));
+            list.accept(Component.translatable("info.item.builder.range.0", "" + builder.region[0], "" + builder.region[1], "" + builder.region[2]));
         } else {
-            list.add(Component.translatable("info.item.builder.main.2"));
+            list.accept(Component.translatable("info.item.builder.main.2"));
             CompoundTag tags = StackNbt.getTag(stack);
             if (tags != null && tags.contains("ID") && tags.contains("BuilderType")) {
                 Packets.sendServerDelayed(new SPacketGetBuildData(StackNbt.getTag(stack).getIntOr("ID", 0), StackNbt.getTag(stack).getIntOr("BuilderType", 0)), stack, 2000);
@@ -80,7 +80,7 @@ public class ItemReplacer extends Item implements INPCToolItem, ISpecBuilder {
         }
         BlockEntity tile = player.level().getBlockEntity(pos);
         if (tile != null) {
-            st.setTag(tile.serializeNBT());
+            noppes.npcs.util.StackNbt.setTag(st, noppes.npcs.util.NbtCompat.saveBlockEntity(tile));
         }
         String name = "";
         Identifier regName = BuiltInRegistries.ITEM.getKey(st.getItem());

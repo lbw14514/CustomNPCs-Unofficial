@@ -19,6 +19,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
@@ -69,7 +70,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
            (text) -> {
               String withCursor = text + ChatFormatting.BLACK + "_";
               if (font.width(withCursor) >= 1590) { return false; }
-              int lines = font.wordWrapHeight(withCursor, 152) / font.lineHeight;
+              int lines = font.wordWrapHeight(FormattedText.of(withCursor), 152) / font.lineHeight;
               return lines < 11 || (lines == 11 && !text.endsWith("\n"));
            });
 
@@ -347,7 +348,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
 
    @Override
    public boolean charTyped(char typedChar, int keyCode) {
-      if (GuiTextFieldNop.getActive() == null && menu.canEdit && SharedConstants.isAllowedChatCharacter(typedChar)) {
+       if (GuiTextFieldNop.getActive() == null && menu.canEdit && net.minecraft.util.StringUtil.isAllowedChatCharacter(typedChar)) {
          pageEdit.insertText(Character.toString(typedChar));
          return true;
       }
@@ -363,7 +364,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
             animClose();
             return true;
          }
-         if (menu.canEdit && bookKeyPressed(keyCode)) { return true; }
+         if (menu.canEdit && bookKeyPressed(new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers))) { return true; }
       }
       GuiBasic.checkAltH();
       return wrapper.keyPressed(keyCode, scanCode, modifiers);
@@ -1051,7 +1052,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
          matrixStack.popMatrix();
          matrixStack.pushMatrix();
          graphics.text(font, Util.instance.getTextReducedNumber(PlayerData.get(player).game.getMoney(), true, true, false)
-                 + CustomNpcs.displayCurrencies, x + 15, y + 8.0f / 2.0f, new Color(0x404040).getRGB(), false);
+                 + CustomNpcs.displayCurrencies, x + 15, (int) (y + 8.0f / 2.0f), new Color(0x404040).getRGB(), false);
          matrixStack.popMatrix();
       }
    }
@@ -1118,21 +1119,22 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
    }
 
    // OLD: keyTypedInBook
-   private boolean bookKeyPressed(int keyCode) {
-      if (step != 5 || GuiTextFieldNop.getActive() != null) { return false; }
-      if (Screen.isSelectAll(keyCode)) {
+    private boolean bookKeyPressed(net.minecraft.client.input.KeyEvent event) {
+       int keyCode = event.key();
+       if (step != 5 || GuiTextFieldNop.getActive() != null) { return false; }
+       if (event.isSelectAll()) {
          pageEdit.selectAll();
          return true;
       }
-      else if (Screen.isCopy(keyCode)) {
+       else if (event.isCopy()) {
          pageEdit.copy();
          return true;
       }
-      else if (Screen.isPaste(keyCode)) {
+       else if (event.isPaste()) {
          if (menu.canEdit) { pageEdit.paste(); }
          return true;
       }
-      else if (Screen.isCut(keyCode)) {
+       else if (event.isCut()) {
          if (menu.canEdit) { pageEdit.cut(); }
          else { pageEdit.copy(); }
          return true;
@@ -1441,7 +1443,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
             String cursorStr = ((updateCount / 6 % 2 == 0) ? ChatFormatting.BLACK : ChatFormatting.GRAY) + "_" + ChatFormatting.RESET;
             String withCursor = beforeCursor + cursorStr + afterCursor;
 
-            if (font.wordWrapHeight(withCursor, 152) > 108) {
+            if (font.wordWrapHeight(FormattedText.of(withCursor), 152) > 108) {
                // Текст с курсором не влезает — рисуем курсор отдельно (в конце видимой области)
                if (updateCount / 6 % 2 == 0) { drawEnd = ChatFormatting.BLACK + "_" + ChatFormatting.RESET; }
                else { drawEnd = ChatFormatting.GRAY + "_" + ChatFormatting.RESET; }
@@ -1455,7 +1457,7 @@ public class GuiMailmanWrite extends GuiContainerNPCInterface<ContainerMail>
             boolean rnd = false;
             for (int i = 0; i < totalText.length(); i++) {
                char c = totalText.charAt(i);
-               if (font.wordWrapHeight(newText + "" + c, 152) > 9) {
+                if (font.wordWrapHeight(FormattedText.of(newText + "" + c), 152) > 9) {
                   newText.append(g).append("k");
                   rnd = true;
                }

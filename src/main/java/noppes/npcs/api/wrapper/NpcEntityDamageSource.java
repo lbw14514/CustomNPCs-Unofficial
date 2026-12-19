@@ -53,7 +53,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
 
     public static @Nonnull NpcEntityDamageSource create(String name, Entity source) {
         return new NpcEntityDamageSource(cashDamages.getOrDefault(name,
-                source.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(
+                source.level().registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(
                         ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, name)))), source);
     }
 
@@ -72,7 +72,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
         } else {
             Component component = causingEntity == null ? directEntity.getDisplayName() : causingEntity.getDisplayName();
             ItemStack itemstack = causingEntity instanceof LivingEntity livingentity ? livingentity.getMainHandItem() : ItemStack.EMPTY;
-            return !itemstack.isEmpty() && itemstack.hasCustomHoverName() ? Component.translatable(s + ".item", entity.getDisplayName(), component, itemstack.getDisplayName()) : Component.translatable(s, entity.getDisplayName(), component);
+            return !itemstack.isEmpty() && itemstack.getCustomName() != null ? Component.translatable(s + ".item", entity.getDisplayName(), component, itemstack.getDisplayName()) : Component.translatable(s, entity.getDisplayName(), component);
         }
     }
 
@@ -151,7 +151,7 @@ public class NpcEntityDamageSource extends DamageSource implements IEntityDamage
     public void setType(String damageType) {
         if (damageType == null || damageType.isEmpty()) { damageType = "npc"; }
         ResourceKey<DamageType> resourceKey = ResourceKey.create(Registries.DAMAGE_TYPE, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, damageType));
-        type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(resourceKey);
+        type = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(resourceKey);
     }
 
 }

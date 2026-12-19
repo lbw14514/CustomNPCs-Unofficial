@@ -22,8 +22,10 @@ public class SlotNpcCrafting extends ResultSlot {
          ItemStack itemstack1 = this.craftMatrix.getItem(i);
          if (!NoppesUtilServer.isItemStackNull(itemstack1)) {
             this.craftMatrix.removeItem(i, 1);
-            if (itemstack1.getItem().hasCraftingRemainingItem(itemstack1)) {
-               ItemStack itemstack2 = itemstack1.getItem().getCraftingRemainingItem(itemstack1);
+            // 26.1 合成剩余物改从 ItemStack 取 ItemStackTemplate 再 create
+            var remainder = itemstack1.getCraftingRemainder();
+            if (remainder != null) {
+               ItemStack itemstack2 = remainder.create();
                if ((NoppesUtilServer.isItemStackNull(itemstack2) || !itemstack2.isDamageableItem() || itemstack2.getDamageValue() <= itemstack2.getMaxDamage()) && !player.getInventory().add(itemstack2)) {
                   if (NoppesUtilServer.isItemStackNull(this.craftMatrix.getItem(i))) {
                      this.craftMatrix.setItem(i, itemstack2);

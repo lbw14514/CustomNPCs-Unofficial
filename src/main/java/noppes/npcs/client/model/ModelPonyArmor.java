@@ -3,12 +3,21 @@ package noppes.npcs.client.model;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.util.Mth;
+import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.entity.EntityNpcPony;
 import noppes.npcs.shared.client.model.NopModelPart;
 import org.jetbrains.annotations.NotNull;
 
-public class ModelPonyArmor<T extends EntityNpcPony> extends EntityModel<T> {
+/**
+ * 26.1 小马盔甲模型仍是 NopModelPart 自绘
+ * 这里只提供空根占位 真正绘制由 LayerPonyModel 通过自定义几何提交调用旧 renderToBuffer 有坑
+ */
+public class ModelPonyArmor<T extends EntityNpcPony> extends EntityModel<HumanoidRenderState> {
    // 26.1 EntityModel 移除了 riding 字段 这里保留兼容标记 模型渲染状态重写时改为 render state 字段
    public boolean riding;
 
@@ -32,7 +41,14 @@ public class ModelPonyArmor<T extends EntityNpcPony> extends EntityModel<T> {
    public int heldItemRight;
 
    public ModelPonyArmor(float f) {
+      super(createEmptyRoot());
       this.init(f, 0.0F);
+   }
+
+   private static ModelPart createEmptyRoot() {
+      MeshDefinition mesh = new MeshDefinition();
+      mesh.getRoot();
+      return LayerDefinition.create(mesh, 64, 64).bakeRoot();
    }
 
    public void init(float strech, float f) {
@@ -81,7 +97,22 @@ public class ModelPonyArmor<T extends EntityNpcPony> extends EntityModel<T> {
       this.LeftLeg2.setPos(3.0F, 0.0F + f, 0.0F);
    }
 
-   public void setupAnim(@NotNull T npc, float aniPosition, float aniSpeed, float age, float yHead, float xHead) {
+   @Override
+   public void setupAnim(HumanoidRenderState state) {
+      super.setupAnim(state);
+      if (!(state instanceof RenderNPCInterface.NpcRenderState ns) || !(ns.npc instanceof EntityNpcPony pony)) { return; }
+      // 旧 RenderNPCPony.render 每帧写入的旗标改由状态里的 NPC 重算
+      this.heldItemRight = 1;
+      this.isSneak = pony.isCrouching();
+      this.riding = false;
+      this.isSleeping = pony.isSleeping();
+      this.isUnicorn = pony.isUnicorn;
+      this.isPegasus = pony.isPegasus;
+      this.aimedBow = false;
+      this.setupArmorAnim(pony, state.walkAnimationPos, state.walkAnimationSpeed, state.ageInTicks, state.yRot, state.xRot);
+   }
+
+   private void setupArmorAnim(EntityNpcPony npc, float aniPosition, float aniSpeed, float age, float yHead, float xHead) {
       if (!this.riding) {
          this.riding = npc.currentAnimation == 1;
       }

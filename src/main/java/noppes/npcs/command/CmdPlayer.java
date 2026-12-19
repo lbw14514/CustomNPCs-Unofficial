@@ -8,7 +8,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceLocationArgument;
+import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -110,8 +110,8 @@ public class CmdPlayer {
                                             return 1;
                                         })))
                         .then(Commands.literal("location")
-                                .then(Commands.argument("locationpath", ResourceLocationArgument.id()).executes((context) -> {
-                                    skinsSet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 0, 1, ResourceLocationArgument.getId(context, "locationpath").toString());
+      .then(Commands.argument("locationpath", IdentifierArgument.id()).executes((context) -> {
+         skinsSet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 0, 1, IdentifierArgument.getId(context, "locationpath").toString());
                                     return 1;
                                 })))
                         .then(Commands.literal("composite")
@@ -203,8 +203,8 @@ public class CmdPlayer {
                                     return 1;
                                 })))
                         .then(Commands.literal("location")
-                                .then(Commands.argument("locationpath", ResourceLocationArgument.id()).executes((context) -> {
-                                    skinsSet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 1, 1, ResourceLocationArgument.getId(context, "locationpath").toString());
+      .then(Commands.argument("locationpath", IdentifierArgument.id()).executes((context) -> {
+         skinsSet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 1, 1, IdentifierArgument.getId(context, "locationpath").toString());
                                     return 1;
                                 })))
                 );
@@ -229,8 +229,8 @@ public class CmdPlayer {
                                     return 1;
                                 })))
                         .then(Commands.literal("location")
-                                .then(Commands.argument("locationpath", ResourceLocationArgument.id()).executes((context) -> {
-                                    skinsSet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 2, 1, ResourceLocationArgument.getId(context, "locationpath").toString());
+      .then(Commands.argument("locationpath", IdentifierArgument.id()).executes((context) -> {
+         skinsSet(PlayerDataArgument.getData(context, "playername"), context.getSource(), 2, 1, IdentifierArgument.getId(context, "locationpath").toString());
                                     return 1;
                                 })))
                 );

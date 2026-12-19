@@ -156,7 +156,6 @@ public class GuiButtonNop extends Button implements IComponentGui {
       return visible && active && mouseX >= getX() && mouseY >= getY() && mouseX < getX() + width && mouseY < getY() + height;
    }
 
-   @Override
    public GuiButtonNop withSize(int widthIn, int heightIn) {
       setSize(widthIn, heightIn);
       return this;

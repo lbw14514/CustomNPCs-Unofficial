@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -46,27 +46,27 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
     }
 
     @Override
-    public boolean renderInventoryIcon(MobEffectInstance effect, EffectRenderingInventoryScreen<?> screen, GuiGraphicsExtractor graphics, int x, int y, int blitOffset) {
+    public boolean extractInventoryIcon(MobEffectInstance effect, AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics,
+                                        int x, int y, int width, int height, int color) {
         if (!isLoad) { load(); }
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        matrixStack.translate((float) x, (float) y + 7.0f);
+        matrixStack.translate((float) x, (float) y);
         matrixStack.scale(0.0703125f, 0.0703125f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, 0.0F, 0.0F, 256, 256, 256, 256, color);
         matrixStack.popMatrix();
         return true;
     }
 
     @Override
-    public boolean renderGuiIcon(MobEffectInstance effect, Gui gui, GuiGraphicsExtractor graphics, int x, int y, float z, float alpha) {
+    public boolean extractGuiIcon(MobEffectInstance effect, Gui gui, GuiGraphicsExtractor graphics,
+                                  int x, int y, int width, int height, int color) {
         if (!isLoad) { load(); }
         org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         matrixStack.pushMatrix();
-        graphics.setColor(1.0F, 1.0F, 1.0F, alpha);
-        matrixStack.translate((float) x + 3.0f, (float) y + 3.0f);
+        matrixStack.translate((float) x, (float) y);
         matrixStack.scale(0.0703125f, 0.0703125f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, resource, 0, 0, 0.0F, 0.0F, 256, 256, 256, 256, color);
         matrixStack.popMatrix();
         return true;
     }
@@ -81,4 +81,3 @@ public class CustomMobEffectRenderer implements IClientMobEffectExtensions {
     }
 
 }
-

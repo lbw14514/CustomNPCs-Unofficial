@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import noppes.npcs.api.IPos;
 import noppes.npcs.api.NpcAPI;
+import noppes.npcs.util.NbtCompat;
 
 public class Blueprint implements ISchematic {
 
@@ -76,7 +77,7 @@ public class Blueprint implements ISchematic {
             tag.putInt("x", pos.getX() + tag.getShortOr("x", (short) 0));
             tag.putInt("y", pos.getY() + tag.getShortOr("y", (short) 0));
             tag.putInt("z", pos.getZ() + tag.getShortOr("z", (short) 0));
-            if (te != null) { te.deserializeNBT(tag); }
+            if (te != null) { NbtCompat.loadBlockEntity(te, tag); }
          }
       }
 

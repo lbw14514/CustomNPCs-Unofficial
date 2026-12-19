@@ -1,53 +1,66 @@
 package noppes.npcs.client.renderer.blocks;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.resources.model.cuboid.ItemTransforms;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.blocks.tiles.TileCopy;
 import noppes.npcs.schematics.Schematic;
 
-public class BlockCopyRenderer extends BlockRendererInterface<TileCopy>{
+public class BlockCopyRenderer extends BlockRendererInterface<TileCopy, BlockCopyRenderer.CopyRenderState>{
 
 	private final static ItemStack item = new ItemStack(CustomBlocks.copy);
 	public static Schematic schematic = null;
 	public static BlockPos pos = null;
+    private final ItemModelResolver itemModelResolver;
 
-    public BlockCopyRenderer(BlockEntityRendererProvider.Context dispatcher) { super(dispatcher); }
+    public static class CopyRenderState extends BlockEntityRenderState {
+        public int width;
+        public int height;
+        public int length;
+        public final ItemStackRenderState item = new ItemStackRenderState();
+    }
+
+    public BlockCopyRenderer(BlockEntityRendererProvider.Context dispatcher) {
+        super(dispatcher);
+        itemModelResolver = dispatcher.itemModelResolver();
+    }
 
     @Override
-	public void render(TileCopy tile, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay) {
-        matrixStack.pushPose();
-        LegacyRenderCompat.noop(1, 1, 1, 1);
+    public CopyRenderState createRenderState() { return new CopyRenderState(); }
 
-        //RenderHelper.enableStandardItemLighting();
-        LegacyRenderCompat.noop();
-        drawSelectionBox(matrixStack, buffer, new BlockPos(tile.width, tile.height, tile.length));
-        matrixStack.translate(0.5f, 0.5f, 0.5f);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(180));
-		Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, matrixStack, buffer, null, 0);
-        matrixStack.popPose();
-	}
+    @Override
+    public void extractRenderState(TileCopy tile, CopyRenderState state, float partialTicks, Vec3 cameraPosition,
+                                   ModelFeatureRenderer.CrumblingOverlay breakProgress) {
+        BlockEntityRenderState.extractBase(tile, state, breakProgress);
+        state.width = tile.width;
+        state.height = tile.height;
+        state.length = tile.length;
+        itemModelResolver.updateForTopItem(state.item, item, ItemDisplayContext.NONE, tile.getLevel(), null, 0);
+    }
 
-	
-    public void drawSelectionBox(PoseStack matrixStack, MultiBufferSource buffer, BlockPos pos){
-        AABB bb = new AABB(BlockPos.ZERO, pos);
-        matrixStack.translate(0.001f, 0.001f, 0.001f);
-        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, buffer.getBuffer(RenderTypes.lines()), bb, 1, 0, 0, 1);
+    @Override
+    public void submit(CopyRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        poseStack.pushPose();
+        poseStack.translate(0.001F, 0.001F, 0.001F);
+        submitLineBox(collector, poseStack, 0.0F, 0.0F, 0.0F,
+                state.width, state.height, state.length, 0xFFFF0000, 1.0F);
+        poseStack.popPose();
+        poseStack.pushPose();
+        poseStack.translate(0.5F, 0.5F, 0.5F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(180));
+        state.item.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        poseStack.popPose();
     }
 }

@@ -73,7 +73,7 @@ public class GuiMenuSideButton extends GuiButtonNop {
    // New from Unofficial (BetaZavr)
    @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-      if (visible && isHovered  && isValidClickButton(mouseButton)) {
+      if (visible && isHovered && isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0))) {
          if (listener == null || !listener.hasSubGui()) {
             playDownSound(Minecraft.getInstance().getSoundManager());
             onPress(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0));

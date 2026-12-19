@@ -47,18 +47,19 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
    }
 
    public static void register(@Nonnull EntityNPCInterface npc, @Nonnull ItemStack stack, @Nonnull Player player) {
-      CompoundTag compound = stack.getOrCreateTag();
-      if (compound.getIntOr("NPCID", 0) != npc.getId() ||
-              !noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID").equals(npc.getUUID()) ||
-              !compound.getStringOr("NPCDIM", "").equals(npc.level().dimension().identifier().toString())) {
-         compound.putInt("NPCID", npc.getId());
-         compound.putUUID("NPCUUID", npc.getUUID());
-         compound.putString("NPCDIM", npc.level().dimension().identifier().toString());
-         player.sendSystemMessage(Component.translatable("message.pather.register", npc.getName(), stack.getDisplayName()));
-         if (player instanceof  ServerPlayer sPlayer) {
-            Packets.send(sPlayer, new PacketMenuSave(npc, EnumMenuType.MOVING_PATH));
+      StackNbt.updateTag(stack, compound -> {
+         if (compound.getIntOr("NPCID", 0) != npc.getId() ||
+                 !noppes.npcs.util.NbtCompat.getUUID(compound, "NPCUUID").equals(npc.getUUID()) ||
+                 !compound.getStringOr("NPCDIM", "").equals(npc.level().dimension().identifier().toString())) {
+            compound.putInt("NPCID", npc.getId());
+            noppes.npcs.util.NbtCompat.putUUID(compound, "NPCUUID", npc.getUUID());
+            compound.putString("NPCDIM", npc.level().dimension().identifier().toString());
+            player.sendSystemMessage(Component.translatable("message.pather.register", npc.getName(), stack.getDisplayName()));
+            if (player instanceof  ServerPlayer sPlayer) {
+               Packets.send(sPlayer, new PacketMenuSave(npc, EnumMenuType.MOVING_PATH));
+            }
          }
-      }
+      });
    }
 
    public static @Nullable EntityNPCInterface getNpc(@Nonnull ItemStack stack, @Nonnull Level levelIn) {
@@ -157,14 +158,14 @@ public class ItemNpcMovingPath extends Item implements INPCToolItem {
    // New from Unofficial (BetaZavr)
    @OnlyIn(Dist.CLIENT)
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.moving.path"));
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.moving.path"));
       for (int i = 0; i <= 6; i++) {
          if (i == 1 || i == 2) {
-            list.add(Component.translatable("info.item.moving.path." + i, Component.translatable("ai.movingpath").getString()));
+            list.accept(Component.translatable("info.item.moving.path." + i, Component.translatable("ai.movingpath").getString()));
             continue;
          }
-         list.add(Component.translatable("info.item.moving.path." + i));
+         list.accept(Component.translatable("info.item.moving.path." + i));
       }
    }
 

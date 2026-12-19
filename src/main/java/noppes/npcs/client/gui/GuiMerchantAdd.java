@@ -110,7 +110,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
    }
 
    @Override
-   protected void renderLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+   protected void extractLabels(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       /*int i = menu.getTraderLevel();
       if (i > 0 && i <= 5 && menu.showProgressBar()) {
          Component component = this.title.copy().append(LEVEL_SEPARATOR).append(Component.translatable("merchant.level." + i));
@@ -199,7 +199,7 @@ public class GuiMerchantAdd extends GuiBasicContainer<ContainerMerchantAdd> {
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);
          String count = stack_0.getCount() == 1 ? "1" : String.valueOf(stack_0.getCount());
-         this.font.drawInBatch(count, (float)(x + 14) + 19.0F - 2.0F - (float)this.font.width(count), (float)y + 6.0F + 3.0F, 16777215, true, graphics.pose().last().pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), Font.DisplayMode.NORMAL, 0, 15728880, false);
+         graphics.text(this.font, count, (int) ((float)(x + 14) + 19.0F - 2.0F - (float)this.font.width(count)), (int) ((float)y + 6.0F + 3.0F), 16777215, true);
          graphics.pose().popMatrix();
          graphics.pose().pushMatrix();
          graphics.pose().translate(0.0F, 0.0F);

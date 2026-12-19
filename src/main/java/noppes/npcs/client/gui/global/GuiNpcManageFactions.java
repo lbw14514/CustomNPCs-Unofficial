@@ -81,7 +81,7 @@ public class GuiNpcManageFactions
       add(scroll.setPos(guiLeft + 220, guiTop + 4));
       // sort
       GuiButtonNop button = addCheckBox(14, x, y + 18, "gui.name" ,"ID", sortByName)
-              .setSize(45, 12);
+              .withSize(45, 12);
       button.setHoverTexts(Component.translatable("hover.sort",
               Component.translatable("global.factions").getString(),
               button.getMessage().getString()));
@@ -228,7 +228,7 @@ public class GuiNpcManageFactions
          case 11: {
             if (faction.id >= 0) {
                ItemStack stack = new ItemStack(Items.WHITE_BANNER);
-               stack.setHoverName(Component.literal(faction.name));
+               stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(faction.name));
                CompoundTag nbt = StackNbt.getTag(stack);
                if (nbt == null) { StackNbt.setTag(stack, nbt = new CompoundTag()); }
                nbt.put("BlockEntityTag", new CompoundTag());

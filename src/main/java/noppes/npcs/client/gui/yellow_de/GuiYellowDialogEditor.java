@@ -154,7 +154,7 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     @Override
     public void init() {
-        if (hasSubGui()) { wrapper.subgui.init(minecraft, width, height); }
+        if (hasSubGui()) { wrapper.subgui.init(width, height); }
         // super init:
         guiScale = (float) minecraft.getWindow().getGuiScale();
         setFocused(null);
@@ -282,11 +282,11 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         LegacyRenderCompat.noop();
         // Grid
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, -1.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate((float) (0.0f), (float) (0.0f));
         // background
         graphics.fill(0, 0, (int) w, (int) h, YDEController.backColor);
         // center
@@ -329,15 +329,14 @@ public class GuiYellowDialogEditor extends GuiBasic
             u1 += step;
             j++;
         }
-        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
         renderSelectedBorder(graphics);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
 
         // links
         if (!links.isEmpty()) {
-            matrixStack.pushPose();
-            matrixStack.translate(0, 0, -0.5f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (0), (float) (0));
             // link dots
             for (YDELink link : links) {
                 YDEWindowNop baskNode = get(link.back, YDEWindowNop.class);
@@ -372,12 +371,12 @@ public class GuiYellowDialogEditor extends GuiBasic
                         color = selectLink != link ? EnumYDEType.QUEST.color : 0xFFFFFFFF;
                     }
                     if (point0 != null) {
-                        matrixStack.pushPose();
+                        matrixStack.pushMatrix();
                         float catScale = category != null ? category.getScale() : 1.0f;
-                        matrixStack.translate(centerU, centerV, 0.0f);
-                        matrixStack.scale(catScale, catScale, catScale);
+                        matrixStack.translate((float) (centerU), (float) (centerV));
+                        matrixStack.scale((float) (catScale), (float) (catScale));
                         UtilYDE.renderSpline(graphics, point0, point1, baskNode.isHovered() || nextNode.isHovered(), turned, color, 0.0f);
-                        matrixStack.popPose();
+                        matrixStack.popMatrix();
                     }
                 }
                 else {
@@ -387,13 +386,13 @@ public class GuiYellowDialogEditor extends GuiBasic
                     } // another category
                 }
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         if (selectLink != null) {
             if (((IMouseHandlerMixin) minecraft.mouseHandler).getActiveButton() == 0) {
-                matrixStack.pushPose();
+                matrixStack.pushMatrix();
 
-                matrixStack.popPose();
+                matrixStack.popMatrix();
             }
             else {
                 selectLink = null;
@@ -401,8 +400,8 @@ public class GuiYellowDialogEditor extends GuiBasic
         }
 
         // labels
-        matrixStack.pushPose();
-        matrixStack.translate(leftTab.getX() + leftTab.imageWidth + 8.0f, 0.0f, 0.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate((float) (leftTab.getX() + leftTab.imageWidth + 8.0f), (float) (0.0f));
         if (category != null) {
             // grid offset
             String label = "U: " + -category.x + "; V: " + -category.y;
@@ -423,12 +422,12 @@ public class GuiYellowDialogEditor extends GuiBasic
                 }
             }
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         if (category != null) {
             pos[0] = (int) ((xMouse - w / 2.0f - category.x) / category.getScale());
             pos[1] = (int) ((yMouse - h / 2.0f - category.y) / category.getScale());
             if (mouseOnGrid) {
-                matrixStack.pushPose();
+                matrixStack.pushMatrix();
                 float xm = xMouse + 2.0f;
                 float ym = yMouse + 11.0f;
                 String label = pos[0] + "; " + pos[1];
@@ -436,11 +435,11 @@ public class GuiYellowDialogEditor extends GuiBasic
                 if (xm + f > rightTab.getX() - 5.0f) { xm -= xm - rightTab.getX() + 5.0f + f; }
                 f = 4 + UtilYDE.FONT.getHeight();
                 if (ym + f > h) { ym -= 19.0f; }
-                matrixStack.translate(xm, ym, 1.0f);
+                matrixStack.translate((float) (xm), (float) (ym));
                 graphics.fill(-2, -1,
                         UtilYDE.FONT.width(label) + 2, UtilYDE.FONT.getHeight() + 1, YDEController.backColor);
                 UtilYDE.FONT.draw(graphics, label, 0, 0, YDEController.textColor);
-                matrixStack.popPose();
+                matrixStack.popMatrix();
             }
         }
     }
@@ -452,11 +451,11 @@ public class GuiYellowDialogEditor extends GuiBasic
         yMouse = mouseY / scale;
         LegacyRenderCompat.noop();
         // tabs
-        PoseStack matrixStack = graphics.pose();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
         int tabHeight = leftTab.imageHeight / 2;
         int arrowHeight = (int) (25.0f * guiScale);
-        matrixStack.pushPose();
-        matrixStack.scale(scale, scale, scale);
+        matrixStack.pushMatrix();
+        matrixStack.scale((float) (scale), (float) (scale));
         // main
         wrapper.graphics = graphics;
         float catScale = category != null ? category.getScale() : 1.0f;
@@ -466,29 +465,29 @@ public class GuiYellowDialogEditor extends GuiBasic
         // super
 
         hovered = null;
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             GuiLabel label = getLabel(0);
             if (label != null) { label.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
             GuiTextFieldNop textField = getTextField(0);
             if (textField != null) { textField.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
-            matrixStack.translate(centerU, centerV, 0.0f);
-            matrixStack.scale(catScale, catScale, catScale);
+            matrixStack.translate((float) (centerU), (float) (centerV));
+            matrixStack.scale((float) (catScale), (float) (catScale));
             for (IComponentGui component : new ArrayList<>(wrapper.components)) {
                 if (component instanceof Renderable renderable && !notScaledComponents.contains(component)) {
                     renderable.extractRenderState(graphics, wrapper.mouseX, wrapper.mouseY, partialTicks);
                 }
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
 
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             if (hasSubGui()) {
-                matrixStack.translate(0.0F, 0.0F, 60.0F);
+                matrixStack.translate((float) (0.0F), (float) (0.0F));
                 wrapper.subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-                matrixStack.translate(0.0F, 0.0F, -60.0F);
+                matrixStack.translate((float) (0.0F), (float) (0.0F));
             }
             else {
-                matrixStack.pushPose();
-                matrixStack.translate(0.0f, 0.0f, 0.0f);
+                matrixStack.pushMatrix();
+                matrixStack.translate((float) (0.0f), (float) (0.0f));
                 // left arrow
                 if (leftTab.isYDEShow) {
                     hoverLeft = xMouse >= leftTab.getX() + leftTab.imageWidth && xMouse < leftTab.getX() + leftTab.imageWidth + 7;
@@ -499,22 +498,22 @@ public class GuiYellowDialogEditor extends GuiBasic
                     leftTab.transferTo(ValueUtil.correctInt((int) (-leftTab.imageWidth + (hoverLeft ? -xMouse + 7.0f : 0.0f)), -tabW, 7 - tabW), 0);
                 }
                 if (leftTab.visible) {
-                    matrixStack.pushPose();
+                    matrixStack.pushMatrix();
                     int c = hoverLeft ? YDEController.backHoverColor : YDEController.backColor;
-                    matrixStack.translate(leftTab.getX() + leftTab.getWidth(), 0.0f, 1.0f);
+                    matrixStack.translate((float) (leftTab.getX() + leftTab.getWidth()), (float) (0.0f));
                     graphics.fill(0, 0, 6, tabHeight, 0xF0000000 | (c & 0xFFFFFF));
-                    matrixStack.translate(0.0f, (tabHeight - arrowHeight / 2.0f) / 2.0f, 0.0f);
-                    matrixStack.scale(0.5f, 0.5f, 0.5f);
+                    matrixStack.translate((float) (0.0f), (float) ((tabHeight - arrowHeight / 2.0f) / 2.0f));
+                    matrixStack.scale((float) (0.5f), (float) (0.5f));
                     c = hoverLeft ? YDEController.backColor : YDEController.backHoverColor;
                     graphics.horizontalLine(-1, 10, 1, c);
                     graphics.verticalLine(10, 1, arrowHeight, c);
                     graphics.horizontalLine(-1, 10, arrowHeight, c);
-                    matrixStack.popPose();
+                    matrixStack.popMatrix();
 
-                    matrixStack.pushPose();
-                    matrixStack.translate(leftTab.getX() + leftTab.getWidth() + 1.0f, (tabHeight - UtilYDE.FONT.getHeight()) / 2.0f, 1.5f);
+                    matrixStack.pushMatrix();
+                    matrixStack.translate((float) (leftTab.getX() + leftTab.getWidth() + 1.0f), (float) ((tabHeight - UtilYDE.FONT.getHeight()) / 2.0f));
                     UtilYDE.FONT.draw(graphics, leftTab.isYDEShow ? "<" : ">", 0.0f, 0.0f, YDEController.textColor);
-                    matrixStack.popPose();
+                    matrixStack.popMatrix();
                 }
                 // right arrow
                 if (rightTab.isYDEShow) {
@@ -526,37 +525,37 @@ public class GuiYellowDialogEditor extends GuiBasic
                     rightTab.transferTo(ValueUtil.correctInt((int) (w + (hoverRight ? -1.0f * (xMouse - w + 8.0f): 0.0f)), (int) (w - 7.0f), (int) w), 0);
                 }
                 if (rightTab.visible) {
-                    matrixStack.pushPose();
+                    matrixStack.pushMatrix();
                     int c = hoverRight ? YDEController.backHoverColor : YDEController.backColor;
-                    matrixStack.translate(rightTab.getX() - 6.0f, 0.0f, 1.0f);
+                    matrixStack.translate((float) (rightTab.getX() - 6.0f), (float) (0.0f));
                     graphics.fill(0, 0, 6, tabHeight, 0xF0000000 | (c & 0xFFFFFF));
-                    matrixStack.translate(0.0f, (tabHeight - arrowHeight / 2.0f) / 2.0f, 0.0f);
-                    matrixStack.scale(0.5f, 0.5f, 0.5f);
+                    matrixStack.translate((float) (0.0f), (float) ((tabHeight - arrowHeight / 2.0f) / 2.0f));
+                    matrixStack.scale((float) (0.5f), (float) (0.5f));
                     c = hoverRight ? YDEController.backColor : YDEController.backHoverColor;
                     graphics.horizontalLine(1, 12, 1, c);
                     graphics.verticalLine(1, 1, arrowHeight, c);
                     graphics.horizontalLine(1, 12, arrowHeight, c);
-                    matrixStack.popPose();
+                    matrixStack.popMatrix();
 
-                    matrixStack.pushPose();
-                    matrixStack.translate(rightTab.getX() - 4.5f, (tabHeight - UtilYDE.FONT.getHeight()) / 2.0f, 1.5f);
+                    matrixStack.pushMatrix();
+                    matrixStack.translate((float) (rightTab.getX() - 4.5f), (float) ((tabHeight - UtilYDE.FONT.getHeight()) / 2.0f));
                     UtilYDE.FONT.draw(graphics, rightTab.isYDEShow ? ">" : "<", 0.0f, 0.0f, YDEController.textColor);
-                    matrixStack.popPose();
+                    matrixStack.popMatrix();
                 }
-                matrixStack.popPose();
+                matrixStack.popMatrix();
             }
-            matrixStack.popPose();
+            matrixStack.popMatrix();
 
-            matrixStack.translate(0.0f, 0.0f, 500.0f);
+            matrixStack.translate((float) (0.0f), (float) (0.0f));
             for (IComponentGui component : new ArrayList<>(notScaledComponents)) {
                 if (component instanceof Renderable renderable) {
-                    if (component == helper) { matrixStack.translate(0.0f, 0.0f, 1.0f); }
+                    if (component == helper) { matrixStack.translate((float) (0.0f), (float) (0.0f)); }
                     renderable.extractRenderState(graphics, (int) xMouse, (int) yMouse, partialTicks);
-                    if (component == helper) { matrixStack.translate(0.0f, 0.0f, -1.0f); }
+                    if (component == helper) { matrixStack.translate((float) (0.0f), (float) (0.0f)); }
                 }
             }
 
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         if ((hoverIsGame || (CustomNpcs.ShowDescriptions && GuiBasic.showHoverText)) && !hoverText.isEmpty()) {
             if (!hoverIsGame) { hoverText.add(Component.translatable("hover.alt.h")); }
             LegacyRenderCompat.noop();
@@ -1300,61 +1299,12 @@ public class GuiYellowDialogEditor extends GuiBasic
 
     private void renderBorder(@Nonnull GuiGraphicsExtractor graphics, int x, int y, int w, int h, int color) {
         if (category == null) { return; }
-        float r = ARGB.red(color) / 255.0f;
-        float g = ARGB.green(color) / 255.0f;
-        float b = ARGB.blue(color) / 255.0f;
-        int s;
-        int e;
-        int step = 5;
-        int u = (int) ((System.currentTimeMillis() % (step * 100L)) / (step * 10L)) - step;
-
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-        Matrix4f matrix = graphics.pose().last().pose();
-        while (u < w) {
-            s = x + ValueUtil.correctInt(u, 0, w);
-            e = x + ValueUtil.correctInt(u + step, 0, w);
-            consumer.addVertex(matrix, s, y, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, s, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, e, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, e, y, 0.0f).setColor(r, g, b, 1.0f);
-            u += 2 * step;
-        }
-        u = u - w - 2 * step;
-        x += w;
-        while (u < h) {
-            s = y + ValueUtil.correctInt(u, 0, h);
-            e = y + ValueUtil.correctInt(u + step, 0, h + 1);
-            consumer.addVertex(matrix, x, s, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, x, e, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, x + 0.5f, e, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, x + 0.5f, s, 0.0f).setColor(r, g, b, 1.0f);
-            u += 2 * step;
-        }
-        u = -1 * (u - h) + step;
-        y += h + 1;
-        while (u > - w - step) {
-            s = x + ValueUtil.correctInt(u, -w, 0);
-            e = x + ValueUtil.correctInt(u + step, -w, 0);
-            consumer.addVertex(matrix, s + 0.5f, y, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, s + 0.5f, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, e + 0.5f, y + 0.5f, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, e + 0.5f, y, 0.0f).setColor(r, g, b, 1.0f);
-            u -= 2 * step;
-        }
-        u += w + 2 * step;
-        x -= w;
-        while (u > - h - step) {
-            s = y + ValueUtil.correctInt(u, - h, 0);
-            e = y + ValueUtil.correctInt(u + step, -h, 0);
-            consumer.addVertex(matrix, x, s, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, x, e, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, x + 0.5f, e, 0.0f).setColor(r, g, b, 1.0f);
-            consumer.addVertex(matrix, x + 0.5f, s, 0.0f).setColor(r, g, b, 1.0f);
-            u -= 2 * step;
-        }
-        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
+        // 2026-12-19 有坑 26.1 移除了立即渲染线段管线，动画虚线边框改为 2D 实线边框
+        graphics.fill(x, y, x + w, y + 1, color);
+        graphics.fill(x, y + h, x + w + 1, y + h + 1, color);
+        graphics.fill(x, y, x + 1, y + h + 1, color);
+        graphics.fill(x + w, y, x + w + 1, y + h + 1, color);
     }
-
     public void movedSelectNodes(int addX, int addY) {
         for (int id : selects) {
             if (get(id) instanceof YDEWindowNop wNop) {

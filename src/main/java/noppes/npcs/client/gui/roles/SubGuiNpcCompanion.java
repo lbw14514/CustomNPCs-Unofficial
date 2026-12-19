@@ -71,7 +71,7 @@ public class SubGuiNpcCompanion extends GuiNPCInterface2
       talents.add(new GuiNpcCompanionTalents.GuiTalent(role, EnumCompanionTalent.SWORD, x0, y += 26));
       addSlider(12, x3, y + 2, (float)role.getExp(EnumCompanionTalent.SWORD) / 5000.0F)
               .setSize(100, 20);
-      for (GuiNpcCompanionTalents.GuiTalent gui : talents) { gui.init(minecraft, width, height); }
+      for (GuiNpcCompanionTalents.GuiTalent gui : talents) { gui.init(width, height); }
    }
 
    @Override

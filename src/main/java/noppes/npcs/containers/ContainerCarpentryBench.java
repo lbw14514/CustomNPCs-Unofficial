@@ -102,7 +102,7 @@ public class ContainerCarpentryBench extends AbstractContainerMenu {
          ItemStack itemstack1 = slot.getItem();
          itemstack = itemstack1.copy();
          if (slotIn == RESULT_SLOT) {
-            access.execute((level, blockPos) -> itemstack1.getItem().onCraftedBy(itemstack1, level, playerIn));
+            itemstack1.getItem().onCraftedBy(itemstack1, playerIn);
             if (!moveItemStackTo(itemstack1, INV_SLOT_START, USE_ROW_SLOT_END, true)) { return ItemStack.EMPTY; }
             slot.onQuickCraft(itemstack1, itemstack);
          }

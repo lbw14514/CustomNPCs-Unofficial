@@ -28,7 +28,9 @@ public class ContainerEntityInventory extends AbstractContainerMenu {
         else { entity = null; }
         if (entity != null) {
             for (EquipmentSlot enumSlot : EquipmentSlot.values()) {
-                int slotId = enumSlot.getFilterFlag();
+                // 26.1 装备槽新增 BODY/SADDLE 旧界面只认主副手与四件护甲 跳过它们避免多出胸饰槽
+                if (enumSlot.getType() != EquipmentSlot.Type.HAND && enumSlot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) { continue; }
+                int slotId = enumSlot.getId();
                 inv.setItem(slotId, entity.getItemBySlot(enumSlot));
                 int x = 6;
                 int y = 8;
@@ -39,7 +41,7 @@ public class ContainerEntityInventory extends AbstractContainerMenu {
                         public void setChanged() {
                             container.setChanged();
                             for (EquipmentSlot slot : EquipmentSlot.values()) {
-                                if (slot.getFilterFlag() == slotId) {
+                                if (slot.getId() == slotId) {
                                     entity.setItemSlot(slot, getItem());
                                     break;
                                 }
@@ -55,7 +57,7 @@ public class ContainerEntityInventory extends AbstractContainerMenu {
                         public void setChanged() {
                             container.setChanged();
                             for (EquipmentSlot slot : EquipmentSlot.values()) {
-                                if (slot.getFilterFlag() == slotId) {
+                                if (slot.getId() == slotId) {
                                     entity.setItemSlot(slot, getItem());
                                     break;
                                 }

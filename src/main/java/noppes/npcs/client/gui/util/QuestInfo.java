@@ -78,7 +78,7 @@ public class QuestInfo {
                         String target = allObj[i].getTargetName();
                         Entity entity = null;
                         for (EntityType<? extends Entity> entityType : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
-                            Entity e = entityType.create(player.level());
+                            Entity e = entityType.create(player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                             if (e instanceof LivingEntity && (e.getClass().getSimpleName().equals(target) ||
                                     e.getClass().getSimpleName().equals(allObj[i].entityClass) ||
                                     e.getName().getString().equals(target))) {
@@ -134,7 +134,7 @@ public class QuestInfo {
                 boolean has = false;
                 if (qData.quest.rewardType == EnumRewardType.ALL) {
                     for (Quest.TempDropData tdd : listTdd) {
-                        if (ItemStack.isSameItemSameTags(ds.item, tdd.getStack())) {
+                        if (ItemStack.isSameItemSameComponents(ds.item, tdd.getStack())) {
                             tdd.add(ds);
                             has = true;
                             break;
@@ -174,7 +174,7 @@ public class QuestInfo {
             boolean has = false;
             if (qData.quest.rewardType == EnumRewardType.ALL) {
                 for (ItemStack it : rewarList) {
-                    if (ItemStack.isSameItemSameTags(stack, it)) {
+                    if (ItemStack.isSameItemSameComponents(stack, it)) {
                         has = true;
                         break;
                     }

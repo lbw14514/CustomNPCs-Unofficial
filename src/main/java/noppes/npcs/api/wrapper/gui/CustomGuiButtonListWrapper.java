@@ -99,7 +99,7 @@ public class CustomGuiButtonListWrapper extends CustomGuiButtonWrapper implement
    public CustomGuiComponentWrapper fromNBT(CompoundTag nbt) {
       super.fromNBT(nbt);
       selected = nbt.getIntOr("selected", 0);
-      values = nbt.getListOrEmpty("values").stream().map(Tag::getAsString).toArray(String[]::new);
+      values = nbt.getListOrEmpty("values").stream().map(t -> t.asString().orElse("")).toArray(String[]::new);
       left.fromNBT(nbt.getCompoundOrEmpty("left"));
       right.fromNBT(nbt.getCompoundOrEmpty("right"));
       return this;

@@ -36,9 +36,9 @@ public class ItemNpcScripter extends Item implements INPCToolItem {
 
    @OnlyIn(Dist.CLIENT)
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level levelIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.scripter"));
-      list.add(Component.translatable("info.item.scripter.0"));
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.scripter"));
+      list.accept(Component.translatable("info.item.scripter.0"));
    }
 
    @Override

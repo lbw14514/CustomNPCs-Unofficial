@@ -16,7 +16,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NBTTags;
 import noppes.npcs.NoppesUtilPlayer;
@@ -263,11 +263,7 @@ public class DataInventory extends SimpleContainer implements INPCInventory, IDr
    @Override
    public void setChanged() { }
 
-   @Override
-   public void startOpen(@NotNull Player player) { }
-
-   @Override
-   public void stopOpen(@NotNull Player player) { }
+   // 26.1 Container 的 startOpen/stopOpen 参数换成 ContainerUser 且默认空实现 这里不再覆写
 
    @Override
    public int getExpMin() {
@@ -471,9 +467,8 @@ public class DataInventory extends SimpleContainer implements INPCInventory, IDr
             }
          }
       }
-      int enchant = 0;
-      if (damagesource.getEntity() instanceof Player player) { enchant = EnchantmentHelper.getMobLooting(player); }
-      if (!ForgeHooks.onLivingDrops(npc, damagesource, list, enchant, true)) {
+      // 26.1 LivingDropsEvent 去掉了抢夺等级参数 CommonHooks 只收 4 个参数
+      if (!CommonHooks.onLivingDrops(npc, damagesource, list, true)) {
          Entity e = Objects.requireNonNullElse(npc, entity);
          for (ItemEntity item : list) {
             if (item == null) { continue; }
@@ -496,7 +491,7 @@ public class DataInventory extends SimpleContainer implements INPCInventory, IDr
                   if (!player.getInventory().add(stack)) { continue; }
                   player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2f, ((player.getRandom().nextFloat() - player.getRandom().nextFloat()) * 0.7f + 1.0f) * 2.0f);
                   player.onItemPickup(e);
-                  if (stack.getCount() <= 0) { e.onRemovedFromWorld(); }
+                  if (stack.getCount() <= 0) { e.discard(); }
                } else {
                   e.setPos(iEntity.getPos().getX(), iEntity.getPos().getY() + iEntity.getMCEntity().getEyeHeight() / 2.0d, iEntity.getPos().getZ());
                   npc.level().addFreshEntity(e);

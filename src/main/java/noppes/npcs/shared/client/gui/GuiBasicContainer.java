@@ -383,7 +383,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       return null;
    }
 
-   @Override
    protected void renderBg(@Nonnull GuiGraphicsExtractor graphics, float partialTicks, int mouseX, int mouseY) {
       if (background != null) {
          org.joml.Matrix3x2fStack matrixStack = graphics.pose();
@@ -429,8 +428,12 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    @Override
    public void save() { }
 
-   @Override
    protected void renderLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {}
+
+   @Override
+   protected void extractLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+      renderLabels(graphics, mouseX, mouseY);
+   }
 
    @Override
    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
@@ -445,7 +448,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
          x = 0;
          y = 0;
       }
-      extractBackground(graphics, mouseX, mouseY, partialTicks);
       super.extractRenderState(graphics, x, y, partialTicks);
       if (title != null && !title.getString().isEmpty()) {
          GuiButtonNop.renderString(graphics, title, guiLeft + 4, guiTop + 5, guiLeft + imageWidth - 8, guiTop + 15,
@@ -464,7 +466,6 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
       else { renderTooltip(graphics, mouseX, mouseY); }
    }
 
-   @Override
    public void renderTooltip(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
       if (menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem()) {
          ItemStack itemstack = hoveredSlot.getItem();
@@ -481,6 +482,7 @@ public class GuiBasicContainer<T extends AbstractContainerMenu> extends Abstract
    @Override
    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (drawDefaultBackground) { super.extractBackground(graphics, mouseX, mouseY, partialTicks); }
+      renderBg(graphics, partialTicks, mouseX, mouseY);
       if (wrapper.subgui == null) { postDrawBackground(); }
    }
 

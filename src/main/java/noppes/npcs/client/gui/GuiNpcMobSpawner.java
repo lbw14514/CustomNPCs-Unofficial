@@ -152,7 +152,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
    @Override
    public void setGuiData(CompoundTag compound) {
       if (compound.contains("NPCData")) {
-         Optional<Entity> entityO = EntityType.create(compound.getCompoundOrEmpty("NPCData"), player.level());
+         Optional<Entity> entityO = EntityType.create(noppes.npcs.util.NbtCompat.input(compound.getCompoundOrEmpty("NPCData"), player.level().registryAccess()), player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity entity) { selectNpc = entity; }
          else { selectNpc = null; }
          return;
@@ -184,13 +184,13 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
    private @Nullable CompoundTag getCompound() {
       String sel = scroll.getSelected();
       if (sel.isEmpty()) { return null; }
-      if (showingClones == 0) { return ClientCloneController.Instance.getCloneData(player.createCommandSourceStack(), sel, activeTab); }
+      if (showingClones == 0) { return ClientCloneController.Instance.getCloneData(null, sel, activeTab); }
       // Vanilla Mobs
       if (minecraft != null && minecraft.level != null) {
          Identifier loc = EntityUtil.getAllEntities(Minecraft.getInstance().level, false).get(sel);
          EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(loc);
          if (type != null) {
-            Entity entity = type.create(minecraft.level);
+            Entity entity = type.create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             if (entity == null) { return null; }
             CompoundTag compound = new CompoundTag();
             NbtCompat.saveAsPassenger(entity, compound);
@@ -230,7 +230,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
 
    private void resetEntity() {
       if (GuiNpcMobSpawner.showingClones == 0) { // client
-         CompoundTag npcNbt = ClientCloneController.Instance.getCloneData(player.createCommandSourceStack(), scroll.getSelected(), activeTab);
+         CompoundTag npcNbt = ClientCloneController.Instance.getCloneData(null, scroll.getSelected(), activeTab);
          if (npcNbt == null) { return; }
          Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(npcNbt, player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity living) { selectNpc = living; }
@@ -238,7 +238,7 @@ public class GuiNpcMobSpawner extends GuiNPCInterface implements IGuiData, ICust
       else if (GuiNpcMobSpawner.showingClones == 1) { // mob
          for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
             try {
-               Entity e = ent.create(player.level());
+               Entity e = ent.create(player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                if (e != null && ent.getDescriptionId().equals(scroll.getSelected()) && e instanceof LivingEntity living) {
                   selectNpc = living;
                }

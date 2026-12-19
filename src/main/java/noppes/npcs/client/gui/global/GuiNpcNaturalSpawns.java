@@ -72,7 +72,7 @@ public class GuiNpcNaturalSpawns
       if (spawn.id < 0) { return; }
       // entity max size
       Entity entity = null;
-      Optional<Entity> entityO = EntityType.create(spawn.getCompound(), player.level());
+      Optional<Entity> entityO = EntityType.create(noppes.npcs.util.NbtCompat.input(spawn.getCompound(), player.level().registryAccess()), player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
       if (entityO.isPresent()) { entity = entityO.get(); }
       maxSize = 50;
       if (entity instanceof EntityNPCInterface) { maxSize = 70; }

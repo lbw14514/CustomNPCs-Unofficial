@@ -75,7 +75,7 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
       if (active && visible) {
          if (clicked(mouseX, mouseY)) {
-            if (isValidClickButton(mouseButton) && display != null) {
+            if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)) && display != null) {
                if (hoverR) {
                   displayValue++;
                   if (displayValue >= display.length) { displayValue = 0; }
@@ -90,9 +90,9 @@ public class GuiButtonBiDirectional extends GuiButtonNop {
                playDownSound(Minecraft.getInstance().getSoundManager());
                return true;
             }
-            if (isValidClickButton(mouseButton)) {
+            if (isValidClickButton(new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0))) {
                playDownSound(Minecraft.getInstance().getSoundManager());
-               onClick(mouseX, mouseY);
+               onClick(new net.minecraft.client.input.MouseButtonEvent(mouseX, mouseY, new net.minecraft.client.input.MouseButtonInfo(mouseButton, 0)), false);
             }
             return true;
          }

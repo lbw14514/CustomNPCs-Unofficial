@@ -231,8 +231,9 @@ public class GuiConfigEntries extends GuiBasic
                 w = viewWidth * 3 / 4 - 2;
                 addButton(id * 4, valueX, hE, configElement.getTextValue())
                         .setSize(w, hW);
-                add(new GuiColorButtonNop(this, id * 4 + 1, valueX + w + 2, hE + 1, (int) configElement.value)
-                        .setSize(viewWidth / 4 - 1, hW - 2));
+                GuiColorButtonNop colorButton = new GuiColorButtonNop(this, id * 4 + 1, valueX + w + 2, hE + 1, (int) configElement.value);
+                colorButton.setSize(viewWidth / 4 - 1, hW - 2);
+                add(colorButton);
                 if (configElement.defaultValue != null) {
                     hover.append("<br>")
                             .append(Component.translatable("fml.configgui.tooltip.default",
@@ -342,7 +343,6 @@ public class GuiConfigEntries extends GuiBasic
     @Override
     public GuiConfigEntries setCustomFont(ClientProxy.FontContainer font) { return this; }
 
-    @Override
     public GuiConfigEntries withSize(int widthIn, int heightIn) {
       setSize(widthIn, heightIn);
       return this;
@@ -360,12 +360,11 @@ public class GuiConfigEntries extends GuiBasic
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         LegacyRenderCompat.noop();
         LegacyRenderCompat.noop();
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.enableScissor(guiLeft, guiTop, guiRight, guiBottom);
         // background
-        graphics.fillGradient(RenderTypes.guiOverlay(), guiLeft, guiTop, guiRight, guiTop + 4, 0xFF000000, 0x60000000, 0);
-        graphics.fill(RenderTypes.guiOverlay(), guiLeft, guiTop + 4, guiRight, guiBottom - 4, 0x60000000);
-        graphics.fillGradient(RenderTypes.guiOverlay(), guiLeft, guiBottom - 4, guiRight, guiBottom, 0x60000000, 0xFF000000, 0);
+        graphics.fillGradient(guiLeft, guiTop, guiRight, guiTop + 4, 0xFF000000, 0x60000000);
+        graphics.fill(guiLeft, guiTop + 4, guiRight, guiBottom - 4, 0x60000000);
+        graphics.fillGradient(guiLeft, guiBottom - 4, guiRight, guiBottom, 0x60000000, 0xFF000000);
         // gui elements
         for (GuiLabel label : wrapper.getComponents(GuiLabel.class)) {
             label.setIsVisible(label.getY() + label.getHeight() <= guiBottom && label.getY() >= guiTop)
@@ -380,7 +379,6 @@ public class GuiConfigEntries extends GuiBasic
                     .extractRenderState(graphics, mouseX, mouseY, partialTicks);
         }
         // draw scrolling
-        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         if (scrollHeight < height - 2) {
             double x = mouseX - guiLeft;
             double y = mouseY - guiTop;

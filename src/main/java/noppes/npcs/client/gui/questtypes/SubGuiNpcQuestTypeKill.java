@@ -140,7 +140,7 @@ public class SubGuiNpcQuestTypeKill
                hover.add(Component.literal(line.substring(7, line.indexOf(".", 7))));
             }
             list.add(entry.getKey());
-            dataEntities.put(entry.getKey(), entry.getValue().create(minecraft.level));
+            dataEntities.put(entry.getKey(), entry.getValue().create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND));
             hts.put(i++, hover);
          }
       }
@@ -155,7 +155,7 @@ public class SubGuiNpcQuestTypeKill
       if (!task.getTargetName().isEmpty() && !task.entityClass.isEmpty() && !scroll.hasSelected() && minecraft.level != null) {
          for (Map.Entry<Component, EntityType<? extends Entity>> entry : types.entrySet()) {
             try {
-               Entity e = entry.getValue().create(minecraft.level);
+               Entity e = entry.getValue().create(minecraft.level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                if (e != null && e.getClass().getSimpleName().equals(task.entityClass)) {
                   scroll.setSelected(entry.getKey());
                   break;

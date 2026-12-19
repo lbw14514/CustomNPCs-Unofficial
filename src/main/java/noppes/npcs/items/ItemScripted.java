@@ -49,31 +49,9 @@ public class ItemScripted extends Item implements INPCToolItem {
       return iStack instanceof ItemScriptedWrapper ? iStack.getMaxStackSize() : super.getMaxStackSize(stack);
    }
 
-   public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
-      return true;
-   }
+   @Override
+   public void hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {}
 
-   public boolean shouldOverrideMultiplayerNbt() {
-      return true;
-   }
-
-   public CompoundTag getShareTag(ItemStack stack) {
-      IItemStack iStack = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(stack);
-      CompoundTag generalTag = super.getShareTag(stack);
-      if (iStack instanceof ItemScriptedWrapper) {
-         return generalTag != null ? generalTag.merge(((ItemScriptedWrapper)iStack).getMCNbt()) : ((ItemScriptedWrapper)iStack).getMCNbt();
-      }
-      return generalTag;
-   }
-
-   public void readShareTag(ItemStack stack, @Nullable CompoundTag nbt) {
-      if (nbt != null) {
-         super.readShareTag(stack, nbt);
-         IItemStack iStack = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(stack);
-         if (iStack instanceof ItemScriptedWrapper) {
-            ((ItemScriptedWrapper)iStack).setMCNbt(nbt);
-         }
-      }
-   }
+   // 26.1 物品同步改走 DataComponents.CUSTOM_DATA 旧 getShareTag/readShareTag/shouldOverrideMultiplayerNbt 已移除 无需再手写共享 NBT
 
 }

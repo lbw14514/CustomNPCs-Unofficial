@@ -320,16 +320,17 @@ public class GuiTextArea
    public boolean charTyped(char c, int i) {
       if (activeArea != this) { return false; }
       if (!isEnabled()) { return false; }
-      if (SharedConstants.isAllowedChatCharacter(c)) { addText(Character.toString(c)); }
+      if (net.minecraft.util.StringUtil.isAllowedChatCharacter(c)) { addText(Character.toString(c)); }
       return true;
    }
    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
       if (!visible || !enabled || activeArea != this || !isFocused()) { return false; }
+      net.minecraft.client.input.KeyEvent event = new net.minecraft.client.input.KeyEvent(keyCode, scanCode, modifiers);
       if (activeArea == this && GuiBasic.isEscKey(keyCode)) {
          unfocus();
          return true;
       }
-      if (Screen.isSelectAll(keyCode)) {
+      if (event.isSelectAll()) {
          int n = 0;
          cursorPosition = n;
          startSelection = n;
@@ -369,7 +370,7 @@ public class GuiTextArea
          return true;
       } // down arrow
       String select;
-      if (Screen.isCut(keyCode)) {
+      if (event.isCut()) {
          if (startSelection != endSelection) {
             NoppesStringUtils.setClipboardContents(text.substring(startSelection, endSelection));
             if (enabled) {
@@ -380,7 +381,7 @@ public class GuiTextArea
          }
          return true;
       } // cut
-      if (Screen.isCopy(keyCode)) {
+      if (event.isCopy()) {
          if (startSelection != endSelection) {
             NoppesStringUtils.setClipboardContents(text.substring(startSelection, endSelection));
          }
@@ -406,7 +407,7 @@ public class GuiTextArea
          endSelection = startSelection;
          return true;
       } // backspace
-      if (Screen.isPaste(keyCode)) {
+      if (event.isPaste()) {
          addText(NoppesStringUtils.getClipboardContents());
          return true;
       } // parse
@@ -635,16 +636,14 @@ public class GuiTextArea
       return this;
    }
 
-   @Override
    public GuiTextArea withSize(int widthIn, int heightIn) {
       setSize(widthIn, heightIn);
       return this;
    }
 
-   public GuiTextArea setSize(int widthIn, int heightIn) {
+   public void setSize(int widthIn, int heightIn) {
       width = widthIn;
       height = heightIn;
-      return this;
    }
 
    @Override

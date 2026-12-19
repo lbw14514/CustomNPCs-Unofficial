@@ -61,7 +61,7 @@ public class ContainerNPCInv extends AbstractContainerMenu {
                armSlot.set(inSlot);
                slot.set(armorStack);
             }
-            else if (inSlot.getItem() instanceof SwordItem || inSlot.getItem() instanceof BowItem) {
+            else if (inSlot.is(net.minecraft.tags.ItemTags.SWORDS) || inSlot.getItem() instanceof BowItem) {
                Slot wpnSlot = slots.get(4);
                ItemStack wpnStack = wpnSlot.getItem().copy();
                wpnSlot.set(inSlot);

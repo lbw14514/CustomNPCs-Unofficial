@@ -445,8 +445,8 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    }
 
    @Override
-   public boolean keyReleased(int p_94715_, int p_94716_, int p_94717_) {
-      return super.keyReleased(p_94715_, p_94716_, p_94717_);
+   public boolean keyReleased(net.minecraft.client.input.KeyEvent event) {
+      return super.keyReleased(event);
    }
    public boolean charTyped(char c, int keyId) {
       if (hasSearch) {
@@ -843,7 +843,7 @@ public class GuiCustomScrollNop extends Screen implements IComponentGui {
    public GuiComponentType getElementType() { return GuiComponentType.SCROLL; }
 
    @Override
-   public void tick() { textField.tick(); }
+   public void tick() { }
 
    public GuiCustomScrollNop setPos(int xIn, int yIn) {
       x = xIn;

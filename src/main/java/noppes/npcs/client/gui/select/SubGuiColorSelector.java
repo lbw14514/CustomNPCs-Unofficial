@@ -189,7 +189,7 @@ public class SubGuiColorSelector
       color = colorIn;
       if (hasAlpha) { color = (int) (alpha * 255.0f) << 24 | color & 0x00FFFFFF; }
       textfield.setValue(getColor());
-      if (callback != null) { callback.setColor(color); }
+      if (callback != null) { callback.color(color); }
    }
 
    public interface ColorCallback {

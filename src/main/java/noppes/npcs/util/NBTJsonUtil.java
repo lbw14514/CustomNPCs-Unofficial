@@ -25,7 +25,6 @@ import net.minecraft.nbt.LongTag;
 import net.minecraft.nbt.ShortTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import noppes.npcs.mixin.nbt.IListTagMixin;
 
 public class NBTJsonUtil {
 
@@ -125,7 +124,7 @@ public class NBTJsonUtil {
                byte[] arr = new byte[list.size()];
 
                for(i = 0; !list.isEmpty(); ++i) {
-                  arr[i] = ((ByteTag)list.remove(0)).getAsByte();
+                  arr[i] = ((ByteTag)list.remove(0)).byteValue();
                }
 
                return new ByteArrayTag(arr);
@@ -135,7 +134,7 @@ public class NBTJsonUtil {
                long[] arr = new long[list.size()];
 
                for(i = 0; !list.isEmpty(); ++i) {
-                  arr[i] = ((LongTag)list.remove(0)).getAsByte();
+                  arr[i] = ((LongTag)list.remove(0)).longValue();
                }
 
                return new LongArrayTag(arr);
@@ -191,7 +190,7 @@ public class NBTJsonUtil {
          list.add(new JsonLine(name + "["));
          ListTag tags = (ListTag)base;
          line = null;
-         List<Tag> data = ((IListTagMixin) tags).getList();
+         List<Tag> data = tags;
 
          Tag b;
          for(Iterator<Tag> var6 = data.iterator(); var6.hasNext(); line = ReadTag("", b, list)) {
@@ -223,7 +222,7 @@ public class NBTJsonUtil {
       } else if (base.getId() == 11) {
          list.add(new JsonLine(name + base.toString().replaceFirst(",]", "]")));
       } else if (base.getId() == 8) {
-         list.add(new JsonLine(name + quoteAndEscape(base.getAsString())));
+         list.add(new JsonLine(name + quoteAndEscape(((StringTag) base).value())));
       } else {
          list.add(new JsonLine(name + base));
       }
@@ -298,7 +297,7 @@ public class NBTJsonUtil {
       } else if (tag instanceof ListTag) {
          return convertList((ListTag) tag);
       } else if (tag instanceof StringTag) {
-         return new JsonPrimitive(tag.getAsString());
+         return new JsonPrimitive(((StringTag) tag).value());
       } else if (tag instanceof ByteTag) {
          return new JsonPrimitive(((ByteTag) tag).byteValue());
       } else if (tag instanceof ShortTag) {

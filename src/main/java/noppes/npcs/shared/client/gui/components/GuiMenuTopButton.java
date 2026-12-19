@@ -133,7 +133,6 @@ public class GuiMenuTopButton extends GuiButtonNop {
       return bo;
    }
 
-   @Override
    public void onClick(double x, double y) { listener.buttonEvent(this); }
 
    // New from Unofficial (BetaZavr)

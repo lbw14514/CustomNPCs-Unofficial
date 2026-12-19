@@ -46,7 +46,7 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
                  resetToSelected = true;
                  npc.reset();
                  init();
-              }).setSize(120, 20));
+               }).withSize(120, 20));
       if (scroll == null) {
          List<Component> list = new ArrayList<>();
          LinkedHashMap<Integer, List<Component>> hts = new LinkedHashMap<>();
@@ -107,10 +107,14 @@ public class GuiCreationEntities extends GuiCreationScreenInterface implements I
       }
       Entity entity = playerdata.getEntity(npc);
       if (entity != null) {
-         EntityRenderer<? super Entity> render = minecraft.getEntityRenderDispatcher().getRenderer(entity);
+         EntityRenderer<? super Entity, ?> render = minecraft.getEntityRenderDispatcher().getRenderer(entity);
          try {
-            if (render instanceof LivingEntityRenderer && !render.getTextureLocation(entity).toString().equals("minecraft:missingno")) {
-               npc.display.setSkinTexture(render.getTextureLocation(entity).toString());
+            // 26.1 纹理由渲染状态决定，先抽取状态再取纹理
+            if (render instanceof LivingEntityRenderer living && entity instanceof net.minecraft.world.entity.LivingEntity livingEntity) {
+               net.minecraft.resources.Identifier texture = living.getTextureLocation(living.createRenderState(livingEntity, 1.0F));
+               if (!texture.toString().equals("minecraft:missingno")) {
+                  npc.display.setSkinTexture(texture.toString());
+               }
             }
          }
          catch (Exception e) { npc.display.setSkinTexture(CustomNpcs.MODID + ":textures/entity/humanmale/steve.png"); }

@@ -1,11 +1,13 @@
 package noppes.npcs.blocks;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -34,9 +36,22 @@ public class BlockCarpentryBench extends BlockInterface {
    }
 
    @Override
+   protected MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() { return MapCodec.unit(this); }
+
+   @Override
    @SuppressWarnings("deprecation")
-   public @NotNull InteractionResult use(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player playerIn,
-                                         @NotNull InteractionHand hand, @NotNull BlockHitResult ray) {
+   public @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player playerIn, @NotNull BlockHitResult ray) {
+      return openBench(level, pos, playerIn);
+   }
+
+   @Override
+   @SuppressWarnings("deprecation")
+   public @NotNull InteractionResult useItemOn(@NotNull ItemStack itemStack, @NotNull BlockState state, Level level, @NotNull BlockPos pos,
+                                               @NotNull Player playerIn, @NotNull InteractionHand hand, @NotNull BlockHitResult ray) {
+      return openBench(level, pos, playerIn);
+   }
+
+   private @NotNull InteractionResult openBench(Level level, @NotNull BlockPos pos, @NotNull Player playerIn) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
          NoppesUtilServer.openContainerGui(player, EnumGuiType.PlayerAnvil, (buffer) -> buffer.writeBlockPos(pos));
       }
@@ -46,13 +61,13 @@ public class BlockCarpentryBench extends BlockInterface {
 
    @Override
    @SuppressWarnings("deprecation")
-   public @NotNull VoxelShape getOcclusionShape(@NotNull BlockState state, @NotNull BlockGetter getter, @NotNull BlockPos pos) {
+   public @NotNull VoxelShape getOcclusionShape(@NotNull BlockState state) {
       return Shapes.empty();
    }
 
    @Override
    @SuppressWarnings("deprecation")
-   public boolean isPathfindable(@NotNull BlockState state, @NotNull BlockGetter getter, @NotNull BlockPos pos, @NotNull PathComputationType pathType) {
+   public boolean isPathfindable(@NotNull BlockState state, @NotNull PathComputationType pathType) {
       return false;
    }
 

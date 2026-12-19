@@ -370,7 +370,7 @@ public class SubGuiDropEdit extends GuiContainerNPCInterface<ContainerNPCDropSet
             else { attribute.load(gui.attribute.getNBT()); }
         }
         else if (subgui instanceof SubGuiDropValueNbt gui) {
-            if (gui.tag.getPath().isEmpty() || gui.tag.stream().length == 0) { drop.removeDropNbt(tag); }
+            if (gui.tag.getPath().isEmpty() || gui.tag.getValues().length == 0) { drop.removeDropNbt(tag); }
             else { tag.load(gui.tag.getNBT()); }
         }
         init();

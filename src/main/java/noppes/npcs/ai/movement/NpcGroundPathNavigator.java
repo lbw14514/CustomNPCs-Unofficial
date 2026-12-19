@@ -125,7 +125,7 @@ public class NpcGroundPathNavigator extends GroundPathNavigation {
          blockpos = var12.next();
          d0 = (double)blockpos.getX() + 0.5D - p_179692_7_.x;
          d1 = (double)blockpos.getZ() + 0.5D - p_179692_7_.z;
-      } while(!(d0 * p_179692_8_ + d1 * p_179692_10_ >= 0.0D) || this.level.getBlockState(blockpos).isPathfindable(this.level, blockpos, PathComputationType.LAND));
+      } while(!(d0 * p_179692_8_ + d1 * p_179692_10_ >= 0.0D) || this.level.getBlockState(blockpos).isPathfindable(PathComputationType.LAND));
 
       return false;
    }
@@ -150,7 +150,8 @@ public class NpcGroundPathNavigator extends GroundPathNavigation {
                   if (f < 0.0F || f >= 8.0F) {
                      return false;
                   }
-                  if (pathNodeType == PathType.DAMAGE_FIRE || pathNodeType == PathType.DANGER_FIRE || pathNodeType == PathType.DAMAGE_OTHER) {
+                  // 26.1 路径危险类型改名 DAMAGE_FIRE→FIRE DANGER_FIRE→FIRE_IN_NEIGHBOR DAMAGE_OTHER→DAMAGING
+                  if (pathNodeType == PathType.FIRE || pathNodeType == PathType.FIRE_IN_NEIGHBOR || pathNodeType == PathType.DAMAGING) {
                      return false;
                   }
                }

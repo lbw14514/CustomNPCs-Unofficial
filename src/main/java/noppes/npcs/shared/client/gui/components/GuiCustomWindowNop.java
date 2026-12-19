@@ -126,15 +126,15 @@ public class GuiCustomWindowNop extends GuiBasic
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (drawDefaultBackground) {
-            PoseStack matrixStack = graphics.pose();
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft, guiTop, -1.0f);
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
+            matrixStack.translate(guiLeft, guiTop);
             int right = imageWidth;
             int bottom = imageHeight;
             if (customFont != null) {
                 right *= 2;
-                    matrixStack.pushPose();
-                    matrixStack.scale(0.5f * bgScale, 0.5f * bgScale, 0.5f * bgScale);
+                    matrixStack.pushMatrix();
+                    matrixStack.scale(0.5f * bgScale, 0.5f * bgScale);
                     graphics.fill(0, 0, right, bottom, YDEController.backColor);
                     int color = (isHovered ? YDEController.hoverLineColor : YDEController.componentLineColor) & 0xFFFFFF | 0xC0000000;
                     graphics.horizontalLine(1, right - 2, 1, color);
@@ -142,11 +142,11 @@ public class GuiCustomWindowNop extends GuiBasic
                     graphics.verticalLine(right - 2, 1, bottom - 2, color);
                     graphics.horizontalLine(1, right - 2, bottom - 2, color);
                     if (title != null && !title.getString().isEmpty()) {
-                        matrixStack.translate(3.0f, 3.0f, 0.0f);
+                        matrixStack.translate(3.0f, 3.0f);
                         drawTopRect(graphics, right - 1);
                     }
-                    matrixStack.popPose();
-                matrixStack.popPose();
+                    matrixStack.popMatrix();
+                matrixStack.popMatrix();
 
                 if (title != null && !title.getString().isEmpty()) {
                     GuiButtonNop.renderString(graphics, title, guiLeft + 3, guiTop + 1,
@@ -155,7 +155,7 @@ public class GuiCustomWindowNop extends GuiBasic
                 }
             }
             else {
-                matrixStack.scale(bgScale, bgScale, bgScale);
+                matrixStack.scale(bgScale, bgScale);
                 if (background != null) {
                     if (widthTexture != 0 && heightTexture != 0) {
                         int maxRow = ValueUtil.correctInt((int) Math.ceil((float) imageHeight / (float) (heightTexture - 2 * borderTexture)), 2, 10);
@@ -182,9 +182,9 @@ public class GuiCustomWindowNop extends GuiBasic
                     }
                     else { graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(0), (float)(0), imageWidth, imageHeight, 256, 256); }
                 }
-                matrixStack.translate(3.0f, 3.0f, 0.0f);
+                matrixStack.translate(3.0f, 3.0f);
                 drawTopRect(graphics, right - 3);
-                matrixStack.popPose();
+                matrixStack.popMatrix();
                 if (title != null && !title.getString().isEmpty()) {
                     GuiButtonNop.renderString(graphics, title, guiLeft + 4, guiTop + 2,
                             guiLeft + imageWidth - 20, guiTop + 11,
@@ -465,16 +465,8 @@ public class GuiCustomWindowNop extends GuiBasic
     public boolean isHovered() { return visible && isHovered; }
 
     public void drawTopRect(GuiGraphicsExtractor graphics, int width) {
-        float r = (colorLine >> 16) / 255.0f;
-        float g = (colorLine >> 8) / 255.0f;
-        float b = (colorLine & 0xFF) / 255.0f;
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-        Matrix4f matrix = graphics.pose().last().pose();
-        consumer.addVertex(matrix, 0.0f, 0.0f, 0.0f).setColor(r, g, b, 1.0f);
-        consumer.addVertex(matrix, 0.0f, 8.0f, 0.0f).setColor(r, g, b, 1.0f);
-        consumer.addVertex(matrix, width - 6.0f, 8.0f, 0.0f).setColor(r, g, b, 0.5f);
-        consumer.addVertex(matrix, width - 6.0f, 0.0f, 0.0f).setColor(r, g, b, 0.5f);
-        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
+        // 26.1 移除 lines 立即提交，改用 2D 渐变占位；原曲面斜边略去
+        graphics.fillGradient(0, 0, width - 6, 8, 0xFF000000 | colorLine, 0x80000000 | colorLine);
     }
 
     public void setPoint(IComponentGui component) { point = component; }

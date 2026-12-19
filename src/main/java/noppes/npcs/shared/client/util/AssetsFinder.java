@@ -2,7 +2,7 @@ package noppes.npcs.shared.client.util;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.ResourceLocationException;
+import net.minecraft.IdentifierException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -20,7 +20,7 @@ public class AssetsFinder {
                      resources.add(r);
                   }
                });
-            } catch (ResourceLocationException var7) {
+            } catch (IdentifierException var7) {
                LogWriter.except(var7);
             }
          }

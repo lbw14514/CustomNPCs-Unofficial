@@ -173,7 +173,7 @@ public class GuiNpcManageDialogs extends GuiNPCInterface2 implements ICustomScro
               .setIsEnabled(copyDialog != null)
               .setHoverTexts("manager.hover.dialog.paste." + (copyDialog != null), (copyDialog != null ? copyDialog.getKey() : ""));
       GuiButtonNop checkBox = addCheckBox(14, x, y + 17, "gui.name", "ID", sortByName)
-              .setSize(64, 15);
+              .withSize(64, 15);
       checkBox.setHoverTexts(Component.translatable("hover.sort",
               Component.translatable("dialog.dialogs").getString(),
               checkBox.getMessage().getString()));

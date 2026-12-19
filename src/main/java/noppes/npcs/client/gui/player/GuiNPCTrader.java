@@ -365,7 +365,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
    }
 
    @Override
-   protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       if (marcet == null) { onClose(); return; }
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
@@ -878,7 +878,7 @@ public class GuiNPCTrader extends GuiContainerNPCInterface<ContainerNPCTrader>
       }
 
 @Override
- protected void extractContents(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+ public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          if (!visible) { return; }
          LegacyRenderCompat.noop();
          GuiNPCTrader parent = (GuiNPCTrader) listener;

@@ -43,9 +43,9 @@ public class ItemTeleporter extends Item implements INPCToolItem {
 
    @OnlyIn(Dist.CLIENT)
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level levelIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.teleporter"));
-      list.add(Component.translatable("info.item.teleporter.0"));
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.teleporter"));
+      list.accept(Component.translatable("info.item.teleporter.0"));
    }
 
    @Override
@@ -63,7 +63,7 @@ public class ItemTeleporter extends Item implements INPCToolItem {
    }
 
    @Override
-   public boolean onEntitySwing(ItemStack stack, LivingEntity livingEntity) {
+   public boolean onEntitySwing(ItemStack stack, LivingEntity livingEntity, InteractionHand hand) {
       if (livingEntity instanceof ServerPlayer player) {
          if ((CustomNpcs.OpsOnly && !CommonUtil.isOp(player)) ||
                  !CustomNpcsPermissions.hasPermission(player, CustomNpcsPermissions.TOOL_TELEPORTER)) {
@@ -87,7 +87,7 @@ public class ItemTeleporter extends Item implements INPCToolItem {
          float f9 = 1.0F;
          List<Entity> list = player.level().getEntities(player, player.getBoundingBox().inflate(vec32.x * d0, vec32.y * d0, vec32.z * d0).inflate(f9, f9, f9));
          for (Entity entity : list) {
-            if (entity.canBeCollidedWith()) {
+            if (entity.canBeCollidedWith(player)) {
                float f10 = entity.getPickRadius();
                AABB axisAlignedBB = entity.getBoundingBox().inflate(f10, f10, f10);
                if (axisAlignedBB.contains(vector3d)) { flag = true; }

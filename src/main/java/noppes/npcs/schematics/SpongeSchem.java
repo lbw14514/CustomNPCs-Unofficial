@@ -340,7 +340,7 @@ public class SpongeSchem implements ISchematic {
       BlockPos p = schMap.get(0); // offset
       BlockPos m = schMap.get(1); // min
       BlockPos n = schMap.get(2); // max
-      AABB bb = new AABB(m, n);
+      AABB bb = new AABB(m.getX(), m.getY(), m.getZ(), n.getX(), n.getY(), n.getZ());
       short height = (short) (Math.abs(bb.maxY - bb.minY) + 1);
       short width = (short) (Math.abs(bb.maxX - bb.minX) + 1);
       short length = (short) (Math.abs(bb.maxZ - bb.minZ) + 1);
@@ -431,7 +431,7 @@ public class SpongeSchem implements ISchematic {
                  new AABB(bb.minX - 0.25d, bb.minY - 0.25d, bb.minZ - 0.25d,
                          bb.maxX + 0.25d, bb.maxY + 0.25d, bb.maxZ + 0.25d),
                  (entity) -> !(entity instanceof Projectile || entity instanceof Arrow || entity instanceof Player))) {
-            CompoundTag nbtEntity = e.serializeNBT();
+            CompoundTag nbtEntity = noppes.npcs.util.NbtCompat.saveEntity(e);
             if (!nbtEntity.contains("UUID")) { nbtEntity.putString("UUID", e.getStringUUID()); }
             ListTag posList = new ListTag();
             double[] d = new double[] { e.getX() - p.getX() - 1.0d, e.getY() - p.getY(), e.getZ() - p.getZ() - 1.0d };

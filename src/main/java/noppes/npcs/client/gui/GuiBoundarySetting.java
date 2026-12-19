@@ -228,30 +228,15 @@ public class GuiBoundarySetting extends GuiNPCInterface
     }
 
     public static void drawLine(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int color, float wLine) {
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop(wLine);
-
-        float red = (float) (color >> 16 & 255) / 255.0F;
-        float green = (float) (color >> 8 & 255) / 255.0F;
-        float blue = (float) (color & 255) / 255.0F;
-        float alpha = (float) (color >> 24 & 255) / 255.0F;
-
-        Matrix4f matrix4f = graphics.pose().last().pose();
-        Matrix3f matrix3f = graphics.pose().last().normal();
-        VertexConsumer vertices = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-
-        vertices.addVertex(matrix4f, left, top, 0.0f)
-                .setColor(red, green, blue, alpha)
-                .setNormal(1.0F, 1.0F, 0.0F)
-                ;
-        vertices.addVertex(matrix4f, right, bottom, 0.0f)
-                .setColor(red, green, blue, alpha)
-                .setNormal(-1.0F, -1.0F, 0.0F)
-                ;
-
-        LegacyRenderCompat.noop();
+        // 26.1 没有立即渲染的线段管线，用 2D 小方块沿线段采样代替
+        int steps = Math.max(1, (int) Math.ceil(Math.max(Math.abs(right - left), Math.abs(bottom - top))));
+        int size = Math.max(1, Math.round(wLine));
+        for (int i = 0; i <= steps; i++) {
+            float t = (float) i / (float) steps;
+            int px = Math.round(left + (right - left) * t);
+            int py = Math.round(top + (bottom - top) * t);
+            graphics.fill(px - size / 2, py - size / 2, px - size / 2 + size, py - size / 2 + size, color);
+        }
     }
 
     private void drawRegion(GuiGraphicsExtractor graphics, int work, float mu, float mv, float su, float sv, float sy) {
@@ -288,15 +273,15 @@ public class GuiBoundarySetting extends GuiNPCInterface
         if (isMouseHover(mouseX, mouseY, wu, wv, side - 2, side)) { ht = "region.hover.work.0"; }
         else if (isMouseHover(mouseX, mouseY, wu + side - 2, wv, 12, side)) { ht = "region.hover.work.1"; }
 
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(wu, wv, 0.5f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate((float) wu, (float) wv);
         int color = new Color(0xA0000000).getRGB();
         graphics.fill(0, 0, side + 12, side, color); // Main Place
         graphics.fill(6, 6, side - 6, side - 6, color); // Work Place
         graphics.fill(side - 2, 6, side + 9, side - 6, color); // Height place
-        matrixStack.translate(6, 6, 0.0d);
-        if (region == null) { matrixStack.popPose(); return; }
+        matrixStack.translate(6.0f, 6.0f);
+        if (region == null) { matrixStack.popMatrix(); return; }
         float mu = region.getMinX();
         float mv = region.getMinZ();
         float nu = region.getMaxX();
@@ -372,7 +357,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
         graphics.fill(hx - d - 1, hz - d - 1, hx + d + 1, hz + d + 1, color); // XZ
         int hy = (int) (player.blockPosition().getY() * sy);
         graphics.fill(side - 6, side - hy - 13, side - 4, side - hy - 11, new Color(0xFFFFFFFF).getRGB()); // Y
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         if (!CustomNpcs.ShowDescriptions) { return; }
         if (!ht.isEmpty()) { drawHoverText(ht); }
     }
@@ -393,7 +378,7 @@ public class GuiBoundarySetting extends GuiNPCInterface
             region = null;
             point = null;
         }
-        if (region != null && point != null && !region.contains(point.x)) {
+        if (region != null && point != null && !region.contains(point.x, point.y)) {
             point = null;
             if (!region.points.isEmpty()) { point = region.points.get(0); }
         }

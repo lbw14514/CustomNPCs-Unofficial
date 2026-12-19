@@ -3,6 +3,7 @@ package noppes.npcs.items;
 import noppes.npcs.util.StackNbt;
 
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -32,7 +33,7 @@ public class ItemSoulstoneFilled extends Item {
 
    @Override
    @OnlyIn(Dist.CLIENT)
-   public void appendHoverText(@Nonnull ItemStack stack, Level level, @Nonnull List<Component> list, @Nonnull TooltipFlag flag) {
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flag) {
       CompoundTag compound = StackNbt.getTag(stack);
       if (compound != null && compound.contains("Entity")) {
          MutableComponent name = Component.translatable(compound.getStringOr("Name", ""));
@@ -53,15 +54,15 @@ public class ItemSoulstoneFilled extends Item {
                        .append(Component.literal(")").withStyle(ChatFormatting.DARK_GRAY));
             }
          }
-         list.add(name);
+         list.accept(name);
          if (StackNbt.getTag(stack).contains("ExtraText")) {
             MutableComponent text = Component.literal("");
             String[] split = compound.getStringOr("ExtraText", "").split(",");
             for (String s : split) { text.append(Component.translatable(s)); }
-            list.add(text);
+            list.accept(text);
          }
       }
-      else { list.add(Component.literal(ChatFormatting.RED + "Error")); }
+      else { list.accept(Component.literal(ChatFormatting.RED + "Error")); }
    }
 
    @Override

@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.*;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
@@ -87,15 +88,14 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
       matrixStack.pushMatrix();
       LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
       LegacyRenderCompat.noop(0, texture);
-      Matrix4f m = matrixStack.last().pose();
-      if (textureMaxX > 0 && textureMaxY > 0) { graphics.blit(texture, x, y, (float)textureX, (float)textureY, width, height, textureMaxX, textureMaxY); }
-      else if (!hasRepeatingTexture) { draw(m, (float) x, (float) y, (float) textureX, (float) textureY, (float) width, (float) height); }
+      if (textureMaxX > 0 && textureMaxY > 0) { graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float) textureX, (float) textureY, width, height, textureMaxX, textureMaxY); }
+      else if (!hasRepeatingTexture) { draw(graphics, (float) x, (float) y, (float) textureX, (float) textureY, (float) width, (float) height); }
       else {
          if (texRepBorderSize > 0) {
-            draw(m, (float)x, (float)y, (float)textureX, (float)textureY, (float)texRepBorderSize, (float)texRepBorderSize);
-            draw(m, (float)(x + width - texRepBorderSize), (float)y, (float)(textureX + texRepWidth - texRepBorderSize), (float)textureY, (float)texRepBorderSize, (float)texRepBorderSize);
-            draw(m, (float)x, (float)(y + height - texRepBorderSize), (float)textureX, (float)(textureY + texRepHeight - texRepBorderSize), (float)texRepBorderSize, (float)texRepBorderSize);
-            draw(m, (float)(x + width - texRepBorderSize), (float)(y + height - texRepBorderSize), (float)(textureX + texRepWidth - texRepBorderSize), (float)(textureY + texRepHeight - texRepBorderSize), (float)texRepBorderSize, (float)texRepBorderSize);
+            draw(graphics, (float)x, (float)y, (float)textureX, (float)textureY, (float)texRepBorderSize, (float)texRepBorderSize);
+            draw(graphics, (float)(x + width - texRepBorderSize), (float)y, (float)(textureX + texRepWidth - texRepBorderSize), (float)textureY, (float)texRepBorderSize, (float)texRepBorderSize);
+            draw(graphics, (float)x, (float)(y + height - texRepBorderSize), (float)textureX, (float)(textureY + texRepHeight - texRepBorderSize), (float)texRepBorderSize, (float)texRepBorderSize);
+            draw(graphics, (float)(x + width - texRepBorderSize), (float)(y + height - texRepBorderSize), (float)(textureX + texRepWidth - texRepBorderSize), (float)(textureY + texRepHeight - texRepBorderSize), (float)texRepBorderSize, (float)texRepBorderSize);
          }
          float w = (float)width - (float)texRepBorderSize * 2.0F;
          float h = (float)height - (float)texRepBorderSize * 2.0F;
@@ -105,14 +105,14 @@ public class CustomGuiTexturedRect extends GuiLabel implements IComponentCustomG
          float my = h / th;
          for(int i = 0; (float)i < my; ++i) {
             float dh = th * Math.min(1.0F, my - (float)i);
-            draw(m, (float)x, (float)(y + texRepBorderSize) + th * (float)i, (float)textureX, (float)(textureY + texRepBorderSize), (float)texRepBorderSize, dh);
-            draw(m, (float)(x + width - texRepBorderSize), (float)(y + texRepBorderSize) + th * (float)i, (float)(textureX + texRepWidth - texRepBorderSize), (float)(textureY + texRepBorderSize), (float)texRepBorderSize, dh);
+            draw(graphics, (float)x, (float)(y + texRepBorderSize) + th * (float)i, (float)textureX, (float)(textureY + texRepBorderSize), (float)texRepBorderSize, dh);
+            draw(graphics, (float)(x + width - texRepBorderSize), (float)(y + texRepBorderSize) + th * (float)i, (float)(textureX + texRepWidth - texRepBorderSize), (float)(textureY + texRepBorderSize), (float)texRepBorderSize, dh);
 
             for(int j = 0; (float)j < mx; ++j) {
                float dw = tw * Math.min(1.0F, mx - (float)j);
-               draw(m, (float)(x + texRepBorderSize) + tw * (float)j, (float)y, (float)(textureX + texRepBorderSize), (float)textureY, dw, (float)texRepBorderSize);
-               draw(m, (float)(x + texRepBorderSize) + tw * (float)j, (float)(y + height - texRepBorderSize), (float)(textureX + texRepBorderSize), (float)(textureY + texRepHeight - texRepBorderSize), dw, (float)texRepBorderSize);
-               draw(m, (float)(x + texRepBorderSize) + tw * (float)j, (float)(y + texRepBorderSize) + th * (float)i, (float)(textureX + texRepBorderSize), (float)(textureY + texRepBorderSize), dw, dh);
+               draw(graphics, (float)(x + texRepBorderSize) + tw * (float)j, (float)y, (float)(textureX + texRepBorderSize), (float)textureY, dw, (float)texRepBorderSize);
+               draw(graphics, (float)(x + texRepBorderSize) + tw * (float)j, (float)(y + height - texRepBorderSize), (float)(textureX + texRepBorderSize), (float)(textureY + texRepHeight - texRepBorderSize), dw, (float)texRepBorderSize);
+               draw(graphics, (float)(x + texRepBorderSize) + tw * (float)j, (float)(y + texRepBorderSize) + th * (float)i, (float)(textureX + texRepBorderSize), (float)(textureY + texRepBorderSize), dw, dh);
             }
          }
       }
@@ -124,16 +124,10 @@ if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener !=
       }
 }
 
-   private void draw(Matrix4f m, float x, float y, float texX, float texY, float width, float height) {
-      BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
-      bufferbuilder.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-      float z = id * 0.01F;
-      float f0 = 1.0f / 256.0f;
-      bufferbuilder.addVertex(m, x, y + height * component.getScale(), z).setUv(texX * f0, (texY + height) * f0);
-      bufferbuilder.addVertex(m, x + width * component.getScale(), y + height * component.getScale(), z).setUv((texX + width) * f0, (texY + height) * f0);
-      bufferbuilder.addVertex(m, x + width * component.getScale(), y, z).setUv((texX + width) * f0, texY * f0);
-      bufferbuilder.addVertex(m, x, y, z).setUv(texX * f0, texY * f0);
-      BufferUploader.drawWithShader(bufferbuilder.end());
+   private void draw(GuiGraphicsExtractor graphics, float x, float y, float texX, float texY, float width, float height) {
+      int destW = Math.max(1, Math.round(width * component.getScale()));
+      int destH = Math.max(1, Math.round(height * component.getScale()));
+      graphics.blit(RenderPipelines.GUI_TEXTURED, texture, Math.round(x), Math.round(y), texX, texY, destW, destH, 256, 256);
    }
 
    public void setTexture(Identifier textureIn) { texture = textureIn; }

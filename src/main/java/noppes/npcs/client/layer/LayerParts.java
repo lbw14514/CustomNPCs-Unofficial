@@ -1,40 +1,181 @@
 package noppes.npcs.client.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.client.parts.*;
+import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.constants.BodyPart;
 import noppes.npcs.constants.EnumParts;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.shared.common.util.NopVector3f;
-import org.jetbrains.annotations.NotNull;
 
-public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
-   public LayerParts(LivingEntityRenderer<T, M> render) { super(render); }
+public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<? super RenderNPCInterface.NpcRenderState>> extends RenderLayer<RenderNPCInterface.NpcRenderState, M> {
+
+   public LayerParts(RenderLayerParent<RenderNPCInterface.NpcRenderState, M> render) { super(render); }
 
    @Override
-   public void render(@NotNull PoseStack mStack, @NotNull MultiBufferSource typeBuffer, int lightMapUV, @NotNull EntityCustomNpc player, float limbSwing, float limbSwingAmount, float partialTicks, float age, float netHeadYaw, float headPitch) {
+   public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, RenderNPCInterface.NpcRenderState state, float yRot, float xRot) {
+      if (!(state.npc instanceof EntityCustomNpc player)) { return; }
       ModelData data = ModelData.get(player);
+      HumanoidModel<?> model = getParentModel();
       for (MpmPartData part : data.mpmParts) {
          MpmPart mp = part.getPart();
          if (mp != null && mp.renderType != PartRenderType.NONE && mp.isEnabled) {
-            rotate(data, (MpmPartAbstractClient) mp, player, getParentModel(), limbSwing, limbSwingAmount, partialTicks, age, netHeadYaw, headPitch);
-            renderPart(part, (MpmPartAbstractClient) mp, mStack, typeBuffer, lightMapUV, player, getParentModel(), data);
+            rotate(data, (MpmPartAbstractClient) mp, player, model, state.walkAnimationPos, state.walkAnimationSpeed, state.partialTick, state.ageInTicks, yRot, xRot);
+            submitPart(part, (MpmPartAbstractClient) mp, poseStack, submitNodeCollector, lightCoords, player, model, data);
          }
       }
       data.startMoveAnimation = false;
       data.startAnimation = false;
    }
 
+   private static void submitPart(MpmPartData data, MpmPartAbstractClient partC, PoseStack mStack, SubmitNodeCollector collector, int lightMapUV,
+                                  EntityCustomNpc player, HumanoidModel<?> model, ModelData pdata) {
+      drawPart(data, partC, mStack, lightMapUV, player, model, pdata, (part, stack) -> {
+         // 26.1 部件仍按旧顶点接口自绘 这里先用记录缓冲抓下顶点再按原 RenderType 提交自定义几何
+         RecordedBuffers.buffers.clear();
+         partC.render(data, stack, RecordedBuffers.INSTANCE, lightMapUV, player);
+         RecordedBuffers.submit(collector);
+      });
+   }
+
+   /**
+    * 26.1 旧立即缓冲在提交阶段不可用 用记录顶点再回放的方式把部件自绘几何转成提交节点。
+    * 顶点已带当时 mStack 的变换 回放时用单位姿态 不再二次变换。
+    */
+   private static final class RecordedBuffers implements MultiBufferSource {
+      static final RecordedBuffers INSTANCE = new RecordedBuffers();
+      static final Map<RenderType, List<RecordedVertex>> buffers = new LinkedHashMap<>();
+
+      @Override
+      public VertexConsumer getBuffer(RenderType renderType) {
+         return new Recorder(buffers.computeIfAbsent(renderType, key -> new ArrayList<>()));
+      }
+
+      static void submit(SubmitNodeCollector collector) {
+         for (Map.Entry<RenderType, List<RecordedVertex>> entry : buffers.entrySet()) {
+            RenderType type = entry.getKey();
+            List<RecordedVertex> vertices = entry.getValue();
+            PoseStack identity = new PoseStack();
+            collector.submitCustomGeometry(identity, type, (pose, buffer) -> {
+               for (RecordedVertex vertex : vertices) { vertex.writeTo(buffer); }
+            });
+         }
+         buffers.clear();
+      }
+   }
+
+   private static final class Recorder implements VertexConsumer {
+      private final List<RecordedVertex> vertices;
+      private RecordedVertex current;
+
+      private Recorder(List<RecordedVertex> vertices) { this.vertices = vertices; }
+
+      @Override
+      public VertexConsumer addVertex(float x, float y, float z) {
+         current = new RecordedVertex();
+         current.x = x;
+         current.y = y;
+         current.z = z;
+         vertices.add(current);
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setColor(int r, int g, int b, int a) {
+         if (current != null) { current.color = (a & 255) << 24 | (r & 255) << 16 | (g & 255) << 8 | b & 255; }
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setColor(int color) {
+         if (current != null) { current.color = color; }
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setUv(float u, float v) {
+         if (current != null) { current.u = u; current.v = v; }
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setUv1(int u, int v) {
+         if (current != null) { current.uv1u = u; current.uv1v = v; }
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setUv2(int u, int v) {
+         if (current != null) { current.uv2u = u; current.uv2v = v; }
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setNormal(float x, float y, float z) {
+         if (current != null) { current.nx = x; current.ny = y; current.nz = z; }
+         return this;
+      }
+
+      @Override
+      public VertexConsumer setLineWidth(float width) {
+         if (current != null) { current.lineWidth = width; }
+         return this;
+      }
+   }
+
+   private static final class RecordedVertex {
+      float x;
+      float y;
+      float z;
+      int color = -1;
+      float u;
+      float v;
+      int uv1u;
+      int uv1v;
+      int uv2u;
+      int uv2v;
+      float nx;
+      float ny = 1.0F;
+      float nz;
+      float lineWidth = 1.0F;
+
+      void writeTo(VertexConsumer buffer) {
+         buffer.addVertex(x, y, z);
+         buffer.setColor(color);
+         buffer.setUv(u, v);
+         buffer.setUv1(uv1u, uv1v);
+         buffer.setUv2(uv2u, uv2v);
+         buffer.setNormal(nx, ny, nz);
+         buffer.setLineWidth(lineWidth);
+      }
+   }
+
+   private interface PartDrawer {
+      void draw(MpmPartAbstractClient part, PoseStack stack);
+   }
+
    public static void renderPart(MpmPartData data, MpmPartAbstractClient partC, PoseStack mStack, MultiBufferSource typeBuffer, int lightMapUV,
-                                 EntityCustomNpc player, HumanoidModel<? extends LivingEntity> model, ModelData pdata) {
+                                 EntityCustomNpc player, HumanoidModel<?> model, ModelData pdata) {
+      drawPart(data, partC, mStack, lightMapUV, player, model, pdata, (part, stack) -> part.render(data, stack, typeBuffer, lightMapUV, player));
+   }
+
+   private static void drawPart(MpmPartData data, MpmPartAbstractClient partC, PoseStack mStack, int lightMapUV, EntityCustomNpc player,
+                                HumanoidModel<?> model, ModelData pdata, PartDrawer drawer) {
       mStack.pushPose();
       boolean shouldRender = true;
       if (partC.bodyPart == BodyPart.HEAD) { model.head.translateAndRotate(mStack); }
@@ -53,7 +194,7 @@ public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> e
             mStack.scale(config.scaleX, config.scaleY, config.scaleZ);
             if (lModelPart != null) { lModelPart.setVisible(false); }
             rModelPart.setVisible(true);
-            partC.render(data, mStack, typeBuffer, lightMapUV, player);
+            drawer.draw(partC, mStack);
             mStack.popPose();
          }
          if (lModelPart != null) {
@@ -64,7 +205,7 @@ public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> e
             mStack.scale(config.scaleX, config.scaleY, config.scaleZ);
             if (rModelPart != null) { rModelPart.setVisible(false); }
             lModelPart.setVisible(true);
-            partC.render(data, mStack, typeBuffer, lightMapUV, player);
+            drawer.draw(partC, mStack);
             mStack.popPose();
          }
          if (shouldRender) {
@@ -84,7 +225,7 @@ public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> e
             mStack.scale(config.scaleX, config.scaleY, config.scaleZ);
             if (lModelPart != null) { lModelPart.setVisible(false); }
             rModelPart.setVisible(true);
-            partC.render(data, mStack, typeBuffer, lightMapUV, player);
+            drawer.draw(partC, mStack);
             mStack.popPose();
          }
          if (lModelPart != null) {
@@ -95,7 +236,7 @@ public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> e
             mStack.scale(config.scaleX, config.scaleY, config.scaleZ);
             if (rModelPart != null) { rModelPart.setVisible(false); }
             lModelPart.setVisible(true);
-            partC.render(data, mStack, typeBuffer, lightMapUV, player);
+            drawer.draw(partC, mStack);
             mStack.popPose();
          }
          if (shouldRender) {
@@ -104,11 +245,11 @@ public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> e
             mStack.scale(config.scaleX, config.scaleY, config.scaleZ);
          }
       }
-      if (shouldRender) { partC.render(data, mStack, typeBuffer, lightMapUV, player); }
+      if (shouldRender) { drawer.draw(partC, mStack); }
       mStack.popPose();
    }
 
-   private void rotate(ModelData playerdata, MpmPartAbstractClient part, EntityCustomNpc player, HumanoidModel<? extends LivingEntity> base, float limbSwing, float limbSwingAmount, float partialTicks, float age, float ignoredNetHeadYaw, float ignoredHeadPitch) {
+   private static void rotate(ModelData playerdata, MpmPartAbstractClient part, EntityCustomNpc player, HumanoidModel<?> base, float limbSwing, float limbSwingAmount, float partialTicks, float age, float ignoredNetHeadYaw, float ignoredHeadPitch) {
       part.animationData.animation(19, (int)age, partialTicks);
       if ((double)limbSwingAmount > 0.01D) {
          if (player.onGround()) {
@@ -132,32 +273,29 @@ public class LayerParts<T extends EntityCustomNpc, M extends HumanoidModel<T>> e
       else {
          part.animationData.animation(moveAnimation, (int)age, partialTicks);
       }
-      HumanoidModel<? extends LivingEntity> model;
       ModelPartWrapper modelPartL;
       if (part.animationType == PartBehaviorType.LEGS) {
-         model = getParentModel();
          modelPartL = part.getPart("right_leg");
          if (modelPartL != null) {
-            modelPartL.setRot(new NopVector3f(model.rightLeg.xRot, model.rightLeg.yRot, model.rightLeg.zRot));
-            modelPartL.setPos(new NopVector3f(model.rightLeg.x, model.rightLeg.y, model.rightLeg.z));
+            modelPartL.setRot(new NopVector3f(base.rightLeg.xRot, base.rightLeg.yRot, base.rightLeg.zRot));
+            modelPartL.setPos(new NopVector3f(base.rightLeg.x, base.rightLeg.y, base.rightLeg.z));
          }
          modelPartL = part.getPart("left_leg");
          if (modelPartL != null) {
-            modelPartL.setRot(new NopVector3f(model.leftLeg.xRot, model.leftLeg.yRot, model.leftLeg.zRot));
-            modelPartL.setPos(new NopVector3f(model.leftLeg.x, model.leftLeg.y, model.leftLeg.z));
+            modelPartL.setRot(new NopVector3f(base.leftLeg.xRot, base.leftLeg.yRot, base.leftLeg.zRot));
+            modelPartL.setPos(new NopVector3f(base.leftLeg.x, base.leftLeg.y, base.leftLeg.z));
          }
       }
       if (part.animationType == PartBehaviorType.ARMS) {
-         model = getParentModel();
          modelPartL = part.getPart("right_arm");
          if (modelPartL != null) {
-            modelPartL.setRot(new NopVector3f(model.rightArm.xRot, model.rightArm.yRot, model.rightArm.zRot));
-            modelPartL.setPos(new NopVector3f(model.rightArm.x, model.rightArm.y, model.rightArm.z));
+            modelPartL.setRot(new NopVector3f(base.rightArm.xRot, base.rightArm.yRot, base.rightArm.zRot));
+            modelPartL.setPos(new NopVector3f(base.rightArm.x, base.rightArm.y, base.rightArm.z));
          }
          modelPartL = part.getPart("left_arm");
          if (modelPartL != null) {
-            modelPartL.setRot(new NopVector3f(model.leftArm.xRot, model.leftArm.yRot, model.leftArm.zRot));
-            modelPartL.setPos(new NopVector3f(model.leftArm.x, model.leftArm.y, model.leftArm.z));
+            modelPartL.setRot(new NopVector3f(base.leftArm.xRot, base.leftArm.yRot, base.leftArm.zRot));
+            modelPartL.setPos(new NopVector3f(base.leftArm.x, base.leftArm.y, base.leftArm.z));
          }
       }
       if (part.animationType == PartBehaviorType.BEARD) {

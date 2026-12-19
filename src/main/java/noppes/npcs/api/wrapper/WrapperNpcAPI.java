@@ -108,7 +108,7 @@ public class WrapperNpcAPI extends NpcAPI {
          return null;
       }
       EntityCustomNpc npc = new EntityCustomNpc(CustomEntities.entityCustomNpc, level);
-      npc.absMoveTo((double)x + 0.5D, y, (double)z + 0.5D, 0.0F, 0.0F);
+      npc.absSnapTo((double)x + 0.5D, y, (double)z + 0.5D, 0.0F, 0.0F);
       npc.ais.setStartPos(x, y, z);
       npc.setHealth(npc.getMaxHealth());
       level.addFreshEntity(npc);

@@ -238,7 +238,7 @@ public class ClientTickHandler {
             boolean isCtrlPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(winID, InputConstants.KEY_RCONTROL);
             boolean isShiftPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RSHIFT);
             boolean isAltPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LALT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RALT);
-            boolean isMetaPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LWIN) || InputConstants.isKeyDown(winID, InputConstants.KEY_RWIN);
+            boolean isMetaPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LSUPER) || InputConstants.isKeyDown(winID, InputConstants.KEY_RSUPER);
             String openGui = mc.screen == null ? "" : mc.screen.getClass().getName();
             Packets.sendServer(new SPacketPlayerKeyPressed(key, isCtrlPressed, isShiftPressed, isAltPressed, isMetaPressed, event.getAction() == 1, openGui));
             if (mc.screen == null) {
@@ -275,7 +275,7 @@ public class ClientTickHandler {
    @SubscribeEvent
    public void cnpcScreenMouseScrolled(ScreenEvent.MouseScrolled.Pre event) {
       MouseHandler mh = Minecraft.getInstance().mouseHandler;
-      cnpcMouseInput(-1, event.getMouseX(), event.getMouseY(), mh.getXVelocity(), mh.getYVelocity(), event.getScrollDelta(), false);
+      cnpcMouseInput(-1, event.getMouseX(), event.getMouseY(), mh.getXVelocity(), mh.getYVelocity(), event.getScrollDeltaY(), false);
    }
 
    @SubscribeEvent
@@ -299,7 +299,7 @@ public class ClientTickHandler {
       boolean isCtrlPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(winID, InputConstants.KEY_RCONTROL);
       boolean isShiftPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RSHIFT);
       boolean isAltPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LALT) || InputConstants.isKeyDown(winID, InputConstants.KEY_RALT);
-      boolean isMetaPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LWIN) || InputConstants.isKeyDown(winID, InputConstants.KEY_RWIN);
+      boolean isMetaPressed = InputConstants.isKeyDown(winID, InputConstants.KEY_LSUPER) || InputConstants.isKeyDown(winID, InputConstants.KEY_RSUPER);
       IPlayer<?> iPlayer = (IPlayer<?>) Objects.requireNonNull(NpcAPI.Instance()).getIEntity(mc.player);
       String openGui = mc.screen == null ? "" : mc.screen.getClass().getName();
       if (key < 0) {

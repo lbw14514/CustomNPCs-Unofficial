@@ -135,7 +135,7 @@ public class GuiCustomComponents {
 
    public void containerTick() {
       for (IComponentGui component : components.values()) {
-         if (component instanceof EditBox editBox) { editBox.tick(); }
+         // 26.1 EditBox 不再需要外部 tick，光标闪烁在渲染时计算
          if (component instanceof CustomGuiSlider slider) { slider.tick(); }
       }
    }

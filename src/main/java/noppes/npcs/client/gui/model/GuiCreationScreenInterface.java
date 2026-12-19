@@ -53,20 +53,20 @@ public abstract class GuiCreationScreenInterface extends GuiNPCInterface impleme
       entity = playerdata.getEntity(npc);
       add(new GuiButtonNop(this, 1, "gui.entity", guiLeft + 62, guiTop,
               button -> openGui(new GuiCreationEntities(npc)))
-              .setSize(60, 20));
+               .withSize(60, 20));
       if (entity == null) {
          add(new GuiButtonNop(this, 2, "gui.parts", guiLeft, guiTop + 23,
                  button -> {
                     if (npc instanceof EntityCustomNpc customNpc) { openGui(new GuiCreationParts(customNpc)); }
                     // save(); Packets.sendServer(new SPacketOpenParts());
-                 }).setSize(60, 20));
+                 }).withSize(60, 20));
       }
       else if (!(entity instanceof EntityNPCInterface)) {
          GuiCreationExtra gui = new GuiCreationExtra(npc);
          gui.playerdata = playerdata;
          if (!gui.getData(entity).isEmpty()) {
             add(new GuiButtonNop(this, 2, "gui.scale", guiLeft, guiTop + 23,
-                    button -> openGui(new GuiCreationExtra(npc))).setSize(60, 20));
+                    button -> openGui(new GuiCreationExtra(npc))).withSize(60, 20));
          }
          else if (active == 2) {
             minecraft.setScreen(new GuiCreationEntities(npc));
@@ -75,13 +75,13 @@ public abstract class GuiCreationScreenInterface extends GuiNPCInterface impleme
       }
       if (entity == null) {
          add(new GuiButtonNop(this, 3, "gui.scale", guiLeft + 62, guiTop + 23,
-                 button -> openGui(new GuiCreationScale(npc))).setSize(60, 20));
+                 button -> openGui(new GuiCreationScale(npc))).withSize(60, 20));
       }
       if (hasSaving) {
          add(new GuiButtonNop(this, 4, "gui.save", guiLeft, guiTop + imageHeight - 24,
-                 button -> setSubGui(new GuiPresetSave(playerdata))).setSize(60, 20));
+                 button -> setSubGui(new GuiPresetSave(playerdata))).withSize(60, 20));
          add(new GuiButtonNop(this, 5, "gui.load", guiLeft + 62, guiTop + imageHeight - 24,
-                 button -> openGui(new GuiCreationLoad(npc))).setSize(60, 20));
+                 button -> openGui(new GuiCreationLoad(npc))).withSize(60, 20));
       }
       if (getButton(active) == null) { openGui(new GuiCreationEntities(npc)); }
       else {
@@ -89,7 +89,7 @@ public abstract class GuiCreationScreenInterface extends GuiNPCInterface impleme
          add(new GuiButtonNop(this, 66, "X", guiLeft + imageWidth - 20, guiTop, button -> {
             save();
             NoppesUtil.openGUI(player, new GuiNpcDisplay(npc));
-         }).setSize(20, 20));
+         }).withSize(20, 20));
          addLabel(0, guiLeft + 120, guiTop + imageHeight - 10, Message)
                  .withSize(imageWidth - 120, 20)
                  .setColor(CustomNpcs.MainColor.getRGB());

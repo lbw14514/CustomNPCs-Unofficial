@@ -9,14 +9,23 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.Mth;
+import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.entity.EntityNpcPony;
 import noppes.npcs.shared.client.model.ModelPlaneRenderer;
 import noppes.npcs.shared.client.model.NopModelPart;
 import org.jetbrains.annotations.NotNull;
 
-public class ModelPony<T extends EntityNpcPony> extends EntityModel<T> {
+/**
+ * 26.1 小马模型仍用 NopModelPart 直接自绘 且依赖大量部件数组动画
+ * 这里只提供空根占位 真正绘制由 LayerPonyModel 通过自定义几何提交调用旧 renderToBuffer 有坑
+ */
+public class ModelPony<T extends EntityNpcPony> extends EntityModel<HumanoidRenderState> {
    // 26.1 EntityModel 移除了 riding 字段 这里保留兼容标记 模型渲染状态重写时改为 render state 字段
    public boolean riding;
 
@@ -48,7 +57,14 @@ public class ModelPony<T extends EntityNpcPony> extends EntityModel<T> {
    public int heldItemRight;
 
    public ModelPony() {
+      super(createEmptyRoot());
       this.init(0.0F, 0.0F);
+   }
+
+   private static ModelPart createEmptyRoot() {
+      MeshDefinition mesh = new MeshDefinition();
+      mesh.getRoot();
+      return LayerDefinition.create(mesh, 64, 64).bakeRoot();
    }
 
    public void init(float ignoredStrech, float f) {
@@ -270,7 +286,15 @@ public class ModelPony<T extends EntityNpcPony> extends EntityModel<T> {
       this.WingRotateAngleZ = this.LeftWingExt[0].zRot;
    }
 
-   public void setupAnim(T npc, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+   @Override
+   public void setupAnim(HumanoidRenderState state) {
+      super.setupAnim(state);
+      if (state instanceof RenderNPCInterface.NpcRenderState ns && ns.npc instanceof EntityNpcPony pony) {
+         this.setupPonyAnim(pony, state.walkAnimationPos, state.walkAnimationSpeed, state.ageInTicks, state.yRot, state.xRot);
+      }
+   }
+
+   private void setupPonyAnim(EntityNpcPony npc, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
       if (npc.textureLocation != npc.checked && npc.textureLocation != null) {
          Resource resource = Minecraft.getInstance().getResourceManager().getResource(npc.textureLocation).orElse(null);
          if (resource != null) {

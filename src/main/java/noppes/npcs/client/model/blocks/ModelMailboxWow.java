@@ -3,19 +3,29 @@ package noppes.npcs.client.model.blocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.util.Unit;
 import noppes.npcs.shared.client.model.NopModelPart;
 import org.jetbrains.annotations.NotNull;
 
-public class ModelMailboxWow extends Model {
+public class ModelMailboxWow extends Model<Unit> {
 
    NopModelPart Shape4 = new NopModelPart(128, 64, 59, 0);
    NopModelPart Shape1;
    NopModelPart Shape2;
    NopModelPart Shape3;
 
+   private static ModelPart emptyRoot() {
+      MeshDefinition mesh = new MeshDefinition();
+      mesh.getRoot();
+      return LayerDefinition.create(mesh, 64, 64).bakeRoot();
+   }
+
    public ModelMailboxWow() {
-      super(RenderType::entityCutout);
+      super(emptyRoot(), RenderTypes::entityCutout);
       this.Shape4.addBox(0.0F, 0.0F, 0.0F, 8.0F, 6.0F, 0.0F);
       this.Shape4.setPos(-4.0F, -4.0F, 0.0F);
       this.Shape1 = new NopModelPart(128, 64, 0, 39);

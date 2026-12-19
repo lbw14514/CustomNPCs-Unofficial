@@ -37,18 +37,18 @@ public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
+    public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
         BuilderData builder = ItemBuilder.getBuilder(stack, null);
-        list.add(Component.translatable("info.item.builder.main.0")); // item for ...
-        list.add(Component.translatable("info.item.builder.main.1")); // E
+        list.accept(Component.translatable("info.item.builder.main.0")); // item for ...
+        list.accept(Component.translatable("info.item.builder.main.1")); // E
         if (builder != null) {
-            list.add(Component.translatable("info.item.remover"));
+            list.accept(Component.translatable("info.item.remover"));
             for (int i = 3; i <= 5; i++) {
-                list.add(Component.translatable("info.item.builder.main." + i));
+                list.accept(Component.translatable("info.item.builder.main." + i));
             }
-            list.add(Component.translatable("info.item.builder.range.0", "" + builder.region[0], "" + builder.region[1], "" + builder.region[2]));
+            list.accept(Component.translatable("info.item.builder.range.0", "" + builder.region[0], "" + builder.region[1], "" + builder.region[2]));
         } else {
-            list.add(Component.translatable("info.item.builder.main.2"));
+            list.accept(Component.translatable("info.item.builder.main.2"));
             CompoundTag tags = StackNbt.getTag(stack);
             if (tags != null && tags.contains("ID") && tags.contains("BuilderType")) {
                 Packets.sendServerDelayed(new SPacketGetBuildData(StackNbt.getTag(stack).getIntOr("ID", 0), StackNbt.getTag(stack).getIntOr("BuilderType", 0)), stack, 2000);

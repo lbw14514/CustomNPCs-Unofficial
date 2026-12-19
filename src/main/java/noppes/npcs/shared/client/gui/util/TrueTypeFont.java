@@ -29,6 +29,7 @@ import net.minecraft.util.RandomSource;
 import noppes.npcs.shared.common.util.LRUHashMap;
 import noppes.npcs.shared.common.util.LogWriter;
 import org.joml.Matrix4f;
+import org.joml.Matrix3x2fStack;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 
@@ -180,6 +181,25 @@ public class TrueTypeFont {
         }
         posestack.popPose();
         LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
+        return (int) (x + currentX * scale) + 1;
+    }
+
+    // 26.1 GUI 改用 Matrix3x2fStack，当前立即绘制占位，先补同签名的 2D 入口保持宽度计算
+    public int draw(Matrix3x2fStack posestack, String text, float x, float y, int color) {
+        GlyphCache cache = getOrCreateCache(text);
+        float currentX = 0.0F;
+        boolean bold = false;
+        for (Glyph gl : cache.glyphs) {
+            switch (gl.type) {
+                case RESET -> bold = false;
+                case BOLD -> bold = true;
+                case NORMAL -> {
+                    currentX += (float) gl.width * textureScale();
+                    if (bold) { currentX += 0.5F; }
+                }
+                default -> { }
+            }
+        }
         return (int) (x + currentX * scale) + 1;
     }
 

@@ -76,10 +76,6 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       hoverText.clear();
       org.joml.Matrix3x2fStack matrixStack = graphics.pose();
       extractBackground(graphics, mouseX, mouseY, partialTicks);
-      PoseStack posestack = RenderSystem.getModelViewStack();
-      posestack.pushPose();
-      posestack.translate((float) getGuiLeft(), (float) getGuiTop(), 0.0F);
-      LegacyRenderCompat.noop();
       matrixStack.pushMatrix();
       if (background != null) { background.extractRenderState(graphics, mouseX, mouseY, partialTicks); }
       components.extractRenderState(graphics,  - getGuiLeft(), mouseY - getGuiTop(), partialTicks);
@@ -87,20 +83,15 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       if (!hoverText.isEmpty() && subgui == null) {
          GuiTooltipUtils.renderTooltip(graphics, font, hoverText, Optional.empty(), mouseX - getGuiLeft(), mouseY - getGuiTop());
       }
-      posestack.popPose();
       LegacyRenderCompat.noop();
       super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       if (subgui == null) { renderTooltip(graphics, mouseX, mouseY); }
       matrixStack.popMatrix();
       if (subgui != null) {
          matrixStack.pushMatrix();
-         posestack.pushPose();
-         posestack.translate(0.0F, 0.0F, 40.0F);
-         LegacyRenderCompat.noop();
          matrixStack.translate(0.0F, 0.0F);
          subgui.extractRenderState(graphics, mouseX, mouseY, partialTicks);
          matrixStack.popMatrix();
-         posestack.popPose();
          LegacyRenderCompat.noop();
       }
    }
@@ -121,7 +112,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       Packets.sendServer(new SPacketCustomGuiKeyPressed(key));
       if (components.keyPressed(key, key_1, key_2)) { return true; }
       if (scrollingPanel.keyPressed(key, key_1, key_2)) { return true; }
-      return minecraft.options.keyInventory.isActiveAndMatches(InputConstants.getKey(key, key_1)) || super.keyPressed(key, key_1, key_2);
+      return minecraft.options.keyInventory.getKey().getValue() == key || super.keyPressed(key, key_1, key_2);
    }
 
    @Override
@@ -183,9 +174,9 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
    }
 
    @Override
-   public void resize(@Nonnull Minecraft minecraft, int width, int height) {
-      super.resize(minecraft, width, height);
-      if (subgui != null) { subgui.resize(minecraft, width, height); }
+    public void resize(int width, int height) {
+      super.resize(width, height);
+      if (subgui != null) { subgui.resize(width, height); }
    }
 
    public void setGuiWrapper(CustomGuiWrapper guiWrapperIn) {
@@ -195,7 +186,7 @@ public class GuiCustom extends GuiBasicContainer<ContainerCustomGui> implements 
       if (guiWrapperIn.getSubGuiWrapper() != null) {
          if (subgui == null &&minecraft.player != null) {
             subgui = new GuiCustom(menu, minecraft.player.getInventory(), Component.empty());
-            subgui.init(minecraft, width, height);
+            subgui.init(width, height);
          }
          if (subgui != null) {
             subgui.parent = this;

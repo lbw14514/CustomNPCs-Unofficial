@@ -77,12 +77,12 @@ public class DataScenes {
       MutableComponent posClick = Component.literal(npc.getName().getString());
       posClick.setStyle(posClick.getStyle().withColor(ChatFormatting.BLUE)
               .withUnderlined(true)
-              .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " +
+              .withClickEvent(new ClickEvent.RunCommand("/noppes world tp @p " +
                       npc.level().dimension().identifier() +
                       " " + npc.getX() +
                       " " + (npc.getY() + 0.25d) +
                       " " + npc.getZ()))
-              .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("script.hover.error.pos.tp"))));
+              .withHoverEvent(new HoverEvent.ShowText(Component.translatable("script.hover.error.pos.tp"))));
       return Component.empty()
               .append(Component.literal(" (NPC: ").withStyle(ChatFormatting.DARK_GRAY))
               .append(posClick)
@@ -230,7 +230,7 @@ public class DataScenes {
 
       private LivingEntity getEntity(String name) {
          try {
-            EntitySelector selector = new EntitySelectorParser(new StringReader(name)).parse();
+            EntitySelector selector = new EntitySelectorParser(new StringReader(name), true).parse();
             Level level = npc.level();
             CommandSourceStack commandSource = getCommandSource(name, level);
             Entity entity = selector.findSingleEntity(commandSource);
@@ -250,7 +250,10 @@ public class DataScenes {
 
       private @NotNull CommandSourceStack getCommandSource(String name, Level level) {
          Vec3 point = new Vec3(npc.getX() + 0.5, npc.getY() + 0.5D, npc.getZ() + 0.5D);
-         return new CommandSourceStack(npc.getFakeChatPlayer(), point, Vec2.ZERO, (ServerLevel) level, CustomNpcs.NpcUseOpCommands ? 4 : 2, "@CustomNPCs-" + name, Component.literal("@CustomNPCs-" + name), level.getServer(), npc){
+         // 26.1 命令源权限从裸等级改成 LevelBasedPermissionSet 仍按 NpcUseOpCommands 映射 4/2 级
+         net.minecraft.server.permissions.PermissionSet permissionSet = net.minecraft.server.permissions.LevelBasedPermissionSet.forLevel(
+                 net.minecraft.server.permissions.PermissionLevel.byId(CustomNpcs.NpcUseOpCommands ? 4 : 2));
+         return new CommandSourceStack(npc.getFakeChatPlayer().commandSource(), point, Vec2.ZERO, (ServerLevel) level, permissionSet, "@CustomNPCs-" + name, Component.literal("@CustomNPCs-" + name), level.getServer(), npc){
             @Override
             public void sendFailure(@NotNull Component textIn) {
                super.sendFailure(textIn);

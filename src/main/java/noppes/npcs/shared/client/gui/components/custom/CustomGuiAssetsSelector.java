@@ -180,18 +180,31 @@ if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener !=
    }
 
    @Override
+   public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+      return mouseScrolled(mouseX, mouseY, scrollY);
+   }
+
+   @Override
    public boolean mouseClicked(double mouseX, double mouseY, int button) {
       return folders.mouseClicked(mouseX, mouseY, button) || items.mouseClicked(mouseX, mouseY, button);
    }
 
-   @Override
    public boolean keyPressed(int key, int key_1, int key_2) {
       return folders.keyPressed(key, key_1, key_2) || items.keyPressed(key, key_1, key_2);
    }
 
    @Override
+   public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+      return keyPressed(event.key(), event.scancode(), event.modifiers());
+   }
+
    public boolean charTyped(char c, int keyId) {
       return folders.charTyped(c, keyId) || items.charTyped(c, keyId);
+   }
+
+   @Override
+   public boolean charTyped(net.minecraft.client.input.CharacterEvent event) {
+      return charTyped((char) event.codepoint(), 0);
    }
 
    @Override

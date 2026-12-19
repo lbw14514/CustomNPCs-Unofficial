@@ -24,13 +24,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.registries.ForgeRegistry;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.IPos;
 import noppes.npcs.api.wrapper.BlockPosWrapper;
 import noppes.npcs.controllers.SchematicController;
 import noppes.npcs.shared.common.CommonUtil;
 import noppes.npcs.shared.common.util.LogWriter;
+import noppes.npcs.util.NbtCompat;
 import noppes.npcs.util.Util;
 
 import javax.annotation.Nullable;
@@ -43,7 +43,7 @@ public class Schematic implements ISchematic {
       BlockPos p = schMap.get(0); // offset
       BlockPos m = schMap.get(1); // min
       BlockPos n = schMap.get(2); // max
-      AABB bb = new AABB(m, n);
+      AABB bb = new AABB(m.getX(), m.getY(), m.getZ(), n.getX(), n.getY(), n.getZ());
       short height = (short) (Math.abs(bb.maxY - bb.minY) + 1);
       short width = (short) (Math.abs(bb.maxX - bb.minX) + 1);
       short length = (short) (Math.abs(bb.maxZ - bb.minZ) + 1);
@@ -110,7 +110,7 @@ public class Schematic implements ISchematic {
                  new AABB(bb.minX - 0.25d, bb.minY - 0.25d, bb.minZ - 0.25d,
                          bb.maxX + 0.25d, bb.maxY + 0.25d, bb.maxZ + 0.25d),
                  (entity) -> !(entity instanceof Projectile || entity instanceof Arrow || entity instanceof Player))) {
-            CompoundTag nbtEntity = e.serializeNBT();
+            CompoundTag nbtEntity = NbtCompat.saveEntity(e);
             if (!nbtEntity.contains("UUID")) { nbtEntity.putString("UUID", e.getStringUUID()); }
             ListTag posList = new ListTag();
             double[] d = new double[] { e.getX() - p.getX() - 1.0d, e.getY() - p.getY(), e.getZ() - p.getZ() - 1.0d };
@@ -292,7 +292,7 @@ public class Schematic implements ISchematic {
          int[] ids;
          if (tempIds.containsKey(blockStates[i])) { ids = tempIds.get(blockStates[i]); }
          else {
-            ids = new int[] { ((ForgeRegistry<Block>) BuiltInRegistries.BLOCK).getID(blockStates[i].getBlock()), 0 };
+            ids = new int[] { BuiltInRegistries.BLOCK.getId(blockStates[i].getBlock()), 0 };
             for (Map.Entry<String, BlockState> entry : staticBlockIds.entrySet()) {
                if (entry.getValue() == blockStates[i]) {
                   try {
@@ -322,7 +322,7 @@ public class Schematic implements ISchematic {
       Map<Block, List<BlockState>> states = new HashMap<>();
       for (BlockState state : Block.BLOCK_STATE_REGISTRY) {
          Block block = state.getBlock();
-         if (!blockIds.containsKey(block)) { blockIds.put(block, "" + ((ForgeRegistry<Block>) BuiltInRegistries.BLOCK).getID(block)); }
+         if (!blockIds.containsKey(block)) { blockIds.put(block, "" + BuiltInRegistries.BLOCK.getId(block)); }
          if (!states.containsKey(block)) { states.put(block, new ArrayList<>()); }
          if (!states.get(block).contains(state)) { states.get(block).add(state); }
       }

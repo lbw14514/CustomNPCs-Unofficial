@@ -3,7 +3,6 @@ package noppes.npcs.api.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -35,7 +34,8 @@ public interface IMinecraft {
 
     SoundManager getSoundHandler();
 
-    ItemRenderer getItemRenderer();
+    // 26.1 已无旧 ItemRenderer 返回新的 ItemModelResolver 具体实例 调用方需按 Object 处理
+    Object getItemRenderer();
 
     Options getGameSettings();
 

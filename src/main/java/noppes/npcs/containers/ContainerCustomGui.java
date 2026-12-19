@@ -7,7 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.CustomContainer;
@@ -58,7 +58,7 @@ public class ContainerCustomGui extends AbstractContainerMenu {
    }
 
    @Override
-   public void clicked(int slotId, int dragType, @Nonnull ClickType clickTypeIn, @Nonnull Player playerIn) {
+   public void clicked(int slotId, int dragType, @Nonnull ContainerInput clickTypeIn, @Nonnull Player playerIn) {
       if (slotId < 0) { super.clicked(slotId, dragType, clickTypeIn, playerIn); }
       else {
          if (!playerIn.level().isClientSide()) {

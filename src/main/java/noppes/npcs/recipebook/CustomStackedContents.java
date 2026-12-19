@@ -19,15 +19,12 @@ public class CustomStackedContents<C extends Container> extends StackedContents 
     public final HashMap<ItemStack, Integer> contents = new HashMap<>(); // {itemId, count}
     protected RecipeCarpentry npcRecipe;
 
-    @Override
     public void accountSimpleStack(@Nonnull ItemStack stack) {
-        if (!stack.isDamaged() && !stack.isEnchanted() && !stack.hasCustomHoverName()) { accountStack(stack); }
+        if (!stack.isDamaged() && !stack.isEnchanted() && stack.getCustomName() == null) { accountStack(stack); }
     }
 
-    @Override
     public void accountStack(@Nonnull ItemStack stack) { accountStack(stack, 64); }
 
-    @Override
     public void accountStack(@Nonnull ItemStack stack, int countIn) {
         if (!stack.isEmpty()) {
             put(stack, Math.min(countIn, stack.getCount()));
@@ -42,8 +39,8 @@ public class CustomStackedContents<C extends Container> extends StackedContents 
                 if (npcRecipe != null) {
                     if (NoppesUtilPlayer.compareItems(stack, key, npcRecipe.getIgnoreDamage(), npcRecipe.getIgnoreNBT())) { return key; }
                 }
-                else if (!key.isEmpty() && ItemStack.isSameItemSameTags(stack, key) &&
-                        !stack.isDamaged() && !stack.isEnchanted() && !stack.hasCustomHoverName()) { return key; }
+                else if (!key.isEmpty() && ItemStack.isSameItemSameComponents(stack, key) &&
+                        !stack.isDamaged() && !stack.isEnchanted() && stack.getCustomName() == null) { return key; }
             }
         }
         return null;
@@ -78,7 +75,7 @@ public class CustomStackedContents<C extends Container> extends StackedContents 
         return (new CustomRecipePicker(npcRecipe, null)).tryPick(1, true) != null;
     }
 
-    public @Nullable Map<Integer, ItemStack> getCraftableStack(RecipeCarpentry npcRecipe, int craftSize, RecipeBookMenu<C> menu) {
+    public @Nullable Map<Integer, ItemStack> getCraftableStack(RecipeCarpentry npcRecipe, int craftSize, RecipeBookMenu menu) {
         return (new CustomRecipePicker(npcRecipe, menu)).tryPickAll(craftSize);
     }
 
@@ -94,29 +91,15 @@ public class CustomStackedContents<C extends Container> extends StackedContents 
         private final RecipeCarpentry recipe;
         private final Map<Integer, ItemStack> ingredientsToSlots = new HashMap<>();
 
-        public CustomRecipePicker(RecipeCarpentry npcRecipeIn, @Nullable RecipeBookMenu<C> menu) {
+        public CustomRecipePicker(RecipeCarpentry npcRecipeIn, @Nullable RecipeBookMenu menu) {
             recipe = npcRecipeIn;
+            // 26.1 RecipeBookMenu 不再暴露网格宽高与配方匹配 有菜单时不排槽位 直接退化为不可自动摆料
+            if (menu != null) { return; }
             List<Ingredient> ingredients = Lists.newArrayList();
             ingredients.addAll(npcRecipeIn.getIngredients());
-            if (menu == null || !recipe.isShaped()) { ingredients.removeIf(Ingredient::isEmpty); }
-            if (menu != null && recipe.isShaped()) {
-                int gridWidth = menu.getGridWidth();
-                int gridHeight = menu.getGridHeight();
-                int width = recipe.getWidth();
-                int height = recipe.getHeight();
-                int ingrId = 0;
-                for(int slotId = 0; slotId < gridWidth * gridHeight; slotId++) { ingredientsToSlots.put(slotId, ItemStack.EMPTY); }
-                for(Ingredient ingredient : ingredients) {
-                    int row = (int) Math.floor((double) ingrId / (double) width);
-                    int col = ingrId % width;
-                    ingredientsToSlots.put(row * gridWidth + col, getMatchingStack(ingredient));
-                    ingrId++;
-                    if (ingrId >= width * height) { break; }
-                }
-            } else {
-                int slotId = 0;
-                for(Ingredient ingredient : ingredients) { ingredientsToSlots.put(slotId++, getMatchingStack(ingredient)); }
-            }
+            if (!recipe.isShaped()) { ingredients.removeIf(Ingredient::isEmpty); }
+            int slotId = 0;
+            for(Ingredient ingredient : ingredients) { ingredientsToSlots.put(slotId++, getMatchingStack(ingredient)); }
         }
 
         private @Nonnull ItemStack getMatchingStack(Ingredient ingredient) {

@@ -7,6 +7,7 @@ import java.util.*;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.nbt.ByteTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -87,7 +88,7 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
          } else if (base != null && base.getId() == 3) {
             data.put(name, new GuiCreationExtra.GuiTypeInt(name, compound.getIntOr(name, 0)));
          } else if (base != null && base.getId() == 1) {
-            byte b = ((ByteTag)base).getAsByte();
+            byte b = base.asByte().orElse((byte) 0);
             if (b == 0 || b == 1) {
                if (playerdata.extra.contains(name)) {
                   b = playerdata.extra.getByteOr(name, (byte) 0);
@@ -116,11 +117,14 @@ public class GuiCreationExtra extends GuiCreationScreenInterface implements ICus
       return false;
    }
 
-   @SuppressWarnings("unchecked")
+   @SuppressWarnings({"unchecked", "rawtypes"})
    private void updateTexture() {
       LivingEntity entity = playerdata.getEntity(npc);
-      EntityRenderer<LivingEntity> render = (EntityRenderer<LivingEntity>) minecraft.getEntityRenderDispatcher().getRenderer(entity);
-      npc.display.setSkinTexture(render.getTextureLocation(entity).toString());
+      EntityRenderer<? super LivingEntity, ?> render = minecraft.getEntityRenderDispatcher().getRenderer(entity);
+      // 26.1 纹理由渲染状态决定，先抽取状态再取纹理
+      if (render instanceof LivingEntityRenderer living) {
+         npc.display.setSkinTexture(living.getTextureLocation(living.createRenderState(entity, 1.0F)).toString());
+      }
    }
 
    private CompoundTag getExtras(LivingEntity entity) {

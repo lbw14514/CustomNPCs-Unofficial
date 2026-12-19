@@ -1,41 +1,38 @@
 package noppes.npcs.client.layer;
 
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import noppes.npcs.client.renderer.RenderCustomNpc;
+import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.entity.EntityCustomNpc;
 
-import javax.annotation.Nonnull;
-
 @OnlyIn(Dist.CLIENT)
-public class LayerGlow<T extends EntityCustomNpc, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
+public class LayerGlow<T extends EntityCustomNpc, M extends HumanoidModel<? super RenderNPCInterface.NpcRenderState>> extends RenderLayer<RenderNPCInterface.NpcRenderState, M> {
 
-   public LayerGlow(RenderCustomNpc<T, M> npcRenderer) {
+   public LayerGlow(RenderLayerParent<RenderNPCInterface.NpcRenderState, M> npcRenderer) {
       super(npcRenderer);
    }
 
-   public void render(@Nonnull PoseStack matrixStackIn, @Nonnull MultiBufferSource typeBuffer, int packedLightIn, T npc, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-      if (!npc.display.getOverlayTexture().isEmpty()) {
-         if (npc.textureGlowLocation == null) {
-            npc.textureGlowLocation = Identifier.parse(npc.display.getOverlayTexture());
-         }
-         VertexConsumer iVertexBuilder;
-         if (npc.display.isOverlayGlowing()) {
-            iVertexBuilder = typeBuffer.getBuffer(RenderTypes.entityTranslucentEmissive(npc.textureGlowLocation));
-         } else {
-            iVertexBuilder = typeBuffer.getBuffer(RenderTypes.entityTranslucent(npc.textureGlowLocation));
-         }
-         getParentModel().renderToBuffer(matrixStackIn, iVertexBuilder, packedLightIn, LivingEntityRenderer.getOverlayCoords(npc, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+   // 26.1 发光覆盖层由提交节点整模型重绘 不再直接写 VertexConsumer
+   @Override
+   public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, RenderNPCInterface.NpcRenderState state, float yRot, float xRot) {
+      if (!(state.npc instanceof EntityCustomNpc npc)) { return; }
+      if (npc.display.getOverlayTexture().isEmpty()) { return; }
+      if (npc.textureGlowLocation == null) {
+         npc.textureGlowLocation = Identifier.parse(npc.display.getOverlayTexture());
       }
+      RenderType type = npc.display.isOverlayGlowing()
+            ? RenderTypes.entityTranslucentEmissive(npc.textureGlowLocation)
+            : RenderTypes.entityTranslucent(npc.textureGlowLocation);
+      submitNodeCollector.order(1).submitModel(getParentModel(), state, poseStack, type, lightCoords,
+            LivingEntityRenderer.getOverlayCoords(state, 0.0F), state.outlineColor, null);
    }
 }

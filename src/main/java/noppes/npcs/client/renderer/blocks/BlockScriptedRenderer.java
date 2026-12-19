@@ -1,22 +1,28 @@
 package noppes.npcs.client.renderer.blocks;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomItems;
 import noppes.npcs.api.ILayerBlockModel;
@@ -25,130 +31,174 @@ import noppes.npcs.api.item.IItemStack;
 import noppes.npcs.api.wrapper.BlockWrapper;
 import noppes.npcs.blocks.tiles.TileScripted;
 import noppes.npcs.blocks.tiles.TileScripted.TextPlane;
-import noppes.npcs.client.ClientEventHandler;
 import noppes.npcs.client.TextBlockClient;
-import noppes.npcs.client.renderer.obj.ModelBuffer;
-import noppes.npcs.client.renderer.obj.ParameterizedModel;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
 
-public class BlockScriptedRenderer<T extends TileScripted> extends BlockRendererInterface<T> {
+public class BlockScriptedRenderer<T extends TileScripted> extends BlockRendererInterface<T, BlockScriptedRenderer.ScriptedRenderState> {
 
-	protected static final Map<String, ParameterizedModel> cache = new HashMap<>();
 	private static final RandomSource random = RandomSource.create();
+    private static final BlockDisplayContext BLOCK_DISPLAY_CONTEXT = BlockDisplayContext.create();
+    private final ItemModelResolver itemModelResolver;
+    private final BlockModelResolver blockModelResolver;
+    private final Font font;
 
-	public BlockScriptedRenderer(BlockEntityRendererProvider.Context dispatcher) { super(dispatcher); }
+    public static class ScriptedRenderState extends BlockEntityRenderState {
+        public boolean overrideModel;
+        public final ItemStackRenderState defaultItem = new ItemStackRenderState();
+        public final List<LayerState> layers = new ArrayList<>();
+        public final List<TextState> texts = new ArrayList<>();
+    }
 
-	@Override
-	public void render(@Nullable T tile, float partialTicks, @Nonnull PoseStack matrixStack, @Nonnull MultiBufferSource buffer, int light, int overlay) {
-		if (tile == null) { return; }
-		// Default model
-        if(overrideModel()){
-			matrixStack.pushPose();
-			matrixStack.translate(0.5F, 0.5F, 0.5F);
-        	renderItem(new ItemStack(CustomBlocks.scripted), matrixStack, buffer, light, overlay);
-			matrixStack.popPose();
-			return;
+    public static class LayerState {
+        public boolean item;
+        public float offsetX, offsetY, offsetZ;
+        public float angleX, angleY, angleZ;
+        public float scaleX, scaleY, scaleZ;
+        public final ItemStackRenderState itemState = new ItemStackRenderState();
+        public final BlockModelRenderState blockState = new BlockModelRenderState();
+    }
+
+    public static class TextState {
+        public final List<Component> lines = new ArrayList<>();
+        public int rotationX, rotationY, rotationZ;
+        public float offsetX, offsetY, offsetZ;
+        public float scale;
+    }
+
+	public BlockScriptedRenderer(BlockEntityRendererProvider.Context dispatcher) {
+        super(dispatcher);
+        itemModelResolver = dispatcher.itemModelResolver();
+        blockModelResolver = dispatcher.blockModelResolver();
+        font = dispatcher.font();
+    }
+
+    @Override
+    public ScriptedRenderState createRenderState() { return new ScriptedRenderState(); }
+
+    @Override
+    public void extractRenderState(T tile, ScriptedRenderState state, float partialTicks, Vec3 cameraPosition,
+                                   ModelFeatureRenderer.CrumblingOverlay breakProgress) {
+        BlockEntityRenderState.extractBase(tile, state, breakProgress);
+        state.layers.clear();
+        state.texts.clear();
+        state.overrideModel = overrideModel();
+        if (state.overrideModel) {
+            itemModelResolver.updateForTopItem(state.defaultItem, new ItemStack(CustomBlocks.scripted),
+                    ItemDisplayContext.NONE, tile.getLevel(), null, 0);
+            return;
         }
-		// Custom models
-		for (ILayerBlockModel layer : new ArrayList<>(tile.getLayers())) {
-			IItemStack itemModel = layer.getItemModel();
-			BlockWrapper blockModel = (BlockWrapper) layer.getBlockModel();
-			String objModel = layer.getOBJModel();
-			if (!itemModel.isEmpty() || !blockModel.isEmpty() || objModel != null) {
-				matrixStack.pushPose();
-				LegacyRenderCompat.noop();
-				// offset
-				matrixStack.translate(layer.getOffset(0), layer.getOffset(1), layer.getOffset(2));
-				// rotate
-				if (layer.isRotate(1)) { matrixStack.mulPose(Axis.YP.rotationDegrees(((float) System.currentTimeMillis() / layer.getRotateSpeed()) % 360)); }
-				else { matrixStack.mulPose(Axis.YP.rotationDegrees(layer.getRotation(1))); }
-				if (layer.isRotate(0)) { matrixStack.mulPose(Axis.XP.rotationDegrees(((float) System.currentTimeMillis() / layer.getRotateSpeed()) % 360)); }
-				else { matrixStack.mulPose(Axis.XP.rotationDegrees(layer.getRotation(0))); }
-				if (layer.isRotate(2)) { matrixStack.mulPose(Axis.ZP.rotationDegrees(((float) System.currentTimeMillis() / layer.getRotateSpeed()) % 360)); }
-				else { matrixStack.mulPose(Axis.ZP.rotationDegrees(layer.getRotation(2))); }
-				// scale
-				matrixStack.scale(layer.getScale(0), layer.getScale(1), layer.getScale(2));
-				// model
-				if (!itemModel.isEmpty()) {
-					matrixStack.translate(0.5F, 0.5F, 0.5F);
-					renderItem(itemModel.getMCItemStack(), matrixStack, buffer, light, overlay);
-				}
-				else if (!blockModel.isEmpty()) {
-					renderBlock(tile, blockModel.getState(), matrixStack, buffer, light, overlay, partialTicks);
-				}
-				else {
-					String key = objModel + layer.getOBJVisibleMeshes() + layer.getOBJMaterialsReplase();
-					if (cache.size() > 500) { cache.clear(); }
-					if (!cache.containsKey(key)) {
-						cache.put(key, ModelBuffer.getParameterizedModel(Identifier.parse(key),
-								layer.getOBJVisibleMeshes(),
-								layer.getOBJMaterialsReplase(),
-								false, 0));
-					}
-					ModelBuffer.render(cache.get(key), matrixStack, buffer, light, overlay);
-				}
-				matrixStack.popPose();
-			}
-		}
-		// texts
-		for (ITextPlane iTextPlane : new ArrayList<>(tile.getTextPlanes())) {
-			if(iTextPlane instanceof TextPlane textPlane &&
-					!iTextPlane.getText().isEmpty()) { drawText(matrixStack, textPlane, buffer, light, overlay); }
-		}
-	}
-	
-	private void drawText(PoseStack matrixStack, TextPlane textPlane, MultiBufferSource buffer, int light, int overlay) {
-		if(textPlane.textBlock == null || textPlane.textHasChanged){
-			textPlane.textBlock = new TextBlockClient(textPlane.text, 336, true, Minecraft.getInstance().player);
-			textPlane.textHasChanged = false;
-		}
-		matrixStack.pushPose();
-		matrixStack.translate(0.5f, 0.5f, 0.5f);
-		matrixStack.mulPose(Axis.YP.rotationDegrees(textPlane.rotationY));
-		matrixStack.mulPose(Axis.XP.rotationDegrees(textPlane.rotationX));
-		matrixStack.mulPose(Axis.ZP.rotationDegrees(textPlane.rotationZ));
-		matrixStack.scale(textPlane.scale, textPlane.scale, 1);
-		matrixStack.translate(textPlane.offsetX, textPlane.offsetY, textPlane.offsetZ);
-        float f1 = 0.6666667F;
-        float f3 = 0.0133F * f1;
-		matrixStack.translate(0.0F, 0.5f, 0.01F);
-		matrixStack.scale(f3, -f3, f3);
-        Font font = Minecraft.getInstance().font;
-        float lineOffset = 0;
-        if (textPlane.textBlock.lines.size() < 14) { lineOffset = (14f - textPlane.textBlock.lines.size()) / 2; }
-    	for(int i = 0; i < textPlane.textBlock.lines.size(); i++){
-			Component text = textPlane.textBlock.lines.get(i);
-    		font.drawInBatch(text, (float) font.width(text) / -2.0f, (int)((lineOffset + i) * (font.lineHeight - 0.3f)),
-					0, false, matrixStack.last().pose(), buffer, Font.DisplayMode.NORMAL, light, overlay);
-    	}
-		matrixStack.popPose();
-	}
-	
-	private void renderItem(ItemStack item, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay) {
-		Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.NONE,
-				light, overlay, matrixStack, buffer, null, 0);
-	}
+        long now = System.currentTimeMillis();
+        for (ILayerBlockModel layer : new ArrayList<>(tile.getLayers())) {
+            IItemStack itemModel = layer.getItemModel();
+            BlockWrapper blockModel = (BlockWrapper) layer.getBlockModel();
+            boolean hasItem = !itemModel.isEmpty();
+            boolean hasBlock = !blockModel.isEmpty();
+            if (!hasItem && !hasBlock) {
+                // 26.1 的 OBJ 烘焙链路仍在外层占位 ModelBuffer 中迁移 这里不再提交旧立即绘制
+                continue;
+            }
+            LayerState layerState = new LayerState();
+            layerState.offsetX = layer.getOffset(0);
+            layerState.offsetY = layer.getOffset(1);
+            layerState.offsetZ = layer.getOffset(2);
+            layerState.angleX = axisAngle(layer, 0, now);
+            layerState.angleY = axisAngle(layer, 1, now);
+            layerState.angleZ = axisAngle(layer, 2, now);
+            layerState.scaleX = layer.getScale(0);
+            layerState.scaleY = layer.getScale(1);
+            layerState.scaleZ = layer.getScale(2);
+            if (hasItem) {
+                layerState.item = true;
+                itemModelResolver.updateForTopItem(layerState.itemState, itemModel.getMCItemStack(),
+                        ItemDisplayContext.NONE, tile.getLevel(), null, layer.getId());
+            } else {
+                BlockState blockState = blockModel.getState();
+                blockModelResolver.update(layerState.blockState, blockState, BLOCK_DISPLAY_CONTEXT);
+                Level level = tile.getLevel();
+                if (level != null && random.nextInt(12) == 1) {
+                    blockState.getBlock().animateTick(blockState, level, tile.getBlockPos(), random);
+                }
+            }
+            state.layers.add(layerState);
+        }
+        for (ITextPlane iTextPlane : new ArrayList<>(tile.getTextPlanes())) {
+            if (!(iTextPlane instanceof TextPlane textPlane) || iTextPlane.getText().isEmpty()) { continue; }
+            if (textPlane.textBlock == null || textPlane.textHasChanged) {
+                textPlane.textBlock = new TextBlockClient(textPlane.text, 336, true, Minecraft.getInstance().player);
+                textPlane.textHasChanged = false;
+            }
+            TextState textState = new TextState();
+            for (Component line : textPlane.textBlock.lines) { textState.lines.add(line); }
+            textState.rotationX = textPlane.rotationX;
+            textState.rotationY = textPlane.rotationY;
+            textState.rotationZ = textPlane.rotationZ;
+            textState.offsetX = textPlane.offsetX;
+            textState.offsetY = textPlane.offsetY;
+            textState.offsetZ = textPlane.offsetZ;
+            textState.scale = textPlane.scale;
+            state.texts.add(textState);
+        }
+    }
 
-	private void renderBlock(@Nonnull T tile, BlockState state, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay, float partialTicks) {
-		Level level = tile.getLevel();
-		if (level != null) {
-			matrixStack.pushPose();
-			ClientEventHandler.renderBlock(level, state, tile.getBlockPos(), matrixStack, buffer, light, overlay, partialTicks);
-			matrixStack.popPose();
-			if (random.nextInt(12) == 1) { state.getBlock().animateTick(state, level, tile.getBlockPos(), random); }
-		}
-	}
-	
-	private boolean overrideModel() {
-		LocalPlayer player = Minecraft.getInstance().player;
-		return player == null ||
-				player.getMainHandItem().getItem() == CustomItems.wand ||
-				player.getMainHandItem().getItem() == CustomItems.scripter;
-	}
+    private static float axisAngle(ILayerBlockModel layer, int axis, long now) {
+        return layer.isRotate(axis) ? ((float) now / layer.getRotateSpeed()) % 360.0F : layer.getRotation(axis);
+    }
+
+    @Override
+    public void submit(ScriptedRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.overrideModel) {
+            poseStack.pushPose();
+            poseStack.translate(0.5F, 0.5F, 0.5F);
+            state.defaultItem.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            poseStack.popPose();
+            return;
+        }
+        for (LayerState layer : state.layers) {
+            poseStack.pushPose();
+            poseStack.translate(layer.offsetX, layer.offsetY, layer.offsetZ);
+            poseStack.mulPose(Axis.YP.rotationDegrees(layer.angleY));
+            poseStack.mulPose(Axis.XP.rotationDegrees(layer.angleX));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(layer.angleZ));
+            poseStack.scale(layer.scaleX, layer.scaleY, layer.scaleZ);
+            if (layer.item) {
+                poseStack.translate(0.5F, 0.5F, 0.5F);
+                layer.itemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            } else {
+                layer.blockState.submitMultiLayer(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            }
+            poseStack.popPose();
+        }
+        for (TextState text : state.texts) { submitText(state.lightCoords, text, poseStack, collector); }
+    }
+
+    private void submitText(int lightCoords, TextState text, PoseStack poseStack, SubmitNodeCollector collector) {
+        poseStack.pushPose();
+        poseStack.translate(0.5F, 0.5F, 0.5F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(text.rotationY));
+        poseStack.mulPose(Axis.XP.rotationDegrees(text.rotationX));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(text.rotationZ));
+        poseStack.scale(text.scale, text.scale, 1.0F);
+        poseStack.translate(text.offsetX, text.offsetY, text.offsetZ);
+        float scale = 0.6666667F * 0.0133F;
+        poseStack.translate(0.0F, 0.5F, 0.01F);
+        poseStack.scale(scale, -scale, scale);
+        float lineOffset = text.lines.size() < 14 ? (14.0F - text.lines.size()) / 2.0F : 0.0F;
+        for (int i = 0; i < text.lines.size(); i++) {
+            var line = text.lines.get(i).getVisualOrderText();
+            collector.submitText(poseStack, font.width(line) / -2.0F,
+                    (lineOffset + i) * (font.lineHeight - 0.3F), line, false,
+                    Font.DisplayMode.NORMAL, lightCoords, 0, 0, 0);
+        }
+        poseStack.popPose();
+    }
+
+    private boolean overrideModel() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player == null ||
+                player.getMainHandItem().getItem() == CustomItems.wand ||
+                player.getMainHandItem().getItem() == CustomItems.scripter;
+    }
 
 }

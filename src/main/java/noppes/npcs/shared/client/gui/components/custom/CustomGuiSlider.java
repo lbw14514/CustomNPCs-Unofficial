@@ -161,10 +161,8 @@ if (textfield != null) {
    }
 
    public void tick() {
-      if (textfield != null) { textfield.tick(); }
    }
 
-   @Override
    public void onRelease(double x, double y) {
       if (sliderValue != startValue) {
          super.playDownSound(Minecraft.getInstance().getSoundManager());

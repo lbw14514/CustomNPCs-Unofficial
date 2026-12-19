@@ -49,9 +49,9 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
         else {
             org.joml.Matrix3x2fStack matrixPose = graphics.pose();
             int size = menu.size - 1;
-            matrixPose.pushPose();
-            matrixPose.translate(guiLeft, guiTop + 20, 0.0f);
-            matrixPose.scale(bgScale, bgScale, bgScale);
+            matrixPose.pushMatrix();
+            matrixPose.translate((float) guiLeft, (float) (guiTop + 20));
+            matrixPose.scale(bgScale, bgScale);
             // background
             int w = imageWidth - 4;
             // up
@@ -66,19 +66,19 @@ public class GuiNPCDeadInventory extends GuiContainerNPCInterface<ContainerDead>
             graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 34, (float)(0), (float)(sh), w, h, 256, 256);
             // left
             if (player.isCreative()) {
-                matrixPose.translate(imageWidth - 5, 0.0f, 0.0f);
+                matrixPose.translate((float) (imageWidth - 5), 0.0f);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, 0, (float)(84), (float)(0), 108, imageHeight - 34, 256, 256);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, background, 0, imageHeight - 34, (float)(84), (float)(sh), 108, h, 256, 256);
-                matrixPose.translate(5 - imageWidth, 0.0f, 0.0f);
+                matrixPose.translate((float) (5 - imageWidth), 0.0f);
             } else {
                 graphics.blit(RenderPipelines.GUI_TEXTURED, background, w, 0, (float)(189), (float)(0), 3, imageHeight - 34, 256, 256);
                 graphics.blit(RenderPipelines.GUI_TEXTURED, background, w, imageHeight - 34, (float)(189), (float)(sh), 3, h, 256, 256);
             }
             // inventory slots
-            matrixPose.translate(-1.0f, -21.0f, 0.0f);
-            if (size > 0) { matrixPose.translate(0.0f, size * 9.0f, 0.0f); }
+            matrixPose.translate(-1.0f, -21.0f);
+            if (size > 0) { matrixPose.translate(0.0f, size * 9.0f); }
             for (Slot slot : menu.slots) { graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.RESOURCE_SLOT, slot.x, slot.y, (float)(0), (float)(0), 18, 18, 256, 256); }
-            matrixPose.popPose();
+            matrixPose.popMatrix();
             // title
             MutableComponent textComponent = Component.translatable("inv.loot.0", npc.getName());
             if (menu.pos > -1) { textComponent.append(Component.translatable("inv.loot.1", menu.playerParent)); }

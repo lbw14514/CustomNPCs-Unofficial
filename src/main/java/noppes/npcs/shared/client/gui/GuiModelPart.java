@@ -73,7 +73,7 @@ public class GuiModelPart extends GuiBasic {
         super();
         parent = parentIn;
         id = idIn;
-        biped = new PlayerModel<>(minecraft.getEntityModels().bakeLayer(ModelLayers.PLAYER), true);
+        biped = new PlayerModel(minecraft.getEntityModels().bakeLayer(ModelLayers.PLAYER), true);
         modelData = ((EntityCustomNpc) parent.npc).modelData;
 
         xPos = xPosIn + (idIn % 2) * 70.0f;
@@ -153,13 +153,13 @@ public class GuiModelPart extends GuiBasic {
     }
 
     public void customRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(xPos, y, 0.0f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(xPos, y);
         // background
         graphics.fill(0, 0, 68, 68, 0x80000000);
         graphics.fill(1, 1, 67, 67, 0xFFC0C0C0);
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         graphics.enableScissor((int) xPos + 1, (int) y + 1, (int) xPos + 67, (int) y + 67);
         if (!parent.hasSubGui()) { renderModel(graphics); }
         else if (parent.getSubGui() instanceof IPartSetting && disableButtons) { renderModel(graphics); }
@@ -183,10 +183,10 @@ public class GuiModelPart extends GuiBasic {
             }
             setHoverText(text);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         graphics.disableScissor();
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override
@@ -231,117 +231,7 @@ public class GuiModelPart extends GuiBasic {
     }
 
     private void renderModel(GuiGraphicsExtractor graphics) {
-        int lt = LightCoordsUtil.FULL_BRIGHT;
-        int ot = OverlayTexture.NO_OVERLAY;
-        renderData.mpmParts = modelData.mpmParts;
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(1.0D, 1.0D, 100.0D + (double) zPos);
-        if (part.menu.equals("part.arms")) { matrixStack.translate(10.0D, 5.0D, 0.0D); }
-        else if (part.menu.equals("part.body")) { matrixStack.translate(6.0D, 0.0D, 0.0D); }
-        matrixStack.scale(1.0F, 1.0F, -1.0F);
-        LegacyRenderCompat.noop();
-
-        matrixStack.pushPose();
-        EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-        noppes.npcs.util.LegacyRenderCompat.noop();
-        MultiBufferSource.BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-        VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
-
-        Lighting.setupForFlatItems();
-        LegacyRenderCompat.noop(() -> {
-            biped.leftLeg.visible = !part.hiddenParts.contains(BodyPart.LEFT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
-            biped.leftPants.visible = biped.leftPants.visible && biped.leftLeg.visible;
-            biped.rightLeg.visible = !part.hiddenParts.contains(BodyPart.RIGHT_LEG) && !part.hiddenParts.contains(BodyPart.LEGS);
-            biped.rightPants.visible = biped.rightPants.visible && biped.rightLeg.visible;
-            biped.leftArm.visible = !part.hiddenParts.contains(BodyPart.LEFT_ARM) && !part.hiddenParts.contains(BodyPart.ARMS);
-            biped.leftSleeve.visible = biped.leftSleeve.visible && biped.leftArm.visible;
-            biped.rightArm.visible = !part.hiddenParts.contains(BodyPart.RIGHT_ARM) && !part.hiddenParts.contains(BodyPart.ARMS);
-            biped.rightSleeve.visible = biped.rightSleeve.visible && biped.rightArm.visible;
-            biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);
-            biped.jacket.visible = biped.jacket.visible && biped.body.visible;
-            biped.head.visible = !part.hiddenParts.contains(BodyPart.HEAD);
-            biped.hat.visible = biped.hat.visible && biped.head.visible;
-            if (part.bodyPart == BodyPart.HEAD) {
-                matrixStack.translate(32.0F, 46.0F, 25.0F);
-                matrixStack.scale(36.0F, 36.0F, 36.0F);
-                matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-                matrixStack.mulPose(Axis.YP.rotation((float)part.previewRotation * 0.017453292F));
-                biped.head.render(matrixStack, iVertex, lt, ot);
-                biped.hat.render(matrixStack, iVertex, lt, ot);
-            }
-            ModelPartWrapper modelPart;
-            if (part.bodyPart == BodyPart.LEGS) {
-                matrixStack.translate(18.0F, 12.0F, 25.0F);
-                matrixStack.scale(36.0F, 36.0F, 36.0F);
-                matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-                matrixStack.mulPose(Axis.YP.rotation((float)part.previewRotation * 0.017453292F));
-                biped.body.render(matrixStack, iVertex, lt, ot);
-                biped.jacket.render(matrixStack, iVertex, lt, ot);
-                if (part.animationType == PartBehaviorType.LEGS) {
-                    modelPart = part.getPart("right_leg");
-                    if (modelPart != null) {
-                        modelPart.setRot(new NopVector3f(biped.rightLeg.xRot, biped.rightLeg.yRot, biped.rightLeg.zRot));
-                        modelPart.setPos(new NopVector3f(biped.rightLeg.x, biped.rightLeg.y, biped.rightLeg.z));
-                    }
-
-                    modelPart = part.getPart("left_leg");
-                    if (modelPart != null) {
-                        modelPart.setRot(new NopVector3f(biped.leftLeg.xRot, biped.leftLeg.yRot, biped.leftLeg.zRot));
-                        modelPart.setPos(new NopVector3f(biped.leftLeg.x, biped.leftLeg.y, biped.leftLeg.z));
-                    }
-                }
-                biped.rightLeg.render(matrixStack, iVertex, lt, ot);
-                biped.rightPants.render(matrixStack, iVertex, lt, ot);
-                biped.leftLeg.render(matrixStack, iVertex, lt, ot);
-                biped.leftPants.render(matrixStack, iVertex, lt, ot);
-            }
-            if (part.bodyPart == BodyPart.ARMS) {
-                matrixStack.translate(18.0F, 12.0F, 25.0F);
-                matrixStack.scale(36.0F, 36.0F, 36.0F);
-                matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-                matrixStack.mulPose(Axis.YP.rotation((float)part.previewRotation * 0.017453292F));
-                biped.body.render(matrixStack, iVertex, lt, ot);
-                biped.jacket.render(matrixStack, iVertex, lt, ot);
-                if (part.animationType == PartBehaviorType.ARMS) {
-                    modelPart = part.getPart("right_arm");
-                    if (modelPart != null) {
-                        modelPart.setRot(new NopVector3f(biped.rightArm.xRot, biped.rightArm.yRot, biped.rightArm.zRot));
-                        modelPart.setPos(new NopVector3f(biped.rightArm.x, biped.rightArm.y, biped.rightArm.z));
-                    }
-
-                    modelPart = part.getPart("left_arm");
-                    if (modelPart != null) {
-                        modelPart.setRot(new NopVector3f(biped.leftArm.xRot, biped.leftArm.yRot, biped.leftArm.zRot));
-                        modelPart.setPos(new NopVector3f(biped.leftArm.x, biped.leftArm.y, biped.leftArm.z));
-                    }
-                }
-                biped.rightArm.render(matrixStack, iVertex, lt, ot);
-                biped.rightSleeve.render(matrixStack, iVertex, lt, ot);
-                biped.leftArm.render(matrixStack, iVertex, lt, ot);
-                biped.leftSleeve.render(matrixStack, iVertex, lt, ot);
-            }
-            if (part.bodyPart == BodyPart.BODY) {
-                matrixStack.translate(18.0F, 18.0F, 25.0F);
-                matrixStack.scale(36.0F, 36.0F, 36.0F);
-                matrixStack.mulPose(Axis.XP.rotation(0.3926991F));
-                matrixStack.mulPose(Axis.YP.rotation((float)part.previewRotation * 0.017453292F));
-                biped.body.render(matrixStack, iVertex, lt, ot);
-                biped.jacket.render(matrixStack, iVertex, lt, ot);
-            }
-            if (part.renderType != PartRenderType.NONE) {
-                MpmPartAbstractClient partC = (MpmPartAbstractClient)part;
-                partC.pos = NopVector3f.ZERO;
-                partC.rot = NopVector3f.ZERO;
-                LayerParts.renderPart(data, partC, matrixStack, iRenderTypeBuffer, lt, (EntityCustomNpc) parent.npc, biped, renderData);
-            }
-        });
-        iRenderTypeBuffer.endBatch();
-        matrixStack.popPose();
-
-        matrixStack.popPose();
-        noppes.npcs.util.LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop();
+        // 2026-12-19 26.1 已移除立即 3D 提交，部件预览待改 EntityRenderState 管线，这里暂占位
     }
 
 }

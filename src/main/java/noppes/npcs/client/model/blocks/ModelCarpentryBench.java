@@ -3,11 +3,15 @@ package noppes.npcs.client.model.blocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.util.Unit;
 import noppes.npcs.shared.client.model.NopModelPart;
 import org.jetbrains.annotations.NotNull;
 
-public class ModelCarpentryBench extends Model {
+public class ModelCarpentryBench extends Model<Unit> {
 
    NopModelPart Leg1 = new NopModelPart(128, 64, 0, 0);
    NopModelPart Leg2;
@@ -24,8 +28,14 @@ public class ModelCarpentryBench extends Model {
    NopModelPart Vice_Screw;
    NopModelPart Blueprint;
 
+   private static ModelPart emptyRoot() {
+      MeshDefinition mesh = new MeshDefinition();
+      mesh.getRoot();
+      return LayerDefinition.create(mesh, 64, 64).bakeRoot();
+   }
+
    public ModelCarpentryBench() {
-      super(RenderType::entityCutoutNoCull);
+      super(emptyRoot(), RenderTypes::entityCutout);
       this.Leg1.addBox(0.0F, 0.0F, 0.0F, 2.0F, 14.0F, 2.0F);
       this.Leg1.setPos(6.0F, 10.0F, 5.0F);
       this.Leg2 = new NopModelPart(128, 64, 0, 0);

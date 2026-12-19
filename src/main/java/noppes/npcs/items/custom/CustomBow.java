@@ -77,9 +77,10 @@ public class CustomBow extends BowItem implements ICustomElement {
             abstractarrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, f * 3.0F, 1.0F);
             if (f == 1.0F) { abstractarrow.setCritArrow(!(critChance > 0.0f) || !(critChance <= 1.0f) || level.getRandom().nextFloat() < critChance); }
             int j = enchantLevel(level, bowStack, Enchantments.POWER);
-            double damage = (attackDamage > 0.0d ? attackDamage : abstractarrow.getBaseDamage()) * (i > 40 ? 1.0d : (double) i / 40.0d);
+            // 26.1 去掉了 AbstractArrow.getBaseDamage 读取器 原版箭初始基础伤害固定 2.0 这里按原语义兜底
+            double damage = (attackDamage > 0.0d ? attackDamage : 2.0d) * (i > 40 ? 1.0d : (double) i / 40.0d);
             abstractarrow.setBaseDamage(damage);
-            if (j > 0) { abstractarrow.setBaseDamage(abstractarrow.getBaseDamage() + (double) j * 0.5D + 0.5D); }
+            if (j > 0) { abstractarrow.setBaseDamage(damage + (double) j * 0.5D + 0.5D); }
             // 26.1 冲击附魔由箭矢发射时的武器附魔在 doKnockback 里读取 不再单独 setKnockback
             if (isFlame || enchantLevel(level, bowStack, Enchantments.FLAME) > 0) { abstractarrow.igniteForSeconds(5.0F); }
             bowStack.hurtAndBreak(1, player, player.getUsedItemHand());

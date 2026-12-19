@@ -776,11 +776,12 @@ public class GuiNpcManageRecipes
    public void resetData() {
       wait = false;
       data.clear();
-      CustomNpcs.proxy.getRecipeManager().getRecipes().forEach(r -> {
+      CustomNpcs.proxy.getRecipeManager().getRecipes().forEach(holder -> {
+         if (!(holder.value() instanceof CraftingRecipe r)) { return; }
          if (r instanceof INpcRecipe || (recipe.isGlobal && !onlyCustomNpc &&
-                 (r instanceof ShapedRecipe sRecipe && sRecipe.getRecipeWidth() < 4 && sRecipe.getRecipeHeight() < 4) ||
-                 (r instanceof ShapelessRecipe lRecipe && lRecipe.getIngredients().size() < 10))) {
-            WrapperRecipe wrapper = WrapperRecipe.of(player, (CraftingRecipe) r);
+                 (r instanceof ShapedRecipe sRecipe && sRecipe.getWidth() < 4 && sRecipe.getHeight() < 4) ||
+                 (r instanceof ShapelessRecipe lRecipe && lRecipe.placementInfo().ingredients().size() < 10))) {
+            WrapperRecipe wrapper = WrapperRecipe.of(player, r, holder.id().identifier());
             if (!data.containsKey(wrapper.isGlobal)) { data.put(wrapper.isGlobal, new LinkedHashMap<>()); }
             if (!data.get(wrapper.isGlobal).containsKey(wrapper.group)) { data.get(wrapper.isGlobal).put(wrapper.group, new ArrayList<>()); }
             data.get(wrapper.isGlobal).get(wrapper.group).add(wrapper);

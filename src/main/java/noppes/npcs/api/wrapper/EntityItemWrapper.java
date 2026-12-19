@@ -2,7 +2,9 @@ package noppes.npcs.api.wrapper;
 
 import java.util.Objects;
 import java.util.UUID;
+import java.lang.reflect.Field;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.item.ItemStack;
 import noppes.npcs.api.NpcAPI;
 import noppes.npcs.api.entity.IEntityItem;
@@ -21,7 +23,19 @@ public class EntityItemWrapper<T extends ItemEntity> extends EntityWrapper<T> im
    }
 
    public void setOwner(String uuid) {
-      this.entity.setThrower(UUID.fromString(uuid));
+      // 26.1 只暴露 setThrower(Entity) 玩家离线时无法写入 UUID 原版字段 thrower 仍是 EntityReference.of(UUID) 这里直接改字段保旧行为
+      if (uuid == null) {
+         this.entity.setThrower(null);
+         return;
+      }
+      try {
+         Field field = ItemEntity.class.getDeclaredField("thrower");
+         field.setAccessible(true);
+         field.set(this.entity, EntityReference.of(UUID.fromString(uuid)));
+      }
+      catch (ReflectiveOperationException e) {
+         throw new IllegalStateException("Failed to set item owner", e);
+      }
    }
 
    public int getPickupDelay() {

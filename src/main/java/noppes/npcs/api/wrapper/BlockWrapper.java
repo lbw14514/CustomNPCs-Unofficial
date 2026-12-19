@@ -19,12 +19,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.IFluidBlock;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.api.IContainer;
@@ -77,7 +77,7 @@ public class BlockWrapper implements IBlock {
       BlockWrapper wrapper;
       if (block instanceof BlockScripted) { wrapper = new BlockScriptedWrapper(level, state, pos); }
       else if (block instanceof BlockScriptedDoor) { wrapper = new BlockScriptedDoorWrapper(level, state, pos); }
-      else if (block instanceof IFluidBlock) { wrapper = new BlockFluidContainerWrapper(level, state, pos); }
+      else if (block instanceof LiquidBlock) { wrapper = new BlockFluidContainerWrapper(level, state, pos); }
       else { wrapper = new BlockWrapper(level, state, pos); }
       if (level != null && pos != null) { wrapper.setTile(level.getBlockEntity(pos)); }
       return wrapper;
@@ -91,7 +91,7 @@ public class BlockWrapper implements IBlock {
       Block block = state.getBlock();
       if (block instanceof BlockScripted) { return new BlockScriptedWrapper(level, state, pos); }
       else if (block instanceof BlockScriptedDoor) { return new BlockScriptedDoorWrapper(level, state, pos); }
-      else if (block instanceof IFluidBlock) { return new BlockFluidContainerWrapper(level, state, pos); }
+      else if (block instanceof LiquidBlock) { return new BlockFluidContainerWrapper(level, state, pos); }
       return new BlockWrapper(level, state, pos);
    }
 
@@ -244,7 +244,8 @@ public class BlockWrapper implements IBlock {
    @Override
    public INbt getBlockEntityNBT() {
       if (tile == null) { throw new CustomNPCsException("This block is not a entity"); }
-      CompoundTag compound = tile.saveWithoutMetadata();
+      // 26.1 保存方块实体需要注册表上下文
+      CompoundTag compound = tile.saveWithoutMetadata(tile.getLevel() != null ? tile.getLevel().registryAccess() : net.minecraft.core.RegistryAccess.EMPTY);
       return new NBTWrapper(compound);
    }
 
@@ -282,7 +283,8 @@ public class BlockWrapper implements IBlock {
          Player player = EntityNPCInterface.GenericPlayer;
          ((IEntityMixin) player).setLevel(level.getMCLevel());
          player.setPos(iPos.getX(), iPos.getY(), iPos.getZ());
-         getMCBlockState().use(player.level(), EntityNPCInterface.CommandPlayer, InteractionHand.MAIN_HAND,
+         // 26.1 BlockState.use 拆成 useItemOn/useWithoutItem 这里按旧语义带着手持物触发
+         getMCBlockState().useItemOn(EntityNPCInterface.CommandPlayer.getMainHandItem(), player.level(), EntityNPCInterface.CommandPlayer, InteractionHand.MAIN_HAND,
                  new BlockHitResult(Vec3.ZERO, Direction.from3DDataValue(side), iPos.blockPos, true));
       }
    }

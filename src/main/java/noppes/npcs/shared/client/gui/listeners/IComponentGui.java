@@ -32,7 +32,5 @@ public interface IComponentGui {
 
    IComponentGui setIsFocused(boolean isFocused);
 
-   void setSize(int width, int height);
-
    GuiComponentType getElementType();
 }

@@ -138,7 +138,7 @@ public class GuiCustomContainer extends GuiBasicContainer<ContainerChestCustom> 
     }
 
     @Override
-    protected void renderLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(@Nonnull GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int color = 0xFFFFFFFF;
         if (guiColor != -1) {
             int r = guiColor >> 16 & 255;

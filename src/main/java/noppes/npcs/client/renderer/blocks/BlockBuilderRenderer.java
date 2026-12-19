@@ -1,55 +1,66 @@
 package noppes.npcs.client.renderer.blocks;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import noppes.npcs.blocks.tiles.TileBuilder;
 import noppes.npcs.schematics.Schematic;
 import noppes.npcs.schematics.SchematicWrapper;
-import org.jetbrains.annotations.NotNull;
 
-public class BlockBuilderRenderer<T extends TileBuilder> extends BlockRendererInterface<T> {
+public class BlockBuilderRenderer<T extends TileBuilder> extends BlockRendererInterface<T, BlockBuilderRenderer.BuilderRenderState> {
 
     public static Schematic schematic = null;
     public static BlockPos pos = null;
 
-    public BlockBuilderRenderer(Context dispatcher) { super(dispatcher); }
-
-    public void render(@NotNull T tile, float partialTicks, @NotNull PoseStack matrixStack, @NotNull MultiBufferSource buffer, int light, int overlay) {
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || !player.isCreative()) { return; }
-        matrixStack.pushPose();
-        LegacyRenderCompat.noop(1.0F, 1.0F, 1.0F, 1.0F);
-        LegacyRenderCompat.noop();
-        if (tile.getSchematic() == null) {
-            drawSelectionBox(matrixStack, buffer, new BlockPos(2, 2, 2));
-        }
-        else {
-            SchematicWrapper schem = tile.getSchematic();
-            if (tile.rotation % 2 == 0) {
-                drawSelectionBox(matrixStack, buffer, new BlockPos(schem.schema.getWidth(), schem.schema.getHeight(), schem.schema.getLength()));
-            } else {
-                drawSelectionBox(matrixStack, buffer, new BlockPos(schem.schema.getLength(), schem.schema.getHeight(), schem.schema.getWidth()));
-            }
-        }
-        matrixStack.popPose();
+    public static class BuilderRenderState extends BlockEntityRenderState {
+        public boolean visible;
+        public int width;
+        public int height;
+        public int length;
     }
 
-    private void drawSelectionBox(@NotNull PoseStack matrixStack, @NotNull MultiBufferSource buffer, BlockPos blockPos) {
-        AABB bb = new AABB(BlockPos.ZERO, blockPos);
-        matrixStack.translate(1.0F, 0.0F, 1.0F);
-        noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, buffer.getBuffer(RenderTypes.lines()), bb, 1.0F, 0.0F, 0.0F, 1.0F);
+    public BlockBuilderRenderer(Context dispatcher) { super(dispatcher); }
+
+    @Override
+    public BuilderRenderState createRenderState() { return new BuilderRenderState(); }
+
+    @Override
+    public void extractRenderState(T tile, BuilderRenderState state, float partialTicks, Vec3 cameraPosition,
+                                   ModelFeatureRenderer.CrumblingOverlay breakProgress) {
+        BlockEntityRenderState.extractBase(tile, state, breakProgress);
+        LocalPlayer player = Minecraft.getInstance().player;
+        state.visible = player != null && player.isCreative();
+        SchematicWrapper schem = tile.getSchematic();
+        if (schem == null) {
+            state.width = 2;
+            state.height = 2;
+            state.length = 2;
+        } else if (tile.rotation % 2 == 0) {
+            state.width = schem.schema.getWidth();
+            state.height = schem.schema.getHeight();
+            state.length = schem.schema.getLength();
+        } else {
+            state.width = schem.schema.getLength();
+            state.height = schem.schema.getHeight();
+            state.length = schem.schema.getWidth();
+        }
+    }
+
+    @Override
+    public void submit(BuilderRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (!state.visible) { return; }
+        poseStack.pushPose();
+        poseStack.translate(1.0F, 0.0F, 1.0F);
+        submitLineBox(collector, poseStack, 0.0F, 0.0F, 0.0F,
+                state.width, state.height, state.length, 0xFFFF0000, 1.0F);
+        poseStack.popPose();
     }
 
 }

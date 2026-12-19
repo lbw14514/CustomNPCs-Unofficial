@@ -1,25 +1,19 @@
 package noppes.npcs.client;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.google.common.collect.Lists;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
-import com.mojang.blaze3d.platform.TextureUtil;
-import com.mojang.blaze3d.systems.RenderSystem;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.IntBuffer;
 import java.util.*;
 import javax.annotation.Nonnull;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.DefaultPlayerSkin;
@@ -31,11 +25,11 @@ import noppes.npcs.controllers.PlayerSkinController;
 import noppes.npcs.controllers.data.SkinData;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.mixin.multiplayer.IPlayerInfoMixin;
+import noppes.npcs.shared.client.util.CTextureUtil;
 import noppes.npcs.shared.client.util.ImageDownloadAlt;
 import noppes.npcs.shared.client.util.ResourceDownloader;
 import noppes.npcs.shared.common.util.LogWriter;
 import org.apache.commons.compress.utils.IOUtils;
-import org.lwjgl.opengl.GL11;
 
 public class SkinUtil {
 
@@ -72,14 +66,19 @@ public class SkinUtil {
          if (createdSkins.contains(location)) { return; }
          String locSkin = String.format("assets/%s/%s", location.getNamespace(), location.getPath());
          File file = new File(CustomNpcs.Dir, locSkin);
-         if (!file.exists()) { ResourceDownloader.load(new ImageDownloadAlt(file, skinData.getUrl(), location, DefaultPlayerSkin.getDefaultSkin(), true, () -> {})); }
+         if (!file.exists()) {
+            ResourceDownloader.load(new ImageDownloadAlt(file, skinData.getUrl(), location, DefaultPlayerSkin.getDefaultTexture(), true, () -> {}));
+         } else {
+            // 缓存命中也要注册，26.1 的 TextureManager 不再按需加载已登记的 SimpleTexture
+            texturemanager.registerAndLoad(location, new ImageDownloadAlt(file, skinData.getUrl(), location, DefaultPlayerSkin.getDefaultTexture(), true, () -> {}));
+         }
          createdSkins.add(location);
          return;
       }
       if (skinData.isLocation()) {
          if (createdSkins.contains(location)) { return; }
          LogWriter.debug("Set location: "+location+"; "+skinData);
-         texturemanager.register(location, new SimpleTexture(location));
+         texturemanager.registerAndLoad(location, new SimpleTexture(location));
          createdSkins.add(location);
          return;
       }
@@ -119,9 +118,8 @@ public class SkinUtil {
          LogWriter.debug("Create new skin: " + file.getAbsolutePath());
       }
       catch (Exception ignored) { }
-      SimpleTexture texture = new SimpleTexture(location);
-      TextureUtil.prepareImage(texture.getId(), skinImage.getWidth(), skinImage.getHeight());
-      uploadBufferedImageContents(skinImage, texture.getId());
+      // 26.1 走 DynamicTexture 创建 GpuTexture，旧的整数纹理 ID 与立即 GL 上传已不存在
+      DynamicTexture texture = new DynamicTexture(location::toString, CTextureUtil.toNativeImage(skinImage));
       texturemanager.register(location, texture);
       createdSkins.add(location);
    }
@@ -139,33 +137,6 @@ public class SkinUtil {
       catch (IOException ignored) { }
       finally { IOUtils.closeQuietly(imageStream); }
       return null;
-   }
-
-   private static void uploadBufferedImageContents(BufferedImage bufferedimage, int id) {
-      int width = bufferedimage.getWidth();
-      int height = bufferedimage.getHeight();
-      int[] lvt_8_1_ = new int[width * height];
-      bufferedimage.getRGB(0, 0, width, height, lvt_8_1_, 0, width);
-      IntBuffer intbuffer = ByteBuffer.allocateDirect(4 * width * height).order(ByteOrder.nativeOrder()).asIntBuffer();
-      intbuffer.put(lvt_8_1_);
-      intbuffer.flip();
-      LegacyRenderCompat.noop(33984);
-      RenderSystem.bindTexture(id);
-      initTexture(intbuffer, width, height);
-   }
-
-   public static void initTexture(IntBuffer intBuffer, int width, int height) {
-      GL11.glPixelStorei(GL11.GL_UNPACK_SWAP_BYTES, 0);
-      GL11.glPixelStorei(GL11.GL_UNPACK_LSB_FIRST, 0);
-      GL11.glPixelStorei(GL11.GL_UNPACK_ROW_LENGTH, 0);
-      GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_ROWS, 0);
-      GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_PIXELS, 0);
-      GL11.glPixelStorei(GL11.GL_UNPACK_ALIGNMENT, 4);
-      GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA, width, height, 0, 32993, 33639, intBuffer);
-      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL11.GL_REPEAT);
-      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL11.GL_REPEAT);
-      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
-      GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
    }
 
    private static BufferedImage colorTexture(BufferedImage buffer, Color color) {

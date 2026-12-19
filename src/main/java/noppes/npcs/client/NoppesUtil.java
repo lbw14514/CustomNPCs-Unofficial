@@ -61,7 +61,7 @@ public class NoppesUtil {
       CustomNpcs.proxy.openGui(player, guiscreen);
    }
 
-   public static void openFolder(File dir) { net.minecraft.Util.getPlatform().openFile(dir); }
+   public static void openFolder(File dir) { net.minecraft.util.Util.getPlatform().openFile(dir); }
 
    public static void clickSound() { Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)); }
 
@@ -157,7 +157,7 @@ public class NoppesUtil {
          n = "Example Custom " + t.toUpperCase().charAt(0) + t.substring(1);
       }
       if (customitem instanceof CustomArmor armor) {
-         String t = armor.getEquipmentSlot().getName();
+         String t = armor.getType().getName();
          n += " (" + t.toUpperCase().charAt(0) + t.substring(1) + ")";
       }
       while (n.indexOf('_') != -1) { n = n.replace('_', ' '); }
@@ -175,7 +175,7 @@ public class NoppesUtil {
          Map<File, BufferedImage> textures = new HashMap<>();
          File texture = new File(texturesDir, name + ".png");
          float offsetColor = rnd.nextFloat();
-         if (customitem.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
+         if (customitem.getCustomNbt().getMCNBT().getBooleanOr("IsOBJModel", false)) {
             if (!texture.exists()) {
                textures.put(texture, getBufferImageOffset(getBufferedImage("ba.png", 16, 16), offsetColor));
             }
@@ -330,7 +330,7 @@ public class NoppesUtil {
          Map<File, BufferedImage> textures = new HashMap<>();
          BufferedImage bb = getBufferedImage("bb.png", 16, 16);
          float offsetColor = rnd.nextFloat();
-         if (customblock.getCustomNbt().getBooleanOr("IsOBJModel", false)) {
+         if (customblock.getCustomNbt().getMCNBT().getBooleanOr("IsOBJModel", false)) {
             File textureFile = new File(textBlocksDir, name + ".png");
             File topFile = new File(textBlocksDir, name + "_top.png");
             if (!textureFile.exists() || !topFile.exists()) {
@@ -357,7 +357,7 @@ public class NoppesUtil {
                      Util.instance.saveFile(flowMCmetaFile, NoppesUtilServer.getDataFile("wmf.dat", fileName, name));
                      // images
                      ICustomElement element = CustomBlocks.customfluid.get(CustomNpcs.MODID + ":custom_fluid_" + name);
-                     int tint = customblock.getCustomNbt().getCompoundOrEmpty("FluidType").getInteger("tintColor");
+                     int tint = customblock.getCustomNbt().getMCNBT().getCompoundOrEmpty("FluidType").getIntOr("tintColor", 0);
                      if (element instanceof CustomFluid fluid && fluid.getBlock() != null) { tint = fluid.getFluidType().getTintColor(); }
                      textures.put(textureFile, getBufferImageTint(getBufferedImage("wo.png", 8, 8), tint));
                      textures.put(flowFile, getBufferedImage("wf.png", 32, 512));

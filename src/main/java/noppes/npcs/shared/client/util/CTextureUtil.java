@@ -1,118 +1,48 @@
 package noppes.npcs.shared.client.util;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.MemoryTracker;
-import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.platform.NativeImage;
 import java.awt.image.BufferedImage;
-import java.nio.IntBuffer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
 
 @OnlyIn(Dist.CLIENT)
 public class CTextureUtil {
 
-   private static final IntBuffer DATA_BUFFER = MemoryTracker.create(16777216).asIntBuffer();
-   private static final float[] COLOR_GAMMAS = new float[256];
+   public static NativeImage toNativeImage(BufferedImage image) {
+      int width = image.getWidth();
+      int height = image.getHeight();
+      int[] pixels = new int[width * height];
+      image.getRGB(0, 0, width, height, pixels, 0, width);
+      NativeImage nativeImage = new NativeImage(NativeImage.Format.RGBA, width, height, false);
+      for (int y = 0; y < height; ++y) {
+         for (int x = 0; x < width; ++x) {
+            nativeImage.setPixel(x, y, pixels[x + y * width]);
+         }
+      }
+      return nativeImage;
+   }
 
+   // 26.1 纹理由 TextureManager 按 Identifier 管理 GpuTexture，旧整数纹理 ID 的立即上传接口没有对应物，保留占位避免外部调用编译失败
+   @Deprecated
    public static void deleteTexture(int textureId) {
-      LegacyRenderCompat.noop(textureId);
    }
 
+   @Deprecated
    public static int uploadTextureImage(int textureId, BufferedImage texture) {
-      return uploadTextureImageSub(textureId, texture, 0, 0);
-   }
-
-   public static void allocateTexture(int textureId, int width, int height) {
-      allocateTextureImpl(textureId, 0, width, height);
-   }
-
-   public static void allocateTextureImpl(int glTextureId, int mipmapLevels, int width, int height) {
-      RenderSystem.assertOnRenderThreadOrInit();
-      deleteTexture(glTextureId);
-      bind(glTextureId);
-      if (mipmapLevels >= 0) {
-         LegacyRenderCompat.noop(3553, 33085, mipmapLevels);
-         LegacyRenderCompat.noop(3553, 33082, 0);
-         LegacyRenderCompat.noop(3553, 33083, mipmapLevels);
-         GlStateManager._texParameter(3553, 34049, 0.0F);
-      }
-
-      for(int i = 0; i <= mipmapLevels; ++i) {
-         GlStateManager._texImage2D(3553, i, 6408, width >> i, height >> i, 0, 6408, 5121, null);
-      }
-
-   }
-
-   public static int uploadTextureImageSub(int textureId, BufferedImage bufferedimage, int width, int height) {
-      uploadTextureImageSubImpl(textureId, bufferedimage, width, height);
       return textureId;
    }
 
-   private static void uploadTextureImageSubImpl(int textureId, BufferedImage bufferedimage, int width, int height) {
-      if (bufferedimage != null) {
-         int i = bufferedimage.getWidth();
-         int j = bufferedimage.getHeight();
-         int[] aint = new int[i * j];
-         bufferedimage.getRGB(0, 0, i, j, aint, 0, i);
-         IntBuffer intbuffer = BufferUtils.createIntBuffer(i * j);
-         intbuffer.put(aint);
-         LegacyRenderCompat.noop(33984);
-         LegacyRenderCompat.noop(textureId);
-         GL11.glPixelStorei(3312, 0);
-         GL11.glPixelStorei(3313, 0);
-         GL11.glPixelStorei(3314, 0);
-         GL11.glPixelStorei(3315, 0);
-         GL11.glPixelStorei(3316, 0);
-         GL11.glPixelStorei(3317, 4);
-         GL11.glTexImage2D(3553, 0, 6408, bufferedimage.getWidth(), bufferedimage.getHeight(), 0, 32993, 33639, intbuffer);
-         GL11.glTexParameteri(3553, 10240, 9728);
-         GL11.glTexParameteri(3553, 10241, 9729);
-      }
+   @Deprecated
+   public static void allocateTexture(int textureId, int width, int height) {
    }
 
-   private static void setTextureClamped(boolean p_110997_0_) {
-      if (p_110997_0_) {
-         LegacyRenderCompat.noop(3553, 10242, 10496);
-         LegacyRenderCompat.noop(3553, 10243, 10496);
-      } else {
-         LegacyRenderCompat.noop(3553, 10242, 10497);
-         LegacyRenderCompat.noop(3553, 10243, 10497);
-      }
-
+   @Deprecated
+   public static void allocateTextureImpl(int glTextureId, int mipmapLevels, int width, int height) {
    }
 
-   private static void setTextureBlurred(boolean p_147951_0_) {
-      setTextureBlurMipmap(p_147951_0_, false);
-   }
-
-   private static void setTextureBlurMipmap(boolean p_147954_0_, boolean p_147954_1_) {
-      if (p_147954_0_) {
-         LegacyRenderCompat.noop(3553, 10241, p_147954_1_ ? 9987 : 9729);
-         LegacyRenderCompat.noop(3553, 10240, 9729);
-      } else {
-         LegacyRenderCompat.noop(3553, 10241, p_147954_1_ ? 9986 : 9728);
-         LegacyRenderCompat.noop(3553, 10240, 9728);
-      }
-
-   }
-
-   private static void copyToBuffer(int[] src, int length) {
-      copyToBufferPos(src, 0, length);
-   }
-
-   private static void copyToBufferPos(int[] src, int offset, int length) {
-      DATA_BUFFER.clear();
-      DATA_BUFFER.put(src, offset, length);
-      DATA_BUFFER.position(0).limit(length);
-   }
-
-   static void bind(int binding) {
-      RenderSystem.assertOnRenderThreadOrInit();
-      GlStateManager._bindTexture(binding);
+   @Deprecated
+   public static int uploadTextureImageSub(int textureId, BufferedImage bufferedimage, int width, int height) {
+      return textureId;
    }
 
    public static int[] updateAnaglyph(int[] colors) {
@@ -130,12 +60,6 @@ public class CTextureUtil {
       int j1 = (j * 30 + k * 70) / 100;
       int k1 = (j * 30 + l * 70) / 100;
       return i << 24 | i1 << 16 | j1 << 8 | k1;
-   }
-
-   static {
-      for(int i1 = 0; i1 < COLOR_GAMMAS.length; ++i1) {
-         COLOR_GAMMAS[i1] = (float)Math.pow((float)i1 / 255.0F, 2.2D);
-      }
    }
 
 }

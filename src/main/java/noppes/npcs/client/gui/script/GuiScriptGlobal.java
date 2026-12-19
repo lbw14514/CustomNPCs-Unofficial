@@ -21,7 +21,7 @@ public class GuiScriptGlobal extends GuiNPCInterface {
       super.init();
       for (int i = 0; i < 5; i++) {
          GuiButtonNop button = addButton(i, guiLeft + 38, guiTop + 20 + i * 30, Component.empty())
-                 .setSize(100, 20);
+                 .withSize(100, 20);
          switch (i) {
             case 1: button.setHoverTexts("script.hover.npcs").setDisplayText("NPC"); break;
             case 2: button.setHoverTexts("script.hover.forge").setDisplayText("Forge"); break;

@@ -75,7 +75,7 @@ public class MusicData {
                             byte[] byteArray = new byte[]{t[i+6],t[i+7],t[i+8],t[i+9],t[i+10],t[i+11],t[i+12],t[i+13]};
                             ByteBuffer bb = ByteBuffer.wrap(byteArray);
                             bb.order(ByteOrder.LITTLE_ENDIAN);
-                            length = bb.getIntOr(0, 0);
+                            length = bb.getInt(0);
                         }
                     }
                     for (int i = 0; i<size-8-2-4 && rate<0; i++) {
@@ -84,11 +84,11 @@ public class MusicData {
                             byte[] byteArray = new byte[]{t[i+11],t[i+12],t[i+13],t[i+14]};
                             ByteBuffer bb = ByteBuffer.wrap(byteArray);
                             bb.order(ByteOrder.LITTLE_ENDIAN);
-                            rate = bb.getIntOr(0, 0);
+                            rate = bb.getInt(0);
                         }
                     }
                     stream.close();
-                    durations.put(resource, Math.max(0L, length * 1000L / rate));
+                    durations.put(resource, rate > 0 ? Math.max(0L, length * 1000L / rate) : 0L);
                 }
             }
             catch (Exception ignored) { }

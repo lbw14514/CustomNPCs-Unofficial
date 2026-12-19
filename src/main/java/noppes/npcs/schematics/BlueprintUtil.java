@@ -79,7 +79,7 @@ public class BlueprintUtil {
          short modListSize = (short)modsList.size();
 
          for(int i = 0; i < modListSize; ++i) {
-            requiredMods.add(modsList.get(i).getAsString());
+            requiredMods.add(modsList.getStringOr(i, ""));
             if (!ModList.get().isLoaded(requiredMods.get(i))) {
                Logger var10000 = Logger.getGlobal();
                Level var10001 = Level.WARNING;
@@ -94,7 +94,7 @@ public class BlueprintUtil {
          BlockState[] palette = new BlockState[paletteSize];
 
          for(short i = 0; i < palette.length; ++i) {
-            palette[i] = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), paletteTag.getCompoundOrEmpty(i));
+            palette[i] = NbtUtils.readBlockState(BuiltInRegistries.BLOCK, paletteTag.getCompoundOrEmpty(i));
          }
 
          short[][][] blocks = convertSaveDataToBlocks(tag.getIntArray("blocks").orElse(new int[0]), sizeX, sizeY, sizeZ);
@@ -195,7 +195,7 @@ public class BlueprintUtil {
                }
                BlockEntity te = level.getBlockEntity(pos.offset(x, y, z));
                if (te != null) {
-                  CompoundTag teTag = te.serializeNBT();
+                  CompoundTag teTag = noppes.npcs.util.NbtCompat.saveBlockEntity(te);
                   teTag.putInt("x", x);
                   teTag.putInt("y", y);
                   teTag.putInt("z", z);
@@ -210,7 +210,7 @@ public class BlueprintUtil {
       states = palette.toArray(states);
       CompoundTag[] tes = new CompoundTag[tileEntities.size()];
       tes = tileEntities.toArray(tes);
-      Blueprint schem = new Blueprint(sizeX, sizeY, sizeZ, (byte) palette.size(), states, structure, tes, requiredMods);
+      Blueprint schem = new Blueprint(sizeX, sizeY, sizeZ, (short) palette.size(), states, structure, tes, requiredMods);
       if (name != null) { schem.setName(name); }
       if (architects != null) { schem.setArchitects(architects); }
       return schem;

@@ -6,6 +6,7 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import noppes.npcs.client.model.ModelNpcPlayer;
 import noppes.npcs.client.parts.ModelData;
 import noppes.npcs.constants.EnumParts;
 import noppes.npcs.entity.EntityNPCInterface;
@@ -65,6 +66,12 @@ public class AnimationHandler {
          copyPose(playerModel.leftSleeve, playerModel.leftArm);
          copyPose(playerModel.rightSleeve, playerModel.rightArm);
          copyPose(playerModel.jacket, playerModel.body);
+      } else if (bipedModel instanceof ModelNpcPlayer npcPlayer) {
+         copyPose(npcPlayer.leftPants, npcPlayer.leftLeg);
+         copyPose(npcPlayer.rightPants, npcPlayer.rightLeg);
+         copyPose(npcPlayer.leftSleeve, npcPlayer.leftArm);
+         copyPose(npcPlayer.rightSleeve, npcPlayer.rightArm);
+         copyPose(npcPlayer.jacket, npcPlayer.body);
       }
 
       copyPose(bipedModel.hat, bipedModel.head);

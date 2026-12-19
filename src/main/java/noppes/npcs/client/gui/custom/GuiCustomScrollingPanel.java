@@ -54,9 +54,7 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
       mouseX -= comps.x;
       mouseY -= comps.y;
       matrixStack.pushMatrix();
-      PoseStack posestack = RenderSystem.getModelViewStack();
-      posestack.pushPose();
-      posestack.translate((float)comps.x, (float)comps.y, 10.0F);
+      matrixStack.translate((float) comps.x, (float) comps.y);
       LegacyRenderCompat.noop();
       if (canScroll()) {
          scrollbar.extractRenderState(graphics, mouseX, mouseY, partialTicks);
@@ -95,7 +93,6 @@ public class GuiCustomScrollingPanel extends GuiCustomComponents {
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
       }
       matrixStack.popMatrix();
-      posestack.popPose();
       LegacyRenderCompat.noop();
    }
 

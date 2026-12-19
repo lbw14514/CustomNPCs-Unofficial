@@ -63,8 +63,8 @@ public class ItemNbtBook extends Item implements INPCToolItem {
    }
 
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level level, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.nbt.book"));
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.nbt.book"));
    }
 
 }

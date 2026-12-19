@@ -107,11 +107,10 @@ if (isHovered && !hoverText.isEmpty()) { listener.setHoverText(hoverText); }
     public YDEAreaNop setIsFocused(boolean isFocused) { return this; }
 
     @Override
-    public YDEAreaNop setSize(int width, int height) {
+    public void setSize(int width, int height) {
         area.width = width;
         area.height = height;
         font = new ClientProxy.FontContainer("JetBrainsMono", area.height / 6);
-        return null;
     }
 
     @Override

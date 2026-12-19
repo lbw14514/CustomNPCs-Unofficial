@@ -162,7 +162,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       }
    }
 
-   @Override
    private void handleOnDrag(double mouseX, double mouseY, double dx, double dy) {
       setSliderValue((float) (mouseX - (double)(getX() + 4)) / (float)(width - 8));
    }
@@ -236,7 +235,6 @@ public class GuiSliderNop extends AbstractWidget implements IComponentGui {
       return this;
    }
 
-   @Override
    public GuiSliderNop withSize(int widthIn, int heightIn) {
       setSize(widthIn, heightIn);
       return this;

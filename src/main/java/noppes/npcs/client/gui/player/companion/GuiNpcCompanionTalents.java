@@ -113,7 +113,7 @@ public class GuiNpcCompanionTalents extends GuiNPCInterface {
       int y = guiTop + 28 + i / 2 * 26;
       int x = guiLeft + 4 + i % 2 * 84;
       GuiNpcCompanionTalents.GuiTalent gui = new GuiNpcCompanionTalents.GuiTalent(role, talent, x, y);
-      gui.init(minecraft, width, height);
+      gui.init(width, height);
       talents.put(i, gui);
       if (role.getTalentLevel(talent) < 5) {
          addButton(i + 10, x + 26, y, "+")

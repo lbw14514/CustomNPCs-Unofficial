@@ -42,11 +42,11 @@ public class ContainerNPCBank extends AbstractContainerMenu {
       // Server
       BankData bd = new BankData(bank, "");
       if (playerInventory.player instanceof ServerPlayer sPlayer) {
-         PlayerData pd = PlayerDataController.instance.getDataFromUsername(sPlayer.getServer(), ContainerNPCBank.editPlayerBankData);
+         PlayerData pd = PlayerDataController.instance.getDataFromUsername(sPlayer.level().getServer(), ContainerNPCBank.editPlayerBankData);
          if (pd == null) {
             ContainerNPCBank.editPlayerBankData = null;
             Packets.send(sPlayer, new PacketBankSetPlayer(""));
-            pd = PlayerDataController.instance.getDataFromUsername(sPlayer.getServer(), sPlayer.getName().getString());
+            pd = PlayerDataController.instance.getDataFromUsername(sPlayer.level().getServer(), sPlayer.getName().getString());
          }
          if (pd != null) {
             bd = pd.bankData.get(bank.id);

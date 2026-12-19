@@ -3,7 +3,7 @@ package noppes.npcs.api.wrapper.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -51,7 +51,7 @@ implements IMinecraft {
     public int getDisplayHeight() { return minecraft.getWindow().getScreenHeight(); }
 
     @Override
-    public float getRenderPartialTicks() { return minecraft.getPartialTick(); }
+    public float getRenderPartialTicks() { return minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false); }
 
     @Override
     public ResourceManager getResourceManager() { return minecraft.getResourceManager(); }
@@ -63,7 +63,8 @@ implements IMinecraft {
     public SoundManager getSoundHandler() { return minecraft.getSoundManager(); }
 
     @Override
-    public ItemRenderer getItemRenderer() { return minecraft.getItemRenderer(); }
+    // 26.1 移除了旧 ItemRenderer 物品立即渲染体系 这里只能给出新的物品模型解析器 有坑 脚本若强转旧类型会失败
+    public Object getItemRenderer() { return minecraft.getItemModelResolver(); }
 
     @Override
     public double getWidth() { return minecraft.getWindow().getWidth(); }

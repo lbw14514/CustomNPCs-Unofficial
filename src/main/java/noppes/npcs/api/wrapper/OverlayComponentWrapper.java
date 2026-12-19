@@ -52,8 +52,8 @@ public abstract class OverlayComponentWrapper implements IOverlayComponent {
       id = iNbt.getInteger("id");
       scale = 1.0f;
       alignment = AlignmentType.NONE;
-      if (iNbt.has("scale", Tag.TAG_ANY_NUMERIC)) { setScale(iNbt.getFloatOr("scale", 0.0f)); }
-      if (iNbt.has("alignment", Tag.TAG_ANY_NUMERIC)) { setAlignment(iNbt.getInteger("alignment")); }
+      if (iNbt.mcGetTag("scale") instanceof net.minecraft.nbt.NumericTag) { setScale(iNbt.getFloat("scale")); }
+      if (iNbt.mcGetTag("alignment") instanceof net.minecraft.nbt.NumericTag) { setAlignment(iNbt.getInteger("alignment")); }
    }
 
    @Override

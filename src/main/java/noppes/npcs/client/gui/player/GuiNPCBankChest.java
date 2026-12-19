@@ -351,7 +351,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
          if (!isMany) { LegacyRenderCompat.noop(0.5f, 0.5f, 0.5f, 1.0F); }
          // place
          matrixStack.pushMatrix();
-         matrixStack.translate(u + 181.5, v + 18);
+         matrixStack.translate((float) (u + 181.5), (float) (v + 18));
          matrixStack.scale(0.5f, 0.5f);
          graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 0, (float)(236), (float)(0), 20, 170, 256, 256); // up
          graphics.blit(RenderPipelines.GUI_TEXTURED, INVENTORY_ITEMS, 0, 170, (float)(236), (float)(86), 20, 170, 256, 256); // down
@@ -387,7 +387,8 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                if (isMouseHover(mouseX, mouseY, xs, yh, 16, hy)) {
                   hoverSlot = slot;
                   if (hoverSlot.isHighlightable()) {
-                     renderSlotHighlight(graphics, xs, ys, 0, getSlotColor(s));
+                     // 26.1 移除了 getSlotColor/renderSlotHighlight，直接用半透明白色高亮
+                     graphics.fill(xs, ys, xs + 16, ys + 16, 0x80FFFFFF);
                      LegacyRenderCompat.noop();
                   }
                }
@@ -692,7 +693,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
             hovering = true;
             int k = Math.min(itemstack1.getMaxStackSize(), slotIn.getMaxStackSize(itemstack1));
             int l = slotIn.getItem().isEmpty() ? 0 : slotIn.getItem().getCount();
-            int i1 = AbstractContainerMenu.getQuickCraftPlaceCount(quickCraftSlots, quickCraftingType, itemstack1) + l;
+            int i1 = AbstractContainerMenu.getQuickCraftPlaceCount(quickCraftSlots.size(), quickCraftingType, itemstack1) + l;
             if (i1 > k) {
                i1 = k;
                s = ChatFormatting.YELLOW.toString() + k;
@@ -706,10 +707,9 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
       graphics.pose().pushMatrix();
       graphics.pose().translate(0.0F, 0.0F);
       if (itemstack.isEmpty() && slotIn.isActive()) {
-         Pair<Identifier, Identifier> pair = slotIn.getNoItemIcon();
-         if (pair != null) {
-            TextureAtlasSprite textureatlassprite = minecraft.getTextureAtlas(pair.getFirst()).apply(pair.getSecond());
-            graphics.blit(xPos, yPos, 0, 16, 16, textureatlassprite);
+          Identifier icon = slotIn.getNoItemIcon();
+          if (icon != null) {
+             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, xPos, yPos, 16, 16);
             flag1 = true;
          }
       }
@@ -733,7 +733,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                ItemStack itemstack1 = slot.getItem();
                int i = itemstack1.isEmpty() ? 0 : itemstack1.getCount();
                int j = Math.min(itemstack.getMaxStackSize(), slot.getMaxStackSize(itemstack));
-               int k = Math.min(AbstractContainerMenu.getQuickCraftPlaceCount(quickCraftSlots, quickCraftingType, itemstack) + i, j);
+               int k = Math.min(AbstractContainerMenu.getQuickCraftPlaceCount(quickCraftSlots.size(), quickCraftingType, itemstack) + i, j);
                int quickCraftingRemainder = ((IAbstractContainerScreenMixin) this).getQuickCraftingRemainder();
                ((IAbstractContainerScreenMixin) this).setQuickCraftingRemainder(quickCraftingRemainder - (k - i));
             }
@@ -825,7 +825,7 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                double f1 = ValueUtil.correctDouble(85.714286d * Math.pow(d1, 3.0d) + 7.142857d * Math.pow(d1, 2.0d) + 17.0d * d1,
                        0.0d, 21.0f);
                matrixStack.scale(f0, 1.0f);
-               matrixStack.translate(f1, -4.0d);
+               matrixStack.translate((float) f1, -4.0f);
                graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(136), (float)(0), 20, 41, 256, 256);
                matrixStack.pushMatrix();
                matrixStack.scale(2.0f * (float) d1, 1.0f);
@@ -837,12 +837,12 @@ public class GuiNPCBankChest extends GuiContainerNPCInterface<ContainerNPCBank> 
                double f1 = ValueUtil.correctDouble(38.50667d * Math.pow(d1, 3.0d) - 28.824 * Math.pow(d1, 2.0d) + 29.395333d * d1 - 1.078d,
                        11.227d, 38.0d);
                matrixStack.scale(f0, 1.0f);
-               matrixStack.translate(f1, -4.0f);
+               matrixStack.translate((float) f1, -4.0f);
                graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(130), (float)(0), 26, 41, 256, 256);
             }
          }
          else {
-            matrixStack.translate(38.0f, -4.0d);
+            matrixStack.translate(38.0f, -4.0f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, SAFE, 0, 0, (float)(130), (float)(0), 26, 41, 256, 256);
          }
          long l = System.currentTimeMillis() - lastTick;

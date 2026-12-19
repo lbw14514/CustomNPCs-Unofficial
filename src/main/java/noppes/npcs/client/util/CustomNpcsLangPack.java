@@ -6,6 +6,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.fml.loading.FMLPaths;
@@ -18,6 +19,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 
 @OnlyIn(Dist.CLIENT)
 public class CustomNpcsLangPack {
@@ -36,13 +39,20 @@ public class CustomNpcsLangPack {
     @SuppressWarnings("ConstantConditions")
     private static void registerReloadListener() {
         ((ReloadableResourceManager) Minecraft.getInstance().getResourceManager())
-                .registerReloadListener((stage, resourceManager, preparationsProfiler, reloadProfiler, backgroundExecutor, gameExecutor) -> stage.wait(null)
+                .registerReloadListener(new PreparableReloadListener() {
+                    @Override
+                    public CompletableFuture<Void> reload(SharedState currentReload, Executor taskExecutor,
+                                                          PreparationBarrier preparationBarrier, Executor reloadExecutor) {
+                        return CompletableFuture.<Void>runAsync(() -> {}, taskExecutor)
+                                .thenCompose(preparationBarrier::wait)
                                 .thenRunAsync(() -> {
-                    try {
-                        reload();
-                        check();
-                    } catch (Exception e) { LogWriter.error(e); }
-                }, gameExecutor));
+                                    try {
+                                        CustomNpcsLangPack.reload();
+                                        CustomNpcsLangPack.check();
+                                    } catch (Exception e) { LogWriter.error(e); }
+                                }, reloadExecutor);
+                    }
+                });
         init = true;
     }
 

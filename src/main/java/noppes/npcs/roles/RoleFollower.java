@@ -146,7 +146,7 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
       fs.dimId = npc.level().dimension().identifier();
       fs.npc = npc;
       owner = getOwner();
-      if (!infiniteDays && (getCurrentTime() - hiredTime) > (long) getDays() * (long) Level.TICKS_PER_DAY) {
+      if (!infiniteDays && (getCurrentTime() - hiredTime) > (long) getDays() * (long) net.minecraft.SharedConstants.TICKS_PER_GAME_DAY) {
          RoleEvent.FollowerFinishedEvent event = new RoleEvent.FollowerFinishedEvent(owner, npc.wrappedNPC);
          EventHooks.onNPCRole(npc, event);
          if (owner != null && owner.containerMenu instanceof ContainerNPCFollowerHire) { owner.closeContainer(); }
@@ -213,7 +213,9 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
             for (int i = 0; i < inventory.getContainerSize(); i++) {
                ItemStack stack = inventory.getItem(i);
                if (!stack.isEmpty()) {
-                  npc.spawnAtLocation(stack, 0.0f);
+                  if (npc.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                     npc.spawnAtLocation(serverLevel, stack, 0.0f);
+                  }
                }
             }
          }
@@ -271,7 +273,7 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
    @Override
    public boolean isFollowing() {
       return ownerUUID != null && !ownerUUID.isEmpty() && isFollowing &&
-              (getCurrentTime() - hiredTime) < (long) getDays() * (long) Level.TICKS_PER_DAY;
+              (getCurrentTime() - hiredTime) < (long) getDays() * (long) net.minecraft.SharedConstants.TICKS_PER_GAME_DAY;
    }
 
    public void setOwner(@Nullable Player player) {
@@ -353,7 +355,7 @@ public class RoleFollower extends RoleInterface implements IRoleFollower {
    public int getDaysLeft() {
       if (infiniteDays) { return 100; }
       if (daysHired <= 0) { return 0; }
-      int daysPassed = (int) Math.floor((double) (getCurrentTime() - hiredTime) / (double) Level.TICKS_PER_DAY);
+      int daysPassed = (int) Math.floor((double) (getCurrentTime() - hiredTime) / (double) net.minecraft.SharedConstants.TICKS_PER_GAME_DAY);
       return Math.max(daysHired - daysPassed, 0);
    }
 

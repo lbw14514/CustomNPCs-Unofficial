@@ -41,10 +41,12 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
    }
 
    @Override
+   public void onPress(net.minecraft.client.input.InputWithModifiers input) { onPress.onPress(this); }
+
    public void onPress() { onPress.onPress(this); }
 
    @Override
-   protected boolean isValidClickButton(int mouseButton) { return mouseButton == 0; }
+   protected boolean isValidClickButton(net.minecraft.client.input.MouseButtonInfo buttonInfo) { return buttonInfo.button() == 0; }
 
    public void init() {
       id = component.getId();
@@ -97,7 +99,6 @@ public class CustomGuiButton extends GuiButtonNop implements IComponentCustomGui
          else if (!active) { j = 0xA0A0A0; }
          else if (isHovered) { j = 0xFFFFA0; }
          Minecraft mc = Minecraft.getInstance();
-         graphics.pose().translate(0.0F, 0.0F, (float)id);
          graphics.centeredText(mc.font, getMessage(), width / 2, (height - 8) / 2, j);
       }
    }

@@ -73,7 +73,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         Zone3D reg = BorderController.getInstance().getRegion(id);
         if (reg == null || result.getType() == HitResult.Type.MISS) { return; }
         Point p = reg.points.get(reg.getIdNearestPoint(player.blockPosition()));
-        if (p == null || !reg.contains(p.x)) { return; }
+        if (p == null || !reg.contains(p.x, p.y)) { return; }
         boolean remove = reg.removePoint(p.x, p.y);
         player.sendSystemMessage(Component.translatable("message.boundary.del.vertex." + remove, "" + p.x, "" + p.y, reg.toString()));
         if (remove) {
@@ -123,7 +123,7 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
         }
         // RMB = add point
         boolean add = false;
-        if (reg.contains(pos.getX())) { // Offset Y min/max
+        if (reg.contains(pos.getX(), pos.getZ())) { // Offset Y min/max
             int min = Math.abs(reg.y[0] - pos.getY());
             int max = Math.abs(reg.y[1] - pos.getY());
             if (min <= max) {
@@ -149,21 +149,21 @@ public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
 
     @OnlyIn(Dist.CLIENT)
     @Override
-    public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-        list.add(Component.translatable("info.item.boundary", Component.translatable("tile.npcborder.name").getString()));
+    public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+        list.accept(Component.translatable("info.item.boundary", Component.translatable("tile.npcborder.name").getString()));
         Zone3D reg = null;
         if (StackNbt.getTag(stack) != null && StackNbt.getTag(stack).contains("RegionID")) {
             reg = BorderController.getInstance().getRegion(StackNbt.getTag(stack).getIntOr("RegionID", 0));
         }
         if (reg == null) {
-            list.add(Component.translatable("info.item.boundary.2"));
-            list.add(Component.translatable("info.item.boundary.3"));
+            list.accept(Component.translatable("info.item.boundary.2"));
+            list.accept(Component.translatable("info.item.boundary.3"));
             return;
         }
         for (int i = 0; i < 4; i++) {
-            list.add(Component.translatable("info.item.boundary." + i));
+            list.accept(Component.translatable("info.item.boundary." + i));
         }
-        list.add(Component.translatable("info.item.boundary.4", "" + reg.getId(), reg.name));
+        list.accept(Component.translatable("info.item.boundary.4", "" + reg.getId(), reg.name));
     }
 
 }

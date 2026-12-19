@@ -1,0 +1,40 @@
+package noppes.npcs.client.layer;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.function.Function;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.Identifier;
+import noppes.npcs.client.model.ModelPony;
+import noppes.npcs.client.renderer.RenderNPCInterface;
+import noppes.npcs.entity.EntityNpcPony;
+
+/**
+ * 26.1 小马模型用 NopModelPart 自绘且依赖大量部件数组 无法直接走 submitModel
+ * 这里用自定义几何提交在缓冲阶段调用模型旧的立即绘制 需要 RenderNPCPony 构造时 addLayer 本层 有坑
+ * 写法 RenderNPCPony: addLayer(new LayerPonyModel<>(this, this::getTextureLocation))
+ */
+public class LayerPonyModel<M extends ModelPony<?>> extends RenderLayer<RenderNPCInterface.NpcRenderState, M> {
+   private final Function<RenderNPCInterface.NpcRenderState, Identifier> texture;
+
+   public LayerPonyModel(RenderLayerParent<RenderNPCInterface.NpcRenderState, M> renderer, Function<RenderNPCInterface.NpcRenderState, Identifier> texture) {
+      super(renderer);
+      this.texture = texture;
+   }
+
+   @Override
+   public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, RenderNPCInterface.NpcRenderState state, float yRot, float xRot) {
+      if (!(state.npc instanceof EntityNpcPony)) { return; }
+      submitNodeCollector.submitCustomGeometry(poseStack, RenderTypes.entityCutout(this.texture.apply(state)), (pose, vertexConsumer) -> {
+         PoseStack local = new PoseStack();
+         local.last().set(pose);
+         M model = this.getParentModel();
+         // 渲染器共享同一模型实例 回放前按捕获的状态重算部件姿态
+         model.setupAnim(state);
+         model.renderToBuffer(local, vertexConsumer, lightCoords, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+      });
+   }
+}

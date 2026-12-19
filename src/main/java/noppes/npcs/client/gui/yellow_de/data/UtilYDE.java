@@ -34,32 +34,24 @@ public class UtilYDE {
      * @param turned - is turned
      */
     public static void renderSpline(GuiGraphicsExtractor graphics, float[] p0, float[] p1, boolean hovered, boolean turned, int color, float zDepth) {
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop();
+        // 2026-12-19 有坑 26.1 移除了立即渲染线段管线，曲线改为沿采样点画 2D 像素
         int r = ARGB.red(color);
         int g = ARGB.green(color);
         int b = ARGB.blue(color);
-        int nx = Math.abs(p0[0] - p1[0]) > Math.abs(p0[1] - p1[1]) ? 1 : 0;
-        int ny = nx == 1 ? 0 : 1;
         int alpha = hovered ? 192 : 148;
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-        Matrix4f matrix = graphics.pose().last().pose();
+        int argb = (alpha << 24) | (r << 16) | (g << 8) | b;
+        List<float[]> points = new ArrayList<>();
         if (p0[0] == p1[0] || p0[1] == p1[1]) {
-            consumer.addVertex(matrix, p0[0], p0[1], zDepth)
-                    .setColor(r, g, b, alpha)
-                    .setNormal(nx, ny, 0)
-                    ;
-            consumer.addVertex(matrix, p1[0], p1[1], zDepth)
-                    .setColor(r, g, b, alpha)
-                    .setNormal(nx, ny, 0)
-                    ;
-        } // horizontal or vertical
+            int steps = Math.max(1, (int) Math.ceil(Math.max(Math.abs(p1[0] - p0[0]), Math.abs(p1[1] - p0[1]))));
+            for (int i = 0; i <= steps; i++) {
+                float t = i / (float) steps;
+                points.add(new float[] { p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t });
+            }
+        }
         else {
-            int steps = (int) (Math.min(Math.abs(p0[0] - p1[0]), Math.abs(p0[1] - p1[1])));
+            int steps = Math.max(8, (int) (Math.min(Math.abs(p0[0] - p1[0]), Math.abs(p0[1] - p1[1]))));
             float x3 = p0[0] + (p1[0] - p0[0]) / 2.0f;
             float y3 = (p1[1] - p0[1]) / 40.0f;
-            List<float[]> points;
             if (turned) {
                 float[] p2 = new float[]{ p0[0] + (p0[0] > p1[0] ? 5 : -5), p0[1] + (p0[1] > p1[1] ? -5 : 5)};
                 float[] p5 = new float[]{ p1[0] + (p0[0] > p1[0] ? -5 : 5), p1[1] + (p0[1] > p1[1] ? 5 : -5)};
@@ -76,19 +68,12 @@ public class UtilYDE {
                         new float[] { x3, p1[1] - y3 },
                         p1, steps);
             }
-            for (int i = 0; i < points.size() - 1; i++) {
-                float[] v0 = points.get(i);
-                float[] v1 = points.get(i + 1);
-                consumer.addVertex(matrix, v0[0], v0[1], zDepth)
-                        .setColor(r, g, b, alpha)
-                        .setNormal(nx, ny, 0)
-                        ;
-                consumer.addVertex(matrix, v1[0], v1[1], zDepth)
-                        .setColor(r, g, b, alpha)
-                        .setNormal(nx, ny, 0)
-                        ;
-            }
-        } // spline
+        }
+        for (float[] pt : points) {
+            int px = Math.round(pt[0]);
+            int py = Math.round(pt[1]);
+            graphics.fill(px, py, px + 1, py + 1, argb);
+        }
     }
 
     public static List<float[]> quinticBezier(float[] p0, float[] p1, float[] p2,
@@ -130,31 +115,24 @@ public class UtilYDE {
     }
 
     public static void renderDot(GuiGraphicsExtractor graphics, float[] point, float scale, boolean hovered, int color) {
-        float rC = ARGB.red(color) / 255.0f;
-        float gC = ARGB.green(color) / 255.0f;
-        float bC = ARGB.blue(color) / 255.0f;
-
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        LegacyRenderCompat.noop();
-        LegacyRenderCompat.noop(rC, gC, bC, hovered ? 1.0f : 0.75f);
-        matrixStack.translate(point[0] - 3.5f * scale, point[1] - 3.5f * scale, 0.0f);
-        matrixStack.scale(0.5f * scale, 0.5f * scale, 0.5f * scale);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate(point[0] - 3.5f * scale, point[1] - 3.5f * scale);
+        matrixStack.scale(0.5f * scale, 0.5f * scale);
         graphics.blit(RenderPipelines.GUI_TEXTURED, GuiBasic.INFO, 0, 0, (float)(0), (float)(18), 14, 14, 256, 256);
-        LegacyRenderCompat.noop(1.0f, 1.0f, 1.0f, 1.0f);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     public static void fill(GuiGraphicsExtractor graphics,
                             float x0, float y0, float x1, float y1,
                             float r, float g, float b, float a) {
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-        Matrix4f matrix = graphics.pose().last().pose();
-        consumer.addVertex(matrix, x0, y0, 0.0f).setColor(r, g, b, a);
-        consumer.addVertex(matrix, x0, y1, 0.0f).setColor(r, g, b, a);
-        consumer.addVertex(matrix, x1, y1, 0.0f).setColor(r, g, b, a);
-        consumer.addVertex(matrix, x1, y0, 0.0f).setColor(r, g, b, a);
-        noppes.npcs.util.LegacyRenderCompat.bufferSource().endBatch();
+        // 26.1 没有立即渲染顶点，改用 2D 填充
+        int ci = (toByte(a) << 24) | (toByte(r) << 16) | (toByte(g) << 8) | toByte(b);
+        graphics.fill(Math.round(Math.min(x0, x1)), Math.round(Math.min(y0, y1)), Math.round(Math.max(x0, x1)), Math.round(Math.max(y0, y1)), ci);
+    }
+
+    private static int toByte(float v) {
+        return (int) (Math.max(0.0f, Math.min(1.0f, v)) * 255.0f + 0.5f);
     }
 
 }

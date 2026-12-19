@@ -43,7 +43,7 @@ public class ItemNpcWand extends Item implements INPCToolItem {
    }
 
    @Override
-   public int getUseDuration(@NotNull ItemStack itemStack) { return 72000; }
+   public int getUseDuration(@NotNull ItemStack itemStack, @NotNull net.minecraft.world.entity.LivingEntity user) { return 72000; }
 
    @Override
    public @NotNull InteractionResult useOn(UseOnContext context) {
@@ -82,9 +82,9 @@ public class ItemNpcWand extends Item implements INPCToolItem {
    // New from Unofficial (BetaZavr)
    @OnlyIn(Dist.CLIENT)
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.wand"));
-      for (int i = 0; i < 3; i++) { list.add(Component.translatable("info.item.wand." + i)); }
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.wand"));
+      for (int i = 0; i < 3; i++) { list.accept(Component.translatable("info.item.wand." + i)); }
    }
 
 }

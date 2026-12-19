@@ -19,12 +19,6 @@ public class ItemNpcBlock extends BlockItem {
       block = blockIn;
    }
 
-   @Override
-   public void initializeClient(@Nonnull Consumer<IClientItemExtensions> consumer) {
-      if (CustomBlocks.registryNbt != null && CustomBlocks.registryNbt.getByteOr("BlockType", (byte) 0) == (byte) 5) {
-         consumer.accept(CustomTileEntityItemStackRenderer.itemPortalRenderProperties);
-      }
-      else { consumer.accept(CustomTileEntityItemStackRenderer.itemRenderProperties); }
-   }
+   // 26.1 Item.initializeClient 已移除 客户端物品扩展统一走 RegisterClientExtensionsEvent 原来给的两个扩展本身都是 DEFAULT 这里直接删掉覆写
 
 }

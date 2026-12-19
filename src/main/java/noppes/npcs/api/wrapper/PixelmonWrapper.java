@@ -1,7 +1,7 @@
 package noppes.npcs.api.wrapper;
 
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.equine.AbstractHorse;
 import noppes.npcs.api.entity.IPixelmon;
 import noppes.npcs.controllers.PixelmonHelper;
 

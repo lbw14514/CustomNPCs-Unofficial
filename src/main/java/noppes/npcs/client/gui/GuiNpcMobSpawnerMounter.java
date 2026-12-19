@@ -74,7 +74,7 @@ public class GuiNpcMobSpawnerMounter extends GuiNPCInterface implements IGuiData
             String sel = scroll.getSelected();
             if (sel.isEmpty()) { return; }
             switch (showingClones) {
-               case 0: Packets.sendServer(new SPacketToolMounter(0, ClientCloneController.Instance.getCloneData(player.createCommandSourceStack(), sel, activeTab))); break;
+               case 0: Packets.sendServer(new SPacketToolMounter(0, ClientCloneController.Instance.getCloneData(null, sel, activeTab))); break;
                case 1: Packets.sendServer(new SPacketToolMounter(2, sel, -1)); break;
                case 2: Packets.sendServer(new SPacketToolMounter(1, sel, activeTab)); break;
             }

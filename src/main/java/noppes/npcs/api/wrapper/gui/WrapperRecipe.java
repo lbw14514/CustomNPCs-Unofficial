@@ -14,6 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+import net.minecraft.world.item.crafting.display.SlotDisplayContext;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.data.Availability;
 import noppes.npcs.controllers.data.RecipeCarpentry;
@@ -132,6 +134,11 @@ public class WrapperRecipe {
 
     public static WrapperRecipe of(@Nonnull Player player, @Nonnull CraftingRecipe recipe) {
         if (recipe instanceof RecipeCarpentry npcRecipe) { return npcRecipe.getWrapperRecipe(); }
+        return of(player, recipe, Identifier.fromNamespaceAndPath(CustomNpcs.MODID, ""));
+    }
+
+    public static WrapperRecipe of(@Nonnull Player player, @Nonnull CraftingRecipe recipe, @Nonnull Identifier recipeId) {
+        if (recipe instanceof RecipeCarpentry npcRecipe) { return npcRecipe.getWrapperRecipe(); }
         WrapperRecipe wrapper = new WrapperRecipe();
         wrapper.parent = recipe;
         wrapper.isGlobal = true;
@@ -139,21 +146,25 @@ public class WrapperRecipe {
         wrapper.ignoreDamage = false;
         wrapper.ignoreNBT = false;
         wrapper.showInRecipeBook = true;
-        wrapper.id = recipe.getId();
-        NonNullList<Ingredient> ings = recipe.getIngredients();
+        wrapper.id = recipeId;
         if (recipe instanceof ShapedRecipe sRecipe) {
             wrapper.isShaped = true;
-            wrapper.width = sRecipe.getRecipeWidth();
-            wrapper.height = sRecipe.getRecipeHeight();
+            wrapper.width = sRecipe.getWidth();
+            wrapper.height = sRecipe.getHeight();
+            java.util.List<java.util.Optional<Ingredient>> ings = sRecipe.getIngredients();
             for (int slotId = 0; slotId < 9; slotId++) {
                 int x = slotId % 3;
                 int y = (int) Math.floor((double) slotId / 3.0d);
-                if (x < wrapper.width && y < wrapper.height) { wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ings.get(x + y * wrapper.width))); }
+                if (x < wrapper.width && y < wrapper.height) {
+                    Ingredient ing = ings.get(x + y * wrapper.width).orElse(Ingredient.EMPTY);
+                    wrapper.ingredients.put(slotId, noppes.npcs.util.Util.getIngredientItems(ing));
+                }
                 else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }
         }
         else {
             wrapper.isShaped = false;
+            java.util.List<Ingredient> ings = recipe.placementInfo().ingredients();
             int size = ings.size();
             wrapper.width = Math.max(1, size / 2);
             wrapper.height = Math.max(1, size - wrapper.width);
@@ -162,13 +173,17 @@ public class WrapperRecipe {
                 else { wrapper.ingredients.put(slotId, new ItemStack[0]); }
             }
         }
-        String groupName = recipe.getGroup().isEmpty() ? wrapper.id.getPath() : recipe.getGroup();
+        String groupName = recipe.group().isEmpty() ? wrapper.id.getPath() : recipe.group();
         if (!wrapper.id.getNamespace().equals(CustomNpcs.MODID)) {
             wrapper.group = Component.literal(groupName).withStyle(ChatFormatting.GRAY);
         } else {
             wrapper.group = Component.literal(groupName);
         }
-        wrapper.product = recipe.getResultItem(player.level().registryAccess());
+        // 26.1 配方结果只通过 RecipeDisplay 暴露
+        java.util.List<RecipeDisplay> displays = recipe.display();
+        if (!displays.isEmpty()) {
+            wrapper.product = displays.getFirst().result().resolveForFirstStack(SlotDisplayContext.fromLevel(player.level()));
+        }
         return wrapper;
     }
 

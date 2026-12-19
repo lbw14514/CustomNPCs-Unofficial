@@ -234,7 +234,7 @@ public class GuiNbtBook extends GuiNPCInterface implements IGuiData {
    public void subGuiClosed(Screen subgui) {
       if (subgui instanceof GuiTextAreaScreen gui) {
          try {
-            compound = TagParser.parseTag(gui.text);
+            compound = TagParser.parseCompoundFully(gui.text);
             errorMessage = faultyText = null;
          } catch (CommandSyntaxException e) {
             errorMessage = e.getLocalizedMessage();

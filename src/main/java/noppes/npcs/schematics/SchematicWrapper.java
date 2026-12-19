@@ -42,7 +42,7 @@ import javax.annotation.Nullable;
 
 public class SchematicWrapper {
 
-   @SuppressWarnings("deprecation")
+   @SuppressWarnings({"deprecation", "unchecked"})
    public static BlockState rotationState(BlockState state, int rotation) {
       if (rotation == 0) { return state; }
       Rotation rot = switch (rotation) {
@@ -52,15 +52,15 @@ public class SchematicWrapper {
       };
       if (state.getBlock() instanceof VineBlock ||
               state.getBlock() instanceof BannerBlock) {
-         return state.getBlock().rotate(state, rot);
+         return state.rotate(rot);
       }
       if (state.getBlock() instanceof RotatedPillarBlock) { return RotatedPillarBlock.rotatePillar(state, rot); }
       for (Property<?> property : state.getProperties()) {
-         if (property instanceof EnumProperty<Direction>) {
-            Direction direction = state.getValue((EnumProperty<Direction>) property);
-            if (direction != Direction.UP && direction != Direction.DOWN) {
+         if (property instanceof EnumProperty<?> enumProperty) {
+            Object value = state.getValue(enumProperty);
+            if (value instanceof Direction direction && direction != Direction.UP && direction != Direction.DOWN) {
                for (int i = 0; i < rotation; ++i) { direction = direction.getClockWise(); }
-               return state.setValue((EnumProperty<Direction>) property, direction);
+               return state.setValue((EnumProperty<Direction>) enumProperty, direction);
             }
          }
       }
@@ -123,7 +123,10 @@ public class SchematicWrapper {
       }
       entity.setYRot((entity.getYRot() + (float) rotation * 90.0f) % 360.0f);
       entity.setPos(x + pos.getX() + 0.5d, y + pos.getY(), z + pos.getZ() + 0.5d);
-      if (entity instanceof PathfinderMob mob) { mob.restrictTo(entity.getOnPos(), (int) mob.getRestrictRadius()); }
+      if (entity instanceof PathfinderMob mob) {
+         // 26.1 的 restrictTo/getRestrictRadius 已移到 Mob 的 home 范围接口
+         mob.setHomeTo(entity.getOnPos(), mob.getHomeRadius());
+      }
       if (entity instanceof EntityNPCInterface npc) { npc.ais.orientation = (npc.ais.orientation + rotation * 90) % 360; }
       return entity;
    }
@@ -132,32 +135,8 @@ public class SchematicWrapper {
       Direction direction = parent.getDirection().getClockWise();
       Validate.notNull(direction);
       Validate.isTrue(direction.getAxis().isHorizontal());
+      // 26.1 的 HangingEntity.setDirection 自己会重算朝向、旋转与包围盒，不再需要旧版按 getWidth/getHeight 手算
       ((IHangingEntityMixin) parent).setDirection(direction);
-      parent.setYRot((float) (direction.get2DDataValue() * 90));
-      parent.yRotO = parent.getYRot();
-      BlockPos pos = ((IHangingEntityMixin) parent).getPos();
-      double d0 = (double) pos.getX() + 0.5D;
-      double d1 = (double) pos.getY() + 0.5D;
-      double d2 = (double) pos.getZ() + 0.5D;
-      double d3 = 0.46875D;
-      double d4 = parent.getWidth() % 32 == 0 ? 0.5D : 0.0D;
-      double d5 = parent.getHeight() % 32 == 0 ? 0.5D : 0.0D;
-      d0 -= (double) direction.getStepX() * d3;
-      d2 -= (double) direction.getStepZ() * d3;
-      d1 += d5;
-      Direction clockWiseDirection = direction.getCounterClockWise();
-      d0 += d4 * (double) clockWiseDirection.getStepX();
-      d2 += d4 * (double) clockWiseDirection.getStepZ();
-      parent.setPosRaw(d0, d1, d2);
-      double d6 = parent.getWidth();
-      double d7 = parent.getHeight();
-      double d8 = parent.getWidth();
-      if (direction.getAxis() == Direction.Axis.Z) { d8 = 1.0D; }
-      else { d6 = 1.0D; }
-      d6 /= 32.0D;
-      d7 /= 32.0D;
-      d8 /= 32.0D;
-      parent.setBoundingBox(new AABB(d0 - d6, d1 - d7, d2 - d8, d0 + d6, d1 + d7, d2 + d8));
    }
 
    protected final TreeMap<Integer, HashMap<ChunkPos, CompoundTag>> tileEntities = new TreeMap<>();

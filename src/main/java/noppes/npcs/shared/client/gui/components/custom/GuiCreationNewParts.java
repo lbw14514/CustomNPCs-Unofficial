@@ -100,11 +100,11 @@ public class GuiCreationNewParts
          entity.component.setRotation((int)slider.getValue() - 180);
          entity.init();
       }))).disablePackets();
-      biped = new PlayerModel<>(minecraft.getEntityModels().bakeLayer(ModelLayers.PLAYER), true);
+      biped = new PlayerModel(minecraft.getEntityModels().bakeLayer(ModelLayers.PLAYER), true);
    }
 
    public void openSubgui(GuiCustom parent, GuiCustom subgui) {
-      subgui.init(minecraft, parent.width, parent.height);
+      subgui.init(parent.width, parent.height);
       subgui.parent = parent;
       parent.subgui = subgui;
       if (subgui.guiWrapper != null) { subgui.background = new CustomGuiTexturedRect(subgui, (CustomGuiTexturedRectWrapper)subgui.guiWrapper.getBackgroundRect()); }
@@ -118,7 +118,7 @@ public class GuiCreationNewParts
    @SuppressWarnings("unused")
    public void onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
       entity.visible = listener.subgui == null;
-      render(graphics, mouseX, mouseY, partialTicks);
+      extractRenderState(graphics, mouseX, mouseY, partialTicks);
    }
 
    public void init() {
@@ -160,9 +160,6 @@ public class GuiCreationNewParts
 
    @Override
    public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) { return false; }
-
-   @Override
-   public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) { }
 
    public void save() { Packets.sendServer(new SPacketCustomGuiParts(data.save())); }
 
@@ -355,6 +352,7 @@ public class GuiCreationNewParts
          int y1 = getY();
          int y2 = getY() + SIZE - 1;
          graphics.fill(x1, y1, x2, y2, -3750202);
+         /* 2026-12-19 26.1 已移除立即 3D 提交，部件预览待改 EntityRenderState 管线，暂占位
          renderData.mpmParts = GuiCreationNewParts.this.data.mpmParts;
          PoseStack posestack = RenderSystem.getModelViewStack();
          posestack.pushPose();
@@ -459,9 +457,12 @@ public class GuiCreationNewParts
          posestack.popPose();
          noppes.npcs.util.LegacyRenderCompat.noop();
          LegacyRenderCompat.noop();
+         */
       }
 
-      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int xMouse, int yMouse, float tick) { }
+      public void extractWidgetRenderState(@Nonnull GuiGraphicsExtractor graphics, int xMouse, int yMouse, float tick) {
+         if (listener.subgui == null) { renderModel(graphics); }
+      }
 
       public void renderIcons(GuiGraphicsExtractor graphics, int xMouse, int yMouse) {
          int colorX = -1;
@@ -559,7 +560,7 @@ public class GuiCreationNewParts
       }
 
       public boolean mouseClicked(double mouseX, double mouseY, int mouseButton) {
-         if (!super.clicked(mouseX, mouseY)) { return false; }
+         if (!visible || !active || !isMouseOver(mouseX, mouseY)) { return false; }
          if (colorPickerHovered) {
             openSubgui(listener, new GuiModelColor(listener, data.getColor(), (color) -> {
                data.setColor(color);
@@ -590,11 +591,6 @@ public class GuiCreationNewParts
          GuiCreationNewParts.this.data.refreshParts();
          GuiCreationNewParts.this.save();
          return true;
-      }
-
-      @Override
-      public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-         if (listener.subgui == null) { renderModel(graphics); }
       }
 
       @SuppressWarnings("unused")
@@ -747,6 +743,7 @@ public class GuiCreationNewParts
       public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
          super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
 
+         /* 2026-12-19 26.1 已移除立即 3D 提交，眼睛预览待改 EntityRenderState 管线，暂占位
          PoseStack posestack = RenderSystem.getModelViewStack();
          posestack.pushPose();
          posestack.translate(leftPos + 10, topPos + 10, 150.0D);
@@ -776,6 +773,7 @@ public class GuiCreationNewParts
          posestack.popPose();
          noppes.npcs.util.LegacyRenderCompat.noop();
          LegacyRenderCompat.noop();
+         */
       }
 
       @Override

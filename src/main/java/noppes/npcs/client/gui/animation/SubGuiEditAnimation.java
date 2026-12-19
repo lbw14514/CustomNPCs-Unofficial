@@ -792,9 +792,9 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         else { mousePressId = -1; }
         hovered = isMouseHover(mouseX, mouseY, workU + 1, workV + 1, workS - 2, workS - 2);
         // back place
-        PoseStack matrixStack = graphics.pose();
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, -300.0f);
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        matrixStack.pushMatrix();
+        matrixStack.translate((float) (0.0f), (float) (0.0f));
         int color = new Color(0xFFC6C6C6).getRGB();
         graphics.fillGradient(winU + 1, winV + 1, winU + winW - 1, winV + winH - 1, color, color);
         color = new Color(0xFF000000).getRGB();
@@ -809,8 +809,8 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         graphics.fillGradient(workU, workV, workU + workS, workV + workS, color, color);
         // Slots
         int y = 86 + (hasExtend ? 14 : 0);
-        matrixStack.pushPose();
-        matrixStack.translate(winU + 3, winV + y, 0.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate((float) (winU + 3), (float) (winV + y));
         graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, 0, 0, (float)(0), (float)(0), 18, 18, 256, 256); // right
         IItemStack stack = switch (frame.getHoldRightStackType()) {
             case 1 -> npc.inventory.getProjectile();
@@ -831,13 +831,13 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             }
         }
         if (stack != null && !stack.isEmpty()) {
-            matrixStack.pushPose();
-            matrixStack.translate(1.0f, 1.0f, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (1.0f), (float) (1.0f));
             graphics.item(stack.getMCItemStack(), 0, 0);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
         y += 20;
-        matrixStack.translate(0.0f, 20.0f, 0.0f);
+        matrixStack.translate((float) (0.0f), (float) (20.0f));
         graphics.blit(RenderPipelines.GUI_TEXTURED, RESOURCE_SLOT, 0, 0, (float)(0), (float)(0), 18, 18, 256, 256); // left
         switch(frame.getHoldLeftStackType()) {
             case 1: stack = npc.inventory.getProjectile(); break;
@@ -858,12 +858,12 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             }
         }
         if (stack != null && !stack.isEmpty()) {
-            matrixStack.pushPose();
-            matrixStack.translate(1.0f, 1.0f, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (1.0f), (float) (1.0f));
             graphics.item(stack.getMCItemStack(), 0, 0);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
         // Lines
         y -= 80 + (hasExtend ? 14 : 0);
         color = new Color(0xFF000000).getRGB();
@@ -898,65 +898,58 @@ public class SubGuiEditAnimation extends GuiNPCInterface
         for (int i = 0; i < 17; i++) { // equipment -> end
             graphics.horizontalLine(winU + 4 + i * 8, winU + 8 + i * 8, winV + y, color);
         }
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
         if (!hasSubGui()) {
-            matrixStack.pushPose();
+            matrixStack.pushMatrix();
             graphics.enableScissor(workU + 1, workV + 1, workU + workS - 2, workV + workS - 2);
             graphics.enableScissor(guiLeft + imageWidth + 2, guiTop + 30, guiLeft + imageWidth + 78, guiTop + 106);
             drawWork(graphics, partialTicks);
             graphics.disableScissor();
-            matrixStack.popPose();
+            matrixStack.popMatrix();
 
-            matrixStack.pushPose();
-            matrixStack.translate(0.0f, 0.0f, 950.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (0.0f), (float) (0.0f));
             // axis xyz vector
-            matrixStack.pushPose();
-            matrixStack.translate(workU + 12.5f, workV + 12.0f, dispScale > 1.0f ? -240.0f : 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (workU + 12.5f), (float) (workV + 12.0f));
             if (dispRot[0] != 0.0f) {
-                matrixStack.mulPose(Axis.YP.rotationDegrees(dispRot[0]));
             }
             if (dispRot[1] != 0.0f) {
-                matrixStack.mulPose(Axis.ZP.rotationDegrees(dispRot[1]));
             }
             if (dispRot[2] != 0.0f) {
-                matrixStack.mulPose(Axis.XP.rotationDegrees(dispRot[2]));
             }
-            matrixStack.pushPose();
-            matrixStack.mulPose(Axis.YP.rotationDegrees(90.0f));
-            matrixStack.translate(0.0f, 0.0f, 0.5f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (0.0f), (float) (0.0f));
             drawCRect(graphics, -10, 0, 0, 1, new Color(0xFF0000FF).getRGB());
-            matrixStack.popPose();
-            matrixStack.pushPose();
+            matrixStack.popMatrix();
+            matrixStack.pushMatrix();
             drawCRect(graphics, -10, 0, 0, 1, new Color(0xFFFF0000).getRGB());
             drawCRect(graphics, 0, -10, 1, 0, new Color(0xFF00D000).getRGB());
             color = GuiNpcAnimation.backColor == 0xFF000000 ?
                     new Color(0xFFFFFFFF).getRGB() :
                     new Color(0xFF000000).getRGB();
             drawCRect(graphics, 0, 0, 1, 1, color);
-            matrixStack.popPose();
-            matrixStack.popPose();
+            matrixStack.popMatrix();
+            matrixStack.popMatrix();
             // display info
-            matrixStack.pushPose();
-            matrixStack.translate(workU, workV, 0.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (workU), (float) (workV));
             String ts = "x" + dispScale;
             graphics.text(font, ts, workS - 11 - font.width(ts), 1, color, false);
             ts = (int) dispRot[0] + "" + ((char) 176) + "/" + (int) dispRot[1] + ((char) 176) + "/" + (int) dispRot[2] + ((char) 176);
             graphics.text(font, ts, workS - 11 - font.width(ts), workS - 10, color, false);
             ts = (int) dispPos[0] + "/" + (int) dispPos[1];
             graphics.text(font, ts, 11, workS - 10, color, false);
-            matrixStack.popPose();
-            matrixStack.popPose();
+            matrixStack.popMatrix();
+            matrixStack.popMatrix();
         }
         else {
-            matrixStack.pushPose();
-            matrixStack.translate(0.0f, 0.0f, 1.0f);
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) (0.0f), (float) (0.0f));
             graphics.fill(workU + 1, workV + 1, workU + workS - 1, workV + workS - 1, GuiNpcAnimation.backColor);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, 975.0f);
-        /**/
         super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         /*
         matrixStack.popPose();
@@ -1775,7 +1768,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
 
     private boolean isPressAndKey(int type, int id) {
         if (waitKey > 0 && waitKeyID == id) { return false; }
-        boolean isPress = type == 0 ? hasAltDown() : type == 1 ? hasControlDown() : hasShiftDown() && InputConstants.isKeyDown(minecraft.getWindow().handle(), id);
+        boolean isPress = type == 0 ? minecraft.hasAltDown() : type == 1 ? minecraft.hasControlDown() : minecraft.hasShiftDown() && InputConstants.isKeyDown(minecraft.getWindow(), id);
         if (isPress) {
             waitKey = 30;
             waitKeyID = id;
@@ -2039,7 +2032,7 @@ public class SubGuiEditAnimation extends GuiNPCInterface
             if (e instanceof EntityNPCInterface) { le = Util.instance.copyToGUI((EntityNPCInterface) e, player.level(), true); }
             else {
                 NbtCompat.save(e, nbt);
-                Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, npc.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, e -> e));
+                Optional<Entity> entityO = Optional.ofNullable(EntityType.loadEntityRecursive(nbt, npc.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND, loaded -> loaded));
                 if (entityO.isPresent()) { le = entityO.get(); }
             }
             if (le != null) {
@@ -2408,358 +2401,25 @@ public class SubGuiEditAnimation extends GuiNPCInterface
      * @param type 0:X; 1:Y; 2:Z
      */
     private void drawLine(GuiGraphicsExtractor graphics, float x, float y, float z, double dist, int type, float red, float green, float blue) {
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
-
-        Vec3 begin = new Vec3(x, y, z);
-        Vec3 end = switch (type) {
-            case 0 -> begin.add(dist, 0, 0); // X
-            case 1 -> begin.add(0, dist, 0); // Y
-            case 2 -> begin.add(0, 0, dist); // Z
-            default -> begin.add(dist, dist, dist);
-        };
-        Matrix4f matrix =  graphics.pose().last().pose();
-
-        consumer.addVertex(matrix, (float)begin.x(), (float)begin.y(), (float)begin.z())
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, (float)end.x(), (float)end.y(), (float)end.z())
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，坐标轴辅助线不再绘制
     }
 
     private void drawSizeLine(GuiGraphicsExtractor graphics, float x0, float z0, float x1, float y1, float z1, float red, float green, float blue) {
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
-
-        Matrix4f matrix =  graphics.pose().last().pose();
-        consumer.addVertex(matrix, x0, 0.f, z0)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, x1, y1, z1)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，尺寸辅助线不再绘制
     }
 
     private void drawCircle(GuiGraphicsExtractor graphics, double radius, float red, float green, float blue) {
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
-        Matrix4f matrix =  graphics.pose().last().pose();
-        for (int i = 0; i <= 32; ++i) {
-            double angle = (double) i / 32.0d * Math.PI * 2;
-            double x = Math.cos(angle) * radius;
-            double z = Math.sin(angle) * radius;
-            consumer.addVertex(matrix, (float)x, 0.0f, (float)z)
-                    .setColor(red, green, blue, 1.0f)
-                    .setNormal(0, 1, 0)
-                    ;
-        }
-        consumer.addVertex(matrix, (float)(radius), 0.0f, 0.0f)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，圆形辅助线不再绘制
     }
 
     private void drawArrow(GuiGraphicsExtractor graphics, float radius, float red, float green, float blue) {
-        VertexConsumer consumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderType.LINES);
-        Matrix4f matrix =  graphics.pose().last().pose();
-
-        consumer.addVertex(matrix, 0.0f, 0.0f, 0.0f)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-
-        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, radius * 0.05f, 0.0f, radius * 0.75f)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-
-        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, radius * -0.05f, 0.0f, radius * 0.75f)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-
-        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, 0.0f, radius * 0.05f, radius * 0.75f)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-
-        consumer.addVertex(matrix, 0.0f, 0.0f, radius)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
-        consumer.addVertex(matrix, 0.0f, radius * -0.05f, radius * 0.75f)
-                .setColor(red, green, blue, 1.0f)
-                .setNormal(0, 1, 0)
-                ;
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的立即渲染线段管线已移除，箭头辅助线不再绘制
     }
 
     @SuppressWarnings("unused")
     private void drawWork(GuiGraphicsExtractor graphics, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        // work place
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, -300.0f);
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的 3D 部件/方块/实体预览无法提交，只保留工作区底色
         graphics.fill(workU + 1, workV + 1, workU + workS - 1, workV + workS - 1, GuiNpcAnimation.backColor);
-        matrixStack.popPose();
-
-        // blocks
-        matrixStack.pushPose();
-        postRender(matrixStack);
-        BlockState state = switch (blockType) {
-            case 1 -> Blocks.AIR.defaultBlockState();
-            case 3 -> Blocks.STONE_STAIRS.defaultBlockState();
-            case 4 -> Blocks.STONE_SLAB.defaultBlockState();
-            case 5 -> Blocks.WHITE_CARPET.defaultBlockState();
-            default -> Blocks.STONE.defaultBlockState();
-        };
-        float ytr = offsetY;
-        matrixStack.translate(-8.0f * winScale, ytr * winScale, 8.0f * winScale);
-        matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-        matrixStack.scale(-16.0f, -16.0f, -16.0f);
-        matrixStack.scale(winScale, winScale, winScale);
-        int yH = blockType == 0 ? blockSize : 0;
-        for (int y = -yH; y <= yH; y++) {
-            for (int x = -blockSize; x <= blockSize; x++) {
-                for (int z = -blockSize; z <= blockSize; z++) {
-                    BlockPos pos = new BlockPos(x, y + (blockSize == 0 ? 0 : 1), z);
-                    if (blockType == 0) {
-                        BlockState s = environmentStates.get(pos);
-                        if (s != null) { state = s; }
-                    }
-                    if (!state.isAir()) {
-                        matrixStack.pushPose();
-                        matrixStack.translate(x, y - (blockSize == 0 || blockType > 1 ? 1 : 0), z);
-                        if (blockType == 4) {
-                            matrixStack.translate(0.0f, 0.5f, 0.0f);
-                        } else if (blockType == 5) {
-                            matrixStack.translate(0.0f, 0.9375f, 0.0f);
-                        }
-                        ClientEventHandler.renderBlock(minecraft.level, state, pos, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
-                        matrixStack.popPose();
-                    }
-                }
-            }
-        }
-
-        matrixStack.pushPose();
-        matrixStack.translate(0.0f, 0.0f, -1.0f);
-        if (meshType == 0) {
-            drawLine(graphics, 0.0f, 0.0f, 0.0f, 10.0d, 0, 1.0f, 0.0f, 0.0f);
-            drawLine(graphics, 0.0f, 0.0f, 0.0f, 10.0d, 1, 0.0f, 1.0f, 0.0f);
-            drawLine(graphics, 0.0f, 0.0f, 0.0f, 10.0d, 2, 0.0f, 0.0f, 1.0f);
-        }
-        else if (meshType == 1) {
-            drawLine(graphics, 0.0f, 0.0f, -11.0f, 11.0d, 0, 1.0f, 1.0f, 1.0f);
-            drawLine(graphics, -11.0f, 0.0f, 0.0f, 11.0d, 2, 1.0f, 1.0f, 1.0f);
-            for (int i = -10; i <= 11; i++) {
-                drawLine(graphics, 0.0f, 0.0f, i, 11.0d, 0, 1.0f, 1.0f, 1.0f);
-                drawLine(graphics, i, 0.0f, 0.0f, 11.0d, 2, 1.0f, 1.0f, 1.0f);
-            }
-        }
-        else if (meshType == 2) {
-            drawLine(graphics, 0.0f, -11.0f, 0.0f, 11.0f, 0, 1.0f, 1.0f, 1.0f);
-            drawLine(graphics, -11.0f, 0.0f, 0.0f, 11.0f, 1, 1.0f, 1.0f, 1.0f);
-            for (int i = -10; i <= 11; i++) {
-                drawLine(graphics, 0.0f, i, 0.0f, 11.0d, 0, 1.0f, 1.0f, 1.0f);
-                drawLine(graphics, i, 0.0f, 0.0f, 11.0d, 1, 1.0f, 1.0f, 1.0f);
-            }
-        }
-        else if (meshType == 3) {
-            drawLine(graphics, 0.0f, 0.0f, -11.0f, 11.0d, 1, 1.0f, 1.0f, 1.0f);
-            drawLine(graphics, 0.0f, -11.0f, 0.0f, 11.0d, 2, 1.0f, 1.0f, 1.0f);
-            for (int i = -10; i <= 11; i++) {
-                drawLine(graphics, 0.0f, 0.0f, i, 11.0d, 1, 1.0f, 1.0f, 1.0f);
-                drawLine(graphics, 0.0f, i, 0.0f, 11.0d, 2, 1.0f, 1.0f, 1.0f);
-            }
-        }
-        LegacyRenderCompat.noop();
-        matrixStack.popPose();
-
-        // npc
-        LegacyRenderCompat.noop();
-        matrixStack.translate(0.5f, 0.0f, -0.5f);
-        EntityNPCInterface showNPC = getDisplayNpc();
-        if (npc.ais.bodyOffsetX != 5.0f) {
-            float f = (npc.ais.bodyOffsetX - 5.0f) / 10.0f;
-            if (f == 0.5f) { f -= 1.0f; }
-            matrixStack.translate(f, 0.0f, 0.0f); }
-        if (npc.ais.bodyOffsetZ != 5.0f) {
-            float f = (npc.ais.bodyOffsetZ - 5.0f) / 10.0f;
-            if (f == 0.5f) { f -= 1.0f; }
-            matrixStack.translate(0.0f, 0.0f, f);
-        }
-        if (showHitBox) {
-            AABB col= npc.getBoundingBox();
-            noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
-                    col, 1.0f, 1.0f, 1.0f, 1.0f);
-        }
-
-        // Damage hitboxes
-        if (anim.type == AnimationKind.ATTACKING && frame.isNowDamage() && !frame.damageHitboxes.isEmpty() && scrollHitboxes != null) {
-            float s;
-            int i = 0;
-            for (AABB aabb : anim.getDamageHitboxes(showNPC, frame.id)) {
-                float r = 0.75f;
-                float g = 0.5f;
-                float b = 0.5f;
-                if (scrollHitboxes.getSelectedIndex() == i) {
-                    r = 1.0f;
-                    g = 0.0f;
-                    b = 0.25f;
-                }
-                if (scrollHitboxes.getSelectedIndex() == i) {
-                    r = 0.875f;
-                    g = 0.0f;
-                    b = 0.875f;
-                }
-                aabb = aabb.move(-showNPC.getX(), -showNPC.getY(), -showNPC.getZ());
-                noppes.npcs.util.LegacyRenderCompat.noop(matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines()),
-                        aabb, r, g, b, 1.0f);
-
-                Vec3 center = aabb.getCenter();
-                for (int j = 0; j < 3; j++) {
-                    AnimationDamageHitbox adh = frame.damageHitboxes.get(i);
-                    s = 0.1f;
-                    if (adh != null) {s *= adh.scale[j]; }
-                    drawLine(graphics, (float) center.x, (float) center.y, (float) center.z, ValueUtil.correctDouble(s, 0.025d, 0.25d), j, b, r, g);
-                }
-
-                if (scrollHitboxes.getSelectedIndex() == i) {
-                    r = 0.5f;
-                    g = 0.5f;
-                    b = 0.5f;
-                    if (tools.getSlider(0).isHovered() || tools.getTextField(5).isHovered() || tools.getTextField(5).isFocused() || tools.getButton(30).isHoveredOrFocused()) {
-                        r = 0.825f;
-                        g = 0.625f;
-                        b = 0.195f;
-                    }
-                    // distance
-                    drawSizeLine(graphics, 0.0f, 0.0f, (float) center.x, 0.0f, (float) center.z, r, g, b);
-
-                    r = 0.5f;
-                    g = 0.5f;
-                    b = 0.5f;
-                    if (tools.getSlider(1).isHovered() || tools.getTextField(6).isHovered() || tools.getTextField(6).isFocused() || tools.getButton(31).isHoveredOrFocused()) {
-                        r = 0.825f;
-                        g = 0.625f;
-                        b = 0.195f;
-                    }
-                    // height
-                    drawSizeLine(graphics, (float) center.x, (float) center.z, (float) center.x, (float) center.y, (float) center.z, r, g, b);
-
-                    // round radius
-                    r = 0.5f;
-                    g = 0.5f;
-                    b = 0.5f;
-                    if (tools.getSlider(2).isHovered() || tools.getTextField(7).isHovered() || tools.getTextField(7).isFocused() || tools.getButton(32).isHoveredOrFocused()) {
-                        r = 0.825f;
-                        g = 0.625f;
-                        b = 0.195f;
-                    }
-                    drawCircle(graphics, Math.sqrt(Math.pow(center.x, 2.0d) + Math.pow(center.z, 2.0d)), r, g, b);
-                }
-                i++;
-            }
-        }
-
-        // Motion
-        if (frame.motions[0] != 0.0f || frame.motions[1] != 0.0f || frame.motions[2] != 0.0f) {
-
-            double radYaw = Math.toRadians(showNPC.getYRot()) + frame.motions[2];
-
-            double x = Math.sin(radYaw) * -frame.motions[0];
-            double y = frame.motions[1];
-            double z = Math.cos(radYaw) * frame.motions[0];
-
-            float r = 0.5f;
-            float g = 0.5f;
-            float b = 0.75f;
-            if (isMotion) {
-                b = 0.5f;
-                if (tools.getSlider(0).isHovered() || tools.getTextField(5).isHovered() || tools.getTextField(5).isFocused() || tools.getButton(30).isHoveredOrFocused()) {
-                    r = 0.825f;
-                    g = 0.625f;
-                    b = 0.195f;
-                }
-                // distance
-                drawSizeLine(graphics, 0.0f, 0.0f, (float) x, 0.0f, (float) z, r, g, b);
-
-                r = 0.5f;
-                g = 0.5f;
-                b = 0.5f;
-                if (tools.getSlider(1).isHovered() || tools.getTextField(6).isHovered() || tools.getTextField(6).isFocused() || tools.getButton(31).isHoveredOrFocused()) {
-                    r = 0.825f;
-                    g = 0.625f;
-                    b = 0.195f;
-                }
-                // height
-                drawSizeLine(graphics, (float) x, (float) z, (float) x, (float) y, (float) z, r, g, b);
-
-                // round radius
-                r = 0.5f;
-                g = 0.5f;
-                b = 0.5f;
-                if (tools.getSlider(2).isHovered() || tools.getTextField(7).isHovered() || tools.getTextField(7).isFocused() || tools.getButton(32).isHoveredOrFocused()) {
-                    r = 0.825f;
-                    g = 0.625f;
-                    b = 0.195f;
-                }
-                drawCircle(graphics, Math.sqrt(Math.pow(x, 2.0d) + Math.pow(z, 2.0d)), r, g, b);
-
-                r = 0.25f;
-                g = 0.25f;
-                b = 0.875f;
-            }
-            float radius = (float) Math.sqrt(Math.pow(x, 2.0d) + Math.pow(y, 2.0d) + Math.pow(z, 2.0d));
-
-            matrixStack.pushPose();
-            matrixStack.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(-radYaw)));
-            matrixStack.mulPose(Axis.XP.rotationDegrees((float) Math.toDegrees(-Math.atan2(frame.motions[1], frame.motions[0]))));
-            drawArrow(graphics, radius, r, g, b);
-
-            matrixStack.popPose();
-        }
-
-        // model mesh rotation axes:
-        ModelNpcAlt.editAnimDataSelect.displayNpc = showNPC;
-        float r = showNPC.getYRot() < 0.0f ? showNPC.getYRot() + 360.0f : showNPC.getYRot();
-        float oy = 0.0f;
-        showNPC.currentAnimation = npc.currentAnimation;
-        CustomGuiEntityDisplay.renderEntity(graphics, showNPC, 0.0, oy, 0.0, 0.0f, r / -45.0f + 8.0f);
-
-        if (blockType == 0) {
-            for (Entity e : environmentEntitys) {
-                int x = Math.abs((int) Math.round(e.getX()));
-                int y = Math.abs((int) Math.round(e.getY()));
-                int z = Math.abs((int) Math.round(e.getZ()));
-                int d = x;
-                if (d < y) { d = y; }
-                if (d < z) { d = z; }
-                if (d > blockSize) { continue; }
-                matrixStack.pushPose();
-                CustomGuiEntityDisplay.renderEntity(graphics, e, e.getX(), e.getY(), e.getZ(), 0.0f, 0.0f);
-                matrixStack.popPose();
-            }
-        }
-        matrixStack.popPose();
     }
 
     public EntityNPCInterface getDisplayNpc() { return onlyCurrentPart ? npcPart : npcAnim; }

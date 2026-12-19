@@ -79,6 +79,9 @@ public class ClientRegisterEvents {
             return sprites.get(rnd.nextInt(sprites.size()));
         }
 
+        @Override
+        public @Nonnull TextureAtlasSprite first() { return sprites.get(0); }
+
         public void rebind(List<TextureAtlasSprite> atlas) { sprites = ImmutableList.copyOf(atlas); }
 
     }

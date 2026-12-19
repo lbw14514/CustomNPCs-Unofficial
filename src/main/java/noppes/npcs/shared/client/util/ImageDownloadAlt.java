@@ -1,19 +1,17 @@
 package noppes.npcs.shared.client.util;
 
-import noppes.npcs.util.LegacyRenderCompat;
-
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.platform.TextureUtil;
-import com.mojang.blaze3d.systems.RenderSystem;
 
 import java.awt.*;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.neoforged.api.distmarker.Dist;
@@ -33,6 +31,7 @@ public class ImageDownloadAlt extends SimpleTexture {
    private final boolean fix64;
    private final Runnable r;
    public final Identifier location;
+   private final Identifier defaultLocation;
    public boolean uploaded = false;
 
    public ImageDownloadAlt(File file, String url, Identifier locationIn, Identifier defaultLocation, boolean fix64In, Runnable rIn) {
@@ -42,42 +41,38 @@ public class ImageDownloadAlt extends SimpleTexture {
       imageUrl = url;
       fix64 = fix64In;
       r = rIn;
+      this.defaultLocation = defaultLocation;
    }
 
    public void setImage(NativeImage image) {
       Minecraft.getInstance().execute(() -> {
          uploaded = true;
-         if (!RenderSystem.isOnRenderThread()) { LegacyRenderCompat.noop(() -> upload(image)); }
-         else { upload(image); }
+         doLoad(image);
+         image.close();
+         Minecraft.getInstance().getTextureManager().register(location, this);
          r.run();
       });
    }
 
-   private void upload(NativeImage imageIn) {
-      TextureUtil.prepareImage(getId(), imageIn.getWidth(), imageIn.getHeight());
-      imageIn.upload(0, 0, 0, true);
+   @Override
+   public TextureContents loadContents(@NotNull ResourceManager resourceManager) throws IOException {
+      if (cacheFile != null && cacheFile.isFile()) {
+         logger.debug("Loading http texture from local cache ({})", cacheFile);
+         try (InputStream in = new FileInputStream(cacheFile)) {
+            return new TextureContents(parseUserSkin(NativeImage.read(in)), null);
+         } catch (IOException e) {
+            logger.error("Couldn't load skin ({})", cacheFile, e);
+         }
+      }
+      // 缓存不存在或损坏时用默认皮肤兜底，等价于旧版 SimpleTexture.load 读 defaultLocation
+      return TextureContents.load(resourceManager, defaultLocation);
    }
 
    public void load(@NotNull ResourceManager resourceManager) throws IOException {
-      if (cacheFile != null && cacheFile.isFile()) {
-          logger.debug("Loading http texture from local cache ({})", cacheFile);
-         NativeImage image;
-         try {
-            image = NativeImage.read(new FileInputStream(cacheFile));
-            setImage(parseUserSkin(image));
-            return;
-         } catch (IOException e) {
-            super.load(resourceManager);
-             logger.error("Couldn't load skin ({})", cacheFile, e);
-         }
-      }
-      if (!uploaded) {
-         try {
-            uploaded = true;
-            super.load(resourceManager);
-         } catch (Exception ignored) {
-         }
-      }
+      uploaded = true;
+      // 26.1 必须把 ReloadableTexture 交给 TextureManager 才会创建 GpuTexture；注册后每次资源重载仍会走 loadContents 优先读缓存
+      Minecraft.getInstance().getTextureManager().registerAndLoad(location, this);
+      r.run();
    }
 
    public void httpDownloadTextureFromServerAndUpload() {
@@ -163,7 +158,7 @@ public class ImageDownloadAlt extends SimpleTexture {
       int i1;
       for(l = x; l < width; ++l) {
          for(i1 = y; i1 < height; ++i1) {
-            int k = image.getPixelRGBA(l, i1);
+            int k = image.getPixel(l, i1);
             if ((k >> 24 & 255) < 128) {
                return;
             }
@@ -171,7 +166,7 @@ public class ImageDownloadAlt extends SimpleTexture {
       }
       for(l = x; l < width; ++l) {
          for(i1 = y; i1 < height; ++i1) {
-            image.setPixelRGBA(l, i1, image.getPixelRGBA(l, i1) & new Color(0xFFFFFF).getRGB());
+            image.setPixel(l, i1, image.getPixel(l, i1) & new Color(0xFFFFFF).getRGB());
          }
       }
    }
@@ -179,7 +174,7 @@ public class ImageDownloadAlt extends SimpleTexture {
    private static void setAreaOpaque(NativeImage image, int x, int y, int width, int height) {
       for (int i = x; i < width; ++i) {
          for (int j = y; j < height; ++j) {
-            image.setPixelRGBA(i, j, image.getPixelRGBA(i, j) | new Color(0xFF000000).getRGB());
+            image.setPixel(i, j, image.getPixel(i, j) | new Color(0xFF000000).getRGB());
          }
       }
    }

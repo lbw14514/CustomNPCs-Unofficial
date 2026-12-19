@@ -42,20 +42,24 @@ public class ItemSoulstoneEmpty extends Item {
          CompoundTag compound = new CompoundTag();
          if (NbtCompat.saveAsPassenger(entity, compound)) {
             ServerCloneController.Instance.cleanTags(compound);
-            stone.addTagElement("Entity", compound);
             String name = entity.getEncodeId();
             if (name == null) { name = "generic"; }
-            stone.addTagElement("Name", StringTag.valueOf(name));
-            if (entity instanceof EntityNPCInterface npc) {
-               stone.addTagElement("DisplayName", StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(entity.getName())));
-               if (npc.role.getEnumType() == RoleType.COMPANION) {
-                  RoleCompanion role = (RoleCompanion) npc.role;
-                  stone.addTagElement("ExtraText", StringTag.valueOf("companion.stage,: ," + role.stage.name));
+            // 26.1 ItemStack 无 addTagElement 改写到 CUSTOM_DATA 组件 读取方 ItemSoulstoneFilled 仍通过 StackNbt.getTag 取同一套键
+            final String finalName = name;
+            StackNbt.updateTag(stone, tag -> {
+               tag.put("Entity", compound);
+               tag.putString("Name", finalName);
+               if (entity instanceof EntityNPCInterface npc) {
+                  tag.putString("DisplayName", noppes.npcs.util.ComponentJson.toJson(entity.getName()));
+                  if (npc.role.getEnumType() == RoleType.COMPANION) {
+                     RoleCompanion role = (RoleCompanion) npc.role;
+                     tag.putString("ExtraText", "companion.stage,: ," + role.stage.name);
+                  }
                }
-            }
-            else if (entity.hasCustomName() && entity.getCustomName() != null) {
-               stone.addTagElement("DisplayName", StringTag.valueOf(noppes.npcs.util.ComponentJson.toJson(entity.getCustomName())));
-            }
+               else if (entity.hasCustomName() && entity.getCustomName() != null) {
+                  tag.putString("DisplayName", noppes.npcs.util.ComponentJson.toJson(entity.getCustomName()));
+               }
+            });
             NoppesUtilServer.givePlayerItem(player, player, stone);
             if (!player.isCreative()) {
                stack.split(1);
@@ -87,8 +91,8 @@ public class ItemSoulstoneEmpty extends Item {
    // New from Unofficial (BetaZavr)
    @OnlyIn(Dist.CLIENT)
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.soulstone.0"));
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.soulstone.0"));
    }
 
 }

@@ -205,7 +205,7 @@ public class GuiWrapper {
 
    public void changeFocus(GuiEventListener old, GuiEventListener gui) {
       if (old instanceof GuiSliderNop && gui != old) {
-         ((GuiSliderNop)old).onRelease(0.0D, 0.0D);
+         ((GuiSliderNop)old).onRelease(new net.minecraft.client.input.MouseButtonEvent(0.0D, 0.0D, new net.minecraft.client.input.MouseButtonInfo(0, 0)));
       }
    }
 
@@ -213,7 +213,7 @@ public class GuiWrapper {
       ((Screen) gui).setFocused(null);
       subgui = subguiIn;
       if (subgui != null) {
-         subgui.init(Minecraft.getInstance(), ((Screen) gui).width, ((Screen) gui).height);
+         subgui.init(((Screen) gui).width, ((Screen) gui).height);
          if (subgui instanceof IGuiInterface) {
             ((IGuiInterface) subgui).getWrapper().parent = gui;
          }
@@ -232,7 +232,7 @@ public class GuiWrapper {
          parent.getWrapper().subgui = null;
          parent.subGuiClosed((Screen) gui);
          Minecraft mc = Minecraft.getInstance();
-         screen.init(mc, screen.width, screen.height);
+         screen.init(screen.width, screen.height);
       } else {
          Minecraft minecraft = Minecraft.getInstance();
          minecraft.setScreen((Screen) gui);

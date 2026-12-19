@@ -142,39 +142,9 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
     @SuppressWarnings("all")
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        if (part instanceof MpmPartEyes eyeData) {
-            matrixStack.pushPose();
-            matrixStack.translate(guiLeft + 10, guiTop + 11, 1.0f);
-
-            matrixStack.scale(1.0F, 1.0F, -1.0F);
-            LegacyRenderCompat.noop();
-
-            matrixStack.pushPose();
-            EntityRenderDispatcher entityRendererManager = minecraft.getEntityRenderDispatcher();
-            noppes.npcs.util.LegacyRenderCompat.noop();
-            MultiBufferSource.BufferSource iRenderTypeBuffer = minecraft.renderBuffers().bufferSource();
-            VertexConsumer iVertex = iRenderTypeBuffer.getBuffer(RenderTypes.entityCutoutNoCull(parent.npc.textureLocation));
-
-            Lighting.setupForFlatItems();
-            LegacyRenderCompat.noop(() -> {
-                GuiModelPart.biped.body.visible = !part.hiddenParts.contains(BodyPart.BODY);
-                GuiModelPart.biped.jacket.visible = GuiModelPart.biped.jacket.visible && GuiModelPart.biped.body.visible;
-                GuiModelPart.biped.head.visible = !part.hiddenParts.contains(BodyPart.HEAD);
-                GuiModelPart.biped.hat.visible = GuiModelPart.biped.hat.visible && GuiModelPart.biped.head.visible;
-                matrixStack.translate(19.0F, 43.0F, 25.0F);
-                matrixStack.scale(100.0F, 100.0F, 100.0F);
-                GuiModelPart.biped.head.render(matrixStack, iVertex, 15728880, OverlayTexture.NO_OVERLAY);
-                eyeData.pos = NopVector3f.ZERO;
-                eyeData.rot = NopVector3f.ZERO;
-                LayerParts.renderPart(data, eyeData, matrixStack, iRenderTypeBuffer, LightCoordsUtil.FULL_BRIGHT, (EntityCustomNpc) parent.npc, GuiModelPart.biped, partGui.renderData);
-            });
-            iRenderTypeBuffer.endBatch();
-            matrixStack.popPose();
-
-            matrixStack.popPose();
-            noppes.npcs.util.LegacyRenderCompat.noop();
-            LegacyRenderCompat.noop();
+        org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，眼睛的旧 3D 模型预览无法提交，跳过并保留下方贴图预览
+        if (part instanceof MpmPartEyes) {
             super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
             return;
         }
@@ -189,8 +159,8 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
         else { location = data.getDefaultTexture() == null ? data.getUrlTexture() : data.getDefaultTexture(); }
         if (location == null) { return; }
         int size = 135;
-        matrixStack.pushPose();
-        matrixStack.translate(guiLeft + 130, guiTop + 5, 1.0f);
+        matrixStack.pushMatrix();
+        matrixStack.translate((float) (guiLeft + 130), (float) (guiTop + 5));
         // background
         graphics.fill(- 1, - 1, size + 1, size + 1, SubGuiTextureSelection.dark ?
                 new Color(0xFFE0E0E0).getRGB() :
@@ -209,13 +179,13 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             }
         }
         // texture
-        matrixStack.pushPose();
+        matrixStack.pushMatrix();
         float s = (float) size / 256.0f;
-        matrixStack.scale(s, s, 1.0f);
+        matrixStack.scale(s, s);
         graphics.blit(RenderPipelines.GUI_TEXTURED, location, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-        matrixStack.popPose();
+        matrixStack.popMatrix();
 
-        matrixStack.popPose();
+        matrixStack.popMatrix();
     }
 
     @Override
@@ -271,7 +241,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
                                 save();
                                 init();
                             }
-                        }))).setSize(50, 20));
+                        }))).withSize(50, 20));
                 addLabel(lId++, x2, (y += 25) + 5, "config.skinurl")
                         .setSize(52, 10);
                 addTextField(25, x2 + 54, y, 195, 20, eyeData.url);
@@ -350,7 +320,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
             partGui.modelData.refreshParts();
             save();
             init();
-        }).setSize(50, 18));
+        }).withSize(50, 18));
         if (data.usePlayerSkin) { return; }
         addLabel(lId++, x0, y += 20, "gui.texture").setSize(100, 10);
         addTextField(24, x0, y += 12, w, 18, data.getDefaultTexture());
@@ -362,7 +332,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
                         save();
                         init();
                     }
-                }))).setSize(50, 18));
+                }))).withSize(50, 18));
         addLabel(lId, x0, y += 20, "config.skinurl").setSize(100, 10);
         addTextField(27, x0, y += 12, w, 18, data.getUrlTexture());
         add(new GuiButtonNop(this, 26, "gui.select", x1, y, (button) ->
@@ -373,7 +343,7 @@ public class SubGuiPartSetting extends GuiBasic implements ITextfieldListener, I
                         save();
                         init();
                     }
-                }))).setSize(50, 18));
+                }))).withSize(50, 18));
     }
 
     public void onClose() {

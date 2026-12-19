@@ -4,12 +4,22 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.util.Mth;
+import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.entity.EntityNpcDragon;
 import noppes.npcs.shared.client.model.NopModelPart;
 import org.jetbrains.annotations.NotNull;
 
-public class ModelNpcDragon<T extends EntityNpcDragon> extends EntityModel<T> {
+/**
+ * 26.1 龙模型仍然靠多次叠画脖子与翅膀 无法用单次 ModelPart 树表达
+ * 这里只提供空根占位 真正绘制由 LayerDragonModel 通过自定义几何提交调用旧 renderToBuffer 有坑
+ */
+public class ModelNpcDragon<T extends EntityNpcDragon> extends EntityModel<HumanoidRenderState> {
 
    private final NopModelPart head;
    private final NopModelPart neck;
@@ -37,6 +47,7 @@ public class ModelNpcDragon<T extends EntityNpcDragon> extends EntityModel<T> {
    private float animationSpeed;
 
    public ModelNpcDragon() {
+      super(createEmptyRoot());
       float f = -16.0F;
       this.head = new NopModelPart(256, 256);
       this.head.addBox("upperlip", -6.0F, -1.0F, -24.0F, 12, 5, 16, 0.0F, 176, 44);
@@ -126,17 +137,25 @@ public class ModelNpcDragon<T extends EntityNpcDragon> extends EntityModel<T> {
       this.rightRearLegTip.addChild(this.rightRearFoot);
    }
 
-   public void setupAnim(@NotNull T entity, float p_225597_2_, float p_225597_3_, float p_225597_4_, float p_225597_5_, float p_225597_6_) {
+   private static ModelPart createEmptyRoot() {
+      MeshDefinition mesh = new MeshDefinition();
+      mesh.getRoot();
+      return LayerDefinition.create(mesh, 64, 64).bakeRoot();
    }
 
-   public void prepareMobModel(@NotNull T entity, float animationPos, float animationSpeed, float f2) {
-      this.field_40317_s = f2;
-      this.entityDragon = entity;
-      this.animationPos = animationPos;
-      this.animationSpeed = animationSpeed;
+   @Override
+   public void setupAnim(HumanoidRenderState state) {
+      super.setupAnim(state);
+      if (state instanceof RenderNPCInterface.NpcRenderState ns && ns.npc instanceof EntityNpcDragon dragon) {
+         this.field_40317_s = state.partialTick;
+         this.entityDragon = dragon;
+         this.animationPos = state.walkAnimationPos;
+         this.animationSpeed = state.walkAnimationSpeed;
+      }
    }
 
    public void renderToBuffer(PoseStack mStack, @NotNull VertexConsumer iVertex, int lightMapUV, int packedOverlayIn, float red, float green, float blue, float alpha) {
+      if (this.entityDragon == null) { return; }
       mStack.pushPose();
       float f6 = this.entityDragon.prevAnimTime + (this.entityDragon.animTime - this.entityDragon.prevAnimTime) * this.field_40317_s;
       this.jaw.xRot = (float)(Math.sin(f6 * 3.1415927F * 2.0F) + 1.0D) * 0.2F;

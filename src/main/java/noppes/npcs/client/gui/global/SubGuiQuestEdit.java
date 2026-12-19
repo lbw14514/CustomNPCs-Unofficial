@@ -64,7 +64,7 @@ public class SubGuiQuestEdit
       super.init();
       quest = NoppesUtilServer.getEditingQuest(player);
       quest.questInterface.fix();
-      tasksData = quest.questInterface.keySet();
+      tasksData = quest.questInterface.getKeys();
       NoppesUtilServer.setEditingQuest(player, quest);
       int x0 = guiLeft + 4;
       int x1 = guiLeft + 110;
@@ -188,7 +188,7 @@ public class SubGuiQuestEdit
               .setHoverTexts("quest.hover.edit.quest.del.mail");
       // next quest
       button = addButton(11, x0, y += 22, "quest.next")
-              .setSize(144, 20);
+              .withSize(144, 20);
       if (quest.nextQuestId != -1) {
          if (!quest.nextQuestTitle.isEmpty()) { button.setDisplayText(quest.nextQuestTitle); }
          Quest q = QuestController.instance.quests.get(quest.nextQuestId);

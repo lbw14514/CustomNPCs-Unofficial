@@ -4,8 +4,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.Score;
+import net.minecraft.world.scores.PlayerScoreEntry;
 import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.ScoreHolder;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.api.IScoreboardObjective;
 import noppes.npcs.api.IScoreboardScore;
@@ -45,30 +46,30 @@ public class ScoreboardObjectiveWrapper implements IScoreboardObjective {
    }
 
    public IScoreboardScore[] getScores() {
-      Collection<Score> list = this.board.getPlayerScores(this.objective);
+      Collection<PlayerScoreEntry> list = this.board.listPlayerScores(this.objective);
       IScoreboardScore[] scores = new IScoreboardScore[list.size()];
       int i = 0;
-      for(Iterator<Score> var4 = list.iterator(); var4.hasNext(); ++i) {
-         Score score = var4.next();
-         scores[i] = new ScoreboardScoreWrapper(score);
+      for(PlayerScoreEntry entry : list) {
+         ScoreHolder holder = ScoreHolder.forNameOnly(entry.owner());
+         scores[i++] = new ScoreboardScoreWrapper(this.board.getOrCreatePlayerScore(holder, this.objective), entry.owner());
       }
       return scores;
    }
 
    public IScoreboardScore getScore(String player) {
-      return !this.hasScore(player) ? null : new ScoreboardScoreWrapper(this.board.getOrCreatePlayerScore(player, this.objective));
+      return !this.hasScore(player) ? null : new ScoreboardScoreWrapper(this.board.getOrCreatePlayerScore(ScoreHolder.forNameOnly(player), this.objective), player);
    }
 
    public IScoreboardScore createScore(String player) {
-      return new ScoreboardScoreWrapper(this.board.getOrCreatePlayerScore(player, this.objective));
+      return new ScoreboardScoreWrapper(this.board.getOrCreatePlayerScore(ScoreHolder.forNameOnly(player), this.objective), player);
    }
 
    public void removeScore(String player) {
-      this.board.resetPlayerScore(player, this.objective);
+      this.board.resetSinglePlayerScore(ScoreHolder.forNameOnly(player), this.objective);
    }
 
    public boolean hasScore(String player) {
-      return this.board.hasPlayerScore(player, this.objective);
+      return this.board.getPlayerScoreInfo(ScoreHolder.forNameOnly(player), this.objective) != null;
    }
 
 }

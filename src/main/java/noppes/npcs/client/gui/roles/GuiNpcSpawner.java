@@ -377,7 +377,7 @@ public class GuiNpcSpawner extends GuiNPCInterface2
    @Override
    public void setGuiData(CompoundTag compound) {
       if (compound.contains("NPCData")) {
-         Optional<Entity> entityO = EntityType.create(compound.getCompoundOrEmpty("NPCData"), player.level());
+         Optional<Entity> entityO = EntityType.create(noppes.npcs.util.NbtCompat.input(compound.getCompoundOrEmpty("NPCData"), player.level().registryAccess()), player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
          if (entityO.isPresent() && entityO.get() instanceof LivingEntity entity) { select = entity; }
          return;
       } // Entity set

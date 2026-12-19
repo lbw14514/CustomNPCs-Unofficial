@@ -215,16 +215,9 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
                     renderParticleInSlot(graphics, particle, slotX, slotY);
                 }
                 else if (select instanceof Item) {
-                    PoseStack matrixStack = graphics.pose();
                     ItemStack stack = new ItemStack((Item) select);
-                    matrixStack.pushPose();
-                    matrixStack.translate(slotX + 12.5f, slotY + 12.5f, 50.0f);
-                    matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f));
-                    long time = 5000L;
-                    matrixStack.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % time) * 360.0f / time));
-                    matrixStack.scale(16.0f, -16.0f, 16.0f);
-                    graphics.item(stack, 0, 0, 0);
-                    matrixStack.popPose();
+                    // 26.1 GUI 矩阵只有 2D，旋转的物品预览改为普通图标
+                    graphics.item(stack, slotX + (slotS - 16) / 2, slotY + (slotS - 16) / 2);
                 }
             }
         }
@@ -234,23 +227,9 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
      * Renders a block inside the preview field using the same matrix setup as SubGuiEditAnimation.
      */
     private void renderBlockInSlot(GuiGraphicsExtractor graphics, Block block, int centerX, int centerY, float partialTicks) {
-        PoseStack matrixStack = graphics.pose();
-        BlockState state = block.defaultBlockState();
-
-        matrixStack.pushPose();
-        matrixStack.translate(centerX - 1.25f, centerY - 1.0f, 50.0f);
-        matrixStack.mulPose(Axis.XP.rotationDegrees(-30.0f));
-        long time = 5000L;
-        matrixStack.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % time) * 360.0f / time));
-        matrixStack.scale(-16.0f, -16.0f, -16.0f);
-        // Center the block on its origin
-        matrixStack.translate(-0.5f, -0.5f, -0.5f);
-        if (block instanceof DoorBlock) {
-            matrixStack.translate(0.0f, -0.5f, -0.4f);
-        }
-        ClientEventHandler.renderBlock(minecraft.level, state, player.blockPosition(), matrixStack,
-                noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, partialTicks);
-        matrixStack.popPose();
+        // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，旧的 3D 方块预览改为物品图标
+        ItemStack stack = new ItemStack(block.asItem());
+        if (!stack.isEmpty()) { graphics.item(stack, centerX - 8, centerY - 8); }
     }
 
     /**
@@ -259,7 +238,6 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
      * For OBJ particles: renders the model rotated.
      */
     private void renderParticleInSlot(GuiGraphicsExtractor graphics, CustomParticleType particle, int x, int y) {
-        PoseStack matrixStack = graphics.pose();
         String name = NoppesUtilServer.validPath(particle.nbtData.contains("Texture") ?
                 particle.nbtData.getStringOr("Texture", "") :
                 particle.nbtData.getStringOr("RegistryName", ""));
@@ -269,25 +247,15 @@ public class GuiManageCustomElements extends GuiBasic implements ICustomScrollLi
             if (objParticle == null || !objParticle.modelLocation.equals(obj)) {
                 objParticle = ModelBuffer.getParameterizedModel(obj, null, null, false, 0);
             }
-            if (objParticle != null) {
-                float particleScale = particle.nbtData.getFloatOr("Scale", 0.0f) * 26.0f;
-                matrixStack.pushPose();
-                matrixStack.translate(x + 13.0f, y + 13.0f, 50.0f);
-                matrixStack.mulPose(Axis.XP.rotationDegrees(30.0f));
-                long time = 5000L;
-                matrixStack.mulPose(Axis.YP.rotationDegrees((System.currentTimeMillis() % time) * 360.0f / time));
-                matrixStack.scale(-particleScale, -particleScale, -particleScale);
-                ModelBuffer.render(objParticle, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-                matrixStack.popPose();
-                texture = null;
-            }
+            // 2026-12-19 有坑 26.1 GUI 矩阵只有 2D，OBJ 粒子模型预览停用，退回贴图
         }
         if (texture != null) {
-            matrixStack.pushPose();
-            matrixStack.translate(x, y, 0.0f);
-            matrixStack.scale(0.1015325f, 0.1015325f, 1.0f);
+            org.joml.Matrix3x2fStack matrixStack = graphics.pose();
+            matrixStack.pushMatrix();
+            matrixStack.translate((float) x, (float) y);
+            matrixStack.scale(0.1015325f, 0.1015325f);
             graphics.blit(RenderPipelines.GUI_TEXTURED, texture, 0, 0, (float)(0), (float)(0), 256, 256, 256, 256);
-            matrixStack.popPose();
+            matrixStack.popMatrix();
         }
     }
 

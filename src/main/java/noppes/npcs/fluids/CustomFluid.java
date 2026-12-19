@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -94,10 +95,10 @@ public abstract class CustomFluid extends FlowingFluid implements ICustomElement
     public @Nullable CustomBlockLiquid getBlock() { return block; }
 
     @Override
-    protected boolean canConvertToSource(@Nonnull Level level) { return false; }
+    protected boolean canConvertToSource(@Nonnull ServerLevel level) { return false; }
 
     @Override
-    public boolean canConvertToSource(@Nonnull FluidState state, @Nonnull Level level, @Nonnull BlockPos pos) {
+    public boolean canConvertToSource(@Nonnull FluidState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos) {
         return getFluidType().canConvertToSource(state, level, pos);
     }
 

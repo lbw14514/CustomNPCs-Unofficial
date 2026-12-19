@@ -20,6 +20,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -34,10 +35,12 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.level.portal.TeleportTransition;
 import noppes.npcs.CustomItems;
 import noppes.npcs.EventHooks;
 import noppes.npcs.NoppesUtilServer;
@@ -165,8 +168,9 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
     }
 
     @Override
-    public void entityInside(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn) {
-        if (level instanceof ServerLevel sLevel && entityIn.canChangeDimensions() &&
+    public void entityInside(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Entity entityIn,
+                            @Nonnull InsideBlockEffectApplier effectApplier, boolean isPrecise) {
+        if (level instanceof ServerLevel sLevel && entityIn.canUsePortal(false) &&
                 Shapes.joinIsNotEmpty(Shapes.create(entityIn.getBoundingBox().move(-pos.getX(), -pos.getY(), -pos.getZ())),
                         state.getShape(sLevel, pos), BooleanOp.AND)) {
             if (entityIn instanceof ServerPlayer player && (player.getMainHandItem().getItem() instanceof INPCToolItem ||
@@ -198,7 +202,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
             if (blockTile instanceof CustomTileEntityPortal tile) { p = tile.getPosTp(getHome); }
             if (p == null) {
                 ServerLevel world = Objects.requireNonNull(sLevel.getServer()).getLevel(getHome ? homeId : id);
-                p = Objects.requireNonNull(world).getSharedSpawnPos();
+                p = Objects.requireNonNull(world).getRespawnData().pos();
                 while (p.getY() < 253 && (!sLevel.isEmptyBlock(p) || !sLevel.isEmptyBlock(p.above()))) { p = p.above(); }
             }
             if (entityIn instanceof ServerPlayer player) {
@@ -220,16 +224,29 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
                     if (notRegisterDimension(sLevel.getServer(), dimension)) { dimension = Level.OVERWORLD; }
                 }
                 ServerLevel world = level.getServer().getLevel(dimension);
-                if (world != null && !entityIn.level().equals(world)) { entityIn = entityIn.changeDimension(world); }
-                if (entityIn != null) { entityIn.setPos(p.getX() + 0.5d, p.getY(), p.getZ() + 0.5d); }
+                // 26.1 changeDimension 并入 Entity.teleport(TeleportTransition) 同维度也走它
+                if (world != null) {
+                    entityIn = entityIn.teleport(new TeleportTransition(world, new Vec3(p.getX() + 0.5d, p.getY(), p.getZ() + 0.5d), Vec3.ZERO,
+                            entityIn.getYRot(), entityIn.getXRot(), TeleportTransition.DO_NOTHING));
+                }
             }
         }
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player,
-                                          @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
+    public @Nonnull InteractionResult useWithoutItem(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player player, @Nonnull BlockHitResult ray) {
+        return usePortal(level, pos, player);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, Level level, @Nonnull BlockPos pos,
+                                                @Nonnull Player player, @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
+        return usePortal(level, pos, player);
+    }
+
+    private @Nonnull InteractionResult usePortal(Level level, @Nonnull BlockPos pos, @Nonnull Player player) {
         if (level.isClientSide()) { return InteractionResult.SUCCESS; }
         if (player instanceof ServerPlayer sPlayer && player.getInventory().getSelectedItem().getItem() == CustomItems.wand) {
             SPacketGuiOpen.sendOpenGui(sPlayer, EnumGuiType.Portal, null, pos);
@@ -258,7 +275,7 @@ public class CustomBlockPortal extends EndPortalBlock implements ICustomElement 
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
+    protected ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(this);
     }
 

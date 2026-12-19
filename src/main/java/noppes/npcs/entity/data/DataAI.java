@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NBTTags;
 import noppes.npcs.api.CustomNPCsException;
@@ -115,7 +115,8 @@ public class DataAI implements INPCAi {
       // New fields from Unofficial (BetaZavr)
       if (compound.contains("CanBeCollide")) { canBeCollide = compound.getBooleanOr("CanBeCollide", false); }
       if (compound.contains("StepHeight")) { stepheight = compound.getFloatOr("StepHeight", 0.0f); }
-      npc.setMaxUpStep(stepheight);
+      // 26.1 没有 setMaxUpStep 步高改由 STEP_HEIGHT 属性控制
+      Objects.requireNonNull(npc.getAttribute(Attributes.STEP_HEIGHT)).setBaseValue(stepheight);
       if (compound.contains("ActiveRange")) { activeRange = compound.getIntOr("ActiveRange", 0); }
       if (compound.contains("MaxHurtResistantTime")) { maxHurtResistantTime = compound.getIntOr("MaxHurtResistantTime", 0); }
       npc.hurtDuration = maxHurtResistantTime;
@@ -269,7 +270,7 @@ public class DataAI implements INPCAi {
 
    public void setStartPos(BlockPos pos) {
       startPos = pos;
-      npc.restrictTo(startPos, Math.max(npc.stats.aggroRange * 2, CustomNpcs.NpcNavRange * 2));
+      npc.setHomeTo(startPos, Math.max(npc.stats.aggroRange * 2, CustomNpcs.NpcNavRange * 2));
    }
 
    public void setStartPos(IPos pos) { setStartPos(pos.getMCBlockPos()); }
@@ -375,7 +376,7 @@ public class DataAI implements INPCAi {
       if (speed < 0 || speed > 100) { throw new CustomNPCsException("Wrong speed: " + speed); }
       moveSpeed = speed;
       Objects.requireNonNull(npc.getAttribute(Attributes.MOVEMENT_SPEED)).setBaseValue(npc.getSpeed());
-      Objects.requireNonNull(npc.getAttribute(ForgeMod.SWIM_SPEED.get())).setBaseValue(npc.getSpeed() * 32.0F);
+      Objects.requireNonNull(npc.getAttribute(NeoForgeMod.SWIM_SPEED)).setBaseValue(npc.getSpeed() * 32.0F);
       Objects.requireNonNull(npc.getAttribute(Attributes.FLYING_SPEED)).setBaseValue(npc.getSpeed() * 2.0F);
    }
 

@@ -34,13 +34,13 @@ public class OverlayRenderItemWrapper extends OverlayComponentWrapper implements
    @Override
    public void toNbt(INbt iNbt) {
       super.toNbt(iNbt);
-      iNbt.mcSetTag("item", noppes.npcs.util.StackNbt.save(item.getMCItemStack()));
+      iNbt.mcSetTag("item", noppes.npcs.util.StackNbt.save(item));
    }
 
    @Override
    public void fromNbt(INbt iNbt) {
       super.fromNbt(iNbt);
-      item = StackNbt.load(iNbt.getCompoundOrEmpty("item").getMCNBT());
+      item = StackNbt.load(iNbt.getCompound("item").getMCNBT());
    }
 
 }

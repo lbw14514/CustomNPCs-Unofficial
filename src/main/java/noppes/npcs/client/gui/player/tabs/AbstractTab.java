@@ -58,7 +58,10 @@ public abstract class AbstractTab extends AbstractButton {
       if (visible) {
          int x = getX();
          if (screen instanceof InventoryScreen inv) {
-            if (inv.getRecipeBookComponent().isVisible()) { x += 77; }
+            // 26.1 配方书组件是屏幕子组件，改用遍历子组件判断可见性
+            for (net.minecraft.client.gui.components.events.GuiEventListener child : inv.children()) {
+               if (child instanceof net.minecraft.client.gui.screens.recipebook.RecipeBookComponent<?> book && book.isVisible()) { x += 77; break; }
+            }
             active = id == 0;
          }
          else { active = id != 0; }
@@ -84,7 +87,7 @@ public abstract class AbstractTab extends AbstractButton {
    public boolean isFocused() { return active || super.isFocused() || isHovered; }
 
    @Override
-   public void onClick(double mouseX, double mouseY) { onTabClicked(); }
+   public void onClick(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) { onTabClicked(); }
 
    @Override
    public void onPress(net.minecraft.client.input.InputWithModifiers input) { }

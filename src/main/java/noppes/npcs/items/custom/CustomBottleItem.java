@@ -7,10 +7,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import noppes.npcs.api.ICustomElement;
 import noppes.npcs.api.INbt;
@@ -43,11 +44,11 @@ public class CustomBottleItem extends Item implements ICustomElement {
     }
 
     @Override
-    public int getUseDuration(@Nonnull ItemStack stack) { return 32; }
+    public int getUseDuration(@Nonnull ItemStack stack, @Nonnull LivingEntity user) { return 32; }
 
     @Override
-    public @Nonnull UseAnim getUseAnimation(@Nonnull ItemStack stack) {
-        return UseAnim.DRINK;
+    public @Nonnull ItemUseAnimation getUseAnimation(@Nonnull ItemStack stack) {
+        return ItemUseAnimation.DRINK;
     }
 
     @Override

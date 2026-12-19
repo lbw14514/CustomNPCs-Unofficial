@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.resources.Identifier;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.NoppesUtilServer;
@@ -17,7 +16,7 @@ public class ShaderData {
 
     public final Identifier id;
     public final VertexFormat format;
-    public ShaderInstance shader;
+    // 26.1 移除了 ShaderInstance 旧注册链路 这里只保留格式解析兼容旧配置
 
     private ShaderData(Identifier idIn, VertexFormat formatIn) {
         id = idIn;
@@ -44,16 +43,16 @@ public class ShaderData {
             case "POSITION_COLOR" -> DefaultVertexFormat.POSITION_COLOR;
             case "POSITION_COLOR_LIGHTMAP" -> DefaultVertexFormat.POSITION_COLOR_LIGHTMAP;
             case "POSITION_COLOR_NORMAL" -> DefaultVertexFormat.POSITION_COLOR_NORMAL;
-            case "POSITION_COLOR_TEX" -> DefaultVertexFormat.POSITION_COLOR_TEX;
+            case "POSITION_COLOR_TEX" -> DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP;
             case "POSITION_COLOR_TEX_LIGHTMAP" -> DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP;
             case "POSITION_TEX" -> DefaultVertexFormat.POSITION_TEX;
             case "POSITION_TEX_COLOR" -> DefaultVertexFormat.POSITION_TEX_COLOR;
             case "POSITION_TEX_COLOR_NORMAL" -> DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL;
             case "POSITION_TEX_LIGHTMAP_COLOR" -> DefaultVertexFormat.POSITION_TEX_LIGHTMAP_COLOR;
             case "BLOCK" -> DefaultVertexFormat.BLOCK;
-            case "NEW_ENTITY" -> DefaultVertexFormat.NEW_ENTITY;
+            case "NEW_ENTITY" -> DefaultVertexFormat.ENTITY;
             case "PARTICLE" -> DefaultVertexFormat.PARTICLE;
-            case "BLIT_SCREEN" -> DefaultVertexFormat.BLIT_SCREEN;
+            case "BLIT_SCREEN" -> DefaultVertexFormat.POSITION_TEX;
             default -> DefaultVertexFormat.POSITION;
         };
     }

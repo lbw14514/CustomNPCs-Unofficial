@@ -38,22 +38,8 @@ public abstract class GuiNPCInterface extends GuiBasic {
    }
 
    public static void fill(GuiGraphicsExtractor graphics, float left, float top, float right, float bottom, int colorLeft, int colorRight) {
-      VertexConsumer vertexconsumer = noppes.npcs.util.LegacyRenderCompat.bufferSource().getBuffer(RenderTypes.lines());
-      float leftA = (float) ARGB.alpha(colorLeft) / 255.0F;
-      float leftR = (float) ARGB.red(colorLeft) / 255.0F;
-      float leftG = (float) ARGB.green(colorLeft) / 255.0F;
-      float leftB = (float) ARGB.blue(colorLeft) / 255.0F;
-
-      float rightA = (float) ARGB.alpha(colorRight) / 255.0F;
-      float rightR = (float) ARGB.red(colorRight) / 255.0F;
-      float rightG = (float) ARGB.green(colorRight) / 255.0F;
-      float rightB = (float) ARGB.blue(colorRight) / 255.0F;
-
-      Matrix4f matrix4f = graphics.pose().last().pose();
-      vertexconsumer.addVertex(matrix4f, left, top, 0.0f).setColor(leftR, leftG, leftB, leftA);
-      vertexconsumer.addVertex(matrix4f, left, bottom, 0.0f).setColor(leftR, leftG, leftB, leftA);
-      vertexconsumer.addVertex(matrix4f, right, bottom, 0.0f).setColor(rightR, rightG, rightB, rightA);
-      vertexconsumer.addVertex(matrix4f, right, top, 0.0f).setColor(rightR, rightG, rightB, rightA);
+      // 26.1 fillGradient 只能纵向渐变，这里沿用渐变能力但方向与旧横向不同
+      graphics.fillGradient((int) left, (int) top, (int) right, (int) bottom, colorLeft, colorRight);
    }
 
 }

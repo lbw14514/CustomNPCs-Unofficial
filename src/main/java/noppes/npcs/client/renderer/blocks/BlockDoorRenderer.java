@@ -2,101 +2,89 @@ package noppes.npcs.client.renderer.blocks;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraft.world.phys.Vec3;
 import noppes.npcs.CustomBlocks;
 import noppes.npcs.CustomItems;
 import noppes.npcs.blocks.tiles.TileDoor;
 
-import java.util.Random;
+public class BlockDoorRenderer extends BlockRendererInterface<TileDoor, BlockDoorRenderer.DoorRenderState> {
 
-public class BlockDoorRenderer extends BlockRendererInterface<TileDoor> {
-	
-	private static Random random = new Random();
+    private static final BlockDisplayContext BLOCK_DISPLAY_CONTEXT = BlockDisplayContext.create();
+    private final BlockModelResolver blockModelResolver;
+
+    public static class DoorRenderState extends BlockEntityRenderState {
+        public boolean ready;
+        public final BlockModelRenderState model = new BlockModelRenderState();
+    }
 
     public BlockDoorRenderer(BlockEntityRendererProvider.Context dispatcher) {
         super(dispatcher);
+        blockModelResolver = dispatcher.blockModelResolver();
     }
 
     @Override
-    public void render(TileDoor tile, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int light, int overlay) {
-        BlockState original = tile.getLevel().getBlockState(tile.getBlockPos());
-        if(original.isAir()){
-            return;
-        }
+    public DoorRenderState createRenderState() { return new DoorRenderState(); }
+
+    @Override
+    public void extractRenderState(TileDoor tile, DoorRenderState state, float partialTicks, Vec3 cameraPosition,
+                                   ModelFeatureRenderer.CrumblingOverlay breakProgress) {
+        BlockEntityRenderState.extractBase(tile, state, breakProgress);
+        state.model.clear();
+        state.ready = false;
+        Level level = tile.getLevel();
+        if (level == null) { return; }
+        BlockState original = level.getBlockState(tile.getBlockPos());
+        if (!(original.getBlock() instanceof DoorBlock)) { return; }
 
         BlockPos lowerPos = tile.getBlockPos();
-
-        if(original.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER){
-            lowerPos = tile.getBlockPos().below();
-        }
-
-        BlockPos upperPos = lowerPos.above();
-
-        TileDoor lowerTile = (TileDoor) tile.getLevel().getBlockEntity(lowerPos);
-        TileDoor upperTile = (TileDoor) tile.getLevel().getBlockEntity(upperPos);
-
-        if(lowerTile==null || upperTile==null)
-            return;
+        if (original.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER) { lowerPos = tile.getBlockPos().below(); }
+        TileDoor lowerTile = level.getBlockEntity(lowerPos) instanceof TileDoor door ? door : null;
+        TileDoor upperTile = level.getBlockEntity(lowerPos.above()) instanceof TileDoor door ? door : null;
+        if (lowerTile == null || upperTile == null) { return; }
 
         BlockState lowerState = lowerTile.getBlockState();
         BlockState upperState = upperTile.getBlockState();
+        Block block = lowerTile.blockModel;
+        if (overrideModel()) { block = CustomBlocks.scripted_door; }
+        if (!(block instanceof DoorBlock)) { block = CustomBlocks.scripted_door; }
 
-
-        Block b = lowerTile.blockModel;
-
-        if (overrideModel()) {
-            b = CustomBlocks.scripted_door;
-        }
-        BlockState state = b.defaultBlockState();
-
-        state = state.setValue(DoorBlock.HALF, original.getValue(DoorBlock.HALF));
-        state = state.setValue(DoorBlock.FACING, lowerState.getValue(DoorBlock.FACING));
-        state = state.setValue(DoorBlock.OPEN, lowerState.getValue(DoorBlock.OPEN));
-        state = state.setValue(DoorBlock.HINGE, upperState.getValue(DoorBlock.HINGE));
-        state = state.setValue(DoorBlock.POWERED, upperState.getValue(DoorBlock.POWERED));
-
-        matrixStack.pushPose();
-
-        //RenderHelper.enableStandardItemLighting();
-        //matrixStack.translate(0.5, 0, 0.5);
-
-        //matrixStack.mulPose(Vector3f.YP.rotationDegrees(-90));
-        renderBlock(matrixStack, buffer, tile, lowerState.getBlock(), state, light, overlay);
-
-        matrixStack.popPose();
+        BlockState renderedState = block.defaultBlockState();
+        renderedState = renderedState.setValue(DoorBlock.HALF, original.getValue(DoorBlock.HALF));
+        renderedState = renderedState.setValue(DoorBlock.FACING, lowerState.getValue(DoorBlock.FACING));
+        renderedState = renderedState.setValue(DoorBlock.OPEN, lowerState.getValue(DoorBlock.OPEN));
+        renderedState = renderedState.setValue(DoorBlock.HINGE, upperState.getValue(DoorBlock.HINGE));
+        renderedState = renderedState.setValue(DoorBlock.POWERED, upperState.getValue(DoorBlock.POWERED));
+        blockModelResolver.update(state.model, renderedState, BLOCK_DISPLAY_CONTEXT);
+        state.ready = true;
     }
 
-	
-	private void renderBlock(PoseStack matrixStack, MultiBufferSource buffer, TileDoor tile, Block b, BlockState state, int light, int overlay){
-        //this.bindForSetup(TextureAtlas.LOCATION_BLOCKS);
-        //RenderSystem.translatef(-0.5F, -0, 0.5F);
-        BlockRenderDispatcher dispatcher = Minecraft.getInstance().getBlockRenderer();
-        BakedModel ibakedmodel = dispatcher.getBlockModel(state);
-        if(ibakedmodel == null){
-            dispatcher.renderSingleBlock(state, matrixStack, buffer, light, overlay);
-        }
-        else{
-            dispatcher.getModelRenderer().renderModel(matrixStack.last(), buffer.getBuffer(ItemBlockRenderTypes.getRenderType(state, false)), state, ibakedmodel, 1, 1, 1, light, overlay, ModelData.EMPTY, ItemBlockRenderTypes.getRenderType(state, false));
-        }
-	}
-	
-	private boolean overrideModel(){
-		ItemStack held = Minecraft.getInstance().player.getMainHandItem();
-		if(held == null)
-			return false;
-		
-		return held.getItem() == CustomItems.wand || held.getItem() == CustomItems.scripter || held.getItem() == CustomBlocks.scripted_door_item;
-	}
+    @Override
+    public void submit(DoorRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (!state.ready) { return; }
+        state.model.submitMultiLayer(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+    }
+
+    private boolean overrideModel() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (player == null) { return false; }
+        ItemStack held = player.getMainHandItem();
+        return held.getItem() == CustomItems.wand || held.getItem() == CustomItems.scripter || held.getItem() == CustomBlocks.scripted_door_item;
+    }
 }

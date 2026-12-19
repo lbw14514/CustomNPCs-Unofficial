@@ -13,10 +13,10 @@ public class VillagerWrapper<T extends Villager> extends EntityLivingWrapper<T> 
    }
 
    @Override
-   public String getProfession() { return entity.getVillagerData().getProfession().toString(); }
+   public String getProfession() { return entity.getVillagerData().profession().getRegisteredName(); }
 
    @Override
-   public String villagerType() { return entity.getVillagerData().getType().toString(); }
+   public String villagerType() { return entity.getVillagerData().type().getRegisteredName(); }
 
    @Override
    public int getType() {

@@ -80,7 +80,7 @@ public class SubGuiTextureSelection extends ResourceSelection {
       super.buttonEvent(button);
       if (button.id != 1 && button.id != 2 && button.id != 66) { onClose(); }
       if (wrapper.parent instanceof Screen screen) {
-         screen.init(minecraft, screen.width, screen.height);
+         screen.init(screen.width, screen.height);
       }
    }
 

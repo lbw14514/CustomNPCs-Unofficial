@@ -43,7 +43,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.Score;
+import net.minecraft.world.scores.ReadOnlyScoreInfo;
+import net.minecraft.world.scores.ScoreAccess;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.level.storage.LevelData;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ServerChatEvent;
@@ -205,7 +208,7 @@ public class ScriptPlayerEventHandler {
       ResourceKey<Level> dimId = player.level().dimension();
       if (!data.game.dimID.equals(dimId)) {
          if (CustomNpcs.SetHomeDimension) {
-            player.setRespawnPosition(dimId, player.blockPosition(), player.getYRot(), true, false);
+            player.setRespawnPosition(new ServerPlayer.RespawnConfig(LevelData.RespawnData.of(dimId, player.blockPosition(), player.getYRot(), player.getXRot()), true), false);
          }
          data.game.dimID = player.level().dimension();
       }
@@ -590,7 +593,7 @@ public class ScriptPlayerEventHandler {
          PlayerData data = PlayerData.get(player);
          EventHooks.onPlayerLogin(new PlayerEvent.LoginEvent(data.getIPlayer()));
          PlayerSkinController.getInstance().logged(player);
-         MinecraftServer server = event.getEntity().getServer();
+         MinecraftServer server = player.level().getServer();
          if (server != null) {
             for (ServerLevel level : server.getAllLevels()) {
                ServerScoreboard board = level.getScoreboard();
@@ -598,8 +601,11 @@ public class ScriptPlayerEventHandler {
                   Objective so = board.getObjective(objective);
                   if (so != null) {
                      if (board.getObjectiveDisplaySlotCount(so) == 0) { player.connection.send(new ClientboundSetObjectivePacket(so, 0)); }
-                     Score sco = board.getOrCreatePlayerScore(player.getScoreboardName(), so);
-                     player.connection.send(new ClientboundSetScorePacket(ServerScoreboard.Method.CHANGE, so.getName(), sco.getOwner(), sco.getScore()));
+                     ScoreHolder holder = ScoreHolder.forNameOnly(player.getScoreboardName());
+                     ScoreAccess sco = board.getOrCreatePlayerScore(holder, so);
+                     ReadOnlyScoreInfo info = board.getPlayerScoreInfo(holder, so);
+                     player.connection.send(new ClientboundSetScorePacket(holder.getScoreboardName(), so.getName(), sco.get(), Optional.ofNullable(sco.display()),
+                             info == null ? Optional.empty() : Optional.ofNullable(info.numberFormat())));
                   }
                }
             }
@@ -848,7 +854,7 @@ public class ScriptPlayerEventHandler {
 
       strength *= 1.0F - (float) entity.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
       if (strength > 0.0F) {
-         entity.hasImpulse = true;
+         entity.needsSync = true;
          Vec3 vec3 = entity.getDeltaMovement();
 
          // Get the attacker entity to calculate correct knockback direction

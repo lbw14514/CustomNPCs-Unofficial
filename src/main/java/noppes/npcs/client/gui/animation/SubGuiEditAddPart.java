@@ -109,8 +109,8 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         } // edit
         GuiNpcAnimation.backColor = 0xFFFFFFFF;
 
-        EntityRenderer<? super EntityCustomNpc> render = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(npc);
-        if (render instanceof LivingEntityRenderer<?, ?> livingRender) {
+        EntityRenderer<? super EntityCustomNpc, ?> render = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(npc);
+        if (render instanceof LivingEntityRenderer livingRender) {
             model = (ModelNpcAlt<T>) livingRender.getModel();
         }
         else { model = null; }
@@ -390,7 +390,7 @@ public class SubGuiEditAddPart<T extends EntityCustomNpc> extends GuiNPCInterfac
         matrixStack.popMatrix();
     }
 
-    private void postRender(PoseStack matrixStack) {
+    private void postRender(org.joml.Matrix3x2fStack matrixStack) {
         matrixStack.translate(workU + workS / 2.0f, workV + workS / 2.0f); // center
         matrixStack.translate(dispPos[0], dispPos[1]);
         noppes.npcs.util.LegacyRenderCompat.noop();

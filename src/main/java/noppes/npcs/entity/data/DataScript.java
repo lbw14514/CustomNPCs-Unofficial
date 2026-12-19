@@ -45,8 +45,8 @@ public class DataScript extends BaseScriptData {
       MutableComponent posClick = Component.literal("dimension ID:" + dimID + "; X:" + x + "; Y:" + y + "; Z:" + z);
       Style style = posClick.getStyle().withColor(ChatFormatting.BLUE)
               .withUnderlined(true)
-              .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/noppes world tp @p " + dimID + " " + x + " " + y + " "+z))
-              .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("script.hover.error.pos.tp")));
+              .withClickEvent(new ClickEvent.RunCommand("/noppes world tp @p " + dimID + " " + x + " " + y + " "+z))
+              .withHoverEvent(new HoverEvent.ShowText(Component.translatable("script.hover.error.pos.tp")));
       posClick.setStyle(style);
       return message.append(Component.literal("; Side: " + (isClient() ? "Client" : "Server")).withStyle(ChatFormatting.DARK_GRAY));
    }

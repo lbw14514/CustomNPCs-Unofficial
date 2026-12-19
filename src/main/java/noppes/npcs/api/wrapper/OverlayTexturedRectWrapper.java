@@ -157,7 +157,7 @@ public class OverlayTexturedRectWrapper extends OverlayComponentWrapper implemen
    @Override
    public void fromNbt(INbt iNbt) {
       super.fromNbt(iNbt);
-      texture = iNbt.getStringOr("texture", "");
+      texture = iNbt.getString("texture");
       width = iNbt.getInteger("width");
       height = iNbt.getInteger("height");
       color = 0xFFFFFFFF;
@@ -165,10 +165,10 @@ public class OverlayTexturedRectWrapper extends OverlayComponentWrapper implemen
       if (iNbt.has("u", Tag.TAG_LIST) && iNbt.mcGetTag("u") instanceof ListTag list && noppes.npcs.util.TagUtil.elementType(list) == Tag.TAG_FLOAT) {
          for (int i = 0; i < 4; i++) { uv[i] = i < list.size() ? list.getFloatOr(i, 0.0f) : (i < 2 ? 0.0F : 1.0f); }
       } // OLD uv
-      else if (iNbt.has("u", Tag.TAG_ANY_NUMERIC)) { setColor(iNbt.getInteger("u")); } // OLD color
+      else if (iNbt.mcGetTag("u") instanceof net.minecraft.nbt.NumericTag) { setColor(iNbt.getInteger("u")); } // OLD color
       setUV(uv[0], uv[1], uv[2], uv[3]);
       // normal
-      if (iNbt.has("c", Tag.TAG_ANY_NUMERIC)) { setColor(iNbt.getInteger("c")); }
+      if (iNbt.mcGetTag("c") instanceof net.minecraft.nbt.NumericTag) { setColor(iNbt.getInteger("c")); }
       if (iNbt.has("texPos", Tag.TAG_INT_ARRAY)) { setTextureOffset(iNbt.getIntegerArray("texPos")[0], iNbt.getIntegerArray("texPos")[1]); }
       if (iNbt.has("texPosMax", Tag.TAG_INT_ARRAY)) { setTextureMaxSize(iNbt.getIntegerArray("texPosMax")[0], iNbt.getIntegerArray("texPosMax")[1]); }
    }

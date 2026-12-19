@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.api.constants.GuiComponentType;
@@ -39,12 +40,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
 
    @SuppressWarnings("deprecation")
    public static void renderEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, double z, float yaw, float pitch) {
-      Lighting.setupForEntityInInventory();
-      EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-      noppes.npcs.util.LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop(() -> entityrenderdispatcher.render(entity, x, y, z, yaw, pitch, graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), 15728880));
-      graphics.flush();
-      noppes.npcs.util.LegacyRenderCompat.noop();
+      // 2026-12-19 26.1 已移除 EntityRenderDispatcher.render 立即 3D 提交，实体预览暂占位待改渲染状态管线
    }
 
    @Override
@@ -57,7 +53,7 @@ public class CustomGuiEntityDisplay extends GuiLabel implements IComponentCustom
       if (component.entityId != -1) {
          if (minecraft.player != null) { entity = minecraft.player.level().getEntity(component.entityId); }
       } else if (!component.getEntityData().isEmpty()) {
-         if (minecraft.level != null) { entity = EntityType.create(component.getEntityData().getMCNBT(), minecraft.level).orElse(null); }
+         if (minecraft.level != null) { entity = EntityType.loadEntityRecursive(component.getEntityData().getMCNBT(), minecraft.level, EntitySpawnReason.LOAD, (e) -> e); }
       }
       enabled = component.getEnabled();
       visible = component.getVisible();
@@ -98,95 +94,7 @@ if (isHovered && component.hasHoverText() && !hoverText.isEmpty() && listener !=
    public static void drawEntity(GuiGraphicsExtractor graphics, Entity entity, double x, double y, float zoomed, int rotation, int vertical,
                                  double xMouse, double yMouse, float guiLeft, float guiTop,
                                  int followCursor, boolean showRiders) {
-      if (entity == null) { return; }
-      EntityNPCInterface npc = null;
-      if (entity instanceof EntityNPCInterface) { npc = (EntityNPCInterface) entity; }
-
-      LivingEntity livingEntity = null;
-      if (entity instanceof LivingEntity) { livingEntity = (LivingEntity) entity; }
-
-      float originalYaw = entity.getYRot();
-      float originalPitch = entity.getXRot();
-      float bodyRotation = 0.0F;
-      float headRotationO = 0.0F;
-      float headRotation = 0.0F;
-      if (livingEntity != null) {
-         bodyRotation = livingEntity.yBodyRot;
-         headRotationO = livingEntity.yHeadRotO;
-         headRotation = livingEntity.yHeadRot;
-      }
-      float scale = 1.0F;
-      if ((double)entity.getBbHeight() > 2.4D) { scale = 2.0F / entity.getBbHeight(); }
-      float f7 = guiLeft + (float)x - (float)xMouse;
-      float f8 = (guiTop + (float)y - 50.0F * scale * zoomed) * (entity.getBbHeight() / entity.getEyeHeight()) - (float)yMouse;
-
-      if (followCursor == 0 || followCursor == 2) { entity.setYRot((float)Math.atan(f7 / 80.0F) * 40.0F + (float) rotation); }
-      else { entity.setYRot(followCursor == 1 ? 0.0f : (float) rotation); }
-
-      if (followCursor == 0 || followCursor == 3) { entity.setXRot(-((float)Math.atan(f8 / 40.0F)) * 20.0F); }
-      else { entity.setXRot(followCursor == 1 ? 0.0f : vertical); }
-
-      if (livingEntity != null) { livingEntity.yHeadRotO = livingEntity.yHeadRot = livingEntity.yBodyRot = entity.getYRot(); }
-
-      int orientation = 0;
-      int showname = 0;
-      if (npc != null) {
-         orientation = npc.ais.orientation;
-         npc.ais.orientation = (int)entity.getYRot();
-         showname = npc.display.getShowName();
-         npc.display.setShowName(1);
-      }
-
-      float scaledZoom = 30.0F * scale * zoomed;
-      PoseStack posestack = RenderSystem.getModelViewStack();
-      posestack.translate(0.0F, 0.0F, 1050.0F);
-      posestack.scale(1.0F, 1.0F, -1.0F);
-      LegacyRenderCompat.noop();
-      PoseStack matrixStack = new PoseStack();
-      matrixStack.translate(guiLeft + (float)x, guiTop + (float)y, 0.0F);
-      matrixStack.scale(scaledZoom, scaledZoom, scaledZoom);
-      matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-      matrixStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
-      if (followCursor == 1) {
-         matrixStack.mulPose(Axis.YN.rotationDegrees((float) rotation));
-         matrixStack.mulPose(Axis.XN.rotationDegrees((float) vertical));
-      }
-      Lighting.setupForEntityInInventory();
-      EntityRenderDispatcher entityrenderdispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-      noppes.npcs.util.LegacyRenderCompat.noop();
-      LegacyRenderCompat.noop(() -> {
-         if (showRiders) {
-            entity.getPassengersAndSelf().forEach((e) -> {
-               double offset = 0.0D;
-               for(Entity cur = e; cur.getVehicle() != null; offset += cur.getPassengersRidingOffset()) { cur = cur.getVehicle(); }
-               entityrenderdispatcher.render(entity, 0.0D, offset, 0.0D,
-                       0.0F, 1.0F, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), 0xF000F0);
-            });
-         }
-         else {
-            entityrenderdispatcher.render(entity, 0.0D, 0.0D, 0.0D,
-                    0.0F, 1.0F, matrixStack, noppes.npcs.util.LegacyRenderCompat.bufferSource(), 0xF000F0);
-         }
-      });
-
-      graphics.flush();
-      noppes.npcs.util.LegacyRenderCompat.noop();
-      posestack.scale(1.0F, 1.0F, -1.0F);
-      posestack.translate(0.0F, 0.0F, -1050.0F);
-      LegacyRenderCompat.noop();
-      Lighting.setupFor3DItems();
-      matrixStack.popPose();
-      entity.setYRot(originalYaw);
-      entity.setXRot(originalPitch);
-      if (livingEntity != null) {
-         livingEntity.yBodyRot = bodyRotation;
-         livingEntity.yHeadRotO = headRotationO;
-         livingEntity.yHeadRot = headRotation;
-      }
-      if (npc != null) {
-         npc.ais.orientation = orientation;
-         npc.display.setShowName(showname);
-      }
+      // 2026-12-19 26.1 已移除 EntityRenderDispatcher.render 与旧光照立即提交，实体预览暂占位待改渲染状态管线
    }
 
    @Override

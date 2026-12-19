@@ -15,6 +15,7 @@ import noppes.npcs.shared.client.gui.components.GuiTextFieldNop;
 import noppes.npcs.shared.client.gui.listeners.IGuiData;
 import noppes.npcs.shared.client.gui.listeners.ITextfieldListener;
 import noppes.npcs.util.Util;
+import java.util.Optional;
 
 public class GuiNpcMobSpawnerAdd extends GuiNPCInterface implements IGuiData, ITextfieldListener {
 

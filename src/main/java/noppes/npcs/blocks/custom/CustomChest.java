@@ -1,5 +1,6 @@
 package noppes.npcs.blocks.custom;
 
+import com.mojang.serialization.MapCodec;
 import noppes.npcs.util.StackNbt;
 
 import net.minecraft.core.BlockPos;
@@ -7,6 +8,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +24,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -59,6 +63,9 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
     protected final @Nonnull CompoundTag nbtData;
     public final boolean isChest;
 
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }
+
     public CustomChest(@Nonnull Properties properties, @Nonnull CompoundTag nbtBlock) {
         super(properties);
         nbtData = nbtBlock;
@@ -81,9 +88,10 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
 
     @Override
     @SuppressWarnings("deprecation")
-    public @Nonnull BlockState updateShape(@Nonnull BlockState state, @Nonnull Direction direction, @Nonnull BlockState nextStage, @Nonnull LevelAccessor level, @Nonnull BlockPos pos, @Nonnull BlockPos nextPos) {
+    public @Nonnull BlockState updateShape(@Nonnull BlockState state, @Nonnull LevelReader level, @Nonnull ScheduledTickAccess ticks, @Nonnull BlockPos pos,
+                                           @Nonnull Direction direction, @Nonnull BlockPos nextPos, @Nonnull BlockState nextStage, @Nonnull RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return state;
     }
@@ -122,20 +130,25 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
 
     @Override
     @SuppressWarnings("deprecation")
-    public void onRemove(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull BlockState nextState, boolean isMoving) {
-        if (!state.is(nextState.getBlock())) {
-            BlockEntity blockentity = level.getBlockEntity(pos);
-            if (blockentity instanceof net.minecraft.world.Container container) {
-                Containers.dropContents(level, pos, container);
-                level.updateNeighbourForOutputSignal(pos, this);
-            }
-            super.onRemove(state, level, pos, nextState, isMoving);
-        }
+    public void affectNeighborsAfterRemoval(@Nonnull BlockState state, @Nonnull ServerLevel level, @Nonnull BlockPos pos, boolean isMoving) {
+        // 26.1 容器掉落由 BlockEntity.preRemoveSideEffects 统一处理 这里只保留红石邻接更新避免重复掉落
+        Containers.updateNeighboursAfterDestroy(state, level, pos);
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public @Nonnull InteractionResult use(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Player player, @Nonnull InteractionHand hand, @Nonnull BlockHitResult hit) {
+    public @Nonnull InteractionResult useWithoutItem(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Player player, @Nonnull BlockHitResult hit) {
+        return openChest(level, pos, player);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos,
+                                                @Nonnull Player player, @Nonnull InteractionHand hand, @Nonnull BlockHitResult hit) {
+        return openChest(level, pos, player);
+    }
+
+    private @Nonnull InteractionResult openChest(@Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Player player) {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
@@ -153,12 +166,12 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
             return InteractionResult.CONSUME;
         }
 
-        // Open GUI using NetworkHooks to pass BlockPos to client
+        // 26.1 去掉 NetworkHooks 改走 ServerPlayer.openMenu 的附加数据写入器把 BlockPos 带给客户端菜单工厂
         MenuProvider menuProvider = new SimpleMenuProvider(
                 (containerId, playerInventory, playerEntity) -> new ContainerChestCustom(containerId, playerInventory, chest),
                 chest.getDisplayName()
         );
-        net.neoforged.neoforge.network.NetworkHooks.openScreen(serverPlayer, menuProvider, pos);
+        serverPlayer.openMenu(menuProvider, buf -> buf.writeBlockPos(pos));
 
         return InteractionResult.CONSUME;
     }
@@ -214,7 +227,7 @@ public class CustomChest extends BlockInterface implements SimpleWaterloggedBloc
 
     @Override
     @SuppressWarnings("deprecation")
-    public int getAnalogOutputSignal(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos) {
+    public int getAnalogOutputSignal(@Nonnull BlockState state, @Nonnull Level level, @Nonnull BlockPos pos, @Nonnull Direction direction) {
         BlockEntity tile = level.getBlockEntity(pos);
         if (tile instanceof net.minecraft.world.Container container) {
             return AbstractContainerMenu.getRedstoneSignalFromContainer(container);

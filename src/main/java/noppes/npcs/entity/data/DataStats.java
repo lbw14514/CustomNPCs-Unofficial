@@ -201,7 +201,7 @@ public class DataStats implements INPCStats {
 
    public void setAggroRange(int range) {
       aggroRange = range;
-      npc.restrictTo(npc.ais.startPos(), aggroRange * 2);
+      npc.setHomeTo(npc.ais.startPos(), aggroRange * 2);
    }
 
    // New from Unofficial (BetaZavr)

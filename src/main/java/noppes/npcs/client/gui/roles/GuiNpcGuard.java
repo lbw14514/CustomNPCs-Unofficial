@@ -42,7 +42,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
       role = (JobGuard) npc.job;
       for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
          try {
-            Entity entity = ent.create(player.level());
+            Entity entity = ent.create(player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             if (entity != null) {
                if (LivingEntity.class.isAssignableFrom(entity.getClass()) && !EntityNPCInterface.class.isAssignableFrom(entity.getClass())) {
                   entityData.put(ent.getDescriptionId(), ent);
@@ -64,7 +64,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
          EntityType<?> type = entityData.get(descriptionId);
          boolean needAdd = true;
          if (type != null) {
-            Entity entity = type.create(player.level());
+            Entity entity = type.create(player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             if (entity != null) {
                selected.add(entity.getName());
                needAdd = false;
@@ -171,7 +171,7 @@ public class GuiNpcGuard extends GuiNPCInterface2 implements ICustomScrollListen
             role.targets.clear();
             for (EntityType<?> ent : BuiltInRegistries.ENTITY_TYPE.stream().toList()) {
                try {
-                  Entity entity = ent.create(player.level());
+                  Entity entity = ent.create(player.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                   if (entity != null) {
                      if (LivingEntity.class.isAssignableFrom(entity.getClass()) && !EntityNPCInterface.class.isAssignableFrom(entity.getClass())) {
                         role.targets.add(ent.getDescriptionId());

@@ -1,11 +1,13 @@
 package noppes.npcs.blocks;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -36,29 +38,40 @@ public class BlockMailbox extends BlockInterface {
    public final int type;
 
    public BlockMailbox(int typeIn) {
-      super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(5.0F, 10.0F));
+      // 26.1 getDescriptionId 变成 final 只能用属性覆盖翻译键
+      super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(5.0F, 10.0F).overrideDescription("block." + CustomNpcs.MODID + ".npcmailbox"));
       type = typeIn;
    }
 
    @Override
-   public @Nonnull String getDescriptionId() { return "block." + CustomNpcs.MODID + ".npcmailbox"; }
+   protected MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() { return MapCodec.unit(this); }
 
    @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull VoxelShape getOcclusionShape(@Nonnull BlockState state, @Nonnull BlockGetter getter, @Nonnull BlockPos pos) {
+   public @Nonnull VoxelShape getOcclusionShape(@Nonnull BlockState state) {
       return Shapes.empty();
    }
 
    @Override
    @SuppressWarnings("deprecation")
-   public boolean isPathfindable(@Nonnull BlockState state, @Nonnull BlockGetter getter, @Nonnull BlockPos pos, @Nonnull PathComputationType pathType) {
+   public boolean isPathfindable(@Nonnull BlockState state, @Nonnull PathComputationType pathType) {
       return false;
    }
 
    @Override
    @SuppressWarnings("deprecation")
-   public @Nonnull InteractionResult use(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn,
-                                         @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
+   public @Nonnull InteractionResult useWithoutItem(@Nonnull BlockState state, Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn, @Nonnull BlockHitResult ray) {
+      return openMailbox(level, pos, playerIn);
+   }
+
+   @Override
+   @SuppressWarnings("deprecation")
+   public @Nonnull InteractionResult useItemOn(@Nonnull ItemStack itemStack, @Nonnull BlockState state, Level level, @Nonnull BlockPos pos,
+                                               @Nonnull Player playerIn, @Nonnull InteractionHand hand, @Nonnull BlockHitResult ray) {
+      return openMailbox(level, pos, playerIn);
+   }
+
+   private @Nonnull InteractionResult openMailbox(Level level, @Nonnull BlockPos pos, @Nonnull Player playerIn) {
       if (!level.isClientSide() && playerIn instanceof ServerPlayer player) {
          Packets.send(player, new PacketGuiOpen(EnumGuiType.PlayerMailbox, pos));
       }

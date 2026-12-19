@@ -30,8 +30,8 @@ public class SlotCompanionArmor extends Slot {
 
    @Override
    @OnlyIn(Dist.CLIENT)
-   public Pair<Identifier, Identifier> getNoItemIcon() {
-      return Pair.of(InventoryMenu.BLOCK_ATLAS, ARMOR_SLOT_TEXTURES[armorType.getIndex()]);
+   public Identifier getNoItemIcon() {
+      return ARMOR_SLOT_TEXTURES[armorType.getIndex()];
    }
 
    @Override

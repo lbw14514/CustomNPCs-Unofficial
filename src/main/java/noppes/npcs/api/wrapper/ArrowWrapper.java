@@ -1,6 +1,6 @@
 package noppes.npcs.api.wrapper;
 
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import noppes.npcs.api.entity.IArrow;
 
 public class ArrowWrapper<T extends AbstractArrow> extends EntityWrapper<T> implements IArrow<T> {

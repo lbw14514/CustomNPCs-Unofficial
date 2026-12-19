@@ -1,34 +1,33 @@
 package noppes.npcs.client.layer;
 
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import noppes.npcs.client.parts.ModelData;
 import noppes.npcs.client.parts.ModelPartData;
+import noppes.npcs.client.renderer.RenderNPCInterface;
 import noppes.npcs.entity.EntityCustomNpc;
 import noppes.npcs.entity.EntityNPCInterface;
 import noppes.npcs.shared.client.model.NopModelPart;
-import org.jetbrains.annotations.NotNull;
 
 import java.awt.*;
 
-public abstract class LayerInterface<T extends EntityNPCInterface, M extends HumanoidModel<T>> extends RenderLayer<T, M> {
+public abstract class LayerInterface<T extends EntityNPCInterface, M extends HumanoidModel<? super RenderNPCInterface.NpcRenderState>> extends RenderLayer<RenderNPCInterface.NpcRenderState, M> {
 
-   protected LivingEntityRenderer<T, M> render;
+   protected RenderLayerParent<RenderNPCInterface.NpcRenderState, M> render;
    protected EntityCustomNpc npc;
    protected ModelData playerdata;
-   public HumanoidModel<T> base;
+   public HumanoidModel<?> base;
    private int color;
 
-   public LayerInterface(LivingEntityRenderer<T, M> renderIn) {
+   public LayerInterface(RenderLayerParent<RenderNPCInterface.NpcRenderState, M> renderIn) {
       super(renderIn);
       render = renderIn;
       base = renderIn.getModel();
@@ -79,17 +78,21 @@ public abstract class LayerInterface<T extends EntityNPCInterface, M extends Hum
    }
 
    @Override
-   public void render(@NotNull PoseStack matrixStackIn, @NotNull MultiBufferSource bufferIn, int packedLightIn, @NotNull T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-      npc = (EntityCustomNpc)entity;
-      if (Minecraft.getInstance().player == null || !npc.isInvisibleTo(Minecraft.getInstance().player)) {
-         playerdata = npc.modelData;
-         base = render.getModel();
-         rotate(matrixStackIn, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch);
-
-         matrixStackIn.pushPose();
-         render(matrixStackIn, bufferIn, packedLightIn, limbSwing, limbSwingAmount, partialTicks, ageInTicks, netHeadYaw, headPitch);
-         matrixStackIn.popPose();
-      }
+   public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, RenderNPCInterface.NpcRenderState state, float yRot, float xRot) {
+      // 26.1 渲染改为状态提交 子类需要的实时部件数据仍从 state.npc 读取
+      if (!(state.npc instanceof EntityCustomNpc custom)) { return; }
+      if (Minecraft.getInstance().player != null && custom.isInvisibleTo(Minecraft.getInstance().player)) { return; }
+      npc = custom;
+      playerdata = custom.modelData;
+      base = render.getModel();
+      float limbSwing = state.walkAnimationPos;
+      float limbSwingAmount = state.walkAnimationSpeed;
+      float partialTicks = state.partialTick;
+      float ageInTicks = state.ageInTicks;
+      rotate(poseStack, limbSwing, limbSwingAmount, partialTicks, ageInTicks, yRot, xRot);
+      poseStack.pushPose();
+      submitLayer(poseStack, submitNodeCollector, lightCoords, state, limbSwing, limbSwingAmount, partialTicks, ageInTicks, yRot, xRot);
+      poseStack.popPose();
    }
 
    public RenderType getRenderType(ModelPartData data) {
@@ -107,7 +110,7 @@ public abstract class LayerInterface<T extends EntityNPCInterface, M extends Hum
       model.zRot = z;
    }
 
-   public abstract void render(PoseStack var1, MultiBufferSource var2, int var3, float var4, float var5, float var6, float var7, float var8, float var9);
+   public abstract void submitLayer(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, RenderNPCInterface.NpcRenderState state, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch);
 
    public abstract void rotate(PoseStack var1, float var2, float var3, float var4, float var5, float var6, float var7);
 

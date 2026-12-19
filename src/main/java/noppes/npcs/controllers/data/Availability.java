@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreHolder;
 import noppes.npcs.*;
 import noppes.npcs.api.CustomNPCsException;
 import noppes.npcs.api.ICompatibilty;
@@ -216,8 +217,9 @@ public class Availability implements ICompatibilty, IAvailability {
    public boolean scoreboardAvailable(Player player, String objective, EnumAvailabilityScoreboard type, int value) {
       if (!objective.isEmpty()) {
          Objective sbObjective = player.level().getScoreboard().getObjective(objective);
-         if (sbObjective == null || !player.level().getScoreboard().hasPlayerScore(player.getName().getString(), sbObjective)) { return false; }
-         int i = player.level().getScoreboard().getOrCreatePlayerScore(player.getName().getString(), sbObjective).getScore();
+         ScoreHolder holder = ScoreHolder.forNameOnly(player.getScoreboardName());
+         if (sbObjective == null || player.level().getScoreboard().getPlayerScoreInfo(holder, sbObjective) == null) { return false; }
+         int i = player.level().getScoreboard().getOrCreatePlayerScore(holder, sbObjective).get();
          if (type == EnumAvailabilityScoreboard.EQUAL) { return i == value; }
          if (type == EnumAvailabilityScoreboard.BIGGER) { return i > value; }
          return i < value;
@@ -281,7 +283,7 @@ public class Availability implements ICompatibilty, IAvailability {
 
    public boolean regionAvailable(Player player, EnumAvailabilityRegion aData, Zone3D region) {
       if (aData != EnumAvailabilityRegion.Always) {
-         boolean inSide = player.level().dimension().identifier().equals(region.dimension) && region.contains(player.getX());
+         boolean inSide = player.level().dimension().identifier().equals(region.dimension) && region.contains(player.getX(), player.getY(), player.getZ(), player.getBbHeight());
          return (!inSide || aData != EnumAvailabilityRegion.OutSide) && (inSide || aData != EnumAvailabilityRegion.InSide);
       }
       return true;
@@ -370,7 +372,7 @@ public class Availability implements ICompatibilty, IAvailability {
             if (so != null) {
                Set<Objective> addedObjectives = ((IServerScoreboardMixin) board).getTrackedObjectives();
                if (addedObjectives != null && !addedObjectives.contains(so)) {
-                  board.addObjective(so.getName(), so.getCriteria(), so.getDisplayName(), so.getRenderType());
+                   board.addObjective(so.getName(), so.getCriteria(), so.getDisplayName(), so.getRenderType(), so.displayAutoUpdate(), so.numberFormat());
                }
             }
          }
@@ -1165,7 +1167,7 @@ public class Availability implements ICompatibilty, IAvailability {
             if (!entry.getValue().equals(avblt.stacksData.get(entry.getKey()))) { return false; }
          }
          for (int i = 0; i < 9; i++) {
-            if (!ItemStack.isSameItemSameTags(stacks.getItem(i), avblt.stacks.getItem(i))) { return false; }
+            if (!ItemStack.isSameItemSameComponents(stacks.getItem(i), avblt.stacks.getItem(i))) { return false; }
          }
          for (int i = 0; i < storeddata.size(); i++) {
             if (i >= avblt.storeddata.size() ||

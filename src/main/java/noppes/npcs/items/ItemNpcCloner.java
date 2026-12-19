@@ -82,15 +82,15 @@ public class ItemNpcCloner extends Item implements INPCToolItem {
    // New from Unofficial (BetaZavr)
    @OnlyIn(Dist.CLIENT)
    @Override
-   public void appendHoverText(@Nonnull ItemStack stack, @Nullable Level worldIn, @Nonnull List<Component> list, @Nonnull TooltipFlag flagIn) {
-      list.add(Component.translatable("info.item.cloner"));
+   public void appendHoverText(@Nonnull ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, @Nonnull net.minecraft.world.item.component.TooltipDisplay display, @Nonnull java.util.function.Consumer<Component> list, @Nonnull TooltipFlag flagIn) {
+      list.accept(Component.translatable("info.item.cloner"));
       CompoundTag nbt = StackNbt.getTag(stack);
       if (nbt == null || !nbt.contains("Settings")) {
-         list.add(Component.translatable("info.item.cloner.empty.0"));
-         list.add(Component.translatable("info.item.cloner.empty.1"));
+         list.accept(Component.translatable("info.item.cloner.empty.0"));
+         list.accept(Component.translatable("info.item.cloner.empty.1"));
       } else {
-         list.add(Component.translatable("info.item.cloner.set.0", nbt.getCompoundOrEmpty("Settings").getStringOr("Name", "")));
-         list.add(Component.translatable("info.item.cloner.set.1"));
+         list.accept(Component.translatable("info.item.cloner.set.0", nbt.getCompoundOrEmpty("Settings").getStringOr("Name", "")));
+         list.accept(Component.translatable("info.item.cloner.set.1"));
       }
    }
 
