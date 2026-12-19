@@ -37,7 +37,8 @@ public class EntityEnderFX extends PortalParticle {
 
     // 26.1 PortalParticle 构造必须带图集精灵 原版 portal 粒子就是 generic_0 到 generic_7 这里随机取一张
     private static TextureAtlasSprite portalSprite(EntityCustomNpc npc) {
-        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(TextureAtlas.LOCATION_PARTICLES)
+        // 2026-12-19 26.1 getAtlasOrThrow 需要 AtlasIds.PARTICLES 而非纹理路径 LOCATION_PARTICLES
+        return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(net.minecraft.data.AtlasIds.PARTICLES)
                 .getSprite(Identifier.withDefaultNamespace("generic_" + npc.getRandom().nextInt(8)));
     }
 
