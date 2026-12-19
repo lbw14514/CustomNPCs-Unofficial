@@ -335,8 +335,23 @@ public class CustomItems {
    }
 
    @SuppressWarnings("deprecation")
+   // 2026-12-19 26.1 ToolMaterial 只用标签表达修复材料 覆盖 Properties.repairable 把 Tier.RepairItem 单件材料替换为精确 Repairable 组件
+   private static final class SingleRepairProperties extends Properties {
+      private final Item repairItem;
+      SingleRepairProperties(Item repairItemIn) { repairItem = repairItemIn; }
+      @Override public Properties repairable(net.minecraft.tags.TagKey<Item> ignored) { return super.repairable(repairItem); }
+   }
+
+   private static Item getTierRepairItem(CompoundTag nbtItem) {
+      String id = nbtItem.getCompoundOrEmpty("Tier").getCompoundOrEmpty("RepairItem").getStringOr("id", "");
+      if (id.isEmpty()) { return null; }
+      Item item = BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
+      return item == null || item == Items.AIR ? null : item;
+   }
+
    private static Properties getProperty(CompoundTag nbtItem) {
-      Properties properties = new Properties();
+      Item singleRepair = getTierRepairItem(nbtItem);
+      Properties properties = singleRepair == null ? new Properties() : new SingleRepairProperties(singleRepair);
       CompoundTag nbtProperties = nbtItem.getCompoundOrEmpty("Properties");
       if (nbtProperties.contains("MaxStackDamage")) { properties.durability(nbtProperties.getIntOr("MaxStackDamage", 0)); }
       else { properties.stacksTo(nbtProperties.contains("MaxStackSize") ? nbtProperties.getIntOr("MaxStackSize", 0) : 64); }
