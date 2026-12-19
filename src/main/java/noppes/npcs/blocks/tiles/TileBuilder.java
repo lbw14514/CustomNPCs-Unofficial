@@ -71,7 +71,8 @@ public class TileBuilder extends BlockEntity {
       finished = compound.getBooleanOr("Finished", false);
       show = compound.getBooleanOr("IsShow", false);
       availability.load(compound.getCompoundOrEmpty("Availability"));
-      if (show && schematic != null) { ClientEventHandler.addShowThis(this); }
+        // 26.1 不再裁剪客户端成员 专用服务端加载带显示标记的方块实体时不能调用 ClientEventHandler
+        if (show && schematic != null && level != null && level.isClientSide()) { ClientEventHandler.addShowThis(this); }
    }
 
    @Override

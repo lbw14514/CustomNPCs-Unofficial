@@ -132,8 +132,15 @@ public final class ClientItemModelCompat {
          }
          return;
       }
-      JsonObject tintedModel = JsonParser.parseString(sourceModel).getAsJsonObject();
-      tintedModel.addProperty("mtl_override", CustomNpcs.MODID + ":models/item/obj/npcitem_tinted.mtl");
+        JsonObject tintedModel = JsonParser.parseString(sourceModel).getAsJsonObject();
+        tintedModel.addProperty("mtl_override", CustomNpcs.MODID + ":models/item/obj/npcitem_tinted.mtl");
+        // MTL 中 portal 材质虽不被脚本物品使用 但 OBJ 加载器仍会解析全部材质 缺少纹理槽会空指针导致整件物品无法烘焙
+        if (tintedModel.has("textures") && tintedModel.get("textures").isJsonObject()) {
+            JsonObject textures = tintedModel.getAsJsonObject("textures");
+            if (!textures.has("portal") && textures.has("block")) {
+                textures.addProperty("portal", textures.get("block").getAsString());
+            }
+        }
       try {
          // 旧版本生成的辅助文件可能还留在运行目录 每次刷新才能让已有存档用上新的材质索引
          write(assets.resolve("models/item/obj/npcitem_tinted.mtl"), tintObjMaterials(sourceMaterials));
