@@ -11,6 +11,7 @@ import java.util.*;
 import javax.annotation.Nonnull;
 import javax.imageio.ImageIO;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.ClientAsset;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.texture.DynamicTexture;
@@ -20,6 +21,7 @@ import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.entity.player.PlayerSkin;
 import noppes.npcs.CustomNpcs;
 import noppes.npcs.controllers.PlayerSkinController;
 import noppes.npcs.controllers.data.SkinData;
@@ -44,14 +46,32 @@ public class SkinUtil {
       if (connection == null) { return; }
       PlayerInfo playerInfo = connection.getPlayerInfo(uuid);
       if (playerInfo == null) { return; }
-      // 2026-12-19 IPlayerInfoMixin 停用 26.1 PlayerInfo 没有可写纹理映射 不再伪造空表 仅继续创建纹理资源
+      // 2026-12-19 26.1 PlayerInfo 以 Supplier<PlayerSkin> 缓存皮肤 替换该 supplier 并保留原模型与 secure
+      PlayerSkin oldSkin = playerInfo.getSkin();
+      ClientAsset.Texture body = oldSkin.body();
+      ClientAsset.Texture cape = oldSkin.cape();
+      ClientAsset.Texture elytra = oldSkin.elytra();
       for (SkinData skinData : data.values()) {
          if (!skinData.isValid()) {
             LogWriter.debug("Check not valid skinData: " + skinData);
             continue;
          }
          createPlayerSkin(skinData);
-         LogWriter.debug("Set: "+skinData.type()+" = \""+skinData.getLocation()+"\"");
+         Identifier location = skinData.getLocation();
+         ClientAsset.ResourceTexture custom = new ClientAsset.ResourceTexture(location, location);
+         MinecraftProfileTexture.Type type = skinData.type();
+         if (type == MinecraftProfileTexture.Type.SKIN) { body = custom; }
+         else if (type == MinecraftProfileTexture.Type.CAPE) { cape = custom; }
+         else if (type == MinecraftProfileTexture.Type.ELYTRA) { elytra = custom; }
+         LogWriter.debug("Set: " + type + " = \"" + location + "\"");
+      }
+      PlayerSkin customSkin = new PlayerSkin(body, cape, elytra, oldSkin.model(), oldSkin.secure());
+      try {
+         java.lang.reflect.Field field = PlayerInfo.class.getDeclaredField("skinLookup");
+         field.setAccessible(true);
+         field.set(playerInfo, (java.util.function.Supplier<PlayerSkin>) () -> customSkin);
+      } catch (Exception e) {
+         LogWriter.error("Cannot apply custom player skin", e);
       }
    }
 
