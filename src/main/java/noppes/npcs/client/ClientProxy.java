@@ -127,7 +127,7 @@ import noppes.npcs.util.ValueUtil;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-@EventBusSubscriber(modid = CustomNPCs.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = CustomNpcs.MODID, value = Dist.CLIENT)
 public class ClientProxy extends CommonProxy {
 
    private static final PlayerData playerData = new PlayerData();
@@ -181,7 +181,7 @@ public class ClientProxy extends CommonProxy {
          listener.onResourceManagerReload(Minecraft.getInstance().getResourceManager());
 
          Optional<? extends ModContainer> cont = ModList.get().getModContainerById(CustomNpcs.MODID);
-         cont.ifPresent(modContainer -> modContainer.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, CustomNpcsGuiFactory.FACTORY));
+         cont.ifPresent(modContainer -> modContainer.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class, CustomNpcsGuiFactory.FACTORY));
 
          // 26.1 ItemProperties 已移除 弓与盾的拉弓/格挡模型属性待按 26.1 物品模型体系重写
          CustomNpcsLangPack.load();
@@ -204,14 +204,7 @@ public class ClientProxy extends CommonProxy {
    public void postload() {
       NeoForge.EVENT_BUS.register(new ClientEventHandler());
       Minecraft mc = Minecraft.getInstance();
-      mc.getItemColors().register((stack, tintIndex) -> new Color(0x8B4513).getRGB(), CustomItems.mount);
-      mc.getItemColors().register((stack, tintIndex) -> {
-         if (stack.getItem() == CustomItems.scripted_item) {
-            IItemStack item = Objects.requireNonNull(NpcAPI.Instance()).getIItemStack(stack);
-            if (!item.isEmpty()) { return ((IItemScripted)item).getColor(); }
-         }
-         return -1;
-      }, CustomItems.scripted_item);
+      // 2026-12-19 26.1 Minecraft.getItemColors 已移除 挂载物品与脚本物品着色注册暂缺
       mcWrapper = new WrapperMinecraft(mc);
       ArmorersWorkshopHelper.register();
 
@@ -388,13 +381,13 @@ public class ClientProxy extends CommonProxy {
       if (string.equals("Block")) {
          BlockPos pos = (BlockPos)ob[0];
          BlockState state = (BlockState)ob[1];
-         mc.particleEngine.destroy(pos, state);
+         if (mc.level != null) { mc.level.addDestroyBlockEffect(pos, state); }
       }
       else if (string.equals("ModelData")) {
          ModelData data = (ModelData)ob[0];
          ModelPartData particles = (ModelPartData)ob[1];
          EntityCustomNpc npc = (EntityCustomNpc)player;
-         double height = npc.getMyRidingOffset() + (double)data.getBodyY();
+         double height = (double)data.getBodyY();
          RandomSource rand = npc.getRandom();
          for (int i = 0; i < 2; ++i) {
             mc.particleEngine.add(new EntityEnderFX(npc, (rand.nextDouble() - 0.5) * player.getBbWidth(),
@@ -470,13 +463,20 @@ public class ClientProxy extends CommonProxy {
          if (useCustomFont && textFont.hasFont()) { return textFont.draw(posestack, text, x, y, color); }
          else {
             net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
-            return font.drawInBatch(text, x, y, color, true, posestack.last().pose(), bufferSource,
-                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT, font.isBidirectional());
+            font.drawInBatch(text, x, y, color, true, posestack.last().pose(), bufferSource,
+                    net.minecraft.client.gui.Font.DisplayMode.NORMAL, OverlayTexture.NO_OVERLAY, LightCoordsUtil.FULL_BRIGHT);
+            return (int)(x + font.width(text));
          }
       }
 
       public int draw(@Nonnull GuiGraphicsExtractor graphics, Object obj, float x, float y, int color) {
-         return draw(graphics.pose(), noppes.npcs.util.LegacyRenderCompat.bufferSource(), obj, x, y, color);
+         String text = obj instanceof Component component ? Util.instance.getOldFormattedText(component) : String.valueOf(obj);
+         if (useCustomFont && textFont.hasFont()) {
+            return textFont.draw(new PoseStack(), text, x, y, color);
+         }
+         net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
+         graphics.text(font, text, (int)x, (int)y, color, true);
+         return (int)(x + font.width(text));
       }
 
       public String getName() {
@@ -502,7 +502,7 @@ public class ClientProxy extends CommonProxy {
    @Override
    public void init() {
       Minecraft mc = Minecraft.getInstance();
-      if (mc.screen instanceof IGuiInterface) { mc.screen.init(mc, mc.screen.width, mc.screen.height); }
+      if (mc.screen instanceof IGuiInterface) { mc.screen.init(mc.screen.width, mc.screen.height); }
    }
 
    @Override
@@ -570,7 +570,8 @@ public class ClientProxy extends CommonProxy {
       if (CustomNpcs.Server != null) {
          return CustomNpcs.Server.getRecipeManager();
       } else if (Minecraft.getInstance().level != null) {
-         return Minecraft.getInstance().level.getRecipeManager();
+         net.minecraft.server.MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
+         if (server != null) { return server.getRecipeManager(); }
       }
       return null;
    }
@@ -585,31 +586,7 @@ public class ClientProxy extends CommonProxy {
    @Override
    protected void syncRecipe(RecipeBook book) {
       super.syncRecipe(book);
-      Player player = getPlayer();
-      if (player != null && book instanceof ClientRecipeBook cBook) {
-         Map<RecipeBookCategories, List<RecipeCollection>> collectionsByTab = new HashMap<>(((IClientRecipeBookMixin) cBook).getCollectionsByTab());
-         RegistryAccess registryAccess = player.level().registryAccess();
-         RecipeController rData = RecipeController.getInstance();
-         for (int i = 0; i < 2; i++) {
-            boolean isGlobal = i == 0;
-            List<RecipeCollection> list = new ArrayList<>();
-            for (String group : rData.getGroups(isGlobal)) {
-               List<Recipe<?>> recipes = new ArrayList<>();
-               for (INpcRecipe recipe : isGlobal ? rData.getGlobalRecipes(group) : rData.getAnvilRecipes(group)) {
-                  if (recipe.isValid()) { recipes.add((Recipe<?>) recipe); }
-               }
-               if (!recipes.isEmpty()) {
-                  RecipeCollection recipeCollection = new RecipeCollection(registryAccess, recipes);
-                  recipeCollection.updateKnownRecipes(book);
-                  list.add(recipeCollection);
-               }
-            }
-            collectionsByTab.put(isGlobal ?
-                    ClientRecipeRegister.CRAFTING_CUSTOM_GLOBAL_CATEGORY :
-                    ClientRecipeRegister.CRAFTING_CUSTOM_ANVIL_CATEGORY, list);
-         }
-         ((IClientRecipeBookMixin) cBook).setCollectionsByTab(ImmutableMap.copyOf(collectionsByTab));
-      }
+      // 2026-12-19 26.1 配方书改 RecipeDisplayEntry RecipeCollection 旧构造与 updateKnownRecipes 已不存在 自定义配方书注入暂缺
    }
 
    @Override
@@ -619,7 +596,8 @@ public class ClientProxy extends CommonProxy {
    }
 
    public boolean hasConnection() { return Minecraft.getInstance().getConnection() != null; }
-
+
+
    @SubscribeEvent
    public void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
       event.register(CustomContainer.container_carpentrybench, GuiNpcCarpentryBench::new);
