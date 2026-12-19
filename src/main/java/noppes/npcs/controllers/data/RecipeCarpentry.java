@@ -53,6 +53,8 @@ public class RecipeCarpentry implements CraftingRecipe, INpcRecipe {
    // 2026-12-19 26.1 Ingredient 不接受空 HolderSet，空槽位用自定义空配料占位
    private static final Ingredient EMPTY_INGREDIENT = new Ingredient(EmptyIngredient.INSTANCE);
 
+   public static Ingredient emptyIngredient() { return EMPTY_INGREDIENT; }
+
    private enum EmptyIngredient implements ICustomIngredient {
       INSTANCE;
 

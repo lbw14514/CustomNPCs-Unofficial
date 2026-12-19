@@ -1662,6 +1662,7 @@ public class Util implements IMethods {
       return ingredient.items().map(holder -> new net.minecraft.world.item.ItemStack(holder.value())).toArray(net.minecraft.world.item.ItemStack[]::new);
    }
    public static net.minecraft.world.item.crafting.Ingredient ingredientOf(net.minecraft.world.item.ItemStack stack) {
+      if (stack == null || stack.isEmpty()) { return noppes.npcs.controllers.data.RecipeCarpentry.emptyIngredient(); }
       return net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, stack);
    }
 
@@ -1670,7 +1671,7 @@ public class Util implements IMethods {
             .filter(stack -> !stack.isEmpty())
             .map(stack -> net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(true, stack))
             .toArray(net.minecraft.world.item.crafting.Ingredient[]::new);
-      if (children.length == 0) { return net.minecraft.world.item.crafting.Ingredient.of(java.util.stream.Stream.empty()); }
+      if (children.length == 0) { return noppes.npcs.controllers.data.RecipeCarpentry.emptyIngredient(); }
       if (children.length == 1) { return children[0]; }
       return net.neoforged.neoforge.common.crafting.CompoundIngredient.of(children);
    }
