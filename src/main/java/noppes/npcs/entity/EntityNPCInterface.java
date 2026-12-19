@@ -723,7 +723,7 @@ public abstract class EntityNPCInterface
          isBlockedDamage = true;
       }
       }
-      if (source.is(DamageTypeTags.IS_FREEZING) && getType().is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) { amount *= 5.0F; }
+      if (source.is(DamageTypeTags.IS_FREEZING) && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(getType()).is(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES)) { amount *= 5.0F; }
       walkAnimation.setSpeed(1.5F);
       boolean damageCanBeDone = true;
       int f0 = ais.getMaxHurtResistantTime();
@@ -1982,7 +1982,6 @@ public abstract class EntityNPCInterface
       return false;
    }
 
-   @Override
    public boolean isDamageSourceBlocked(DamageSource damageSourceIn) {
       boolean isBlocked = false;
       int type = damageSourceIn.is(DamageTypeTags.BYPASSES_SHIELD) || damageSourceIn.getSourcePosition() == null ? -1 : 0;
