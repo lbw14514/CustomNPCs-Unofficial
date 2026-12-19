@@ -373,11 +373,13 @@ public class NoppesUtil {
                } // Liquid
                case 2: {
                   if (customblock instanceof CustomChest chest && chest.isChest) {
-                     File chestFile = new File(textChestDir, name + ".png");
-                     if (!chestFile.exists()) {
-                        textures.put(chestFile, getBufferImageOffset(getBufferedImage("hc.png", 64, 64), offsetColor));
-                     }
-                  } // chest
+                  BufferedImage chestImage = getBufferImageOffset(getBufferedImage("hc.png", 64, 64), offsetColor);
+                  File chestFile = new File(textChestDir, name + ".png");
+                  if (!chestFile.exists()) { textures.put(chestFile, chestImage); }
+                  // 2026-12-19 箱子模型 bmh.dat 改从方块图集引用 需要同时生成 block/{name}.png
+                  File blockTexture = new File(textBlocksDir, name + ".png");
+                  if (!blockTexture.exists()) { textures.put(blockTexture, chestImage); }
+               } // chest
                   else {
                      File textureFile = new File(textBlocksDir, name + ".png");
                      if (!textureFile.exists()) {

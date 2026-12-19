@@ -1,1 +1,1 @@
-{  "_comment": "Custom Chest Block created by default",  "textures": {    "chest": "{mod_id}:entity/chest/{name}",    "particle": "{mod_id}:entity/chest/{name}"  }}
+{  "_comment": "Custom Chest Block created by default",  "textures": {    "chest": "{mod_id}:block/{name}",    "particle": "{mod_id}:block/{name}"  }}
