@@ -31,7 +31,7 @@ import java.util.List;
 public class ItemNpcScripter extends Item implements INPCToolItem {
 
    public ItemNpcScripter() {
-      super((new Properties()).stacksTo(1));
+      super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcscripter")))).stacksTo(1));
    }
 
    @OnlyIn(Dist.CLIENT)

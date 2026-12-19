@@ -34,7 +34,7 @@ import java.util.List;
 
 public class ItemSoulstoneEmpty extends Item {
 
-   public ItemSoulstoneEmpty() { super((new Properties()).stacksTo(64)); }
+   public ItemSoulstoneEmpty() { super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcsoulstoneempty")))).stacksTo(64)); }
 
    public void store(LivingEntity entity, ItemStack stack, ServerPlayer player) {
       if (hasPermission(entity, player) && !(entity instanceof Player)) {

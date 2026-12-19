@@ -32,7 +32,7 @@ public class BlockCarpentryBench extends BlockInterface {
    public static final IntegerProperty ROTATION = IntegerProperty.create("rotation", 0, 3);
 
    public BlockCarpentryBench() {
-      super(Properties.ofFullCopy(Blocks.CRAFTING_TABLE).sound(SoundType.WOOD).strength(5.0F, 10.0F));
+      super(Properties.ofFullCopy(Blocks.CRAFTING_TABLE).sound(SoundType.WOOD).strength(5.0F, 10.0F).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npccarpentybench"))));
    }
 
    @Override

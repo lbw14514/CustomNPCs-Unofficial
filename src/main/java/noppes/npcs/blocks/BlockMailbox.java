@@ -39,7 +39,7 @@ public class BlockMailbox extends BlockInterface {
 
    public BlockMailbox(int typeIn) {
       // 26.1 getDescriptionId 变成 final 只能用属性覆盖翻译键
-      super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(5.0F, 10.0F).overrideDescription("block." + CustomNpcs.MODID + ".npcmailbox"));
+      super(Properties.ofFullCopy(Blocks.IRON_BLOCK).sound(SoundType.METAL).strength(5.0F, 10.0F).overrideDescription("block." + CustomNpcs.MODID + ".npcmailbox").setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", typeIn == 0 ? "npcmailbox" : "npcmailbox" + (typeIn + 1)))));
       type = typeIn;
    }
 

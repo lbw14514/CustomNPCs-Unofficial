@@ -69,6 +69,7 @@ public class CustomItems {
    // custom
    public static List<ICustomElement> customitems = new ArrayList<>();
    public static CompoundTag registryNbt;
+   private static String registryItemLocation;
 
    @SubscribeEvent
    public static void registerItems(RegisterEvent event) {
@@ -95,7 +96,7 @@ public class CustomItems {
          registrate(event, CustomNpcs.MODID + ":npcteleporter", teleporter = new ItemTeleporter());
          registrate(event, CustomNpcs.MODID + ":npcsoulstoneempty", soulstoneEmpty = new ItemSoulstoneEmpty());
          registrate(event, CustomNpcs.MODID + ":npcsoulstonefilled", soulstoneFull = new ItemSoulstoneFilled());
-         registrate(event, CustomNpcs.MODID + ":scripted_item", scripted_item = new ItemScripted((new Properties()).stacksTo(1)));
+         registrate(event, CustomNpcs.MODID + ":scripted_item", scripted_item = new ItemScripted((new Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath("customnpcs", "scripted_item"))).stacksTo(1)));
          registrate(event, CustomNpcs.MODID + ":nbt_book", nbt_book = new ItemNbtBook());
          // New from Unofficial (BetaZavr)
          registrate(event, CustomNpcs.MODID + ":npcboundary", npcboundary = new ItemBoundary());
@@ -185,6 +186,7 @@ public class CustomItems {
                }
             }
             String location = CustomNpcs.MODID + ":custom_" + name;
+            registryItemLocation = location;
             registryNbt = nbtItem;
             switch (nbtItem.getByteOr("ItemType", (byte) 0)) {
                case (byte) 1: {
@@ -295,7 +297,13 @@ public class CustomItems {
 
    public static CompoundTag getItemsNbt(File file) {
       CompoundTag nbtInFile = new CompoundTag();
-      CompoundTag compound = ModData.getExampleItems().copy();
+      CompoundTag compound;
+      try { compound = ModData.getExampleItems().copy(); }
+      catch (Throwable t) {
+         // 26.1 注册阶段物品组件尚未绑定 示例数据构造 ItemStack 会抛错 跳过默认示例文件内容
+         LogWriter.error("Skip default example items", t);
+         compound = new CompoundTag();
+      }
       try {
          if (file.exists()) { nbtInFile = NBTJsonUtil.LoadFile(file); }
       }
@@ -433,7 +441,11 @@ public class CustomItems {
          net.minecraft.world.item.component.Consumable consumable = new net.minecraft.world.item.component.Consumable(1.6F,
                net.minecraft.world.item.ItemUseAnimation.EAT, SoundEvents.GENERIC_EAT, true, consumeEffects);
          properties.food(builder.build(), consumable);
-      }      return properties;
+      }
+      if (registryItemLocation != null) {
+         properties.setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(registryItemLocation)));
+      }
+      return properties;
    }
 
    private static ToolMaterial getTier(CompoundTag nbtItem) {

@@ -34,7 +34,7 @@ import java.util.Objects;
 
 public class ItemBoundary extends Item implements INPCToolItem, IItemBoundary {
 
-    public ItemBoundary() { super((new Item.Properties()).stacksTo(1)); }
+    public ItemBoundary() { super((new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcboundary")))).stacksTo(1)); }
 
     public void leftClick(ItemStack stack, ServerPlayer player) {
         PlayerData data = PlayerData.get(player);

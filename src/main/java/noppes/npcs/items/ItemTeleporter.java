@@ -39,7 +39,7 @@ import javax.annotation.Nullable;
 
 public class ItemTeleporter extends Item implements INPCToolItem {
 
-   public ItemTeleporter() { super((new Properties()).stacksTo(1)); }
+   public ItemTeleporter() { super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcteleporter")))).stacksTo(1)); }
 
    @OnlyIn(Dist.CLIENT)
    @Override

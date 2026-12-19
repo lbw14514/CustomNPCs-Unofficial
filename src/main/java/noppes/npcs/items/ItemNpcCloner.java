@@ -37,7 +37,7 @@ import java.util.List;
 public class ItemNpcCloner extends Item implements INPCToolItem {
 
    public ItemNpcCloner() {
-      super((new Properties()).stacksTo(1));
+      super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcmobcloner")))).stacksTo(1));
    }
 
    @Override

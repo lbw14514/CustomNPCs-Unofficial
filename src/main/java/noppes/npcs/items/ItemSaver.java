@@ -27,7 +27,7 @@ import java.util.List;
 
 public class ItemSaver extends Item implements INPCToolItem, ISpecBuilder {
 
-    public ItemSaver() { super((new Item.Properties()).stacksTo(1)); }
+    public ItemSaver() { super((new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcsaver")))).stacksTo(1)); }
 
     @OnlyIn(Dist.CLIENT)
     @Override

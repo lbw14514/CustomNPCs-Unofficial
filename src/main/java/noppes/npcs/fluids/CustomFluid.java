@@ -67,10 +67,10 @@ public abstract class CustomFluid extends FlowingFluid implements ICustomElement
     public @Nonnull CustomFluidType getFluidType() { return fluidType; }
 
     @Override
-    public @Nonnull Fluid getFlowing() { return flowing; }
+    public @Nonnull Fluid getFlowing() { return flowing != null ? flowing : this; }
 
     @Override
-    public @Nonnull Fluid getSource() { return source; }
+    public @Nonnull Fluid getSource() { return source != null ? source : this; }
 
     @Override
     public @Nonnull Item getBucket() { return bucket != null ? bucket : Items.AIR; }

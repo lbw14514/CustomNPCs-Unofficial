@@ -15,7 +15,7 @@ public class ItemNpcBlock extends BlockItem {
    public final Block block;
 
    public ItemNpcBlock(Block blockIn, Properties builder) {
-      super(blockIn, builder);
+      super(blockIn, builder.setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(blockIn))));
       block = blockIn;
    }
 

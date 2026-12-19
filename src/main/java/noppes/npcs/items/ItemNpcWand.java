@@ -33,7 +33,7 @@ import java.util.List;
 
 public class ItemNpcWand extends Item implements INPCToolItem {
 
-   public ItemNpcWand() { super((new Properties()).stacksTo(1)); }
+   public ItemNpcWand() { super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcwand")))).stacksTo(1)); }
 
    @Override
    public @NotNull InteractionResult use(Level level, Player player, @NotNull InteractionHand hand) {

@@ -24,7 +24,7 @@ import javax.annotation.Nonnull;
 
 public class BlockCopy extends BlockInterface {
 
-   public BlockCopy() { super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.STONE)); }
+   public BlockCopy() { super(Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npccopyblock")))); }
 
    @Override
    protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }

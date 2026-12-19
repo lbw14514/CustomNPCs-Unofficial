@@ -57,7 +57,7 @@ public class BlockScripted
    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
    public BlockScripted() {
-      super(Properties.ofFullCopy(Blocks.STONE).sound(SoundType.STONE).strength(5.0F, 10.0F));
+      super(Properties.ofFullCopy(Blocks.STONE).sound(SoundType.STONE).strength(5.0F, 10.0F).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcscripted"))));
       registerDefaultState(stateDefinition.any().setValue(WATERLOGGED, false));
    }
 

@@ -29,7 +29,7 @@ import javax.annotation.Nonnull;
 
 public class ItemSoulstoneFilled extends Item {
 
-   public ItemSoulstoneFilled() { super((new Properties()).stacksTo(1)); }
+   public ItemSoulstoneFilled() { super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcsoulstonefilled")))).stacksTo(1)); }
 
    @Override
    @OnlyIn(Dist.CLIENT)

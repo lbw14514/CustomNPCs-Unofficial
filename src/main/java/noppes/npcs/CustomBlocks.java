@@ -221,9 +221,9 @@ public class CustomBlocks {
                           slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
                   CustomFluid flowing = new CustomFluid.Flowing(Identifier.fromNamespaceAndPath(CustomNpcs.MODID, "flowing_" + location.getPath()), nbtBlock,
                           fluidType, slopeFindDistance, levelDecreasePerBlock, explosionResistance, tickRate);
-                  BucketItem bucket = new BucketItem(source, (new Item.Properties()).craftRemainder(Items.BUCKET).stacksTo(1));
-                  CustomBottleItem bottle = new CustomBottleItem(source, (new Item.Properties()).craftRemainder(Items.GLASS_BOTTLE).stacksTo(LayeredCauldronBlock.MAX_FILL_LEVEL));
-                  CustomBlockLiquid block = new CustomBlockLiquid(location, () -> source, getProperty(nbtBlock), nbtBlock);
+                  BucketItem bucket = new BucketItem(source, (new Item.Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(location.getNamespace(), location.getPath() + "_bucket"))).craftRemainder(Items.BUCKET).stacksTo(1));
+                  CustomBottleItem bottle = new CustomBottleItem(source, (new Item.Properties()).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(location.getNamespace(), location.getPath() + "_bottle"))).craftRemainder(Items.GLASS_BOTTLE).stacksTo(LayeredCauldronBlock.MAX_FILL_LEVEL));
+                  CustomBlockLiquid block = new CustomBlockLiquid(location, () -> source, getProperty(nbtBlock).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, location)), nbtBlock);
                   flowing.setLinks(source, flowing, block, bucket, bottle);
                   source.setLinks(source, flowing, block, bucket, bottle);
                   registrate(event, flowing.getLocation(), flowing);
@@ -293,7 +293,7 @@ public class CustomBlocks {
                resave = true;
             }
             registryNbt = nbtBlock;
-            BlockBehaviour.Properties prop = getProperty(nbtBlock);
+            BlockBehaviour.Properties prop = getProperty(nbtBlock).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.parse(location)));
             switch (nbtBlock.getByteOr("BlockType", (byte) 0)) {
                case (byte) 1: {
                   if (name.equals("liquidexample") && !nbtBlock.contains("-Description")) {
@@ -510,8 +510,8 @@ public class CustomBlocks {
       if (isExample || defFiles) { CustomNpcs.proxy.createAllFiles((ICustomElement) block); }
       LogWriter.info("Load Custom Block \"" + location + "\"");
       if (!(block instanceof CustomBlockLiquid)) {
-         if (block instanceof CustomDoor door) { customblocks.put(element, new DoubleHighBlockItem(door, new Properties())); }
-         else { customblocks.put(element, new ItemNpcBlock(block, new Properties())); }
+         if (block instanceof CustomDoor door) { customblocks.put(element, new DoubleHighBlockItem(door, new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(location))))); }
+         else { customblocks.put(element, new ItemNpcBlock(block, new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(location))))); }
       }
       names.add(location);
       registrate(event, location, block);

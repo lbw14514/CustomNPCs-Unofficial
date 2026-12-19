@@ -34,7 +34,7 @@ public class BlockBuilder extends BlockInterface {
 
     public static final IntegerProperty ROTATION = IntegerProperty.create("rotation", 0, 3);
 
-    public BlockBuilder() { super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.STONE)); }
+    public BlockBuilder() { super(Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcbuilderblock")))); }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }

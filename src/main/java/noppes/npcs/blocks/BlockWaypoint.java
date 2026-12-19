@@ -32,7 +32,7 @@ import noppes.npcs.shared.common.CommonUtil;
 
 public class BlockWaypoint extends BlockInterface {
 
-   public BlockWaypoint() { super(Properties.ofFullCopy(Blocks.BARRIER).sound(SoundType.METAL)); }
+   public BlockWaypoint() { super(Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.METAL).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcwaypoint")))); }
 
    @Override
    protected MapCodec<? extends BaseEntityBlock> codec() { return MapCodec.unit(this); }

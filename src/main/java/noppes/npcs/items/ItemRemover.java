@@ -33,7 +33,7 @@ import java.util.List;
 
 public class ItemRemover extends Item implements INPCToolItem, ISpecBuilder {
 
-    public ItemRemover() { super((new Item.Properties()).stacksTo(1)); }
+    public ItemRemover() { super((new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcremover")))).stacksTo(1)); }
 
     @OnlyIn(Dist.CLIENT)
     @Override

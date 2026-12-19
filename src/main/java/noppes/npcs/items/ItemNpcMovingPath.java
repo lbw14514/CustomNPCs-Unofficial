@@ -43,7 +43,7 @@ import javax.annotation.Nullable;
 public class ItemNpcMovingPath extends Item implements INPCToolItem {
 
    public ItemNpcMovingPath() {
-      super((new Properties()).stacksTo(1));
+      super((new Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcmovingpath")))).stacksTo(1));
    }
 
    public static void register(@Nonnull EntityNPCInterface npc, @Nonnull ItemStack stack, @Nonnull Player player) {

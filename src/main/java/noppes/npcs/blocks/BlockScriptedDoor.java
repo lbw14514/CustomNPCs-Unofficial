@@ -42,7 +42,7 @@ import java.util.Objects;
 public class BlockScriptedDoor extends BlockNpcDoorInterface {
 
    public BlockScriptedDoor() {
-      super(Properties.ofFullCopy(Blocks.IRON_DOOR).strength(5.0F, 10.0F));
+      super(Properties.ofFullCopy(Blocks.IRON_DOOR).strength(5.0F, 10.0F).setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.Identifier.fromNamespaceAndPath("customnpcs", "npcscripteddoor"))));
    }
 
    @Override
