@@ -576,11 +576,13 @@ public class NoppesUtilServer {
       File blockStatesDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/blockstates");
       File blockModelsDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/block");
       File blockObjModelsDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/block/obj");
-      File itemModelsDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/item");
+    File itemModelsDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/models/item");
+    File itemDefinitionsDir = new File(CustomNpcs.Dir, "assets/" + CustomNpcs.MODID + "/items");
 
       if ((blockStatesDir.exists() || blockStatesDir.mkdirs()) &&
               (blockModelsDir.exists() || blockModelsDir.mkdirs()) &&
-              (itemModelsDir.exists() || itemModelsDir.mkdirs()) &&
+        (itemModelsDir.exists() || itemModelsDir.mkdirs()) &&
+        (itemDefinitionsDir.exists() || itemDefinitionsDir.mkdirs()) &&
               (blockObjModelsDir.exists() || blockObjModelsDir.mkdirs())) {
           // Standard orientable base block:
          File orientable = new File(blockModelsDir, "orientable.json");
@@ -753,7 +755,22 @@ public class NoppesUtilServer {
                }
             }
          }
-         // Write
+            // 2026-12-19 26.1 物品模型由 items 定义引用 models/item 基础模型 旧 models/item 不再直接作为物品入口
+            if (customblock.getElementType() != 1) {
+                File itemDefinition = new File(itemDefinitionsDir, fileName + ".json");
+                if (!itemDefinition.exists()) {
+                    String json;
+                    if (customblock.getElementType() == 5) {
+                        json = "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"minecraft:item/chest\",\"model\":{\"type\":\"customnpcs:portal_item\"}}}";
+                    } else if (customblock instanceof CustomChest chest && chest.isChest) {
+                        json = "{\"model\":{\"type\":\"minecraft:special\",\"base\":\"minecraft:item/chest\",\"model\":{\"type\":\"customnpcs:npc_block_item\"}}}";
+                    } else {
+                        json = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"customnpcs:item/" + fileName + "\"}}";
+                    }
+                    modelDatas.put(itemDefinition, json);
+                }
+            }
+            // Write
          for (Map.Entry<File, String> entry : stateDatas.entrySet()) {
             if (Util.instance.saveFile(entry.getKey(), entry.getValue())) {
                LogWriter.debug("Create Default Blockstate for \"" + entry.getKey().getName() + "\" block");
